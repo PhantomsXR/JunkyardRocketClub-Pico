@@ -1,0 +1,66 @@
+.dashboard { -unity-font-definition: url('../Art/Fonts/ClubUIChinese.asset'); flex-grow: 1; background-color: rgb(15,28,27); color: rgb(245,202,105); }
+.dashboard Label { margin: 0; padding: 0; }
+.heading { position: absolute; left: 25px; right: 25px; top: 21px; height: 43px; font-size: 35px; -unity-font-style: bold; color: rgb(255,216,121); border-bottom-width: 1px; border-bottom-color: rgb(110,94,50); }
+.steps { display: none; }
+.goal-caption { position: absolute; left: 25px; top: 85px; font-size: 22px; color: rgb(204,177,99); }
+.goal { position: absolute; left: 25px; top: 113px; width: 210px; height: 86px; font-size: 49px; -unity-font-style: bold; color: rgb(255,219,125); }
+.readout { position: absolute; left: 25px; top: 205px; width: 210px; height: 94px; white-space: normal; font-size: 22px; color: rgb(227,205,151); }
+.rail { position: absolute; left: 25px; top: 309px; width: 210px; height: 3px; background-color: rgb(64,66,39); }
+.progress { height: 3px; background-color: rgb(218,186,91); width: 0; }
+.progress.danger { background-color: rgb(255,115,66); }
+.summary { position: absolute; left: 25px; top: 327px; width: 210px; height: 34px; font-size: 14px; white-space: normal; color: rgb(232,205,130); }
+.wallet { position: absolute; left: 25px; top: 364px; height: 30px; font-size: 23px; color: rgb(246,204,97); }
+.schematic { position: absolute; left: 241px; top: 79px; width: 153px; height: 297px; }
+.stats { position: absolute; right: 25px; top: 122px; width: 159px; height: 216px; }
+.caption { height: 27px; font-size: 21px; color: rgb(173,150,91); }
+.stat { height: 45px; font-size: 34px; color: rgb(253,218,131); }
+.badge { position: absolute; right: 25px; top: 355px; width: 146px; height: 38px; -unity-text-align: middle-center; font-size: 20px; color: rgb(255,219,125); border-width: 1px; border-color: rgb(204,178,97); border-radius: 3px; }
+.instruction { position: absolute; left: 25px; right: 25px; top: 404px; height: 26px; font-size: 16px; white-space: normal; color: rgb(163,170,131); }
+.footer { position: absolute; left: 25px; right: 25px; bottom: 13px; height: 20px; flex-direction: row; justify-content: space-between; border-top-width: 1px; border-top-color: rgb(81,74,45); padding-top: 4px; color: rgb(133,128,89); font-size: 11px; }
+.readout.telemetry { font-size: 39px; -unity-font-style: bold; color: rgb(255,219,125); }
+.readout.report { font-size: 28px; -unity-font-style: bold; color: rgb(255,219,125); }
+
+.report-detail { display: none; position: absolute; left: 25px; right: 25px; top: 213px; height: 95px; font-size: 23px; white-space: normal; color: rgb(227,205,151); }
+.result .goal { width: 245px; top: 106px; height: 64px; }
+.result .readout { left: 275px; top: 110px; width: 310px; height: 86px; font-size: 20px; }
+.result .rail { width: 560px; }
+.result .badge { display: none; }
+.result .summary { width: 560px; height: 29px; font-size: 18px; }
+.result .wallet { font-size: 19px; }
+.instruction { height: 36px; }
+
+.comparison-legend { display: none; position: absolute; left: 25px; right: 25px; top: 211px; height: 21px; font-size: 14px; color: rgb(204,206,155); }
+.comparison-plot { display: none; position: absolute; left: 25px; right: 25px; top: 239px; height: 105px; }
+.comparison-axis { display: none; position: absolute; left: 25px; right: 25px; top: 349px; height: 22px; font-size: 13px; color: rgb(173,177,128); }
+.comparison-view .goal { left: 25px; top: 112px; width: 560px; height: 58px; font-size: 42px; }
+.comparison-view .readout { left: 25px; right: 25px; top: 172px; width: 560px; height: 37px; font-size: 18px; -unity-font-style: normal; }
+.comparison-view .rail { display: none; }
+.comparison-view .wallet { display: none; }
+.comparison-view .summary { top: 375px; font-size: 17px; }
+.wallet { width: 210px; height: 36px; font-size: 16px; white-space: normal; }
+.result .wallet { width: 560px; height: 30px; font-size: 19px; }
+.has-console .footer { display: none; }
+.has-console .instruction { top: 396px; height: 27px; font-size: 13px; }
+.console-controls { position: absolute; left: 25px; right: 25px; top: 428px; height: 29px; flex-direction: row; }
+.console-button { height: 29px; min-height: 29px; flex-grow: 1; margin: 0 5px 0 0; background-color: rgb(36,60,54); color: rgb(249,214,128); border-color: rgb(125,114,63); border-width: 1px; border-radius: 4px; font-size: 17px; }
+.console-button:disabled { color: rgb(108,126,111); border-color: rgb(52,76,63); }
+.console-button.screen-hover { background-color: rgb(74,97,70); border-color: rgb(240,213,119); }
+.console-menu { position: absolute; left: 15px; right: 15px; top: 15px; bottom: 6px; background-color: rgb(15,28,27); padding: 12px; border-color: rgb(154,134,73); border-width: 1px; border-radius: 5px; }
+.menu-heading { height: 39px; font-size: 28px; color: rgb(255,216,121); }
+.menu-tabs { height: 36px; flex-direction: row; }
+.menu-reason { height: 32px; font-size: 15px; color: rgb(182,196,148); -unity-text-align: middle-left; }
+.menu-body { flex-grow: 1; }
+.menu-body .console-button { height: 33px; min-height: 33px; max-height: 33px; margin-bottom: 6px; font-size: 20px; -unity-text-align: middle-left; padding-left: 14px; }
+
+.console-menu > .console-button { flex-grow: 0; flex-shrink: 0; height: 31px; min-height: 31px; max-height: 31px; }
+.mission-strip { position: absolute; top: 68px; left: 25px; right: 25px; height: 17px; flex-direction: row; }
+.mission-strip Label { flex-grow: 1; font-size: 12px; color: rgb(125,138,109); }
+.mission-strip .current { color: rgb(243,209,126); }
+
+/* Focused phone terminal: preserve the CRT, enlarge its actual controls. */
+.phone-console .console-controls { top: 410px; height: 44px; }
+.phone-console .console-button { height: 44px; min-height: 44px; font-size: 21px; }
+.phone-console .instruction { top: 383px; height: 23px; }
+.phone-console .menu-tabs { height: 44px; }
+.phone-console .menu-body .console-button { height: 44px; min-height: 44px; max-height: 44px; margin-bottom: 5px; font-size: 22px; }
+.phone-console .console-menu > .console-button { height: 44px; min-height: 44px; max-height: 44px; }

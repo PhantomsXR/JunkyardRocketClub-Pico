@@ -1,0 +1,14 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+<Style src="PartCard.uss" />
+<ui:VisualElement class="card">
+<ui:Button name="pin" text="固定面板" class="pin" />
+<ui:Button name="close" text="×" class="close" />
+<ui:Label name="kind" class="kind" />
+<ui:Label name="name" class="name" />
+<ui:Label name="data" class="data" />
+<ui:VisualElement name="comparison" class="comparison" />
+<ui:Label name="hint" class="hint" />
+<ui:Label name="price" class="price" />
+<ui:Button name="take" text="拿取" class="take" />
+</ui:VisualElement>
+</ui:UXML>

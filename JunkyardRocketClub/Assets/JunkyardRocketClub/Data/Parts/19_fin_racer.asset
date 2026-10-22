@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5bc4a6f42b6c459ca0bac28933d4e5c, type: 3}
+  m_Name: 19_fin_racer
+  m_EditorClassIdentifier: Assembly-CSharp::JunkyardRocketClub.RocketPartDefinition
+  id: 19_fin_racer
+  title: RACER FIN
+  kind: 2
+  model: FinSmall
+  visualPrefab: {fileID: 8334654384928042555, guid: fd3781c1981ec44189d712528fd9a38c, type: 3}
+  previewImage: {fileID: 2800000, guid: bfeae9dbd0d7a4b239e9412d93572006, type: 3}
+  color: {r: 0.07999996, g: 0.34999996, b: 0.63, a: 1}
+  mass: 0.014
+  capacity: 0
+  drag: 0.035
+  strength: 170
+  finArea: 0.012
+  nozzleArea: 0.00007
+  height: 0.36
+  price: 135
+  buildCost: 20
+  unlockGoal: 4
+  starter: 0
+  visualScale: {x: 1.1, y: 1.05, z: 0.75}

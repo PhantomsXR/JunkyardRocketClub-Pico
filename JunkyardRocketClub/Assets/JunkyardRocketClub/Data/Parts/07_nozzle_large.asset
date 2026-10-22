@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5bc4a6f42b6c459ca0bac28933d4e5c, type: 3}
+  m_Name: 07_nozzle_large
+  m_EditorClassIdentifier: Assembly-CSharp::JunkyardRocketClub.RocketPartDefinition
+  id: 07_nozzle_large
+  title: WIDE NOZZLE
+  kind: 3
+  model: NozzleLarge
+  visualPrefab: {fileID: 5246998757170828799, guid: cd8e1e579bfba4740bf564fd8f49d8de, type: 3}
+  previewImage: {fileID: 2800000, guid: 2f684eab8fa3e4b5ca2b3dbb1580fb5d, type: 3}
+  color: {r: 1, g: 0.38, b: 0.12, a: 1}
+  mass: 0.016
+  capacity: 0
+  drag: 1
+  strength: 85
+  finArea: 0.009
+  nozzleArea: 0.000075
+  height: 0.36
+  price: 0
+  buildCost: 12
+  unlockGoal: 0
+  starter: 1
+  visualScale: {x: 1, y: 1, z: 1}

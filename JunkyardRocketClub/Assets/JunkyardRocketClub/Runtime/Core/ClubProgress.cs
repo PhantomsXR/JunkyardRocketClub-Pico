@@ -1,0 +1,91 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using UnityEngine;
+
+namespace JunkyardRocketClub
+{
+    [Serializable] public sealed class BlueprintPart { public string id; public int slot; public bool freePose; public Vector3 position; public Quaternion rotation; }
+    [Serializable] public sealed class ClubSave
+    {
+        public int version=1,coins,goals,recordBands,activeMission;
+        public int selectedDesign;
+        public SavedDesign[] designs=new SavedDesign[]{new SavedDesign(),new SavedDesign()};
+        public List<WorkshopExhibit> exhibits=new List<WorkshopExhibit>();
+        public float launchAngle;
+        public List<string> completedMissions=new List<string>();
+        public float best,water=.3f,seatLift;
+        public bool muted;
+        public List<string> owned=new List<string>(),settled=new List<string>();
+        public List<BlueprintPart> blueprint=new List<BlueprintPart>();
+        public string tape;
+        public string liquid="water";
+        public float launchPower=.65f;
+    }
+    public sealed class ClubProgress
+    {
+        public static readonly float[] Targets={10,20,35,50,70,95,125,160};
+        public ClubSave data;
+        readonly string path;
+        public string SavePath=>path;
+        public ClubProgress(string savePath=null)
+        {
+            path=savePath??Path.Combine(Application.persistentDataPath,"club-save-v1.json");
+            data=Read(path)??Read(path+".bak")??new ClubSave();
+            data.coins=Mathf.Clamp(data.coins,0,100000);data.best=float.IsNaN(data.best)?0:Mathf.Clamp(data.best,0,1000);
+            data.goals=Mathf.Clamp(data.goals,0,Targets.Length);data.recordBands=Mathf.Clamp(data.recordBands,0,200);
+            data.exhibits??=new List<WorkshopExhibit>();data.exhibits.RemoveAll(e=>e==null||e.report?.design==null);
+            data.launchAngle=float.IsFinite(data.launchAngle)?Mathf.Clamp(data.launchAngle,0,15):0;
+            data.completedMissions??=new List<string>();data.activeMission=NextMissionIndex;
+            data.owned??=new List<string>();data.settled??=new List<string>();data.blueprint??=new List<BlueprintPart>();
+            data.launchPower=Mathf.Clamp(data.launchPower<=0?.65f:data.launchPower,.45f,.85f);
+            if(data.designs==null||data.designs.Length!=2)data.designs=new[]{new SavedDesign(),new SavedDesign()};
+            for(int i=0;i<2;i++){data.designs[i]??=new SavedDesign();data.designs[i].pieces??=new List<BlueprintPart>();
+                if(string.IsNullOrWhiteSpace(data.designs[i].name))data.designs[i].name="试验号";}
+            data.selectedDesign=Mathf.Clamp(data.selectedDesign,0,1);
+            data.water=Mathf.Clamp(data.water,0,.85f);data.seatLift=Mathf.Clamp(data.seatLift,0,.5f);
+        }
+        static ClubSave Read(string file)
+        {
+            try{if(!File.Exists(file))return null;var value=JsonUtility.FromJson<ClubSave>(File.ReadAllText(file));return value!=null&&value.version==1?value:null;}
+            catch(Exception e) when(e is IOException||e is ArgumentException){return null;}
+        }
+        public int NextMissionIndex
+        {get{for(int i=0;i<WorkshopMission.All.Length;i++)if(!data.completedMissions.Contains(WorkshopMission.All[i].id))return i;return WorkshopMission.All.Length-1;}}
+        public bool CampaignCompleted=>Array.TrueForAll(WorkshopMission.All,m=>data.completedMissions.Contains(m.id));
+        public void AdvanceCampaign(){data.activeMission=NextMissionIndex;Save();}
+        public bool Owns(RocketPartDefinition part)=>part.starter||data.owned.Contains(part.id);
+        public bool Buy(RocketPartDefinition part)
+        {
+            if(Owns(part))return true;
+            if(data.goals<part.unlockGoal||data.coins<part.price)return false;
+            data.coins-=part.price;data.owned.Add(part.id);Save();return true;
+        }
+        public int Settle(string flightId,float height,bool burst)
+        {
+            if(string.IsNullOrEmpty(flightId)||data.settled.Contains(flightId))return 0;
+            data.settled.Add(flightId);if(data.settled.Count>64)data.settled.RemoveAt(0);
+            int earned=!burst&&height>.5f?3:0;
+            data.best=Mathf.Max(data.best,height);
+            int band=Mathf.Clamp(Mathf.FloorToInt(data.best/5),0,200);
+            earned+=Mathf.Max(0,band-data.recordBands)*4;data.recordBands=Mathf.Max(data.recordBands,band);
+            while(data.goals<Targets.Length&&data.best>=Targets[data.goals]){earned+=70+data.goals*15;data.goals++;}
+            data.coins+=earned;Save();return earned;
+        }
+        public int RewardMission(string flightId, string missionId, bool succeeded)
+        {
+            if(!succeeded||!data.settled.Contains(flightId)||data.completedMissions.Contains(missionId)||
+                !Array.Exists(WorkshopMission.All,m=>m.id==missionId))return 0;
+            data.completedMissions.Add(missionId);data.coins+=45;Save();return 45;
+        }
+        public void Save()
+        {
+            try
+            {
+                Directory.CreateDirectory(Path.GetDirectoryName(path));File.WriteAllText(path+".tmp",JsonUtility.ToJson(data,true));
+                if(File.Exists(path))File.Replace(path+".tmp",path,path+".bak");else File.Move(path+".tmp",path);
+            }
+            catch(Exception e) when(e is IOException||e is UnauthorizedAccessException){Debug.LogWarning("Club save could not be written: "+e.Message);}
+        }
+    }
+}

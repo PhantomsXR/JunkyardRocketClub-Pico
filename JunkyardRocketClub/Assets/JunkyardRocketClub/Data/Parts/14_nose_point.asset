@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5bc4a6f42b6c459ca0bac28933d4e5c, type: 3}
+  m_Name: 14_nose_point
+  m_EditorClassIdentifier: Assembly-CSharp::JunkyardRocketClub.RocketPartDefinition
+  id: 14_nose_point
+  title: POINTY NOSE
+  kind: 1
+  model: PaperNose
+  visualPrefab: {fileID: 7576663019585112193, guid: 70d08430ea4d043678a2accefdf18777, type: 3}
+  previewImage: {fileID: 2800000, guid: 54c53fe0f7ef443faac30e297c98491d, type: 3}
+  color: {r: 1, g: 0.38, b: 0.12, a: 1}
+  mass: 0.018
+  capacity: 0
+  drag: 0.52
+  strength: 70
+  finArea: 0.009
+  nozzleArea: 0.00007
+  height: 0.36
+  price: 60
+  buildCost: 12
+  unlockGoal: 2
+  starter: 0
+  visualScale: {x: 0.8, y: 1.3, z: 0.8}

@@ -1,0 +1,294 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18f56bc1c0845406f9392029f96c03c6, type: 3}
+  m_Name: WorkshopAssets
+  m_EditorClassIdentifier: Assembly-CSharp::JunkyardRocketClub.WorkshopAssets
+  references:
+  - key: Models/RoundedBoxMesh
+    asset: {fileID: 4300000, guid: 2039692ce9fed4413be97d70fed30351, type: 2}
+  - key: Models/BottleSmall
+    asset: {fileID: 919132149155446097, guid: 507508dc2dd63477bb845e86489b8c10, type: 3}
+  - key: ThirdParty/Kenney/space/rocket_topB
+    asset: {fileID: 919132149155446097, guid: c05cf1cff695d400f8f22e93a6857b66, type: 3}
+  - key: ThirdParty/Kenney/particles/RecordSpark
+    asset: {fileID: 2800000, guid: 01a28ba75f9f94ac5b5c91a6452f7019, type: 3}
+  - key: ThirdParty/Kenney/nature/tree_oak_dark
+    asset: {fileID: 919132149155446097, guid: 01ef1636ca8af47b7a198695874e7147, type: 3}
+  - key: Models/FinLarge
+    asset: {fileID: 919132149155446097, guid: 3171e50a00df34c35ad80f3233d70003, type: 3}
+  - key: ThirdParty/Kenney/space/barrel
+    asset: {fileID: 919132149155446097, guid: 51cb9af93f9524a05a0a2a1df09b432b, type: 3}
+  - key: Materials/GlassBottle
+    asset: {fileID: -6465566751694194690, guid: e16aaeddd8fdd4e479fbd1cfe313e375, type: 3}
+  - key: ThirdParty/Kenney/survival/workbench
+    asset: {fileID: 919132149155446097, guid: 02dfbfdf4a25d4ce2962fdad03e4cf42, type: 3}
+  - key: Materials/Cartoon
+    asset: {fileID: 2100000, guid: 3226fad7e199842bf84eff1e995b8c3f, type: 2}
+  - key: Parts/19_fin_racer
+    asset: {fileID: 11400000, guid: e2ead5321d1204c49887cda083203eae, type: 2}
+  - key: Models/RoundedBox
+    asset: {fileID: 919132149155446097, guid: 43691f4bfced6499a8b93052cbf7224e, type: 3}
+  - key: Models/Wrench
+    asset: {fileID: 919132149155446097, guid: 63fb12f0f044a43288c5492af9c7fc82, type: 3}
+  - key: Parts/16_fin_card
+    asset: {fileID: 11400000, guid: b378771d51fe04e4b94dd2a8d269e9c9, type: 2}
+  - key: Models/Rack
+    asset: {fileID: 919132149155446097, guid: 04e6b0b7e837845d2aa7b18c9ef6e999, type: 3}
+  - key: Parts/06_nozzle_small
+    asset: {fileID: 11400000, guid: 040a54a99aa7044d5aafbcd331771579, type: 2}
+  - key: Parts/07_nozzle_large
+    asset: {fileID: 11400000, guid: 24ba9152905044576944e47a78cebaa8, type: 2}
+  - key: Parts/08_tape
+    asset: {fileID: 11400000, guid: 7453d7ab48545414b9c8f38b1dd5daf6, type: 2}
+  - key: ThirdParty/Kenney/survival/bottle
+    asset: {fileID: 919132149155446097, guid: 74b4a902fb2de476ba1a3a98986eb11d, type: 3}
+  - key: ThirdParty/Kenney/survival/barrel
+    asset: {fileID: 919132149155446097, guid: a4a7fd2ac9e8041e9ad8510f2c86680f, type: 3}
+  - key: ThirdParty/Kenney/toy-car/wheel-large
+    asset: {fileID: 919132149155446097, guid: a40c96ed0e46940b98353314754a9bcb, type: 3}
+  - key: Materials/Celebration
+    asset: {fileID: 2100000, guid: b46369a72e8524d88890c0dd402f1d1f, type: 2}
+  - key: Models/LaunchCradle
+    asset: {fileID: 919132149155446097, guid: b4588567254d14b24b11b22bf0065f40, type: 3}
+  - key: ThirdParty/Kenney/nature/flower_redA
+    asset: {fileID: 919132149155446097, guid: 058813a54c0e54ee9b96b52becd7476a, type: 3}
+  - key: ThirdParty/Noto/OFL
+    asset: {fileID: 4900000, guid: 75ff82f529c6f458880a13370f2a3537, type: 3}
+  - key: ThirdParty/Kenney/nature/stone_largeA
+    asset: {fileID: 919132149155446097, guid: c55defb9432004a61a29d2261cf8708d, type: 3}
+  - key: Parts/20_nozzle_mid
+    asset: {fileID: 11400000, guid: f5ac3b39ae25e41c9a52e9546d5eaea8, type: 2}
+  - key: ThirdParty/Kenney/survival/tool-hammer
+    asset: {fileID: 919132149155446097, guid: f5dc37ce5715845c59986248574c3341, type: 3}
+  - key: Materials/Fade
+    asset: {fileID: 2100000, guid: 0662e24d14284418c95b8d90b879f9e6, type: 2}
+  - key: ThirdParty/Kenney/nature/plant_bush
+    asset: {fileID: 919132149155446097, guid: 664aae35a444d4b0ebf92394c5c838b6, type: 3}
+  - key: ThirdParty/Kenney/nature/tree_oak
+    asset: {fileID: 919132149155446097, guid: c697985c9201f4ea4b71a109c2e2e8ad, type: 3}
+  - key: Parts/03_paper_nose
+    asset: {fileID: 11400000, guid: c6ef95b6fc31b4fc68dff16968e78bac, type: 2}
+  - key: ThirdParty/Kenney/toy-car/Textures/colormap
+    asset: {fileID: 2800000, guid: f66dfe43e46d64fc2a0eb1ff8d000a52, type: 3}
+  - key: Parts/09_bottle_slim
+    asset: {fileID: 11400000, guid: 07894e984e3834202bfacf55dda8972c, type: 2}
+  - key: Materials/Unlit
+    asset: {fileID: 2100000, guid: 179993fd9a66c473ca0527f36b42fb41, type: 2}
+  - key: Parts/01_bottle_small
+    asset: {fileID: 11400000, guid: 17ff4b086f95e4c61ae25b6754ed2d51, type: 2}
+  - key: Models/Weight
+    asset: {fileID: 919132149155446097, guid: 6774f674b2f36477f954082865ba213e, type: 3}
+  - key: ThirdParty/Kenney/nature/ground_pathStraight
+    asset: {fileID: 919132149155446097, guid: a74f0c31b219c45379af1e57b2cc751b, type: 3}
+  - key: Parts/17_fin_swept
+    asset: {fileID: 11400000, guid: c779700a22d0e4ad89c0a68292d30a78, type: 2}
+  - key: Models/PumpHousing
+    asset: {fileID: 919132149155446097, guid: 98c613cb1148b4ec8b59a43fb5866591, type: 3}
+  - key: ThirdParty/Kenney/furniture/bench
+    asset: {fileID: 919132149155446097, guid: a8abdc07c824f4a80b7ae68228b49274, type: 3}
+  - key: ThirdParty/Kenney/nature/tree_pineRoundC
+    asset: {fileID: 919132149155446097, guid: a83cde16a7da4429baf4da6a5bbe4ba4, type: 3}
+  - key: Art/ClubStickerAtlas
+    asset: {fileID: 2800000, guid: b809e17494de84fe491927ce36b16b21, type: 3}
+  - key: Materials/Particles
+    asset: {fileID: 2100000, guid: d8864bec9e5f643009d4c03818013b2f, type: 2}
+  - key: ThirdParty/Kenney/survival/box-large
+    asset: {fileID: 919132149155446097, guid: d8de40f9130064650800f66541b1b1f6, type: 3}
+  - key: Parts/18_fin_stub
+    asset: {fileID: 11400000, guid: e8dd7787a8aaf447a888794057cc1453, type: 2}
+  - key: ThirdParty/Kenney/survival/Textures/colormap
+    asset: {fileID: 2800000, guid: 19d411653310745c3bef98a9e28ceea8, type: 3}
+  - key: Fonts/ClubChinese
+    asset: {fileID: 11400000, guid: 296414d176e1f49ed90c490c6dc8a2c8, type: 2}
+  - key: ThirdParty/Kenney/nature/plant_bushLarge
+    asset: {fileID: 919132149155446097, guid: 4970fe316435e425cb0f035c177b1cba, type: 3}
+  - key: Models/Tyre
+    asset: {fileID: 919132149155446097, guid: b92449a5adc4d4ba3895746043312de4, type: 3}
+  - key: Models/PaperNose
+    asset: {fileID: 919132149155446097, guid: b9499b82e21a343f1a6a38201393a5c3, type: 3}
+  - key: Parts/04_fin_small
+    asset: {fileID: 11400000, guid: c90ffc1f2b67845f081709e362c12afa, type: 2}
+  - key: Models/RoundNose
+    asset: {fileID: 919132149155446097, guid: d929ed2e8374b47feba8f3fd24404542, type: 3}
+  - key: Materials/BottleWater
+    asset: {fileID: -6465566751694194690, guid: f99d893d0d2fd48e08ed7638edd06d1e, type: 3}
+  - key: Parts/23_weight_heavy
+    asset: {fileID: 11400000, guid: 0a69652ace76b43d29a9c2621c7c5fee, type: 2}
+  - key: ThirdParty/Kenney/survival/bucket
+    asset: {fileID: 919132149155446097, guid: 1ae9ebe7bffdd49c1897df3eb4670560, type: 3}
+  - key: ThirdParty/Kenney/survival/bottle-large-glass
+    asset: {fileID: 919132149155446097, guid: 2aee4c67503fe4dbcbae23fb9ea66eb1, type: 3}
+  - key: Parts/11_bottle_tough
+    asset: {fileID: 11400000, guid: 5ad1714c3572a4a1f8368bf380053178, type: 2}
+  - key: ThirdParty/Kenney/survival/box
+    asset: {fileID: 919132149155446097, guid: 7a3c94ed65ed64a9b8d6621bc9f8e234, type: 3}
+  - key: Parts/15_nose_racer
+    asset: {fileID: 11400000, guid: ba22dac17542a402a84855c05f17a0f1, type: 2}
+  - key: ThirdParty/Kenney/nature/stone_largeC
+    asset: {fileID: 919132149155446097, guid: cace36b8f94644c89adb179f34caa506, type: 3}
+  - key: ThirdParty/Kenney/nature/grass_large
+    asset: {fileID: 919132149155446097, guid: fa332514d28404f61a40fe619b6c80c9, type: 3}
+  - key: Parts/22_weight_light
+    asset: {fileID: 11400000, guid: fa0b16738de544a078143a215a159c10, type: 2}
+  - key: ThirdParty/Kenney/survival/bottle-glass
+    asset: {fileID: 919132149155446097, guid: 1bb5303d2e3f34776b31b107d78440c0, type: 3}
+  - key: Materials/WaterMist
+    asset: {fileID: 2100000, guid: 8bd5840f5ea494d56a54ce389999b449, type: 2}
+  - key: Models/NozzleLarge
+    asset: {fileID: 919132149155446097, guid: 8b3bec0739dbb4b98a19ee1e098e7a6f, type: 3}
+  - key: Parts/21_nozzle_jet
+    asset: {fileID: 11400000, guid: db68dc666085e456190e2c4c1b095058, type: 2}
+  - key: Models/NozzleSmall
+    asset: {fileID: 919132149155446097, guid: fba09be161df04b35aa4e1ce2d57d44b, type: 3}
+  - key: ThirdParty/Kenney/survival/signpost-single
+    asset: {fileID: 919132149155446097, guid: 1c10d1e2cc3244e05b8172b1270caee1, type: 3}
+  - key: ThirdParty/Kenney/survival/structure-canvas
+    asset: {fileID: 919132149155446097, guid: 3c555bb739d914b1ab24075c1f94bc82, type: 3}
+  - key: Parts/13_nose_round
+    asset: {fileID: 11400000, guid: 8cf4f0f19bfcb49318e74790dab61ea9, type: 2}
+  - key: Models/FinSmall
+    asset: {fileID: 919132149155446097, guid: 8c8ad7f61b9874a9d9ef76a428e8b268, type: 3}
+  - key: Materials/Ghost
+    asset: {fileID: 2100000, guid: 9c7e7dc91870a417994b3ec9f8bd1d16, type: 2}
+  - key: Parts/05_fin_large
+    asset: {fileID: 11400000, guid: ac339495a16844bf2a029a7b7d31fcbf, type: 2}
+  - key: ThirdParty/Kenney/nature/fence_planks
+    asset: {fileID: 919132149155446097, guid: ac1f6f1abb6ce4c34a86562c973a9f2f, type: 3}
+  - key: Parts/24_tape_tough
+    asset: {fileID: 11400000, guid: bcd8cccd1d66a412da5320675a36a999, type: 2}
+  - key: ThirdParty/Kenney/space/SeparatedFin
+    asset: {fileID: 919132149155446097, guid: fc385fa037fc44c4e980d73256b73afd, type: 3}
+  - key: Models/Tape
+    asset: {fileID: 919132149155446097, guid: 1dd422415e3374d5ca2f1ac2d30cd736, type: 3}
+  - key: ThirdParty/Kenney/furniture/bookcaseOpenLow
+    asset: {fileID: 919132149155446097, guid: 2d33f64f3f104411eb7bb5a5f1afbc25, type: 3}
+  - key: ThirdParty/Kenney/toy-car/item-cone
+    asset: {fileID: 919132149155446097, guid: 5d5085acdd19644ac8f71e34baa7370a, type: 3}
+  - key: ThirdParty/Kenney/furniture/table
+    asset: {fileID: 919132149155446097, guid: 7d5bb8de65bee42e8a4ee59c0d802863, type: 3}
+  - key: Parts/10_bottle_tall
+    asset: {fileID: 11400000, guid: 8d3e240041608409fb756bc15bae5864, type: 2}
+  - key: Models/BottleLarge
+    asset: {fileID: 919132149155446097, guid: ad8173ee6370447d8a98cb2a8935e7af, type: 3}
+  - key: Parts/12_bottle_racer
+    asset: {fileID: 11400000, guid: ad25e4969e11a4f679fee93102b5ab4b, type: 2}
+  - key: ThirdParty/Kenney/toy-car/item-coin-gold
+    asset: {fileID: 919132149155446097, guid: dd5452da089a04bb0a52946243cd3c62, type: 3}
+  - key: ThirdParty/Kenney/space/rocket_topA
+    asset: {fileID: 919132149155446097, guid: 4eac40d56b6154198be4c2fd72990e07, type: 3}
+  - key: Models/Crate
+    asset: {fileID: 919132149155446097, guid: 4e3fa4685cb12444cb45f65b2b5932d5, type: 3}
+  - key: Parts/14_nose_point
+    asset: {fileID: 11400000, guid: 6e31397d838fe4a0dbc225f7898772c3, type: 2}
+  - key: Materials/BottleWater
+    asset: {fileID: 2100000, guid: 8ef88d8a1805a411092d4d00e4adc359, type: 2}
+  - key: ThirdParty/Kenney/survival/fence
+    asset: {fileID: 919132149155446097, guid: ae36efb127d4742b7859e7a76560b240, type: 3}
+  - key: Models/SafetyCone
+    asset: {fileID: 919132149155446097, guid: bec6b076eb18046ed94d3b782fc74b01, type: 3}
+  - key: ThirdParty/Kenney/nature/flower_yellowA
+    asset: {fileID: 919132149155446097, guid: 0fb83eb82deef44fd8542a1c50608146, type: 3}
+  - key: Materials/Stickers
+    asset: {fileID: 2100000, guid: 0ffed590077834ad5a4c2a4062927639, type: 2}
+  - key: ThirdParty/Kenney/survival/bottle-large
+    asset: {fileID: 919132149155446097, guid: 8ff706001560142c9b8fd923248c48f8, type: 3}
+  - key: Materials/GlassBottle
+    asset: {fileID: 2100000, guid: cfab0a9978a114b67b13b860e04eb2fa, type: 2}
+  - key: Parts/02_bottle_large
+    asset: {fileID: 11400000, guid: ff7d2dfcf0d0246e5badfa737e70cc85, type: 2}
+  - key: Audio/apogee
+    asset: {fileID: 8300000, guid: 1843b570dde954060b37f05ac1157077, type: 3}
+  - key: Audio/coast
+    asset: {fileID: 8300000, guid: 39535176689924326a8315eabdc260e6, type: 3}
+  - key: Audio/count
+    asset: {fileID: 8300000, guid: ad2e0fe1743c442f0b5273378388783d, type: 3}
+  - key: Audio/fail
+    asset: {fileID: 8300000, guid: 3790da2e495084db08efbe2542c41720, type: 3}
+  - key: Audio/flight-air
+    asset: {fileID: 8300000, guid: 430d443c27c4b4be6a016e1a8711aff1, type: 3}
+  - key: Audio/grab
+    asset: {fileID: 8300000, guid: 2541633648df8430598cee9f129895b8, type: 3}
+  - key: Audio/lakeside-ambience
+    asset: {fileID: 8300000, guid: 69df776a7f8554232b6cbc103c147b05, type: 3}
+  - key: Audio/land-1
+    asset: {fileID: 8300000, guid: 1164fc955f23d44ff8e1e441219676ef, type: 3}
+  - key: Audio/land-2
+    asset: {fileID: 8300000, guid: 2c1277077fa7b4dd7bbcd9556b528de4, type: 3}
+  - key: Audio/land
+    asset: {fileID: 8300000, guid: 8568202d1ae7d4861bbe3a37e266eed8, type: 3}
+  - key: Audio/launch-1
+    asset: {fileID: 8300000, guid: 12b32250676b046c38081d9e8d63d6c2, type: 3}
+  - key: Audio/launch-2
+    asset: {fileID: 8300000, guid: 27319d88e5e074937a277ef05f3873b7, type: 3}
+  - key: Audio/launch
+    asset: {fileID: 8300000, guid: d27f2ffa354b144d3a97618dd0bfef38, type: 3}
+  - key: Audio/pump
+    asset: {fileID: 8300000, guid: dfb5abb532f95436c87326986050a38f, type: 3}
+  - key: Audio/record
+    asset: {fileID: 8300000, guid: a8629ce9e45d44bf4b83720b2933781a, type: 3}
+  - key: Audio/snap
+    asset: {fileID: 8300000, guid: aec12bc8c86354c2587613964c74d024, type: 3}
+  - key: Audio/tap
+    asset: {fileID: 8300000, guid: 12eee0761847b4b688ec6b1019c20266, type: 3}
+  - key: Audio/thrust-loop
+    asset: {fileID: 8300000, guid: b43276b7b353e44fc84ca1285d0b6998, type: 3}
+  - key: Audio/vent
+    asset: {fileID: 8300000, guid: eb83517b5982f415182cc9b0c244dfbd, type: 3}
+  - key: Materials/FlightMist
+    asset: {fileID: 2100000, guid: c90483140fa544ded9bf3a55a4a8763b, type: 2}
+  parts:
+  - {fileID: 11400000, guid: 17ff4b086f95e4c61ae25b6754ed2d51, type: 2}
+  - {fileID: 11400000, guid: ff7d2dfcf0d0246e5badfa737e70cc85, type: 2}
+  - {fileID: 11400000, guid: c6ef95b6fc31b4fc68dff16968e78bac, type: 2}
+  - {fileID: 11400000, guid: c90ffc1f2b67845f081709e362c12afa, type: 2}
+  - {fileID: 11400000, guid: ac339495a16844bf2a029a7b7d31fcbf, type: 2}
+  - {fileID: 11400000, guid: 040a54a99aa7044d5aafbcd331771579, type: 2}
+  - {fileID: 11400000, guid: 24ba9152905044576944e47a78cebaa8, type: 2}
+  - {fileID: 11400000, guid: 7453d7ab48545414b9c8f38b1dd5daf6, type: 2}
+  - {fileID: 11400000, guid: 07894e984e3834202bfacf55dda8972c, type: 2}
+  - {fileID: 11400000, guid: 8d3e240041608409fb756bc15bae5864, type: 2}
+  - {fileID: 11400000, guid: 5ad1714c3572a4a1f8368bf380053178, type: 2}
+  - {fileID: 11400000, guid: ad25e4969e11a4f679fee93102b5ab4b, type: 2}
+  - {fileID: 11400000, guid: 8cf4f0f19bfcb49318e74790dab61ea9, type: 2}
+  - {fileID: 11400000, guid: 6e31397d838fe4a0dbc225f7898772c3, type: 2}
+  - {fileID: 11400000, guid: ba22dac17542a402a84855c05f17a0f1, type: 2}
+  - {fileID: 11400000, guid: b378771d51fe04e4b94dd2a8d269e9c9, type: 2}
+  - {fileID: 11400000, guid: c779700a22d0e4ad89c0a68292d30a78, type: 2}
+  - {fileID: 11400000, guid: e8dd7787a8aaf447a888794057cc1453, type: 2}
+  - {fileID: 11400000, guid: e2ead5321d1204c49887cda083203eae, type: 2}
+  - {fileID: 11400000, guid: f5ac3b39ae25e41c9a52e9546d5eaea8, type: 2}
+  - {fileID: 11400000, guid: db68dc666085e456190e2c4c1b095058, type: 2}
+  - {fileID: 11400000, guid: fa0b16738de544a078143a215a159c10, type: 2}
+  - {fileID: 11400000, guid: 0a69652ace76b43d29a9c2621c7c5fee, type: 2}
+  - {fileID: 11400000, guid: bcd8cccd1d66a412da5320675a36a999, type: 2}
+  liquids:
+  - {fileID: 11400000, guid: b7227a10a070d414b94ddf05e25a3996, type: 2}
+  - {fileID: 11400000, guid: 646d5256037474e98a9a5625fdcfe5c5, type: 2}
+  - {fileID: 11400000, guid: 72faf9f685a4643db9c6f4d48f8b3ef4, type: 2}
+  shopCardPrefab: {fileID: 8349781692980192102, guid: 9f9c15ee3095b4fa5aaa15929c2c6268, type: 3}
+  partInfoPrefab: {fileID: 4124012531566732120, guid: de9fa2f499c9444d0bddfc2c176fd55c, type: 3}
+  shelfPrefab: {fileID: 2569170812897093757, guid: 511f944a8b9e742948cf9782f700c562, type: 3}
+  assemblyInspectorPrefab: {fileID: 2575947159733794357, guid: b899f74cd909448c6ab0a5de3f33e2f7, type: 3}
+  assemblyOutlineMaterial: {fileID: 2100000, guid: 406dd9ece69f0406d8d832d4d8e7d77b, type: 2}
+  environmentPrefab: {fileID: 907345845025847295, guid: 2c372a8e492cc4507867b51674aa9f23, type: 3}
+  benchPrefab: {fileID: 4910119183633512938, guid: a57c33bdae13f4a4abe921e4631f0bd7, type: 3}
+  glovePrefab: {fileID: 8684325380296012614, guid: 6e505c856ef9840eba5b43f5e205ccdf, type: 3}
+  partPrefab: {fileID: 7396191993033682017, guid: e1aac45e275a849b4b328ac03554f141, type: 3}
+  buttonPrefab: {fileID: 7105630627641973292, guid: e29c2b04060e042629d90a7f444d5dae, type: 3}
+  launchButtonPrefab: {fileID: 627632662647178537, guid: 3a0fa0d2bc4e8408e80757f6ae5c611b, type: 3}
+  dashboardPrefab: {fileID: 7801438791286742017, guid: 7c69f4a14995d477189183feccee03dc, type: 3}
+  uiFont: {fileID: 11400000, guid: 9beb2b01aed2c46888cecbca50545c53, type: 2}
+  skyMaterial: {fileID: 2100000, guid: 39e2d95b85c0140e7956a022941eaff9, type: 2}
+  mobileUI: {fileID: 9197481963319205126, guid: 80686c4ea1b9b469180f1db52f6228b3, type: 3}
+  mobileStyles: {fileID: 7433441132597879392, guid: 53e1a22598f484a50b07a544e70144fe, type: 3}
+  mobilePanel: {fileID: 11400000, guid: 52f78b1eee38e42ea8ffecc9486dd709, type: 2}
+  phonePipeline: {fileID: 11400000, guid: 6612eabf66dcc4936ae25af2a9081bb8, type: 2}

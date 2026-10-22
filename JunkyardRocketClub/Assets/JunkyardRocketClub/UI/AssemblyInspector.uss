@@ -1,0 +1,32 @@
+.assembly-card { flex-grow: 1; padding: 16px; background-color: rgb(17,55,41); border-radius: 18px; border-width: 2px; border-color: rgb(220,186,109); color: rgb(247,235,199); }
+.row { flex-direction: row; align-items: center; flex-shrink: 0; }
+.heading { flex-grow: 1; font-size: 28px; -unity-font-style: bold; white-space: normal; }
+.state { font-size: 17px; color: rgb(192,206,168); margin-bottom: 10px; white-space: normal; flex-shrink: 0; }
+.content { flex-grow: 1; flex-shrink: 1; min-height: 0; overflow: hidden; }
+.note { font-size: 19px; color: rgb(207,215,181); white-space: normal; margin-top: 8px; margin-bottom: 7px; flex-shrink: 0; }
+.metrics { font-size: 23px; white-space: normal; color: rgb(248,237,202); margin-top: 9px; margin-bottom: 7px; flex-shrink: 0; }
+Button { min-height: 51px; margin: 3px; padding-left: 10px; padding-right: 10px; border-radius: 9px; border-width: 1px; border-color: rgb(159,184,143); background-color: rgb(26,69,50); color: rgb(245,233,197); font-size: 22px; -unity-font-style: bold; flex-grow: 1; }
+Button:hover { background-color: rgb(50,93,60); border-color: rgb(255,207,83); }
+Button.primary { background-color: rgb(249,188,49); color: rgb(27,52,37); border-color: rgb(255,226,144); }
+Button:disabled { color: rgb(154,164,141); background-color: rgb(55,75,58); border-color: rgb(88,106,80); }
+.actions { margin-top: 5px; border-top-width: 1px; border-top-color: rgb(98,124,88); padding-top: 8px; }
+.search { flex-grow: 1; font-size: 21px; height: 48px; min-width: 100px; }
+.search .unity-text-input { color: rgb(247,235,199); background-color: rgb(25,63,46); border-radius: 7px; border-width: 1px; border-color: rgb(134,161,117); }
+.search .unity-base-text-field__input { background-color: rgb(25,63,46); color: rgb(247,235,199); }
+.search Label { color: rgb(226,230,193); font-size: 19px; }
+.library { min-height: 208px; flex-grow: 1; flex-shrink: 1; margin-top: 5px; overflow: hidden; }
+.comparison { font-size: 19px; min-height: 120px; max-height: 120px; flex-shrink: 0; overflow: hidden; }
+.adjust-hint { font-size: 18px; color: rgb(207,215,181); white-space: normal; margin-top: 4px; margin-bottom: 4px; flex-shrink: 0; }
+.readout { font-size: 20px; margin-top: 4px; margin-bottom: 4px; }
+.part-tile { flex-grow: 1; width: 46%; height: 97px; min-height: 97px; padding: 3px; font-size: 19px; }
+.part-tile.chosen { border-color: rgb(255,204,62); border-width: 3px; background-color: rgb(55,84,46); }
+.part-tile Label { font-size: 18px; color: rgb(245,233,197); -unity-text-align: middle-center; }
+.thumbnail { height: 58px; width: 100%; }
+.unity-scroller--vertical { width: 12px; margin-left: 3px; }
+.unity-scroller__low-button, .unity-scroller__high-button { display: none; }
+.unity-scroller .unity-base-slider__tracker { background-color: rgb(45,78,56); }
+.unity-scroller .unity-base-slider__dragger { background-color: rgb(217,180,83); border-radius: 5px; min-height: 26px; }
+.precise { font-size: 19px; color: rgb(205,221,184); margin-top: 3px; }
+.number { width: 32%; font-size: 18px; flex-direction: column; }
+.number .unity-base-field__label { min-width: 15px; font-size: 17px; }
+.number .unity-text-input { color: rgb(247,235,199); background-color: rgb(24,62,45); height: 36px; }

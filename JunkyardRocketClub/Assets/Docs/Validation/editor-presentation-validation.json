@@ -1,0 +1,192 @@
+{
+  "date": "2026-10-11",
+  "scope": "Reference-led lakeside workshop art, PBR finishes, physical controls, spatial UI and complete Editor gameplay; no APK",
+  "compile": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "integration": {
+    "passed": true,
+    "checks": 115,
+    "height": 33.90260314941406,
+    "runtimeErrors": [],
+    "error": ""
+  },
+  "designRegression": {
+    "repeatedFlights": 20,
+    "configurationSweep": 60,
+    "baselineHeight": 25.52,
+    "economyAndSave": "passed",
+    "verificationRevision": "Prior spatial revision; flight parameters unchanged this revision"
+  },
+  "shaderGraphs": {
+    "GlassBottle": {
+      "messages": []
+    },
+    "BottleWater": {
+      "messages": []
+    }
+  },
+  "spatialUI": {
+    "nativeWorldSpaceUIToolkit": true,
+    "visibleShelfModelsPerPage": {
+      "Bottle": 6,
+      "OtherFamilies": 4
+    },
+    "partDefinitionsWithData": 24,
+    "liquidProfiles": 3,
+    "launchSightline": "panel offset from launch axis",
+    "partInspection": "bench anchored",
+    "bottlePaginationWrapVerified": true
+  },
+  "prefabMaterials": {
+    "missingShelfMaterials": 0,
+    "duplicateShelfTables": 0,
+    "missingTerminalAndControlMaterials": 0,
+    "missingPrefabMaterials": 0
+  },
+  "font": {
+    "bakedTMPCharacters": 457,
+    "missingBakeCharacters": ""
+  },
+  "nativeInput": {
+    "verifiedThisRevision": false,
+    "reason": "Public Press and flow APIs exercised. Native OS mouse and Quest controller event delivery were not exercised in this revision."
+  },
+  "screenshots": [
+    "Reference-Workshop-Final.png",
+    "Reference-CRT-Final.png",
+    "Reference-Rocket-Final.png"
+  ],
+  "deviceValidation": "No Quest available. World-space readability, physical reach, controller handoff, haptics and performance still require headset testing.",
+  "saveCompatibility": "Legacy slot-based blueprints retained; free poses, liquid and launch power added. Integration uses an isolated save.",
+  "crt": {
+    "renderTexture": [
+      1240,
+      930
+    ],
+    "isolatedPanelSettings": true,
+    "curvedMesh": true,
+    "shader": "JunkyardRocketClub/CRT Phosphor",
+    "shaderMessages": [],
+    "supportedInEditor": true,
+    "dataProgressRowsOverlap": false,
+    "rollingBarsOrStrobing": false,
+    "phosphorNoise": "static; fine patterns attenuate with distance",
+    "threeColumnsSeparated": true,
+    "fluidReading": "current propulsion amount during flight",
+    "pressureReading": "preset while assembling, actual remaining pressure in flight",
+    "prefabScale": [
+      1.1,
+      1.1,
+      1.1
+    ],
+    "prefabPosition": [
+      1.08,
+      1.608,
+      0.65
+    ]
+  },
+  "controls": {
+    "prefabs": [
+      "PhysicalActionButton",
+      "LaunchActionButton"
+    ],
+    "roundedCap": true,
+    "pressMetres": 0.018,
+    "pressOnInputFrame": true,
+    "cooldownSeconds": 0.3,
+    "fixedEngravedLabel": true,
+    "sharedMaterialMutation": false,
+    "launchHousingPersistsDuringFlight": true,
+    "worldSpacePressMetres": 0.018,
+    "crtPressMetres": 0.006,
+    "scaleIndependentStrokeVerified": true,
+    "primaryScale": 0.75,
+    "utilityScale": 0.55,
+    "utilityPositionsX": [
+      -0.288,
+      0.288
+    ],
+    "primaryHousingSeatedOnBench": true,
+    "rocketGlyph": "rounded body with mesh porthole",
+    "crtKeyScale": 0.36,
+    "crtKeyFinish": "dark enamel"
+  },
+  "projectShaders": [
+    {
+      "name": "Graph/BottleWater",
+      "hasError": false,
+      "messages": []
+    },
+    {
+      "name": "Graph/GlassBottle",
+      "hasError": false,
+      "messages": []
+    },
+    {
+      "name": "Soft Cartoon",
+      "hasError": false,
+      "messages": []
+    },
+    {
+      "name": "CRT Phosphor",
+      "hasError": false,
+      "messages": []
+    },
+    {
+      "name": "Lakeside Water",
+      "hasError": false,
+      "messages": []
+    },
+    {
+      "name": "Club Sky",
+      "hasError": false,
+      "messages": []
+    },
+    {
+      "name": "Workshop Timber",
+      "hasError": false,
+      "messages": []
+    }
+  ],
+  "saveValidation": {
+    "isolatedSave": true,
+    "beforeSha256": "f4f034d7e861175db6c8319d0a10267c0b8dea5b685601dac793c3a83d1a3c79",
+    "afterSha256": "f4f034d7e861175db6c8319d0a10267c0b8dea5b685601dac793c3a83d1a3c79",
+    "unchangedDuringFinal115CheckRun": true
+  },
+  "visualReference": {
+    "pixelIdentical": false,
+    "implemented": [
+      "open timber canopy",
+      "left multi-tier supply rack",
+      "transparent PET rocket and liquid",
+      "cream CRT with amber telemetry",
+      "red pump and round gauge",
+      "three compact enamel controls",
+      "white gloves",
+      "cutting mat, clipboard, tools, mug, paper plan",
+      "lake, evergreen layers and snowy ridges"
+    ],
+    "remainingDifferences": [
+      "reference has richer organic shapes and surface detail",
+      "bottle optical treatment differs",
+      "glove silhouette differs",
+      "environment and proportions are not pixel identical"
+    ],
+    "desktopCamera": {
+      "position": [
+        0,
+        1.7,
+        -1.25
+      ],
+      "pitchDegrees": 14,
+      "verticalFov": 74
+    },
+    "originalTerrainTriangles": 18432,
+    "originalPETTriangles": 4864,
+    "screenshotMethod": "Actual Play Mode camera render. Separate six-piece water blueprint; copied progress reads without saving to player progress."
+  },
+  "revisionNote": "Final 115-check gameplay regression ran after six-bottle pagination, native stencil mesh update, daylight/PBR/PET/terrain changes. Final Play Mode screenshots reviewed separately. CRT keys subsequently reduced to .36 scale and dark enamel; physical stroke remains 6 mm and final screenshots reviewed."
+}

@@ -1,0 +1,7 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="phone-root">
+        <ui:VisualElement name="safe">
+            <ui:Button name="back" text="‹ 回到工作台" class="hud-hit" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

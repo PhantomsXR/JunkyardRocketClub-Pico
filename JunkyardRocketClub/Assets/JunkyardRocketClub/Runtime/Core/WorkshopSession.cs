@@ -1,0 +1,476 @@
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using UnityEngine.XR;
+
+namespace JunkyardRocketClub
+{
+    public sealed partial class WorkshopSession : MonoBehaviour
+    {
+        public SessionPhase phase=SessionPhase.Build;
+        public FeedbackDirector feedback;
+        public WorkshopRig rig;
+        public WorkshopPump pump;
+        [System.NonSerialized] public ClubProgress progress;
+        public WorkshopShop shop;
+        public WorkshopAssemblyInspection inspection;
+        public const int MaxAccessoryCount=12;
+        public TMP_Text statusText,statsText,resultText,pressureText,heightText,waterText,liquidInfoText;
+        public Transform pressureNeedle,launchButton,preview;
+        public LineRenderer flightPlot;
+        public readonly List<WorkshopPart> parts=new List<WorkshopPart>();
+        public WorkshopPart bottle;
+        public float pressure,fill=.30f,bestHeight,lastHeight;
+        public Vector3 LiveVelocity=>flight!=null?flight.velocity:Vector3.zero;
+        public float CountdownRemaining=>countdown;
+        public float LiveHeight=>flight!=null?flight.position.y:0;
+        public string LastFailure {get;private set;}
+        public int LastEarned {get;private set;}
+        public FlightReport CurrentReport {get;private set;}
+        public FlightReport LastReport {get;private set;}
+        public FlightReport PreviousReport {get;private set;}
+        public WorkshopMission Mission=>WorkshopMission.All[progress==null?0:progress.data.activeMission];
+        public bool HasCustomNozzle=>installed.Exists(p=>!p.flightDetached&&p.definition.kind==PartKind.Nozzle);
+        public bool CanContinueMission=>LastReport?.missionSucceeded==true&&!progress.CampaignCompleted;
+        public bool CanChangeMission=>CanEdit&&(!inspection||!inspection.Pending)&&!parts.Exists(p=>p.IsHeld);
+        public int BuildCost
+        {get{int cost=bottle?bottle.definition.buildCost:0;foreach(var p in installed)cost+=p.definition.buildCost;
+          if(reinforced)cost+=tape?tape.buildCost:5;return cost;}}
+        public float PayloadMass
+        {get{float mass=0;foreach(var p in installed)if(!p.flightDetached&&p.definition.kind==PartKind.Weight)mass+=p.definition.mass;return mass;}}
+        // Club weights are reusable loan materials for workshop tasks.
+        public bool IsLoan(RocketPartDefinition definition)=>definition.kind==PartKind.Weight;
+        public void CycleMission(XRNode? hand=null)
+        {Notify("任务按完成顺序推进 · 达成后继续下一项");}
+        void BeginFlightReport()
+        {
+            ShowingComparison=false;
+            CurrentReport=new FlightReport{physicsVersion=FlightReport.CurrentPhysicsVersion,design=CaptureDesign(),designLabel=DesignLabel,flightId=flightId,missionId=Mission.id,missionTitle=Mission.title,
+                liquidId=liquid?liquid.id:"water",buildCost=BuildCost,initialPayload=PayloadMass,retainedPayload=PayloadMass};
+        }
+        public bool LastWasRecord {get;private set;}
+        public string Notice=>Time.time<notifyUntil?notification:null;
+        public RocketLiquidDefinition liquid;
+        public float launchPower=.65f,launchAngle;
+        public Quaternion LaunchRotation=>Quaternion.Euler(0,0,-launchAngle);
+        public bool autoPreparing {get;private set;}
+        public bool reinforced;
+        public RocketPartDefinition tape;
+        public bool IsPaused {get;private set;}
+        public bool IsTransferring {get;private set;}
+        public bool CanEdit=>!Repeating && !IsPaused && !IsTransferring && phase==SessionPhase.Build && pressure<=.01f;
+        public readonly Vector3 buildPosition=new Vector3(0,1.19f,.1f);
+        public readonly Vector3 launchPosition=new Vector3(0,1.1f,5.5f);
+        readonly List<WorkshopPart> installed=new List<WorkshopPart>();
+        public float TelemetryPressure=>phase==SessionPhase.Flying&&flight!=null?flight.RemainingPressure:pressure;
+        public float VisibleWaterFraction=>phase==SessionPhase.Flying&&flight!=null?Mathf.Clamp01(flight.water/Mathf.Max(.01f,Evaluate().capacityLitres)):phase==SessionPhase.Result?0:fill;
+        readonly float[] waterLevels={0,.15f,.3f,.5f,.85f};
+        readonly int[] finOrder={0,4,8,2,6,10};
+        readonly Vector3[] plotPoints=new Vector3[64];
+        RocketFlight flight;
+        float countdown,uiTimer,notifyUntil,previewUntil,recordHeight;
+        int countdownBeat,plotCount;
+        string notification,result;
+        string flightId;
+        bool restoring;
+        
+        Coroutine transfer;
+        RocketPhysics physicsFlight;
+        RocketPartDefinition previewDefinition;
+        GameObject ghost;
+        float nextMist;
+        Vector3 rocketScale;
+        float needleAngle=125,needleVelocity;
+
+        void Start()
+        {
+            progress=new ClubProgress();bestHeight=progress.data.best;fill=progress.data.water;
+            liquid=System.Array.Find(WorkshopAssets.Active.liquids,d=>d.id==progress.data.liquid)??WorkshopAssets.Active.liquids[0];launchPower=progress.data.launchPower;launchAngle=progress.data.launchAngle;
+            feedback.soundVolume=progress.data.muted?0:.7f;if(!rig.desktop&&!rig.touch)rig.SetSeatLift(progress.data.seatLift);
+            RestoreBlueprint();ReloadFlightReports();
+            shop?.Refresh();RefreshUI();
+        }
+        public void Register(WorkshopPart part){part.instanceNumber=parts.Count+1;parts.Add(part);WorkshopLooseLayout.Park(part);}
+        public bool TryInstall(WorkshopPart part,bool desktop=false)
+        {
+            if(!CanEdit || part.IsHeld && desktop)return false;
+            if(part.definition.kind==PartKind.Bottle)
+            {
+                if(!desktop && Vector3.Distance(part.transform.position,buildPosition)>.28f)return false;
+                if(bottle==part){Place(part,transform,buildPosition,Quaternion.identity,false);return true;}BeginDesignEdit();
+                if(bottle && bottle!=part)ClearAssembly();
+                bottle=part;part.attached=true;
+                Place(part,transform,buildPosition,Quaternion.identity,false);
+                part.SnapFeedback();feedback.Play("snap",part.transform.position);Notify("BOTTLE READY • ADD A NOZZLE AND FINS");RefreshUI();SaveBlueprint();return true;
+            }
+            if(!bottle){Notify("PLACE A BOTTLE ON THE BUILD STAND FIRST");return false;}
+            if(part.definition.kind==PartKind.Tape)
+            {
+                if(!desktop && Vector3.Distance(part.transform.position,bottle.transform.position)>.25f)return false;
+                if(reinforced){Notify("SEAM ALREADY REINFORCED");return false;}
+                BeginDesignEdit();reinforced=true;tape=part.definition;
+                WorkshopArt.Shape("Reinforced seam",PrimitiveType.Cylinder,bottle.transform,new Vector3(0,-.08f,0),new Vector3(.152f,.018f,.152f),WorkshopArt.OrangeMat);
+                part.ReturnHome();feedback.Play("snap",bottle.transform.position);Notify("SEAM REINFORCED • A LITTLE STRONGER, A LITTLE HEAVIER");RefreshUI();SaveBlueprint();return true;
+            }
+            var slot=FindSlot(part,desktop,out var localPosition,out var rotation);
+            if(slot<0){Notify(part.definition.kind==PartKind.Fin?"尾翼位置太近或已达 "+MaxAccessoryCount+" 片；可换个高度与角度":"接口已有零件，先拆下再替换");feedback.Play("fail",part.transform.position);return false;}
+            if(!desktop && Vector3.Distance(part.transform.position,bottle.transform.TransformPoint(localPosition))>.16f)return false;
+            BeginDesignEdit();part.attached=true;part.slot=slot;installed.Add(part);
+            Place(part,bottle.transform,localPosition,rotation,true);
+            preview.gameObject.SetActive(false);
+            feedback.Play("snap",part.transform.position);
+            part.SnapFeedback();
+            Notify(ClubText.Part(part.definition)+"已固定 · 可抓取重新摆放");RefreshUI();SaveBlueprint();return true;
+        }
+        void Place(WorkshopPart part,Transform parent,Vector3 position,Quaternion rotation,bool local)
+        {
+            part.workbenchLoose=false;part.pointerParked=false;part.flightDetached=false;part.transform.SetParent(parent,false);
+            if(local)part.transform.localPosition=position;else part.transform.position=position;
+            part.transform.localRotation=rotation;part.body.isKinematic=true;part.body.useGravity=false;part.body.interpolation=RigidbodyInterpolation.None;
+            part.assemblyPosition=part.transform.localPosition;part.assemblyRotation=rotation;part.body.interpolation=RigidbodyInterpolation.None;
+            part.body.position=part.transform.position;part.body.rotation=part.transform.rotation;
+        }
+        int FindSlot(WorkshopPart part,bool desktop,out Vector3 position,out Quaternion rotation)
+        {
+            rotation=Quaternion.identity;position=Vector3.zero;
+            var kind=part.definition.kind;
+            if(kind==PartKind.Nose || kind==PartKind.Nozzle)
+            {
+                foreach(var p in installed)if(p.definition.kind==kind && p!=part)return -1;
+                position=kind==PartKind.Weight?new Vector3(0,.07f,-.073f):Vector3.up*(kind==PartKind.Nose?bottle.definition.height*.5f:-bottle.definition.height*.5f-.03f);
+                return kind==PartKind.Nose?100:kind==PartKind.Nozzle?101:102;
+            }
+            int count=0;foreach(var p in installed)if(p.definition.kind==kind)count++;
+            if(count>=MaxAccessoryCount)return -1;
+            int token=0;while(installed.Exists(p=>p.slot==token))token++;
+            var local=bottle.transform.InverseTransformPoint(part.transform.position);
+            float angle=desktop?finOrder[count%6]*30+(count/6)*30:Mathf.Atan2(local.z,local.x)*Mathf.Rad2Deg;
+            // Continuous circumferential/vertical placement; only the bottle surface is constrained.
+            float height=desktop?-bottle.definition.height*.25f+(count/6)*.08f:Mathf.Clamp(local.y,-bottle.definition.height*.40f,bottle.definition.height*.26f);
+            position=new Vector3(Mathf.Cos(angle*Mathf.Deg2Rad)*.067f,height,Mathf.Sin(angle*Mathf.Deg2Rad)*.067f);
+            foreach(var p in installed)if(p.definition.kind==kind&&Vector3.Distance(p.assemblyPosition,position)<.045f)return -1;
+            rotation=desktop?Quaternion.Euler(0,-angle,0):Quaternion.Inverse(bottle.transform.rotation)*part.transform.rotation;return token;
+        }
+
+        public void Preview(WorkshopPart part)
+        {
+            if(previewDefinition!=part.definition)
+            {
+                preview.localScale=Vector3.one;
+                previewDefinition=part.definition;if(ghost){ghost.SetActive(false);ghost.transform.SetParent(null);Destroy(ghost);}
+                ghost=WorkshopArt.PartVisual(part.definition,preview);
+                foreach(var renderer in ghost.GetComponentsInChildren<Renderer>(true))renderer.sharedMaterial=WorkshopAssets.Get<Material>("Materials/Ghost");
+                preview.GetComponent<Renderer>().enabled=false;preview.localScale=Vector3.one;
+            }
+            if(part.definition.kind==PartKind.Bottle){ShowPreview(buildPosition,Quaternion.identity);return;}
+            if(!bottle)return;
+            if(part.definition.kind==PartKind.Tape){ShowPreview(bottle.transform.position,Quaternion.identity);return;}
+            if(FindSlot(part,false,out var pos,out var rot)>=0 && Vector3.Distance(part.transform.position,bottle.transform.TransformPoint(pos))<.25f)
+                ShowPreview(bottle.transform.TransformPoint(pos),bottle.transform.rotation*rot);
+        }
+        void ShowPreview(Vector3 position,Quaternion rotation)
+        {preview.position=position;preview.rotation=rotation;preview.gameObject.SetActive(true);previewUntil=Time.time+.08f;}
+        public void Detach(WorkshopPart part,bool returnHome=false)
+        {
+            if(!CanEdit||!part.attached)return;BeginDesignEdit();installed.Remove(part);part.attached=false;part.slot=-1;
+            part.transform.SetParent(transform,true);part.body.isKinematic=!part.IsHeld;part.body.useGravity=part.IsHeld;part.body.interpolation=RigidbodyInterpolation.Interpolate;part.body.detectCollisions=true;
+            part.workbenchLoose=!returnHome;if(returnHome)part.ReturnHome();feedback.Play("vent",part.transform.position);RefreshUI();SaveBlueprint();
+        }
+        public RocketSpec Evaluate()
+        {
+            var spec=new RocketSpec{dryMass=bottle?bottle.definition.mass:0,capacityLitres=bottle?bottle.definition.capacity:.5f,
+                hasNozzle=bottle!=null,nozzleArea=.000045f,fill=fill,pressure=pressure,liquidDensity=liquid?liquid.density:1,flowEfficiency=liquid?liquid.flowEfficiency:1,drag=bottle?bottle.definition.drag:.5f,strength=bottle?bottle.definition.strength:80};
+            Vector2 symmetry=Vector2.zero;float area=0,balance=0,noseDrag=1;
+            foreach(var p in installed)
+            {
+                if(p.flightDetached)continue;
+                spec.dryMass+=p.definition.mass;
+                if(p.definition.kind==PartKind.Nozzle){spec.hasNozzle=true;spec.nozzleArea=p.definition.nozzleArea;}
+                if(p.definition.kind==PartKind.Fin)
+                {
+                    spec.finCount++;float effective=p.definition.finArea*Mathf.Lerp(.45f,1.25f,Mathf.InverseLerp(bottle.definition.height*.26f,-bottle.definition.height*.4f,p.assemblyPosition.y))*Mathf.Cos(Mathf.DeltaAngle(0,p.assemblyRotation.eulerAngles.z)*Mathf.Deg2Rad);area+=effective;
+                    spec.finStrength=spec.finStrength>0?Mathf.Min(spec.finStrength,p.definition.strength):p.definition.strength;
+                    var radial=new Vector2(p.assemblyPosition.x,p.assemblyPosition.z).normalized;
+                    symmetry+=radial*effective;
+                    spec.drag+=Mathf.Abs(Mathf.DeltaAngle(0,p.assemblyRotation.eulerAngles.z))*.005f;
+                    spec.drag+=p.definition.drag;
+                }
+                if(p.definition.kind==PartKind.Nose)noseDrag=p.definition.drag;
+                if(p.definition.kind==PartKind.Weight)balance+=p.definition.finArea*Mathf.InverseLerp(-bottle.definition.height*.4f,bottle.definition.height*.26f,p.assemblyPosition.y);
+            }
+            var symmetryScore=area>.0001f?1f-Mathf.Clamp01(symmetry.magnitude/area):0;
+            spec.drag*=noseDrag;
+            spec.stability=Mathf.Clamp01(Mathf.Clamp01(area*24f)*symmetryScore+balance);
+            if(reinforced){spec.dryMass+=tape?tape.mass:.012f;spec.strength+=tape?tape.strength:12f;}
+            return spec;
+        }
+        public void CycleWater(XRNode? hand=null)
+        {
+            if(IsPaused || phase==SessionPhase.Flying || phase==SessionPhase.Countdown || phase==SessionPhase.Result)return;
+            if(pressure>.01f){Notify("VENT FIRST TO CHANGE WATER");return;}
+            int current=0;for(int i=0;i<waterLevels.Length;i++)if(Mathf.Abs(fill-waterLevels[i])<.01f)current=i;
+            BeginDesignEdit();fill=waterLevels[(current+1)%waterLevels.Length];feedback.Play("tap",buildPosition,hand);RefreshUI();SaveBlueprint();
+        }
+        public void SelectLiquid(RocketLiquidDefinition value,XRNode? hand=null)
+        {
+            if(!CanEdit)return;BeginDesignEdit();liquid=value;RefreshUI();SaveBlueprint();feedback.Play("tap",buildPosition,hand);
+            Notify(value.title+" · "+value.description);
+        }
+        public void Pour(RocketLiquidDefinition value,float amount,XRNode? hand=null)
+        {
+            if(!CanEdit||!bottle)return;
+            if(liquid!=value){liquid=value;fill=0;}
+            fill=Mathf.Min(.85f,fill+amount);RefreshUI();
+        }
+        public void CyclePower(XRNode? hand=null)
+        {if(!CanEdit)return;BeginDesignEdit();launchPower=launchPower<.6f?.65f:launchPower<.75f?.8f:.5f;SaveBlueprint();RefreshUI();feedback.Play("tap",buildPosition,hand);}
+        public void QuickLaunch(XRNode? hand=null)
+        {
+            if(!CanEdit)return;Mount(hand);if(phase==SessionPhase.Mounted){CurrentReport.automaticPressure=true;autoPreparing=true;StartCoroutine(PrepareAndLaunch(hand));}
+        }
+        System.Collections.IEnumerator PrepareAndLaunch(XRNode? hand)
+        {
+            while(IsTransferring)yield return null;
+            if(phase!=SessionPhase.Mounted){autoPreparing=false;yield break;}
+            // Pad supplies compressed air. Carbonation is a bounded, deliberately cartoon game modifier.
+            float target=Mathf.Min(Evaluate().strength*.85f,Evaluate().strength*launchPower+(liquid?liquid.carbonation:0));
+            float elapsed=0;while(elapsed<.45f&&phase==SessionPhase.Mounted)
+            {elapsed+=Time.deltaTime;pressure=Mathf.Lerp(0,target,Mathf.Clamp01(elapsed/.45f));yield return null;}
+            autoPreparing=false;if(phase==SessionPhase.Mounted)Launch(hand);
+        }
+        public void Mount(XRNode? hand=null)
+        {
+            if(IsPaused || IsTransferring || phase!=SessionPhase.Build)return;
+            if(inspection&&!inspection.PrepareLaunch())return;
+            if(!bottle){Notify("放入瓶体即可试射；其他配件均可选装。");feedback.Play("fail",buildPosition,hand);return;}
+            foreach(var part in parts)if(part.attached&&part.IsHeld){Notify("RELEASE ALL PARTS BEFORE LOADING THE PAD");return;}
+            phase=SessionPhase.Mounted;
+            flightId=System.Guid.NewGuid().ToString("N");BeginFlightReport();SaveBlueprint();
+            MoveRocket(launchPosition);
+            foreach(var part in parts)if(part.attached)part.Lock(true);
+            preview.gameObject.SetActive(false);Notify("火箭已上架 · 自动供气或手动微调");feedback.Play("snap",launchPosition,hand);RefreshUI();
+        }
+        public bool AddPump(XRNode? hand=null)
+        {
+            if(IsPaused || IsTransferring || (phase!=SessionPhase.Mounted && phase!=SessionPhase.Pumping))return false;
+            phase=SessionPhase.Pumping;
+            // Later targets unlock a stronger workshop pump, keeping normal preparation under 16 strokes.
+            pressure+=4.4f*(progress!=null&&progress.data.goals>=4?1.5f:1f)/Mathf.Max(.3f,1f-fill);
+            var spec=Evaluate();
+            feedback.Play("pump",pump?pump.transform.position:buildPosition,hand, .85f+Mathf.Clamp01(pressure/spec.strength)*.5f);
+            pump?.Pulse();
+            if(pressure>spec.strength*1.23f)
+            {
+                foreach(var p in parts)if(p.attached)p.PlayBurst();
+                for(int i=0;i<7;i++){float angle=i*Mathf.PI*2/7;var chunk=WorkshopArt.Shape("Bottle burst fragment",PrimitiveType.Cube,transform,launchPosition,new Vector3(.04f,.06f,.025f),WorkshopArt.Material(bottle.definition.color));chunk.AddComponent<BoxCollider>();var rb=chunk.AddComponent<Rigidbody>();rb.linearVelocity=new Vector3(Mathf.Cos(angle),.8f,Mathf.Sin(angle))*2;rb.angularVelocity=Vector3.one*4;Destroy(chunk,2);}
+                Finish(0,"BOTTLE BURST","Lower pressure or use the sturdier bottle.");feedback.Play("fail",launchPosition,hand);
+            }
+            else if(pressure>spec.strength)Notify("DANGER • VENT OR LAUNCH NOW");
+            else if(pressure>spec.strength*.75f)Notify("RISKY • WATCH THE SEAMS");
+            RefreshUI();return true;
+        }
+        public void Vent(XRNode? hand=null)
+        {
+            if(IsPaused || phase==SessionPhase.Flying || phase==SessionPhase.Result)return;
+            autoPreparing=false;
+            pressure=0;phase=SessionPhase.Build;countdown=0;pump?.CancelStroke();
+            foreach(var p in parts)if(p.attached)p.Lock(false);
+            if(bottle)MoveRocket(buildPosition);
+            feedback.Play("vent",buildPosition,hand);Notify("PRESSURE RELEASED • SAFE TO EDIT");RefreshUI();
+        }
+        public void Launch(XRNode? hand=null)
+        {
+            if(IsPaused||IsTransferring)return;
+            if(phase==SessionPhase.Countdown){Vent(hand);return;}
+            if((phase!=SessionPhase.Mounted && phase!=SessionPhase.Pumping) || pressure<12f)
+            {Notify("LOAD THE PAD AND PUMP FIRST");return;}
+            if(bottle.IsHeld){Notify("RELEASE THE ROCKET FIRST");return;}
+            phase=SessionPhase.Countdown;countdown=3f;countdownBeat=4;result=null;recordHeight=bestHeight;RefreshUI();
+        }
+        void Liftoff()
+        {
+            phase=SessionPhase.Flying;var snapshot=Evaluate();flight=new RocketFlight(snapshot);plotCount=0;rocketScale=bottle.transform.localScale;
+            CurrentReport.launchSpec=snapshot;CurrentReport.launchMass=flight.CurrentMass;
+            if(flight.finished){Finish(0,flight.failure,null);return;}
+            physicsFlight=bottle.GetComponent<RocketPhysics>();if(!physicsFlight)physicsFlight=bottle.gameObject.AddComponent<RocketPhysics>();
+            physicsFlight.Launch(this,flight,snapshot);
+            // Spray follows actual liquid propulsion, not the rocket's whole trajectory.
+            feedback.ClearWaterJet();nextMist=Time.time;
+            feedback.Play("launch",launchPosition,XRNode.RightHand);
+            if(flight.finished)Finish(0,flight.failure,"Check the nozzle and pressure.");
+        }
+        void Update()
+        {
+            if(IsPaused)return;
+            if(preview && Time.time>previewUntil)preview.gameObject.SetActive(false);
+            if(phase==SessionPhase.Build && bottle && !bottle.IsHeld)
+            {if(!IsTransferring){bottle.body.position=buildPosition+(inspection?inspection.RootOffset:Vector3.zero);bottle.body.rotation=Quaternion.identity;}}
+            if(phase==SessionPhase.Countdown)
+            {
+                countdown-=Time.deltaTime;int beat=Mathf.CeilToInt(countdown);
+                if(beat!=countdownBeat && beat>0){countdownBeat=beat;feedback.Play("count",launchPosition,null,.8f+(3-beat)*.12f);feedback.Halo(launchPosition-Vector3.up*.2f,WorkshopArt.Orange,.25f);}
+                if(countdown<=0)Liftoff();
+            }
+            if(phase==SessionPhase.Flying && flight!=null)
+            {
+                physicsFlight.Snapshot();
+                if(flight.HasThrust&&flight.water>.0001f&&Time.time>=nextMist)
+                {
+                    nextMist=Time.time+.025f;
+                    feedback.WaterJet(bottle.transform.position-bottle.transform.up*(bottle.definition.height*.5f+.045f),
+                        -bottle.transform.up,LiveVelocity,liquid?liquid.color:new Color(.38f,.91f,1),
+                        Mathf.Clamp(Mathf.Sqrt(2*Mathf.Max(0,flight.RemainingPressure)),3,24));
+                }
+                if(flight.finished)
+                {
+                    Finish(flight.peak,flight.failure,null);
+                }
+            }
+            if(pressureNeedle)
+            {
+                float target=Mathf.Lerp(125,-125,Mathf.Clamp01(pressure/Mathf.Max(1,Evaluate().strength*1.23f)));
+                needleAngle=Mathf.SmoothDampAngle(needleAngle,target,ref needleVelocity,.055f);pressureNeedle.localRotation=Quaternion.Euler(0,0,needleAngle);
+            }
+            uiTimer+=Time.deltaTime;if(uiTimer>.1f){uiTimer=0;RefreshUI();UpdatePlot();}
+        }
+        void UpdatePlot()
+        {
+            if(phase!=SessionPhase.Flying || flightPlot==null)return;
+            int index=Mathf.Min(63,Mathf.FloorToInt(flight.elapsed*5));
+            plotPoints[index]=new Vector3(index/63f*.75f,Mathf.Clamp01(flight.position.y/Mathf.Max(20,flight.peak*1.1f))*.32f,0);
+            if(index>=plotCount){plotCount=index+1;flightPlot.positionCount=plotCount;}
+            for(int i=0;i<plotCount;i++)flightPlot.SetPosition(i,plotPoints[i]);
+        }
+        void Finish(float height,string failure,string advice)
+        {
+            if(phase==SessionPhase.Result)return;
+            lastHeight=Mathf.Max(0,height);pressure=0;phase=SessionPhase.Result;
+
+            bool record=lastHeight>bestHeight+.05f;
+            int earned=progress.Settle(flightId,lastHeight,failure=="BOTTLE BURST");bestHeight=progress.data.best;
+            LastFailure=failure;LastEarned=earned;LastWasRecord=record;
+            CurrentReport??=new FlightReport{flightId=flightId,missionId=Mission.id,missionTitle=Mission.title,buildCost=BuildCost};
+            CurrentReport.peak=lastHeight;CurrentReport.failure=failure;CurrentReport.retainedPayload=PayloadMass;
+            CurrentReport.completed=true;CurrentReport.completedUtc=System.DateTime.UtcNow.ToString("o");
+            CurrentReport.missionSucceeded=Mission.Succeeded(CurrentReport);
+            earned+=progress.RewardMission(flightId,CurrentReport.missionId,CurrentReport.missionSucceeded);LastEarned=earned;
+            if(LastReport!=null&&LastReport.HasFlight&&LastReport.landed)PreviousReport=LastReport;LastReport=CurrentReport;
+            FlightReportArchive.Append(progress.SavePath,LastReport);
+            PreserveExhibit(LastReport);RefreshRepeatSummary(FlightReportArchive.Read(progress.SavePath).flights);
+            result=Mission.ResultText(LastReport)+"\n"+lastHeight.ToString("F1")+" m  +"+earned+" 金币\n"+
+                LastReport.ObservationText+"\n"+LastReport.Advice(Mission);
+            shop?.Refresh();
+            // Let the actual contact read before the club acknowledges the result.
+            StartCoroutine(ResultAcknowledgement(CurrentReport,CurrentReport.missionSucceeded||record?"record":failure!=null?"fail":"tap"));
+            RefreshUI();
+        }
+        System.Collections.IEnumerator ResultAcknowledgement(FlightReport completed,string key)
+        {yield return new WaitForSeconds(.55f);if(phase==SessionPhase.Result&&CurrentReport==completed)feedback.Play(key,buildPosition+Vector3.up*.5f);}
+        public void Retry(XRNode? hand=null,bool advanceMission=true)
+        {
+            if(IsPaused || phase!=SessionPhase.Result)return;
+            feedback.ClearWaterJet();
+            feedback.Flight?.ResetEffects();
+            if(advanceMission&&LastReport?.missionSucceeded==true)progress.AdvanceCampaign();
+            phase=SessionPhase.Build;pressure=0;flight=null;result=null;ShowingComparison=false;
+            if(physicsFlight)physicsFlight.Stop();
+            foreach(var part in installed)if(part.flightDetached)
+            {part.body.linearVelocity=Vector3.zero;part.body.angularVelocity=Vector3.zero;
+             part.body.collisionDetectionMode=CollisionDetectionMode.ContinuousSpeculative;
+             Place(part,bottle.transform,part.assemblyPosition,part.assemblyRotation,true);}
+            CurrentReport=null;MoveRocket(buildPosition);
+            if(rocketScale!=Vector3.zero)bottle.transform.localScale=rocketScale;
+            foreach(var part in parts)if(part.attached){part.body.detectCollisions=true;part.ResetPresentation();}
+            pump?.CancelStroke();feedback.Play("snap",buildPosition,hand);Notify("YOUR DESIGN IS BACK • CHANGE ONE THING AND TRY AGAIN");RefreshUI();
+        }
+        void MoveRocket(Vector3 destination)
+        {
+            if(transfer!=null)StopCoroutine(transfer);
+            if(physicsFlight)physicsFlight.Stop();
+            IsTransferring=true;transfer=StartCoroutine(Transfer(destination));
+        }
+        System.Collections.IEnumerator Transfer(Vector3 destination)
+        {
+            var from=bottle.body.position;var rotation=bottle.body.rotation;var destinationRotation=destination==launchPosition?LaunchRotation:Quaternion.identity;
+            bottle.body.isKinematic=true;bottle.body.useGravity=false;
+            float elapsed=0;const float duration=.65f;
+            while(elapsed<duration)
+            {
+                elapsed+=Time.fixedDeltaTime;float t=Mathf.Clamp01(elapsed/duration);float ease=t*t*(3-2*t);
+                bottle.body.MovePosition(Vector3.Lerp(from,destination,ease)+Vector3.up*Mathf.Sin(t*Mathf.PI)*.22f);
+                bottle.body.MoveRotation(Quaternion.Slerp(rotation,destinationRotation,ease));
+                yield return new WaitForFixedUpdate();
+            }
+            bottle.body.position=destination;bottle.body.rotation=destinationRotation;
+            bottle.transform.SetPositionAndRotation(destination,destinationRotation);
+            foreach(var part in parts)if(part.attached)part.SyncAssemblyPose();
+            IsTransferring=false;transfer=null;RefreshUI();
+        }
+        public void ClearAssembly()
+        {
+            inspection?.Close(true,false);
+            feedback.ClearWaterJet();
+            feedback.Flight?.ResetEffects();
+            if(transfer!=null){StopCoroutine(transfer);transfer=null;IsTransferring=false;}
+            if(physicsFlight)physicsFlight.Stop();
+            foreach(var p in installed){p.attached=false;p.ReturnHome();}installed.Clear();
+            if(bottle){var seam=bottle.transform.Find("Reinforced seam");if(seam)Destroy(seam.gameObject);var window=bottle.transform.Find("Water window");if(window)Destroy(window.gameObject);bottle.attached=false;bottle.ReturnHome();}
+            bottle=null;reinforced=false;tape=null;
+        }
+        public void Recall(XRNode? hand=null)
+        {if(!CanEdit)return;foreach(var p in parts)if(!p.attached)p.ReturnHome();Notify("LOOSE PARTS RETURNED TO THE RACK");}
+        public void Notify(string message){notification=message;notifyUntil=Time.time+3f;}
+        public void SaveBlueprint()
+        {
+            if(progress==null||restoring||EditingAssemblyPose)return;
+            var bp=progress.data.blueprint;bp.Clear();
+            if(bottle)bp.Add(new BlueprintPart{id=bottle.definition.id,slot=-1});
+            foreach(var p in installed)bp.Add(new BlueprintPart{id=p.definition.id,slot=p.slot,freePose=true,position=p.assemblyPosition,rotation=p.assemblyRotation});
+            progress.data.liquid=liquid?liquid.id:"water";progress.data.launchPower=launchPower;progress.data.water=fill;progress.data.launchAngle=launchAngle;progress.data.tape=tape?tape.id:null;progress.Save();
+        }
+        void RestoreBlueprint()
+        {
+            restoring=true;
+            foreach(var item in progress.data.blueprint)
+            {
+                var def=System.Array.Find(shop.catalog,d=>d.id==item.id);if(!def||(!progress.Owns(def)&&!IsLoan(def)))continue;
+                WorkshopPart part=parts.Find(p=>p.definition==def&&!p.attached);
+                if(!part){part=WorkshopPart.Spawn(def,this,new Vector3(-1.8f,1.2f,0));}
+                if((def.kind==PartKind.Fin||def.kind==PartKind.Weight)&&bottle)
+                {
+                    if(item.slot<0||item.slot>100||installed.Exists(p=>p.slot==item.slot)||installed.FindAll(p=>p.definition.kind==def.kind).Count>=MaxAccessoryCount)continue;
+                    part.attached=true;part.slot=item.slot;installed.Add(part);float angle=item.slot*30;
+                    Place(part,bottle.transform,item.freePose?item.position:Quaternion.Euler(0,angle,0)*new Vector3(.067f,-bottle.definition.height*.25f,0),item.freePose?item.rotation:Quaternion.Euler(0,angle,0),true);
+                }
+                else TryInstall(part,true);
+            }
+            var tapeDef=System.Array.Find(shop.catalog,d=>d.id==progress.data.tape);
+            if(tapeDef&&progress.Owns(tapeDef)&&bottle)
+            {var roll=parts.Find(p=>p.definition==tapeDef);if(!roll){roll=WorkshopPart.Spawn(tapeDef,this,new Vector3(-1.8f,1.2f,0));}TryInstall(roll,true);}
+            restoring=false;notification=null;notifyUntil=0;
+        }
+        public void SeatHeight(XRNode? hand=null)
+        {if(progress==null)return;float lift=progress.data.seatLift+.25f;if(lift>.5f)lift=0;progress.data.seatLift=lift;rig.SetSeatLift(lift);progress.Save();Notify("SEATED HEIGHT OFFSET: "+lift.ToString("F2")+" m");}
+        public void ToggleSound(XRNode? hand=null)
+        {progress.data.muted=!progress.data.muted;liquid=System.Array.Find(WorkshopAssets.Active.liquids,d=>d.id==progress.data.liquid)??WorkshopAssets.Active.liquids[0];launchPower=progress.data.launchPower;launchAngle=progress.data.launchAngle;
+            feedback.soundVolume=progress.data.muted?0:.7f;progress.Save();Notify(progress.data.muted?"SOUND OFF":"SOUND ON");}
+        public void RefreshUI()
+        {
+            var spec=Evaluate();
+            if(statusText)statusText.text=phase==SessionPhase.Countdown?"LAUNCH IN "+Mathf.CeilToInt(countdown)+" • PRESS TO CANCEL":Time.time<notifyUntil?notification:
+                phase==SessionPhase.Build?(!bottle?"PICK A BOTTLE • PLACE IT ON THE TEAL STAND":"瓶体已就绪 · 所有配件可选 · 按发射试射"):
+                phase==SessionPhase.Mounted||phase==SessionPhase.Pumping?(pressure>=spec.strength*.6f?"READY TO LAUNCH • WATCH PRESSURE • VENT TO EDIT":"PULL PUMP UP, PUSH ALL THE WAY DOWN"):phase==SessionPhase.Flying?"WATCH IT FLY! • YOUR DESIGN DOES THE WORK":"CHANGE ONE THING • TRY AGAIN";
+            if(statsText)statsText.text="BUILD CHECK\n"+((spec.dryMass+spec.capacityLitres*fill)*1000).ToString("F0")+" g    "+spec.finCount+" FINS\n"+(spec.stability>.65f?"STABLE":spec.stability>.3f?"WOBBLY":"NEEDS BALANCE")+"\n"+(HasCustomNozzle?"自选喷嘴":"原瓶口 · 可试射")+"\nBEST "+bestHeight.ToString("F1")+" m";
+            if(liquidInfoText&&liquid)liquidInfoText.text=(rig.touch?"液体补给 · 点罐查看\n":"液体补给 · 拿起倾倒\n")+liquid.title+" · "+liquid.description+"\n"+(rig.touch?"查看参数后选用并注入 30%":rig.desktop?"点击罐子装入 30%":"倾斜罐子，靠近瓶体上沿");
+            if(waterText)waterText.text=(liquid?liquid.title:"清水")+" "+Mathf.RoundToInt(fill*100)+"%";
+            if(pressureText){pressureText.text=pressure.ToString("F0")+" 格";pressureText.color=pressure>spec.strength?new Color(.95f,.25f,.12f):pressure>spec.strength*.75f?new Color(.73f,.37f,.12f):WorkshopArt.Ink;}
+            int goal=progress==null?0:progress.data.goals;
+            if(resultText)resultText.text=result??(goal>=8?"CLUB CHAMPION!\nExperiment for a new record.":"TARGET "+(goal+1)+" / 8: "+ClubProgress.Targets[Mathf.Clamp(goal,0,7)]+" m\nReach it to unlock new parts.")+"\nCOINS: "+(progress==null?0:progress.data.coins);
+            if(heightText)heightText.text=(flight!=null?flight.peak:lastHeight).ToString("F1")+" m\n"+(phase==SessionPhase.Flying?"LIVE ALTITUDE":"LAST FLIGHT");
+        }
+        bool osPaused,focusLost;
+        void OnApplicationPause(bool paused){osPaused=paused;UpdatePause();}
+        void OnApplicationFocus(bool focused){focusLost=!focused;UpdatePause();}
+        void UpdatePause(){IsPaused=!Application.isEditor && (osPaused||focusLost);pump?.CancelStroke();}
+    }
+}

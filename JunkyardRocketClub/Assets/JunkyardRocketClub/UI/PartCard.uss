@@ -1,0 +1,63 @@
+.card { -unity-font-definition: url('../Art/Fonts/ClubUIChinese.asset'); flex-grow: 1; background-color: rgb(235,222,182); border-radius: 12px; padding: 16px 20px; color: rgb(32,52,51); border-top-width: 5px; border-top-color: rgb(59,112,90); }
+.kind { font-size: 18px; color: rgb(67,113,94); }
+.name { font-size: 32px; -unity-font-style: bold; margin-bottom: 9px; }
+.data { font-size: 24px; white-space: normal; color: rgb(41,62,58); }
+.hint { font-size: 21px; white-space: normal; color: rgb(80,105,91); flex-grow: 1; margin-top: 9px; }
+.take { min-height: 51px; background-color: rgb(43,88,77); color: rgb(250,227,161); border-width: 0; border-radius: 7px; font-size: 26px; -unity-font-style: bold; }
+.take:hover { background-color: rgb(67,118,95); }
+.take:disabled { background-color: rgb(54,78,77); color: rgb(171,193,183); }
+
+.card.inspection { background-color: rgb(20,43,48); color: rgb(246,227,184); border-top-color: rgb(221,171,87); }
+.inspection .kind { color: rgb(124,187,168); }
+.inspection .data { color: rgb(239,224,190); }
+.inspection .hint { color: rgb(166,204,183); }
+
+.card.ticket { padding: 9px 13px; border-radius: 4px; border-top-width: 3px; }
+.ticket .kind { display: none; }
+.ticket .name { font-size: 27px; margin-bottom: 3px; height: 34px; }
+.ticket .data { font-size: 18px; height: 28px; }
+.ticket .hint { font-size: 17px; height: 27px; flex-grow: 0; margin-top: 0; }
+.ticket .take { min-height: 31px; height: 31px; font-size: 20px; margin-top: 4px; }
+
+.close { display: none; position: absolute; right: 10px; top: 7px; width: 34px; height: 34px; font-size: 28px; background-color: rgba(0,0,0,0); border-width: 0; color: rgb(236,220,185); }
+.inspection .close { display: flex; }
+.inspection .kind { font-size: 16px; height: 24px; }
+.inspection .name { font-size: 28px; height: 39px; margin-bottom: 4px; }
+.inspection .data { font-size: 20px; height: 83px; }
+.inspection .hint { font-size: 18px; margin-top: 9px; white-space: normal; }
+.comparison { display: none; }
+.inspection .comparison { display: flex; height: 84px; margin-top: 5px; }
+.compare-row { height: 27px; flex-direction: row; align-items: center; }
+.compare-label { width: 111px; font-size: 18px; color: rgb(193,215,202); }
+.compare-track { width: 242px; height: 10px; background-color: rgb(54,79,81); border-radius: 4px; }
+.compare-value { height: 10px; background-color: rgb(71,178,211); border-radius: 4px; }
+
+.price { display: none; }
+.inspection .price { display: flex; height: 25px; font-size: 19px; color: rgb(243,191,77); margin-top: 4px; -unity-text-align: middle-center; }
+.inspection .name { -unity-font-style: normal; }
+
+/* Rack tickets carry identification only; detailed data follows the inspected object. */
+.card.ticket { background-color: rgb(237,229,207); border-top-width: 0; padding: 8px 10px; }
+.ticket .name { font-size: 28px; -unity-text-align: middle-center; height: 37px; }
+.ticket .data { display: none; }
+.ticket .hint { font-size: 19px; height: 35px; -unity-text-align: middle-center; white-space: normal; }
+.ticket .take { display: none; }
+.pin { display: none; position: absolute; right: 49px; top: 7px; width: 96px; height: 28px; font-size: 15px; color: rgb(227,219,177); background-color: rgb(38,74,69); border-width: 0; }
+.inspection .pin { display: flex; }
+.inspection .kind { padding-right: 130px; }
+.inspection .hint { flex-grow: 1; font-size: 16px; }
+.inspection .take { min-height: 32px; height: 32px; font-size: 19px; margin-top: 5px; }
+.inspection .comparison { display: none; }
+.inspection .data { height: 79px; }
+.inspection .name { margin-bottom: 5px; }
+
+/* A contextual paper docket, attached to a real supply object. No phone side panel. */
+.card.material-docket { background-color: rgb(237,226,194); color: rgb(36,56,47); border-radius: 3px; border-top-width: 6px; border-top-color: rgb(182,119,49); padding: 17px 22px; }
+.material-docket .kind { color: rgb(103,116,83); padding-right: 38px; height: 25px; }
+.material-docket .name { color: rgb(37,62,52); height: 41px; font-size: 30px; }
+.material-docket .data { color: rgb(43,64,52); height: 88px; font-size: 22px; }
+.material-docket .hint { color: rgb(83,98,74); font-size: 19px; margin-top: 7px; }
+.material-docket .price { color: rgb(130,84,30); font-size: 21px; height: 30px; margin-top: 8px; }
+.material-docket .take { background-color: rgb(37,83,65); color: rgb(249,236,201); height: 48px; min-height: 48px; font-size: 23px; margin-top: 10px; border-radius: 3px; }
+.material-docket .close { color: rgb(86,95,72); width: 60px; height: 60px; top: 1px; right: 1px; }
+.material-docket .take:disabled { background-color: rgb(172,179,151); color: rgb(86,99,79); }

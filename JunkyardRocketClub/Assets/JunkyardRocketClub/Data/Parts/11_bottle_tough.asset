@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5bc4a6f42b6c459ca0bac28933d4e5c, type: 3}
+  m_Name: 11_bottle_tough
+  m_EditorClassIdentifier: Assembly-CSharp::JunkyardRocketClub.RocketPartDefinition
+  id: 11_bottle_tough
+  title: TOUGH BOTTLE
+  kind: 0
+  model: BottleLarge
+  visualPrefab: {fileID: 1615131803107371862, guid: 353405cd98f124b63bbe2d9a5dd21d4e, type: 3}
+  previewImage: {fileID: 2800000, guid: 8ea7172d1ae324adf8d06786531498f3, type: 3}
+  color: {r: 0.12, g: 0.57, b: 0.52, a: 1}
+  mass: 0.11
+  capacity: 0.9
+  drag: 0.72
+  strength: 148
+  finArea: 0.009
+  nozzleArea: 0.00007
+  height: 0.39
+  price: 95
+  buildCost: 45
+  unlockGoal: 3
+  starter: 0
+  visualScale: {x: 1, y: 1, z: 1}

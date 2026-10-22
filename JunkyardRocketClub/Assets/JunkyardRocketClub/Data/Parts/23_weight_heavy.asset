@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5bc4a6f42b6c459ca0bac28933d4e5c, type: 3}
+  m_Name: 23_weight_heavy
+  m_EditorClassIdentifier: Assembly-CSharp::JunkyardRocketClub.RocketPartDefinition
+  id: 23_weight_heavy
+  title: HEAVY BALANCE
+  kind: 5
+  model: Weight
+  visualPrefab: {fileID: 3952027762017662218, guid: b11a4ad74c37e471d959bf4dd4918736, type: 3}
+  previewImage: {fileID: 2800000, guid: 2a89b2e2d7a8b40658859261514c7591, type: 3}
+  color: {r: 0.49, g: 0.32, b: 0.66, a: 1}
+  mass: 0.035
+  capacity: 0
+  drag: 1
+  strength: 100
+  finArea: 0.22
+  nozzleArea: 0.00007
+  height: 0.36
+  price: 65
+  buildCost: 12
+  unlockGoal: 2
+  starter: 0
+  visualScale: {x: 1.25, y: 1.25, z: 1.25}

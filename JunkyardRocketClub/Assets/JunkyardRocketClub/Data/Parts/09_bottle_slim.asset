@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5bc4a6f42b6c459ca0bac28933d4e5c, type: 3}
+  m_Name: 09_bottle_slim
+  m_EditorClassIdentifier: Assembly-CSharp::JunkyardRocketClub.RocketPartDefinition
+  id: 09_bottle_slim
+  title: SLIM BOTTLE
+  kind: 0
+  model: BottleSmall
+  visualPrefab: {fileID: 3220130928190228544, guid: 0134fe93a59a24392a36a42cad3e15a3, type: 3}
+  previewImage: {fileID: 2800000, guid: 9a85cf0d8f9d64c5e915e41266db65ef, type: 3}
+  color: {r: 0.49, g: 0.32, b: 0.66, a: 1}
+  mass: 0.037
+  capacity: 0.4
+  drag: 0.31
+  strength: 68
+  finArea: 0.009
+  nozzleArea: 0.00007
+  height: 0.32
+  price: 45
+  buildCost: 25
+  unlockGoal: 1
+  starter: 0
+  visualScale: {x: 0.84, y: 1, z: 0.84}

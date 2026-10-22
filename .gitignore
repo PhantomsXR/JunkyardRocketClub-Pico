@@ -1,0 +1,26 @@
+# Generated Unity directories (the project is in the nested JunkyardRocketClub folder).
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Bb]uild/
+[Bb]uilds/
+.DS_Store
+*.csproj
+*.sln
+*.slnx
+*.pidb
+*.booproj
+*.user
+
+# Local diagnostics, credentials and signing material.
+mono_crash.*
+sysinfo.txt
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+*.p12
+*.pfx

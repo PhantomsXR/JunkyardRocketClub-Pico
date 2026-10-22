@@ -1,0 +1,5 @@
+#phone-root { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+#safe { position: absolute; }
+#back { position: absolute; left: 0; top: 0; height: 46px; min-width: 142px; margin: 0; padding: 0 15px; border-width: 1px; border-color: rgba(244,234,207,0.45); border-radius: 23px; background-color: rgba(25,48,44,0.88); color: rgb(246,234,207); font-size: 21px; }
+#back:hover { background-color: rgb(48,80,67); }
+#back:active { background-color: rgb(71,99,74); }

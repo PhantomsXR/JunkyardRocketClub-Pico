@@ -1,0 +1,21 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+ <Style src="WorkshopDashboard.uss" />
+ <ui:VisualElement name="dashboard" class="dashboard">
+  <ui:Label name="heading" text="发射任务" class="heading" />
+  <ui:VisualElement class="steps"><ui:Label name="step0" /><ui:Label name="step1" /><ui:Label name="step2" /><ui:Label name="step3" /></ui:VisualElement>
+  <ui:Label name="goal-caption" text="目标最高点" class="goal-caption" /><ui:Label name="goal" text="10 m" class="goal" />
+  <ui:Label name="readout" text="等待瓶体与喷嘴" class="readout" />
+  <ui:Label name="report-detail" class="report-detail" />
+  <ui:Label name="comparison-legend" class="comparison-legend" />
+  <ui:VisualElement name="comparison-plot" class="comparison-plot" />
+  <ui:Label name="comparison-axis" class="comparison-axis" />
+  <ui:VisualElement class="rail"><ui:VisualElement name="progress" class="progress" /></ui:VisualElement>
+  <ui:Label name="summary" text="最佳纪录 0.0 m" class="summary" />
+  <ui:Label name="wallet" text="金币 0" class="wallet" />
+  <ui:VisualElement name="schematic" class="schematic" />
+  <ui:VisualElement class="stats"><ui:Label text="液体" class="caption" /><ui:Label name="fluid" class="stat" /><ui:Label name="pressure-caption" text="当前气压" class="caption" /><ui:Label name="pressure" class="stat" /><ui:Label text="稳定度" class="caption" /><ui:Label name="stability" class="stat" /></ui:VisualElement>
+  <ui:Label name="badge" text="STANDBY" class="badge" />
+  <ui:Label name="instruction" text="拿起瓶子，开始你的设计。" class="instruction" />
+  <ui:VisualElement class="footer"><ui:Label text="RKT-01  /  旧物火箭俱乐部" /><ui:Label text="SMALL ROCKETS, BIG DREAMS" /></ui:VisualElement>
+ </ui:VisualElement>
+</ui:UXML>
