@@ -13,13 +13,15 @@ namespace JunkyardRocketClub
     [Serializable] public sealed class FlightEvent
     {
         public string kind, partId;
-        public float time, height, distance, massBefore, massAfter, stabilityBefore, stabilityAfter;
+        public float time, height, distance, massBefore, massAfter, stabilityBefore, stabilityAfter,liquidDiscarded;
     }
     [Serializable] public sealed class FlightReport
     {
         public string flightId, missionId, missionTitle, liquidId, completedUtc, failure;
-        public const int CurrentPhysicsVersion=3;
-        public int buildCost,physicsVersion;
+        public const int CurrentPhysicsVersion=8;
+        public int buildCost,physicsVersion,earnedCoins;
+        public float previousBestHeight,targetHeight;
+        public bool wasRecord;
         public SavedDesign design;
         public string designLabel;
         public RocketSpec launchSpec;
@@ -29,7 +31,8 @@ namespace JunkyardRocketClub
         public List<FlightSample> samples=new List<FlightSample>();
         public List<FlightEvent> events=new List<FlightEvent>();
         float nextSample;bool ascentEnded;
-        public int DetachedCount=>events.FindAll(e=>e.kind=="PART_DETACHED").Count;
+        public int DetachedCount=>events.FindAll(e=>e.kind=="PART_DETACHED"||e.kind=="CONNECTION_FAILED"||e.kind=="TANK_BURST").Count;
+        public int SeparatedCount=>events.FindAll(e=>e.kind=="AUTO_SEPARATED").Count;
         public bool HasFlight=>samples.Count>1;
         public void Observe(RocketFlight flight, Vector3 up, Vector3 angularVelocity, bool powered)
         {
@@ -52,15 +55,21 @@ namespace JunkyardRocketClub
         public string Advice(WorkshopMission mission)
         {
             if(failure=="BOTTLE BURST")return "瓶体爆裂：降低压力，或提高瓶体耐压。";
+            if(events.Exists(e=>e.kind=="TANK_BURST"))return "副瓶耐受超限：降低压力，或更换更强的瓶体。";
+            if(events.Exists(e=>e.kind=="CONNECTION_FAILED"))return "连接件承载超限：换更强连接架，或减小喷口爆发力。";
             if(!landed)return "本次飞行提前结束；重试以取得完整报告。";
             if(DetachedCount>0)return "实际尾翼脱落：降低压力，或换更强的尾翼。";
             if(mission.kind==MissionKind.TargetRing&&!missionSucceeded)return "观察穿环偏差；先只改一档发射角，再做原样复测。";
+            if(events.Exists(e=>e.kind=="AUTO_SEPARATED"&&e.liquidDiscarded>.005f))return "分离时仍有推进液被抛弃：尝试延后分离，再比较高度。";
+            if(maximumAscentTilt>30&&launchSpec.units?.Length>1)return "存在明显偏心力矩：检查左右喷口对称性，或调整配重。";
             if(maximumAscentTilt>30)return "上升明显偏斜：试着把尾翼向后移动并均匀摆放。";
             if(mission.kind==MissionKind.Budget&&buildCost>mission.budget)return "先减少材料费用，再比较飞行高度。";
             if(mission.kind==MissionKind.Payload&&retainedPayload+.00001f<mission.requiredPayload)return "从取料架借用配重，至少安装 26 g。";
             if(mission.kind==MissionKind.HeightWindow&&peak>mission.maximumHeight)return "最高点超出目标；先降低一档气压再比较。";
             if(failure=="LOW THRUST")return launchSpec.fill<=.001f ? "本次没有液体；先加入液体再比较。" :
                 "未明显离架；试着改变液量或喷嘴，观察起飞变化。";
+            if(mission.id=="height-club"&&targetHeight>peak&&launchSpec.pressure<launchSpec.strength*.5f)return "起飞推力偏低：增加一档压力，再比较高度和稳定性。";
+            if(mission.id=="height-club"&&targetHeight>peak)return "保持其余设置，只改变水量或喷嘴，继续比较高度。";
             return missionSucceeded ? "保留设计，再做一次原样复测。" : "只改变液量、气压或一个零件，再比较实际结果。";
         }
         public List<string> ChangesFrom(FlightReport previous,RocketPartDefinition[] catalog)
@@ -77,6 +86,7 @@ namespace JunkyardRocketClub
                     if(!SavedDesign.SameParts(design,previous.design,kind,catalog))changes.Add(WorkshopShop.CategoryName(kind)+"或摆放");
                 if(Mathf.Abs(design.launchAngle-previous.design.launchAngle)>.01f)changes.Add("发射角");
                 if((design.tape??"")!=(previous.design.tape??""))changes.Add("加固");
+                if(design.nodes.Count!=previous.design.nodes.Count||!HeightBlueprintLibrary.Same(design,previous.design)&&changes.Count==0)changes.Add("结构或自动时序");
             }
             return changes;
         }
@@ -105,14 +115,18 @@ namespace JunkyardRocketClub
     {
         public int version=1;
         public List<FlightReport> flights=new List<FlightReport>();
+        static string ArchivePath(string savePath)=>Path.Combine(Path.GetDirectoryName(savePath),
+            Path.GetFileName(savePath).StartsWith("height-")?"height-flight-reports.json":"club-flight-reports.json");
         public static FlightReportArchive Read(string savePath)
         {
-            string path=Path.Combine(Path.GetDirectoryName(savePath),"club-flight-reports.json");
-            foreach(var candidate in new[]{path,path+".bak"})
+            string path=ArchivePath(savePath);
+            bool height=Path.GetFileName(savePath).StartsWith("height-");
+            string legacy=Path.Combine(Path.GetDirectoryName(savePath),"club-flight-reports.json");
+            foreach(var candidate in height?new[]{path,path+".bak",legacy,legacy+".bak"}:new[]{path,path+".bak"})
             {
                 try{if(!File.Exists(candidate))continue;var archive=JsonUtility.FromJson<FlightReportArchive>(File.ReadAllText(candidate));
                     if(archive?.flights==null)continue;
-                    archive.flights.RemoveAll(f=>f==null);foreach(var f in archive.flights){f.samples??=new List<FlightSample>();f.events??=new List<FlightEvent>();}
+                    archive.flights.RemoveAll(f=>f==null||(height&&f.missionId!="height-club"));foreach(var f in archive.flights){f.samples??=new List<FlightSample>();f.events??=new List<FlightEvent>();}
                     return archive;}
                 catch(Exception e) when(e is IOException||e is ArgumentException||e is UnauthorizedAccessException){ }
             }
@@ -120,7 +134,7 @@ namespace JunkyardRocketClub
         }
         public static void Append(string savePath,FlightReport report)
         {
-            string path=Path.Combine(Path.GetDirectoryName(savePath),"club-flight-reports.json");
+            string path=ArchivePath(savePath);
             try
             {
                 var archive=Read(savePath);

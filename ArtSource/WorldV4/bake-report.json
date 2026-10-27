@@ -1,0 +1,25 @@
+{
+  "model": "single scattering, 40 view / 12 sunlight samples",
+  "units": "km",
+  "size": [
+    256,
+    128
+  ],
+  "sunElevationDegrees": 48,
+  "linear": true,
+  "artFill": [
+    0.018,
+    0.026,
+    0.035
+  ],
+  "DaylightLow": {
+    "observerMetres": 2.0,
+    "minimum": 0.10139348447174577,
+    "maximum": 1.783544527711071
+  },
+  "DaylightHigh": {
+    "observerMetres": 1500.0,
+    "minimum": 0.08558150306297845,
+    "maximum": 1.80759274847308
+  }
+}

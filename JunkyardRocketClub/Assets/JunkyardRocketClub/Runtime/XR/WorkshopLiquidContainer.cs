@@ -31,13 +31,14 @@ namespace JunkyardRocketClub
         public void DesktopPour()
         {
             if(!session.CanEdit||!session.bottle){session.Notify("先把瓶子放到拼装底座。");return;}
-            session.SelectLiquid(definition);session.fill=.30f;session.SaveBlueprint();session.feedback.Play("vent",session.buildPosition);session.RefreshUI();
+            if(session.heightWorkshop&&!session.heightWorkshop.CanAddPower){session.Notify("先完成组装，再添加动力");return;}
+            session.heightWorkshop?.ResetAirCharge();session.SelectLiquid(definition);session.fill=.30f;session.SaveBlueprint();session.feedback.Play("vent",session.buildPosition);session.RefreshUI();
         }
         void OnDestroy(){if(streamMaterial)Destroy(streamMaterial);if(bandMaterial)Destroy(bandMaterial);}
         void Update()
         {
             if(!grab||!session)return;stream.enabled=false;if(grab.isSelected)Hover();
-            if(grab.isSelected&&session.CanEdit&&session.bottle)
+            if(grab.isSelected&&session.CanEdit&&session.bottle&&(!session.heightWorkshop||session.heightWorkshop.CanAddPower))
             {
                 var tip=transform.TransformPoint(Vector3.up*.12f);
                 var opening=session.bottle.transform.position+Vector3.up*session.bottle.definition.height*.45f;

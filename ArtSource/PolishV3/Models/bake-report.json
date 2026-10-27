@@ -1,0 +1,12 @@
+{
+  "sourceTriangles": 50000,
+  "lodTriangles": {
+    "RoundedOak_LOD0": 8000,
+    "RoundedOak_LOD1": 2560,
+    "RoundedOak_LOD2": 800
+  },
+  "textures": "2048 x 2048 base color, tangent normal, roughness, AO, packed metallic/AO/smoothness",
+  "normalConvention": "OpenGL tangent, MikkTSpace",
+  "bake": "Cycles selected-to-active, diffuse color only, no direct/indirect lighting",
+  "blender": "5.2.1 LTS"
+}

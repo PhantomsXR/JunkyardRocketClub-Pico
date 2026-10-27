@@ -1,0 +1,32 @@
+- main [ref=f27e2]:
+  - region "审核交互原型" [ref=f27e3]:
+    - generic [ref=f27e6]:
+      - img "准备试飞的汽水彗星"
+      - generic [ref=f27e8]:
+        - button "工坊" [ref=f27e9] [cursor=pointer]
+        - heading "试飞准备" [level=2] [ref=f27e13]
+        - generic [ref=f27e14]:
+          - generic [ref=f27e15]: ◉
+          - generic [ref=f27e16]: "168"
+        - button "蓝图库" [ref=f27e17] [cursor=pointer]
+        - button "选项" [ref=f27e21] [cursor=pointer]
+      - generic [ref=f27e24]: 汽水彗星 / Mk.03
+      - complementary [ref=f27e25]:
+        - generic [ref=f27e26]:
+          - button "水量 35%" [ref=f27e27] [cursor=pointer]
+          - button "压力 80格" [ref=f27e30] [cursor=pointer]
+        - generic [ref=f27e33]:
+          - generic [ref=f27e34]: 压力
+          - strong [ref=f27e35]: 80 格
+        - slider "游戏压力格数" [ref=f27e36] [cursor=pointer]: "80"
+        - status [ref=f27e39]:
+          - generic [ref=f27e42]:
+            - strong [ref=f27e43]: 安全区 · 当前结构可承受
+            - text: 这是游戏单位，不是现实设备压力。
+      - button [ref=f27e44] [cursor=pointer]:
+        - heading "发射检查 · 查看明细 →" [level=4] [ref=f27e45]
+        - generic [ref=f27e46]: 连接完整
+        - generic [ref=f27e49]: 喷嘴就绪
+      - generic [ref=f27e52]:
+        - generic [ref=f27e53]: 结构已检查，准备好就发射
+        - button "上架并发射" [ref=f27e54] [cursor=pointer]

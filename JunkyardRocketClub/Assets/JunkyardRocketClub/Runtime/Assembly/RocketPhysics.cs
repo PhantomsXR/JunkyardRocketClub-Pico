@@ -8,9 +8,20 @@ namespace JunkyardRocketClub
         WorkshopSession session;RocketFlight model;Rigidbody body;
         RocketSpec spec;Vector3 origin;bool live, jointFailed;
         bool reachedTarget,overHeight,wasAscending,ringAttempted;Vector3 previousPosition;
+        readonly List<GameObject> moduleDebris=new List<GameObject>();
+        int autoEventIndex;
         GameObject compound;
+        CapsuleCollider roundedShell;BoxCollider buildShell;
+        bool settling;float contactAt,stableAt=-1,firstImpact;Vector3 contactLocation;
+        public bool IsSettling=>settling&&live;
         readonly Dictionary<WorkshopPart,Collider> shells=new Dictionary<WorkshopPart,Collider>();
         readonly List<Collider> ignoredDebris=new List<Collider>();
+        readonly List<Collider> releaseShells=new List<Collider>();
+        WorkshopLaunchStand launchStand;Vector3 pressureCenter;float crossflowArea;
+        public bool PadCollisionArmed=>releaseShells.Count==0;
+        public Vector3 PressureCenter=>transform.TransformPoint(pressureCenter);
+        // Weak, repeatable outdoor air flow breaks an exact axial deadlock without an apogee animation.
+        public static Vector3 WindAt(Vector3 position,float time)=>new Vector3(.28f+.07f*Mathf.Sin(time*.85f+position.z*.013f),0,.18f+.05f*Mathf.Sin(time*.63f+position.x*.017f));
         public bool IsLive=>live;
         public RocketSpec CurrentSpec=>spec;
         public int CompoundPartCount=>shells.Count;
@@ -19,26 +30,40 @@ namespace JunkyardRocketClub
             session=owner;model=flight;spec=snapshot;origin=owner.launchPosition;body=GetComponent<Rigidbody>();
             body.position=transform.position;body.rotation=owner.LaunchRotation;transform.rotation=owner.LaunchRotation;
             body.isKinematic=false;body.useGravity=true;body.detectCollisions=true;
-            body.mass=flight.CurrentMass;body.linearDamping=0;body.angularDamping=.6f;
-            body.linearVelocity=Vector3.zero;body.angularVelocity=Vector3.zero;
+            body.mass=flight.CurrentMass;body.linearDamping=0;body.angularDamping=owner.heightWorkshop?.12f:.6f;
+            body.maxAngularVelocity=12;body.solverIterations=12;body.solverVelocityIterations=8;
+            settling=false;stableAt=-1;
+            if(owner.heightWorkshop){buildShell=GetComponent<BoxCollider>();roundedShell=GetComponent<CapsuleCollider>();if(!roundedShell)roundedShell=gameObject.AddComponent<CapsuleCollider>();roundedShell.direction=1;roundedShell.radius=WorkshopPolishedArt.BottleRadius(owner.bottle.definition)*.98f;roundedShell.height=Mathf.Max(owner.bottle.definition.height+.01f,roundedShell.radius*2);roundedShell.center=Vector3.zero;roundedShell.sharedMaterial=Resources.Load<PhysicsMaterial>("Polish/PETContact");roundedShell.enabled=true;if(buildShell)buildShell.enabled=false;}
+            body.linearVelocity=model.velocity;body.angularVelocity=Vector3.zero;
             body.collisionDetectionMode=CollisionDetectionMode.ContinuousDynamic;body.interpolation=RigidbodyInterpolation.Interpolate;
             if(compound)Destroy(compound);
-            shells.Clear();jointFailed=false;reachedTarget=false;overHeight=false;wasAscending=false;ringAttempted=false;previousPosition=Vector3.zero;
+            shells.Clear();autoEventIndex=0;jointFailed=false;reachedTarget=false;overHeight=false;wasAscending=false;ringAttempted=false;previousPosition=Vector3.zero;
             compound=new GameObject("Compound assembly collisions");compound.transform.SetParent(transform,false);
             foreach(var p in owner.parts)if(p.attached&&!p.flightDetached&&p!=owner.bottle)
             {
                 var source=p.GetComponent<BoxCollider>();var shell=new GameObject(p.definition.id+" collision");shell.transform.SetParent(compound.transform,false);
                 shell.transform.SetLocalPositionAndRotation(p.assemblyPosition,p.assemblyRotation);
-                var shape=shell.AddComponent<BoxCollider>();shape.center=source.center;shape.size=source.size;shape.sharedMaterial=source.sharedMaterial;
+                Collider shape;
+                if(owner.heightWorkshop&&p.definition.kind==PartKind.Bottle){var capsule=shell.AddComponent<CapsuleCollider>();capsule.direction=1;capsule.radius=WorkshopPolishedArt.BottleRadius(p.definition)*.98f;capsule.height=Mathf.Max(p.definition.height+.01f,capsule.radius*2);capsule.sharedMaterial=Resources.Load<PhysicsMaterial>("Polish/PETContact");shape=capsule;}
+                else{var box=shell.AddComponent<BoxCollider>();box.center=source.center;box.size=source.size;box.sharedMaterial=source.sharedMaterial;shape=box;}
                 shells.Add(p,shape);p.body.detectCollisions=false;
             }
-            UpdateMass();body.ResetInertiaTensor();body.WakeUp();live=true;
+            UpdateMass();body.ResetInertiaTensor();RebuildAerodynamics();PreparePadRelease();body.WakeUp();live=true;
             session.CurrentReport?.Observe(model,(body.rotation*Vector3.up),body.angularVelocity,false);
         }
         void FixedUpdate()
         {
             if(!live||session.IsPaused)return;
             Snapshot();
+            UpdatePadRelease();
+            if(settling)
+            {
+                model.elapsed+=Time.fixedDeltaTime;
+                bool quiet=body.IsSleeping()||body.linearVelocity.sqrMagnitude<.05f&&body.angularVelocity.sqrMagnitude<.5f;
+                if(quiet){if(stableAt<0)stableAt=model.elapsed;}else stableAt=-1;
+                if(stableAt>=0&&model.elapsed-stableAt>.32f||model.elapsed-contactAt>1.8f)EndFlight(true,model.peak<.4f?"LOW THRUST":null,firstImpact,contactLocation);
+                return;
+            }
             if(!ringAttempted&&session.Mission.kind==MissionKind.TargetRing&&WorkshopMission.CrossesRing(previousPosition,model.position,out float miss))
             {ringAttempted=true;session.CurrentReport?.events.Add(new FlightEvent{kind=miss<=WorkshopMission.RingRadius?"RING_PASSED":"RING_MISSED",time=model.elapsed,height=WorkshopMission.RingCenter.y,distance=miss});}
             previousPosition=model.position;
@@ -59,16 +84,34 @@ namespace JunkyardRocketClub
             if(!overHeight&&session.Mission.kind==MissionKind.HeightWindow&&model.position.y>session.Mission.maximumHeight)
             {overHeight=true;RecordEvent("OVER_HEIGHT");}
             bool poweredBefore=model.HasThrust;
-            Vector3 forces=model.PropulsionForces(Time.fixedDeltaTime,body.linearVelocity,(body.rotation*Vector3.up));
+            var relativeAir=body.linearVelocity-(session.heightWorkshop?WindAt(body.position,model.elapsed):Vector3.zero);
+            Vector3 forces=model.PropulsionForces(Time.fixedDeltaTime,relativeAir,(body.rotation*Vector3.up));
             if(poweredBefore&&!model.HasThrust)RecordEvent("PROPULSION_ENDED");
+            while(autoEventIndex<model.AutomaticEvents.Count)
+            {
+                var e=model.AutomaticEvents[autoEventIndex++];session.CurrentReport?.events.Add(e);
+                if(e.kind!="STAGE_STARTED")DetachModules(e.partId);
+                session.feedback.Play(e.kind=="STAGE_STARTED"?"launch":"snap",body.position);
+            }
             UpdateMass();body.AddForce(forces,ForceMode.Force);
-            // Fins align with travel, so a tilted launch is not forced back toward world vertical.
-            var airDirection=body.linearVelocity.sqrMagnitude>4?body.linearVelocity.normalized:(body.rotation*Vector3.up);
-            var align=Vector3.Cross((body.rotation*Vector3.up),airDirection)*Mathf.Lerp(.3f,8f,spec.stability);
-            if(spec.stability<.65f)align+=new Vector3(Mathf.Sin(model.elapsed*3),0,.3f)*(1-spec.stability)*2f;
-            body.AddTorque(align-body.angularVelocity*1.5f,ForceMode.Acceleration);
+            if(model.HasUnits)body.AddTorque(body.rotation*model.LastLocalTorque,ForceMode.Force);
+            if(session.heightWorkshop)
+            {
+                // Cross-flow pressure acts at the actual body/fin pressure centroid. The lever to
+                // the changing centre of mass supplies restoring OR destabilising torque naturally.
+                var point=body.position+body.rotation*pressureCenter;var air=body.GetPointVelocity(point)-WindAt(point,model.elapsed);
+                var side=Vector3.ProjectOnPlane(air,body.rotation*Vector3.up);
+                body.AddForceAtPosition(-side*air.magnitude*(.5f*1.225f*crossflowArea*.8f),point,ForceMode.Force);
+            }
+            else
+            {
+                var airDirection=body.linearVelocity.sqrMagnitude>4?body.linearVelocity.normalized:(body.rotation*Vector3.up);
+                var align=Vector3.Cross((body.rotation*Vector3.up),airDirection)*Mathf.Lerp(.3f,8f,spec.stability);
+                if(!model.HasUnits&&spec.stability<.65f)align+=new Vector3(Mathf.Sin(model.elapsed*3),0,.3f)*(1-spec.stability)*2f;
+                body.AddTorque(align-body.angularVelocity*1.5f,ForceMode.Acceleration);
+            }
             session.CurrentReport?.Observe(model,(body.rotation*Vector3.up),body.angularVelocity,model.HasThrust);
-            if(model.elapsed>25||body.position.y<-.5f)EndFlight(false,"FLIGHT INTERRUPTED",0);
+            if(model.elapsed>90||body.position.y<-.5f)EndFlight(false,"FLIGHT INTERRUPTED",0);
         }
         void RecordEvent(string kind)
         {
@@ -77,9 +120,37 @@ namespace JunkyardRocketClub
                 kind=kind,time=model.elapsed,height=model.position.y});
             if(kind=="PROPULSION_ENDED"||kind=="APOGEE")session.feedback.Flight?.Beat(kind,body.position);
         }
+        void RebuildAerodynamics()
+        {
+            float area=0;Vector3 moment=Vector3.zero;
+            foreach(var part in session.parts)if(part.attached&&!part.flightDetached)
+            {
+                float weight=part.definition.kind==PartKind.Bottle?2*WorkshopPolishedArt.BottleRadius(part.definition)*part.definition.height*.12f:
+                    part.definition.kind==PartKind.Fin?part.definition.finArea*.65f:0;
+                area+=weight;moment+=(part==session.bottle?Vector3.zero:part.assemblyPosition)*weight;
+            }
+            crossflowArea=Mathf.Max(.001f,area);pressureCenter=moment/crossflowArea;
+        }
+        void PreparePadRelease()
+        {
+            RestorePadCollisions();launchStand=session.GetComponent<WorkshopLaunchStand>();if(!launchStand)return;
+            foreach(var shell in body.GetComponentsInChildren<Collider>())if(shell.enabled&&!shell.isTrigger&&shell.attachedRigidbody==body)
+            {releaseShells.Add(shell);foreach(var surface in launchStand.Surfaces)Physics.IgnoreCollision(shell,surface,true);}
+            UpdatePadRelease();
+        }
+        void UpdatePadRelease()
+        {
+            if(!launchStand||releaseShells.Count==0)return;
+            bool clear=true;foreach(var shell in releaseShells)if(shell&&shell.enabled&&shell.bounds.min.y<=launchStand.Bounds.max.y+.02f)clear=false;
+            // Also re-arm a failed launch that never clears the supply stem.
+            if(clear||model.elapsed>.08f&&body.linearVelocity.y<=0)RestorePadCollisions();
+        }
+        void RestorePadCollisions()
+        {if(launchStand)foreach(var shell in releaseShells)if(shell)foreach(var surface in launchStand.Surfaces)if(surface)Physics.IgnoreCollision(shell,surface,false);releaseShells.Clear();}
         void UpdateMass()
         {
             body.mass=model.CurrentMass;
+            if(model.HasUnits){body.centerOfMass=(model.DryMoment+model.LiquidMoment)/Mathf.Max(.001f,body.mass);return;}
             Vector3 moment=Vector3.zero;
             foreach(var part in session.parts)if(part.attached&&!part.flightDetached&&part!=session.bottle)
                 moment+=part.assemblyPosition*part.definition.mass;
@@ -103,13 +174,33 @@ namespace JunkyardRocketClub
             part.body.mass=part.definition.mass;part.body.linearVelocity=velocity;part.body.angularVelocity=spin;
             var debris=part.GetComponent<Collider>();ignoredDebris.Add(debris);
             foreach(var collider in body.GetComponentsInChildren<Collider>())if(collider.enabled)Physics.IgnoreCollision(debris,collider,true);
-            spec=session.Evaluate();model.UpdateAssembly(spec);model.shedding=true;
-            UpdateMass();body.ResetInertiaTensor();body.WakeUp();
+            spec=session.Evaluate();if(model.HasUnits)model.RemoveDryMass(part.definition.mass,part.assemblyPosition,session.heightWorkshop?session.heightWorkshop.Build.PartId(part):null);model.UpdateAssembly(spec);model.shedding=true;
+            UpdateMass();body.ResetInertiaTensor();RebuildAerodynamics();body.WakeUp();
             session.CurrentReport?.events.Add(new FlightEvent{kind="PART_DETACHED",partId=part.definition.id,
                 time=model.elapsed,height=model.position.y,massBefore=massBefore,massAfter=model.CurrentMass,
                 stabilityBefore=stabilityBefore,stabilityAfter=spec.stability});
             session.feedback.Play("fail",part.transform.position);
             session.Notify("尾翼实际脱落 · 火箭质量、重心与稳定性已改变");
+        }
+        void DetachModules(string id)
+        {
+            if(!session.heightWorkshop)return;var pieces=session.heightWorkshop.Build.DetachVisuals(id);if(pieces.Length==0)return;
+            var group=new GameObject("Separated structural branch");moduleDebris.Add(group);group.transform.SetParent(session.transform,false);group.transform.SetPositionAndRotation(pieces[0].transform.position,body.rotation);
+            float mass=0;
+            foreach(var part in pieces)
+            {
+                if(shells.TryGetValue(part,out var old)){old.enabled=false;Destroy(old.gameObject);shells.Remove(part);}
+                var source=part.GetComponent<BoxCollider>();part.transform.SetParent(group.transform,true);part.body.isKinematic=true;part.body.useGravity=false;part.body.detectCollisions=false;
+                var proxy=new GameObject("Branch collider");proxy.transform.SetParent(group.transform,false);proxy.transform.SetPositionAndRotation(part.transform.position,part.transform.rotation);
+                Collider shape;
+                if(part.definition.kind==PartKind.Bottle){var capsule=proxy.AddComponent<CapsuleCollider>();capsule.direction=1;capsule.radius=WorkshopPolishedArt.BottleRadius(part.definition)*.98f;capsule.height=Mathf.Max(part.definition.height+.01f,capsule.radius*2);capsule.sharedMaterial=Resources.Load<PhysicsMaterial>("Polish/PETContact");shape=capsule;}
+                else{var box=proxy.AddComponent<BoxCollider>();box.center=source.center;box.size=source.size;box.sharedMaterial=source.sharedMaterial;shape=box;}
+                ignoredDebris.Add(shape);
+                foreach(var other in body.GetComponentsInChildren<Collider>())if(other.enabled)Physics.IgnoreCollision(shape,other,true);
+                mass+=part.definition.mass+(part.definition.kind==PartKind.Bottle?model.UnitLiquidMass(session.heightWorkshop.Build.PartId(part)):0);
+            }
+            var debrisBody=group.AddComponent<Rigidbody>();debrisBody.mass=Mathf.Max(.01f,mass);debrisBody.linearVelocity=body.GetPointVelocity(group.transform.position);debrisBody.angularVelocity=body.angularVelocity;debrisBody.collisionDetectionMode=CollisionDetectionMode.ContinuousDynamic;debrisBody.interpolation=RigidbodyInterpolation.Interpolate;
+            body.ResetInertiaTensor();RebuildAerodynamics();
         }
         public void Snapshot()
         {
@@ -119,12 +210,21 @@ namespace JunkyardRocketClub
         }
         void OnCollisionEnter(Collision contact){TryLand(contact);}
         void OnCollisionStay(Collision contact)
-        {if(live&&model.elapsed>.5f&&model.peak<.4f)TryLand(contact);}
+        {if(live&&model.elapsed>.5f)TryLand(contact);}
         void TryLand(Collision contact)
         {
-            if(!live||model.elapsed<.25f)return;
-            if(contact.contactCount>0&&contact.GetContact(0).normal.y>.2f)
-                EndFlight(true,model.peak<.4f?"LOW THRUST":null,contact.relativeVelocity.magnitude,contact.GetContact(0).point);
+            if(!live||settling||model.elapsed<.25f||contact.contactCount==0)return;
+            var support=contact.GetContact(0);for(int i=1;i<contact.contactCount;i++)if(contact.GetContact(i).normal.y>support.normal.y)support=contact.GetContact(i);
+            bool returning=support.normal.y>.2f&&(model.velocity.y<-.15f||model.peak<.4f&&model.elapsed>.65f);
+            bool supportedRest=model.elapsed>.65f&&!model.HasThrust&&(!contact.rigidbody||contact.rigidbody.isKinematic)&&
+                (body.IsSleeping()||body.linearVelocity.sqrMagnitude<.05f&&body.angularVelocity.sqrMagnitude<.5f);
+            if(returning||supportedRest)
+            {
+                if(!session.heightWorkshop){EndFlight(true,model.peak<.4f?"LOW THRUST":null,contact.relativeVelocity.magnitude,support.point);return;}
+                settling=true;contactAt=model.elapsed;firstImpact=contact.relativeVelocity.magnitude;contactLocation=support.point;model.StopThrustAtContact();
+                body.linearDamping=.025f;body.angularDamping=.12f;session.CurrentReport?.events.Add(new FlightEvent{kind="GROUND_CONTACT",time=model.elapsed,height=model.position.y});
+                session.feedback.Flight?.Beat("LANDED",contactLocation,firstImpact);
+            }
         }
         void EndFlight(bool landed,string reason,float impactSpeed,Vector3? contactPoint=null)
         {
@@ -133,14 +233,15 @@ namespace JunkyardRocketClub
             if(report!=null){report.landed=landed;report.landingSpeed=impactSpeed;report.events.Add(new FlightEvent{
                 kind=landed?"LANDED":"INTERRUPTED",time=model.elapsed,height=model.position.y});}
             model.CompleteFlight(reason);
-            if(landed)session.feedback.Flight?.Beat("LANDED",contactPoint??body.position,impactSpeed);
+            if(landed&&!settling)session.feedback.Flight?.Beat("LANDED",contactPoint??body.position,impactSpeed);
         }
         public void Stop()
         {
-            live=false;
+            RestorePadCollisions();
+            live=settling=false;if(roundedShell)roundedShell.enabled=false;if(buildShell)buildShell.enabled=true;
             foreach(var debris in ignoredDebris)if(debris&&body)
                 foreach(var collider in body.GetComponentsInChildren<Collider>())if(collider)Physics.IgnoreCollision(debris,collider,false);
-            ignoredDebris.Clear();shells.Clear();
+            ignoredDebris.Clear();shells.Clear();foreach(var group in moduleDebris)if(group){foreach(var part in session.parts)if(part&&part.transform.IsChildOf(group.transform))part.transform.SetParent(session.transform,true);Destroy(group);}moduleDebris.Clear();
             if(compound){Destroy(compound);compound=null;}if(!body)body=GetComponent<Rigidbody>();
             if(!body.isKinematic){body.linearVelocity=Vector3.zero;body.angularVelocity=Vector3.zero;}
             body.collisionDetectionMode=CollisionDetectionMode.ContinuousSpeculative;body.isKinematic=true;body.useGravity=false;

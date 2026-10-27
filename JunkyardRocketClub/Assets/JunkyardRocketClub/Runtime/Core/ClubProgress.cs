@@ -9,6 +9,11 @@ namespace JunkyardRocketClub
     [Serializable] public sealed class ClubSave
     {
         public int version=1,coins,goals,recordBands,activeMission;
+        public bool heightCatalogMigrated,tutorialSkipped;
+        public int tutorialStep;
+        public List<BuildNode> buildNodes=new List<BuildNode>();
+        public List<SavedDesign> library=new List<SavedDesign>();
+        public int nozzleMode=1;
         public int selectedDesign;
         public SavedDesign[] designs=new SavedDesign[]{new SavedDesign(),new SavedDesign()};
         public List<WorkshopExhibit> exhibits=new List<WorkshopExhibit>();
@@ -16,33 +21,50 @@ namespace JunkyardRocketClub
         public List<string> completedMissions=new List<string>();
         public float best,water=.3f,seatLift;
         public bool muted;
+        public float uiScale=1;public bool uiLeftHanded,uiReduceMotion,uiHighContrast;public string heightDesignName;
         public List<string> owned=new List<string>(),settled=new List<string>();
         public List<BlueprintPart> blueprint=new List<BlueprintPart>();
         public string tape;
         public string liquid="water";
         public float launchPower=.65f;
+        public int heightRulesVersion,heightGrantCount;
+        public List<float> heightMilestones=new List<float>();
+        public List<string> heightResearch=new List<string>();
+        public float preparedPressure;
+        public int padLevel=1;
+        public bool chemicalUnlocked;
     }
-    public sealed class ClubProgress
+    public sealed partial class ClubProgress
     {
         public static readonly float[] Targets={10,20,35,50,70,95,125,160};
         public ClubSave data;
         readonly string path;
         public string SavePath=>path;
-        public ClubProgress(string savePath=null)
+        public bool HeightEconomy {get;}
+        public ClubProgress(string savePath=null,bool heightEconomy=false)
         {
+            HeightEconomy=heightEconomy;
             path=savePath??Path.Combine(Application.persistentDataPath,"club-save-v1.json");
             data=Read(path)??Read(path+".bak")??new ClubSave();
-            data.coins=Mathf.Clamp(data.coins,0,100000);data.best=float.IsNaN(data.best)?0:Mathf.Clamp(data.best,0,1000);
+            data.uiScale=float.IsFinite(data.uiScale)&&data.uiScale>0?Mathf.Clamp(data.uiScale,1,1.5f):1;
+            data.coins=Mathf.Clamp(data.coins,0,100000);data.best=float.IsFinite(data.best)?Mathf.Clamp(data.best,0,1000000):0;
             data.goals=Mathf.Clamp(data.goals,0,Targets.Length);data.recordBands=Mathf.Clamp(data.recordBands,0,200);
             data.exhibits??=new List<WorkshopExhibit>();data.exhibits.RemoveAll(e=>e==null||e.report?.design==null);
             data.launchAngle=float.IsFinite(data.launchAngle)?Mathf.Clamp(data.launchAngle,0,15):0;
             data.completedMissions??=new List<string>();data.activeMission=NextMissionIndex;
+            data.library??=new List<SavedDesign>();data.library.RemoveAll(d=>d==null);
+            foreach(var d in data.library){d.nodes??=new List<BuildNode>();d.pieces??=new List<BlueprintPart>();if(string.IsNullOrEmpty(d.libraryId))d.libraryId=Guid.NewGuid().ToString("N");}
+            data.buildNodes??=new List<BuildNode>();
             data.owned??=new List<string>();data.settled??=new List<string>();data.blueprint??=new List<BlueprintPart>();
             data.launchPower=Mathf.Clamp(data.launchPower<=0?.65f:data.launchPower,.45f,.85f);
             if(data.designs==null||data.designs.Length!=2)data.designs=new[]{new SavedDesign(),new SavedDesign()};
-            for(int i=0;i<2;i++){data.designs[i]??=new SavedDesign();data.designs[i].pieces??=new List<BlueprintPart>();
+            for(int i=0;i<2;i++){data.designs[i]??=new SavedDesign();data.designs[i].pieces??=new List<BlueprintPart>();data.designs[i].nodes??=new List<BuildNode>();
                 if(string.IsNullOrWhiteSpace(data.designs[i].name))data.designs[i].name="试验号";}
             data.selectedDesign=Mathf.Clamp(data.selectedDesign,0,1);
+            data.nozzleMode=Mathf.Clamp(data.nozzleMode,0,2);
+            data.padLevel=Mathf.Clamp(data.padLevel,1,4);
+            if(HeightEconomy)InitializeHeightCareer();
+            data.preparedPressure=float.IsFinite(data.preparedPressure)?Mathf.Clamp(data.preparedPressure,0,HeightCareerRules.Active.maximumPressure):0;
             data.water=Mathf.Clamp(data.water,0,.85f);data.seatLift=Mathf.Clamp(data.seatLift,0,.5f);
         }
         static ClubSave Read(string file)
@@ -55,11 +77,13 @@ namespace JunkyardRocketClub
         public bool CampaignCompleted=>Array.TrueForAll(WorkshopMission.All,m=>data.completedMissions.Contains(m.id));
         public void AdvanceCampaign(){data.activeMission=NextMissionIndex;Save();}
         public bool Owns(RocketPartDefinition part)=>part.starter||data.owned.Contains(part.id);
+        public int UnlockPrice(RocketPartDefinition part)=>Mathf.Max(20,part.price);
         public bool Buy(RocketPartDefinition part)
         {
             if(Owns(part))return true;
-            if(data.goals<part.unlockGoal||data.coins<part.price)return false;
-            data.coins-=part.price;data.owned.Add(part.id);Save();return true;
+            int price=HeightEconomy?UnlockPrice(part):part.price;
+            if((data.goals<part.unlockGoal)||data.coins<price)return false;
+            data.coins-=price;data.owned.Add(part.id);Save();return true;
         }
         public int Settle(string flightId,float height,bool burst)
         {

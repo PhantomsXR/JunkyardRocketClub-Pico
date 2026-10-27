@@ -1,0 +1,44 @@
+{
+  "blender": "5.2.1 LTS",
+  "objects": [
+    {
+      "name": "node_0",
+      "vertices": 32014,
+      "triangles": 50000,
+      "dimensions": [
+        0.9890159964561462,
+        1.0118660926818848,
+        0.7299200892448425
+      ],
+      "materials": [
+        "Material.001"
+      ]
+    }
+  ],
+  "images": [
+    {
+      "name": "texture_pbr_20250901",
+      "size": [
+        4096,
+        4096
+      ],
+      "packed": true
+    },
+    {
+      "name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+      "size": [
+        4096,
+        4096
+      ],
+      "packed": true
+    },
+    {
+      "name": "texture_pbr_20250901_normal",
+      "size": [
+        4096,
+        4096
+      ],
+      "packed": true
+    }
+  ]
+}

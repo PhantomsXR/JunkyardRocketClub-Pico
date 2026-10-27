@@ -23,6 +23,7 @@ namespace JunkyardRocketClub
         public void CloseCatalog(){}
         public void Advance(XRNode? hand=null)
         {
+            if(session.heightWorkshop){session.heightWorkshop.Advance(hand);return;}
             if(session.phase==SessionPhase.Build)
             {
                 var spec=session.Evaluate();
@@ -37,6 +38,7 @@ namespace JunkyardRocketClub
         void Update(){timer+=Time.deltaTime;if(timer<.08f)return;timer=0;Refresh();}
         public void Refresh()
         {
+            if(session.heightWorkshop){session.heightWorkshop.RefreshFlow();return;}
             var spec=session.Evaluate();var phase=session.phase;bool build=phase==SessionPhase.Build,air=phase==SessionPhase.Mounted||phase==SessionPhase.Pumping;
             bool ready=session.bottle!=null;
             primary.SetAvailable(!session.Repeating&&!session.IsTransferring&&((build&&ready&&(!session.inspection||!session.inspection.Pending))||(air&&session.pressure>=12&&!session.autoPreparing)||phase==SessionPhase.Countdown||phase==SessionPhase.Result));

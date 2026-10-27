@@ -71,38 +71,39 @@ namespace JunkyardRocketClub
             {key="coast";gain=.66f;color=new Color(.85f,.95f,1);Splash(position-session.bottle.transform.up*.21f,color,7,.65f);Show("推进结束\n<size=70%>惯性上升</size>",position,color,.85f);}
             else if(kind=="APOGEE")
             {
-                key="apogee";gain=.70f;color=new Color(1,.85f,.35f);Ripple(position,color,.42f,1);
+                key="apogee";gain=.70f;color=new Color(1,.85f,.35f);if(!session.heightWorkshop)Ripple(position,color,.42f,1);
                 float targetAbove=session.Mission.minimumHeight-session.LiveHeight;
                 var labelPosition=position+(targetAbove>=0&&targetAbove<2?Vector3.down*.45f:Vector3.up*.15f);
                 Show("最高点\n<size=85%>"+session.LiveHeight.ToString("F1")+" m</size>",labelPosition,color,1.3f,false);
             }
             else if(kind=="LANDED")
-            {key="land";float force=Mathf.InverseLerp(1,14,impactSpeed);gain=Mathf.Lerp(.42f,.92f,force);color=new Color(.79f,.90f,.83f);Splash(position+Vector3.up*.03f,color,Mathf.RoundToInt(Mathf.Lerp(12,38,force)),Mathf.Lerp(.6f,2.8f,force));Ripple(position+Vector3.up*.025f,color,Mathf.Lerp(.22f,.55f,force),.65f);Show("已落地\n<size=70%>准备查看试射记录</size>",position+Vector3.up*.20f,color,1.1f,false);landingAt=Time.unscaledTime;}
+            {key="land";float force=Mathf.InverseLerp(1,14,impactSpeed);gain=Mathf.Lerp(.42f,.92f,force);color=new Color(.79f,.90f,.83f);Splash(position+Vector3.up*.03f,color,Mathf.RoundToInt(Mathf.Lerp(5,20,force)),Mathf.Lerp(.6f,2.8f,force));Ripple(position+Vector3.up*.025f,color,Mathf.Lerp(.22f,.55f,force),.65f);Show("已落地\n<size=70%>准备查看试射记录</size>",position+Vector3.up*.20f,color,1.1f,false);landingAt=Time.unscaledTime;}
             else return;
             int variant=(key=="launch"||key=="land")?(variation++%3):0;string clipKey=key+(variant==0?"":"-"+variant);
             var source=sources[key];source.transform.position=position;source.clip=WorkshopAssets.Get<AudioClip>("Audio/"+clipKey);gains[key]=gain;source.volume=gain*session.feedback.soundVolume;source.pitch=1;source.Play();
             cues.Add(new Cue{kind=kind,clip=clipKey,frame=Time.frameCount,time=Time.time,dspTime=AudioSettings.dspTime,position=position,gain=gain});
         }
         void Show(string message,Vector3 position,Color color,float duration,bool follow=true)
-        {cueOrigin=position;followCaption=follow;cueAge=0;cueLife=duration;caption.text=message;caption.color=color;caption.gameObject.SetActive(true);}
+        {if(session.heightWorkshop)return;cueOrigin=position;followCaption=follow;cueAge=0;cueLife=duration;caption.text=message;caption.color=color;caption.gameObject.SetActive(true);}
         void Splash(Vector3 position,Color color,int count,float strength)
         {
             color.a=.38f;
             for(int i=0;i<count;i++)
             {
                 var radial=UnityEngine.Random.insideUnitCircle;var emit=new ParticleSystem.EmitParams{position=position+new Vector3(radial.x*.05f,0,radial.y*.05f),velocity=new Vector3(radial.x,.25f+UnityEngine.Random.value*.45f,radial.y)*strength,
-                    startLifetime=UnityEngine.Random.Range(.20f,.48f),startSize=UnityEngine.Random.Range(.06f,.14f),startColor=color};mist.Emit(emit,1);
+                    startLifetime=UnityEngine.Random.Range(.20f,.48f),startSize=session.heightWorkshop?UnityEngine.Random.Range(.008f,.035f):UnityEngine.Random.Range(.06f,.14f),startColor=color};mist.Emit(emit,1);
             }
         }
         void Ripple(Vector3 position,Color color,float radius,float life)
-        {int i=nextRing++%rings.Length;rings[i].transform.position=position;rings[i].enabled=true;rings[i].startColor=rings[i].endColor=color;ages[i]=0;radii[i]=radius;lifetimes[i]=life;}
+        {
+            if(session.heightWorkshop)return;int i=nextRing++%rings.Length;rings[i].transform.position=position;rings[i].enabled=true;rings[i].startColor=rings[i].endColor=color;ages[i]=0;radii[i]=radius;lifetimes[i]=life;}
         void Update()
         {
             if(!session)return;
             if(session.IsPaused){thrust.Pause();air.Pause();foreach(var source in sources.Values)source.Pause();return;}
             thrust.UnPause();air.UnPause();foreach(var source in sources.Values)source.UnPause();
             bool flying=session.phase==SessionPhase.Flying;
-            float power=flying&&session.VisibleWaterFraction>.0001f&&!seen.Contains("PROPULSION_ENDED")?Mathf.Clamp01(session.TelemetryPressure/100):0;
+            float power=flying&&!session.IsSettling&&session.VisibleWaterFraction>.0001f&&!seen.Contains("PROPULSION_ENDED")?Mathf.Clamp01(session.TelemetryPressure/100):0;
             float speed=flying?session.LiveVelocity.magnitude:0;
             thrust.transform.position=air.transform.position=session.bottle?session.bottle.transform.position:session.launchPosition;
             thrust.volume=Mathf.MoveTowards(thrust.volume,session.feedback.soundVolume*.36f*Mathf.Sqrt(power),Time.unscaledDeltaTime*4);thrust.pitch=Mathf.Lerp(.84f,1.12f,power);
@@ -118,11 +119,12 @@ namespace JunkyardRocketClub
         {
             if(session&&jetCore&&!session.IsPaused)
             {
-                bool spraying=session.phase==SessionPhase.Flying&&session.VisibleWaterFraction>.0001f&&!seen.Contains("PROPULSION_ENDED");jetCore.enabled=spraying;
+                bool spraying=session.phase==SessionPhase.Flying&&!session.IsSettling&&session.LiquidFractionFor(session.bottle)>.0001f&&!seen.Contains("PROPULSION_ENDED");jetCore.enabled=spraying;
                 if(spraying)
                 {
-                    var rocket=session.bottle.transform;var nozzle=rocket.position-rocket.up*(session.bottle.definition.height*.5f+.045f);
+                    var rocket=session.bottle.transform;var nozzle=rocket.position-rocket.up*(session.bottle.definition.height*.5f+.085f);
                     float pressure=Mathf.Clamp01(session.TelemetryPressure/120);Color tint=Color.Lerp(session.liquid?session.liquid.color:Color.cyan,Color.white,.72f);tint.a=.72f;
+                    float outlet=Mathf.Clamp(Mathf.Sqrt(Mathf.Max(.000001f,session.Evaluate().nozzleArea)/Mathf.PI)*2,.004f,.025f);jetCore.startWidth=outlet;jetCore.endWidth=outlet*3.5f;
                     jetCore.startColor=tint;tint.a=0;jetCore.endColor=tint;jetCore.SetPosition(0,nozzle);jetCore.SetPosition(1,nozzle-rocket.up*Mathf.Lerp(.32f,.85f,pressure));
                 }
             }

@@ -8,6 +8,7 @@ namespace JunkyardRocketClub
         public static void Park(WorkshopPart part)
         {
             var s=part.session;if(!UsesPointer(s)||part.attached||part.IsHeld)return;
+            if(s.heightWorkshop){part.transform.SetParent(s.transform,true);part.transform.position=part.home;part.body.position=part.home;part.body.isKinematic=true;part.body.useGravity=false;part.workbenchLoose=false;part.pointerParked=false;return;}
             part.transform.SetParent(s.transform,true);part.transform.rotation=Quaternion.identity;part.FitLooseCollider();
             var bounds=WorkshopArt.VisibleModelBounds(part.Visual.gameObject);float bottom=part.transform.position.y-bounds.min.y;
             var others=s.parts.Where(p=>p!=part&&!p.attached&&!p.IsHeld).ToArray();

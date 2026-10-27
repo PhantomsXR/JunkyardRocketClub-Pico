@@ -7,21 +7,21 @@
             "build": "LIGHT",
             "fill": 0.0,
             "pressure": 44.400001525878906,
-            "peak": 0.005345485173165798,
+            "peak": 0.005345482844859362,
             "failure": "LOW THRUST"
         },
         {
             "build": "LIGHT",
             "fill": 0.0,
             "pressure": 66.5999984741211,
-            "peak": 0.10619170218706131,
+            "peak": 0.1061917170882225,
             "failure": "LOW THRUST"
         },
         {
             "build": "LIGHT",
             "fill": 0.0,
             "pressure": 81.4000015258789,
-            "peak": 0.23027008771896362,
+            "peak": 0.23028871417045593,
             "failure": "LOW THRUST"
         },
         {
@@ -35,15 +35,15 @@
             "build": "LIGHT",
             "fill": 0.15000000596046448,
             "pressure": 66.5999984741211,
-            "peak": 17.64835548400879,
+            "peak": 17.64834976196289,
             "failure": ""
         },
         {
             "build": "LIGHT",
             "fill": 0.15000000596046448,
             "pressure": 81.4000015258789,
-            "peak": 21.886371612548828,
-            "failure": "FIN DETACHED"
+            "peak": 22.081872940063477,
+            "failure": ""
         },
         {
             "build": "LIGHT",
@@ -63,8 +63,8 @@
             "build": "LIGHT",
             "fill": 0.30000001192092896,
             "pressure": 81.4000015258789,
-            "peak": 39.833614349365234,
-            "failure": "FIN DETACHED"
+            "peak": 40.711299896240234,
+            "failure": ""
         },
         {
             "build": "LIGHT",
@@ -77,21 +77,21 @@
             "build": "LIGHT",
             "fill": 0.5,
             "pressure": 66.5999984741211,
-            "peak": 36.62238693237305,
+            "peak": 36.62237548828125,
             "failure": ""
         },
         {
             "build": "LIGHT",
             "fill": 0.5,
             "pressure": 81.4000015258789,
-            "peak": 45.42941665649414,
-            "failure": "FIN DETACHED"
+            "peak": 46.761924743652344,
+            "failure": ""
         },
         {
             "build": "LIGHT",
             "fill": 0.8500000238418579,
             "pressure": 44.400001525878906,
-            "peak": 0.42967286705970764,
+            "peak": 0.4296729862689972,
             "failure": ""
         },
         {
@@ -105,8 +105,8 @@
             "build": "LIGHT",
             "fill": 0.8500000238418579,
             "pressure": 81.4000015258789,
-            "peak": 3.386845827102661,
-            "failure": "FIN DETACHED"
+            "peak": 3.390855073928833,
+            "failure": ""
         },
         {
             "build": "STABLE",
@@ -126,14 +126,14 @@
             "build": "STABLE",
             "fill": 0.0,
             "pressure": 107.80000305175781,
-            "peak": 0.11777272075414658,
+            "peak": 0.11777271330356598,
             "failure": "LOW THRUST"
         },
         {
             "build": "STABLE",
             "fill": 0.15000000596046448,
             "pressure": 58.80000305175781,
-            "peak": 19.824913024902344,
+            "peak": 19.82492446899414,
             "failure": ""
         },
         {
@@ -154,14 +154,14 @@
             "build": "STABLE",
             "fill": 0.30000001192092896,
             "pressure": 58.80000305175781,
-            "peak": 36.32740020751953,
+            "peak": 36.3274040222168,
             "failure": ""
         },
         {
             "build": "STABLE",
             "fill": 0.30000001192092896,
             "pressure": 88.19999694824219,
-            "peak": 57.17387390136719,
+            "peak": 57.17387008666992,
             "failure": ""
         },
         {
@@ -217,211 +217,211 @@
             "build": "LONG BURN",
             "fill": 0.0,
             "pressure": 64.80000305175781,
-            "peak": 0.012434929609298706,
+            "peak": 0.0,
             "failure": "LOW THRUST"
         },
         {
             "build": "LONG BURN",
             "fill": 0.0,
             "pressure": 97.19999694824219,
-            "peak": 0.14521658420562744,
+            "peak": 0.031437307596206665,
             "failure": "LOW THRUST"
         },
         {
             "build": "LONG BURN",
             "fill": 0.0,
             "pressure": 118.80000305175781,
-            "peak": 0.29399919509887695,
+            "peak": 0.0976012647151947,
             "failure": "LOW THRUST"
         },
         {
             "build": "LONG BURN",
             "fill": 0.15000000596046448,
             "pressure": 64.80000305175781,
-            "peak": 33.9694938659668,
+            "peak": 22.517330169677734,
             "failure": ""
         },
         {
             "build": "LONG BURN",
             "fill": 0.15000000596046448,
             "pressure": 97.19999694824219,
-            "peak": 53.396888732910156,
+            "peak": 35.956546783447266,
             "failure": ""
         },
         {
             "build": "LONG BURN",
             "fill": 0.15000000596046448,
             "pressure": 118.80000305175781,
-            "peak": 66.26886749267578,
+            "peak": 44.98332977294922,
             "failure": ""
         },
         {
             "build": "LONG BURN",
             "fill": 0.30000001192092896,
             "pressure": 64.80000305175781,
-            "peak": 56.40971755981445,
+            "peak": 40.2659912109375,
             "failure": ""
         },
         {
             "build": "LONG BURN",
             "fill": 0.30000001192092896,
             "pressure": 97.19999694824219,
-            "peak": 90.4900894165039,
+            "peak": 66.1480484008789,
             "failure": ""
         },
         {
             "build": "LONG BURN",
             "fill": 0.30000001192092896,
             "pressure": 118.80000305175781,
-            "peak": 112.35405731201172,
+            "peak": 83.09954071044922,
             "failure": ""
         },
         {
             "build": "LONG BURN",
             "fill": 0.5,
             "pressure": 64.80000305175781,
-            "peak": 52.128517150878906,
+            "peak": 38.53810119628906,
             "failure": ""
         },
         {
             "build": "LONG BURN",
             "fill": 0.5,
             "pressure": 97.19999694824219,
-            "peak": 93.3602523803711,
+            "peak": 71.357666015625,
             "failure": ""
         },
         {
             "build": "LONG BURN",
             "fill": 0.5,
             "pressure": 118.80000305175781,
-            "peak": 119.50525665283203,
+            "peak": 92.68672180175781,
             "failure": ""
         },
         {
             "build": "LONG BURN",
             "fill": 0.8500000238418579,
             "pressure": 64.80000305175781,
-            "peak": 0.38974177837371826,
+            "peak": 0.3147682249546051,
             "failure": "LOW THRUST"
         },
         {
             "build": "LONG BURN",
             "fill": 0.8500000238418579,
             "pressure": 97.19999694824219,
-            "peak": 2.4279658794403076,
+            "peak": 2.014366865158081,
             "failure": ""
         },
         {
             "build": "LONG BURN",
             "fill": 0.8500000238418579,
             "pressure": 118.80000305175781,
-            "peak": 5.634701251983643,
+            "peak": 4.631611347198486,
             "failure": ""
         },
         {
             "build": "RACER",
             "fill": 0.0,
             "pressure": 123.00000762939453,
-            "peak": 0.6737991571426392,
-            "failure": ""
+            "peak": 0.2277505099773407,
+            "failure": "LOW THRUST"
         },
         {
             "build": "RACER",
             "fill": 0.0,
             "pressure": 184.5,
-            "peak": 1.8612592220306396,
+            "peak": 0.7529101371765137,
             "failure": ""
         },
         {
             "build": "RACER",
             "fill": 0.0,
             "pressure": 225.5,
-            "peak": 2.966085433959961,
-            "failure": "FIN DETACHED"
-        },
-        {
-            "build": "RACER",
-            "fill": 0.15000000596046448,
-            "pressure": 123.00000762939453,
-            "peak": 59.5248908996582,
+            "peak": 1.2552872896194458,
             "failure": ""
         },
         {
             "build": "RACER",
             "fill": 0.15000000596046448,
+            "pressure": 123.00000762939453,
+            "peak": 36.17274475097656,
+            "failure": ""
+        },
+        {
+            "build": "RACER",
+            "fill": 0.15000000596046448,
             "pressure": 184.5,
-            "peak": 91.22492218017578,
+            "peak": 56.115997314453125,
             "failure": ""
         },
         {
             "build": "RACER",
             "fill": 0.15000000596046448,
             "pressure": 225.5,
-            "peak": 108.70259857177734,
-            "failure": "FIN DETACHED"
+            "peak": 68.89258575439453,
+            "failure": ""
         },
         {
             "build": "RACER",
             "fill": 0.30000001192092896,
             "pressure": 123.00000762939453,
-            "peak": 106.31999969482422,
+            "peak": 71.55632781982422,
             "failure": ""
         },
         {
             "build": "RACER",
             "fill": 0.30000001192092896,
             "pressure": 184.5,
-            "peak": 160.44203186035156,
+            "peak": 109.8635025024414,
             "failure": ""
         },
         {
             "build": "RACER",
             "fill": 0.30000001192092896,
             "pressure": 225.5,
-            "peak": 187.0911407470703,
-            "failure": "FIN DETACHED"
+            "peak": 134.8994903564453,
+            "failure": ""
         },
         {
             "build": "RACER",
             "fill": 0.5,
             "pressure": 123.00000762939453,
-            "peak": 122.87085723876953,
+            "peak": 88.52735900878906,
             "failure": ""
         },
         {
             "build": "RACER",
             "fill": 0.5,
             "pressure": 184.5,
-            "peak": 186.8666534423828,
+            "peak": 137.43890380859375,
             "failure": ""
         },
         {
             "build": "RACER",
             "fill": 0.5,
             "pressure": 225.5,
-            "peak": 216.10906982421875,
-            "failure": "FIN DETACHED"
+            "peak": 169.132568359375,
+            "failure": ""
         },
         {
             "build": "RACER",
             "fill": 0.8500000238418579,
             "pressure": 123.00000762939453,
-            "peak": 21.000282287597656,
+            "peak": 16.715669631958008,
             "failure": ""
         },
         {
             "build": "RACER",
             "fill": 0.8500000238418579,
             "pressure": 184.5,
-            "peak": 57.59096908569336,
+            "peak": 44.650943756103516,
             "failure": ""
         },
         {
             "build": "RACER",
             "fill": 0.8500000238418579,
             "pressure": 225.5,
-            "peak": 79.71538543701172,
-            "failure": "FIN DETACHED"
+            "peak": 62.92109298706055,
+            "failure": ""
         }
     ]
 }

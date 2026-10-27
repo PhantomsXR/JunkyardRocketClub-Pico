@@ -1,0 +1,56 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:VisualElement name="height-hud" picking-mode="Ignore">
+    <ui:VisualElement name="scene-shade" picking-mode="Ignore"/>
+    <ui:VisualElement name="top-bar" class="hud-top" picking-mode="Ignore">
+      <ui:Button name="bench-back" text="‹ 工坊" class="back-button"/>
+      <ui:VisualElement name="brand" class="brand" picking-mode="Ignore"><ui:Label text="JRC" class="club-mark"/><ui:VisualElement picking-mode="Ignore"><ui:Label name="chapter" text="破烂火箭社 / 自由实验" class="overline"/><ui:Label name="work-name" text="试验号" class="work-name"/><ui:Label name="autosave" text="改动自动保存 · 材料永久可用" class="subtle"/></ui:VisualElement></ui:VisualElement>
+      <ui:VisualElement name="goal-note" class="goal-note" picking-mode="Ignore"><ui:Label text="下一次突破" class="eyebrow"/><ui:Label name="goal-title" class="goal-title"/><ui:Label name="goal-data" class="goal-data"/></ui:VisualElement>
+      <ui:VisualElement class="hud-spacer" picking-mode="Ignore"/><ui:Label name="points" class="wallet"/>
+      <ui:Button name="collection-open" text="蓝图库" class="hud-button"/><ui:Button name="settings-open" text="选项" class="hud-button"/>
+    </ui:VisualElement>
+    <ui:VisualElement name="selection-panel" class="materials screen-blocker">
+      <ui:ScrollView name="category-scroll" mode="Horizontal" class="category-scroll" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden"><ui:VisualElement name="categories" class="categories"/></ui:ScrollView>
+      <ui:VisualElement class="material-content"><ui:VisualElement class="material-heading"><ui:Label name="category-title" text="尾翼"/><ui:Label name="catalog-count" class="subtle"/></ui:VisualElement><ui:ScrollView name="part-browser" horizontal-scroller-visibility="Hidden"><ui:VisualElement name="part-pages" class="material-grid"/></ui:ScrollView><ui:Label text="已拥有的材料可重复使用。&#10;失败也不会消耗材料。" class="material-footnote"/></ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="part-context" class="paper context screen-blocker">
+      <ui:VisualElement class="context-heading"><ui:Label name="context-mode" class="eyebrow"/><ui:Button name="selection-close" text="×" class="close-button"/></ui:VisualElement>
+      <ui:ScrollView name="context-scroll" horizontal-scroller-visibility="Hidden"><ui:Label name="part-name" class="part-name"/><ui:VisualElement name="installed-locations" class="installed-locations"/><ui:Button name="add-another" text="安装到其他接口" class="add-another"/><ui:Label name="part-tradeoff" class="context-copy"/><ui:Label name="part-data" class="part-data"/>
+        <ui:VisualElement name="quantity-row" class="quantity-row"><ui:Label text="对称数量" class="field-caption"/><ui:VisualElement name="quantities" class="row"/></ui:VisualElement>
+        <ui:Label name="attachment-label" class="attachment-label"/><ui:Button name="socket-list" text="查看兼容接口列表" class="text-link"/>
+        <ui:VisualElement name="edit-controls"><ui:Label name="selection-description" class="context-copy"/><ui:VisualElement class="row"><ui:Button name="move-up" text="上移"/><ui:Button name="move-down" text="下移"/></ui:VisualElement><ui:VisualElement class="row"><ui:Button name="rotate-left" text="旋转 −"/><ui:Button name="rotate-right" text="旋转 +"/></ui:VisualElement><ui:VisualElement class="row"><ui:Button name="module-left" text="向左微调"/><ui:Button name="module-right" text="向右微调"/></ui:VisualElement><ui:Button name="nozzle-mode"/>
+          <ui:VisualElement name="timing-controls"><ui:Label text="自动事件 · 发射前设定" class="field-caption"/><ui:Slider name="stage-delay" label="启动延时 / s" low-value="0" high-value="3" show-input-field="true"/><ui:Toggle name="stage-separate" label="自动分离"/><ui:Slider name="stage-time" label="分离时刻 / s" low-value="0.2" high-value="8" show-input-field="true"/><ui:Label name="timing-message" class="context-copy"/><ui:Button name="timing-apply" text="应用时序"/></ui:VisualElement>
+          <ui:Button name="replace-part" text="换一种同类材料"/>
+        </ui:VisualElement>
+      </ui:ScrollView><ui:Button name="remove-core" text="拆下所选部件" class="destructive"/><ui:Button name="remove-module" text="拆下这条分支" class="destructive"/><ui:Button name="install" text="装到高亮接口" class="ink-button"/><ui:Label name="context-hint" class="small-tip"/>
+    </ui:VisualElement>
+    <ui:VisualElement name="socket-layer" picking-mode="Ignore"/>
+    <ui:Label name="placement-prompt" text="选择亮起的接口，看看它装上去的样子。" class="placement-prompt" picking-mode="Ignore"/>
+    <ui:VisualElement name="empty-bench" picking-mode="Ignore"><ui:Label text="从一个瓶子开始，做点怪东西。" class="empty-title"/><ui:Label text="在材料盘选择瓶身，再点工作架安装。"/></ui:VisualElement>
+    <ui:VisualElement name="workshop-tools" class="tools screen-blocker"><ui:Button name="undo" text="↶ 撤销"/><ui:Button name="redo" text="↷ 重做"/><ui:Button name="camera-reset" text="视角"/><ui:Button name="clear" text="清空"/></ui:VisualElement>
+    <ui:VisualElement name="assembly-summary" class="assembly-summary" picking-mode="Ignore"><ui:Label name="mass-summary"/><ui:Label name="structure-status" class="subtle"/></ui:VisualElement>
+    <ui:Label name="object-name" class="object-name" picking-mode="Ignore"/>
+    <ui:VisualElement name="power-panel" class="paper power-panel screen-blocker"><ui:Label text="液体 + 压缩空气" class="power-heading"/><ui:Label text="没有万能参数，留一次实验给好奇心。" class="power-subheading"/><ui:VisualElement class="power-tabs"><ui:Button name="water-tab" text="水量"/><ui:Button name="pressure-tab" text="压力"/></ui:VisualElement>
+      <ui:ScrollView name="power-scroll" horizontal-scroller-visibility="Hidden"><ui:VisualElement name="water-group"><ui:Label text="推进液" class="liquid-caption"/><ui:VisualElement name="liquid-kind" class="row liquid-choices"/><ui:VisualElement class="readout-row"><ui:Label text="装液量"/><ui:Label name="fill-readout" class="number"/></ui:VisualElement><ui:Slider name="water-slider" low-value="0" high-value="0.85"/>
+        <ui:VisualElement class="row water-presets"><ui:Button name="less-water" text="− 10%"/><ui:Button name="fill" text="30%"/><ui:Button name="more-water" text="+ 10%"/></ui:VisualElement><ui:Label name="water-state" class="context-copy"/></ui:VisualElement>
+      <ui:VisualElement name="pressure-group"><ui:VisualElement class="readout-row"><ui:Label text="压力"/><ui:Label name="power-readout" class="number"/></ui:VisualElement><ui:Slider name="pressure-slider" low-value="0" high-value="100"/>
+        <ui:VisualElement class="pressure-scale" picking-mode="Ignore"><ui:VisualElement class="safe-band"/><ui:VisualElement class="edge-band"/><ui:VisualElement class="danger-band"/><ui:VisualElement name="pressure-marker"/></ui:VisualElement>
+        <ui:Label name="pressure-risk" class="risk-box"/><ui:VisualElement class="row pump-actions"><ui:Button name="pump" text="打气 +8"/><ui:Button name="vent" text="泄压"/></ui:VisualElement></ui:VisualElement>
+      <ui:Button name="preflight-details" text="查看质量、结构与自动时序 →" class="text-link"/></ui:ScrollView>
+    </ui:VisualElement>
+    <ui:Button name="preflight-checks" class="checks screen-blocker"><ui:Label text="发射检查 · 查看明细 →" class="check-title"/><ui:Label name="check-summary"/></ui:Button>
+    <ui:VisualElement name="bottom" class="launch-corner" picking-mode="Ignore"><ui:Label name="hint" class="launch-hint" picking-mode="Ignore"/><ui:Button name="primary" class="primary"/></ui:VisualElement>
+    <ui:VisualElement name="countdown-panel" class="countdown-panel" picking-mode="Ignore"><ui:Label name="countdown"/><ui:Label text="所有决定已经锁定"/><ui:Button name="countdown-cancel" text="取消倒数"/></ui:VisualElement>
+    <ui:VisualElement name="flight-panel" class="flight-panel" picking-mode="Ignore"><ui:Label text="当前高度" class="eyebrow"/><ui:Label name="live-height" class="live-height"/><ui:Label name="flight-state"/><ui:Label name="flight-record" class="flight-record"/></ui:VisualElement>
+    <ui:Label name="record-beat" class="record-beat" picking-mode="Ignore"/>
+    <ui:VisualElement name="height-ruler" class="height-ruler" picking-mode="Ignore"><ui:Label name="ruler-top"/><ui:Label name="ruler-target"/><ui:Label text="0 m"/></ui:VisualElement>
+    <ui:Label name="flight-lock" text="设计已经锁定 · 现在只管看它飞" class="flight-lock" picking-mode="Ignore"/>
+    <ui:VisualElement name="spectator-controls" class="spectator-controls screen-blocker"><ui:Button name="view-follow" text="跟随"/><ui:Button name="view-wide" text="远景"/></ui:VisualElement>
+    <ui:VisualElement name="result-panel" class="result-panel screen-blocker"><ui:ScrollView name="result-hero-scroll" class="result-hero" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden"><ui:Label name="result-title" class="eyebrow"/><ui:Label name="result-message" class="result-message"/><ui:Label name="result-height" class="result-height"/><ui:Label name="result-record" class="record-stamp"/><ui:Label name="result-goal" class="result-goal"/><ui:Label name="result-next" class="result-next"/></ui:ScrollView>
+      <ui:VisualElement class="result-detail"><ui:ScrollView name="result-reading" horizontal-scroller-visibility="Hidden"><ui:Label name="result-points" class="result-points"/><ui:Label name="reward-detail" class="reward-detail"/><ui:VisualElement class="chart-box"><ui:VisualElement name="result-plot"/><ui:Label name="plot-caption" class="plot-caption"/></ui:VisualElement><ui:Label name="result-observation" class="result-observation"/><ui:Label name="result-detail" class="result-advice"/>
+      </ui:ScrollView><ui:VisualElement class="result-spacer"/><ui:VisualElement class="row result-actions"><ui:Button name="result-modify" text="改一处，再试 →" class="primary"/><ui:Button name="retry-same" text="原样再飞"/></ui:VisualElement><ui:VisualElement class="row result-links"><ui:Button name="result-save" text="保存这个造法" class="text-link"/><ui:Button name="reward-details" text="查看收益明细" class="text-link"/><ui:Button name="result-library" text="试验记录" class="text-link"/></ui:VisualElement></ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="toast" class="toast" picking-mode="Ignore"><ui:Label name="toast-message" picking-mode="Ignore"/><ui:Button name="toast-undo" text="撤销"/></ui:VisualElement>
+    <ui:VisualElement name="modal-layer" class="modal-layer"><ui:VisualElement name="modal-safe-area" picking-mode="Ignore"><ui:VisualElement name="modal-dialog" class="paper modal-dialog"><ui:Label name="modal-title" class="modal-title"/><ui:ScrollView name="modal-body" horizontal-scroller-visibility="Hidden"/><ui:VisualElement name="modal-actions" class="row modal-actions"/></ui:VisualElement></ui:VisualElement></ui:VisualElement>
+    <ui:VisualElement name="camera-fade" picking-mode="Ignore"/>
+  </ui:VisualElement>
+</ui:UXML>

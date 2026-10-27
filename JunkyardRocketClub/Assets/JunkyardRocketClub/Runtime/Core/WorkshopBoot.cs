@@ -8,6 +8,7 @@ namespace JunkyardRocketClub
     {
         public WorkshopSession session;
         public WorkshopAssets assets;
+        public bool heightProgression;
         public GameObject environmentInstance,benchInstance;
         Transform world;
         WorkshopFlow flow;Material runtimeSky;
@@ -15,12 +16,13 @@ namespace JunkyardRocketClub
         {
             if(!assets){Debug.LogError("Workshop bootstrap requires its authored asset catalog.",this);enabled=false;return;}
             WorkshopAssets.Active=assets;
-            Application.targetFrameRate=72;Time.fixedDeltaTime=1f/72f;
+            Application.targetFrameRate=60;Time.fixedDeltaTime=heightProgression?HeightCareerRules.Active.fixedStep:1f/72f;
             world=new GameObject("Junkyard Rocket Club Workshop").transform;
             if(WorkshopPlatform.TouchControls)world.gameObject.AddComponent<WorkshopMobileQuality>().Setup(assets.phonePipeline);
             session=world.gameObject.AddComponent<WorkshopSession>();session.feedback=world.gameObject.AddComponent<FeedbackDirector>();
+            if(heightProgression){session.heightWorkshop=world.gameObject.AddComponent<HeightWorkshop>();session.heightWorkshop.session=session;}
             var rigGo=new GameObject("XR Origin");rigGo.SetActive(false);rigGo.transform.position=new Vector3(0,0,-1.35f);
-            session.rig=rigGo.AddComponent<WorkshopRig>();session.rig.Setup();rigGo.SetActive(true);
+            session.rig=rigGo.AddComponent<WorkshopRig>();session.rig.Setup();session.rig.heightWorkshop=session.heightWorkshop;rigGo.SetActive(true);
             var camera=session.rig.view;camera.clearFlags=CameraClearFlags.Skybox;camera.backgroundColor=new Color(.72f,.83f,.84f);camera.allowHDR=true;
             var sky=runtimeSky=Instantiate(assets.skyMaterial);sky.name="Lakeside daylight sky";RenderSettings.skybox=sky;
             RenderSettings.ambientMode=AmbientMode.Trilight;RenderSettings.ambientSkyColor=new Color(.48f,.65f,.78f);RenderSettings.ambientEquatorColor=new Color(.52f,.59f,.57f);RenderSettings.ambientGroundColor=new Color(.25f,.28f,.22f);
@@ -36,18 +38,21 @@ namespace JunkyardRocketClub
             var cameraData=camera.GetUniversalAdditionalCameraData();cameraData.renderPostProcessing=true;if(session.rig.desktop){cameraData.antialiasing=AntialiasingMode.SubpixelMorphologicalAntiAliasing;cameraData.antialiasingQuality=AntialiasingQuality.High;}
             if(environmentInstance)environmentInstance.transform.SetParent(world,true);else Instantiate(assets.environmentPrefab,world);
             FixLaunchSurface();
+            if(heightProgression)world.gameObject.AddComponent<WorkshopLaunchStand>().Setup();
             if(benchInstance)benchInstance.transform.SetParent(world,true);else Instantiate(assets.benchPrefab,world);
             session.preview=WorkshopArt.Shape("Snap preview",PrimitiveType.Sphere,world,Vector3.zero,Vector3.one*.045f,WorkshopArt.TealMat).transform;session.preview.gameObject.SetActive(false);
             Parts();
             var uiInput=new GameObject("World space UI input").AddComponent<UnityEngine.UIElements.PanelInputConfiguration>();
             uiInput.panelInputRedirection=UnityEngine.UIElements.PanelInputConfiguration.PanelInputRedirection.Never;
-            uiInput.processWorldSpaceInput=!session.rig.touch;uiInput.maxInteractionDistance=12;
+            uiInput.processWorldSpaceInput=!session.rig.touch&&(!heightProgression||WorkshopPlatform.WantsXR);uiInput.maxInteractionDistance=12;
             world.gameObject.AddComponent<UnityEngine.XR.Interaction.Toolkit.UI.XRUIToolkitManager>();
             flow=world.gameObject.AddComponent<WorkshopFlow>();flow.session=session;
             Controls();Shop();Liquids();
             if(!WorkshopPlatform.WantsXR)foreach(var sample in world.GetComponentsInChildren<WorkshopStockSample>())if(sample.name.StartsWith("Bench supply"))sample.gameObject.SetActive(false);
-            if(session.rig.touch)world.gameObject.AddComponent<WorkshopMobileController>().Setup(session,flow);
-            world.gameObject.AddComponent<WorkshopAssemblyInspection>().Setup(session);
+            if(session.rig.touch&&!heightProgression)world.gameObject.AddComponent<WorkshopMobileController>().Setup(session,flow);
+            if(!heightProgression)world.gameObject.AddComponent<WorkshopAssemblyInspection>().Setup(session);
+            else session.heightWorkshop.Setup(flow);
+            if(heightProgression)world.gameObject.AddComponent<WorkshopLookDevelopment>().Setup(session);
             if(session.rig.desktop){var reflection=new GameObject("Workshop material reflections");reflection.transform.SetParent(world,false);reflection.transform.position=new Vector3(0,1.65f,.4f);reflection.AddComponent<WorkshopEnvironmentReflection>();}
         }
         void FixLaunchSurface()

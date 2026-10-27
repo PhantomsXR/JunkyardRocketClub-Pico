@@ -23,7 +23,7 @@ namespace JunkyardRocketClub
         {
             get
             {
-#if JRC_PHONE
+#if !JRC_XR
                 return false;
 #elif UNITY_EDITOR
                 return !UnityEditor.EditorPrefs.GetBool(PreviewKey,false)&&XRSettings.isDeviceActive;

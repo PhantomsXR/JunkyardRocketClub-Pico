@@ -3,7 +3,8 @@ using UnityEngine;
 
 namespace JunkyardRocketClub
 {
-    public enum PartKind { Bottle, Nose, Fin, Nozzle, Tape, Weight }
+    public enum PartKind { Bottle, Nose, Fin, Nozzle, Tape, Weight, Connector, Utility }
+    public enum ModuleAbility { None, Serial, Parallel, Separation, Spring, Balloon }
     public enum SessionPhase { Build, Mounted, Pumping, Countdown, Flying, Result }
 
     [CreateAssetMenu(menuName = "Junkyard Rocket Club/Part")]
@@ -11,6 +12,9 @@ namespace JunkyardRocketClub
     {
         public string id;
         public string title;
+        public ModuleAbility ability;
+        public float impulse,auxiliaryThrust,auxiliaryDuration,connectionLoad=10000;
+        public string description;
         public PartKind kind;
         public string model;
         public GameObject visualPrefab;
@@ -35,12 +39,17 @@ namespace JunkyardRocketClub
     {
         public float dryMass, capacityLitres, fill, pressure, drag, stability, strength, nozzleArea,finStrength;
         public float liquidDensity,flowEfficiency;
+        public float motorThrust,motorDuration,motorFuelMass;
         public int finCount;
         public bool hasNozzle;
+        public PropulsionUnitSpec[] units;
+        public Vector3 dryMoment;
+        public float launchImpulse,auxiliaryThrust,auxiliaryDuration,baseDrag;
+        public FlightPartMass[] flightParts;
     }
 
     /// <summary>Water/air force model shared by live PhysX flight and deterministic design checks.</summary>
-    public sealed class RocketFlight
+    public sealed partial class RocketFlight
     {
         public Vector3 position, velocity;
         public float peak, water, pressure, elapsed, tilt;
@@ -66,20 +75,24 @@ namespace JunkyardRocketClub
             LaunchPressure=snapshot.pressure;
             asymmetry = Mathf.Max(0f, .7f - snapshot.stability);
             if (!snapshot.hasNozzle) { failure = "MISSING NOZZLE"; finished = true; }
+            InitializeUnits(snapshot);
             if (snapshot.pressure > snapshot.strength * 1.23f)
             { failure = "BOTTLE BURST"; finished = true; }
         }
 
-        public float RemainingPressure=>water>0?pressure:pressure*Mathf.Clamp01(1-airTime/.3f);
-        public float CurrentMass=>Mathf.Max(.04f,spec.dryMass+water*density);
+        public float RemainingPressure=>HasUnits?UnitPressure:water>0?pressure:pressure*Mathf.Clamp01(1-airTime/.3f);
+        public float CurrentMass=>HasUnits?UnitMass:Mathf.Max(.04f,spec.dryMass+water*density+spec.motorFuelMass*Mathf.Clamp01(1-elapsed/Mathf.Max(.01f,spec.motorDuration)));
         // Shared water/air model supplies Newtons to PhysX at FixedUpdate.
         public Vector3 PropulsionForces(float dt,Vector3 currentVelocity,Vector3? orientation=null)
         {
             if(finished||dt<=0)return Vector3.zero;
+            if(HasUnits)return UnitForces(dt,currentVelocity,orientation??Vector3.up);
             elapsed += dt;
             var mass = Mathf.Max(.04f, spec.dryMass + water*density);
             float thrust = 0f;
-            if (water > 0f)
+            if(spec.motorDuration>0)
+            {thrust=elapsed<=spec.motorDuration?spec.motorThrust:0;pressure=0;}
+            else if (water > 0f)
             {
                 var air = Mathf.Max(.04f, spec.capacityLitres - water);
                 var delta = Mathf.Max(0f, gasPressure * Mathf.Pow(initialAir / air, 1.25f) - 101325f);
@@ -103,7 +116,8 @@ namespace JunkyardRocketClub
             return (orientation??direction)*thrust+dragForce;
         }
         public void UpdateAssembly(RocketSpec value)
-        {spec=value;asymmetry=Mathf.Max(0,.7f-spec.stability);}
+        {if(HasUnits){spec.stability=value.stability;spec.finCount=value.finCount;spec.drag=value.drag;spec.baseDrag=value.baseDrag;}else spec=value;asymmetry=Mathf.Max(0,.7f-spec.stability);}
+        public void StopThrustAtContact(){HasThrust=false;}
         public void CompleteFlight(string reason)
         {finished=true;failure=reason;}
 
@@ -116,12 +130,12 @@ namespace JunkyardRocketClub
             peak = Mathf.Max(peak, position.y);
             if (elapsed > .5f && position.y < .05f && peak < .4f)
             { failure = "LOW THRUST"; finished = true; }
-            else if (elapsed > .5f && velocity.y <= 0f && peak > .4f)
+            else if (elapsed > .5f && velocity.y <= 0f && peak > .4f && !HasPendingUnit)
             {
                 finished = true;
                 failure = null; // Deterministic scan stops at apogee; it is not a live landing report.
             }
-            if (elapsed > 20f) finished = true;
+            if (elapsed > 60f) finished = true;
         }
     }
 }

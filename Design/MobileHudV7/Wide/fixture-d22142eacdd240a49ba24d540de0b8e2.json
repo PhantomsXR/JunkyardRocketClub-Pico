@@ -1,0 +1,322 @@
+{
+    "version": 1,
+    "coins": 35,
+    "goals": 0,
+    "recordBands": 0,
+    "activeMission": 0,
+    "heightCatalogMigrated": false,
+    "tutorialSkipped": true,
+    "tutorialStep": 1,
+    "buildNodes": [
+        {
+            "instanceId": "76422279252e4287b832f2512c5cfe0f",
+            "definitionId": "J01",
+            "parentId": "root",
+            "socket": "top",
+            "offset": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "radialAngle": 0.0,
+            "delay": 0.800000011920929,
+            "separation": 2.4000000953674316,
+            "autoSeparate": true
+        },
+        {
+            "instanceId": "b2ed96c727f34f3388f4509d64499c06",
+            "definitionId": "B03",
+            "parentId": "76422279252e4287b832f2512c5cfe0f",
+            "socket": "upper",
+            "offset": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "radialAngle": 0.0,
+            "delay": 0.800000011920929,
+            "separation": 2.4000000953674316,
+            "autoSeparate": true
+        },
+        {
+            "instanceId": "fa508a2840a94a77a329e5ab65b643a2",
+            "definitionId": "J02",
+            "parentId": "b2ed96c727f34f3388f4509d64499c06",
+            "socket": "top",
+            "offset": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "radialAngle": 0.0,
+            "delay": 0.800000011920929,
+            "separation": 2.4000000953674316,
+            "autoSeparate": true
+        },
+        {
+            "instanceId": "36b1d60950ff46fb9ab0e2ce120ae680",
+            "definitionId": "B01",
+            "parentId": "fa508a2840a94a77a329e5ab65b643a2",
+            "socket": "upper",
+            "offset": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "radialAngle": 0.0,
+            "delay": 0.800000011920929,
+            "separation": 2.4000000953674316,
+            "autoSeparate": true
+        },
+        {
+            "instanceId": "0492f1b1e833414ab760e9676851e52e",
+            "definitionId": "F01",
+            "parentId": "b2ed96c727f34f3388f4509d64499c06",
+            "socket": "body",
+            "offset": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "radialAngle": 0.0,
+            "delay": 0.800000011920929,
+            "separation": 2.4000000953674316,
+            "autoSeparate": true
+        },
+        {
+            "instanceId": "4569c129544b441fb7819123c75aaa33",
+            "definitionId": "F01",
+            "parentId": "b2ed96c727f34f3388f4509d64499c06",
+            "socket": "body",
+            "offset": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "radialAngle": 120.0,
+            "delay": 0.800000011920929,
+            "separation": 2.4000000953674316,
+            "autoSeparate": true
+        },
+        {
+            "instanceId": "46125e8b48e249ffa1135a91c85c0b48",
+            "definitionId": "F01",
+            "parentId": "b2ed96c727f34f3388f4509d64499c06",
+            "socket": "body",
+            "offset": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "radialAngle": 240.0,
+            "delay": 0.800000011920929,
+            "separation": 2.4000000953674316,
+            "autoSeparate": true
+        },
+        {
+            "instanceId": "0996155b4b53421aa7f18e6f8e0f1d36",
+            "definitionId": "R01",
+            "parentId": "b2ed96c727f34f3388f4509d64499c06",
+            "socket": "body",
+            "offset": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "radialAngle": 0.0,
+            "delay": 0.800000011920929,
+            "separation": 2.4000000953674316,
+            "autoSeparate": true
+        },
+        {
+            "instanceId": "023718cdf7c14bb79edfe09bb7073af9",
+            "definitionId": "F01",
+            "parentId": "36b1d60950ff46fb9ab0e2ce120ae680",
+            "socket": "body",
+            "offset": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "radialAngle": 0.0,
+            "delay": 0.800000011920929,
+            "separation": 2.4000000953674316,
+            "autoSeparate": true
+        },
+        {
+            "instanceId": "60d62957f6ee4555b080c4001b63c4ac",
+            "definitionId": "F01",
+            "parentId": "36b1d60950ff46fb9ab0e2ce120ae680",
+            "socket": "body",
+            "offset": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "radialAngle": 120.0,
+            "delay": 0.800000011920929,
+            "separation": 2.4000000953674316,
+            "autoSeparate": true
+        },
+        {
+            "instanceId": "a879f16172d146b2b61fc66a8bdb122f",
+            "definitionId": "F01",
+            "parentId": "36b1d60950ff46fb9ab0e2ce120ae680",
+            "socket": "body",
+            "offset": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "radialAngle": 240.0,
+            "delay": 0.800000011920929,
+            "separation": 2.4000000953674316,
+            "autoSeparate": true
+        },
+        {
+            "instanceId": "8c44a8e62632488ca8f058a2fb59ddad",
+            "definitionId": "R01",
+            "parentId": "36b1d60950ff46fb9ab0e2ce120ae680",
+            "socket": "body",
+            "offset": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "radialAngle": 0.0,
+            "delay": 0.800000011920929,
+            "separation": 2.4000000953674316,
+            "autoSeparate": true
+        }
+    ],
+    "library": [],
+    "nozzleMode": 1,
+    "selectedDesign": 0,
+    "designs": [
+        {
+            "name": "试验号",
+            "liquid": "water",
+            "tape": "",
+            "favorite": false,
+            "libraryId": "",
+            "bestHeight": 0.0,
+            "nodes": [],
+            "nozzleMode": 1,
+            "version": 1,
+            "preparedPressure": 0.0,
+            "saved": false,
+            "fill": 0.30000001192092896,
+            "power": 0.6499999761581421,
+            "launchAngle": 0.0,
+            "pieces": []
+        },
+        {
+            "name": "试验号",
+            "liquid": "water",
+            "tape": "",
+            "favorite": false,
+            "libraryId": "",
+            "bestHeight": 0.0,
+            "nodes": [],
+            "nozzleMode": 1,
+            "version": 1,
+            "preparedPressure": 0.0,
+            "saved": false,
+            "fill": 0.30000001192092896,
+            "power": 0.6499999761581421,
+            "launchAngle": 0.0,
+            "pieces": []
+        }
+    ],
+    "exhibits": [],
+    "launchAngle": 0.0,
+    "completedMissions": [],
+    "best": 0.0,
+    "water": 0.8500000238418579,
+    "seatLift": 0.0,
+    "muted": false,
+    "uiScale": 1.0,
+    "uiLeftHanded": false,
+    "uiReduceMotion": false,
+    "uiHighContrast": false,
+    "heightDesignName": "",
+    "owned": [
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07",
+        "B08",
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "F06",
+        "J01",
+        "J02",
+        "J03",
+        "J04",
+        "N01",
+        "N02",
+        "N03",
+        "N04",
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "R01",
+        "R02",
+        "U01",
+        "U02",
+        "W01",
+        "W02"
+    ],
+    "settled": [],
+    "blueprint": [
+        {
+            "id": "B02",
+            "slot": -1,
+            "freePose": false,
+            "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 0.0
+            }
+        },
+        {
+            "id": "P01",
+            "slot": 101,
+            "freePose": true,
+            "position": {
+                "x": 0.0,
+                "y": -0.21000000834465027,
+                "z": 0.0
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+            }
+        }
+    ],
+    "tape": "",
+    "liquid": "soda",
+    "launchPower": 0.6499999761581421,
+    "heightRulesVersion": 2,
+    "heightGrantCount": 0,
+    "heightMilestones": [],
+    "heightResearch": [],
+    "preparedPressure": 65.0,
+    "padLevel": 1,
+    "chemicalUnlocked": false
+}

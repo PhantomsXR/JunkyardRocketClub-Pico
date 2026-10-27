@@ -1,0 +1,634 @@
+{
+    "passed": true,
+    "mobile": true,
+    "error": "",
+    "width": 1334,
+    "height": 750,
+    "checks": [
+        "PC and phone start without XR initialization",
+        "First height clears configured milestones and pays record improvement",
+        "Duplicate run cannot pay twice",
+        "Same height grants no new record or milestone money",
+        "Repeated failure and repeat designs exhaust the finite launch grant",
+        "Invalid height cannot corrupt wallet or record",
+        "Money alone cannot bypass a material's height unlock",
+        "Reached milestone permits permanent material unlock",
+        "Repeated installation rights never consume more coins",
+        "Purchases and milestones persist across reload",
+        "Old progression migrates without losing coins or regranting milestones",
+        "81 design configurations repeat deterministically and reach early height targets",
+        "An empty assembly cannot advance",
+        "Native screen pointer installs bottle and requires a nozzle",
+        "Valid bottle plus nozzle passes assembly checks",
+        "Screen pointer installs a symmetric three-fin group",
+        "Symmetric group undoes as one edit",
+        "Screen panels block world gestures on both mouse and touch",
+        "A UI press never starts a world drag",
+        "Assembly completion enters shared power preparation",
+        "Native screen pointer prepares water propulsion",
+        "Changing water amount releases the previous charge",
+        "Shared pump commands produce a valid launch charge",
+        "Versioned blueprint captures actual pressure and water",
+        "Retired chemical and candy boosts are unavailable",
+        "Rocket transfer completes",
+        "Countdown locks the launch design",
+        "Flight rejects pressure, water and assembly edits",
+        "Flight rejects pressure, water and assembly edits",
+        "Live rigidbody simulation lands and records a trajectory",
+        "Spectator camera keeps the rocket readable on this platform",
+        "Spectator camera returns to workshop after landing",
+        "Result actions remain visible above the bottom action bar",
+        "Live flight settlement is idempotent",
+        "Result saves the actual launch blueprint",
+        "Rocket transfer completes",
+        "Original-design retry preserves parts, water and pressure",
+        "Rocket transfer completes",
+        "Flight rejects pressure, water and assembly edits",
+        "Flight rejects pressure, water and assembly edits",
+        "Live rigidbody simulation lands and records a trajectory",
+        "Spectator camera keeps the rocket readable on this platform",
+        "Spectator camera returns to workshop after landing",
+        "Result actions remain visible above the bottom action bar",
+        "Repeated live blueprint reaches approximately the same measured peak",
+        "Rocket transfer completes",
+        "Modify action returns the same rocket to assembly",
+        "Duplicate preserves original blueprint in the other slot",
+        "Unsupported blueprint version is rejected without clearing construction",
+        "Loading a blueprint restores its pressure and water setup",
+        "Height experiment archive is separate from legacy campaign reports"
+    ],
+    "errors": [],
+    "liveHeights": [
+        28.257715225219727,
+        28.257715225219727
+    ],
+    "scans": [
+        {
+            "bottle": "01",
+            "nozzle": "06",
+            "fill": 0.15000000596046448,
+            "pressure": 44.400001525878906,
+            "peak": 13.161503791809082
+        },
+        {
+            "bottle": "01",
+            "nozzle": "06",
+            "fill": 0.15000000596046448,
+            "pressure": 62.900001525878906,
+            "peak": 19.476369857788086
+        },
+        {
+            "bottle": "01",
+            "nozzle": "06",
+            "fill": 0.15000000596046448,
+            "pressure": 81.4000015258789,
+            "peak": 25.661638259887695
+        },
+        {
+            "bottle": "01",
+            "nozzle": "06",
+            "fill": 0.30000001192092896,
+            "pressure": 44.400001525878906,
+            "peak": 23.362890243530273
+        },
+        {
+            "bottle": "01",
+            "nozzle": "06",
+            "fill": 0.30000001192092896,
+            "pressure": 62.900001525878906,
+            "peak": 34.394866943359375
+        },
+        {
+            "bottle": "01",
+            "nozzle": "06",
+            "fill": 0.30000001192092896,
+            "pressure": 81.4000015258789,
+            "peak": 44.69124984741211
+        },
+        {
+            "bottle": "01",
+            "nozzle": "06",
+            "fill": 0.5,
+            "pressure": 44.400001525878906,
+            "peak": 23.26275634765625
+        },
+        {
+            "bottle": "01",
+            "nozzle": "06",
+            "fill": 0.5,
+            "pressure": 62.900001525878906,
+            "peak": 37.363121032714844
+        },
+        {
+            "bottle": "01",
+            "nozzle": "06",
+            "fill": 0.5,
+            "pressure": 81.4000015258789,
+            "peak": 50.14705276489258
+        },
+        {
+            "bottle": "01",
+            "nozzle": "07",
+            "fill": 0.15000000596046448,
+            "pressure": 44.400001525878906,
+            "peak": 11.686439514160156
+        },
+        {
+            "bottle": "01",
+            "nozzle": "07",
+            "fill": 0.15000000596046448,
+            "pressure": 62.900001525878906,
+            "peak": 17.064136505126953
+        },
+        {
+            "bottle": "01",
+            "nozzle": "07",
+            "fill": 0.15000000596046448,
+            "pressure": 81.4000015258789,
+            "peak": 21.905893325805664
+        },
+        {
+            "bottle": "01",
+            "nozzle": "07",
+            "fill": 0.30000001192092896,
+            "pressure": 44.400001525878906,
+            "peak": 21.977529525756836
+        },
+        {
+            "bottle": "01",
+            "nozzle": "07",
+            "fill": 0.30000001192092896,
+            "pressure": 62.900001525878906,
+            "peak": 31.748884201049805
+        },
+        {
+            "bottle": "01",
+            "nozzle": "07",
+            "fill": 0.30000001192092896,
+            "pressure": 81.4000015258789,
+            "peak": 40.89033508300781
+        },
+        {
+            "bottle": "01",
+            "nozzle": "07",
+            "fill": 0.5,
+            "pressure": 44.400001525878906,
+            "peak": 24.058494567871094
+        },
+        {
+            "bottle": "01",
+            "nozzle": "07",
+            "fill": 0.5,
+            "pressure": 62.900001525878906,
+            "peak": 36.61378479003906
+        },
+        {
+            "bottle": "01",
+            "nozzle": "07",
+            "fill": 0.5,
+            "pressure": 81.4000015258789,
+            "peak": 48.06581497192383
+        },
+        {
+            "bottle": "01",
+            "nozzle": "20",
+            "fill": 0.15000000596046448,
+            "pressure": 44.400001525878906,
+            "peak": 12.766605377197266
+        },
+        {
+            "bottle": "01",
+            "nozzle": "20",
+            "fill": 0.15000000596046448,
+            "pressure": 62.900001525878906,
+            "peak": 18.574430465698242
+        },
+        {
+            "bottle": "01",
+            "nozzle": "20",
+            "fill": 0.15000000596046448,
+            "pressure": 81.4000015258789,
+            "peak": 24.544233322143555
+        },
+        {
+            "bottle": "01",
+            "nozzle": "20",
+            "fill": 0.30000001192092896,
+            "pressure": 44.400001525878906,
+            "peak": 23.294374465942383
+        },
+        {
+            "bottle": "01",
+            "nozzle": "20",
+            "fill": 0.30000001192092896,
+            "pressure": 62.900001525878906,
+            "peak": 33.670997619628906
+        },
+        {
+            "bottle": "01",
+            "nozzle": "20",
+            "fill": 0.30000001192092896,
+            "pressure": 81.4000015258789,
+            "peak": 43.66312789916992
+        },
+        {
+            "bottle": "01",
+            "nozzle": "20",
+            "fill": 0.5,
+            "pressure": 44.400001525878906,
+            "peak": 24.40871810913086
+        },
+        {
+            "bottle": "01",
+            "nozzle": "20",
+            "fill": 0.5,
+            "pressure": 62.900001525878906,
+            "peak": 37.80003356933594
+        },
+        {
+            "bottle": "01",
+            "nozzle": "20",
+            "fill": 0.5,
+            "pressure": 81.4000015258789,
+            "peak": 50.1097297668457
+        },
+        {
+            "bottle": "02",
+            "nozzle": "06",
+            "fill": 0.15000000596046448,
+            "pressure": 58.80000305175781,
+            "peak": 24.908985137939453
+        },
+        {
+            "bottle": "02",
+            "nozzle": "06",
+            "fill": 0.15000000596046448,
+            "pressure": 83.30000305175781,
+            "peak": 35.846595764160156
+        },
+        {
+            "bottle": "02",
+            "nozzle": "06",
+            "fill": 0.15000000596046448,
+            "pressure": 107.80000305175781,
+            "peak": 46.34857177734375
+        },
+        {
+            "bottle": "02",
+            "nozzle": "06",
+            "fill": 0.30000001192092896,
+            "pressure": 58.80000305175781,
+            "peak": 41.27558898925781
+        },
+        {
+            "bottle": "02",
+            "nozzle": "06",
+            "fill": 0.30000001192092896,
+            "pressure": 83.30000305175781,
+            "peak": 59.637935638427734
+        },
+        {
+            "bottle": "02",
+            "nozzle": "06",
+            "fill": 0.30000001192092896,
+            "pressure": 107.80000305175781,
+            "peak": 76.05731201171875
+        },
+        {
+            "bottle": "02",
+            "nozzle": "06",
+            "fill": 0.5,
+            "pressure": 58.80000305175781,
+            "peak": 39.58355712890625
+        },
+        {
+            "bottle": "02",
+            "nozzle": "06",
+            "fill": 0.5,
+            "pressure": 83.30000305175781,
+            "peak": 62.609657287597656
+        },
+        {
+            "bottle": "02",
+            "nozzle": "06",
+            "fill": 0.5,
+            "pressure": 107.80000305175781,
+            "peak": 82.70265197753906
+        },
+        {
+            "bottle": "02",
+            "nozzle": "07",
+            "fill": 0.15000000596046448,
+            "pressure": 58.80000305175781,
+            "peak": 23.452701568603516
+        },
+        {
+            "bottle": "02",
+            "nozzle": "07",
+            "fill": 0.15000000596046448,
+            "pressure": 83.30000305175781,
+            "peak": 33.052940368652344
+        },
+        {
+            "bottle": "02",
+            "nozzle": "07",
+            "fill": 0.15000000596046448,
+            "pressure": 107.80000305175781,
+            "peak": 42.5
+        },
+        {
+            "bottle": "02",
+            "nozzle": "07",
+            "fill": 0.30000001192092896,
+            "pressure": 58.80000305175781,
+            "peak": 41.134559631347656
+        },
+        {
+            "bottle": "02",
+            "nozzle": "07",
+            "fill": 0.30000001192092896,
+            "pressure": 83.30000305175781,
+            "peak": 57.71364212036133
+        },
+        {
+            "bottle": "02",
+            "nozzle": "07",
+            "fill": 0.30000001192092896,
+            "pressure": 107.80000305175781,
+            "peak": 72.80609893798828
+        },
+        {
+            "bottle": "02",
+            "nozzle": "07",
+            "fill": 0.5,
+            "pressure": 58.80000305175781,
+            "peak": 43.70161056518555
+        },
+        {
+            "bottle": "02",
+            "nozzle": "07",
+            "fill": 0.5,
+            "pressure": 83.30000305175781,
+            "peak": 64.2929458618164
+        },
+        {
+            "bottle": "02",
+            "nozzle": "07",
+            "fill": 0.5,
+            "pressure": 107.80000305175781,
+            "peak": 82.59220886230469
+        },
+        {
+            "bottle": "02",
+            "nozzle": "20",
+            "fill": 0.15000000596046448,
+            "pressure": 58.80000305175781,
+            "peak": 24.73594856262207
+        },
+        {
+            "bottle": "02",
+            "nozzle": "20",
+            "fill": 0.15000000596046448,
+            "pressure": 83.30000305175781,
+            "peak": 35.216339111328125
+        },
+        {
+            "bottle": "02",
+            "nozzle": "20",
+            "fill": 0.15000000596046448,
+            "pressure": 107.80000305175781,
+            "peak": 45.19892883300781
+        },
+        {
+            "bottle": "02",
+            "nozzle": "20",
+            "fill": 0.30000001192092896,
+            "pressure": 58.80000305175781,
+            "peak": 42.063480377197266
+        },
+        {
+            "bottle": "02",
+            "nozzle": "20",
+            "fill": 0.30000001192092896,
+            "pressure": 83.30000305175781,
+            "peak": 59.59796142578125
+        },
+        {
+            "bottle": "02",
+            "nozzle": "20",
+            "fill": 0.30000001192092896,
+            "pressure": 107.80000305175781,
+            "peak": 75.42687225341797
+        },
+        {
+            "bottle": "02",
+            "nozzle": "20",
+            "fill": 0.5,
+            "pressure": 58.80000305175781,
+            "peak": 42.93543243408203
+        },
+        {
+            "bottle": "02",
+            "nozzle": "20",
+            "fill": 0.5,
+            "pressure": 83.30000305175781,
+            "peak": 64.74434661865234
+        },
+        {
+            "bottle": "02",
+            "nozzle": "20",
+            "fill": 0.5,
+            "pressure": 107.80000305175781,
+            "peak": 83.79426574707031
+        },
+        {
+            "bottle": "10",
+            "nozzle": "06",
+            "fill": 0.15000000596046448,
+            "pressure": 64.80000305175781,
+            "peak": 32.50474548339844
+        },
+        {
+            "bottle": "10",
+            "nozzle": "06",
+            "fill": 0.15000000596046448,
+            "pressure": 91.80000305175781,
+            "peak": 46.418540954589844
+        },
+        {
+            "bottle": "10",
+            "nozzle": "06",
+            "fill": 0.15000000596046448,
+            "pressure": 118.80000305175781,
+            "peak": 59.589759826660156
+        },
+        {
+            "bottle": "10",
+            "nozzle": "06",
+            "fill": 0.30000001192092896,
+            "pressure": 64.80000305175781,
+            "peak": 52.23383712768555
+        },
+        {
+            "bottle": "10",
+            "nozzle": "06",
+            "fill": 0.30000001192092896,
+            "pressure": 91.80000305175781,
+            "peak": 74.92556762695313
+        },
+        {
+            "bottle": "10",
+            "nozzle": "06",
+            "fill": 0.30000001192092896,
+            "pressure": 118.80000305175781,
+            "peak": 95.00209045410156
+        },
+        {
+            "bottle": "10",
+            "nozzle": "06",
+            "fill": 0.5,
+            "pressure": 64.80000305175781,
+            "peak": 49.375267028808594
+        },
+        {
+            "bottle": "10",
+            "nozzle": "06",
+            "fill": 0.5,
+            "pressure": 91.80000305175781,
+            "peak": 77.48927307128906
+        },
+        {
+            "bottle": "10",
+            "nozzle": "06",
+            "fill": 0.5,
+            "pressure": 118.80000305175781,
+            "peak": 101.7037124633789
+        },
+        {
+            "bottle": "10",
+            "nozzle": "07",
+            "fill": 0.15000000596046448,
+            "pressure": 64.80000305175781,
+            "peak": 30.81016731262207
+        },
+        {
+            "bottle": "10",
+            "nozzle": "07",
+            "fill": 0.15000000596046448,
+            "pressure": 91.80000305175781,
+            "peak": 43.163970947265625
+        },
+        {
+            "bottle": "10",
+            "nozzle": "07",
+            "fill": 0.15000000596046448,
+            "pressure": 118.80000305175781,
+            "peak": 54.81722640991211
+        },
+        {
+            "bottle": "10",
+            "nozzle": "07",
+            "fill": 0.30000001192092896,
+            "pressure": 64.80000305175781,
+            "peak": 52.3354377746582
+        },
+        {
+            "bottle": "10",
+            "nozzle": "07",
+            "fill": 0.30000001192092896,
+            "pressure": 91.80000305175781,
+            "peak": 72.81623077392578
+        },
+        {
+            "bottle": "10",
+            "nozzle": "07",
+            "fill": 0.30000001192092896,
+            "pressure": 118.80000305175781,
+            "peak": 91.24718475341797
+        },
+        {
+            "bottle": "10",
+            "nozzle": "07",
+            "fill": 0.5,
+            "pressure": 64.80000305175781,
+            "peak": 54.85490036010742
+        },
+        {
+            "bottle": "10",
+            "nozzle": "07",
+            "fill": 0.5,
+            "pressure": 91.80000305175781,
+            "peak": 80.01688385009766
+        },
+        {
+            "bottle": "10",
+            "nozzle": "07",
+            "fill": 0.5,
+            "pressure": 118.80000305175781,
+            "peak": 101.9459457397461
+        },
+        {
+            "bottle": "10",
+            "nozzle": "20",
+            "fill": 0.15000000596046448,
+            "pressure": 64.80000305175781,
+            "peak": 32.24721908569336
+        },
+        {
+            "bottle": "10",
+            "nozzle": "20",
+            "fill": 0.15000000596046448,
+            "pressure": 91.80000305175781,
+            "peak": 45.58323669433594
+        },
+        {
+            "bottle": "10",
+            "nozzle": "20",
+            "fill": 0.15000000596046448,
+            "pressure": 118.80000305175781,
+            "peak": 58.24607849121094
+        },
+        {
+            "bottle": "10",
+            "nozzle": "20",
+            "fill": 0.30000001192092896,
+            "pressure": 64.80000305175781,
+            "peak": 53.384578704833984
+        },
+        {
+            "bottle": "10",
+            "nozzle": "20",
+            "fill": 0.30000001192092896,
+            "pressure": 91.80000305175781,
+            "peak": 75.02891540527344
+        },
+        {
+            "bottle": "10",
+            "nozzle": "20",
+            "fill": 0.30000001192092896,
+            "pressure": 118.80000305175781,
+            "peak": 94.18460083007813
+        },
+        {
+            "bottle": "10",
+            "nozzle": "20",
+            "fill": 0.5,
+            "pressure": 64.80000305175781,
+            "peak": 53.730194091796875
+        },
+        {
+            "bottle": "10",
+            "nozzle": "20",
+            "fill": 0.5,
+            "pressure": 91.80000305175781,
+            "peak": 80.20854187011719
+        },
+        {
+            "bottle": "10",
+            "nozzle": "20",
+            "fill": 0.5,
+            "pressure": 118.80000305175781,
+            "peak": 103.10010528564453
+        }
+    ]
+}

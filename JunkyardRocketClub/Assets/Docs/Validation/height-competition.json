@@ -1,0 +1,2481 @@
+{
+    "scanned": 15714,
+    "error": "",
+    "familyBest": [
+        {
+            "family": "轻量单瓶",
+            "design": {
+                "name": "试验号",
+                "liquid": "soda",
+                "tape": "",
+                "favorite": false,
+                "libraryId": "",
+                "bestHeight": 0.0,
+                "nodes": [],
+                "nozzleMode": 1,
+                "version": 1,
+                "preparedPressure": 85.0,
+                "saved": true,
+                "fill": 0.44999998807907104,
+                "power": 0.6499999761581421,
+                "launchAngle": 0.0,
+                "pieces": [
+                    {
+                        "id": "B02",
+                        "slot": -1,
+                        "freePose": false,
+                        "position": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0
+                        },
+                        "rotation": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0,
+                            "w": 0.0
+                        }
+                    },
+                    {
+                        "id": "P01",
+                        "slot": 101,
+                        "freePose": true,
+                        "position": {
+                            "x": 0.0,
+                            "y": -0.21000000834465027,
+                            "z": 0.0
+                        },
+                        "rotation": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0,
+                            "w": 1.0
+                        }
+                    },
+                    {
+                        "id": "F03",
+                        "slot": 0,
+                        "freePose": true,
+                        "position": {
+                            "x": 0.06700000166893005,
+                            "y": -0.09000000357627869,
+                            "z": 0.0
+                        },
+                        "rotation": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0,
+                            "w": 1.0
+                        }
+                    },
+                    {
+                        "id": "F03",
+                        "slot": 1,
+                        "freePose": true,
+                        "position": {
+                            "x": -0.033500004559755325,
+                            "y": -0.09000000357627869,
+                            "z": 0.05802370235323906
+                        },
+                        "rotation": {
+                            "x": 0.0,
+                            "y": -0.866025447845459,
+                            "z": 0.0,
+                            "w": 0.4999999701976776
+                        }
+                    },
+                    {
+                        "id": "F03",
+                        "slot": 2,
+                        "freePose": true,
+                        "position": {
+                            "x": -0.03349999338388443,
+                            "y": -0.09000000357627869,
+                            "z": -0.05802370607852936
+                        },
+                        "rotation": {
+                            "x": 0.0,
+                            "y": -0.8660253882408142,
+                            "z": 0.0,
+                            "w": -0.5000000596046448
+                        }
+                    }
+                ]
+            },
+            "cost": 37,
+            "mass": 0.30900001525878906,
+            "peak": 51.0912971496582,
+            "materials": [
+                "B02",
+                "P01",
+                "F03",
+                "F03",
+                "F03"
+            ]
+        },
+        {
+            "family": "高容量单瓶",
+            "design": {
+                "name": "试验号",
+                "liquid": "soda",
+                "tape": "",
+                "favorite": false,
+                "libraryId": "",
+                "bestHeight": 0.0,
+                "nodes": [],
+                "nozzleMode": 1,
+                "version": 1,
+                "preparedPressure": 179.0,
+                "saved": true,
+                "fill": 0.44999998807907104,
+                "power": 0.6499999761581421,
+                "launchAngle": 0.0,
+                "pieces": [
+                    {
+                        "id": "B06",
+                        "slot": -1,
+                        "freePose": false,
+                        "position": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0
+                        },
+                        "rotation": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0,
+                            "w": 0.0
+                        }
+                    },
+                    {
+                        "id": "P02",
+                        "slot": 101,
+                        "freePose": true,
+                        "position": {
+                            "x": 0.0,
+                            "y": -0.3100000023841858,
+                            "z": 0.0
+                        },
+                        "rotation": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0,
+                            "w": 1.0
+                        }
+                    },
+                    {
+                        "id": "F04",
+                        "slot": 0,
+                        "freePose": true,
+                        "position": {
+                            "x": 0.06700000166893005,
+                            "y": -0.14000000059604645,
+                            "z": 0.0
+                        },
+                        "rotation": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0,
+                            "w": 1.0
+                        }
+                    },
+                    {
+                        "id": "F04",
+                        "slot": 1,
+                        "freePose": true,
+                        "position": {
+                            "x": -0.033500004559755325,
+                            "y": -0.14000000059604645,
+                            "z": 0.05802370235323906
+                        },
+                        "rotation": {
+                            "x": 0.0,
+                            "y": -0.866025447845459,
+                            "z": 0.0,
+                            "w": 0.4999999701976776
+                        }
+                    },
+                    {
+                        "id": "F04",
+                        "slot": 2,
+                        "freePose": true,
+                        "position": {
+                            "x": -0.03349999338388443,
+                            "y": -0.14000000059604645,
+                            "z": -0.05802370607852936
+                        },
+                        "rotation": {
+                            "x": 0.0,
+                            "y": -0.8660253882408142,
+                            "z": 0.0,
+                            "w": -0.5000000596046448
+                        }
+                    },
+                    {
+                        "id": "N02",
+                        "slot": 100,
+                        "freePose": true,
+                        "position": {
+                            "x": 0.0,
+                            "y": 0.2800000011920929,
+                            "z": 0.0
+                        },
+                        "rotation": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0,
+                            "w": 1.0
+                        }
+                    }
+                ]
+            },
+            "cost": 85,
+            "mass": 1.1549999713897705,
+            "peak": 137.94664001464844,
+            "materials": [
+                "B06",
+                "P02",
+                "F04",
+                "F04",
+                "F04",
+                "N02"
+            ]
+        },
+        {
+            "family": "低阻单瓶",
+            "design": {
+                "name": "试验号",
+                "liquid": "soda",
+                "tape": "",
+                "favorite": false,
+                "libraryId": "",
+                "bestHeight": 0.0,
+                "nodes": [],
+                "nozzleMode": 1,
+                "version": 1,
+                "preparedPressure": 94.0,
+                "saved": true,
+                "fill": 0.44999998807907104,
+                "power": 0.6499999761581421,
+                "launchAngle": 0.0,
+                "pieces": [
+                    {
+                        "id": "B07",
+                        "slot": -1,
+                        "freePose": false,
+                        "position": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0
+                        },
+                        "rotation": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0,
+                            "w": 0.0
+                        }
+                    },
+                    {
+                        "id": "P02",
+                        "slot": 101,
+                        "freePose": true,
+                        "position": {
+                            "x": 0.0,
+                            "y": -0.2750000059604645,
+                            "z": 0.0
+                        },
+                        "rotation": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0,
+                            "w": 1.0
+                        }
+                    },
+                    {
+                        "id": "F05",
+                        "slot": 0,
+                        "freePose": true,
+                        "position": {
+                            "x": 0.06700000166893005,
+                            "y": -0.12250000238418579,
+                            "z": 0.0
+                        },
+                        "rotation": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0,
+                            "w": 1.0
+                        }
+                    },
+                    {
+                        "id": "F05",
+                        "slot": 1,
+                        "freePose": true,
+                        "position": {
+                            "x": -0.033500004559755325,
+                            "y": -0.12250000238418579,
+                            "z": 0.05802370235323906
+                        },
+                        "rotation": {
+                            "x": 0.0,
+                            "y": -0.866025447845459,
+                            "z": 0.0,
+                            "w": 0.4999999701976776
+                        }
+                    },
+                    {
+                        "id": "F05",
+                        "slot": 2,
+                        "freePose": true,
+                        "position": {
+                            "x": -0.03349999338388443,
+                            "y": -0.12250000238418579,
+                            "z": -0.05802370607852936
+                        },
+                        "rotation": {
+                            "x": 0.0,
+                            "y": -0.8660253882408142,
+                            "z": 0.0,
+                            "w": -0.5000000596046448
+                        }
+                    }
+                ]
+            },
+            "cost": 57,
+            "mass": 0.39649996161460876,
+            "peak": 65.68733215332031,
+            "materials": [
+                "B07",
+                "P02",
+                "F05",
+                "F05",
+                "F05"
+            ]
+        },
+        {
+            "family": "串联储压",
+            "design": {
+                "name": "试验号",
+                "liquid": "soda",
+                "tape": "",
+                "favorite": false,
+                "libraryId": "",
+                "bestHeight": 0.0,
+                "nodes": [
+                    {
+                        "instanceId": "e96472931726492e96016e3e903f8b23",
+                        "definitionId": "J01",
+                        "parentId": "root",
+                        "socket": "top",
+                        "offset": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0
+                        },
+                        "delay": 0.800000011920929,
+                        "separation": 2.4000000953674316,
+                        "autoSeparate": true
+                    },
+                    {
+                        "instanceId": "7043889f813d487b88b79c324e995418",
+                        "definitionId": "B06",
+                        "parentId": "e96472931726492e96016e3e903f8b23",
+                        "socket": "upper",
+                        "offset": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0
+                        },
+                        "delay": 0.800000011920929,
+                        "separation": 2.4000000953674316,
+                        "autoSeparate": true
+                    },
+                    {
+                        "instanceId": "5cc4cf6c8f994d55977d03d1d82ce55c",
+                        "definitionId": "N02",
+                        "parentId": "7043889f813d487b88b79c324e995418",
+                        "socket": "top",
+                        "offset": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0
+                        },
+                        "delay": 0.800000011920929,
+                        "separation": 2.4000000953674316,
+                        "autoSeparate": true
+                    }
+                ],
+                "nozzleMode": 1,
+                "version": 1,
+                "preparedPressure": 179.0,
+                "saved": true,
+                "fill": 0.30000001192092896,
+                "power": 0.6499999761581421,
+                "launchAngle": 0.0,
+                "pieces": [
+                    {
+                        "id": "B06",
+                        "slot": -1,
+                        "freePose": false,
+                        "position": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0
+                        },
+                        "rotation": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0,
+                            "w": 0.0
+                        }
+                    },
+                    {
+                        "id": "P01",
+                        "slot": 101,
+                        "freePose": true,
+                        "position": {
+                            "x": 0.0,
+                            "y": -0.3100000023841858,
+                            "z": 0.0
+                        },
+                        "rotation": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0,
+                            "w": 1.0
+                        }
+                    },
+                    {
+                        "id": "F04",
+                        "slot": 0,
+                        "freePose": true,
+                        "position": {
+                            "x": 0.06700000166893005,
+                            "y": -0.14000000059604645,
+                            "z": 0.0
+                        },
+                        "rotation": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0,
+                            "w": 1.0
+                        }
+                    },
+                    {
+                        "id": "F04",
+                        "slot": 1,
+                        "freePose": true,
+                        "position": {
+                            "x": -0.033500004559755325,
+                            "y": -0.14000000059604645,
+                            "z": 0.05802370235323906
+                        },
+                        "rotation": {
+                            "x": 0.0,
+                            "y": -0.866025447845459,
+                            "z": 0.0,
+                            "w": 0.4999999701976776
+                        }
+                    },
+                    {
+                        "id": "F04",
+                        "slot": 2,
+                        "freePose": true,
+                        "position": {
+                            "x": -0.03349999338388443,
+                            "y": -0.14000000059604645,
+                            "z": -0.05802370607852936
+                        },
+                        "rotation": {
+                            "x": 0.0,
+                            "y": -0.8660253882408142,
+                            "z": 0.0,
+                            "w": -0.5000000596046448
+                        }
+                    }
+                ]
+            },
+            "cost": 141,
+            "mass": 1.6490000486373901,
+            "peak": 120.86074829101563,
+            "materials": [
+                "B06",
+                "P01",
+                "F04",
+                "F04",
+                "F04",
+                "J01",
+                "B06",
+                "N02"
+            ]
+        },
+        {
+            "family": "并联推进",
+            "design": {
+                "name": "试验号",
+                "liquid": "soda",
+                "tape": "",
+                "favorite": false,
+                "libraryId": "",
+                "bestHeight": 0.0,
+                "nodes": [
+                    {
+                        "instanceId": "eb9208ab45c640b493737462d7f23ee4",
+                        "definitionId": "J03",
+                        "parentId": "root",
+                        "socket": "body",
+                        "offset": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0
+                        },
+                        "delay": 0.800000011920929,
+                        "separation": 2.4000000953674316,
+                        "autoSeparate": true
+                    },
+                    {
+                        "instanceId": "1eb2c84265074db3b055cd074d3b2172",
+                        "definitionId": "B04",
+                        "parentId": "eb9208ab45c640b493737462d7f23ee4",
+                        "socket": "left",
+                        "offset": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0
+                        },
+                        "delay": 0.800000011920929,
+                        "separation": 2.4000000953674316,
+                        "autoSeparate": true
+                    },
+                    {
+                        "instanceId": "fea705800c0d4d1682f7c225f865d205",
+                        "definitionId": "P02",
+                        "parentId": "1eb2c84265074db3b055cd074d3b2172",
+                        "socket": "bottom",
+                        "offset": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0
+                        },
+                        "delay": 0.800000011920929,
+                        "separation": 2.4000000953674316,
+                        "autoSeparate": true
+                    },
+                    {
+                        "instanceId": "35fca14a5bd04e83b15330a8f62f017d",
+                        "definitionId": "N02",
+                        "parentId": "1eb2c84265074db3b055cd074d3b2172",
+                        "socket": "top",
+                        "offset": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0
+                        },
+                        "delay": 0.800000011920929,
+                        "separation": 2.4000000953674316,
+                        "autoSeparate": true
+                    },
+                    {
+                        "instanceId": "4d3f9e191a7f4d9e9e22d60127240401",
+                        "definitionId": "B04",
+                        "parentId": "eb9208ab45c640b493737462d7f23ee4",
+                        "socket": "right",
+                        "offset": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0
+                        },
+                        "delay": 0.800000011920929,
+                        "separation": 2.4000000953674316,
+                        "autoSeparate": true
+                    },
+                    {
+                        "instanceId": "dd82cac2a80d47a8bdbe2dc35a47ddf7",
+                        "definitionId": "P02",
+                        "parentId": "4d3f9e191a7f4d9e9e22d60127240401",
+                        "socket": "bottom",
+                        "offset": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0
+                        },
+                        "delay": 0.800000011920929,
+                        "separation": 2.4000000953674316,
+                        "autoSeparate": true
+                    },
+                    {
+                        "instanceId": "876ac3d6c631472bab05a6ed81850aff",
+                        "definitionId": "N02",
+                        "parentId": "4d3f9e191a7f4d9e9e22d60127240401",
+                        "socket": "top",
+                        "offset": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0
+                        },
+                        "delay": 0.800000011920929,
+                        "separation": 2.4000000953674316,
+                        "autoSeparate": true
+                    }
+                ],
+                "nozzleMode": 1,
+                "version": 1,
+                "preparedPressure": 133.0,
+                "saved": true,
+                "fill": 0.44999998807907104,
+                "power": 0.6499999761581421,
+                "launchAngle": 0.0,
+                "pieces": [
+                    {
+                        "id": "B04",
+                        "slot": -1,
+                        "freePose": false,
+                        "position": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0
+                        },
+                        "rotation": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0,
+                            "w": 0.0
+                        }
+                    },
+                    {
+                        "id": "P02",
+                        "slot": 101,
+                        "freePose": true,
+                        "position": {
+                            "x": 0.0,
+                            "y": -0.24500000476837158,
+                            "z": 0.0
+                        },
+                        "rotation": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0,
+                            "w": 1.0
+                        }
+                    },
+                    {
+                        "id": "F05",
+                        "slot": 0,
+                        "freePose": true,
+                        "position": {
+                            "x": 0.06700000166893005,
+                            "y": -0.10750000178813934,
+                            "z": 0.0
+                        },
+                        "rotation": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0,
+                            "w": 1.0
+                        }
+                    },
+                    {
+                        "id": "F05",
+                        "slot": 1,
+                        "freePose": true,
+                        "position": {
+                            "x": -0.033500004559755325,
+                            "y": -0.10750000178813934,
+                            "z": 0.05802370235323906
+                        },
+                        "rotation": {
+                            "x": 0.0,
+                            "y": -0.866025447845459,
+                            "z": 0.0,
+                            "w": 0.4999999701976776
+                        }
+                    },
+                    {
+                        "id": "F05",
+                        "slot": 2,
+                        "freePose": true,
+                        "position": {
+                            "x": -0.03349999338388443,
+                            "y": -0.10750000178813934,
+                            "z": -0.05802370607852936
+                        },
+                        "rotation": {
+                            "x": 0.0,
+                            "y": -0.8660253882408142,
+                            "z": 0.0,
+                            "w": -0.5000000596046448
+                        }
+                    },
+                    {
+                        "id": "N02",
+                        "slot": 100,
+                        "freePose": true,
+                        "position": {
+                            "x": 0.0,
+                            "y": 0.2150000035762787,
+                            "z": 0.0
+                        },
+                        "rotation": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0,
+                            "w": 1.0
+                        }
+                    }
+                ]
+            },
+            "cost": 159,
+            "mass": 1.7409999370574951,
+            "peak": 110.11041259765625,
+            "materials": [
+                "B04",
+                "P02",
+                "F05",
+                "F05",
+                "F05",
+                "N02",
+                "J03",
+                "B04",
+                "P02",
+                "N02",
+                "B04",
+                "P02",
+                "N02"
+            ]
+        },
+        {
+            "family": "自动分级",
+            "design": {
+                "name": "试验号",
+                "liquid": "soda",
+                "tape": "",
+                "favorite": false,
+                "libraryId": "",
+                "bestHeight": 0.0,
+                "nodes": [
+                    {
+                        "instanceId": "0c576d96f4634a24adf591b99f5ade6e",
+                        "definitionId": "J04",
+                        "parentId": "root",
+                        "socket": "top",
+                        "offset": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0
+                        },
+                        "delay": 0.0,
+                        "separation": 1.399999976158142,
+                        "autoSeparate": true
+                    },
+                    {
+                        "instanceId": "00104b52ca9c4861afe088ce8bf2feed",
+                        "definitionId": "B06",
+                        "parentId": "0c576d96f4634a24adf591b99f5ade6e",
+                        "socket": "upper",
+                        "offset": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0
+                        },
+                        "delay": 0.800000011920929,
+                        "separation": 2.4000000953674316,
+                        "autoSeparate": true
+                    },
+                    {
+                        "instanceId": "79f7071da81f4053a68420c98fb4bb5f",
+                        "definitionId": "P01",
+                        "parentId": "00104b52ca9c4861afe088ce8bf2feed",
+                        "socket": "bottom",
+                        "offset": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0
+                        },
+                        "delay": 0.800000011920929,
+                        "separation": 2.4000000953674316,
+                        "autoSeparate": true
+                    },
+                    {
+                        "instanceId": "4888d1f5c64d46efa826ce92a507a758",
+                        "definitionId": "N02",
+                        "parentId": "00104b52ca9c4861afe088ce8bf2feed",
+                        "socket": "top",
+                        "offset": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0
+                        },
+                        "delay": 0.800000011920929,
+                        "separation": 2.4000000953674316,
+                        "autoSeparate": true
+                    }
+                ],
+                "nozzleMode": 1,
+                "version": 1,
+                "preparedPressure": 179.0,
+                "saved": true,
+                "fill": 0.30000001192092896,
+                "power": 0.6499999761581421,
+                "launchAngle": 0.0,
+                "pieces": [
+                    {
+                        "id": "B06",
+                        "slot": -1,
+                        "freePose": false,
+                        "position": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0
+                        },
+                        "rotation": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0,
+                            "w": 0.0
+                        }
+                    },
+                    {
+                        "id": "P01",
+                        "slot": 101,
+                        "freePose": true,
+                        "position": {
+                            "x": 0.0,
+                            "y": -0.3100000023841858,
+                            "z": 0.0
+                        },
+                        "rotation": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0,
+                            "w": 1.0
+                        }
+                    },
+                    {
+                        "id": "F04",
+                        "slot": 0,
+                        "freePose": true,
+                        "position": {
+                            "x": 0.06700000166893005,
+                            "y": -0.14000000059604645,
+                            "z": 0.0
+                        },
+                        "rotation": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0,
+                            "w": 1.0
+                        }
+                    },
+                    {
+                        "id": "F04",
+                        "slot": 1,
+                        "freePose": true,
+                        "position": {
+                            "x": -0.033500004559755325,
+                            "y": -0.14000000059604645,
+                            "z": 0.05802370235323906
+                        },
+                        "rotation": {
+                            "x": 0.0,
+                            "y": -0.866025447845459,
+                            "z": 0.0,
+                            "w": 0.4999999701976776
+                        }
+                    },
+                    {
+                        "id": "F04",
+                        "slot": 2,
+                        "freePose": true,
+                        "position": {
+                            "x": -0.03349999338388443,
+                            "y": -0.14000000059604645,
+                            "z": -0.05802370607852936
+                        },
+                        "rotation": {
+                            "x": 0.0,
+                            "y": -0.8660253882408142,
+                            "z": 0.0,
+                            "w": -0.5000000596046448
+                        }
+                    }
+                ]
+            },
+            "cost": 156,
+            "mass": 1.6730000972747803,
+            "peak": 123.56050109863281,
+            "materials": [
+                "B06",
+                "P01",
+                "F04",
+                "F04",
+                "F04",
+                "J04",
+                "B06",
+                "P01",
+                "N02"
+            ]
+        }
+    ],
+    "distinctWinners": [
+        {
+            "pool": "共同商店：细长瓶",
+            "allowedMaterials": [
+                "B01",
+                "B02",
+                "B07",
+                "F01",
+                "F02",
+                "F03",
+                "F04",
+                "F05",
+                "F06",
+                "N01",
+                "N02",
+                "N03",
+                "N04",
+                "P01",
+                "P02",
+                "P03",
+                "P04",
+                "R01",
+                "R02",
+                "U01",
+                "U02",
+                "W01",
+                "W02"
+            ],
+            "budget": 45,
+            "maxMass": 0.3499999940395355,
+            "maxPressure": 120.0,
+            "winner": {
+                "family": "轻量单瓶",
+                "design": {
+                    "name": "试验号",
+                    "liquid": "soda",
+                    "tape": "",
+                    "favorite": false,
+                    "libraryId": "",
+                    "bestHeight": 0.0,
+                    "nodes": [],
+                    "nozzleMode": 1,
+                    "version": 1,
+                    "preparedPressure": 85.0,
+                    "saved": true,
+                    "fill": 0.44999998807907104,
+                    "power": 0.6499999761581421,
+                    "launchAngle": 0.0,
+                    "pieces": [
+                        {
+                            "id": "B02",
+                            "slot": -1,
+                            "freePose": false,
+                            "position": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0
+                            },
+                            "rotation": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0,
+                                "w": 0.0
+                            }
+                        },
+                        {
+                            "id": "P01",
+                            "slot": 101,
+                            "freePose": true,
+                            "position": {
+                                "x": 0.0,
+                                "y": -0.21000000834465027,
+                                "z": 0.0
+                            },
+                            "rotation": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0,
+                                "w": 1.0
+                            }
+                        },
+                        {
+                            "id": "F03",
+                            "slot": 0,
+                            "freePose": true,
+                            "position": {
+                                "x": 0.06700000166893005,
+                                "y": -0.09000000357627869,
+                                "z": 0.0
+                            },
+                            "rotation": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0,
+                                "w": 1.0
+                            }
+                        },
+                        {
+                            "id": "F03",
+                            "slot": 1,
+                            "freePose": true,
+                            "position": {
+                                "x": -0.033500004559755325,
+                                "y": -0.09000000357627869,
+                                "z": 0.05802370235323906
+                            },
+                            "rotation": {
+                                "x": 0.0,
+                                "y": -0.866025447845459,
+                                "z": 0.0,
+                                "w": 0.4999999701976776
+                            }
+                        },
+                        {
+                            "id": "F03",
+                            "slot": 2,
+                            "freePose": true,
+                            "position": {
+                                "x": -0.03349999338388443,
+                                "y": -0.09000000357627869,
+                                "z": -0.05802370607852936
+                            },
+                            "rotation": {
+                                "x": 0.0,
+                                "y": -0.8660253882408142,
+                                "z": 0.0,
+                                "w": -0.5000000596046448
+                            }
+                        }
+                    ]
+                },
+                "cost": 37,
+                "mass": 0.30900001525878906,
+                "peak": 51.0912971496582,
+                "materials": [
+                    "B02",
+                    "P01",
+                    "F03",
+                    "F03",
+                    "F03"
+                ]
+            },
+            "runnerUp": {
+                "family": "高容量单瓶",
+                "design": {
+                    "name": "试验号",
+                    "liquid": "soda",
+                    "tape": "",
+                    "favorite": false,
+                    "libraryId": "",
+                    "bestHeight": 0.0,
+                    "nodes": [],
+                    "nozzleMode": 1,
+                    "version": 1,
+                    "preparedPressure": 48.0,
+                    "saved": true,
+                    "fill": 0.30000001192092896,
+                    "power": 0.6499999761581421,
+                    "launchAngle": 0.0,
+                    "pieces": [
+                        {
+                            "id": "B07",
+                            "slot": -1,
+                            "freePose": false,
+                            "position": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0
+                            },
+                            "rotation": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0,
+                                "w": 0.0
+                            }
+                        },
+                        {
+                            "id": "P02",
+                            "slot": 101,
+                            "freePose": true,
+                            "position": {
+                                "x": 0.0,
+                                "y": -0.2750000059604645,
+                                "z": 0.0
+                            },
+                            "rotation": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0,
+                                "w": 1.0
+                            }
+                        },
+                        {
+                            "id": "F01",
+                            "slot": 0,
+                            "freePose": true,
+                            "position": {
+                                "x": 0.06700000166893005,
+                                "y": -0.12250000238418579,
+                                "z": 0.0
+                            },
+                            "rotation": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0,
+                                "w": 1.0
+                            }
+                        },
+                        {
+                            "id": "F01",
+                            "slot": 1,
+                            "freePose": true,
+                            "position": {
+                                "x": -0.033500004559755325,
+                                "y": -0.12250000238418579,
+                                "z": 0.05802370235323906
+                            },
+                            "rotation": {
+                                "x": 0.0,
+                                "y": -0.866025447845459,
+                                "z": 0.0,
+                                "w": 0.4999999701976776
+                            }
+                        },
+                        {
+                            "id": "F01",
+                            "slot": 2,
+                            "freePose": true,
+                            "position": {
+                                "x": -0.03349999338388443,
+                                "y": -0.12250000238418579,
+                                "z": -0.05802370607852936
+                            },
+                            "rotation": {
+                                "x": 0.0,
+                                "y": -0.8660253882408142,
+                                "z": 0.0,
+                                "w": -0.5000000596046448
+                            }
+                        }
+                    ]
+                },
+                "cost": 45,
+                "mass": 0.28700000047683716,
+                "peak": 30.70054817199707,
+                "materials": [
+                    "B07",
+                    "P02",
+                    "F01",
+                    "F01",
+                    "F01"
+                ]
+            }
+        },
+        {
+            "pool": "基础喷口池",
+            "allowedMaterials": [
+                "B01",
+                "B02",
+                "B03",
+                "B04",
+                "B05",
+                "B06",
+                "B07",
+                "B08",
+                "F01",
+                "F02",
+                "F03",
+                "F04",
+                "F05",
+                "F06",
+                "J01",
+                "J02",
+                "J03",
+                "J04",
+                "N01",
+                "N02",
+                "N03",
+                "N04",
+                "P01",
+                "R01",
+                "R02",
+                "U01",
+                "U02",
+                "W01",
+                "W02"
+            ],
+            "budget": 80,
+            "maxMass": 1.2000000476837158,
+            "maxPressure": 220.0,
+            "winner": {
+                "family": "高容量单瓶",
+                "design": {
+                    "name": "试验号",
+                    "liquid": "soda",
+                    "tape": "",
+                    "favorite": false,
+                    "libraryId": "",
+                    "bestHeight": 0.0,
+                    "nodes": [],
+                    "nozzleMode": 1,
+                    "version": 1,
+                    "preparedPressure": 179.0,
+                    "saved": true,
+                    "fill": 0.44999998807907104,
+                    "power": 0.6499999761581421,
+                    "launchAngle": 0.0,
+                    "pieces": [
+                        {
+                            "id": "B06",
+                            "slot": -1,
+                            "freePose": false,
+                            "position": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0
+                            },
+                            "rotation": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0,
+                                "w": 0.0
+                            }
+                        },
+                        {
+                            "id": "P01",
+                            "slot": 101,
+                            "freePose": true,
+                            "position": {
+                                "x": 0.0,
+                                "y": -0.3100000023841858,
+                                "z": 0.0
+                            },
+                            "rotation": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0,
+                                "w": 1.0
+                            }
+                        },
+                        {
+                            "id": "F04",
+                            "slot": 0,
+                            "freePose": true,
+                            "position": {
+                                "x": 0.06700000166893005,
+                                "y": -0.14000000059604645,
+                                "z": 0.0
+                            },
+                            "rotation": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0,
+                                "w": 1.0
+                            }
+                        },
+                        {
+                            "id": "F04",
+                            "slot": 1,
+                            "freePose": true,
+                            "position": {
+                                "x": -0.033500004559755325,
+                                "y": -0.14000000059604645,
+                                "z": 0.05802370235323906
+                            },
+                            "rotation": {
+                                "x": 0.0,
+                                "y": -0.866025447845459,
+                                "z": 0.0,
+                                "w": 0.4999999701976776
+                            }
+                        },
+                        {
+                            "id": "F04",
+                            "slot": 2,
+                            "freePose": true,
+                            "position": {
+                                "x": -0.03349999338388443,
+                                "y": -0.14000000059604645,
+                                "z": -0.05802370607852936
+                            },
+                            "rotation": {
+                                "x": 0.0,
+                                "y": -0.8660253882408142,
+                                "z": 0.0,
+                                "w": -0.5000000596046448
+                            }
+                        }
+                    ]
+                },
+                "cost": 79,
+                "mass": 1.1430000066757202,
+                "peak": 122.76471710205078,
+                "materials": [
+                    "B06",
+                    "P01",
+                    "F04",
+                    "F04",
+                    "F04"
+                ]
+            },
+            "runnerUp": {
+                "family": "串联储压",
+                "design": {
+                    "name": "试验号",
+                    "liquid": "soda",
+                    "tape": "",
+                    "favorite": false,
+                    "libraryId": "",
+                    "bestHeight": 0.0,
+                    "nodes": [
+                        {
+                            "instanceId": "089d4ac9accb46c98fadbea61df7850e",
+                            "definitionId": "J01",
+                            "parentId": "root",
+                            "socket": "top",
+                            "offset": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0
+                            },
+                            "delay": 0.800000011920929,
+                            "separation": 2.4000000953674316,
+                            "autoSeparate": true
+                        },
+                        {
+                            "instanceId": "41b814030a4948ab99d2fe5ac829920c",
+                            "definitionId": "B03",
+                            "parentId": "089d4ac9accb46c98fadbea61df7850e",
+                            "socket": "upper",
+                            "offset": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0
+                            },
+                            "delay": 0.800000011920929,
+                            "separation": 2.4000000953674316,
+                            "autoSeparate": true
+                        },
+                        {
+                            "instanceId": "4122d02c55684f87874f8461367ab27d",
+                            "definitionId": "N02",
+                            "parentId": "41b814030a4948ab99d2fe5ac829920c",
+                            "socket": "top",
+                            "offset": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0
+                            },
+                            "delay": 0.800000011920929,
+                            "separation": 2.4000000953674316,
+                            "autoSeparate": true
+                        }
+                    ],
+                    "nozzleMode": 1,
+                    "version": 1,
+                    "preparedPressure": 106.0,
+                    "saved": true,
+                    "fill": 0.44999998807907104,
+                    "power": 0.6499999761581421,
+                    "launchAngle": 0.0,
+                    "pieces": [
+                        {
+                            "id": "B03",
+                            "slot": -1,
+                            "freePose": false,
+                            "position": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0
+                            },
+                            "rotation": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0,
+                                "w": 0.0
+                            }
+                        },
+                        {
+                            "id": "P01",
+                            "slot": 101,
+                            "freePose": true,
+                            "position": {
+                                "x": 0.0,
+                                "y": -0.23000000417232513,
+                                "z": 0.0
+                            },
+                            "rotation": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0,
+                                "w": 1.0
+                            }
+                        },
+                        {
+                            "id": "F03",
+                            "slot": 0,
+                            "freePose": true,
+                            "position": {
+                                "x": 0.06700000166893005,
+                                "y": -0.10000000149011612,
+                                "z": 0.0
+                            },
+                            "rotation": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0,
+                                "w": 1.0
+                            }
+                        },
+                        {
+                            "id": "F03",
+                            "slot": 1,
+                            "freePose": true,
+                            "position": {
+                                "x": -0.033500004559755325,
+                                "y": -0.10000000149011612,
+                                "z": 0.05802370235323906
+                            },
+                            "rotation": {
+                                "x": 0.0,
+                                "y": -0.866025447845459,
+                                "z": 0.0,
+                                "w": 0.4999999701976776
+                            }
+                        },
+                        {
+                            "id": "F03",
+                            "slot": 2,
+                            "freePose": true,
+                            "position": {
+                                "x": -0.03349999338388443,
+                                "y": -0.10000000149011612,
+                                "z": -0.05802370607852936
+                            },
+                            "rotation": {
+                                "x": 0.0,
+                                "y": -0.8660253882408142,
+                                "z": 0.0,
+                                "w": -0.5000000596046448
+                            }
+                        }
+                    ]
+                },
+                "cost": 78,
+                "mass": 0.8790000081062317,
+                "peak": 70.560546875,
+                "materials": [
+                    "B03",
+                    "P01",
+                    "F03",
+                    "F03",
+                    "F03",
+                    "J01",
+                    "B03",
+                    "N02"
+                ]
+            }
+        },
+        {
+            "pool": "完整材料池",
+            "allowedMaterials": [
+                "B01",
+                "B02",
+                "B03",
+                "B04",
+                "B05",
+                "B06",
+                "B07",
+                "B08",
+                "F01",
+                "F02",
+                "F03",
+                "F04",
+                "F05",
+                "F06",
+                "J01",
+                "J02",
+                "J03",
+                "J04",
+                "N01",
+                "N02",
+                "N03",
+                "N04",
+                "P01",
+                "P02",
+                "P03",
+                "P04",
+                "R01",
+                "R02",
+                "U01",
+                "U02",
+                "W01",
+                "W02"
+            ],
+            "budget": 110,
+            "maxMass": 2.0,
+            "maxPressure": 72.0,
+            "winner": {
+                "family": "自动分级",
+                "design": {
+                    "name": "试验号",
+                    "liquid": "soda",
+                    "tape": "",
+                    "favorite": false,
+                    "libraryId": "",
+                    "bestHeight": 0.0,
+                    "nodes": [
+                        {
+                            "instanceId": "2bb7ef88f46f4a38a72cd4e41ffce213",
+                            "definitionId": "J04",
+                            "parentId": "root",
+                            "socket": "top",
+                            "offset": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0
+                            },
+                            "delay": 0.0,
+                            "separation": 0.699999988079071,
+                            "autoSeparate": true
+                        },
+                        {
+                            "instanceId": "643a2a763b8c4de8bc852f91a88d41b1",
+                            "definitionId": "B02",
+                            "parentId": "2bb7ef88f46f4a38a72cd4e41ffce213",
+                            "socket": "upper",
+                            "offset": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0
+                            },
+                            "delay": 0.800000011920929,
+                            "separation": 2.4000000953674316,
+                            "autoSeparate": true
+                        },
+                        {
+                            "instanceId": "77d8c8822cf94976b12adcb8b20fc48c",
+                            "definitionId": "P02",
+                            "parentId": "643a2a763b8c4de8bc852f91a88d41b1",
+                            "socket": "bottom",
+                            "offset": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0
+                            },
+                            "delay": 0.800000011920929,
+                            "separation": 2.4000000953674316,
+                            "autoSeparate": true
+                        },
+                        {
+                            "instanceId": "220f2e66a7024071b916fdc848f90420",
+                            "definitionId": "N02",
+                            "parentId": "643a2a763b8c4de8bc852f91a88d41b1",
+                            "socket": "top",
+                            "offset": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0
+                            },
+                            "delay": 0.800000011920929,
+                            "separation": 2.4000000953674316,
+                            "autoSeparate": true
+                        }
+                    ],
+                    "nozzleMode": 1,
+                    "version": 1,
+                    "preparedPressure": 63.0,
+                    "saved": true,
+                    "fill": 0.44999998807907104,
+                    "power": 0.6499999761581421,
+                    "launchAngle": 0.0,
+                    "pieces": [
+                        {
+                            "id": "B06",
+                            "slot": -1,
+                            "freePose": false,
+                            "position": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0
+                            },
+                            "rotation": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0,
+                                "w": 0.0
+                            }
+                        },
+                        {
+                            "id": "P02",
+                            "slot": 101,
+                            "freePose": true,
+                            "position": {
+                                "x": 0.0,
+                                "y": -0.3100000023841858,
+                                "z": 0.0
+                            },
+                            "rotation": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0,
+                                "w": 1.0
+                            }
+                        },
+                        {
+                            "id": "F01",
+                            "slot": 0,
+                            "freePose": true,
+                            "position": {
+                                "x": 0.06700000166893005,
+                                "y": -0.14000000059604645,
+                                "z": 0.0
+                            },
+                            "rotation": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0,
+                                "w": 1.0
+                            }
+                        },
+                        {
+                            "id": "F01",
+                            "slot": 1,
+                            "freePose": true,
+                            "position": {
+                                "x": -0.033500004559755325,
+                                "y": -0.14000000059604645,
+                                "z": 0.05802370235323906
+                            },
+                            "rotation": {
+                                "x": 0.0,
+                                "y": -0.866025447845459,
+                                "z": 0.0,
+                                "w": 0.4999999701976776
+                            }
+                        },
+                        {
+                            "id": "F01",
+                            "slot": 2,
+                            "freePose": true,
+                            "position": {
+                                "x": -0.03349999338388443,
+                                "y": -0.14000000059604645,
+                                "z": -0.05802370607852936
+                            },
+                            "rotation": {
+                                "x": 0.0,
+                                "y": -0.8660253882408142,
+                                "z": 0.0,
+                                "w": -0.5000000596046448
+                            }
+                        }
+                    ]
+                },
+                "cost": 110,
+                "mass": 1.4359999895095825,
+                "peak": 52.826438903808594,
+                "materials": [
+                    "B06",
+                    "P02",
+                    "F01",
+                    "F01",
+                    "F01",
+                    "J04",
+                    "B02",
+                    "P02",
+                    "N02"
+                ]
+            },
+            "runnerUp": {
+                "family": "高容量单瓶",
+                "design": {
+                    "name": "试验号",
+                    "liquid": "soda",
+                    "tape": "",
+                    "favorite": false,
+                    "libraryId": "",
+                    "bestHeight": 0.0,
+                    "nodes": [],
+                    "nozzleMode": 1,
+                    "version": 1,
+                    "preparedPressure": 70.0,
+                    "saved": true,
+                    "fill": 0.44999998807907104,
+                    "power": 0.6499999761581421,
+                    "launchAngle": 0.0,
+                    "pieces": [
+                        {
+                            "id": "B07",
+                            "slot": -1,
+                            "freePose": false,
+                            "position": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0
+                            },
+                            "rotation": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0,
+                                "w": 0.0
+                            }
+                        },
+                        {
+                            "id": "P02",
+                            "slot": 101,
+                            "freePose": true,
+                            "position": {
+                                "x": 0.0,
+                                "y": -0.2750000059604645,
+                                "z": 0.0
+                            },
+                            "rotation": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0,
+                                "w": 1.0
+                            }
+                        },
+                        {
+                            "id": "F03",
+                            "slot": 0,
+                            "freePose": true,
+                            "position": {
+                                "x": 0.06700000166893005,
+                                "y": -0.12250000238418579,
+                                "z": 0.0
+                            },
+                            "rotation": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0,
+                                "w": 1.0
+                            }
+                        },
+                        {
+                            "id": "F03",
+                            "slot": 1,
+                            "freePose": true,
+                            "position": {
+                                "x": -0.033500004559755325,
+                                "y": -0.12250000238418579,
+                                "z": 0.05802370235323906
+                            },
+                            "rotation": {
+                                "x": 0.0,
+                                "y": -0.866025447845459,
+                                "z": 0.0,
+                                "w": 0.4999999701976776
+                            }
+                        },
+                        {
+                            "id": "F03",
+                            "slot": 2,
+                            "freePose": true,
+                            "position": {
+                                "x": -0.03349999338388443,
+                                "y": -0.12250000238418579,
+                                "z": -0.05802370607852936
+                            },
+                            "rotation": {
+                                "x": 0.0,
+                                "y": -0.8660253882408142,
+                                "z": 0.0,
+                                "w": -0.5000000596046448
+                            }
+                        }
+                    ]
+                },
+                "cost": 51,
+                "mass": 0.3935000002384186,
+                "peak": 47.449188232421875,
+                "materials": [
+                    "B07",
+                    "P02",
+                    "F03",
+                    "F03",
+                    "F03"
+                ]
+            }
+        },
+        {
+            "pool": "小瓶材料池",
+            "allowedMaterials": [
+                "B01",
+                "B02",
+                "F01",
+                "F02",
+                "F03",
+                "F04",
+                "F05",
+                "F06",
+                "J01",
+                "J02",
+                "J03",
+                "J04",
+                "N01",
+                "N02",
+                "N03",
+                "N04",
+                "P01",
+                "P02",
+                "P03",
+                "P04",
+                "R01",
+                "R02",
+                "U01",
+                "U02",
+                "W01",
+                "W02"
+            ],
+            "budget": 80,
+            "maxMass": 0.800000011920929,
+            "maxPressure": 120.0,
+            "winner": {
+                "family": "串联储压",
+                "design": {
+                    "name": "试验号",
+                    "liquid": "soda",
+                    "tape": "",
+                    "favorite": false,
+                    "libraryId": "",
+                    "bestHeight": 0.0,
+                    "nodes": [
+                        {
+                            "instanceId": "8ce02bfb0a024e30ba5f42a8f695781a",
+                            "definitionId": "J01",
+                            "parentId": "root",
+                            "socket": "top",
+                            "offset": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0
+                            },
+                            "delay": 0.800000011920929,
+                            "separation": 2.4000000953674316,
+                            "autoSeparate": true
+                        },
+                        {
+                            "instanceId": "063bffe8b25848439136c2717fdd8541",
+                            "definitionId": "B02",
+                            "parentId": "8ce02bfb0a024e30ba5f42a8f695781a",
+                            "socket": "upper",
+                            "offset": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0
+                            },
+                            "delay": 0.800000011920929,
+                            "separation": 2.4000000953674316,
+                            "autoSeparate": true
+                        },
+                        {
+                            "instanceId": "1b839839583a4a63bdfea1deddf078c0",
+                            "definitionId": "N02",
+                            "parentId": "063bffe8b25848439136c2717fdd8541",
+                            "socket": "top",
+                            "offset": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0
+                            },
+                            "delay": 0.800000011920929,
+                            "separation": 2.4000000953674316,
+                            "autoSeparate": true
+                        }
+                    ],
+                    "nozzleMode": 1,
+                    "version": 1,
+                    "preparedPressure": 85.0,
+                    "saved": true,
+                    "fill": 0.44999998807907104,
+                    "power": 0.6499999761581421,
+                    "launchAngle": 0.0,
+                    "pieces": [
+                        {
+                            "id": "B02",
+                            "slot": -1,
+                            "freePose": false,
+                            "position": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0
+                            },
+                            "rotation": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0,
+                                "w": 0.0
+                            }
+                        },
+                        {
+                            "id": "P02",
+                            "slot": 101,
+                            "freePose": true,
+                            "position": {
+                                "x": 0.0,
+                                "y": -0.21000000834465027,
+                                "z": 0.0
+                            },
+                            "rotation": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0,
+                                "w": 1.0
+                            }
+                        },
+                        {
+                            "id": "F03",
+                            "slot": 0,
+                            "freePose": true,
+                            "position": {
+                                "x": 0.06700000166893005,
+                                "y": -0.09000000357627869,
+                                "z": 0.0
+                            },
+                            "rotation": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0,
+                                "w": 1.0
+                            }
+                        },
+                        {
+                            "id": "F03",
+                            "slot": 1,
+                            "freePose": true,
+                            "position": {
+                                "x": -0.033500004559755325,
+                                "y": -0.09000000357627869,
+                                "z": 0.05802370235323906
+                            },
+                            "rotation": {
+                                "x": 0.0,
+                                "y": -0.866025447845459,
+                                "z": 0.0,
+                                "w": 0.4999999701976776
+                            }
+                        },
+                        {
+                            "id": "F03",
+                            "slot": 2,
+                            "freePose": true,
+                            "position": {
+                                "x": -0.03349999338388443,
+                                "y": -0.09000000357627869,
+                                "z": -0.05802370607852936
+                            },
+                            "rotation": {
+                                "x": 0.0,
+                                "y": -0.8660253882408142,
+                                "z": 0.0,
+                                "w": -0.5000000596046448
+                            }
+                        }
+                    ]
+                },
+                "cost": 67,
+                "mass": 0.6169999837875366,
+                "peak": 53.71495819091797,
+                "materials": [
+                    "B02",
+                    "P02",
+                    "F03",
+                    "F03",
+                    "F03",
+                    "J01",
+                    "B02",
+                    "N02"
+                ]
+            },
+            "runnerUp": {
+                "family": "轻量单瓶",
+                "design": {
+                    "name": "试验号",
+                    "liquid": "soda",
+                    "tape": "",
+                    "favorite": false,
+                    "libraryId": "",
+                    "bestHeight": 0.0,
+                    "nodes": [],
+                    "nozzleMode": 1,
+                    "version": 1,
+                    "preparedPressure": 85.0,
+                    "saved": true,
+                    "fill": 0.44999998807907104,
+                    "power": 0.6499999761581421,
+                    "launchAngle": 0.0,
+                    "pieces": [
+                        {
+                            "id": "B02",
+                            "slot": -1,
+                            "freePose": false,
+                            "position": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0
+                            },
+                            "rotation": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0,
+                                "w": 0.0
+                            }
+                        },
+                        {
+                            "id": "P01",
+                            "slot": 101,
+                            "freePose": true,
+                            "position": {
+                                "x": 0.0,
+                                "y": -0.21000000834465027,
+                                "z": 0.0
+                            },
+                            "rotation": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0,
+                                "w": 1.0
+                            }
+                        },
+                        {
+                            "id": "F03",
+                            "slot": 0,
+                            "freePose": true,
+                            "position": {
+                                "x": 0.06700000166893005,
+                                "y": -0.09000000357627869,
+                                "z": 0.0
+                            },
+                            "rotation": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0,
+                                "w": 1.0
+                            }
+                        },
+                        {
+                            "id": "F03",
+                            "slot": 1,
+                            "freePose": true,
+                            "position": {
+                                "x": -0.033500004559755325,
+                                "y": -0.09000000357627869,
+                                "z": 0.05802370235323906
+                            },
+                            "rotation": {
+                                "x": 0.0,
+                                "y": -0.866025447845459,
+                                "z": 0.0,
+                                "w": 0.4999999701976776
+                            }
+                        },
+                        {
+                            "id": "F03",
+                            "slot": 2,
+                            "freePose": true,
+                            "position": {
+                                "x": -0.03349999338388443,
+                                "y": -0.09000000357627869,
+                                "z": -0.05802370607852936
+                            },
+                            "rotation": {
+                                "x": 0.0,
+                                "y": -0.8660253882408142,
+                                "z": 0.0,
+                                "w": -0.5000000596046448
+                            }
+                        }
+                    ]
+                },
+                "cost": 37,
+                "mass": 0.30900001525878906,
+                "peak": 51.0912971496582,
+                "materials": [
+                    "B02",
+                    "P01",
+                    "F03",
+                    "F03",
+                    "F03"
+                ]
+            }
+        },
+        {
+            "pool": "共同商店：小瓶与并联架",
+            "allowedMaterials": [
+                "B01",
+                "B02",
+                "B03",
+                "F01",
+                "F02",
+                "F03",
+                "F04",
+                "F05",
+                "F06",
+                "J03",
+                "N01",
+                "N02",
+                "N03",
+                "N04",
+                "P01",
+                "P02",
+                "P03",
+                "P04",
+                "R01",
+                "R02",
+                "U01",
+                "U02",
+                "W01",
+                "W02"
+            ],
+            "budget": 150,
+            "maxMass": 1.2000000476837158,
+            "maxPressure": 72.0,
+            "winner": {
+                "family": "并联推进",
+                "design": {
+                    "name": "试验号",
+                    "liquid": "soda",
+                    "tape": "",
+                    "favorite": false,
+                    "libraryId": "",
+                    "bestHeight": 0.0,
+                    "nodes": [
+                        {
+                            "instanceId": "3d4d917d0abe49bf8a47d90f214c994e",
+                            "definitionId": "J03",
+                            "parentId": "root",
+                            "socket": "body",
+                            "offset": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0
+                            },
+                            "delay": 0.800000011920929,
+                            "separation": 2.4000000953674316,
+                            "autoSeparate": true
+                        },
+                        {
+                            "instanceId": "a88f79b3513340b6b84af7ca860b6497",
+                            "definitionId": "B03",
+                            "parentId": "3d4d917d0abe49bf8a47d90f214c994e",
+                            "socket": "left",
+                            "offset": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0
+                            },
+                            "delay": 0.800000011920929,
+                            "separation": 2.4000000953674316,
+                            "autoSeparate": true
+                        },
+                        {
+                            "instanceId": "aab26446a59c47afaa4c7581f8c4c981",
+                            "definitionId": "P02",
+                            "parentId": "a88f79b3513340b6b84af7ca860b6497",
+                            "socket": "bottom",
+                            "offset": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0
+                            },
+                            "delay": 0.800000011920929,
+                            "separation": 2.4000000953674316,
+                            "autoSeparate": true
+                        },
+                        {
+                            "instanceId": "a3dfb4b3022e473d87b009d39d291aa3",
+                            "definitionId": "N02",
+                            "parentId": "a88f79b3513340b6b84af7ca860b6497",
+                            "socket": "top",
+                            "offset": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0
+                            },
+                            "delay": 0.800000011920929,
+                            "separation": 2.4000000953674316,
+                            "autoSeparate": true
+                        },
+                        {
+                            "instanceId": "433fe888c428479d8220801fe751879e",
+                            "definitionId": "B03",
+                            "parentId": "3d4d917d0abe49bf8a47d90f214c994e",
+                            "socket": "right",
+                            "offset": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0
+                            },
+                            "delay": 0.800000011920929,
+                            "separation": 2.4000000953674316,
+                            "autoSeparate": true
+                        },
+                        {
+                            "instanceId": "1ede54e24b7549d68b51bf5e15a4410e",
+                            "definitionId": "P02",
+                            "parentId": "433fe888c428479d8220801fe751879e",
+                            "socket": "bottom",
+                            "offset": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0
+                            },
+                            "delay": 0.800000011920929,
+                            "separation": 2.4000000953674316,
+                            "autoSeparate": true
+                        },
+                        {
+                            "instanceId": "17a42e0310c54d62b0f756bf4cd6b435",
+                            "definitionId": "N02",
+                            "parentId": "433fe888c428479d8220801fe751879e",
+                            "socket": "top",
+                            "offset": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0
+                            },
+                            "delay": 0.800000011920929,
+                            "separation": 2.4000000953674316,
+                            "autoSeparate": true
+                        }
+                    ],
+                    "nozzleMode": 1,
+                    "version": 1,
+                    "preparedPressure": 63.0,
+                    "saved": true,
+                    "fill": 0.44999998807907104,
+                    "power": 0.6499999761581421,
+                    "launchAngle": 0.0,
+                    "pieces": [
+                        {
+                            "id": "B02",
+                            "slot": -1,
+                            "freePose": false,
+                            "position": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0
+                            },
+                            "rotation": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0,
+                                "w": 0.0
+                            }
+                        },
+                        {
+                            "id": "P02",
+                            "slot": 101,
+                            "freePose": true,
+                            "position": {
+                                "x": 0.0,
+                                "y": -0.21000000834465027,
+                                "z": 0.0
+                            },
+                            "rotation": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0,
+                                "w": 1.0
+                            }
+                        },
+                        {
+                            "id": "F01",
+                            "slot": 0,
+                            "freePose": true,
+                            "position": {
+                                "x": 0.06700000166893005,
+                                "y": -0.09000000357627869,
+                                "z": 0.0
+                            },
+                            "rotation": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0,
+                                "w": 1.0
+                            }
+                        },
+                        {
+                            "id": "F01",
+                            "slot": 1,
+                            "freePose": true,
+                            "position": {
+                                "x": -0.033500004559755325,
+                                "y": -0.09000000357627869,
+                                "z": 0.05802370235323906
+                            },
+                            "rotation": {
+                                "x": 0.0,
+                                "y": -0.866025447845459,
+                                "z": 0.0,
+                                "w": 0.4999999701976776
+                            }
+                        },
+                        {
+                            "id": "F01",
+                            "slot": 2,
+                            "freePose": true,
+                            "position": {
+                                "x": -0.03349999338388443,
+                                "y": -0.09000000357627869,
+                                "z": -0.05802370607852936
+                            },
+                            "rotation": {
+                                "x": 0.0,
+                                "y": -0.8660253882408142,
+                                "z": 0.0,
+                                "w": -0.5000000596046448
+                            }
+                        },
+                        {
+                            "id": "N02",
+                            "slot": 100,
+                            "freePose": true,
+                            "position": {
+                                "x": 0.0,
+                                "y": 0.18000000715255737,
+                                "z": 0.0
+                            },
+                            "rotation": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0,
+                                "w": 1.0
+                            }
+                        }
+                    ]
+                },
+                "cost": 120,
+                "mass": 1.1929999589920044,
+                "peak": 44.94213104248047,
+                "materials": [
+                    "B02",
+                    "P02",
+                    "F01",
+                    "F01",
+                    "F01",
+                    "N02",
+                    "J03",
+                    "B03",
+                    "P02",
+                    "N02",
+                    "B03",
+                    "P02",
+                    "N02"
+                ]
+            },
+            "runnerUp": {
+                "family": "轻量单瓶",
+                "design": {
+                    "name": "试验号",
+                    "liquid": "soda",
+                    "tape": "",
+                    "favorite": false,
+                    "libraryId": "",
+                    "bestHeight": 0.0,
+                    "nodes": [],
+                    "nozzleMode": 1,
+                    "version": 1,
+                    "preparedPressure": 63.0,
+                    "saved": true,
+                    "fill": 0.44999998807907104,
+                    "power": 0.6499999761581421,
+                    "launchAngle": 0.0,
+                    "pieces": [
+                        {
+                            "id": "B02",
+                            "slot": -1,
+                            "freePose": false,
+                            "position": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0
+                            },
+                            "rotation": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0,
+                                "w": 0.0
+                            }
+                        },
+                        {
+                            "id": "P02",
+                            "slot": 101,
+                            "freePose": true,
+                            "position": {
+                                "x": 0.0,
+                                "y": -0.21000000834465027,
+                                "z": 0.0
+                            },
+                            "rotation": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0,
+                                "w": 1.0
+                            }
+                        },
+                        {
+                            "id": "F01",
+                            "slot": 0,
+                            "freePose": true,
+                            "position": {
+                                "x": 0.06700000166893005,
+                                "y": -0.09000000357627869,
+                                "z": 0.0
+                            },
+                            "rotation": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0,
+                                "w": 1.0
+                            }
+                        },
+                        {
+                            "id": "F01",
+                            "slot": 1,
+                            "freePose": true,
+                            "position": {
+                                "x": -0.033500004559755325,
+                                "y": -0.09000000357627869,
+                                "z": 0.05802370235323906
+                            },
+                            "rotation": {
+                                "x": 0.0,
+                                "y": -0.866025447845459,
+                                "z": 0.0,
+                                "w": 0.4999999701976776
+                            }
+                        },
+                        {
+                            "id": "F01",
+                            "slot": 2,
+                            "freePose": true,
+                            "position": {
+                                "x": -0.03349999338388443,
+                                "y": -0.09000000357627869,
+                                "z": -0.05802370607852936
+                            },
+                            "rotation": {
+                                "x": 0.0,
+                                "y": -0.8660253882408142,
+                                "z": 0.0,
+                                "w": -0.5000000596046448
+                            }
+                        }
+                    ]
+                },
+                "cost": 32,
+                "mass": 0.30299997329711914,
+                "peak": 40.79216003417969,
+                "materials": [
+                    "B02",
+                    "P02",
+                    "F01",
+                    "F01",
+                    "F01"
+                ]
+            }
+        }
+    ]
+}

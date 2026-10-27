@@ -24,6 +24,31 @@ namespace JunkyardRocketClub.Editor
             if(timber){m.SetTexture("_BaseMap",AssetDatabase.LoadAssetAtPath<Texture2D>(R+"Art/Textures/PolyHaven/wood_table_001_diff_2k.jpg"));m.SetTexture("_GrainNormalMap",AssetDatabase.LoadAssetAtPath<Texture2D>(R+"Art/Textures/PolyHaven/wood_table_001_nor_gl_2k.jpg"));m.SetFloat("_GrainMix",.72f);m.SetFloat("_GrainScale",1.15f);}
             EditorUtility.SetDirty(m);finishes[name]=m;return m;
         }
+        // Correct existing prefabs as well as newly authored scenes; preserve tree models and scale.
+        public static int MoveTreesToShore(GameObject root)
+        {
+            var lake=root.GetComponentsInChildren<Transform>(true).FirstOrDefault(t=>t.name=="Lake with wind ripples");
+            if(!lake)return 0;
+            var water=lake.GetComponent<Renderer>().bounds;int moved=0;const float margin=.8f;
+            foreach(var tree in lake.parent.Cast<Transform>().Where(t=>t.name=="LayeredPine"))
+            {
+                var bounds=WorkshopArt.VisibleModelBounds(tree.gameObject);
+                float nearX=Mathf.Max(0,Mathf.Abs(bounds.center.x-water.center.x)-bounds.extents.x-margin);
+                float nearZ=Mathf.Max(0,Mathf.Abs(bounds.center.z-water.center.z)-bounds.extents.z-margin);
+                if(nearX*nearX/(water.extents.x*water.extents.x)+nearZ*nearZ/(water.extents.z*water.extents.z)>=1)continue;
+                var position=tree.position;
+                if(position.z>=water.max.z)
+                    position.z+=water.max.z+margin-bounds.min.z;
+                else
+                {
+                    float edge=water.extents.x*Mathf.Sqrt(Mathf.Max(0,1-nearZ*nearZ/(water.extents.z*water.extents.z)));
+                    float side=position.x<water.center.x?-1:1;
+                    position.x+=side*(edge+bounds.extents.x+margin+.05f-Mathf.Abs(bounds.center.x-water.center.x));
+                }
+                tree.position=position;moved++;
+            }
+            return moved;
+        }
         static GameObject Model(string name,Transform parent)
         {
             var root=new GameObject(name);root.transform.SetParent(parent,false);
@@ -233,6 +258,7 @@ namespace JunkyardRocketClub.Editor
                 else {x=-39+(i-20)*2.85f;z=36+(i%3)*2.6f;scale=1.45f+i%5*.24f;}
                 var tree=Model("LayeredPine",scenery);tree.transform.localPosition=new Vector3(x,0,z);tree.transform.localScale=Vector3.one*scale;tree.transform.localRotation=Quaternion.Euler(0,i*137.5f,0);
             }
+            MoveTreesToShore(root);
             // Hand-carved club sign sits to the side, leaving the flight corridor open.
             Box("Club timber sign",scenery,new Vector3(-1.68f,2.34f,.73f),new Vector3(1.82f,.35f,.06f),finishes["OakLight"]);
             Text(scenery,"旧物火箭俱乐部",new Vector3(-1.42f,2.38f,.692f),new Vector2(1.23f,.19f),1.12f,finishes["Ink"].color,Quaternion.identity);

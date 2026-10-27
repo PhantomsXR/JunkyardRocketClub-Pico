@@ -49,6 +49,7 @@ namespace JunkyardRocketClub
             box.size=data.kind==PartKind.Bottle?new Vector3(.15f,data.height+.04f,.15f):data.kind==PartKind.Fin?new Vector3(.15f,.19f,.03f):new Vector3(.13f,.1f,.13f);
             if(data.kind==PartKind.Weight){var bounds=WorkshopArt.VisualBounds(visual.gameObject);box.size=bounds.size;box.center=transform.InverseTransformPoint(bounds.center);}
             if(data.kind==PartKind.Fin)FitFinCollider(box);
+            if(data.kind==PartKind.Nose||data.kind==PartKind.Nozzle)FitLooseCollider();
             body=GetComponent<Rigidbody>()??gameObject.AddComponent<Rigidbody>();body.mass=Mathf.Max(.005f,data.mass);body.interpolation=RigidbodyInterpolation.Interpolate;body.collisionDetectionMode=CollisionDetectionMode.ContinuousSpeculative;
             body.isKinematic=true;body.useGravity=false;
             grab=GetComponent<XRGrabInteractable>()??gameObject.AddComponent<XRGrabInteractable>();grab.useDynamicAttach=true;grab.throwOnDetach=true;grab.movementType=XRBaseInteractable.MovementType.VelocityTracking;
@@ -61,7 +62,7 @@ namespace JunkyardRocketClub
             if(attached&&session.inspection&&!session.inspection.IsOpen)
             {session.inspection.Open();grab.interactionManager.SelectExit(args.interactorObject,grab);return;}
             session.inspection?.PrepareGrab(this);
-            if(attached && definition.kind!=PartKind.Bottle)session.Detach(this);
+            if(attached && definition.kind!=PartKind.Bottle&&!(session.heightWorkshop&&definition.kind==PartKind.Fin))session.Detach(this);
             session.shop?.Inspect(definition,transform);
             session.feedback.Play("grab",transform.position,Hand(args.interactorObject.transform));
             SetHighlight(true);
@@ -70,6 +71,7 @@ namespace JunkyardRocketClub
         {
             SetHighlight(grab.isHovered);
             if(!session.CanEdit)return;
+            if(session.heightWorkshop&&attached&&definition.kind==PartKind.Fin){session.heightWorkshop.ArrangeFins(transform.localPosition.y);session.SaveBlueprint();return;}
             if(attached&&definition.kind==PartKind.Bottle){session.TryInstall(this,true);return;}
             if(!session.TryInstall(this)) {body.isKinematic=false;body.useGravity=true;}
         }
@@ -77,6 +79,7 @@ namespace JunkyardRocketClub
         {var hand=source.GetComponentInParent<WorkshopHand>();return hand?hand.node:(XRNode?)null;}
         public void DesktopToggle()
         {
+            if(session.heightWorkshop){if(session.heightWorkshop.CanAssemble)session.heightWorkshop.SelectPart(this);return;}
             if(!session.CanEdit){session.Notify("VENT PRESSURE BEFORE EDITING");return;}
             if(!attached&&!session.bottle&&definition.kind==PartKind.Bottle){session.TryInstall(this,true);return;}
             if((attached||workbenchLoose)&&session.inspection){session.inspection.Activate(this);return;}
@@ -86,6 +89,7 @@ namespace JunkyardRocketClub
         void Update()
         {
             if(!definition||!grab||!visual)return;
+            if(session.heightWorkshop&&WorkshopLooseLayout.UsesPointer(session))visual.gameObject.SetActive(attached||flightDetached||IsHeld);
             SetHighlight(guided||grab.isHovered||grab.isSelected||Time.unscaledTime<pointerUntil);
             if(snapBounce>0){snapBounce=Mathf.Max(0,snapBounce-Time.deltaTime);float t=1-snapBounce/.28f;visual.localScale=visualScale*(1+.085f*Mathf.Sin(t*Mathf.PI*2)*Mathf.Exp(-t*3));}
             if(!attached && !workbenchLoose && !IsHeld && (transform.position.y<.15f || Vector3.Distance(transform.position,home)>3f))
@@ -115,6 +119,7 @@ namespace JunkyardRocketClub
         public void SyncAssemblyPose()
         {
             if(!attached||flightDetached||definition.kind==PartKind.Bottle)return;
+            if(session.heightWorkshop&&definition.kind==PartKind.Fin&&IsHeld){session.heightWorkshop.ArrangeFins(transform.localPosition.y);return;}
             // Separate interactable rigidbodies must follow the bottle after physics interpolation.
             transform.SetLocalPositionAndRotation(assemblyPosition+(session.inspection?session.inspection.OffsetFor(this):Vector3.zero),assemblyRotation);
             body.position=transform.position;body.rotation=transform.rotation;
@@ -137,16 +142,25 @@ namespace JunkyardRocketClub
             WorkshopLooseLayout.Park(this);
         }
         public void Lock(bool locked){if(grab)grab.enabled=!locked;}
+        RocketPartDefinition attachmentBottle;
+        public void FitBottleAttachment(RocketPartDefinition bottle)
+        {
+            if(definition.kind!=PartKind.Tape||attachmentBottle==bottle)return;attachmentBottle=bottle;
+            if(visual){visual.gameObject.SetActive(false);Destroy(visual.gameObject);}
+            visual=WorkshopPolishedArt.Reinforcement(bottle,transform).transform;visualScale=visual.localScale;
+            renderers=visual.GetComponentsInChildren<Renderer>();FitLooseCollider();WorkshopSpatialUI.InvalidateGeometry();
+        }
         public void ChangeDefinition(RocketPartDefinition value)
         {
             if(!value||value==definition)return;
             if(visual){visual.gameObject.SetActive(false);Destroy(visual.gameObject);}
-            definition=value;name=value.title;visual=WorkshopArt.PartVisual(value,transform).transform;visualScale=visual.localScale;
+            attachmentBottle=null;definition=value;name=value.title;visual=WorkshopArt.PartVisual(value,transform).transform;visualScale=visual.localScale;
             WorkshopSpatialUI.InvalidateGeometry();
             renderers=visual.GetComponentsInChildren<Renderer>();highlight=new MaterialPropertyBlock();
             body.mass=Mathf.Max(.005f,value.mass);var box=GetComponent<BoxCollider>();
             box.size=value.kind==PartKind.Bottle?new Vector3(.15f,value.height+.04f,.15f):value.kind==PartKind.Fin?new Vector3(.15f,.19f,.03f):new Vector3(.13f,.1f,.13f);
             box.center=Vector3.zero;if(value.kind==PartKind.Fin)FitFinCollider(box);
+            if(value.kind==PartKind.Nose||value.kind==PartKind.Nozzle)FitLooseCollider();
             if(value.kind==PartKind.Weight){var bounds=WorkshopArt.VisualBounds(visual.gameObject);box.size=bounds.size;box.center=transform.InverseTransformPoint(bounds.center);}
         }
         void FitFinCollider(BoxCollider box)

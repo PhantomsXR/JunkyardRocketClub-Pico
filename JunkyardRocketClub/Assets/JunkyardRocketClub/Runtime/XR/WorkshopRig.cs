@@ -12,6 +12,7 @@ namespace JunkyardRocketClub
     public sealed class WorkshopRig : MonoBehaviour
     {
         public Camera view;
+        public HeightWorkshop heightWorkshop;
         public WorkshopHand left,right;
         public bool desktop;
         public bool touch;
@@ -53,7 +54,8 @@ namespace JunkyardRocketClub
         WorkshopPart pressedPart;WorkshopLiquidContainer pressedCan;Vector2 pressPoint;bool dragging;float dragDistance;
         void Update()
         {
-            if(!desktop || !view || Keyboard.current==null) return;
+            if(heightWorkshop||!desktop || !view || Keyboard.current==null) return;
+            if(heightWorkshop&&heightWorkshop.FlightCamera&&heightWorkshop.FlightCamera.Active)return;
             var mouse=Mouse.current;var keyboard=Keyboard.current;
             if(mouse!=null&&mouse.rightButton.isPressed)
             {
@@ -65,6 +67,7 @@ namespace JunkyardRocketClub
             if(keyboard.aKey.isPressed)direction+=Vector3.left;if(keyboard.dKey.isPressed)direction+=Vector3.right;
             transform.position+=Quaternion.Euler(0,yaw,0)*direction*Time.deltaTime*1.5f;
             if(mouse==null)return;
+            if(heightWorkshop&&HeightPointer(mouse))return;
             var ray=view.ScreenPointToRay(mouse.position.ReadValue());
             var assembly=FindAnyObjectByType<WorkshopAssemblyInspection>();
             if(assembly&&assembly.HasPointerCapture)
@@ -111,12 +114,31 @@ namespace JunkyardRocketClub
             if(mouse.leftButton.wasPressedThisFrame)
             {
                 var panel=hit.collider.GetComponent<WorkshopMovablePanel>();if(panel){pressedPanel=panel;dragDistance=Vector3.Dot(panel.transform.position-ray.origin,ray.direction);panel.BeginDrag();return;}
-                if(button)button.Press(null);else if(item)item.Take();else if(pump)pump.Use();
+                var powerProp=hit.collider.GetComponentInParent<HeightPowerProp>();
+                if(powerProp)powerProp.Use();else if(button)button.Press(null);else if(item)item.Take();else if(pump)pump.Use();
                 else if(part){pressedPart=part;pressPoint=mouse.position.ReadValue();dragDistance=Vector3.Dot(part.transform.position-ray.origin,ray.direction);}
                 else if(can)pressedCan=can;
             }
         }
 
+        WorkshopPart heightFin;float finStartY,finPointerY;
+        bool HeightPointer(Mouse mouse)
+        {
+            var ray=view.ScreenPointToRay(mouse.position.ReadValue());
+            if(heightFin)
+            {
+                var plane=new Plane(view.transform.forward,heightFin.transform.position);
+                if(plane.Raycast(ray,out float d)&&heightWorkshop.CanAssemble)heightWorkshop.ArrangeFins(finStartY+ray.GetPoint(d).y-finPointerY);
+                if(mouse.leftButton.wasReleasedThisFrame){heightFin=null;heightWorkshop.session.SaveBlueprint();}return true;
+            }
+            if(heightWorkshop.UI.BlocksPointer(mouse.position.ReadValue()))return true;
+            if(mouse.leftButton.wasPressedThisFrame&&heightWorkshop.CanAssemble&&Physics.Raycast(ray,out var hit,12,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Collide))
+            {
+                var p=hit.collider.GetComponentInParent<WorkshopPart>();
+                if(p&&p.attached&&p.definition.kind==PartKind.Fin){heightFin=p;finStartY=p.assemblyPosition.y;finPointerY=hit.point.y;heightWorkshop.session.BeginDesignEdit();heightWorkshop.SelectPart(p);return true;}
+            }
+            return false;
+        }
         public void Teleport(Vector3 destination)
         {
             if(teleporting)return;
@@ -191,7 +213,9 @@ namespace JunkyardRocketClub
                 if(assembly.HasPointerCapture){assemblyInput=true;if(triggerHeld)assembly.PointerMove(pointerRay,(node==XRNode.LeftHand?-21:-22));if(!triggerHeld&&wasTrigger)assembly.PointerUp(pointerRay,(node==XRNode.LeftHand?-21:-22));}
                 if(assembly.BlocksRay(pointerRay))assemblyInput=true;
             }
-            var length=3f;
+            var heightClub=GetComponentInParent<WorkshopRig>().heightWorkshop;float uiDistance=3;
+            if(heightClub&&!direct.hasSelection&&!distanceGrab.hasSelection&&heightClub.UI.RayInput(pointerRay,triggerHeld&&!wasTrigger,out uiDistance))assemblyInput=true;
+            var length=assemblyInput&&heightClub?uiDistance:3f;
             if(!assemblyInput&&!direct.hasSelection&&!distanceGrab.hasSelection && Physics.Raycast(transform.position,transform.forward,out var hit,8f,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Collide))
             {
                 length=hit.distance;
@@ -200,6 +224,7 @@ namespace JunkyardRocketClub
                 if(button){button.Hover();if(triggerHeld&&!wasTrigger)button.Press(node);}
                 var screen=hit.collider.GetComponentInParent<WorkshopScreenInput>();if(screen){screen.HoverHit(hit);if(triggerHeld&&!wasTrigger)screen.PressHit(hit);}
                 var pump=hit.collider.GetComponentInParent<WorkshopPump>();if(pump&&triggerHeld&&!wasTrigger)pump.Use(node);
+                var powerProp=hit.collider.GetComponentInParent<HeightPowerProp>();if(powerProp&&triggerHeld&&!wasTrigger)powerProp.Use();
                 var can=hit.collider.GetComponentInParent<WorkshopLiquidContainer>();if(can)can.Hover();
                 var stock=hit.collider.GetComponentInParent<WorkshopDisplayItem>();if(stock){stock.Hover();if(triggerHeld&&!wasTrigger)stock.Take();}
             }

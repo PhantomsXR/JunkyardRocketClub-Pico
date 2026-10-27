@@ -51,9 +51,14 @@ namespace JunkyardRocketClub.Editor
             Call(target,"TrySetActiveSubTarget",T("UnityEditor.Rendering.Universal.ShaderGraph.UniversalLitSubTarget"));
             EnumSet(target,"surfaceType","Transparent");EnumSet(target,"alphaMode","Alpha");EnumSet(target,"renderFace","Both");Set(target,"alphaClip",alphaClip);
             var targets=Array.CreateInstance(T(SG+"Target"),1);targets.SetValue(target,0);
-            var descriptors=Array.CreateInstance(T(SG+"BlockFieldDescriptor"),alphaClip?6:5);
+            // URP motion-vector passes require a vertex context even when it is passthrough.
+            // Fragment-only graphs can render in Editor yet fail player shader compilation.
+            var descriptors=Array.CreateInstance(T(SG+"BlockFieldDescriptor"),alphaClip?9:8);
+            var vertex=T(SG+"BlockFields+VertexDescription");
+            var vertexNames=new[]{"Position","Normal","Tangent"};
+            for(int i=0;i<vertexNames.Length;i++)descriptors.SetValue(vertex.GetField(vertexNames[i],Flags).GetValue(null),i);
             var names=alphaClip?new[]{"BaseColor","NormalTS","Smoothness","Emission","Alpha","AlphaClipThreshold"}:new[]{"BaseColor","NormalTS","Smoothness","Emission","Alpha"};
-            var surface=T(SG+"BlockFields+SurfaceDescription");for(int i=0;i<names.Length;i++)descriptors.SetValue(surface.GetField(names[i],Flags).GetValue(null),i);
+            var surface=T(SG+"BlockFields+SurfaceDescription");for(int i=0;i<names.Length;i++)descriptors.SetValue(surface.GetField(names[i],Flags).GetValue(null),i+3);
             Call(graph,"InitializeOutputs",targets,descriptors);Set(Get(graph,"fragmentContext"),"position",new Vector2(530,150));Set(Get(graph,"vertexContext"),"position",new Vector2(530,-150));
         }
         static void Save(string name)

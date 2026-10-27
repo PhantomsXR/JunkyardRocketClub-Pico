@@ -84,6 +84,7 @@ namespace JunkyardRocketClub
         public void OpenMenu(string page){MenuOpen=true;menuPage=page;BuildMenuPage();RefreshControls();}
         public void RefreshControls()
         {
+            if(flow.session.heightWorkshop)return;
             if(menu==null)return;var s=flow.session;menu.style.display=MenuOpen?DisplayStyle.Flex:DisplayStyle.None;toolbar.style.display=MenuOpen?DisplayStyle.None:DisplayStyle.Flex;
             menuHeading.text=menuPage+" · "+(s.progress==null?"":s.Mission.title);
             menuReason.text=s.IsTransferring?"火箭正在转运":s.parts.Exists(p=>p.IsHeld)?"先放下手中的零件再调校":!s.CanEdit?"已上架或正在飞行 · 放气后可修改构筑":"瓶体即可发射 · 所有配件均可选";

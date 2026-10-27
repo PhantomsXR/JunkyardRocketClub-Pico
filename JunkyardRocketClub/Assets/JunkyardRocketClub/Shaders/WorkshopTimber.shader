@@ -35,6 +35,7 @@ Shader "JunkyardRocketClub/Workshop Timber"
             #pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+   #include "ClubAtmosphere.hlsl"
             CBUFFER_START(UnityPerMaterial)
                 float4 _BaseColor;
                 float4 _BaseMap_ST;
@@ -89,7 +90,7 @@ Shader "JunkyardRocketClub/Workshop Timber"
                 half3 paint=UniversalFragmentPBR(lighting,surface).rgb;
                 half rim=pow(1-saturate(dot(normal,lighting.viewDirectionWS)),3);
                 paint=lerp(paint,half3(.25,1,.83),_Selection*(.12+rim*.5));
-                return half4(MixFog(paint,input.fog),1);
+                return half4(ClubAtmosphereColor(paint,input.positionWS,input.fog),1);
             }
             ENDHLSL
         }

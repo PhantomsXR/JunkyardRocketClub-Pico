@@ -42,6 +42,7 @@ namespace JunkyardRocketClub
         }
         public void Refresh(RocketSpec spec)
         {
+            if(flow.session.heightWorkshop){flow.session.heightWorkshop.RefreshCRT(document);return;}
             if(heading==null||flow.session.progress==null)return;
             var s=flow.session;
             int stage=s.phase==SessionPhase.Build?0:s.phase==SessionPhase.Mounted||s.phase==SessionPhase.Pumping?1:s.phase==SessionPhase.Result?3:2;

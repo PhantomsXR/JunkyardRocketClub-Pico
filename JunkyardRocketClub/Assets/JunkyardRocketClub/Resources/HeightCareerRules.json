@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "initialCoins": 35,
+  "launchGrant": 3,
+  "grantLimit": 6,
+  "recordMultiplier": 8,
+  "maximumMass": 2.0,
+  "maximumPressure": 220,
+  "pressureStep": 8,
+  "fixedStep": 0.013888889,
+  "milestones": [
+    {
+      "title": "第一次离地",
+      "height": 10,
+      "coins": 40
+    },
+    {
+      "title": "小小突破",
+      "height": 25,
+      "coins": 60
+    },
+    {
+      "title": "越飞越高",
+      "height": 50,
+      "coins": 80
+    },
+    {
+      "title": "稳定改进",
+      "height": 65,
+      "coins": 100
+    },
+    {
+      "title": "结构实验",
+      "height": 80,
+      "coins": 140
+    },
+    {
+      "title": "百米俱乐部",
+      "height": 100,
+      "coins": 180
+    },
+    {
+      "title": "高压与容积",
+      "height": 110,
+      "coins": 220
+    },
+    {
+      "title": "反复优化",
+      "height": 120,
+      "coins": 260
+    },
+    {
+      "title": "工坊纪录",
+      "height": 130,
+      "coins": 320
+    }
+  ],
+  "research": [
+    {
+      "id": "budget",
+      "title": "45 成本内飞过 10 m",
+      "height": 10,
+      "coins": 25,
+      "maxCost": 45,
+      "maxMass": 1000,
+      "maxTilt": 180,
+      "maxDetached": 100
+    },
+    {
+      "id": "stable",
+      "title": "完整且倾角≤15°飞过 25 m",
+      "height": 25,
+      "coins": 35,
+      "maxCost": 100000,
+      "maxMass": 1000,
+      "maxTilt": 15,
+      "maxDetached": 0,
+      "maxSeparated": 0
+    },
+    {
+      "id": "light",
+      "title": "250 g 内飞过 40 m",
+      "height": 40,
+      "coins": 45,
+      "maxCost": 100000,
+      "maxMass": 0.25,
+      "maxTilt": 180,
+      "maxDetached": 100
+    }
+  ]
+}

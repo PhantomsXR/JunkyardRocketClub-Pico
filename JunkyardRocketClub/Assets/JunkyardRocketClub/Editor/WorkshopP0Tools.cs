@@ -73,7 +73,7 @@ namespace JunkyardRocketClub.Editor
         {
             WorkshopFontBuilder.Bake();
             var font=AssetDatabase.LoadAssetAtPath<UnityEngine.TextCore.Text.FontAsset>("Assets/JunkyardRocketClub/Art/Fonts/ClubUIChinese.asset");
-            string text=string.Join("",Directory.GetFiles("Assets/JunkyardRocketClub/Runtime","*.cs",SearchOption.AllDirectories).Select(File.ReadAllText));
+            string text=string.Join("",Directory.GetFiles("Assets/JunkyardRocketClub/Runtime","*.cs",SearchOption.AllDirectories).Select(File.ReadAllText))+string.Join("",Directory.GetFiles("Assets/JunkyardRocketClub/Resources","*",SearchOption.AllDirectories).Where(p=>p.EndsWith(".json")||p.EndsWith(".uxml")).Select(File.ReadAllText));
             font.TryAddCharacters(new string(text.Where(c=>c>=' ').Distinct().ToArray()),out string missing);
             EditorUtility.SetDirty(font);EditorUtility.SetDirty(font.material);foreach(var texture in font.atlasTextures)EditorUtility.SetDirty(texture);
             AssetDatabase.SaveAssets();Debug.Log("P0 fonts ready; missing: "+missing);

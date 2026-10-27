@@ -1,0 +1,823 @@
+{
+    "passed": true,
+    "mobile": false,
+    "error": "",
+    "width": 1600,
+    "height": 900,
+    "checks": [
+        "PC and phone start without XR initialization",
+        "First height clears configured milestones and pays record improvement",
+        "Duplicate run cannot pay twice",
+        "Same height grants no new record or milestone money",
+        "Repeated failure and repeat designs exhaust the finite launch grant",
+        "Invalid height cannot corrupt wallet or record",
+        "Money alone cannot bypass a material's height unlock",
+        "Reached milestone permits permanent material unlock",
+        "Repeated installation rights never consume more coins",
+        "Purchases and milestones persist across reload",
+        "Old progression migrates without losing coins or regranting milestones",
+        "81 design configurations repeat deterministically and reach early height targets",
+        "An empty assembly cannot advance",
+        "Visible native action: install",
+        "Tap install (1426.50, 342.00) screen 1600x900 root (x:0.00, y:0.00, width:1600.00, height:900.00) picked Button install (x:21.00, y:253.00, width:233.00, height:52.00) world rect: (x:1310.00, y:532.00, width:233.00, height:52.00)",
+        "Up install (1426.50, 558.00, 0.00)",
+        "Native screen pointer installs bottle and requires a nozzle. Actual=B02 notice=已安装 500ml 可乐瓶",
+        "Visible native action: install",
+        "Tap install (1426.50, 318.00) screen 1600x900 root (x:0.00, y:0.00, width:1600.00, height:900.00) picked Button install (x:21.00, y:277.00, width:233.00, height:52.00) world rect: (x:1310.00, y:556.00, width:233.00, height:52.00)",
+        "Up install (1426.50, 582.00, 0.00)",
+        "Up install (1426.50, 582.00, 0.00)",
+        "Valid bottle plus nozzle passes assembly checks",
+        "Visible native action: install",
+        "Tap install (1426.50, 242.00) screen 1600x900 root (x:0.00, y:0.00, width:1600.00, height:900.00) picked Button install (x:21.00, y:353.00, width:233.00, height:52.00) world rect: (x:1310.00, y:632.00, width:233.00, height:52.00)",
+        "Up install (1426.50, 658.00, 0.00)",
+        "Up install (1426.50, 658.00, 0.00)",
+        "Up install (1426.50, 658.00, 0.00)",
+        "Screen pointer installs a symmetric three-fin group",
+        "Visible native action: undo",
+        "Tap undo (74.50, 64.50) screen 1600x900 root (x:0.00, y:0.00, width:1600.00, height:900.00) picked Button undo (x:7.00, y:7.00, width:71.00, height:43.00) world rect: (x:39.00, y:814.00, width:71.00, height:43.00)",
+        "Up undo (74.50, 835.50, 0.00)",
+        "Symmetric group undoes as one edit",
+        "Visible native action: install",
+        "Tap install (1426.50, 242.00) screen 1600x900 root (x:0.00, y:0.00, width:1600.00, height:900.00) picked Button install (x:21.00, y:353.00, width:233.00, height:52.00) world rect: (x:1310.00, y:632.00, width:233.00, height:52.00)",
+        "Up install (1426.50, 658.00, 0.00)",
+        "Up install (1426.50, 658.00, 0.00)",
+        "Up install (1426.50, 658.00, 0.00)",
+        "Up install (1426.50, 658.00, 0.00)",
+        "Screen panels block world gestures on both mouse and touch",
+        "A UI press never starts a world drag",
+        "Visible native action: selection-close",
+        "Tap selection-close (1531.00, 588.00) screen 1600x900 root (x:0.00, y:0.00, width:1600.00, height:900.00) picked Button selection-close (x:197.00, y:-12.00, width:48.00, height:48.00) world rect: (x:1507.00, y:288.00, width:48.00, height:48.00)",
+        "Up selection-close (1531.00, 312.00, 0.00)",
+        "Visible native action: primary",
+        "Tap primary (1454.50, 66.00) screen 1600x900 root (x:0.00, y:0.00, width:1600.00, height:900.00) picked Button primary (x:0.00, y:34.00, width:215.00, height:64.00) world rect: (x:1347.00, y:802.00, width:215.00, height:64.00)",
+        "Up primary (1454.50, 834.00, 0.00)",
+        "Assembly completion enters shared power preparation",
+        "Visible native action: fill",
+        "Tap fill (1349.00, 515.00) screen 1600x900 root (x:0.00, y:0.00, width:1600.00, height:900.00) picked Button fill (x:115.00, y:0.00, width:94.00, height:48.00) world rect: (x:1302.00, y:361.00, width:94.00, height:48.00)",
+        "Up fill (1349.00, 385.00, 0.00)",
+        "Native screen pointer prepares water propulsion",
+        "Visible native action: pump",
+        "Tap pump (1272.50, 203.00) screen 1600x900 root (x:0.00, y:0.00, width:1600.00, height:900.00) picked Button pump (x:0.00, y:0.00, width:171.00, height:48.00) world rect: (x:1187.00, y:673.00, width:171.00, height:48.00)",
+        "Up pump (1272.50, 697.00, 0.00)",
+        "Visible native action: more-water",
+        "Tap more-water (1457.50, 515.00) screen 1600x900 root (x:0.00, y:0.00, width:1600.00, height:900.00) picked Button more-water (x:217.00, y:0.00, width:107.00, height:48.00) world rect: (x:1404.00, y:361.00, width:107.00, height:48.00)",
+        "Up more-water (1457.50, 385.00, 0.00)",
+        "Changing water amount releases the previous charge",
+        "Visible native action: less-water",
+        "Tap less-water (1240.50, 515.00) screen 1600x900 root (x:0.00, y:0.00, width:1600.00, height:900.00) picked Button less-water (x:0.00, y:0.00, width:107.00, height:48.00) world rect: (x:1187.00, y:361.00, width:107.00, height:48.00)",
+        "Up less-water (1240.50, 385.00, 0.00)",
+        "Visible native action: pump",
+        "Tap pump (1272.50, 203.00) screen 1600x900 root (x:0.00, y:0.00, width:1600.00, height:900.00) picked Button pump (x:0.00, y:0.00, width:171.00, height:48.00) world rect: (x:1187.00, y:673.00, width:171.00, height:48.00)",
+        "Up pump (1272.50, 697.00, 0.00)",
+        "Up pump (1272.50, 697.00, 0.00)",
+        "Visible native action: pump",
+        "Tap pump (1273.00, 203.00) screen 1600x900 root (x:0.00, y:0.00, width:1600.00, height:900.00) picked Button pump (x:0.00, y:0.00, width:172.00, height:48.00) world rect: (x:1187.00, y:673.00, width:172.00, height:48.00)",
+        "Up pump (1273.00, 697.00, 0.00)",
+        "Up pump (1273.00, 697.00, 0.00)",
+        "Up pump (1273.00, 697.00, 0.00)",
+        "Visible native action: pump",
+        "Tap pump (1273.00, 203.00) screen 1600x900 root (x:0.00, y:0.00, width:1600.00, height:900.00) picked Button pump (x:0.00, y:0.00, width:172.00, height:48.00) world rect: (x:1187.00, y:673.00, width:172.00, height:48.00)",
+        "Up pump (1273.00, 697.00, 0.00)",
+        "Up pump (1273.00, 697.00, 0.00)",
+        "Up pump (1273.00, 697.00, 0.00)",
+        "Up pump (1273.00, 697.00, 0.00)",
+        "Visible native action: pump",
+        "Tap pump (1273.00, 203.00) screen 1600x900 root (x:0.00, y:0.00, width:1600.00, height:900.00) picked Button pump (x:0.00, y:0.00, width:172.00, height:48.00) world rect: (x:1187.00, y:673.00, width:172.00, height:48.00)",
+        "Up pump (1273.00, 697.00, 0.00)",
+        "Up pump (1273.00, 697.00, 0.00)",
+        "Up pump (1273.00, 697.00, 0.00)",
+        "Up pump (1273.00, 697.00, 0.00)",
+        "Up pump (1273.00, 697.00, 0.00)",
+        "Visible native action: pump",
+        "Tap pump (1273.00, 203.00) screen 1600x900 root (x:0.00, y:0.00, width:1600.00, height:900.00) picked Button pump (x:0.00, y:0.00, width:172.00, height:48.00) world rect: (x:1187.00, y:673.00, width:172.00, height:48.00)",
+        "Up pump (1273.00, 697.00, 0.00)",
+        "Up pump (1273.00, 697.00, 0.00)",
+        "Up pump (1273.00, 697.00, 0.00)",
+        "Up pump (1273.00, 697.00, 0.00)",
+        "Up pump (1273.00, 697.00, 0.00)",
+        "Up pump (1273.00, 697.00, 0.00)",
+        "Visible native action: pump",
+        "Tap pump (1273.00, 203.00) screen 1600x900 root (x:0.00, y:0.00, width:1600.00, height:900.00) picked Button pump (x:0.00, y:0.00, width:172.00, height:48.00) world rect: (x:1187.00, y:673.00, width:172.00, height:48.00)",
+        "Up pump (1273.00, 697.00, 0.00)",
+        "Up pump (1273.00, 697.00, 0.00)",
+        "Up pump (1273.00, 697.00, 0.00)",
+        "Up pump (1273.00, 697.00, 0.00)",
+        "Up pump (1273.00, 697.00, 0.00)",
+        "Up pump (1273.00, 697.00, 0.00)",
+        "Up pump (1273.00, 697.00, 0.00)",
+        "Shared pump commands produce a valid launch charge",
+        "Versioned blueprint captures actual pressure and water",
+        "Retired chemical and candy boosts are unavailable",
+        "Visible native action: primary",
+        "Tap primary (1454.50, 66.00) screen 1600x900 root (x:0.00, y:0.00, width:1600.00, height:900.00) picked Button primary (x:0.00, y:34.00, width:215.00, height:64.00) world rect: (x:1347.00, y:802.00, width:215.00, height:64.00)",
+        "Up primary (1454.50, 834.00, 0.00)",
+        "Up primary (1454.50, 834.00, 0.00)",
+        "First dangerous launch explains risk before mounting",
+        "Visible native action: modal-close",
+        "Tap modal-close (782.00, 381.00) screen 1600x900 root (x:0.00, y:0.00, width:1600.00, height:900.00) picked Button modal-close (x:172.00, y:0.00, width:120.00, height:48.00) world rect: (x:722.00, y:495.00, width:120.00, height:48.00)",
+        "Cancelling danger confirmation preserves preparation",
+        "Visible native action: primary",
+        "Tap primary (1454.50, 66.00) screen 1600x900 root (x:0.00, y:0.00, width:1600.00, height:900.00) picked Button primary (x:0.00, y:34.00, width:215.00, height:64.00) world rect: (x:1347.00, y:802.00, width:215.00, height:64.00)",
+        "Up primary (1454.50, 834.00, 0.00)",
+        "Up primary (1454.50, 834.00, 0.00)",
+        "Up primary (1454.50, 834.00, 0.00)",
+        "Rocket transfer completes",
+        "Visible native action: primary",
+        "Tap primary (1454.50, 66.00) screen 1600x900 root (x:0.00, y:0.00, width:1600.00, height:900.00) picked Button primary (x:0.00, y:34.00, width:215.00, height:64.00) world rect: (x:1347.00, y:802.00, width:215.00, height:64.00)",
+        "Up primary (1454.50, 834.00, 0.00)",
+        "Up primary (1454.50, 834.00, 0.00)",
+        "Up primary (1454.50, 834.00, 0.00)",
+        "Up primary (1454.50, 834.00, 0.00)",
+        "Countdown locks the launch design",
+        "Visible native action: countdown-cancel",
+        "Tap countdown-cancel (800.00, 393.00) screen 1600x900 root (x:0.00, y:0.00, width:1600.00, height:900.00) picked Button countdown-cancel (x:272.00, y:312.00, width:160.00, height:48.00) world rect: (x:720.00, y:483.00, width:160.00, height:48.00)",
+        "Up countdown-cancel (800.00, 507.00, 0.00)",
+        "Rocket transfer completes",
+        "Native countdown cancellation returns to safe pressure preparation",
+        "Visible native action: primary",
+        "Tap primary (1454.50, 66.00) screen 1600x900 root (x:0.00, y:0.00, width:1600.00, height:900.00) picked Button primary (x:0.00, y:34.00, width:215.00, height:64.00) world rect: (x:1347.00, y:802.00, width:215.00, height:64.00)",
+        "Up primary (1454.50, 834.00, 0.00)",
+        "Up primary (1454.50, 834.00, 0.00)",
+        "Up primary (1454.50, 834.00, 0.00)",
+        "Up primary (1454.50, 834.00, 0.00)",
+        "Up primary (1454.50, 834.00, 0.00)",
+        "Rocket transfer completes",
+        "Visible native action: primary",
+        "Tap primary (1454.50, 66.00) screen 1600x900 root (x:0.00, y:0.00, width:1600.00, height:900.00) picked Button primary (x:0.00, y:34.00, width:215.00, height:64.00) world rect: (x:1347.00, y:802.00, width:215.00, height:64.00)",
+        "Up primary (1454.50, 834.00, 0.00)",
+        "Up primary (1454.50, 834.00, 0.00)",
+        "Up primary (1454.50, 834.00, 0.00)",
+        "Up primary (1454.50, 834.00, 0.00)",
+        "Up primary (1454.50, 834.00, 0.00)",
+        "Up primary (1454.50, 834.00, 0.00)",
+        "Flight rejects pressure, water and assembly edits",
+        "Flight rejects pressure, water and assembly edits",
+        "Visible native action: view-wide",
+        "Tap view-wide (1526.50, 64.00) screen 1600x900 root (x:0.00, y:0.00, width:1600.00, height:900.00) picked Button view-wide (x:73.00, y:6.00, width:67.00, height:48.00) world rect: (x:1493.00, y:812.00, width:67.00, height:48.00)",
+        "Up view-wide (1526.50, 836.00, 0.00)",
+        "Native spectator action switches camera to wide view",
+        "Visible native action: view-follow",
+        "Tap view-follow (1459.50, 64.00) screen 1600x900 root (x:0.00, y:0.00, width:1600.00, height:900.00) picked Button view-follow (x:6.00, y:6.00, width:67.00, height:48.00) world rect: (x:1426.00, y:812.00, width:67.00, height:48.00)",
+        "Up view-follow (1459.50, 836.00, 0.00)",
+        "Native spectator action returns to follow view",
+        "Live rigidbody simulation lands and records a trajectory",
+        "Spectator camera keeps the rocket readable on this platform ",
+        "Spectator camera returns to workshop after landing",
+        "Result actions remain inside the visible screen",
+        "Live flight settlement is idempotent",
+        "Result action fits at 1.25: result-modify",
+        "Result action fits at 1.25: retry-same",
+        "Enlarged result footer actions do not overlap at 1.25",
+        "Result action fits at 1.5: result-modify",
+        "Result action fits at 1.5: retry-same",
+        "Enlarged result footer actions do not overlap at 1.5",
+        "Visible native action: result-save",
+        "Tap result-save (778.50, 150.00) screen 1600x900 root (x:0.00, y:0.00, width:1600.00, height:900.00) picked Button result-save (x:0.00, y:0.00, width:103.00, height:40.00) world rect: (x:727.00, y:730.00, width:103.00, height:40.00)",
+        "Up result-save (778.50, 750.00, 0.00)",
+        "Visible native action: library-save",
+        "Tap library-save (982.00, 353.50) screen 1600x900 root (x:0.00, y:0.00, width:1600.00, height:900.00) picked Button library-save (x:364.00, y:3.00, width:136.00, height:53.00) world rect: (x:914.00, y:520.00, width:136.00, height:53.00)",
+        "Result saves the actual launch blueprint to the named library",
+        "Visible native action: retry-same",
+        "Tap retry-same (1004.50, 213.00) screen 1600x900 root (x:0.00, y:0.00, width:1600.00, height:900.00) picked Button retry-same (x:224.00, y:0.00, width:107.00, height:58.00) world rect: (x:951.00, y:658.00, width:107.00, height:58.00)",
+        "Up retry-same (1004.50, 687.00, 0.00)",
+        "Rocket transfer completes",
+        "Original-design retry preserves parts, water and pressure",
+        "Visible native action: primary",
+        "Tap primary (1454.50, 66.00) screen 1600x900 root (x:0.00, y:0.00, width:1600.00, height:900.00) picked Button primary (x:0.00, y:34.00, width:215.00, height:64.00) world rect: (x:1347.00, y:802.00, width:215.00, height:64.00)",
+        "Up primary (1454.50, 834.00, 0.00)",
+        "Up primary (1454.50, 834.00, 0.00)",
+        "Up primary (1454.50, 834.00, 0.00)",
+        "Up primary (1454.50, 834.00, 0.00)",
+        "Up primary (1454.50, 834.00, 0.00)",
+        "Up primary (1454.50, 834.00, 0.00)",
+        "Up primary (1454.50, 834.00, 0.00)",
+        "Rocket transfer completes",
+        "Visible native action: primary",
+        "Tap primary (1454.50, 66.00) screen 1600x900 root (x:0.00, y:0.00, width:1600.00, height:900.00) picked Button primary (x:0.00, y:34.00, width:215.00, height:64.00) world rect: (x:1347.00, y:802.00, width:215.00, height:64.00)",
+        "Up primary (1454.50, 834.00, 0.00)",
+        "Up primary (1454.50, 834.00, 0.00)",
+        "Up primary (1454.50, 834.00, 0.00)",
+        "Up primary (1454.50, 834.00, 0.00)",
+        "Up primary (1454.50, 834.00, 0.00)",
+        "Up primary (1454.50, 834.00, 0.00)",
+        "Up primary (1454.50, 834.00, 0.00)",
+        "Up primary (1454.50, 834.00, 0.00)",
+        "Flight rejects pressure, water and assembly edits",
+        "Flight rejects pressure, water and assembly edits",
+        "Visible native action: view-wide",
+        "Tap view-wide (1526.50, 64.00) screen 1600x900 root (x:0.00, y:0.00, width:1600.00, height:900.00) picked Button view-wide (x:73.00, y:6.00, width:67.00, height:48.00) world rect: (x:1493.00, y:812.00, width:67.00, height:48.00)",
+        "Up view-wide (1526.50, 836.00, 0.00)",
+        "Up view-wide (1526.50, 836.00, 0.00)",
+        "Native spectator action switches camera to wide view",
+        "Visible native action: view-follow",
+        "Tap view-follow (1459.50, 64.00) screen 1600x900 root (x:0.00, y:0.00, width:1600.00, height:900.00) picked Button view-follow (x:6.00, y:6.00, width:67.00, height:48.00) world rect: (x:1426.00, y:812.00, width:67.00, height:48.00)",
+        "Up view-follow (1459.50, 836.00, 0.00)",
+        "Up view-follow (1459.50, 836.00, 0.00)",
+        "Native spectator action returns to follow view",
+        "Live rigidbody simulation lands and records a trajectory",
+        "Spectator camera keeps the rocket readable on this platform ",
+        "Spectator camera returns to workshop after landing",
+        "Result actions remain inside the visible screen",
+        "Repeated live blueprint reaches approximately the same measured peak",
+        "Visible native action: result-modify",
+        "Tap result-modify (833.00, 209.00) screen 1600x900 root (x:0.00, y:0.00, width:1600.00, height:900.00) picked Button result-modify (x:0.00, y:0.00, width:212.00, height:58.00) world rect: (x:727.00, y:662.00, width:212.00, height:58.00)",
+        "Up result-modify (833.00, 691.00, 0.00)",
+        "Rocket transfer completes",
+        "Modify action returns the same rocket to assembly",
+        "Visible native action: settings-open",
+        "Tap settings-open (1528.00, 846.00) screen 1600x900 root (x:0.00, y:0.00, width:1600.00, height:900.00) picked Button settings-open (x:1456.00, y:0.00, width:80.00, height:52.00) world rect: (x:1488.00, y:28.00, width:80.00, height:52.00)",
+        "Up settings-open (1528.00, 54.00, 0.00)",
+        "Visible native action: design-save",
+        "Tap design-save (792.50, 185.00) screen 1600x900 root (x:0.00, y:0.00, width:1600.00, height:900.00) picked Button design-save (x:0.00, y:604.00, width:485.00, height:48.00) world rect: (x:550.00, y:691.00, width:485.00, height:48.00)",
+        "Up design-save (792.50, 715.00, 0.00)",
+        "Visible native action: design-copy",
+        "Tap design-copy (792.50, 185.00) screen 1600x900 root (x:0.00, y:0.00, width:1600.00, height:900.00) picked Button design-copy (x:0.00, y:720.00, width:485.00, height:48.00) world rect: (x:550.00, y:691.00, width:485.00, height:48.00)",
+        "Up design-copy (792.50, 715.00, 0.00)",
+        "Visible native action: modal-close",
+        "Tap modal-close (990.00, 132.00) screen 1600x900 root (x:0.00, y:0.00, width:1600.00, height:900.00) picked Button modal-close (x:380.00, y:-13.00, width:120.00, height:48.00) world rect: (x:930.00, y:744.00, width:120.00, height:48.00)",
+        "Duplicate preserves original blueprint in the other slot",
+        "Unsupported blueprint version is rejected without clearing construction",
+        "Visible native action: settings-open",
+        "Tap settings-open (1528.00, 846.00) screen 1600x900 root (x:0.00, y:0.00, width:1600.00, height:900.00) picked Button settings-open (x:1456.00, y:0.00, width:80.00, height:52.00) world rect: (x:1488.00, y:28.00, width:80.00, height:52.00)",
+        "Up settings-open (1528.00, 54.00, 0.00)",
+        "Up settings-open (1528.00, 54.00, 0.00)",
+        "Visible native action: design-load",
+        "Tap design-load (792.50, 185.00) screen 1600x900 root (x:0.00, y:0.00, width:1600.00, height:900.00) picked Button design-load (x:0.00, y:662.00, width:485.00, height:48.00) world rect: (x:550.00, y:691.00, width:485.00, height:48.00)",
+        "Loading a blueprint restores its pressure and water setup",
+        "Height experiment archive is separate from legacy campaign reports"
+    ],
+    "errors": [],
+    "liveHeights": [
+        29.877309799194336,
+        29.877309799194336
+    ],
+    "scans": [
+        {
+            "bottle": "01",
+            "nozzle": "06",
+            "fill": 0.15000000596046448,
+            "pressure": 44.400001525878906,
+            "peak": 14.60300064086914
+        },
+        {
+            "bottle": "01",
+            "nozzle": "06",
+            "fill": 0.15000000596046448,
+            "pressure": 62.900001525878906,
+            "peak": 21.619413375854492
+        },
+        {
+            "bottle": "01",
+            "nozzle": "06",
+            "fill": 0.15000000596046448,
+            "pressure": 81.4000015258789,
+            "peak": 28.467775344848633
+        },
+        {
+            "bottle": "01",
+            "nozzle": "06",
+            "fill": 0.30000001192092896,
+            "pressure": 44.400001525878906,
+            "peak": 24.9802188873291
+        },
+        {
+            "bottle": "01",
+            "nozzle": "06",
+            "fill": 0.30000001192092896,
+            "pressure": 62.900001525878906,
+            "peak": 37.085350036621094
+        },
+        {
+            "bottle": "01",
+            "nozzle": "06",
+            "fill": 0.30000001192092896,
+            "pressure": 81.4000015258789,
+            "peak": 48.19808578491211
+        },
+        {
+            "bottle": "01",
+            "nozzle": "06",
+            "fill": 0.5,
+            "pressure": 44.400001525878906,
+            "peak": 23.66958236694336
+        },
+        {
+            "bottle": "01",
+            "nozzle": "06",
+            "fill": 0.5,
+            "pressure": 62.900001525878906,
+            "peak": 38.98358154296875
+        },
+        {
+            "bottle": "01",
+            "nozzle": "06",
+            "fill": 0.5,
+            "pressure": 81.4000015258789,
+            "peak": 52.8625602722168
+        },
+        {
+            "bottle": "01",
+            "nozzle": "07",
+            "fill": 0.15000000596046448,
+            "pressure": 44.400001525878906,
+            "peak": 11.879542350769043
+        },
+        {
+            "bottle": "01",
+            "nozzle": "07",
+            "fill": 0.15000000596046448,
+            "pressure": 62.900001525878906,
+            "peak": 17.109304428100586
+        },
+        {
+            "bottle": "01",
+            "nozzle": "07",
+            "fill": 0.15000000596046448,
+            "pressure": 81.4000015258789,
+            "peak": 22.47614860534668
+        },
+        {
+            "bottle": "01",
+            "nozzle": "07",
+            "fill": 0.30000001192092896,
+            "pressure": 44.400001525878906,
+            "peak": 22.40247917175293
+        },
+        {
+            "bottle": "01",
+            "nozzle": "07",
+            "fill": 0.30000001192092896,
+            "pressure": 62.900001525878906,
+            "peak": 32.07920455932617
+        },
+        {
+            "bottle": "01",
+            "nozzle": "07",
+            "fill": 0.30000001192092896,
+            "pressure": 81.4000015258789,
+            "peak": 41.34774398803711
+        },
+        {
+            "bottle": "01",
+            "nozzle": "07",
+            "fill": 0.5,
+            "pressure": 44.400001525878906,
+            "peak": 24.738534927368164
+        },
+        {
+            "bottle": "01",
+            "nozzle": "07",
+            "fill": 0.5,
+            "pressure": 62.900001525878906,
+            "peak": 37.46477508544922
+        },
+        {
+            "bottle": "01",
+            "nozzle": "07",
+            "fill": 0.5,
+            "pressure": 81.4000015258789,
+            "peak": 49.12957763671875
+        },
+        {
+            "bottle": "01",
+            "nozzle": "20",
+            "fill": 0.15000000596046448,
+            "pressure": 44.400001525878906,
+            "peak": 14.018807411193848
+        },
+        {
+            "bottle": "01",
+            "nozzle": "20",
+            "fill": 0.15000000596046448,
+            "pressure": 62.900001525878906,
+            "peak": 20.389867782592773
+        },
+        {
+            "bottle": "01",
+            "nozzle": "20",
+            "fill": 0.15000000596046448,
+            "pressure": 81.4000015258789,
+            "peak": 26.795732498168945
+        },
+        {
+            "bottle": "01",
+            "nozzle": "20",
+            "fill": 0.30000001192092896,
+            "pressure": 44.400001525878906,
+            "peak": 25.02936553955078
+        },
+        {
+            "bottle": "01",
+            "nozzle": "20",
+            "fill": 0.30000001192092896,
+            "pressure": 62.900001525878906,
+            "peak": 36.253170013427734
+        },
+        {
+            "bottle": "01",
+            "nozzle": "20",
+            "fill": 0.30000001192092896,
+            "pressure": 81.4000015258789,
+            "peak": 46.46527099609375
+        },
+        {
+            "bottle": "01",
+            "nozzle": "20",
+            "fill": 0.5,
+            "pressure": 44.400001525878906,
+            "peak": 25.832300186157227
+        },
+        {
+            "bottle": "01",
+            "nozzle": "20",
+            "fill": 0.5,
+            "pressure": 62.900001525878906,
+            "peak": 40.075870513916016
+        },
+        {
+            "bottle": "01",
+            "nozzle": "20",
+            "fill": 0.5,
+            "pressure": 81.4000015258789,
+            "peak": 53.00591278076172
+        },
+        {
+            "bottle": "02",
+            "nozzle": "06",
+            "fill": 0.15000000596046448,
+            "pressure": 69.60000610351563,
+            "peak": 29.937959671020508
+        },
+        {
+            "bottle": "02",
+            "nozzle": "06",
+            "fill": 0.15000000596046448,
+            "pressure": 98.60000610351563,
+            "peak": 43.092350006103516
+        },
+        {
+            "bottle": "02",
+            "nozzle": "06",
+            "fill": 0.15000000596046448,
+            "pressure": 127.60000610351563,
+            "peak": 55.55231475830078
+        },
+        {
+            "bottle": "02",
+            "nozzle": "06",
+            "fill": 0.30000001192092896,
+            "pressure": 69.60000610351563,
+            "peak": 49.299373626708984
+        },
+        {
+            "bottle": "02",
+            "nozzle": "06",
+            "fill": 0.30000001192092896,
+            "pressure": 98.60000610351563,
+            "peak": 70.8370590209961
+        },
+        {
+            "bottle": "02",
+            "nozzle": "06",
+            "fill": 0.30000001192092896,
+            "pressure": 127.60000610351563,
+            "peak": 89.94964599609375
+        },
+        {
+            "bottle": "02",
+            "nozzle": "06",
+            "fill": 0.5,
+            "pressure": 69.60000610351563,
+            "peak": 47.88239669799805
+        },
+        {
+            "bottle": "02",
+            "nozzle": "06",
+            "fill": 0.5,
+            "pressure": 98.60000610351563,
+            "peak": 74.75666046142578
+        },
+        {
+            "bottle": "02",
+            "nozzle": "06",
+            "fill": 0.5,
+            "pressure": 127.60000610351563,
+            "peak": 97.90042877197266
+        },
+        {
+            "bottle": "02",
+            "nozzle": "07",
+            "fill": 0.15000000596046448,
+            "pressure": 69.60000610351563,
+            "peak": 26.780366897583008
+        },
+        {
+            "bottle": "02",
+            "nozzle": "07",
+            "fill": 0.15000000596046448,
+            "pressure": 98.60000610351563,
+            "peak": 37.64198684692383
+        },
+        {
+            "bottle": "02",
+            "nozzle": "07",
+            "fill": 0.15000000596046448,
+            "pressure": 127.60000610351563,
+            "peak": 47.44365310668945
+        },
+        {
+            "bottle": "02",
+            "nozzle": "07",
+            "fill": 0.30000001192092896,
+            "pressure": 69.60000610351563,
+            "peak": 47.6989860534668
+        },
+        {
+            "bottle": "02",
+            "nozzle": "07",
+            "fill": 0.30000001192092896,
+            "pressure": 98.60000610351563,
+            "peak": 65.97306823730469
+        },
+        {
+            "bottle": "02",
+            "nozzle": "07",
+            "fill": 0.30000001192092896,
+            "pressure": 127.60000610351563,
+            "peak": 82.7965316772461
+        },
+        {
+            "bottle": "02",
+            "nozzle": "07",
+            "fill": 0.5,
+            "pressure": 69.60000610351563,
+            "peak": 52.988067626953125
+        },
+        {
+            "bottle": "02",
+            "nozzle": "07",
+            "fill": 0.5,
+            "pressure": 98.60000610351563,
+            "peak": 75.86608123779297
+        },
+        {
+            "bottle": "02",
+            "nozzle": "07",
+            "fill": 0.5,
+            "pressure": 127.60000610351563,
+            "peak": 95.69605255126953
+        },
+        {
+            "bottle": "02",
+            "nozzle": "20",
+            "fill": 0.15000000596046448,
+            "pressure": 69.60000610351563,
+            "peak": 29.536575317382813
+        },
+        {
+            "bottle": "02",
+            "nozzle": "20",
+            "fill": 0.15000000596046448,
+            "pressure": 98.60000610351563,
+            "peak": 41.95261001586914
+        },
+        {
+            "bottle": "02",
+            "nozzle": "20",
+            "fill": 0.15000000596046448,
+            "pressure": 127.60000610351563,
+            "peak": 53.60169982910156
+        },
+        {
+            "bottle": "02",
+            "nozzle": "20",
+            "fill": 0.30000001192092896,
+            "pressure": 69.60000610351563,
+            "peak": 50.55104064941406
+        },
+        {
+            "bottle": "02",
+            "nozzle": "20",
+            "fill": 0.30000001192092896,
+            "pressure": 98.60000610351563,
+            "peak": 70.67527770996094
+        },
+        {
+            "bottle": "02",
+            "nozzle": "20",
+            "fill": 0.30000001192092896,
+            "pressure": 127.60000610351563,
+            "peak": 88.65986633300781
+        },
+        {
+            "bottle": "02",
+            "nozzle": "20",
+            "fill": 0.5,
+            "pressure": 69.60000610351563,
+            "peak": 53.216678619384766
+        },
+        {
+            "bottle": "02",
+            "nozzle": "20",
+            "fill": 0.5,
+            "pressure": 98.60000610351563,
+            "peak": 77.9256362915039
+        },
+        {
+            "bottle": "02",
+            "nozzle": "20",
+            "fill": 0.5,
+            "pressure": 127.60000610351563,
+            "peak": 99.33436584472656
+        },
+        {
+            "bottle": "10",
+            "nozzle": "06",
+            "fill": 0.15000000596046448,
+            "pressure": 82.80000305175781,
+            "peak": 40.82038116455078
+        },
+        {
+            "bottle": "10",
+            "nozzle": "06",
+            "fill": 0.15000000596046448,
+            "pressure": 117.30000305175781,
+            "peak": 58.251243591308594
+        },
+        {
+            "bottle": "10",
+            "nozzle": "06",
+            "fill": 0.15000000596046448,
+            "pressure": 151.8000030517578,
+            "peak": 74.31149291992188
+        },
+        {
+            "bottle": "10",
+            "nozzle": "06",
+            "fill": 0.30000001192092896,
+            "pressure": 82.80000305175781,
+            "peak": 64.78776550292969
+        },
+        {
+            "bottle": "10",
+            "nozzle": "06",
+            "fill": 0.30000001192092896,
+            "pressure": 117.30000305175781,
+            "peak": 92.60419464111328
+        },
+        {
+            "bottle": "10",
+            "nozzle": "06",
+            "fill": 0.30000001192092896,
+            "pressure": 151.8000030517578,
+            "peak": 116.74593353271484
+        },
+        {
+            "bottle": "10",
+            "nozzle": "06",
+            "fill": 0.5,
+            "pressure": 82.80000305175781,
+            "peak": 60.69264221191406
+        },
+        {
+            "bottle": "10",
+            "nozzle": "06",
+            "fill": 0.5,
+            "pressure": 117.30000305175781,
+            "peak": 95.69282531738281
+        },
+        {
+            "bottle": "10",
+            "nozzle": "06",
+            "fill": 0.5,
+            "pressure": 151.8000030517578,
+            "peak": 125.12939453125
+        },
+        {
+            "bottle": "10",
+            "nozzle": "07",
+            "fill": 0.15000000596046448,
+            "pressure": 82.80000305175781,
+            "peak": 38.287689208984375
+        },
+        {
+            "bottle": "10",
+            "nozzle": "07",
+            "fill": 0.15000000596046448,
+            "pressure": 117.30000305175781,
+            "peak": 53.17354202270508
+        },
+        {
+            "bottle": "10",
+            "nozzle": "07",
+            "fill": 0.15000000596046448,
+            "pressure": 151.8000030517578,
+            "peak": 67.0526123046875
+        },
+        {
+            "bottle": "10",
+            "nozzle": "07",
+            "fill": 0.30000001192092896,
+            "pressure": 82.80000305175781,
+            "peak": 65.79832458496094
+        },
+        {
+            "bottle": "10",
+            "nozzle": "07",
+            "fill": 0.30000001192092896,
+            "pressure": 117.30000305175781,
+            "peak": 89.8214340209961
+        },
+        {
+            "bottle": "10",
+            "nozzle": "07",
+            "fill": 0.30000001192092896,
+            "pressure": 151.8000030517578,
+            "peak": 110.9751205444336
+        },
+        {
+            "bottle": "10",
+            "nozzle": "07",
+            "fill": 0.5,
+            "pressure": 82.80000305175781,
+            "peak": 71.72394561767578
+        },
+        {
+            "bottle": "10",
+            "nozzle": "07",
+            "fill": 0.5,
+            "pressure": 117.30000305175781,
+            "peak": 100.85452270507813
+        },
+        {
+            "bottle": "10",
+            "nozzle": "07",
+            "fill": 0.5,
+            "pressure": 151.8000030517578,
+            "peak": 126.10031127929688
+        },
+        {
+            "bottle": "10",
+            "nozzle": "20",
+            "fill": 0.15000000596046448,
+            "pressure": 82.80000305175781,
+            "peak": 41.040382385253906
+        },
+        {
+            "bottle": "10",
+            "nozzle": "20",
+            "fill": 0.15000000596046448,
+            "pressure": 117.30000305175781,
+            "peak": 57.49843978881836
+        },
+        {
+            "bottle": "10",
+            "nozzle": "20",
+            "fill": 0.15000000596046448,
+            "pressure": 151.8000030517578,
+            "peak": 72.58740997314453
+        },
+        {
+            "bottle": "10",
+            "nozzle": "20",
+            "fill": 0.30000001192092896,
+            "pressure": 82.80000305175781,
+            "peak": 67.65147399902344
+        },
+        {
+            "bottle": "10",
+            "nozzle": "20",
+            "fill": 0.30000001192092896,
+            "pressure": 117.30000305175781,
+            "peak": 93.59929656982422
+        },
+        {
+            "bottle": "10",
+            "nozzle": "20",
+            "fill": 0.30000001192092896,
+            "pressure": 151.8000030517578,
+            "peak": 116.36626434326172
+        },
+        {
+            "bottle": "10",
+            "nozzle": "20",
+            "fill": 0.5,
+            "pressure": 82.80000305175781,
+            "peak": 70.0042953491211
+        },
+        {
+            "bottle": "10",
+            "nozzle": "20",
+            "fill": 0.5,
+            "pressure": 117.30000305175781,
+            "peak": 101.61416625976563
+        },
+        {
+            "bottle": "10",
+            "nozzle": "20",
+            "fill": 0.5,
+            "pressure": 151.8000030517578,
+            "peak": 128.4539794921875
+        }
+    ]
+}

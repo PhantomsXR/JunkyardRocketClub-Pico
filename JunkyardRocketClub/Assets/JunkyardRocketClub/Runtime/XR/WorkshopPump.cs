@@ -28,7 +28,7 @@ namespace JunkyardRocketClub
             var box=handle.gameObject.AddComponent<BoxCollider>();box.size=new Vector3(.3f,.07f,.07f);
             var rb=handle.gameObject.AddComponent<Rigidbody>();rb.isKinematic=true;rb.useGravity=false;
             grab=handle.gameObject.AddComponent<XRGrabInteractable>();grab.trackPosition=false;grab.trackRotation=false;grab.throwOnDetach=false;
-            grab.selectEntered.AddListener(e=>{hand=e.interactorObject.transform;armed=false;if(session.CanEdit)session.Mount(WorkshopPart.Hand(hand));});
+            grab.selectEntered.AddListener(e=>{hand=e.interactorObject.transform;armed=false;if(session.CanEdit&&!session.heightWorkshop)session.Mount(WorkshopPart.Hand(hand));});
             grab.selectExited.AddListener(e=>{hand=null;armed=false;});
             WorkshopArt.Line("Air hose",transform,new[]{new Vector3(0,.08f,0),new Vector3(-.25f,.02f,.1f),new Vector3(-.4f,.02f,.45f),new Vector3(-.3f,.1f,.65f)},WorkshopArt.Ink,.019f);
         }
@@ -50,6 +50,7 @@ namespace JunkyardRocketClub
         }
         public void Use(XRNode? node=null)
         {
+            if(session.heightWorkshop){if(session.AddPump(node))completedStrokes++;return;}
             if(session.CanEdit){session.Mount(node);session.Notify("火箭上架后，点击泵或拉压泵柄打气。");return;}
             if(session.IsTransferring){session.Notify("火箭正在上架，请稍候。");return;}
             if(session.AddPump(node))completedStrokes++;

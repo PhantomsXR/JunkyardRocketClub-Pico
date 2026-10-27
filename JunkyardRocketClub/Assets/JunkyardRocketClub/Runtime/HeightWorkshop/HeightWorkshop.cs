@@ -1,0 +1,257 @@
+using System.Collections;
+using System.Linq;
+using UnityEngine;
+using UnityEngine.UIElements;
+using UnityEngine.XR;
+namespace JunkyardRocketClub
+{
+    public enum HeightStep { Assembly, Power, Launch }
+    // The cloned scene owns its economy, preparation and UI; the original scene keeps its campaign.
+    public sealed class HeightWorkshop:MonoBehaviour
+    {
+        public static readonly WorkshopMission HeightMission=new WorkshopMission("height-club","冲高挑战",MissionKind.Budget,.5f,budget:int.MaxValue);
+        public WorkshopSession session;public WorkshopFlow flow;public HeightWorkshopUI UI {get;private set;}
+        public HeightStep Step {get;private set;}
+        public float PreparedPressure {get;private set;}
+        // Kept only for loading old prototypes; these propulsion modes are retired.
+        public bool MentosAdded=>false;
+        public bool ChemicalLoaded=>false;
+        public bool FuseAttached=>false;
+        public bool ChemicalMode=>false;
+        public bool CanAssemble=>Step==HeightStep.Assembly&&session.CanEdit;
+        public bool CanAddPower=>Step==HeightStep.Power&&session.CanEdit;
+        public HeightTutorial Tutorial {get;private set;}
+        public HeightBlueprintLibrary Library {get;private set;}
+        public HeightBuildGraph Build {get;private set;}
+        public bool AssemblyReady=>session.bottle&&session.HasCustomNozzle&&Build.Preflight(out _);
+        public bool CanMount=>CanAddPower&&AssemblyReady&&PowerReady&&Mass<=HeightCareerRules.Active.maximumMass;
+        public bool PowerReady=>session.fill>.01f&&PreparedPressure>=12;
+        public int Level=>1;
+        public float Mass {get{var s=session.Evaluate();return s.dryMass+s.capacityLitres*session.fill*s.liquidDensity;}}
+        public static float PadMass(int level)=>HeightCareerRules.Active.maximumMass;
+        public static float PadHeight(int level)=>float.PositiveInfinity;
+        public static float PadPressure(int level)=>HeightCareerRules.Active.maximumPressure;
+        public int UpgradePrice=>0;
+        public float PressureLimit=>Mathf.Min(HeightCareerRules.Active.maximumPressure,session.Evaluate().strength*1.3f);
+        public float WeakestBottle=>Mathf.Min(session.Evaluate().strength,Build.Nodes.Where(n=>Build.Definition(n).kind==PartKind.Bottle).Select(n=>Build.BottleStrength(n)).DefaultIfEmpty(float.MaxValue).Min());
+        public string PressureRisk=>PreparedPressure>WeakestBottle*1.23f?"危险 · 已超过结构极限":PreparedPressure>WeakestBottle?"边缘 · 可能发生结构失效":"安全 · 结构耐受范围内";
+        public string StageTitle=>Step==HeightStep.Assembly?"选择组件，组装火箭":Step==HeightStep.Power?"添加动力":"点火发射";
+        public string Hint=>session.IsTransferring?"火箭正在移动，请稍候":session.phase==SessionPhase.Result?"改一个零件，再试一种造法。材料永久保留。":
+            session.phase==SessionPhase.Countdown?"倒计时已锁定设计 · 可取消发射":session.phase==SessionPhase.Flying?"只读观赛 · 发射后无法操控火箭":
+            Step==HeightStep.Assembly?(!session.bottle?"先装饮料瓶，再装一个喷嘴；尾翼可以对称复制":!session.HasCustomNozzle?"请安装有效喷嘴，再进入动力准备":"调整尾翼、配重或头锥，然后准备动力"):
+            Step==HeightStep.Power?"调节水量并打气，观察质量与结构风险":"火箭已就位 · 发射后只看设计飞得多高";
+        public string PrimaryText=>session.phase==SessionPhase.Result?"改装这枚火箭":session.phase==SessionPhase.Countdown?"取消倒计时":session.phase==SessionPhase.Flying?"飞行中":
+            session.IsTransferring?"移动中…":Step==HeightStep.Assembly?"组装完成  →":Step==HeightStep.Power?"送上发射台  →":"点火发射！";
+        public bool PrimaryAvailable=>(session.phase!=SessionPhase.Result||!FlightCamera||FlightCamera.ResultsReady)&&session.progress!=null&&!session.IsTransferring&&!session.parts.Any(p=>p.IsHeld)&&
+            (session.phase==SessionPhase.Result||session.phase==SessionPhase.Countdown||Step==HeightStep.Assembly&&AssemblyReady||Step==HeightStep.Power&&CanMount||Step==HeightStep.Launch&&(session.phase==SessionPhase.Mounted||session.phase==SessionPhase.Pumping));
+        public HeightFlightCamera FlightCamera {get;private set;}
+        bool preparing;Label crtNumbers;RocketSchematic crtSchematic;
+        public void Setup(WorkshopFlow owner)
+        {
+            flow=owner;flow.flightPresentation.enabled=false;
+            if(session.rig.desktop||session.rig.touch)flow.primary.gameObject.SetActive(false);
+            flow.undoButton.gameObject.SetActive(false);flow.resetButton.gameObject.SetActive(false);flow.trayRing.gameObject.SetActive(false);
+            var crt=flow.dashboard.GetComponent<WorkshopCRT>();crt.powerKey.gameObject.SetActive(false);crt.manualKey.gameObject.SetActive(false);
+            session.shop.categoryButton.gameObject.SetActive(false);session.shop.pageButton.gameObject.SetActive(false);
+            // The rack stays as scenery and XR stock. The left 2D panel owns browsing.
+            session.shop.enabled=false;session.shop.inspector.gameObject.SetActive(false);
+            Build=gameObject.AddComponent<HeightBuildGraph>();Build.Setup(this);
+            Library=gameObject.AddComponent<HeightBlueprintLibrary>();Library.Setup(this);
+            FlightCamera=gameObject.AddComponent<HeightFlightCamera>();FlightCamera.Setup(session);
+            UI=gameObject.AddComponent<HeightWorkshopUI>();UI.Setup(this);
+            Tutorial=gameObject.AddComponent<HeightTutorial>();Tutorial.Setup(this,UI.Document.rootVisualElement);
+            gameObject.AddComponent<HeightWorkshopInput>().Setup(this);
+
+            foreach(var checklist in GetComponentsInChildren<WorkshopChecklist>(true))checklist.gameObject.SetActive(false);
+            if(session.liquidInfoText)session.liquidInfoText.gameObject.SetActive(false);
+            foreach(var item in GetComponentsInChildren<Transform>(true))if(item.name=="Liquid info enamel")item.gameObject.SetActive(false);
+            foreach(var label in GetComponentsInChildren<TMPro.TMP_Text>(true))
+            {
+                label.text=label.text?.Replace("旧物火箭俱乐部","破烂火箭社").Replace("旧物火箭\n俱乐部","破烂\n火箭社");
+                if(!string.IsNullOrEmpty(label.text)&&(label.text=="我的设计"||label.text.Contains("GOOD\nIDEAS")||label.text.Contains("实验\n探索")||label.text.Contains("动手 · 探索")||label.text.Contains("小小的创意")||label.text.Contains("Small Rockets")))label.gameObject.SetActive(false);
+            }
+        }
+        public void Advance(XRNode? hand=null)
+        {
+            if(!PrimaryAvailable)return;
+            if(session.phase==SessionPhase.Result){session.Retry(hand);return;}
+            if(session.phase==SessionPhase.Countdown){session.Vent(hand);return;}
+            if(Step==HeightStep.Assembly)
+            {Step=HeightStep.Power;session.SaveBlueprint();session.Notify("第 2 步 · 调整水量并打气");}
+            else if(Step==HeightStep.Power)
+            {if(!preparing)StartCoroutine(LoadPad(hand));}
+            else session.Launch(hand);
+            UI?.Refresh();
+        }
+        IEnumerator LoadPad(XRNode? hand)
+        {
+            preparing=true;session.Mount(hand);
+            if(session.phase!=SessionPhase.Mounted){preparing=false;yield break;}
+            FlightCamera.Begin();
+            while(session.IsTransferring)yield return null;
+            session.pressure=PreparedPressure;Step=HeightStep.Launch;preparing=false;
+            session.Notify("第 3 步 · 点火发射");UI?.Refresh();
+        }
+        public void Back()
+        {
+            if(session.IsTransferring||session.phase==SessionPhase.Flying||session.phase==SessionPhase.Result)return;
+            if(Step==HeightStep.Launch){session.Vent();return;}
+            Step=HeightStep.Assembly;ResetAirCharge();session.SaveBlueprint();UI?.Refresh();
+        }
+        public void RestorePreparation(float value)
+        {PreparedPressure=float.IsFinite(value)?Mathf.Clamp(value,0,PressureLimit):0;}
+        public void ResetAirCharge(){PreparedPressure=0;}
+        void RestoreView(){if(FlightCamera)FlightCamera.ReturnToBench();}
+        public void OnVented(){Step=HeightStep.Power;ResetAirCharge();session.SaveBlueprint();RestoreView();}
+        public void OnRetry()
+        {
+            Step=HeightStep.Assembly;
+            if(session.LastReport?.design!=null){session.fill=session.LastReport.design.fill;RestorePreparation(session.LastReport.design.preparedPressure);}
+            Build.ResetFlight();session.SaveBlueprint();RestoreView();
+        }
+        public bool SetFill(float value,bool persist=true)
+        {
+            if(!CanAddPower||!float.IsFinite(value))return false;
+            if(persist)session.BeginDesignEdit();session.fill=Mathf.Clamp(value,0,.85f);ResetAirCharge();if(persist)session.SaveBlueprint();return true;
+        }
+        public bool FillSoda()
+        {
+            if(!CanAddPower)return false;
+            var water=WorkshopAssets.Active.liquids.FirstOrDefault(d=>d.id=="water")??WorkshopAssets.Active.liquids[0];
+            session.SelectLiquid(session.liquid?session.liquid:water);SetFill(.3f);
+            session.feedback.Play("vent",session.buildPosition);session.Notify("装液 30% · 接着打气，或调整液量作对比");return true;
+        }
+        public bool Pump(XRNode? hand=null)
+        {
+            if(!CanAddPower)return false;
+            if(session.fill<=.01f){session.Notify("请先加水");return false;}
+            float next=Mathf.Min(PressureLimit,PreparedPressure+HeightCareerRules.Active.pressureStep);
+            if(next<=PreparedPressure+.001f){session.Notify("已达到供气上限");return false;}
+            PreparedPressure=next;session.SaveBlueprint();session.pump?.Pulse();session.feedback.Play("pump",session.buildPosition,hand);
+            if(PreparedPressure>session.Evaluate().strength)session.Notify(PressureRisk);return true;
+        }
+        public bool SetPressure(float value,bool persist=true)
+        {
+            if(!CanAddPower||session.fill<=.01f||!float.IsFinite(value))return false;
+            PreparedPressure=Mathf.Clamp(Mathf.Round(value),0,PressureLimit);if(persist)session.SaveBlueprint();return true;
+        }
+        public bool ReleasePressure()
+        {if(!CanAddPower)return false;ResetAirCharge();session.SaveBlueprint();return true;}
+        public bool AddMentos()=>false;
+        public bool UnlockChemical()=>false;
+        public bool ChooseChemical(bool value)=>!value;
+        public bool LoadChemical()=>false;
+        public bool AttachFuse()=>false;
+        public bool UpgradePad()=>false;
+        public bool RetrySame()
+        {
+            if(session.phase!=SessionPhase.Result||!PrimaryAvailable)return false;
+            session.Retry();Step=HeightStep.Power;return true;
+        }
+        public void SaveDesign()
+        {
+            if(session.phase==SessionPhase.Result&&session.LastReport?.design!=null)
+            {session.progress.data.designs[session.progress.data.selectedDesign]=session.LastReport.design.Copy();session.progress.Save();session.Notify("本次发射蓝图已保存");}
+            else session.StoreDesign();
+        }
+        public void DuplicateDesign()
+        {
+            if(!CanAssemble||!session.bottle)return;
+            var copy=session.CaptureDesign();copy.name="改装副本";
+            session.progress.data.selectedDesign=1-session.progress.data.selectedDesign;
+            session.progress.data.designs[session.progress.data.selectedDesign]=copy;session.progress.Save();session.Notify("已复制到另一蓝图槽，原方案仍保留");
+        }
+        public void RotateCore(PartKind kind,float amount)
+        {
+            if(!CanAssemble)return;var parts=session.parts.Where(p=>p.attached&&!Build.OwnsPart(p)&&p.definition.kind==kind).ToArray();if(parts.Length==0)return;
+            session.BeginDesignEdit();
+            foreach(var p in parts)
+            {
+                if(kind==PartKind.Weight)p.assemblyPosition=Quaternion.Euler(0,amount*6,0)*p.assemblyPosition;
+                else if(kind==PartKind.Fin){var e=p.assemblyRotation.eulerAngles;e.z=Mathf.Clamp(Mathf.DeltaAngle(0,e.z)+amount,-15,15);p.assemblyRotation=Quaternion.Euler(e);}
+                p.SyncAssemblyPose();
+            }
+            session.SaveBlueprint();
+        }
+        public bool CycleNozzle()
+        {if(!CanAssemble)return false;session.BeginDesignEdit();session.nozzleMode=(session.nozzleMode+1)%3;session.SaveBlueprint();return true;}
+        public bool RemoveCore(PartKind kind)
+        {
+            if(!CanAssemble||kind==PartKind.Bottle)return false;
+            if(kind==PartKind.Tape&&session.reinforced)
+            {session.BeginDesignEdit();var seam=session.bottle.transform.Find("Reinforced seam");if(seam)Destroy(seam.gameObject);session.reinforced=false;session.tape=null;session.SaveBlueprint();return true;}
+            var parts=session.parts.Where(p=>p.attached&&!Build.OwnsPart(p)&&p.definition.kind==kind).ToArray();
+            if(parts.Length==0)return false;session.BeginHeightAssemblyBatch();try{foreach(var p in parts)session.Detach(p,true);}finally{session.EndHeightAssemblyBatch();}return true;
+        }
+        public void MoveCore(PartKind kind,float amount)
+        {
+            if(!CanAssemble||!session.bottle)return;
+            var parts=session.parts.Where(p=>p.attached&&!Build.OwnsPart(p)&&p.definition.kind==kind).ToArray();if(parts.Length==0)return;
+            session.BeginDesignEdit();if(kind==PartKind.Fin)ArrangeFins(parts[0].assemblyPosition.y+amount);
+            else if(kind==PartKind.Weight)foreach(var p in parts){var pos=p.assemblyPosition;pos.y=Mathf.Clamp(pos.y+amount,-session.bottle.definition.height*.4f,session.bottle.definition.height*.26f);p.assemblyPosition=pos;p.SyncAssemblyPose();}
+            session.SaveBlueprint();
+        }
+        public bool Install(RocketPartDefinition definition,int count)
+        {
+            if(!CanAssemble)return false;
+            if(definition.kind==PartKind.Connector||definition.kind==PartKind.Utility)return Build.Add(definition,"root");
+            if(!session.progress.Owns(definition)){session.Notify("先达到高度目标，用金币永久解锁，再安装");return false;}
+            if(definition.kind==PartKind.Nose&&Build.Nodes.Any(n=>n.parentId=="root"&&n.socket=="top")){session.Notify("顶部已有连接结构，请把头锥安装到上层瓶体");return false;}
+            if(definition.kind!=PartKind.Bottle&&!session.bottle){session.Notify("先安装饮料瓶");return false;}
+            var old=session.parts.Where(p=>p.attached&&!Build.OwnsPart(p)&&p.definition.kind==definition.kind).ToArray();
+            if(definition.kind==PartKind.Fin||definition.kind==PartKind.Weight)
+            {
+                session.BeginHeightAssemblyBatch();
+                try
+                {
+                    foreach(var p in old)session.Detach(p,true);
+                    for(int i=0;i<Mathf.Clamp(count,1,4);i++)if(!session.shop.InstallDefinition(definition))return false;
+                    if(definition.kind==PartKind.Fin)ArrangeFins();
+                }
+                finally{session.EndHeightAssemblyBatch();}
+            }
+            else if(definition.kind==PartKind.Tape&&session.reinforced)
+            {
+                if(session.tape==definition)return true;
+                session.BeginHeightAssemblyBatch();
+                try{var seam=session.bottle.transform.Find("Reinforced seam");if(seam)Destroy(seam.gameObject);session.reinforced=false;session.tape=null;if(!session.shop.InstallDefinition(definition))return false;}
+                finally{session.EndHeightAssemblyBatch();}
+            }
+            else if(old.Length>0){if(!session.ReplaceAssemblyPart(old[0],definition))return false;}
+            else if(!session.shop.InstallDefinition(definition))return false;
+            RestorePreparation(PreparedPressure);session.SaveBlueprint();session.Notify("已安装 "+ClubText.Part(definition)+(definition.kind==PartKind.Fin?" · 尾翼自动吸附，可上下拖动":""));return true;
+        }
+        public void ArrangeFins(float? height=null)
+        {
+            var fins=session.parts.Where(p=>p.attached&&!Build.OwnsPart(p)&&p.definition.kind==PartKind.Fin).ToArray();if(!session.bottle)return;
+            float y=Mathf.Clamp(height??-session.bottle.definition.height*.25f,-session.bottle.definition.height*.4f,session.bottle.definition.height*.26f);
+            for(int i=0;i<fins.Length;i++){float angle=i*360f/fins.Length;fins[i].assemblyPosition=new Vector3(Mathf.Cos(angle*Mathf.Deg2Rad)*.067f,y,Mathf.Sin(angle*Mathf.Deg2Rad)*.067f);fins[i].assemblyRotation=Quaternion.Euler(0,-angle,Mathf.DeltaAngle(0,fins[i].assemblyRotation.eulerAngles.z));if(!fins[i].IsHeld)fins[i].SyncAssemblyPose();}
+        }
+        public void SelectPart(WorkshopPart part){UI.SelectInstance(part);}
+        public void RefreshFlow()
+        {
+            if(session.progress==null)return;
+            flow.primary.SetAvailable(PrimaryAvailable);flow.primary.label.text=PrimaryText;flow.primary.attention=PrimaryAvailable;
+            flow.trayLabel.text=StageTitle;flow.trayLabel.gameObject.SetActive(false);
+            flow.gauge.SetActive(Step!=HeightStep.Assembly);flow.instruction=Hint;
+            foreach(var p in session.parts){p.Guide(CanAssemble&&!session.bottle&&p.definition.kind==PartKind.Bottle);p.Lock(!CanAssemble);}
+            flow.dashboard.Refresh(session.Evaluate());
+            if(session.pressureText)session.pressureText.text=(session.phase==SessionPhase.Build?PreparedPressure:session.TelemetryPressure).ToString("F0")+" 格";
+        }
+        public void RefreshCRT(UIDocument document)
+        {
+            if(session.progress==null)return;
+            if(crtNumbers==null)
+            {
+                var root=document.rootVisualElement;root.Clear();root.style.flexDirection=FlexDirection.Column;root.style.paddingLeft=28;root.style.paddingRight=28;root.style.paddingTop=23;root.style.paddingBottom=20;root.style.color=new Color(.79f,.94f,.86f);
+                var heading=new Label("当前火箭");heading.style.fontSize=29;root.Add(heading);
+                var row=new VisualElement();row.style.flexDirection=FlexDirection.Row;row.style.flexGrow=1;root.Add(row);
+                crtSchematic=new RocketSchematic();crtSchematic.style.width=175;row.Add(crtSchematic);
+                crtNumbers=new Label();crtNumbers.style.fontSize=24;crtNumbers.style.whiteSpace=WhiteSpace.Normal;crtNumbers.style.flexGrow=1;crtNumbers.style.alignSelf=Align.Center;row.Add(crtNumbers);
+            }
+            var spec=session.Evaluate();crtSchematic.Set(session,spec);
+            float pressure=session.phase==SessionPhase.Build?PreparedPressure:session.TelemetryPressure;
+            crtNumbers.text="当前高度  "+(session.phase==SessionPhase.Flying?session.LiveHeight:0).ToString("F1")+" m\n\n起飞质量  "+(Mass*1000).ToString("F0")+" g\n\n压力  "+pressure.ToString("F0")+" 格\n\n稳定性  "+Mathf.RoundToInt(spec.stability*100)+"%\n\n最高纪录  "+session.bestHeight.ToString("F1")+" m";
+        }
+    }
+}

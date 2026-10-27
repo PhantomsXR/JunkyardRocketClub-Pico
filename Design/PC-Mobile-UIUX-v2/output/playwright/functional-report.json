@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "checks": [
+    "PC click-to-socket returns to workshop",
+    "Placement has visible feedback",
+    "Blueprint comparison is reachable",
+    "History restores into the editing flow",
+    "Changing water releases pressure and prevents uncharged launch",
+    "Overpressure is named beside the pressure control",
+    "Dangerous launch has an explicit choice",
+    "Countdown can be cancelled while preserving preparation",
+    "Read-only flight flows to the result frame",
+    "Save-as gives clear preservation feedback",
+    "Mobile blueprint secondary actions remain reachable",
+    "Mobile comparison remains reachable",
+    "Missing nozzle offers a repair path instead of a dead end",
+    "Repair path returns to the workshop",
+    "No JavaScript runtime exceptions"
+  ],
+  "errors": []
+}

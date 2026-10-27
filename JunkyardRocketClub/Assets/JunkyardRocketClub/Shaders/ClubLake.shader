@@ -10,6 +10,7 @@ Shader "JunkyardRocketClub/Lakeside Water"
  #pragma multi_compile_instancing
  #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
  #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+   #include "ClubAtmosphere.hlsl"
  CBUFFER_START(UnityPerMaterial)
  float4 _BaseColor,_Shallow;
  CBUFFER_END
@@ -22,7 +23,7 @@ Shader "JunkyardRocketClub/Lakeside Water"
  float fresnel=pow(1-saturate(dot(n,v)),3);float ripple=smoothstep(.74,.97,sin(a)*sin(b));
  Light sun=GetMainLight();float spec=pow(saturate(dot(n,normalize(v+sun.direction))),180);
  half3 c=lerp(_BaseColor.rgb,_Shallow.rgb,.2+fresnel*.7)+ripple*.024+spec*sun.color*.4;
- return half4(MixFog(c,i.fog),1);}
+ return half4(ClubAtmosphereColor(c,i.world,i.fog),1);}
  ENDHLSL
  }}
 }

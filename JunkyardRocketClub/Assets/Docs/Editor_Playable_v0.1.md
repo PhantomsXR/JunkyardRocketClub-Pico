@@ -1,5 +1,49 @@
 # 旧物火箭俱乐部 — Editor 试玩说明 v0.9
 
+## 2026-10-26 按新版 GDD 优先实现 PC 与手机
+
+当前可玩入口为 `HeightWorkshop.unity`。新版单人循环使用金币、纪录提升、一次性里程碑和研究奖励，移除了旧版积分计分上限、发射台升级与化学动力入口。PC 和横屏手机共享玩法、存档与物理，蓝图和原样重试保留水量与压力，发射后只读观赛。运行、验证、构建及剩余 GDD 工作见 [PC 与移动端实现说明](PC_Mobile_GDD_Implementation.md)。下方各节保留历史版本记录，其中旧计分与动力规则不再用于当前高度场景。
+
+## 2026-10-26 跟拍与界面精简
+
+冲高场景的桌面镜头现在跟随火箭位置，起飞前平滑移到发射台侧后方；飞行中保持近距离和稳定取景，落地停留 0.7 秒后淡出并恢复工作台视角与原 FOV。XR 视角保持由头部追踪控制。飞行期间收起组装、升级和步骤栏，仅显示逐帧刷新的高度与飞行状态。
+
+移除底部说明条、材料说明段落、预览角标、重复解锁文案、场景小字清单和空中浮动字幕。保留按钮、关键物理数值与阻止当前操作的简短原因；升级预览和计分规则可悬停查看。
+
+Unity CLI 验收通过 66 项检查，汽水与化学飞行最高点约 33.3 m、313.4 m。跟拍采样均保持火箭在画面中央区域，最大距离约 3.84 m，上升时瓶体投影最小高度分别约 69 px 和 87 px（1272×690 画幅）；验证了落地回镜、FOV 恢复和 XR 视角不被自动改写。当前无编译或运行异常。
+
+[跟拍截图](../Screenshots/HeightWorkshop-FlightFollow.png) · [精简界面](../Screenshots/HeightWorkshop-Assembly.png) · [验证报告](Validation/height-workshop-validation.json)
+
+## 2026-10-25 独立冲高场景：组装 → 动力 → 点火
+
+本次玩法在克隆场景 `Assets/JunkyardRocketClub/Scenes/HeightWorkshop.unity` 中运行。原 `CoreWorkshop.unity` 继续保留原任务与装配交互。Unity 菜单 **Junkyard Rocket Club > Height Club > Open cloned scene** 打开新版，然后按 Play。
+
+1. **组装**：用左侧屏幕面板选择瓶体、头锥、尾翼、喷嘴等，按「确认安装」。普通饮料瓶等八种基础材料免费；高级材料以积分永久解锁，不重复收费。仅瓶体也能进入下一步。尾翼数量可选 1–4，自动均匀吸附；PC 拖动尾翼上下调整整组高度，XR 抓放保持吸附。撤销一次恢复整组安装。
+2. **添加动力**：按「组装完成」，填充汽水 30%，再打气（每次 +8 游戏压力）或加入一次曼妥思（+32，受供气/瓶体上限约束）。XR 可倾倒液体、压泵，并拿取曼妥思靠近瓶口。重新填充会清除已有充压。此时不可再改装部件，返回组装可修改。
+3. **点火发射**：动力就绪且未超载后，按「送上发射台」，再按「点火发射」。显示 3 秒倒计时，可取消并放气。PC 自动跟随飞行，XR 维持玩家头部追踪。落地显示实测最高点和积分，「再造一次」保留设计，清空动力重新准备。
+
+每次有效落地按照 `floor(min(实测最高高度, 本级计分高度上限) × 2)` 发放积分，飞行唯一 ID 防止重复结算。实际物理高度不会被人为截断。发射台四级的载重 / 计分高度 / 供气上限为：650 g / 40 m / 62 格，1000 g / 80 m / 90 格，1500 g / 140 m / 130 格，2000 g / 220 m / 180 格；升级分别花费 100 / 240 / 420 积分。支架和标识随等级变化。
+
+发射台 Lv.3 后可用 180 积分永久解锁化学动力。在动力步骤切换模式，装入**幻想燃料**并连接引线后才可点火。采用虚构道具与游戏数值；推进力实际作用于 Rigidbody，燃料消耗会减少质量。未完成装料或引线不可发射。
+
+桌面采用屏幕 2D 面板；XR 使用同一界面的世界空间控制台，并保留近距抓取、射线取物、倾倒、打气与实体主按钮。旧 CRT 只显示火箭示意图、质量、压力、稳定性、当前高度和最高纪录。
+
+新版存档单独使用 `height-club-save-v1.json`，不读取原有金币、任务或设计存档。自动验证菜单：**Junkyard Rocket Club > Height Club > Validate three step progression**；测试使用隔离存档，报告与截图写入 `Builds/Validation/HeightWorkshop/`。Quest 实机舒适度与手部追踪需要在设备上继续验收。
+
+本轮已通过 Unity CLI（1.0.0-beta.14）验收：新版 55 项检查、原场景 115 项回归、60 组飞行配置和旧积分存档检查；编译与运行异常均为 0。新版两次实际飞行分别达到约 33.3 m、313.4 m；化学动力在 Lv.3 仍按照 140 m 的计分上限结算，实际轨迹保持物理模拟。XR 面板已完成世界空间射线操作验证，实机舒适度未验收。
+
+- [新版验证报告](Validation/height-workshop-validation.json)
+- [组装界面](../Screenshots/HeightWorkshop-Assembly.png) · [动力准备](../Screenshots/HeightWorkshop-Power.png) · [倒计时](../Screenshots/HeightWorkshop-Countdown.png) · [积分结算](../Screenshots/HeightWorkshop-Result.png)
+- [化学动力](../Screenshots/HeightWorkshop-Chemical.png) · [XR 控制台预览](../Screenshots/HeightWorkshop-XRConsole.png)
+
+通过已连接编辑器的 Unity CLI 可重跑本场景：
+
+```sh
+unity recompile --project-path /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub --json
+unity command editor_focus --project-path /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub
+unity command menu --project-path /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub -- --path 'Junkyard Rocket Club/Height Club/Validate three step progression'
+```
+
 ## 2026-10-21 连续装配与稳定取景
 
 先阅读 Apple、Autodesk 和 NN/g 的公开资料，再沿用原组件浮签改进流程；撤回独立装配夹板尝试。研究依据、取舍和完整验证见 [爆炸检视装配交互](Boom_Assembly_Interaction.md)。

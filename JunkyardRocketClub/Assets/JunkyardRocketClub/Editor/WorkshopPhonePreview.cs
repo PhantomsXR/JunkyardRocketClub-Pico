@@ -26,7 +26,7 @@ namespace JunkyardRocketClub.Editor
                 var size=Activator.CreateInstance(sizeType,new[]{Enum.Parse(enumType,"FixedResolution"),(object)width,height,label});
                 group.GetType().GetMethod("AddCustomSize").Invoke(group,new[]{size});index=(int)group.GetType().GetMethod("GetTotalCount").Invoke(group,null)-1;
             }
-            var viewType=assembly.GetType("UnityEditor.GameView");var window=EditorWindow.GetWindow(viewType);viewType.GetProperty("selectedSizeIndex",BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance).SetValue(window,index);window.Repaint();
+            var viewType=assembly.GetType("UnityEditor.GameView");var window=EditorWindow.GetWindow(viewType);viewType.GetProperty("selectedSizeIndex",BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance).SetValue(window,index);window.Focus();window.Repaint();
         }
     }
 }

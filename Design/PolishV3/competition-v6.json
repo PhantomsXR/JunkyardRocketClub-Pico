@@ -1,0 +1,2483 @@
+{
+  "physicsVersion": 6,
+  "liquid": "water",
+  "scanned": 15681,
+  "error": "",
+  "familyBest": [
+    {
+      "family": "轻量单瓶",
+      "design": {
+        "name": "试验号",
+        "liquid": "water",
+        "tape": "",
+        "favorite": false,
+        "libraryId": "",
+        "bestHeight": 0.0,
+        "nodes": [],
+        "nozzleMode": 1,
+        "version": 1,
+        "preparedPressure": 85.0,
+        "saved": true,
+        "fill": 0.44999998807907104,
+        "power": 0.6499999761581421,
+        "launchAngle": 0.0,
+        "pieces": [
+          {
+            "id": "B02",
+            "slot": -1,
+            "freePose": false,
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.0
+            }
+          },
+          {
+            "id": "P01",
+            "slot": 101,
+            "freePose": true,
+            "position": {
+              "x": 0.0,
+              "y": -0.21000000834465027,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            }
+          },
+          {
+            "id": "F03",
+            "slot": 0,
+            "freePose": true,
+            "position": {
+              "x": 0.06700000166893005,
+              "y": -0.09000000357627869,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            }
+          },
+          {
+            "id": "F03",
+            "slot": 1,
+            "freePose": true,
+            "position": {
+              "x": -0.033500004559755325,
+              "y": -0.09000000357627869,
+              "z": 0.05802370235323906
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": -0.866025447845459,
+              "z": 0.0,
+              "w": 0.4999999701976776
+            }
+          },
+          {
+            "id": "F03",
+            "slot": 2,
+            "freePose": true,
+            "position": {
+              "x": -0.03349999338388443,
+              "y": -0.09000000357627869,
+              "z": -0.05802370607852936
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": -0.8660253882408142,
+              "z": 0.0,
+              "w": -0.5000000596046448
+            }
+          }
+        ]
+      },
+      "cost": 37,
+      "mass": 0.30900001525878906,
+      "peak": 51.410118103027344,
+      "materials": [
+        "B02",
+        "P01",
+        "F03",
+        "F03",
+        "F03"
+      ]
+    },
+    {
+      "family": "高容量单瓶",
+      "design": {
+        "name": "试验号",
+        "liquid": "water",
+        "tape": "",
+        "favorite": false,
+        "libraryId": "",
+        "bestHeight": 0.0,
+        "nodes": [],
+        "nozzleMode": 1,
+        "version": 1,
+        "preparedPressure": 179.0,
+        "saved": true,
+        "fill": 0.44999998807907104,
+        "power": 0.6499999761581421,
+        "launchAngle": 0.0,
+        "pieces": [
+          {
+            "id": "B06",
+            "slot": -1,
+            "freePose": false,
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.0
+            }
+          },
+          {
+            "id": "P02",
+            "slot": 101,
+            "freePose": true,
+            "position": {
+              "x": 0.0,
+              "y": -0.3100000023841858,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            }
+          },
+          {
+            "id": "F04",
+            "slot": 0,
+            "freePose": true,
+            "position": {
+              "x": 0.06700000166893005,
+              "y": -0.14000000059604645,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            }
+          },
+          {
+            "id": "F04",
+            "slot": 1,
+            "freePose": true,
+            "position": {
+              "x": -0.033500004559755325,
+              "y": -0.14000000059604645,
+              "z": 0.05802370235323906
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": -0.866025447845459,
+              "z": 0.0,
+              "w": 0.4999999701976776
+            }
+          },
+          {
+            "id": "F04",
+            "slot": 2,
+            "freePose": true,
+            "position": {
+              "x": -0.03349999338388443,
+              "y": -0.14000000059604645,
+              "z": -0.05802370607852936
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": -0.8660253882408142,
+              "z": 0.0,
+              "w": -0.5000000596046448
+            }
+          },
+          {
+            "id": "N02",
+            "slot": 100,
+            "freePose": true,
+            "position": {
+              "x": 0.0,
+              "y": 0.2800000011920929,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            }
+          }
+        ]
+      },
+      "cost": 85,
+      "mass": 1.1549999713897705,
+      "peak": 139.24244689941406,
+      "materials": [
+        "B06",
+        "P02",
+        "F04",
+        "F04",
+        "F04",
+        "N02"
+      ]
+    },
+    {
+      "family": "低阻单瓶",
+      "design": {
+        "name": "试验号",
+        "liquid": "water",
+        "tape": "",
+        "favorite": false,
+        "libraryId": "",
+        "bestHeight": 0.0,
+        "nodes": [],
+        "nozzleMode": 1,
+        "version": 1,
+        "preparedPressure": 94.0,
+        "saved": true,
+        "fill": 0.44999998807907104,
+        "power": 0.6499999761581421,
+        "launchAngle": 0.0,
+        "pieces": [
+          {
+            "id": "B07",
+            "slot": -1,
+            "freePose": false,
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.0
+            }
+          },
+          {
+            "id": "P02",
+            "slot": 101,
+            "freePose": true,
+            "position": {
+              "x": 0.0,
+              "y": -0.2750000059604645,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            }
+          },
+          {
+            "id": "F05",
+            "slot": 0,
+            "freePose": true,
+            "position": {
+              "x": 0.06700000166893005,
+              "y": -0.12250000238418579,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            }
+          },
+          {
+            "id": "F05",
+            "slot": 1,
+            "freePose": true,
+            "position": {
+              "x": -0.033500004559755325,
+              "y": -0.12250000238418579,
+              "z": 0.05802370235323906
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": -0.866025447845459,
+              "z": 0.0,
+              "w": 0.4999999701976776
+            }
+          },
+          {
+            "id": "F05",
+            "slot": 2,
+            "freePose": true,
+            "position": {
+              "x": -0.03349999338388443,
+              "y": -0.12250000238418579,
+              "z": -0.05802370607852936
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": -0.8660253882408142,
+              "z": 0.0,
+              "w": -0.5000000596046448
+            }
+          }
+        ]
+      },
+      "cost": 57,
+      "mass": 0.39649996161460876,
+      "peak": 65.94158935546875,
+      "materials": [
+        "B07",
+        "P02",
+        "F05",
+        "F05",
+        "F05"
+      ]
+    },
+    {
+      "family": "串联储压",
+      "design": {
+        "name": "试验号",
+        "liquid": "water",
+        "tape": "",
+        "favorite": false,
+        "libraryId": "",
+        "bestHeight": 0.0,
+        "nodes": [
+          {
+            "instanceId": "128451561f194f808ce58258f0b040ca",
+            "definitionId": "J01",
+            "parentId": "root",
+            "socket": "top",
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "delay": 0.800000011920929,
+            "separation": 2.4000000953674316,
+            "autoSeparate": true
+          },
+          {
+            "instanceId": "a9e67e10ae744bb0a3baf7926e38bcf3",
+            "definitionId": "B06",
+            "parentId": "128451561f194f808ce58258f0b040ca",
+            "socket": "upper",
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "delay": 0.800000011920929,
+            "separation": 2.4000000953674316,
+            "autoSeparate": true
+          },
+          {
+            "instanceId": "4f828abddd3843029703376032898080",
+            "definitionId": "N02",
+            "parentId": "a9e67e10ae744bb0a3baf7926e38bcf3",
+            "socket": "top",
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "delay": 0.800000011920929,
+            "separation": 2.4000000953674316,
+            "autoSeparate": true
+          }
+        ],
+        "nozzleMode": 1,
+        "version": 1,
+        "preparedPressure": 179.0,
+        "saved": true,
+        "fill": 0.30000001192092896,
+        "power": 0.6499999761581421,
+        "launchAngle": 0.0,
+        "pieces": [
+          {
+            "id": "B06",
+            "slot": -1,
+            "freePose": false,
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.0
+            }
+          },
+          {
+            "id": "P01",
+            "slot": 101,
+            "freePose": true,
+            "position": {
+              "x": 0.0,
+              "y": -0.3100000023841858,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            }
+          },
+          {
+            "id": "F04",
+            "slot": 0,
+            "freePose": true,
+            "position": {
+              "x": 0.06700000166893005,
+              "y": -0.14000000059604645,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            }
+          },
+          {
+            "id": "F04",
+            "slot": 1,
+            "freePose": true,
+            "position": {
+              "x": -0.033500004559755325,
+              "y": -0.14000000059604645,
+              "z": 0.05802370235323906
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": -0.866025447845459,
+              "z": 0.0,
+              "w": 0.4999999701976776
+            }
+          },
+          {
+            "id": "F04",
+            "slot": 2,
+            "freePose": true,
+            "position": {
+              "x": -0.03349999338388443,
+              "y": -0.14000000059604645,
+              "z": -0.05802370607852936
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": -0.8660253882408142,
+              "z": 0.0,
+              "w": -0.5000000596046448
+            }
+          }
+        ]
+      },
+      "cost": 141,
+      "mass": 1.6490000486373901,
+      "peak": 123.4723129272461,
+      "materials": [
+        "B06",
+        "P01",
+        "F04",
+        "F04",
+        "F04",
+        "J01",
+        "B06",
+        "N02"
+      ]
+    },
+    {
+      "family": "并联推进",
+      "design": {
+        "name": "试验号",
+        "liquid": "water",
+        "tape": "",
+        "favorite": false,
+        "libraryId": "",
+        "bestHeight": 0.0,
+        "nodes": [
+          {
+            "instanceId": "6ed8a96310944875a84529abb872253d",
+            "definitionId": "J03",
+            "parentId": "root",
+            "socket": "body",
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "delay": 0.800000011920929,
+            "separation": 2.4000000953674316,
+            "autoSeparate": true
+          },
+          {
+            "instanceId": "2ced3f0d09e64b11b26ab86c58e271b0",
+            "definitionId": "B04",
+            "parentId": "6ed8a96310944875a84529abb872253d",
+            "socket": "left",
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "delay": 0.800000011920929,
+            "separation": 2.4000000953674316,
+            "autoSeparate": true
+          },
+          {
+            "instanceId": "e676dde00fce4169b15dbcbe9b1b4245",
+            "definitionId": "P01",
+            "parentId": "2ced3f0d09e64b11b26ab86c58e271b0",
+            "socket": "bottom",
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "delay": 0.800000011920929,
+            "separation": 2.4000000953674316,
+            "autoSeparate": true
+          },
+          {
+            "instanceId": "ebc3be870c684283b03c7e24690e4440",
+            "definitionId": "N02",
+            "parentId": "2ced3f0d09e64b11b26ab86c58e271b0",
+            "socket": "top",
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "delay": 0.800000011920929,
+            "separation": 2.4000000953674316,
+            "autoSeparate": true
+          },
+          {
+            "instanceId": "b08911e3eb544fcaa8ae1abc073c3c53",
+            "definitionId": "B04",
+            "parentId": "6ed8a96310944875a84529abb872253d",
+            "socket": "right",
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "delay": 0.800000011920929,
+            "separation": 2.4000000953674316,
+            "autoSeparate": true
+          },
+          {
+            "instanceId": "f8e6f2d5dc744c84b782711c1a8f175a",
+            "definitionId": "P01",
+            "parentId": "b08911e3eb544fcaa8ae1abc073c3c53",
+            "socket": "bottom",
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "delay": 0.800000011920929,
+            "separation": 2.4000000953674316,
+            "autoSeparate": true
+          },
+          {
+            "instanceId": "edc971a69d824ff4ae93c1d25818f677",
+            "definitionId": "N02",
+            "parentId": "b08911e3eb544fcaa8ae1abc073c3c53",
+            "socket": "top",
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "delay": 0.800000011920929,
+            "separation": 2.4000000953674316,
+            "autoSeparate": true
+          }
+        ],
+        "nozzleMode": 1,
+        "version": 1,
+        "preparedPressure": 133.0,
+        "saved": true,
+        "fill": 0.44999998807907104,
+        "power": 0.6499999761581421,
+        "launchAngle": 0.0,
+        "pieces": [
+          {
+            "id": "B04",
+            "slot": -1,
+            "freePose": false,
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.0
+            }
+          },
+          {
+            "id": "P01",
+            "slot": 101,
+            "freePose": true,
+            "position": {
+              "x": 0.0,
+              "y": -0.24500000476837158,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            }
+          },
+          {
+            "id": "F05",
+            "slot": 0,
+            "freePose": true,
+            "position": {
+              "x": 0.06700000166893005,
+              "y": -0.10750000178813934,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            }
+          },
+          {
+            "id": "F05",
+            "slot": 1,
+            "freePose": true,
+            "position": {
+              "x": -0.033500004559755325,
+              "y": -0.10750000178813934,
+              "z": 0.05802370235323906
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": -0.866025447845459,
+              "z": 0.0,
+              "w": 0.4999999701976776
+            }
+          },
+          {
+            "id": "F05",
+            "slot": 2,
+            "freePose": true,
+            "position": {
+              "x": -0.03349999338388443,
+              "y": -0.10750000178813934,
+              "z": -0.05802370607852936
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": -0.8660253882408142,
+              "z": 0.0,
+              "w": -0.5000000596046448
+            }
+          },
+          {
+            "id": "N02",
+            "slot": 100,
+            "freePose": true,
+            "position": {
+              "x": 0.0,
+              "y": 0.2150000035762787,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            }
+          }
+        ]
+      },
+      "cost": 156,
+      "mass": 1.7319999933242798,
+      "peak": 109.27836608886719,
+      "materials": [
+        "B04",
+        "P01",
+        "F05",
+        "F05",
+        "F05",
+        "N02",
+        "J03",
+        "B04",
+        "P01",
+        "N02",
+        "B04",
+        "P01",
+        "N02"
+      ]
+    },
+    {
+      "family": "自动分级",
+      "design": {
+        "name": "试验号",
+        "liquid": "water",
+        "tape": "",
+        "favorite": false,
+        "libraryId": "",
+        "bestHeight": 0.0,
+        "nodes": [
+          {
+            "instanceId": "f6ce6d845e574755831b047da541243a",
+            "definitionId": "J04",
+            "parentId": "root",
+            "socket": "top",
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "delay": 0.0,
+            "separation": 1.399999976158142,
+            "autoSeparate": true
+          },
+          {
+            "instanceId": "c4e831df9b0e4edd8d18b5365af2a180",
+            "definitionId": "B06",
+            "parentId": "f6ce6d845e574755831b047da541243a",
+            "socket": "upper",
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "delay": 0.800000011920929,
+            "separation": 2.4000000953674316,
+            "autoSeparate": true
+          },
+          {
+            "instanceId": "796e6d05d9e14138826882d587783f46",
+            "definitionId": "P01",
+            "parentId": "c4e831df9b0e4edd8d18b5365af2a180",
+            "socket": "bottom",
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "delay": 0.800000011920929,
+            "separation": 2.4000000953674316,
+            "autoSeparate": true
+          },
+          {
+            "instanceId": "f47f942891a947b1b59cf85e4f74d258",
+            "definitionId": "N02",
+            "parentId": "c4e831df9b0e4edd8d18b5365af2a180",
+            "socket": "top",
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "delay": 0.800000011920929,
+            "separation": 2.4000000953674316,
+            "autoSeparate": true
+          }
+        ],
+        "nozzleMode": 1,
+        "version": 1,
+        "preparedPressure": 179.0,
+        "saved": true,
+        "fill": 0.30000001192092896,
+        "power": 0.6499999761581421,
+        "launchAngle": 0.0,
+        "pieces": [
+          {
+            "id": "B06",
+            "slot": -1,
+            "freePose": false,
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.0
+            }
+          },
+          {
+            "id": "P01",
+            "slot": 101,
+            "freePose": true,
+            "position": {
+              "x": 0.0,
+              "y": -0.3100000023841858,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            }
+          },
+          {
+            "id": "F04",
+            "slot": 0,
+            "freePose": true,
+            "position": {
+              "x": 0.06700000166893005,
+              "y": -0.14000000059604645,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            }
+          },
+          {
+            "id": "F04",
+            "slot": 1,
+            "freePose": true,
+            "position": {
+              "x": -0.033500004559755325,
+              "y": -0.14000000059604645,
+              "z": 0.05802370235323906
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": -0.866025447845459,
+              "z": 0.0,
+              "w": 0.4999999701976776
+            }
+          },
+          {
+            "id": "F04",
+            "slot": 2,
+            "freePose": true,
+            "position": {
+              "x": -0.03349999338388443,
+              "y": -0.14000000059604645,
+              "z": -0.05802370607852936
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": -0.8660253882408142,
+              "z": 0.0,
+              "w": -0.5000000596046448
+            }
+          }
+        ]
+      },
+      "cost": 156,
+      "mass": 1.6730000972747803,
+      "peak": 124.3723373413086,
+      "materials": [
+        "B06",
+        "P01",
+        "F04",
+        "F04",
+        "F04",
+        "J04",
+        "B06",
+        "P01",
+        "N02"
+      ]
+    }
+  ],
+  "distinctWinners": [
+    {
+      "pool": "共同商店：细长瓶",
+      "allowedMaterials": [
+        "B01",
+        "B02",
+        "B07",
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "F06",
+        "N01",
+        "N02",
+        "N03",
+        "N04",
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "R01",
+        "R02",
+        "U01",
+        "U02",
+        "W01",
+        "W02"
+      ],
+      "budget": 45,
+      "maxMass": 0.3499999940395355,
+      "maxPressure": 120.0,
+      "winner": {
+        "family": "轻量单瓶",
+        "design": {
+          "name": "试验号",
+          "liquid": "water",
+          "tape": "",
+          "favorite": false,
+          "libraryId": "",
+          "bestHeight": 0.0,
+          "nodes": [],
+          "nozzleMode": 1,
+          "version": 1,
+          "preparedPressure": 85.0,
+          "saved": true,
+          "fill": 0.44999998807907104,
+          "power": 0.6499999761581421,
+          "launchAngle": 0.0,
+          "pieces": [
+            {
+              "id": "B02",
+              "slot": -1,
+              "freePose": false,
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 0.0
+              }
+            },
+            {
+              "id": "P01",
+              "slot": 101,
+              "freePose": true,
+              "position": {
+                "x": 0.0,
+                "y": -0.21000000834465027,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              }
+            },
+            {
+              "id": "F03",
+              "slot": 0,
+              "freePose": true,
+              "position": {
+                "x": 0.06700000166893005,
+                "y": -0.09000000357627869,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              }
+            },
+            {
+              "id": "F03",
+              "slot": 1,
+              "freePose": true,
+              "position": {
+                "x": -0.033500004559755325,
+                "y": -0.09000000357627869,
+                "z": 0.05802370235323906
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": -0.866025447845459,
+                "z": 0.0,
+                "w": 0.4999999701976776
+              }
+            },
+            {
+              "id": "F03",
+              "slot": 2,
+              "freePose": true,
+              "position": {
+                "x": -0.03349999338388443,
+                "y": -0.09000000357627869,
+                "z": -0.05802370607852936
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": -0.8660253882408142,
+                "z": 0.0,
+                "w": -0.5000000596046448
+              }
+            }
+          ]
+        },
+        "cost": 37,
+        "mass": 0.30900001525878906,
+        "peak": 51.410118103027344,
+        "materials": [
+          "B02",
+          "P01",
+          "F03",
+          "F03",
+          "F03"
+        ]
+      },
+      "runnerUp": {
+        "family": "高容量单瓶",
+        "design": {
+          "name": "试验号",
+          "liquid": "water",
+          "tape": "",
+          "favorite": false,
+          "libraryId": "",
+          "bestHeight": 0.0,
+          "nodes": [],
+          "nozzleMode": 1,
+          "version": 1,
+          "preparedPressure": 48.0,
+          "saved": true,
+          "fill": 0.30000001192092896,
+          "power": 0.6499999761581421,
+          "launchAngle": 0.0,
+          "pieces": [
+            {
+              "id": "B07",
+              "slot": -1,
+              "freePose": false,
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 0.0
+              }
+            },
+            {
+              "id": "P02",
+              "slot": 101,
+              "freePose": true,
+              "position": {
+                "x": 0.0,
+                "y": -0.2750000059604645,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              }
+            },
+            {
+              "id": "F01",
+              "slot": 0,
+              "freePose": true,
+              "position": {
+                "x": 0.06700000166893005,
+                "y": -0.12250000238418579,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              }
+            },
+            {
+              "id": "F01",
+              "slot": 1,
+              "freePose": true,
+              "position": {
+                "x": -0.033500004559755325,
+                "y": -0.12250000238418579,
+                "z": 0.05802370235323906
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": -0.866025447845459,
+                "z": 0.0,
+                "w": 0.4999999701976776
+              }
+            },
+            {
+              "id": "F01",
+              "slot": 2,
+              "freePose": true,
+              "position": {
+                "x": -0.03349999338388443,
+                "y": -0.12250000238418579,
+                "z": -0.05802370607852936
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": -0.8660253882408142,
+                "z": 0.0,
+                "w": -0.5000000596046448
+              }
+            }
+          ]
+        },
+        "cost": 45,
+        "mass": 0.28700000047683716,
+        "peak": 30.637733459472656,
+        "materials": [
+          "B07",
+          "P02",
+          "F01",
+          "F01",
+          "F01"
+        ]
+      }
+    },
+    {
+      "pool": "基础喷口池",
+      "allowedMaterials": [
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07",
+        "B08",
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "F06",
+        "J01",
+        "J02",
+        "J03",
+        "J04",
+        "N01",
+        "N02",
+        "N03",
+        "N04",
+        "P01",
+        "R01",
+        "R02",
+        "U01",
+        "U02",
+        "W01",
+        "W02"
+      ],
+      "budget": 80,
+      "maxMass": 1.2000000476837158,
+      "maxPressure": 220.0,
+      "winner": {
+        "family": "高容量单瓶",
+        "design": {
+          "name": "试验号",
+          "liquid": "water",
+          "tape": "",
+          "favorite": false,
+          "libraryId": "",
+          "bestHeight": 0.0,
+          "nodes": [],
+          "nozzleMode": 1,
+          "version": 1,
+          "preparedPressure": 179.0,
+          "saved": true,
+          "fill": 0.44999998807907104,
+          "power": 0.6499999761581421,
+          "launchAngle": 0.0,
+          "pieces": [
+            {
+              "id": "B06",
+              "slot": -1,
+              "freePose": false,
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 0.0
+              }
+            },
+            {
+              "id": "P01",
+              "slot": 101,
+              "freePose": true,
+              "position": {
+                "x": 0.0,
+                "y": -0.3100000023841858,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              }
+            },
+            {
+              "id": "F04",
+              "slot": 0,
+              "freePose": true,
+              "position": {
+                "x": 0.06700000166893005,
+                "y": -0.14000000059604645,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              }
+            },
+            {
+              "id": "F04",
+              "slot": 1,
+              "freePose": true,
+              "position": {
+                "x": -0.033500004559755325,
+                "y": -0.14000000059604645,
+                "z": 0.05802370235323906
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": -0.866025447845459,
+                "z": 0.0,
+                "w": 0.4999999701976776
+              }
+            },
+            {
+              "id": "F04",
+              "slot": 2,
+              "freePose": true,
+              "position": {
+                "x": -0.03349999338388443,
+                "y": -0.14000000059604645,
+                "z": -0.05802370607852936
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": -0.8660253882408142,
+                "z": 0.0,
+                "w": -0.5000000596046448
+              }
+            }
+          ]
+        },
+        "cost": 79,
+        "mass": 1.1430000066757202,
+        "peak": 124.735595703125,
+        "materials": [
+          "B06",
+          "P01",
+          "F04",
+          "F04",
+          "F04"
+        ]
+      },
+      "runnerUp": {
+        "family": "串联储压",
+        "design": {
+          "name": "试验号",
+          "liquid": "water",
+          "tape": "",
+          "favorite": false,
+          "libraryId": "",
+          "bestHeight": 0.0,
+          "nodes": [
+            {
+              "instanceId": "3d3beb52c5194626b6adb41589df58e2",
+              "definitionId": "J01",
+              "parentId": "root",
+              "socket": "top",
+              "offset": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "delay": 0.800000011920929,
+              "separation": 2.4000000953674316,
+              "autoSeparate": true
+            },
+            {
+              "instanceId": "d7b78988ec584b798327e579ecb7ee72",
+              "definitionId": "B03",
+              "parentId": "3d3beb52c5194626b6adb41589df58e2",
+              "socket": "upper",
+              "offset": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "delay": 0.800000011920929,
+              "separation": 2.4000000953674316,
+              "autoSeparate": true
+            },
+            {
+              "instanceId": "ee9cfa09ede44c54b9f1bc465d3f0ab2",
+              "definitionId": "N02",
+              "parentId": "d7b78988ec584b798327e579ecb7ee72",
+              "socket": "top",
+              "offset": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "delay": 0.800000011920929,
+              "separation": 2.4000000953674316,
+              "autoSeparate": true
+            }
+          ],
+          "nozzleMode": 1,
+          "version": 1,
+          "preparedPressure": 106.0,
+          "saved": true,
+          "fill": 0.44999998807907104,
+          "power": 0.6499999761581421,
+          "launchAngle": 0.0,
+          "pieces": [
+            {
+              "id": "B03",
+              "slot": -1,
+              "freePose": false,
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 0.0
+              }
+            },
+            {
+              "id": "P01",
+              "slot": 101,
+              "freePose": true,
+              "position": {
+                "x": 0.0,
+                "y": -0.23000000417232513,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              }
+            },
+            {
+              "id": "F03",
+              "slot": 0,
+              "freePose": true,
+              "position": {
+                "x": 0.06700000166893005,
+                "y": -0.10000000149011612,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              }
+            },
+            {
+              "id": "F03",
+              "slot": 1,
+              "freePose": true,
+              "position": {
+                "x": -0.033500004559755325,
+                "y": -0.10000000149011612,
+                "z": 0.05802370235323906
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": -0.866025447845459,
+                "z": 0.0,
+                "w": 0.4999999701976776
+              }
+            },
+            {
+              "id": "F03",
+              "slot": 2,
+              "freePose": true,
+              "position": {
+                "x": -0.03349999338388443,
+                "y": -0.10000000149011612,
+                "z": -0.05802370607852936
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": -0.8660253882408142,
+                "z": 0.0,
+                "w": -0.5000000596046448
+              }
+            }
+          ]
+        },
+        "cost": 78,
+        "mass": 0.8790000081062317,
+        "peak": 72.88995361328125,
+        "materials": [
+          "B03",
+          "P01",
+          "F03",
+          "F03",
+          "F03",
+          "J01",
+          "B03",
+          "N02"
+        ]
+      }
+    },
+    {
+      "pool": "完整材料池",
+      "allowedMaterials": [
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07",
+        "B08",
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "F06",
+        "J01",
+        "J02",
+        "J03",
+        "J04",
+        "N01",
+        "N02",
+        "N03",
+        "N04",
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "R01",
+        "R02",
+        "U01",
+        "U02",
+        "W01",
+        "W02"
+      ],
+      "budget": 110,
+      "maxMass": 2.0,
+      "maxPressure": 72.0,
+      "winner": {
+        "family": "自动分级",
+        "design": {
+          "name": "试验号",
+          "liquid": "water",
+          "tape": "",
+          "favorite": false,
+          "libraryId": "",
+          "bestHeight": 0.0,
+          "nodes": [
+            {
+              "instanceId": "6d182e5bedf14d908be4964e86c0451e",
+              "definitionId": "J04",
+              "parentId": "root",
+              "socket": "top",
+              "offset": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "delay": 0.0,
+              "separation": 0.699999988079071,
+              "autoSeparate": true
+            },
+            {
+              "instanceId": "1e9f4b062da4453aa0701d1666e61bff",
+              "definitionId": "B02",
+              "parentId": "6d182e5bedf14d908be4964e86c0451e",
+              "socket": "upper",
+              "offset": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "delay": 0.800000011920929,
+              "separation": 2.4000000953674316,
+              "autoSeparate": true
+            },
+            {
+              "instanceId": "5e41de2ce5e04a00bd3776f907a408f0",
+              "definitionId": "P02",
+              "parentId": "1e9f4b062da4453aa0701d1666e61bff",
+              "socket": "bottom",
+              "offset": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "delay": 0.800000011920929,
+              "separation": 2.4000000953674316,
+              "autoSeparate": true
+            },
+            {
+              "instanceId": "aefbd20d2e5548d09a6b039c70b0d721",
+              "definitionId": "N02",
+              "parentId": "1e9f4b062da4453aa0701d1666e61bff",
+              "socket": "top",
+              "offset": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "delay": 0.800000011920929,
+              "separation": 2.4000000953674316,
+              "autoSeparate": true
+            }
+          ],
+          "nozzleMode": 1,
+          "version": 1,
+          "preparedPressure": 63.0,
+          "saved": true,
+          "fill": 0.44999998807907104,
+          "power": 0.6499999761581421,
+          "launchAngle": 0.0,
+          "pieces": [
+            {
+              "id": "B06",
+              "slot": -1,
+              "freePose": false,
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 0.0
+              }
+            },
+            {
+              "id": "P02",
+              "slot": 101,
+              "freePose": true,
+              "position": {
+                "x": 0.0,
+                "y": -0.3100000023841858,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              }
+            },
+            {
+              "id": "F01",
+              "slot": 0,
+              "freePose": true,
+              "position": {
+                "x": 0.06700000166893005,
+                "y": -0.14000000059604645,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              }
+            },
+            {
+              "id": "F01",
+              "slot": 1,
+              "freePose": true,
+              "position": {
+                "x": -0.033500004559755325,
+                "y": -0.14000000059604645,
+                "z": 0.05802370235323906
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": -0.866025447845459,
+                "z": 0.0,
+                "w": 0.4999999701976776
+              }
+            },
+            {
+              "id": "F01",
+              "slot": 2,
+              "freePose": true,
+              "position": {
+                "x": -0.03349999338388443,
+                "y": -0.14000000059604645,
+                "z": -0.05802370607852936
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": -0.8660253882408142,
+                "z": 0.0,
+                "w": -0.5000000596046448
+              }
+            }
+          ]
+        },
+        "cost": 110,
+        "mass": 1.4359999895095825,
+        "peak": 53.900306701660156,
+        "materials": [
+          "B06",
+          "P02",
+          "F01",
+          "F01",
+          "F01",
+          "J04",
+          "B02",
+          "P02",
+          "N02"
+        ]
+      },
+      "runnerUp": {
+        "family": "高容量单瓶",
+        "design": {
+          "name": "试验号",
+          "liquid": "water",
+          "tape": "",
+          "favorite": false,
+          "libraryId": "",
+          "bestHeight": 0.0,
+          "nodes": [],
+          "nozzleMode": 1,
+          "version": 1,
+          "preparedPressure": 70.0,
+          "saved": true,
+          "fill": 0.44999998807907104,
+          "power": 0.6499999761581421,
+          "launchAngle": 0.0,
+          "pieces": [
+            {
+              "id": "B07",
+              "slot": -1,
+              "freePose": false,
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 0.0
+              }
+            },
+            {
+              "id": "P02",
+              "slot": 101,
+              "freePose": true,
+              "position": {
+                "x": 0.0,
+                "y": -0.2750000059604645,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              }
+            },
+            {
+              "id": "F03",
+              "slot": 0,
+              "freePose": true,
+              "position": {
+                "x": 0.06700000166893005,
+                "y": -0.12250000238418579,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              }
+            },
+            {
+              "id": "F03",
+              "slot": 1,
+              "freePose": true,
+              "position": {
+                "x": -0.033500004559755325,
+                "y": -0.12250000238418579,
+                "z": 0.05802370235323906
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": -0.866025447845459,
+                "z": 0.0,
+                "w": 0.4999999701976776
+              }
+            },
+            {
+              "id": "F03",
+              "slot": 2,
+              "freePose": true,
+              "position": {
+                "x": -0.03349999338388443,
+                "y": -0.12250000238418579,
+                "z": -0.05802370607852936
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": -0.8660253882408142,
+                "z": 0.0,
+                "w": -0.5000000596046448
+              }
+            }
+          ]
+        },
+        "cost": 51,
+        "mass": 0.3935000002384186,
+        "peak": 47.84281921386719,
+        "materials": [
+          "B07",
+          "P02",
+          "F03",
+          "F03",
+          "F03"
+        ]
+      }
+    },
+    {
+      "pool": "小瓶材料池",
+      "allowedMaterials": [
+        "B01",
+        "B02",
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "F06",
+        "J01",
+        "J02",
+        "J03",
+        "J04",
+        "N01",
+        "N02",
+        "N03",
+        "N04",
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "R01",
+        "R02",
+        "U01",
+        "U02",
+        "W01",
+        "W02"
+      ],
+      "budget": 80,
+      "maxMass": 0.800000011920929,
+      "maxPressure": 120.0,
+      "winner": {
+        "family": "串联储压",
+        "design": {
+          "name": "试验号",
+          "liquid": "water",
+          "tape": "",
+          "favorite": false,
+          "libraryId": "",
+          "bestHeight": 0.0,
+          "nodes": [
+            {
+              "instanceId": "3a015dcbb1804d4f891b9e78bfd8fbf5",
+              "definitionId": "J01",
+              "parentId": "root",
+              "socket": "top",
+              "offset": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "delay": 0.800000011920929,
+              "separation": 2.4000000953674316,
+              "autoSeparate": true
+            },
+            {
+              "instanceId": "16066266a13e437fb0e9e03670216881",
+              "definitionId": "B02",
+              "parentId": "3a015dcbb1804d4f891b9e78bfd8fbf5",
+              "socket": "upper",
+              "offset": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "delay": 0.800000011920929,
+              "separation": 2.4000000953674316,
+              "autoSeparate": true
+            },
+            {
+              "instanceId": "deaa589da03d45b59d2618113a216dfc",
+              "definitionId": "N02",
+              "parentId": "16066266a13e437fb0e9e03670216881",
+              "socket": "top",
+              "offset": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "delay": 0.800000011920929,
+              "separation": 2.4000000953674316,
+              "autoSeparate": true
+            }
+          ],
+          "nozzleMode": 1,
+          "version": 1,
+          "preparedPressure": 85.0,
+          "saved": true,
+          "fill": 0.44999998807907104,
+          "power": 0.6499999761581421,
+          "launchAngle": 0.0,
+          "pieces": [
+            {
+              "id": "B02",
+              "slot": -1,
+              "freePose": false,
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 0.0
+              }
+            },
+            {
+              "id": "P02",
+              "slot": 101,
+              "freePose": true,
+              "position": {
+                "x": 0.0,
+                "y": -0.21000000834465027,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              }
+            },
+            {
+              "id": "F03",
+              "slot": 0,
+              "freePose": true,
+              "position": {
+                "x": 0.06700000166893005,
+                "y": -0.09000000357627869,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              }
+            },
+            {
+              "id": "F03",
+              "slot": 1,
+              "freePose": true,
+              "position": {
+                "x": -0.033500004559755325,
+                "y": -0.09000000357627869,
+                "z": 0.05802370235323906
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": -0.866025447845459,
+                "z": 0.0,
+                "w": 0.4999999701976776
+              }
+            },
+            {
+              "id": "F03",
+              "slot": 2,
+              "freePose": true,
+              "position": {
+                "x": -0.03349999338388443,
+                "y": -0.09000000357627869,
+                "z": -0.05802370607852936
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": -0.8660253882408142,
+                "z": 0.0,
+                "w": -0.5000000596046448
+              }
+            }
+          ]
+        },
+        "cost": 67,
+        "mass": 0.6169999837875366,
+        "peak": 54.217681884765625,
+        "materials": [
+          "B02",
+          "P02",
+          "F03",
+          "F03",
+          "F03",
+          "J01",
+          "B02",
+          "N02"
+        ]
+      },
+      "runnerUp": {
+        "family": "轻量单瓶",
+        "design": {
+          "name": "试验号",
+          "liquid": "water",
+          "tape": "",
+          "favorite": false,
+          "libraryId": "",
+          "bestHeight": 0.0,
+          "nodes": [],
+          "nozzleMode": 1,
+          "version": 1,
+          "preparedPressure": 85.0,
+          "saved": true,
+          "fill": 0.44999998807907104,
+          "power": 0.6499999761581421,
+          "launchAngle": 0.0,
+          "pieces": [
+            {
+              "id": "B02",
+              "slot": -1,
+              "freePose": false,
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 0.0
+              }
+            },
+            {
+              "id": "P01",
+              "slot": 101,
+              "freePose": true,
+              "position": {
+                "x": 0.0,
+                "y": -0.21000000834465027,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              }
+            },
+            {
+              "id": "F03",
+              "slot": 0,
+              "freePose": true,
+              "position": {
+                "x": 0.06700000166893005,
+                "y": -0.09000000357627869,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              }
+            },
+            {
+              "id": "F03",
+              "slot": 1,
+              "freePose": true,
+              "position": {
+                "x": -0.033500004559755325,
+                "y": -0.09000000357627869,
+                "z": 0.05802370235323906
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": -0.866025447845459,
+                "z": 0.0,
+                "w": 0.4999999701976776
+              }
+            },
+            {
+              "id": "F03",
+              "slot": 2,
+              "freePose": true,
+              "position": {
+                "x": -0.03349999338388443,
+                "y": -0.09000000357627869,
+                "z": -0.05802370607852936
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": -0.8660253882408142,
+                "z": 0.0,
+                "w": -0.5000000596046448
+              }
+            }
+          ]
+        },
+        "cost": 37,
+        "mass": 0.30900001525878906,
+        "peak": 51.410118103027344,
+        "materials": [
+          "B02",
+          "P01",
+          "F03",
+          "F03",
+          "F03"
+        ]
+      }
+    },
+    {
+      "pool": "共同商店：小瓶与并联架",
+      "allowedMaterials": [
+        "B01",
+        "B02",
+        "B03",
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "F06",
+        "J03",
+        "N01",
+        "N02",
+        "N03",
+        "N04",
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "R01",
+        "R02",
+        "U01",
+        "U02",
+        "W01",
+        "W02"
+      ],
+      "budget": 150,
+      "maxMass": 1.2000000476837158,
+      "maxPressure": 72.0,
+      "winner": {
+        "family": "并联推进",
+        "design": {
+          "name": "试验号",
+          "liquid": "water",
+          "tape": "",
+          "favorite": false,
+          "libraryId": "",
+          "bestHeight": 0.0,
+          "nodes": [
+            {
+              "instanceId": "f6d4b6ebcc7f4204a0e12edde98d480a",
+              "definitionId": "J03",
+              "parentId": "root",
+              "socket": "body",
+              "offset": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "delay": 0.800000011920929,
+              "separation": 2.4000000953674316,
+              "autoSeparate": true
+            },
+            {
+              "instanceId": "1a7b45fba6bf4cd29fa184b6ba755e7a",
+              "definitionId": "B03",
+              "parentId": "f6d4b6ebcc7f4204a0e12edde98d480a",
+              "socket": "left",
+              "offset": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "delay": 0.800000011920929,
+              "separation": 2.4000000953674316,
+              "autoSeparate": true
+            },
+            {
+              "instanceId": "dd187172d9fb491a8252a8652233e366",
+              "definitionId": "P02",
+              "parentId": "1a7b45fba6bf4cd29fa184b6ba755e7a",
+              "socket": "bottom",
+              "offset": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "delay": 0.800000011920929,
+              "separation": 2.4000000953674316,
+              "autoSeparate": true
+            },
+            {
+              "instanceId": "d54688c3c215401bb64908356b09ade4",
+              "definitionId": "N02",
+              "parentId": "1a7b45fba6bf4cd29fa184b6ba755e7a",
+              "socket": "top",
+              "offset": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "delay": 0.800000011920929,
+              "separation": 2.4000000953674316,
+              "autoSeparate": true
+            },
+            {
+              "instanceId": "0888eeaccf0e47dfaf39ce01d4efb96d",
+              "definitionId": "B03",
+              "parentId": "f6d4b6ebcc7f4204a0e12edde98d480a",
+              "socket": "right",
+              "offset": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "delay": 0.800000011920929,
+              "separation": 2.4000000953674316,
+              "autoSeparate": true
+            },
+            {
+              "instanceId": "517fe28bcef642c3a2dc58e357fd4295",
+              "definitionId": "P02",
+              "parentId": "0888eeaccf0e47dfaf39ce01d4efb96d",
+              "socket": "bottom",
+              "offset": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "delay": 0.800000011920929,
+              "separation": 2.4000000953674316,
+              "autoSeparate": true
+            },
+            {
+              "instanceId": "c2d15358c16640f7aebbd8daa074d93c",
+              "definitionId": "N02",
+              "parentId": "0888eeaccf0e47dfaf39ce01d4efb96d",
+              "socket": "top",
+              "offset": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "delay": 0.800000011920929,
+              "separation": 2.4000000953674316,
+              "autoSeparate": true
+            }
+          ],
+          "nozzleMode": 1,
+          "version": 1,
+          "preparedPressure": 63.0,
+          "saved": true,
+          "fill": 0.44999998807907104,
+          "power": 0.6499999761581421,
+          "launchAngle": 0.0,
+          "pieces": [
+            {
+              "id": "B02",
+              "slot": -1,
+              "freePose": false,
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 0.0
+              }
+            },
+            {
+              "id": "P02",
+              "slot": 101,
+              "freePose": true,
+              "position": {
+                "x": 0.0,
+                "y": -0.21000000834465027,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              }
+            },
+            {
+              "id": "F01",
+              "slot": 0,
+              "freePose": true,
+              "position": {
+                "x": 0.06700000166893005,
+                "y": -0.09000000357627869,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              }
+            },
+            {
+              "id": "F01",
+              "slot": 1,
+              "freePose": true,
+              "position": {
+                "x": -0.033500004559755325,
+                "y": -0.09000000357627869,
+                "z": 0.05802370235323906
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": -0.866025447845459,
+                "z": 0.0,
+                "w": 0.4999999701976776
+              }
+            },
+            {
+              "id": "F01",
+              "slot": 2,
+              "freePose": true,
+              "position": {
+                "x": -0.03349999338388443,
+                "y": -0.09000000357627869,
+                "z": -0.05802370607852936
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": -0.8660253882408142,
+                "z": 0.0,
+                "w": -0.5000000596046448
+              }
+            },
+            {
+              "id": "N02",
+              "slot": 100,
+              "freePose": true,
+              "position": {
+                "x": 0.0,
+                "y": 0.18000000715255737,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              }
+            }
+          ]
+        },
+        "cost": 120,
+        "mass": 1.1929999589920044,
+        "peak": 45.4891242980957,
+        "materials": [
+          "B02",
+          "P02",
+          "F01",
+          "F01",
+          "F01",
+          "N02",
+          "J03",
+          "B03",
+          "P02",
+          "N02",
+          "B03",
+          "P02",
+          "N02"
+        ]
+      },
+      "runnerUp": {
+        "family": "轻量单瓶",
+        "design": {
+          "name": "试验号",
+          "liquid": "water",
+          "tape": "",
+          "favorite": false,
+          "libraryId": "",
+          "bestHeight": 0.0,
+          "nodes": [],
+          "nozzleMode": 1,
+          "version": 1,
+          "preparedPressure": 63.0,
+          "saved": true,
+          "fill": 0.44999998807907104,
+          "power": 0.6499999761581421,
+          "launchAngle": 0.0,
+          "pieces": [
+            {
+              "id": "B02",
+              "slot": -1,
+              "freePose": false,
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 0.0
+              }
+            },
+            {
+              "id": "P02",
+              "slot": 101,
+              "freePose": true,
+              "position": {
+                "x": 0.0,
+                "y": -0.21000000834465027,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              }
+            },
+            {
+              "id": "F01",
+              "slot": 0,
+              "freePose": true,
+              "position": {
+                "x": 0.06700000166893005,
+                "y": -0.09000000357627869,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              }
+            },
+            {
+              "id": "F01",
+              "slot": 1,
+              "freePose": true,
+              "position": {
+                "x": -0.033500004559755325,
+                "y": -0.09000000357627869,
+                "z": 0.05802370235323906
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": -0.866025447845459,
+                "z": 0.0,
+                "w": 0.4999999701976776
+              }
+            },
+            {
+              "id": "F01",
+              "slot": 2,
+              "freePose": true,
+              "position": {
+                "x": -0.03349999338388443,
+                "y": -0.09000000357627869,
+                "z": -0.05802370607852936
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": -0.8660253882408142,
+                "z": 0.0,
+                "w": -0.5000000596046448
+              }
+            }
+          ]
+        },
+        "cost": 32,
+        "mass": 0.30299997329711914,
+        "peak": 41.029117584228516,
+        "materials": [
+          "B02",
+          "P02",
+          "F01",
+          "F01",
+          "F01"
+        ]
+      }
+    }
+  ]
+}

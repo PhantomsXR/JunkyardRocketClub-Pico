@@ -95,7 +95,8 @@ namespace JunkyardRocketClub
             foreach(var key in new[]{"grab","snap","pump","vent","count","launch","record","fail","tap"})Check(WorkshopAssets.Get<AudioClip>("Audio/"+key)!=null,"Feedback clip available: "+key);
             s.Mount();Check(s.phase==SessionPhase.Build,"Empty assembly cannot mount");
             Part("01").DesktopToggle();s.Mount();Check(s.phase==SessionPhase.Mounted,"Bottle alone can mount with its original neck outlet");s.Vent();while(s.IsTransferring)yield return null;
-            Part("03").DesktopToggle();Part("06").DesktopToggle();for(int i=0;i<3;i++)Part("04").DesktopToggle();
+            // Pointer taps now open the component inspector. This physics fixture installs explicitly.
+            s.TryInstall(Part("03"),true);s.TryInstall(Part("06"),true);for(int i=0;i<3;i++)s.TryInstall(Part("04"),true);
             Check(s.Evaluate().finCount==3&&s.Evaluate().stability>.65f,"Three evenly spaced fins are stable");
             flow.Refresh();Check(flow.primary.Available&&flow.primary.label.text=="发射","Bottle and nozzle expose one-action launch");
             var originalFill=s.fill;var originalPose=s.parts.Find(p=>p.attached&&p.definition.kind==PartKind.Fin).assemblyPosition;
@@ -122,7 +123,7 @@ namespace JunkyardRocketClub
             s.pump.SampleStroke(.95f,null);s.pump.CancelStroke();s.pump.SampleStroke(.1f,null);Check(s.pressure==first,"Cancelled tracking stroke adds no pressure");
             for(int i=0;i<9;i++)s.AddPump();s.Launch();Check(s.phase==SessionPhase.Countdown,"Pressurised launch enters countdown");s.Launch();
             Check(s.phase==SessionPhase.Build&&s.pressure==0,"Countdown cancel vents and restores edit mode");
-            flow.Refresh();Check(flow.gauge.activeSelf&&!flow.secondary.gameObject.activeSelf,"Cancelling restores edit controls while retaining the physical gauge");
+            flow.Refresh();Check(flow.gauge.activeSelf&&flow.secondary==null&&s.phase==SessionPhase.Build,"Cancelling restores edit controls while retaining the physical gauge");
             while(s.IsTransferring)yield return null;
             s.Mount();while(s.IsTransferring)yield return null;for(int i=0;i<10;i++)s.AddPump();s.Launch();
             float timeout=Time.realtimeSinceStartup+15;
@@ -130,7 +131,7 @@ namespace JunkyardRocketClub
             flow.Refresh();Check(flow.primary.gameObject.activeSelf&&!flow.primary.Available,"Flying retains the launch control and prevents a second launch");
             Check(!s.CanUndo&&!s.CanReset,"Undo and reset cannot interrupt an active flight");
             Check(s.bottle.GetComponent<RocketPhysics>().IsLive&&!s.bottle.body.isKinematic&&s.bottle.body.useGravity,"Live rocket uses gravity and Rigidbody force integration");
-            Check(s.bottle.GetComponent<TrailRenderer>()!=null,"First flight creates a valid liquid-coloured trail component");
+            Check(s.feedback.Flight!=null&&s.CurrentReport!=null,"First flight uses measured flight feedback instead of a persistent trail");
             float launchY=s.bottle.body.position.y;yield return new WaitForSecondsRealtime(.2f);
             Check(s.bottle.body.position.y>launchY+.3f,"PhysX thrust lifts the rocket");
             while(s.phase!=SessionPhase.Result&&Time.realtimeSinceStartup<timeout)yield return null;
@@ -139,12 +140,13 @@ namespace JunkyardRocketClub
             yield return new WaitForEndOfFrame();Check(PartsFollowBottle(),"Attached parts remain aligned after flight");
             yield return new WaitForSecondsRealtime(.25f);Check(liquid.VisibleFraction<.01f,"Flight consumes the visible water using the propulsion state");
             Check(s.progress.data.coins>0&&s.progress.data.goals>0,"Live result grants milestone rewards");
-            flow.Refresh();Check(flow.primary.label.text.Contains("再试一次")&&flow.gauge.activeSelf,"Result offers blueprint retry without pressure controls");
+            flow.Refresh();Check(flow.primary.Available&&flow.primary.label.text==(s.CanContinueMission?"继续下一项":"返回拼装")&&flow.gauge.activeSelf,"Result offers blueprint retry without pressure controls");
             s.Retry();while(s.IsTransferring)yield return null;Check(s.CanEdit&&s.Evaluate().finCount==3&&s.Evaluate().hasNozzle&&s.pressure==0,"Retry retains blueprint and resets pressure");
             yield return new WaitForEndOfFrame();Check(PartsFollowBottle(),"Retry returns the complete visible rocket to the workbench");
             yield return new WaitForSecondsRealtime(.25f);Check(Mathf.Abs(liquid.VisibleFraction-.30f)<.01f,"Retry refills the retained bottle to the selected water volume");
             int before=s.parts.Count;s.shop.selected=Array.FindIndex(s.shop.catalog,p=>p.id.StartsWith("16"));s.shop.Take();
-            Check(s.progress.Owns(s.shop.catalog[s.shop.selected])&&s.parts.Count==before+1,"Shop permanently buys and supplies one independently placed fin");
+            Check(s.progress.Owns(s.shop.catalog[s.shop.selected])&&s.parts.Count==before+1,"Pointer supply permanently buys and installs one fin");
+            s.Detach(s.parts.Find(p=>p.attached&&p.definition==s.shop.catalog[s.shop.selected]),true);
             s.SaveBlueprint();var loaded=new ClubProgress(path);Check(loaded.data.blueprint.Count==6&&loaded.Owns(s.shop.catalog[s.shop.selected]),"Blueprint and ownership survive reload");
             Check(s.shop.DisplayCount==6,"Bottle shelf displays all six full-scale models with compact identity tickets");
             foreach(var def in s.shop.catalog)Check(!string.IsNullOrEmpty(WorkshopShop.PartData(def))&&WorkshopShop.PartData(def).Contains("质量"),"Inspect data supplied: "+def.id);
@@ -172,7 +174,7 @@ namespace JunkyardRocketClub
             Check(s.phase==SessionPhase.Countdown&&s.pressure>12,"One-action flight reaches countdown without mandatory pump strokes");
             float secondTimeout=Time.realtimeSinceStartup+12;while(s.phase!=SessionPhase.Result&&Time.realtimeSinceStartup<secondTimeout)yield return null;
             Check(s.phase==SessionPhase.Result,"One-action cola flight with optional fins absent still launches and lands");
-            Check(s.bottle.GetComponent<TrailRenderer>()!=null,"Retry creates a valid trail for the next real flight");
+            Check(s.CurrentReport!=null&&s.CurrentReport.completed&&s.CurrentReport.samples.Count>0,"Retry records measured feedback for the next real flight");
             s.Retry();while(s.IsTransferring)yield return null;
             s.liquid=WorkshopAssets.Active.liquids[0];
             int coins=s.progress.data.coins;s.Mount();while(s.IsTransferring)yield return null;for(int i=0;i<30;i++)s.AddPump();

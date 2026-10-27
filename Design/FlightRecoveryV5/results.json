@@ -1,0 +1,179 @@
+{
+  "physicsVersion": 7,
+  "buildPerformed": false,
+  "modes": {
+    "PC": {
+      "passed": true,
+      "checks": 32,
+      "cases": [
+        {
+          "name": "single",
+          "surface": "",
+          "peak": 27.513370513916016,
+          "ascentTilt": 4.306161403656006,
+          "descentTilt": 176.41488647460938,
+          "descentSpin": 7.801542282104492,
+          "overlap": 0.0,
+          "armed": true,
+          "landed": true
+        },
+        {
+          "name": "upright-drop",
+          "surface": "Pad_Jaw",
+          "peak": 0.0,
+          "ascentTilt": 0.0,
+          "descentTilt": 0.0,
+          "descentSpin": 0.0,
+          "overlap": 0.005465203896164894,
+          "armed": false,
+          "landed": true
+        },
+        {
+          "name": "nose-first-drop",
+          "surface": "Pad_Collar",
+          "peak": 0.0,
+          "ascentTilt": 0.0,
+          "descentTilt": 0.0,
+          "descentSpin": 0.0,
+          "overlap": 0.0005834362818859518,
+          "armed": false,
+          "landed": true
+        },
+        {
+          "name": "oblique-drop",
+          "surface": "Pad_Jaw",
+          "peak": 0.0,
+          "ascentTilt": 0.0,
+          "descentTilt": 0.0,
+          "descentSpin": 0.0,
+          "overlap": 0.0,
+          "armed": false,
+          "landed": true
+        },
+        {
+          "name": "serial",
+          "surface": "",
+          "peak": 25.4930362701416,
+          "ascentTilt": 7.921567916870117,
+          "descentTilt": 178.47801208496094,
+          "descentSpin": 7.614419937133789,
+          "overlap": 0.0,
+          "armed": true,
+          "landed": true
+        },
+        {
+          "name": "high-capacity",
+          "surface": "",
+          "peak": 147.42665100097656,
+          "ascentTilt": 0.9861574769020081,
+          "descentTilt": 179.9093475341797,
+          "descentSpin": 9.746118545532227,
+          "overlap": 0.0,
+          "armed": true,
+          "landed": true
+        },
+        {
+          "name": "weak-launch",
+          "surface": "",
+          "peak": 0.0,
+          "ascentTilt": 88.83643341064453,
+          "descentTilt": 0.0,
+          "descentSpin": 0.0,
+          "overlap": 0.0002293996512889862,
+          "armed": true,
+          "landed": true
+        }
+      ],
+      "errors": []
+    },
+    "Mobile": {
+      "passed": true,
+      "checks": 32,
+      "cases": [
+        {
+          "name": "single",
+          "surface": "",
+          "peak": 27.513370513916016,
+          "ascentTilt": 4.306161403656006,
+          "descentTilt": 177.57827758789062,
+          "descentSpin": 7.801542282104492,
+          "overlap": 0.0,
+          "armed": true,
+          "landed": true
+        },
+        {
+          "name": "upright-drop",
+          "surface": "Pad_Jaw",
+          "peak": 0.0,
+          "ascentTilt": 0.0,
+          "descentTilt": 0.0,
+          "descentSpin": 0.0,
+          "overlap": 0.001265082391910255,
+          "armed": false,
+          "landed": true
+        },
+        {
+          "name": "nose-first-drop",
+          "surface": "Pad_Collar",
+          "peak": 0.0,
+          "ascentTilt": 0.0,
+          "descentTilt": 0.0,
+          "descentSpin": 0.0,
+          "overlap": 1.0710208698583301e-05,
+          "armed": false,
+          "landed": true
+        },
+        {
+          "name": "oblique-drop",
+          "surface": "Pad_Jaw",
+          "peak": 0.0,
+          "ascentTilt": 0.0,
+          "descentTilt": 0.0,
+          "descentSpin": 0.0,
+          "overlap": 0.0,
+          "armed": false,
+          "landed": true
+        },
+        {
+          "name": "serial",
+          "surface": "",
+          "peak": 25.4930362701416,
+          "ascentTilt": 7.921567916870117,
+          "descentTilt": 178.47801208496094,
+          "descentSpin": 7.614419937133789,
+          "overlap": 0.0,
+          "armed": true,
+          "landed": true
+        },
+        {
+          "name": "high-capacity",
+          "surface": "",
+          "peak": 147.42665100097656,
+          "ascentTilt": 0.9861574769020081,
+          "descentTilt": 179.9557647705078,
+          "descentSpin": 9.746118545532227,
+          "overlap": 0.0,
+          "armed": true,
+          "landed": true
+        },
+        {
+          "name": "weak-launch",
+          "surface": "",
+          "peak": 0.0,
+          "ascentTilt": 88.83643341064453,
+          "descentTilt": 0.0,
+          "descentSpin": 0.0,
+          "overlap": 0.0002533942461013794,
+          "armed": true,
+          "landed": true
+        }
+      ],
+      "errors": []
+    }
+  },
+  "supplementalPCUI": {
+    "passed": false,
+    "checks": 15,
+    "error": "System.Exception: Native screen pointer installs bottle and requires a nozzle. Actual=none notice=\n  at JunkyardRocketClub.HeightCareerValidation.Check (System.Boolean condition, System.String message) [0x0001b] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/HeightWorkshop/HeightCareerValidation.cs:26 \n  at JunkyardRocketClub.HeightCareerValidation+<Run>d__28.MoveNext () [0x0075c] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/HeightWorkshop/HeightCareerValidation.cs:160 \n  at JunkyardRocketClub.HeightCareerValidation+<Driver>d__19.MoveNext () [0x002a2] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/HeightWorkshop/HeightCareerValidation.cs:42 "
+  }
+}

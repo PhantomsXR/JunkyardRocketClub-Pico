@@ -1,0 +1,53 @@
+[
+  {
+    "suite": "career",
+    "platform": "PC",
+    "passed": true,
+    "recordedEntries": 240,
+    "flights": [
+      29.877309799194336,
+      29.877309799194336
+    ]
+  },
+  {
+    "suite": "career",
+    "platform": "Mobile",
+    "passed": true,
+    "recordedEntries": 251,
+    "flights": [
+      29.877309799194336,
+      29.877309799194336
+    ]
+  },
+  {
+    "suite": "career",
+    "platform": "MobileWide",
+    "passed": true,
+    "recordedEntries": 251,
+    "flights": [
+      29.877309799194336,
+      29.877309799194336
+    ]
+  },
+  {
+    "suite": "input",
+    "platform": "PC",
+    "passed": true,
+    "recordedEntries": 121,
+    "flights": []
+  },
+  {
+    "suite": "input",
+    "platform": "Mobile",
+    "passed": true,
+    "recordedEntries": 119,
+    "flights": []
+  },
+  {
+    "suite": "input",
+    "platform": "MobileWide",
+    "passed": true,
+    "recordedEntries": 119,
+    "flights": []
+  }
+]

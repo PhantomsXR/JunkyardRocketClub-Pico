@@ -1,0 +1,491 @@
+#height-hud { position:absolute; left:0; top:0; right:0; bottom:0; overflow:visible; color:rgb(241,230,205); font-size:20px; }
+#modal-safe-area { position:absolute; left:0; top:0; right:0; bottom:0; justify-content:center; align-items:center; }
+Label { white-space:normal; -unity-text-align:middle-left; }
+Button { margin:0; padding:8px 14px; height:48px; min-height:48px; border-width:1px; border-color:rgba(241,230,205,.25); border-radius:6px; background-color:rgb(34,51,62); color:rgb(241,230,205); font-size:18px; -unity-font-style:bold; }
+Button:hover { background-color:rgb(49,72,82); border-color:rgb(245,196,83); }
+Button:active { background-color:rgb(61,88,92); }
+Button:focus { border-width:2px; border-color:rgb(245,196,83); }
+Button:disabled { opacity:.42; }
+Button.selected { background-color:rgb(241,230,205); color:rgb(34,51,62); border-color:rgb(241,230,205); }
+ScrollView { flex-shrink:1; }
+.row { flex-direction:row; align-items:center; }
+.row > Button { flex-grow:1; margin-right:8px; }
+.paper { background-color:rgb(241,230,205); color:rgb(34,51,62); border-radius:6px; padding:24px; }
+.paper Button { background-color:rgba(255,255,255,.08); border-color:rgba(34,51,62,.35); color:rgb(34,51,62); }
+.paper Button:hover { background-color:rgb(221,208,176); }
+.paper Button.selected, .paper .ink-button { background-color:rgb(34,51,62); color:rgb(241,230,205); }
+.ink-button { height:52px; min-height:52px; background-color:rgb(34,51,62); color:rgb(241,230,205); }
+.primary { height:64px; min-height:64px; background-color:rgb(233,92,54); color:rgb(255,247,230); border-width:0; border-bottom-width:5px; border-bottom-color:rgb(156,64,44); border-radius:10px; padding:12px 25px; font-size:24px; -unity-font-style:bold; }
+.primary:hover { background-color:rgb(247,112,71); }
+.primary:active { background-color:rgb(204,75,41); border-bottom-width:2px; }
+.eyebrow { font-size:14px; color:rgb(156,173,172); margin-bottom:8px; }
+.paper .eyebrow { color:rgb(111,107,91); }
+.subtle { font-size:15px; color:rgb(188,205,199); }
+#scene-shade { position:absolute; left:0; right:0; top:0; bottom:0; }
+.hud-top { position:absolute; top:28px; left:32px; right:32px; height:98px; flex-direction:row; align-items:flex-start; }
+.brand { flex-direction:row; align-items:flex-start; width:370px; }
+.club-mark { width:54px; height:54px; min-width:54px; border-radius:27px; border-width:3px; border-color:rgb(34,51,62); background-color:rgb(241,230,205); color:rgb(34,51,62); -unity-text-align:middle-center; font-size:17px; -unity-font-style:bold; margin-right:18px; }
+.overline { font-size:14px; color:rgb(228,224,203); }
+.work-name { font-size:28px; -unity-font-style:bold; margin-top:5px; }
+#autosave { font-size:14px; margin-top:7px; }
+.hud-spacer { flex-grow:1; }
+.wallet { height:52px; min-width:108px; background-color:rgba(26,44,53,.95); border-width:1px; border-color:rgba(241,230,205,.25); border-radius:8px; -unity-text-align:middle-center; font-size:22px; -unity-font-style:bold; margin-left:14px; }
+.hud-button { height:52px; margin-left:12px; min-width:80px; }
+.back-button { background-color:rgba(20,42,51,.85); min-width:125px; margin-right:12px; }
+.goal-note { position:absolute; top:0; left:40%; width:300px; min-height:115px; background-color:rgb(241,230,205); color:rgb(34,51,62); padding:14px 22px; }
+.goal-note .eyebrow { color:rgb(116,110,92); -unity-text-align:middle-center; font-size:14px; }
+.goal-title { font-size:30px; -unity-font-style:bold; -unity-text-align:middle-center; }
+.goal-data { font-size:15px; -unity-text-align:middle-center; margin-top:8px; }
+.materials { position:absolute; left:32px; top:138px; bottom:128px; width:290px; flex-direction:row; border-radius:9px; border-width:1px; border-color:rgba(215,229,216,.22); background-color:rgba(25,45,54,.96); overflow:hidden; }
+.category-scroll { width:69px; min-width:69px; background-color:rgb(18,36,45); }
+.categories { padding:10px 7px; }
+.category-button { width:54px; height:58px; min-height:58px; margin-bottom:9px; padding:2px; border-width:0; background-color:transparent; font-size:16px; }
+.material-content { flex-grow:1; flex-shrink:1; min-width:0; padding:18px 12px; }
+.material-heading { flex-direction:row; justify-content:space-between; align-items:center; margin-bottom:13px; }
+#category-title { font-size:23px; -unity-font-style:bold; }
+#catalog-count { font-size:13px; }
+#part-browser { flex-grow:1; }
+.material-grid { flex-direction:row; flex-wrap:wrap; }
+.part-tile { width:47%; height:140px; min-height:140px; padding:5px 4px; margin-right:5px; margin-bottom:9px; background-color:rgba(241,230,205,.04); border-color:rgba(160,189,189,.28); justify-content:flex-start; align-items:center; }
+.part-tile.selected { background-color:rgba(245,196,83,.10); border-color:rgb(245,196,83); border-width:2px; color:rgb(241,230,205); }
+.part-tile.locked .part-thumb { opacity:.45; }
+.part-thumb { width:76px; height:76px; min-height:76px; }
+.tile-copy { align-items:center; }
+.tile-name { font-size:15px; -unity-font-style:bold; -unity-text-align:middle-center; }
+.tile-state { font-size:12px; color:rgb(185,203,196); margin-top:5px; -unity-text-align:middle-center; }
+.material-footnote { font-size:13px; color:rgb(174,194,185); padding-top:12px; border-top-width:1px; border-top-color:rgba(207,219,204,.2); margin-top:12px; }
+.context { position:absolute; right:36px; top:31%; width:275px; max-height:56%; padding:21px; }
+.context-heading { flex-direction:row; align-items:center; justify-content:space-between; min-height:25px; }
+.context-heading .eyebrow { font-size:13px; margin-bottom:0; flex-grow:1; }
+.close-button { position:absolute; right:-12px; top:-12px; width:48px; min-width:48px; height:48px; min-height:48px; background-color:transparent; border-width:0; font-size:26px; padding:0; }
+#context-scroll { flex-grow:1; flex-shrink:1; }
+.part-name { font-size:26px; -unity-font-style:bold; margin-top:10px; margin-bottom:10px; }
+.context-copy { font-size:17px;  color:rgb(84,99,91); margin-bottom:12px; }
+.part-data { font-size:17px; border-top-width:1px; border-top-color:rgba(34,51,62,.2); padding-top:12px; margin-bottom:8px; }
+.field-caption { font-size:14px; color:rgb(97,106,94); margin-top:10px; margin-bottom:9px; }
+.quantity-row { margin-bottom:12px; }
+#quantities Button { padding:5px 4px; font-size:16px; }
+.attachment-label { font-size:15px; color:rgb(105,89,56); margin-top:7px; margin-bottom:12px; }
+.small-tip { font-size:13px; color:rgb(105,108,92); margin-top:12px; }
+#edit-controls .row { margin-bottom:9px; }
+#edit-controls Button { font-size:16px; margin-bottom:8px; }
+.destructive { color:rgb(155,64,44); }
+#timing-controls { padding-top:10px; margin-top:7px; border-top-width:1px; border-top-color:rgba(34,51,62,.2); }
+#timing-controls Slider { min-height:66px; margin-bottom:12px; font-size:15px; }
+#timing-controls .unity-base-field__label { min-width:0; width:100%; }
+#timing-controls .unity-base-slider__input { flex-grow:1; }
+#stage-separate { min-height:44px; font-size:16px; margin-bottom:8px; }
+#socket-layer { position:absolute; left:0; right:0; top:0; bottom:0; }
+.socket { position:absolute; width:54px; height:54px; min-height:54px; border-radius:27px; border-width:2px; border-color:rgb(245,196,83); color:rgb(245,196,83); background-color:rgba(22,43,53,.94); font-size:32px; padding:0; overflow:visible; }
+.socket.chosen { background-color:rgb(72,78,53); }
+.socket-label { position:absolute; top:58px; left:-60px; width:174px; padding:4px 7px; font-size:14px; border-radius:4px; background-color:rgba(19,43,52,.95); color:rgb(245,228,184); -unity-text-align:middle-center; }
+.placement-prompt { position:absolute; left:33%; top:25%; max-width:36%; padding:12px 18px; border-width:1px; border-color:rgba(245,196,83,.55); border-radius:6px; background-color:rgba(23,46,55,.95); font-size:18px; -unity-text-align:middle-center; }
+.tools { position:absolute; left:32px; bottom:36px; flex-direction:row; padding:6px; border-width:1px; border-color:rgba(241,230,205,.25); border-radius:7px; background-color:rgba(20,42,51,.95); }
+.tools Button { height:43px; min-height:43px; min-width:58px; background-color:transparent; border-width:0; font-size:16px; padding:2px 10px; }
+.assembly-summary { position:absolute; left:34%; right:25%; bottom:42px; align-items:center; }
+#mass-summary { font-size:17px; -unity-font-style:bold; -unity-text-align:middle-center; }
+.assembly-summary .subtle { font-size:14px; margin-top:9px; -unity-text-align:middle-center; }
+.object-name { position:absolute; left:64%; top:19%; padding:10px 18px; background-color:rgb(241,230,205); color:rgb(34,51,62); font-size:19px; -unity-font-style:bold; }
+#empty-bench { position:absolute; left:34%; right:12%; top:42%; align-items:center; }
+.empty-title { font-size:28px; -unity-font-style:bold; margin-bottom:18px; }
+.launch-corner { position:absolute; bottom:34px; right:38px; align-items:flex-end; }
+.launch-hint { font-size:15px; max-width:330px; -unity-text-align:middle-right; margin-bottom:12px; color:rgb(229,233,217); }
+.launch-corner .primary { min-width:215px; }
+.power-panel { position:absolute; right:42px; top:136px; bottom:132px; width:395px; }
+.power-heading { font-size:26px; -unity-font-style:bold; }
+.power-subheading { font-size:15px; color:rgb(105,111,93); margin-top:9px; margin-bottom:15px; }
+.power-tabs { display:none; flex-direction:row; margin-bottom:8px; }
+.power-tabs Button { flex-grow:1; margin-right:8px; }
+#power-scroll { flex-grow:1; }
+.readout-row { flex-direction:row; align-items:center; justify-content:space-between; margin-top:14px; margin-bottom:6px; }
+.readout-row .number { font-size:31px; -unity-font-style:bold; }
+#water-slider, #pressure-slider { height:48px; min-height:48px; margin:0 8px 0 0; }
+.unity-base-slider__tracker { height:5px; background-color:rgb(194,191,169); border-radius:3px; }
+.unity-base-slider__dragger { width:22px; height:22px; margin-top:-8px; background-color:rgb(233,92,54); border-width:0; border-radius:11px; }
+.unity-base-slider__dragger-border { border-width:0; }
+.water-presets { margin-top:4px; margin-bottom:12px; }
+.water-presets Button { font-size:16px; }
+.pressure-scale { height:9px; min-height:9px; flex-direction:row; position:relative; margin-top:9px; margin-bottom:13px; border-radius:4px; }
+.safe-band { width:77%; background-color:rgb(88,135,122); }.edge-band { width:17%; background-color:rgb(225,181,69); }.danger-band { flex-grow:1; background-color:rgb(186,75,49); }
+#pressure-marker { position:absolute; top:-4px; width:4px; height:17px; background-color:rgb(34,51,62); border-width:1px; border-color:rgb(241,230,205); }
+.risk-box { font-size:17px; padding:12px; background-color:rgba(88,135,122,.12); border-color:rgba(88,135,122,.5); border-width:1px; border-radius:5px; margin-bottom:14px; }
+.risk-box.edge { color:rgb(126,87,24); border-color:rgb(175,128,39); background-color:rgba(220,179,64,.12); }
+.risk-box.danger { color:rgb(159,57,35); border-color:rgb(184,74,50); background-color:rgba(184,74,50,.1); }
+.pump-actions { margin-top:6px; }
+.text-link { min-height:40px; height:auto; padding:8px 0; background-color:transparent; border-width:0; font-size:16px; color:rgb(95,107,96); -unity-text-align:middle-left; }
+.checks { position:absolute; left:42px; bottom:144px; width:304px; height:auto; min-height:100px; padding:18px 22px; -unity-text-align:middle-left; background-color:rgba(26,48,56,.96); }
+.check-title { font-size:18px; -unity-font-style:bold; margin-bottom:12px; }
+#check-summary { font-size:16px; color:rgb(211,226,210); }
+.countdown-panel { position:absolute; left:28%; right:28%; top:19%; align-items:center; }
+#countdown { font-size:180px; -unity-font-style:bold; color:rgb(241,230,205); -unity-text-outline-width:2px; -unity-text-outline-color:rgb(34,51,62); }
+.countdown-panel > Label { -unity-text-align:middle-center; }
+#countdown-cancel { margin-top:22px; min-width:160px; }
+.flight-panel { position:absolute; top:36px; left:38px; min-width:266px; padding:24px 30px; background-color:rgba(25,45,54,.96); border-width:1px; border-color:rgba(255,255,255,.25); border-radius:9px; }
+.live-height { font-size:74px; -unity-font-style:bold; }
+#flight-state { font-size:20px; color:rgb(245,216,120); margin-top:8px; }
+.flight-record { font-size:17px; color:rgb(214,223,215); margin-top:20px; padding-top:16px; border-top-width:1px; border-top-color:rgba(230,234,210,.2); }
+.record-beat { position:absolute; left:41%; top:12%; background-color:rgb(245,196,83); color:rgb(34,51,62); padding:13px 24px; font-size:23px; -unity-font-style:bold; }
+.height-ruler { position:absolute; right:55px; top:23%; bottom:24%; width:110px; justify-content:space-between; border-right-width:2px; border-right-color:rgba(241,230,205,.7); }
+.height-ruler Label { border-top-width:1px; border-top-color:rgba(241,230,205,.65); padding-top:6px; padding-right:12px; -unity-text-align:middle-right; color:rgb(241,230,205); -unity-text-outline-width:1px; -unity-text-outline-color:rgb(34,51,62); font-size:17px; }
+.flight-lock { position:absolute; left:34%; right:29%; bottom:35px; padding:13px; -unity-text-align:middle-center; border-radius:6px; background-color:rgba(33,60,69,.75); font-size:17px; }
+.spectator-controls { position:absolute; bottom:34px; right:34px; flex-direction:row; padding:6px; border-radius:7px; background-color:rgb(25,45,54); }
+.spectator-controls Button { border-width:0; }
+.result-panel { position:absolute; left:6%; right:6%; top:9%; bottom:10%; flex-direction:row; border-radius:11px; overflow:hidden; }
+.result-hero { width:42%; padding:48px 42px; background-color:rgb(34,51,62); }
+.result-hero .eyebrow { font-size:16px; }
+.result-message { font-size:30px; -unity-font-style:bold; margin-top:13px; margin-bottom:22px; }
+.result-height { font-size:100px; -unity-font-style:bold; }
+.record-stamp { align-self:flex-start; color:rgb(245,196,83); border-width:2px; border-color:rgb(245,196,83); padding:8px 13px; font-size:21px; margin-top:20px; margin-bottom:27px; }
+.result-goal { font-size:21px; }
+.result-next { font-size:17px; color:rgb(200,211,206); margin-top:21px; }
+.result-detail { flex-grow:1; flex-shrink:1; padding:40px; background-color:rgb(241,230,205); color:rgb(34,51,62); }
+.result-points { font-size:31px; -unity-font-style:bold; }
+.reward-detail { font-size:16px; color:rgb(98,111,100); padding:18px 0; margin-bottom:12px; border-bottom-width:1px; border-bottom-color:rgba(34,51,62,.2); }
+.chart-box { height:184px; min-height:184px; margin:10px 0 17px; }
+#result-plot { flex-grow:1; }.flight-plot { flex-grow:1; }
+.plot-caption { font-size:14px; color:rgb(103,117,107); margin-top:3px; }
+.result-observation { font-size:21px; -unity-font-style:bold; margin-bottom:14px; }
+.result-advice { font-size:19px; color:rgb(72,86,78); }
+.result-spacer { flex-grow:1; min-height:14px; }
+.result-actions Button { flex-grow:0; margin-right:12px; }
+.result-actions .primary { min-height:58px; height:58px; font-size:21px; }
+.result-actions #retry-same { background-color:transparent; color:rgb(34,51,62); border-color:rgba(34,51,62,.5); min-height:58px; height:58px; }
+.result-links { margin-top:10px; }.result-links Button { color:rgb(86,103,91); font-size:16px; flex-grow:0; margin-right:19px; }
+.toast { position:absolute; left:35%; bottom:120px; max-width:48%; padding:11px 19px; border-radius:7px; background-color:rgb(241,230,205); color:rgb(34,51,62); flex-direction:row; align-items:center; }
+.toast Label { font-size:17px; flex-shrink:1; }.toast Button { color:rgb(156,64,44); border-width:0; background-color:transparent; margin-left:16px; min-height:38px; height:38px; }
+.modal-layer { position:absolute; left:0; top:0; right:0; bottom:0; background-color:rgba(8,29,43,.88); justify-content:center; align-items:center; }
+.modal-dialog { width:560px; max-width:88%; max-height:82%; padding:30px; }
+.modal-title { font-size:28px; -unity-font-style:bold; margin-bottom:18px; }
+#modal-body { flex-shrink:1; }
+.modal-copy { font-size:19px; color:rgb(80,98,88); margin-bottom:16px; white-space:normal; }
+.modal-subheading { font-size:21px; -unity-font-style:bold; margin-top:12px; margin-bottom:13px; }
+.error-copy { font-size:19px; color:rgb(158,56,36); margin-bottom:15px; }
+.modal-actions { justify-content:flex-end; margin-top:18px; }.modal-actions Button { flex-grow:0; min-width:120px; margin-left:8px; margin-right:0; }
+.modal-actions .primary { height:53px; min-height:53px; font-size:20px; }
+.secondary-button { margin-bottom:10px; min-height:48px; font-size:18px; }
+.settings-field { min-height:52px; font-size:18px; margin-bottom:13px; }
+.settings-field .unity-base-field__label { min-width:190px; }
+.unity-base-text-field__input { padding:12px; background-color:rgb(255,250,232); color:rgb(34,51,62); border-width:1px; border-color:rgba(34,51,62,.4); border-radius:5px; }
+TextField { min-height:48px; font-size:20px; margin-bottom:14px; }
+#camera-fade { position:absolute; left:0; top:0; right:0; bottom:0; background-color:black; opacity:0; }
+.tutorial-panel { position:absolute; left:350px; bottom:137px; width:420px; padding:15px; flex-direction:row; align-items:center; background-color:rgb(241,230,205); color:rgb(34,51,62); border-radius:6px; }
+.tutorial-panel Label { flex-grow:1; flex-shrink:1; font-size:17px; margin-right:12px; }.tutorial-panel Button { width:90px; min-width:90px; font-size:16px; }
+/* The archive is a page; only its list scrolls. */
+.archive-page { position:absolute; left:48px; right:48px; top:120px; bottom:48px; background-color:rgb(241,230,205); color:rgb(34,51,62); flex-direction:row; border-radius:9px; overflow:hidden; }
+.archive-sidebar { width:200px; min-width:200px; padding:26px 20px; background-color:rgb(226,214,187); }
+.archive-sidebar Label { font-size:22px; -unity-font-style:bold; margin-bottom:25px; }
+.archive-sidebar Button { background-color:transparent; color:rgb(34,51,62); border-width:0; -unity-text-align:middle-left; font-size:18px; margin-bottom:11px; }
+.archive-sidebar Button.selected { background-color:rgb(34,51,62); color:rgb(241,230,205); }
+.archive-main { flex-grow:1; flex-shrink:1; padding:26px; }
+.archive-heading { flex-direction:row; align-items:center; margin-bottom:22px; }
+.archive-heading Label { font-size:27px; -unity-font-style:bold; flex-grow:1; }
+.archive-heading Button { background-color:transparent; color:rgb(34,51,62); border-color:rgba(34,51,62,.35); margin-left:10px; }
+.archive-scroll { flex-grow:1; }.blueprint-grid { flex-direction:row; flex-wrap:wrap; }
+.blueprint-card { border-width:1px; border-color:rgba(34,51,62,.3); border-radius:6px; margin-right:16px; margin-bottom:20px; background-color:rgba(255,255,255,.12); }
+.blueprint-card.selected { border-width:2px; border-color:rgb(233,92,54); }
+.blueprint-thumb { height:172px; min-height:172px; background-color:rgb(40,71,76); align-items:center; justify-content:center; }
+.blueprint-thumb Image { width:100%; height:100%; }.favorite-button { position:absolute; right:3px; top:3px; width:48px; height:48px; min-height:48px; background-color:transparent; border-width:0; color:rgb(245,196,83); font-size:25px; }
+.blueprint-copy { padding:17px; }.blueprint-name { font-size:23px; -unity-font-style:bold; margin-bottom:10px; }.blueprint-height { font-size:31px; margin-bottom:8px; }
+.blueprint-meta { font-size:16px; color:rgb(99,112,100); margin-bottom:15px; }.blueprint-actions { flex-direction:row; }.blueprint-actions Button { flex-grow:1; padding:5px; font-size:17px; margin-right:7px; }.blueprint-actions .more { flex-grow:0; min-width:48px; width:48px; margin-right:0; }
+.log-row { flex-direction:row; padding:20px 0; border-bottom-width:1px; border-bottom-color:rgba(34,51,62,.2); align-items:center; }
+.log-height { min-width:140px; font-size:34px; }.log-copy { flex-grow:1; flex-shrink:1; margin:0 20px; }.log-copy Label { font-size:17px; margin-bottom:8px; }.log-title { -unity-font-style:bold; font-size:21px; }
+.archive-status { font-size:16px; color:rgb(103,113,99); margin-top:13px; }
+.empty-archive { font-size:23px; color:rgb(94,111,99); padding:45px 20px; }
+#blueprint-code { height:125px; }.comparison-columns { flex-direction:row; }.comparison-columns > VisualElement { width:48%; margin-right:4%; }
+.comparison-columns Label { margin-bottom:13px; font-size:18px; }
+/* Handheld controls use a different composition and a logical 390-point height. */
+.touch { font-size:16px; }.touch Button { min-height:48px; height:48px; font-size:15px; padding:5px 10px; }
+.touch .hud-top { left:24px; right:24px; top:12px; height:52px; align-items:center; }
+.touch .brand { width:240px; flex-shrink:1; align-items:center; }.touch .club-mark { width:32px; min-width:32px; height:32px; border-radius:16px; font-size:11px; margin-right:10px; border-width:2px; }
+.touch .overline,.touch #autosave { display:none; }.touch .work-name { font-size:18px; margin:0; }
+.touch .goal-note { position:relative; left:auto; top:auto; width:auto; min-height:0; padding:8px 12px; background-color:rgba(25,45,54,.95); color:rgb(241,230,205); border-radius:5px; margin-left:auto; }
+.touch .goal-note .eyebrow,.touch .goal-data { display:none; }.touch .goal-title { font-size:16px; }
+.touch .hud-spacer { flex-grow:0; }.touch .wallet { height:44px; min-width:74px; font-size:16px; margin-left:9px; }.touch .hud-button { margin-left:8px; min-width:48px; font-size:14px; }
+.touch .back-button { min-width:82px; margin-right:7px; padding:3px; }
+.touch .materials { left:24px; right:178px; top:auto; bottom:20px; width:auto; height:124px; flex-direction:column; }
+.touch .category-scroll { width:auto; min-width:0; height:48px; min-height:48px; }
+.touch .category-scroll .unity-scroll-view__content-container { flex-direction:row; }
+.touch .categories { flex-direction:row; padding:0 5px; }
+.touch .category-button { width:64px; min-width:64px; height:48px; min-height:48px; margin-right:6px; margin-bottom:0; font-size:13px; }
+.touch .material-content { padding:6px 8px; }.touch .material-heading,.touch .material-footnote { display:none; }
+.touch #part-browser .unity-scroll-view__content-container { flex-direction:row; }.touch .material-grid { flex-wrap:nowrap; flex-direction:row; }
+.touch .part-tile { flex-direction:row; width:125px; min-width:125px; height:60px; min-height:60px; margin-right:7px; margin-bottom:0; padding:4px 7px; align-items:center; }
+.touch .part-thumb { width:42px; height:45px; min-height:45px; }.touch .tile-copy { flex-shrink:1; margin-left:5px; align-items:flex-start; }.touch .tile-name { font-size:13px; -unity-text-align:middle-left; }.touch .tile-state { display:none; }
+.touch .context { top:78px; bottom:20px; right:24px; max-height:none; width:220px; padding:15px; }
+.touch .context-heading { min-height:20px; }.touch .context-heading .eyebrow { font-size:12px; }.touch .part-name { font-size:20px; margin-top:8px; margin-bottom:8px; }
+.touch .context-copy { font-size:14px; margin-bottom:9px; }.touch .part-data { font-size:14px; padding-top:9px; margin-bottom:7px; }
+.touch .field-caption { font-size:13px; margin:5px 0; }.touch .quantity-row { margin-bottom:8px; }.touch #quantities Button { min-width:38px; padding:3px 2px; margin-right:4px; font-size:14px; }
+.touch .attachment-label { font-size:13px; margin:5px 0 8px; }.touch .small-tip { display:none; }.touch #install { height:48px; min-height:48px; font-size:15px; }
+.touch .close-button { width:48px; min-width:48px; height:48px; min-height:48px; padding:0; font-size:25px; }
+.touch #edit-controls Button { font-size:14px; margin-bottom:7px; }
+.touch #timing-controls Slider { min-height:65px; font-size:13px; }
+.touch.placing .materials { height:51px; right:264px; }.touch.placing .category-scroll { display:none; }.touch.placing .part-tile { display:none; }.touch.placing .part-tile.selected { display:flex; height:48px; min-height:48px; border-width:0; width:180px; }
+.touch.placing .material-content { padding:0 7px; }
+.touch .socket { width:48px; min-height:48px; height:48px; border-radius:24px; font-size:30px; }.touch .socket-label { top:50px; left:-60px; width:168px; font-size:13px; }
+.touch .placement-prompt { left:21%; right:29%; top:auto; bottom:83px; max-width:none; padding:9px 10px; font-size:14px; }
+.touch .tools { left:24px; bottom:155px; flex-direction:column; padding:2px; }.touch .tools Button { height:48px; min-height:48px; width:48px; min-width:48px; font-size:13px; padding:0; }.touch #clear { display:none; }
+.touch .assembly-summary { left:auto; right:27px; bottom:100px; max-width:150px; align-items:flex-end; }.touch #mass-summary { font-size:14px; -unity-text-align:middle-right; }.touch .assembly-summary .subtle { font-size:13px; margin-top:5px; -unity-text-align:middle-right; }
+.touch .object-name { left:42%; top:70px; font-size:14px; padding:6px 11px; }
+.touch #empty-bench { left:20%; right:20%; top:32%; }.touch .empty-title { font-size:20px; margin-bottom:12px; }
+.touch .launch-corner { right:24px; bottom:20px; }.touch .launch-corner .primary { min-width:130px; font-size:17px; height:54px; min-height:54px; padding:9px 16px; border-bottom-width:4px; border-radius:8px; }
+.touch .launch-hint { font-size:12px; max-width:155px; margin-bottom:9px; }.touch.preparing .launch-hint { display:none; }
+.touch .power-panel { right:24px; top:78px; bottom:94px; width:300px; padding:12px; }
+.touch .power-heading,.touch .power-subheading { display:none; }.touch .power-tabs { display:flex; margin-bottom:5px; }.touch .power-tabs Button { font-size:14px; padding:2px; }
+.touch .readout-row { margin-top:3px; margin-bottom:0; font-size:16px; }.touch .readout-row .number { font-size:24px; }
+.touch #water-slider,.touch #pressure-slider { height:42px; min-height:42px; }
+.touch .water-presets { margin:0 0 4px; }.touch .water-presets Button { font-size:13px; min-height:44px; height:44px; }
+.touch #water-state { font-size:13px; margin:3px 0 0; }.touch .pressure-scale { margin:6px 0; height:8px; min-height:8px; }
+.touch .risk-box { font-size:14px; padding:7px 8px; margin:4px 0; min-height:32px; }.touch .pump-actions,.touch #preflight-details { display:none; }
+.touch .checks { left:24px; bottom:20px; min-height:64px; padding:10px 15px; width:290px; }.touch .check-title { font-size:14px; margin-bottom:7px; }.touch #check-summary { font-size:13px; }
+.touch .countdown-panel { top:18%; }.touch #countdown { font-size:112px; }.touch .countdown-panel > Label { font-size:16px; }.touch #countdown-cancel { min-width:132px; margin-top:10px; }
+.touch .flight-panel { top:22px; left:24px; min-width:177px; padding:16px 20px; }.touch .flight-panel .eyebrow { font-size:12px; }
+.touch .live-height { font-size:48px; }.touch #flight-state { font-size:14px; margin-top:5px; }.touch .flight-record { font-size:13px; margin-top:13px; padding-top:10px; }
+.touch .record-beat { left:41%; top:12%; padding:10px 15px; font-size:16px; }.touch .height-ruler { right:27px; width:80px; top:25%; bottom:24%; }.touch .height-ruler Label { font-size:14px; }
+.touch .flight-lock { left:29%; right:27%; bottom:20px; font-size:13px; padding:10px; }.touch .spectator-controls { right:24px; bottom:20px; padding:4px; }.touch .spectator-controls Button { font-size:13px; }
+.touch .result-panel { left:24px; right:24px; top:24px; bottom:20px; border-radius:7px; }.touch .result-hero { width:37%; padding:23px 24px; }
+.touch .result-hero .eyebrow { font-size:12px; }.touch .result-message { font-size:23px; margin-top:9px; margin-bottom:14px; }.touch .result-height { font-size:59px; }
+.touch .record-stamp { font-size:15px; padding:7px 9px; margin-top:12px; margin-bottom:18px; }.touch .result-goal { font-size:15px; }.touch .result-next { font-size:13px; margin-top:15px; }
+.touch .result-detail { padding:20px 24px 16px; }.touch .result-points { font-size:23px; }.touch .reward-detail { display:none; }
+.touch .chart-box { height:90px; min-height:90px; margin:8px 0 10px; }.touch .plot-caption { font-size:12px; margin-top:3px; }
+.touch .result-observation { font-size:16px; margin-bottom:10px; }.touch .result-advice { font-size:14px; }.touch .result-spacer { min-height:8px; }
+.touch .result-actions .primary { min-height:48px; height:48px; font-size:16px; padding:8px 13px; }.touch .result-actions #retry-same { min-height:48px; height:48px; font-size:14px; padding:8px 12px; }
+.touch .result-links { margin-top:6px; }.touch .result-links Button { min-height:32px; height:32px; font-size:13px; margin-right:12px; padding:2px 0; }.touch #result-library { display:none; }
+.touch .toast { left:22%; bottom:82px; max-width:70%; padding:8px 13px; }.touch .toast Label { font-size:14px; }.touch .toast Button { min-height:40px; height:40px; font-size:14px; padding:4px; margin-left:12px; }
+.touch .modal-dialog { width:440px; max-width:86%; max-height:90%; padding:22px; }.touch .modal-title { font-size:23px; margin-bottom:14px; }.touch .modal-copy { font-size:16px; margin-bottom:13px; }
+.touch .modal-subheading { font-size:18px; }.touch .modal-actions { margin-top:12px; }.touch .modal-actions .primary { font-size:16px; min-height:48px; height:48px; padding:7px 14px; }.touch .modal-actions Button { min-width:85px; font-size:16px; }
+.touch .settings-field { min-height:48px; font-size:16px; margin-bottom:9px; }.touch .settings-field .unity-base-field__label { min-width:160px; }.touch TextField { min-height:48px; font-size:18px; }
+.touch .tutorial-panel { left:85px; top:80px; bottom:auto; width:270px; padding:10px; }.touch .tutorial-panel Label { font-size:14px; }.touch .tutorial-panel Button { width:66px; min-width:66px; padding:3px; font-size:13px; }
+.touch .archive-page { top:74px; left:24px; right:24px; bottom:16px; border-radius:7px; }.touch .archive-sidebar { width:125px; min-width:125px; padding:15px 11px; }.touch .archive-sidebar Label { font-size:17px; margin-bottom:18px; }.touch .archive-sidebar Button { font-size:14px; margin-bottom:7px; padding:5px 9px; }
+.touch .archive-main { padding:15px; }.touch .archive-heading { margin-bottom:10px; }.touch .archive-heading Label { font-size:20px; }.touch .archive-heading Button { font-size:13px; padding:4px 9px; margin-left:7px; }
+.touch .blueprint-card { margin-right:11px; margin-bottom:13px; }.touch .blueprint-thumb { height:75px; min-height:75px; }.touch .blueprint-copy { padding:8px; }.touch .blueprint-name { font-size:16px; margin-bottom:5px; }.touch .blueprint-height { font-size:26px; margin-bottom:6px; }.touch .blueprint-meta { font-size:13px; margin-bottom:8px; }
+.touch .blueprint-actions Button { min-height:44px; height:44px; font-size:13px; padding:3px; margin-right:5px; }.touch .blueprint-actions .more { width:44px; min-width:44px; margin-right:0; }.touch .favorite-button { min-height:44px; height:44px; width:44px; font-size:21px; }
+.touch .archive-status { font-size:13px; margin-top:7px; }.touch .log-row { padding:12px 0; }.touch .log-height { min-width:96px; font-size:27px; }.touch .log-copy { margin:0 12px; }.touch .log-copy Label { font-size:13px; margin-bottom:5px; }.touch .log-title { font-size:16px; }.touch .log-row Button { font-size:13px; }
+.touch .empty-archive { font-size:18px; padding:25px; }
+/* Narrow / enlarged interfaces reflow; short layouts keep primary controls fixed. */
+.compact .brand { width:285px; }.compact .goal-note { left:35%; }.compact .object-name { display:none; }
+.touch.compact .brand { width:165px; }.touch.compact .hud-button { font-size:13px; padding:4px 8px; }.touch.compact .wallet { min-width:65px; margin-left:6px; }.touch.compact .goal-title { font-size:14px; }
+.touch.compact .context { width:212px; right:16px; }.touch.compact .materials { left:16px; right:166px; }.touch.compact.placing .materials { right:240px; }
+.touch.compact .archive-sidebar { width:110px; min-width:110px; padding:12px 8px; }.touch.compact .archive-main { padding:12px; }.touch.compact .archive-heading Label { font-size:18px; }
+.short .context { top:140px; bottom:120px; max-height:none; }.touch.short .context { top:72px; bottom:14px; }.touch.short .power-panel { top:70px; bottom:80px; }
+.touch.short .materials { height:118px; }.touch.short .result-message { font-size:20px; margin-bottom:7px; }.touch.short .result-height { font-size:46px; }.touch.short .result-hero { padding:17px; }.touch.short .result-next { font-size:12px; margin-top:9px; }.touch.short .result-detail { padding:15px 20px; }.touch.short .chart-box { height:65px; min-height:65px; }.touch.short .result-observation { font-size:14px; }.touch.short .result-advice { font-size:13px; }
+/* A left-handed layout mirrors controls, never the rocket or text. */
+.touch.left-handed .materials { right:24px; left:178px; }.touch.left-handed .context { left:24px; right:auto; }.touch.left-handed.placing .materials { left:264px; right:24px; }.touch.left-handed .tools { left:auto; right:24px; }.touch.left-handed .launch-corner { left:24px; right:auto; align-items:flex-start; }.touch.left-handed .assembly-summary { left:27px; right:auto; align-items:flex-start; }.touch.left-handed .power-panel { left:24px; right:auto; }.touch.left-handed .checks { left:auto; right:24px; }.touch.left-handed .toast { left:10%; }
+.high-contrast .materials,.high-contrast .tools,.high-contrast .flight-panel { background-color:rgb(14,31,40); border-color:rgb(241,230,205); }.high-contrast .subtle,.high-contrast .tile-state { color:rgb(239,235,212); }.high-contrast .paper,.high-contrast .result-detail,.high-contrast .archive-page { background-color:rgb(255,247,222); color:rgb(20,37,47); }
+
+/* Explicit line boxes keep the Chinese SDF face readable without growing cards. */
+Label { margin:0; padding:0; }
+.overline { height:22px; white-space:nowrap; }
+.work-name { height:38px; white-space:nowrap; }
+#autosave { height:24px; white-space:nowrap; }
+.goal-note { height:132px; padding:14px 18px; }
+.goal-note .eyebrow { height:22px; margin-bottom:4px; white-space:nowrap; }
+.goal-title { height:42px; white-space:nowrap; }
+.goal-data { height:24px; margin-top:4px; white-space:nowrap; }
+.material-content { padding:16px 10px; }
+#part-browser .unity-scroller--vertical { width:6px; }
+#part-browser .unity-scroller--vertical .unity-scroller__low-button, #part-browser .unity-scroller--vertical .unity-scroller__high-button { display:none; }
+.part-tile { width:47%; height:140px; min-height:140px; padding:5px 2px; }
+.tile-copy { width:100%; }
+.tile-name { height:24px; white-space:nowrap; font-size:13px; }
+.tile-state { height:21px; white-space:nowrap; font-size:11px; margin-top:2px; }
+.touch .tile-copy { width:auto; }
+.touch .tile-name { height:auto; white-space:normal; font-size:13px; }
+.touch .work-name { height:26px; }
+.touch .overline { height:16px; }
+.touch .goal-note { height:44px; }
+.touch .goal-title { height:24px; }
+
+#scene-shade { background-color:rgba(4,18,23,.28); }
+.touch.compact .goal-note { left:auto; }
+.touch.placing .context { bottom:20px; }
+.touch.compact.placing .materials { height:51px; }
+
+#result-reading { flex-grow:1; min-height:0; }
+.result-height { white-space:nowrap; }
+.touch .result-hero { padding:18px; }
+.touch .result-hero .eyebrow { height:16px; }
+.touch .result-message { font-size:20px; height:52px; min-height:52px; margin:8px 0 6px; }
+.touch .result-height { font-size:46px; height:72px; min-height:72px; }
+.touch .record-stamp { font-size:13px; height:32px; min-height:32px; padding:3px 6px; margin:8px 0 10px; }
+.touch .result-goal { font-size:14px; min-height:30px; }
+.touch .result-next { font-size:12px; margin-top:8px; }
+.touch.narrow .goal-note { display:none; }
+.touch.narrow .brand { width:125px; }
+.touch.narrow .result-panel { left:12px; right:12px; top:12px; bottom:12px; }
+.touch.narrow .result-hero { padding:12px; }
+.touch.narrow .result-message { font-size:16px; height:48px; min-height:48px; }
+.touch.narrow .result-height { font-size:32px; height:54px; min-height:54px; }
+.touch.narrow .result-detail { padding:12px; }
+.touch.narrow .result-actions { flex-direction:column; align-items:stretch; }
+.touch.narrow .result-actions Button { margin-right:0; margin-top:6px; }
+.touch.narrow .result-links { flex-wrap:wrap; }
+.touch.narrow .result-links Button { margin-right:6px; font-size:12px; }
+
+.touch .toast { bottom:155px; }
+.unity-scroller--vertical { width:7px; margin-left:8px; }
+.unity-scroller--vertical .unity-scroller__low-button,.unity-scroller--vertical .unity-scroller__high-button { display:none; }
+.unity-scroller--vertical .unity-base-slider__dragger { background-color:rgb(116,145,134); border-width:0; border-radius:4px; min-width:5px; }
+.unity-scroller--vertical .unity-base-slider__tracker { background-color:rgba(31,62,64,.08); }
+
+.touch.short .tools { flex-direction:row; top:74px; bottom:auto; }
+.touch.narrow.preparing .checks { display:none; }
+.touch.narrow.preparing .tools { top:auto; bottom:15px; left:24px; right:auto; }
+.touch.narrow.left-handed.preparing .tools { left:auto; right:24px; }
+
+#archive-nav { flex-grow:1; min-height:0; margin-bottom:8px; }
+.touch .archive-sidebar { padding:12px 8px; }
+.touch .archive-sidebar > Label { display:none; }
+.touch .archive-sidebar Button { margin-bottom:4px; }
+
+.brand > VisualElement { flex-shrink:1; min-width:0; }
+.work-name { overflow:hidden; text-overflow:ellipsis; }
+.touch.narrow .club-mark { display:none; }
+.touch.short .toast { left:40%; max-width:54%; top:72px; bottom:auto; padding:5px 8px; }
+
+.result-actions,.result-links { flex-shrink:0; }
+.result-spacer { display:none; }
+#result-reading { flex-basis:0; }
+.result-hero { flex-shrink:0; }
+
+Button { transition-property:background-color,border-color; transition-duration:120ms; transition-timing-function:ease-out; }
+.reduced-motion Button { transition-duration:0ms; }
+#liquid-kind { min-height:48px; margin-bottom:14px; flex-shrink:0; }
+.liquid-caption { font-size:15px; color:rgb(84,99,91); margin-bottom:8px; }
+.liquid-choice { min-width:0; flex-basis:0; font-size:16px; padding:6px 8px; }
+.touch .liquid-choice { font-size:14px; padding:4px 6px; }
+
+/* Approved A-board alignment: native icons, paper silhouette and identical reference anchors. */
+#scene-shade { background-color:transparent; }
+.club-icon { width:22px; height:22px; flex-shrink:0; }
+.category-art .club-icon { position:absolute; top:5px; left:16px; }
+.category-art { padding-top:25px; padding-bottom:1px; font-size:13px; }
+.icon-button .club-icon { position:absolute; left:12px; top:12px; }
+.tools .icon-button { min-width:78px; padding-left:38px; padding-right:10px; margin-right:6px; }
+.tools #camera-reset { margin-right:0; }
+#clear { display:none; }
+.materials { top:132px; border-radius:12px; }
+.part-tile { height:134px; min-height:134px; border-radius:8px; }
+.work-name { font-size:26px; height:34px; }
+.overline { font-size:13px; height:20px; }
+#autosave { font-size:14px; height:23px; }
+#category-title { font-size:22px; }
+.goal-note,.compact .goal-note { left:50%; translate:-50% 0; width:280px; height:132px; rotate:-2deg; background-color:transparent; padding:15px 22px; }
+.goal-title { font-size:30px; height:42px; }
+.goal-data { font-size:15px; }
+.object-name { left:61%; top:176px; rotate:2deg; padding:10px 20px; font-size:18px; height:48px; min-width:160px; max-width:300px; white-space:nowrap; text-overflow:ellipsis; overflow:visible; }
+.paper-tape { position:absolute; top:-7px; left:40%; width:44px; height:13px; background-color:rgba(160,153,96,.65); rotate:-3deg; }
+.wallet { min-width:108px; padding-left:40px; padding-right:13px; font-size:22px; }
+.wallet .club-icon { position:absolute; left:15px; top:14px; color:rgb(245,196,83); }
+#collection-open { min-width:130px; font-size:18px; padding-left:45px; padding-right:15px; }
+#collection-open .club-icon { left:15px; top:14px; }
+#settings-open { width:48px; min-width:48px; height:48px; padding:0; }
+#settings-open .club-icon { left:12px; top:12px; width:23px; height:23px; }
+.result-panel { left:100px; right:100px; top:82px; bottom:95px; }
+.result-hero { width:43%; padding:55px 46px; }
+.result-detail { padding:40px 46px; }
+.touch .category-art { padding-top:0; padding-left:27px; padding-right:7px; width:72px; min-width:72px; margin-right:3px; font-size:14px; }
+.touch .category-art .club-icon { width:15px; height:15px; left:8px; top:16px; }
+.touch .tools { bottom:148px; }
+.touch .tools .icon-button { width:48px; min-width:48px; height:48px; padding:0; margin:0; color:transparent; }
+.touch .tools .icon-button .club-icon { left:13px; top:13px; color:rgb(241,230,205); }
+.touch .goal-note,.touch.compact .goal-note { left:auto; width:auto; translate:0 0; rotate:0; background-color:rgba(25,45,54,.95); padding:8px 12px; }
+.touch .paper-art { display:none; }
+.touch .work-name { font-size:18px; height:26px; }
+.touch .wallet { min-width:74px; height:44px; padding-left:29px; padding-right:11px; font-size:16px; }
+.touch .wallet .club-icon { left:10px; top:13px; width:17px; height:17px; }
+.touch #collection-open { min-width:98px; font-size:14px; padding-left:33px; padding-right:10px; }
+.touch #collection-open .club-icon { left:10px; top:15px; width:18px; height:18px; }
+.touch #settings-open { width:48px; min-width:48px; height:48px; }
+.touch .object-name { top:65px; left:42%; padding:6px 12px; font-size:14px; height:36px; min-width:112px; max-width:200px; }
+.placement-prompt { left:50%; translate:-50% 0; max-width:none; width:390px; top:24%; }
+.touch .placement-prompt { left:21%; right:29%; translate:0 0; width:auto; top:auto; }
+.touch .paper-tape { width:30px; height:9px; top:-5px; }
+.touch .result-panel { left:24px; right:24px; top:24px; bottom:20px; }
+.touch .result-hero { width:37%; padding:23px 24px; }
+.touch .result-hero .eyebrow { height:18px; font-size:13px; }
+.touch .result-message { font-size:22px; height:32px; min-height:32px; margin:8px 0 10px; }
+.touch .result-height { font-size:64px; height:86px; min-height:86px; }
+.touch .record-stamp { font-size:14px; height:32px; min-height:32px; margin:12px 0 14px; }
+.touch .result-goal { font-size:14px; min-height:28px; }
+.touch .result-next { font-size:13px; min-height:44px; margin-top:12px; }
+.touch .result-detail { padding:20px 24px 18px; }
+.touch.compact .result-hero { padding:18px; }
+.touch.compact .result-message { font-size:20px; height:30px; min-height:30px; margin:8px 0; }
+.touch.compact .result-height { font-size:54px; height:74px; min-height:74px; }
+.touch.compact .record-stamp { margin:10px 0; height:30px; min-height:30px; }
+.touch.compact .result-goal { min-height:26px; }
+.touch.compact .result-next { min-height:40px; margin-top:10px; }
+.touch.narrow .result-hero { padding:12px; }
+.touch.narrow .result-message { font-size:16px; height:48px; min-height:48px; }
+.touch.narrow .result-height { font-size:38px; height:56px; min-height:56px; }
+.touch.narrow .result-next { font-size:12px; min-height:36px; }
+
+/* Assembly state is visible in the same palette used to install each material. */
+.part-tile.installed { border-color:rgb(108,157,128); }
+.part-tile.installed .tile-state { color:rgb(178,219,164); -unity-font-style:bold; }
+.installed-locations { margin:8px 0; }
+.installed-caption { font-size:14px; color:rgb(86,103,91); margin-bottom:7px; }
+.installed-choice { min-height:42px; height:auto; font-size:15px; margin-bottom:5px; white-space:normal; -unity-text-align:middle-left; }
+.add-another { margin-bottom:8px; font-size:15px; }
+.touch .tile-state { display:flex; font-size:12px; height:17px; margin-top:2px; }
+.touch .tile-name { height:19px; }
+.touch .tile-copy { min-width:0; }
+.touch .part-tile { width:140px; min-width:140px; }
+.touch .installed-caption { font-size:12px; margin-bottom:5px; }
+.touch .installed-choice { font-size:13px; margin-bottom:5px; }
+/* The 440-point reference reduces visual bulk; 50-unit targets still occupy about 44 phone points. */
+.touch .category-scroll { height:52px; min-height:52px; }
+.touch .materials { height:128px; }
+.touch .category-button,.touch .hud-button,.touch .tools Button,.touch .tools .icon-button,.touch .close-button,.touch #install,.touch #edit-controls Button,.touch .installed-choice,.touch .add-another { min-height:50px; height:50px; }
+.touch #settings-open,.touch .tools .icon-button,.touch .close-button { width:50px; min-width:50px; }
+.touch .context { padding:12px; }
+.touch .context-copy { margin-bottom:7px; }
+.touch .part-name { font-size:18px; margin-top:5px; margin-bottom:6px; }
+.touch .installed-locations { margin:5px 0; }
+.touch.placing .materials,.touch.compact.placing .materials { height:53px; }
+.touch.placing .part-tile.selected { height:50px; min-height:50px; }
+
+.touch.editing .materials { right:264px; }
+#remove-core,#remove-module { margin-top:8px; flex-shrink:0; }
+.touch #remove-core,.touch #remove-module { height:50px; min-height:50px; font-size:14px; }
+/* Slider thumb styles must not inflate the vertical scroll bar outside its panel. */
+.unity-scroller--vertical .unity-base-slider__dragger { width:5px; min-width:5px; margin-top:0; border-radius:3px; }
+.unity-scroller--vertical .unity-base-slider__tracker { width:3px; height:auto; top:0; bottom:0; }
+
+/* Phone-only HUD: one header, one material row, and context only when requested. */
+.touch .brand { width:auto; min-width:90px; flex-grow:1; flex-shrink:1; }
+.touch #autosave { display:flex; font-size:12px; height:16px; margin-top:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.touch .work-name { font-size:16px; height:23px; }
+.touch #top-bar #workshop-tools { position:relative; left:auto; right:auto; top:auto; bottom:auto; flex-direction:row; padding:0; margin-left:8px; flex-shrink:0; background-color:transparent; border-width:0; }
+.touch #top-bar #workshop-tools Button { margin-right:4px; }
+.touch .hud-spacer { display:none; }
+.touch.narrow .brand { width:auto; min-width:65px; }
+.touch.narrow .wallet { display:none; }
+.touch.narrow #collection-open { width:50px; min-width:50px; padding:0; color:transparent; }
+.touch.narrow #collection-open .club-icon { color:rgb(241,230,205); left:16px; }
+.touch #selection-panel { left:16px; right:164px; top:auto; bottom:16px; height:76px; width:auto; flex-direction:row; padding:7px; }
+.touch.left-handed #selection-panel { left:164px; right:16px; }
+.touch.editing #selection-panel,.touch.placing #selection-panel { right:260px; left:16px; }
+.touch.left-handed.editing #selection-panel,.touch.left-handed.placing #selection-panel { left:260px; right:16px; }
+.touch #selection-panel .material-content { min-width:0; padding:0; flex-grow:1; }
+.touch #selection-panel #part-browser { height:60px; min-height:60px; }
+.touch #selection-panel .part-tile,.touch.placing #selection-panel .part-tile.selected { height:60px; min-height:60px; }
+.touch .mobile-category-menu { width:74px; min-width:74px; height:60px; min-height:60px; margin-right:7px; padding:2px; font-size:13px; white-space:normal; background-color:rgb(27,50,58); }
+.touch #category-popover { position:absolute; left:16px; bottom:102px; max-width:95%; padding:10px; border-radius:8px; border-width:1px; border-color:rgba(241,230,205,.4); background-color:rgb(23,44,53); }
+.touch.left-handed #category-popover { left:auto; right:16px; }
+.touch #category-popover #category-scroll { display:flex; width:100%; min-width:0; height:104px; min-height:104px; background-color:transparent; }
+.touch #category-popover .unity-scroll-view__content-container { flex-direction:column; }
+.touch #category-popover #categories { width:320px; flex-direction:row; flex-wrap:wrap; padding:0; }
+.touch #category-popover .category-button { width:76px; min-width:76px; height:50px; min-height:50px; margin-right:3px; margin-bottom:2px; }
+.touch #category-popover .category-button.selected .club-icon { color:rgb(34,51,62); }
+.touch .launch-corner { bottom:16px; right:16px; }
+.touch.left-handed .launch-corner { left:16px; right:auto; }
+.touch .launch-hint { max-width:145px; font-size:12px; margin-bottom:5px; }
+.touch .mobile-inline-feedback .small-tip { display:flex; white-space:normal; font-size:13px; color:rgb(155,58,34); margin-top:6px; }
+/* Only a message with its own explicit undo action may float on a phone. */
+.touch .toast,.touch.short .toast { left:auto; right:16px; top:76px; bottom:auto; max-width:300px; min-height:50px; padding:4px 10px; border-radius:6px; background-color:rgb(26,47,55); color:rgb(241,230,205); }
+.touch.left-handed .toast,.touch.left-handed.short .toast { left:16px; right:auto; }
+.touch .toast Label { font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; color:rgb(241,230,205); }
+.touch .toast Button { min-height:50px; height:50px; min-width:54px; margin-left:6px; padding:2px 5px; font-size:14px; color:rgb(245,196,83); }
+.touch .mobile-category-menu.selected { background-color:rgb(241,230,205); color:rgb(34,51,62); border-color:rgb(241,230,205); }
+.touch #mobile-menu-dismiss { position:absolute; left:0; right:0; top:0; bottom:0; background-color:transparent; }

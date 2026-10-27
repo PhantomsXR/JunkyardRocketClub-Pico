@@ -49,6 +49,7 @@ namespace JunkyardRocketClub
         }
         public bool ReplaceAssemblyPart(WorkshopPart part,RocketPartDefinition definition)
         {
+            if(heightWorkshop&&!heightWorkshop.CanAssemble)return false;
             if(!CanEdit||EditingAssemblyPose||!part||!part.attached||part.IsHeld||!definition||part.definition.kind!=definition.kind)return false;
             if(part.definition==definition)return true;
             if(!progress.Owns(definition)&&!IsLoan(definition)&&!progress.Buy(definition))return false;

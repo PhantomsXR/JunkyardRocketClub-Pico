@@ -1,0 +1,62 @@
+{
+  "PC": {
+    "career": {
+      "passed": true,
+      "checks": 278,
+      "width": 1600,
+      "height": 900,
+      "peaks": [
+        29.877309799194336,
+        29.877309799194336
+      ],
+      "error": "",
+      "errors": []
+    },
+    "input": {
+      "passed": true,
+      "checks": 121,
+      "error": "",
+      "errors": []
+    }
+  },
+  "Mobile": {
+    "career": {
+      "passed": true,
+      "checks": 289,
+      "width": 1334,
+      "height": 750,
+      "peaks": [
+        29.877309799194336,
+        29.877309799194336
+      ],
+      "error": "",
+      "errors": []
+    },
+    "input": {
+      "passed": true,
+      "checks": 119,
+      "error": "",
+      "errors": []
+    }
+  },
+  "MobileWide": {
+    "career": {
+      "passed": true,
+      "checks": 289,
+      "width": 2532,
+      "height": 1170,
+      "peaks": [
+        29.877309799194336,
+        29.877309799194336
+      ],
+      "error": "",
+      "errors": []
+    },
+    "input": {
+      "passed": true,
+      "checks": 119,
+      "error": "",
+      "errors": []
+    }
+  }
+}

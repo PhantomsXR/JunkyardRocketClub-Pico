@@ -132,13 +132,17 @@ namespace JunkyardRocketClub
 
         public static GameObject PartVisual(RocketPartDefinition def, Transform parent)
         {
+            if(def.kind==PartKind.Bottle)return WorkshopPolishedArt.Bottle(def,parent);
+            if(def.kind==PartKind.Nozzle)return WorkshopPolishedArt.Nozzle(def,parent);
+            if(def.kind==PartKind.Connector||def.kind==PartKind.Utility)return HeightModuleArt.Create(def,parent);
             if(def.visualPrefab)
             {
                 var instance=Object.Instantiate(def.visualPrefab,parent,false);
                 instance.name="Visual "+def.title;
+                if(def.id.Length>0&&char.IsLetter(def.id[0]))instance.transform.localScale=Vector3.Scale(instance.transform.localScale,def.visualScale);
                 var owner=parent.GetComponent<WorkshopPart>();
                 if(def.kind==PartKind.Bottle&&owner)
-                    instance.AddComponent<WorkshopBottleLiquid>().Setup(owner,def.height,def.model=="BottleLarge"?.062f:.052f);
+                    instance.AddComponent<WorkshopBottleLiquid>().Setup(owner,def.height/Mathf.Max(.01f,instance.transform.localScale.y),def.model=="BottleLarge"?.062f:.052f);
                 return instance;
             }
             if(def.kind==PartKind.Bottle||def.kind==PartKind.Nose||def.kind==PartKind.Fin||def.kind==PartKind.Nozzle)

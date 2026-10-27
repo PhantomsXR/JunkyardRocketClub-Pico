@@ -20,8 +20,8 @@ namespace JunkyardRocketClub
         int shownPage=-1;PartKind shownCategory;float timer,inspectUntil;
         public int DisplayCount=>cards.Count;
         public int ItemsPerPage=>category==PartKind.Bottle?6:4;
-        public void Setup(WorkshopSession owner){session=owner;catalog=WorkshopAssets.Parts();Array.Sort(catalog,(a,b)=>string.CompareOrdinal(a.id,b.id));foreach(var sample in UnityEngine.Object.FindObjectsByType<WorkshopStockSample>(FindObjectsSortMode.None)){var item=sample.gameObject.AddComponent<WorkshopDisplayItem>();item.Setup(this,sample.definition);}}
-        public static string CategoryName(PartKind kind)=>kind==PartKind.Bottle?"瓶体":kind==PartKind.Nose?"头锥":kind==PartKind.Fin?"尾翼":kind==PartKind.Nozzle?"喷嘴":kind==PartKind.Weight?"配重":"加固";
+        public void Setup(WorkshopSession owner){session=owner;catalog=owner.heightWorkshop?gameObject.AddComponent<HeightPartCatalog>().Load(WorkshopAssets.Parts()):WorkshopAssets.Parts();Array.Sort(catalog,(a,b)=>string.CompareOrdinal(a.id,b.id));foreach(var sample in UnityEngine.Object.FindObjectsByType<WorkshopStockSample>(FindObjectsSortMode.None)){var item=sample.gameObject.AddComponent<WorkshopDisplayItem>();item.Setup(this,sample.definition);}}
+        public static string CategoryName(PartKind kind)=>kind==PartKind.Bottle?"瓶体":kind==PartKind.Nose?"头锥":kind==PartKind.Fin?"尾翼":kind==PartKind.Nozzle?"喷嘴":kind==PartKind.Weight?"配重":kind==PartKind.Connector?"连接":kind==PartKind.Utility?"功能":"加固";
         public static string PartData(RocketPartDefinition p)
         {
             string mass="质量 "+(p.mass*1000).ToString("F0")+" g";
@@ -39,6 +39,7 @@ namespace JunkyardRocketClub
         public void CycleCategory(XRNode? hand=null){ChooseCategory((PartKind)(((int)category+1)%6),hand);}
         public void Inspect(RocketPartDefinition part,Transform source=null,bool explicitRequest=false)
         {
+            if(session.heightWorkshop)return;
             var actual=source?source.GetComponent<WorkshopPart>():null;
             if(actual&&(actual.attached||actual.workbenchLoose)&&session.inspection&&session.bottle)
             {if(explicitRequest)session.inspection.Activate(actual);return;}
@@ -51,6 +52,7 @@ namespace JunkyardRocketClub
         }
         public void InspectLiquid(RocketLiquidDefinition liquid,Transform source,bool explicitRequest=false)
         {
+            if(session.heightWorkshop)return;
             if(session.parts.Exists(p=>p.IsHeld))return;
             if(session.inspection&&session.inspection.IsOpen)
             {if(!explicitRequest)return;session.inspection.Close(true);}
@@ -61,6 +63,7 @@ namespace JunkyardRocketClub
         public void Take(XRNode? hand=null){TakeDefinition(catalog[selected],hand);}
         public WorkshopPart TakeDefinition(RocketPartDefinition p,XRNode? hand=null)
         {
+            if(session.heightWorkshop){session.heightWorkshop.UI.Select(p);session.Notify("已在左侧选中材料 · 确认安装或解锁");return null;}
             if(WorkshopLooseLayout.UsesPointer(session))return InstallDefinition(p);
             if(!session.CanEdit){session.Notify("火箭返回工作台后可拿取零件。");return null;}
             selected=Array.IndexOf(catalog,p);var save=session.progress;
@@ -113,7 +116,8 @@ namespace JunkyardRocketClub
                 }
                 shownPage=page;shownCategory=category;
             }
-            foreach(var card in cards)card.Refresh();inspector?.Refresh();
+            foreach(var card in cards){if(session.heightWorkshop)card.gameObject.SetActive(false);else card.Refresh();}inspector?.Refresh();
+            if(session.heightWorkshop&&display)display.gameObject.SetActive(false);
             if(categoryButton){categoryButton.label.text=CategoryName(category)+" ›";categoryButton.SetAvailable(session.CanEdit);}
             if(pageButton){pageButton.gameObject.SetActive(Array.FindAll(catalog,p=>p.kind==category).Length>ItemsPerPage);pageButton.SetAvailable(session.CanEdit);}
             if(display)display.text=CategoryName(category)+"  ·  "+(page+1)+" / "+Mathf.Max(1,Mathf.CeilToInt((float)Array.FindAll(catalog,p=>p.kind==category).Length/ItemsPerPage))+"  /  取料架";
