@@ -31,20 +31,19 @@ namespace JunkyardRocketClub
         public void SelectFromPalette(RocketPartDefinition definition)
         {
             if(!owner.CanAssemble||!definition)return;
-            var locations=InstalledLocations(definition);
-            if(choosingReplacement||locations.Count==0){Select(definition);return;}
-            FocusInstalled(definition,locations[0].key);
+            if(!choosingReplacement)nodeKey=null;
+            Select(definition);
         }
         void FocusInstalled(RocketPartDefinition definition,string key)
         {
             ClearMobileWarning();
-            choosingReplacement=false;selected=definition;category=definition.kind;nodeKey=key=="core"?null:key;mode=SelectionMode.Edit;targetChosen=false;
+            choosingReplacement=false;selectionDetails=false;selected=definition;category=definition.kind;nodeKey=key=="core"?null:key;mode=SelectionMode.Edit;targetChosen=false;
             ClearGhost();BuildMaterials();RefreshTiming();Refresh();
         }
         void RefreshInstalledLocations()
         {
-            var locations=InstalledLocations(selected);var host=root.Q("installed-locations");Show("installed-locations",locations.Count>0);
-            string signature=selected.id+"|"+mode+"|"+nodeKey+"|"+string.Join(";",locations.Select(l=>l.key+l.label));
+            var locations=InstalledLocations(selected);var host=root.Q("installed-locations");Show("installed-locations",selectionDetails&&mode==SelectionMode.Edit&&locations.Count>0);
+            string signature=selected.id+"|"+mode+"|"+nodeKey+"|"+string.Join(";",locations.Select(l=>l.key+l.label))+"|"+S.reinforced+"|"+string.Join(",",S.parts.Where(p=>p.attached).Select(p=>p.definition.id));
             if(signature==installedSignature)return;installedSignature=signature;Clear(host);
             if(locations.Count==0)return;Label(host,"已装位置 · 点击编辑或拆下","installed-caption");
             foreach(var location in locations)
@@ -52,13 +51,22 @@ namespace JunkyardRocketClub
                 string key=location.key;var definition=selected;var b=ActionButton(host,location.label,()=>FocusInstalled(definition,key),"installed-"+key,"installed-choice");
                 b.EnableInClassList("selected",mode==SelectionMode.Edit&&(nodeKey??"core")==key);
             }
+            if(selected.kind==PartKind.Bottle&&nodeKey==null)
+            {
+                Label(host,"主瓶上的部件","installed-caption");
+                foreach(var group in S.parts.Where(p=>p.attached&&!owner.Build.OwnsPart(p)&&p.definition.kind!=PartKind.Bottle).GroupBy(p=>p.definition.kind))
+                {var d=group.First().definition;ActionButton(host,d.title+" · 编辑",()=>FocusInstalled(d,"core"),"core-edit-"+d.kind,"installed-choice");}
+                if(S.reinforced&&S.tape){var d=S.tape;ActionButton(host,d.title+" · 编辑",()=>FocusInstalled(d,"core"),"core-edit-Tape","installed-choice");}
+            }
         }
+        public void SelectReinforcement(){if(owner.CanAssemble&&S.reinforced&&S.tape)FocusInstalled(S.tape,"core");}
         public void Select(RocketPartDefinition definition)
         {
             if(!definition||!owner.CanAssemble)return;
             ClearMobileWarning();
             CloseMobileCategories();
-            bool keep=nodeKey!=null&&(mode!=SelectionMode.None||choosingReplacement)&&selected&&selected.kind==definition.kind;
+            bool keep=nodeKey!=null&&choosingReplacement&&selected&&selected.kind==definition.kind;
+            selectionDetails=false;
             choosingReplacement=false;if(!keep)nodeKey=null;bool changed=category!=definition.kind;selected=definition;category=definition.kind;mode=SelectionMode.Place;targetKey="root";targetChosen=false;
             if(changed||tiles.Count==0)BuildMaterials();BuildSockets();Refresh();
         }
@@ -67,16 +75,18 @@ namespace JunkyardRocketClub
             if(!part||!part.attached||!owner.CanAssemble||ModalOpen||CollectionOpen)return;
             ClearMobileWarning();
             CloseMobileCategories();
-            category=part.definition.kind;selected=part.definition;nodeKey=owner.Build.PartId(part);mode=SelectionMode.Edit;targetChosen=false;
+            selectionDetails=false;category=part.definition.kind;selected=part.definition;nodeKey=owner.Build.PartId(part);mode=SelectionMode.Edit;targetChosen=false;
             if(category==PartKind.Fin&&nodeKey==null)count=S.parts.Count(p=>p.attached&&!owner.Build.OwnsPart(p)&&p.definition.kind==PartKind.Fin);
             BuildMaterials();BuildSockets();RefreshTiming();ClearGhost();Refresh();
         }
         public void ChooseCategory(PartKind kind)
-        {ClearMobileWarning();CloseMobileCategories();choosingReplacement=false;category=kind;selected=S.shop.catalog.FirstOrDefault(d=>d.kind==kind);mode=SelectionMode.None;nodeKey=null;targetChosen=false;BuildMaterials();ClearGhost();Refresh();}
+        {ClearMobileWarning();CloseMobileCategories();selectionDetails=false;choosingReplacement=false;category=kind;selected=S.shop.catalog.FirstOrDefault(d=>d.kind==kind);mode=SelectionMode.None;nodeKey=null;targetChosen=false;BuildMaterials();ClearGhost();Refresh();}
         public void CancelSelection()=>CancelSelection(true);
-        void CancelSelection(bool refresh){ClearMobileWarning();choosingReplacement=false;mode=SelectionMode.None;nodeKey=null;targetChosen=false;socketSignature="";ClearGhost();if(refresh)Refresh();}
+        void CancelSelection(bool refresh){ClearMobileWarning();selectionDetails=false;choosingReplacement=false;mode=SelectionMode.None;nodeKey=null;targetChosen=false;socketSignature="";ClearGhost();if(refresh)Refresh();}
         void BuildMaterials()
         {
+            if(builtCategory==category&&tiles.Count>0){RefreshMaterials();return;}
+            RememberMaterialOffset();builtCategory=category;EndBrowserGesture();
             var host=root.Q("part-pages");Clear(host);tiles.Clear();
             foreach(var d in S.shop.catalog.Where(d=>d.kind==category))
             {
@@ -86,6 +96,7 @@ namespace JunkyardRocketClub
                 Label(text,ShortName(d),"tile-name");Label(text,"","tile-state","status-"+d.id);tiles.Add(d.id,b);SetupMaterialDrag(b,d);
             }
             RefreshMaterials();
+            RestoreMaterialOffset(category);
             RevealCategory();
         }
         void RevealCategory()=>root.schedule.Execute(()=>{var button=root.Q<Button>("category-"+category);if(button!=null)root.Q<ScrollView>("category-scroll").ScrollTo(button);});
@@ -110,14 +121,20 @@ namespace JunkyardRocketClub
         {
             if(!selected||mode==SelectionMode.None)return;
             bool place=mode==SelectionMode.Place,own=S.progress.Owns(selected),locked=S.progress.data.goals<selected.unlockGoal;
-            RefreshInstalledLocations();Show("add-another",!place&&selected.kind!=PartKind.Bottle);
+            RefreshInstalledLocations();Show("add-another",!place&&selectionDetails&&selected.kind!=PartKind.Bottle);
+            hud.EnableInClassList("details-open",selectionDetails&&!place);
+            Show("part-tradeoff",selectionDetails||!Touch&&place);Show("edit-controls",!place&&selectionDetails);
+            Show("selection-adjust",!place);Button("selection-adjust",selectionDetails?"收起调整":"调整",true);
+            Show("replace-part",!place);Show("part-actions",!place);Button("replace-part","更换",true);
             Text("context-mode",place?(own?"准备安装":locked?"高度解锁":"永久材料设计权"):"编辑已装部件");Text("part-name",selected.title);
             Text("part-tradeoff",selected.description);Text("part-data",(selected.ability==ModuleAbility.Spring?"留在发射架上":"单件质量 "+(selected.mass*1000).ToString("F0")+" g")+(!Touch?" · 成本 "+selected.buildCost:""));
             Show("quantity-row",place&&nodeKey==null&&(category==PartKind.Fin||category==PartKind.Weight&&targetKey=="root"));
             foreach(var b in root.Q("quantities").Children().OfType<Button>()){int n=(int)b.userData;b.EnableInClassList("selected",n==count);b.text=n+(category==PartKind.Weight?" 件":" 片");}
-            Show("edit-controls",!place);Show("install",place);Show("attachment-label",place);Show("socket-list",place&&own&&sockets.Count>1);
+            Show("install",place&&!own);Show("attachment-label",place);Show("socket-list",place&&own);
             if(place)
             {
+                // The removal actions are fixed footers, outside edit-controls.
+                Show("remove-core",false);Show("remove-module",false);
                 string signature=selected.id+"|"+nodeKey+"|"+(S.bottle?S.bottle.definition.id:"")+"|"+string.Join(";",owner.Build.Nodes.Select(n=>n.instanceId+":"+n.definitionId))+"|"+S.parts.Count(p=>p.attached&&!owner.Build.OwnsPart(p)&&p.definition.kind==PartKind.Nose);
                 if(signature!=socketSignature)BuildSockets();
                 string attachment=own?(sockets.Count==0?"当前没有兼容的空接口":targetChosen?sockets.FirstOrDefault(s=>s.key==targetKey)?.label:"先点作品上的高亮接口"):locked?"达到 "+UnlockHeight(selected).ToString("F0")+" m 后可购买":"购买设计权，之后安装免费";
@@ -135,8 +152,8 @@ namespace JunkyardRocketClub
                 Show("move-up",move);Show("move-down",move);Show("rotate-left",move&&!graph);Show("rotate-right",move&&!graph);Show("module-left",graph);Show("module-right",graph);
                 Show("nozzle-mode",selected.id=="P04");Button("nozzle-mode","喷嘴工况 · "+new[]{"长喷射","均衡","高爆发"}[S.nozzleMode],true);
                 Show("remove-core",!graph&&category!=PartKind.Bottle);Show("remove-module",graph);
-                if(graph)Button("remove-module",category==PartKind.Fin?"拆下本瓶尾翼组":"拆下部件 · 归还 "+owner.Build.RemovalNodes(nodeKey).Count()+" 件",true);
-                else Button("remove-core",category==PartKind.Fin?"拆下主瓶尾翼组":"拆下已装部件",true);
+                if(graph)Button("remove-module","拆下",true);
+                else Button("remove-core","拆下",true);
                 Show("timing-controls",graph&&selected.ability==ModuleAbility.Separation);Text("context-hint","修改会自动保存。可撤销上一项操作。");
             }
         }
@@ -160,7 +177,8 @@ namespace JunkyardRocketClub
                 string target=targetKey;var definition=selected;
                 string parent=target=="root"?"root":target.Contains("/")?target.Substring(0,target.LastIndexOf('/')):"root";
                 nodeKey=target.StartsWith("replace:")?target.Substring(8):target=="root"&&category!=PartKind.Connector&&category!=PartKind.Utility?null:owner.Build.Nodes.LastOrDefault(n=>n.parentId==parent&&n.definitionId==definition.id)?.instanceId;
-                mode=SelectionMode.Edit;targetChosen=false;ClearGhost();RevealCategory();Toast("已安装 "+definition.title+(category==PartKind.Fin?" · 对称尾翼组":"")+" · 可在此更换或拆下");
+                // Finish the operation without leaving a permanent inspector over the workbench.
+                mode=SelectionMode.None;selectionDetails=false;targetChosen=false;ClearGhost();RevealCategory();Toast("已安装 "+definition.title+(category==PartKind.Fin?" · 对称尾翼组":""));
             }
             else Toast(S.Notice??"安装失败，当前作品保持。",important:true);
         }
@@ -192,7 +210,7 @@ namespace JunkyardRocketClub
             }
             var current=owner.Build.Nodes.FirstOrDefault(n=>n.instanceId==nodeKey);
             if(current!=null&&owner.Build.Definition(current).kind==selected.kind)
-            {var copy=owner.Build.Capture();copy.First(n=>n.instanceId==nodeKey).definitionId=selected.id;if(HeightBuildGraph.Validate(copy,S.bottle.definition,S.shop.catalog,out _))result.Insert(0,new SocketChoice{key="replace:"+nodeKey,label="替换 "+FriendlyNode(current)});}
+            {var copy=owner.Build.Capture();copy.First(n=>n.instanceId==nodeKey).definitionId=selected.id;result.Clear();if(HeightBuildGraph.Validate(copy,S.bottle.definition,S.shop.catalog,out _))result.Add(new SocketChoice{key="replace:"+nodeKey,label="更换 "+FriendlyNode(current)});}
             return result;
         }
         void BuildSockets()
@@ -210,7 +228,7 @@ namespace JunkyardRocketClub
         }
         public bool SetAttachmentTarget(string key)
         {if(mode!=SelectionMode.Place)return false;BuildSockets();if(!sockets.Any(s=>s.key==key))return false;targetKey=key;targetChosen=true;UpdateGhost();Refresh();return true;}
-        void SocketList(){var body=OpenModal("选择一个兼容接口。");foreach(var choice in sockets){string key=choice.key;ActionButton(body,choice.label,()=>{CloseModal();ChooseSocket(key);},null,"secondary-button");}ModalAction("返回",CloseModal,"modal-close");}
+        void SocketList(){var body=OpenModal("选择安装位置");foreach(var choice in sockets){string key=choice.key;ActionButton(body,choice.label,()=>{CloseModal();ChooseSocket(key);},"target-"+sockets.IndexOf(choice),"secondary-button");}ModalAction("返回",CloseModal,"modal-close");}
         void ChooseSocket(string key)
         {if(ModalOpen||!owner.CanAssemble)return;targetKey=key;targetChosen=true;UpdateGhost();Install();Refresh();}
         string FriendlyNode(BuildNode node)
@@ -220,7 +238,12 @@ namespace JunkyardRocketClub
         }
         string TargetLabel(string key)
         {
-            if(key=="root")return category==PartKind.Bottle?"主瓶 · 更换瓶身":category==PartKind.Nozzle?"主瓶喷口":category==PartKind.Fin?"主瓶尾翼环":category==PartKind.Nose?"主瓶顶部":category==PartKind.Connector?"主瓶连接位":category==PartKind.Utility?"主瓶辅助位":"主瓶安装位";
+            if(key=="root")
+            {
+                string label=category==PartKind.Bottle?"主瓶 · 更换瓶身":category==PartKind.Nozzle?"主瓶喷口":category==PartKind.Fin?"主瓶尾翼环":category==PartKind.Nose?"主瓶顶部":category==PartKind.Connector?"主瓶连接位":category==PartKind.Utility?"主瓶辅助位":"主瓶安装位";
+                bool replaces=category!=PartKind.Bottle&&(S.parts.Any(p=>p.attached&&!owner.Build.OwnsPart(p)&&p.definition.kind==category)||category==PartKind.Tape&&S.reinforced);
+                return label+(replaces?" · 更换":"");
+            }
             int slash=key.LastIndexOf('/');var parent=owner.Build.Nodes.FirstOrDefault(n=>n.instanceId==key.Substring(0,slash));string socket=key.Substring(slash+1);
             return (parent==null?"主瓶":FriendlyNode(parent))+" · "+(socket=="left"?"左侧":socket=="right"?"右侧":socket=="upper"?"上接口":socket=="top"?"顶部":socket=="bottom"?"喷口":"侧面");
         }
@@ -291,9 +314,11 @@ namespace JunkyardRocketClub
         }
         void SetupMaterialDrag(Button b,RocketPartDefinition definition)
         {
-            b.RegisterCallback<PointerDownEvent>(e=>{if(Touch||e.button!=0||!owner.CanAssemble||!S.progress.Owns(definition))return;dragPointer=e.pointerId;dragStart=e.position;dragPart=definition;draggingMaterial=false;b.CapturePointer(e.pointerId);},TrickleDown.TrickleDown);
-            b.RegisterCallback<PointerMoveEvent>(e=>{if(dragPointer!=e.pointerId||dragPart!=definition)return;if(!draggingMaterial&&Vector2.Distance(dragStart,e.position)>12){draggingMaterial=true;Select(definition);}if(draggingMaterial){var point=new Vector2(e.position.x,e.position.y);var nearest=sockets.OrderBy(s=>Vector2.Distance(s.button.worldBound.center,point)).FirstOrDefault();if(nearest!=null&&Vector2.Distance(nearest.button.worldBound.center,point)<90){targetKey=nearest.key;targetChosen=true;UpdateGhost();}}},TrickleDown.TrickleDown);
+            if(Touch)RegisterBrowserPointerTracking(b);
+            b.RegisterCallback<PointerDownEvent>(e=>{if(Touch||e.button!=0||!owner.CanAssemble||!S.progress.Owns(definition))return;dragPointer=e.pointerId;dragStart=e.position;dragPart=definition;draggingMaterial=false;suppressClickUntil=0;},TrickleDown.TrickleDown);
+            b.RegisterCallback<PointerMoveEvent>(e=>{if(dragPointer!=e.pointerId||dragPart!=definition)return;if(!draggingMaterial&&Vector2.Distance(dragStart,e.position)>12){draggingMaterial=true;nodeKey=null;Select(definition);b.CapturePointer(e.pointerId);}if(draggingMaterial){var point=new Vector2(e.position.x,e.position.y);var nearest=sockets.OrderBy(s=>Vector2.Distance(s.button.worldBound.center,point)).FirstOrDefault();if(nearest!=null&&Vector2.Distance(nearest.button.worldBound.center,point)<90){targetKey=nearest.key;targetChosen=true;UpdateGhost();}}},TrickleDown.TrickleDown);
             b.RegisterCallback<PointerUpEvent>(e=>{if(dragPointer!=e.pointerId)return;bool wasDragging=draggingMaterial;dragPart=null;if(wasDragging&&b.HasPointerCapture(e.pointerId))b.ReleasePointer(e.pointerId);dragPointer=-1;if(wasDragging){suppressClickUntil=Time.unscaledTime+.2f;var nearest=sockets.OrderBy(s=>Vector2.Distance(s.button.worldBound.center,e.position)).FirstOrDefault();if(nearest!=null&&Vector2.Distance(nearest.button.worldBound.center,e.position)<90){targetKey=nearest.key;targetChosen=true;Install();}e.StopImmediatePropagation();}dragPart=null;draggingMaterial=false;},TrickleDown.TrickleDown);
+            b.RegisterCallback<PointerCancelEvent>(e=>{if(dragPointer!=e.pointerId)return;dragPointer=-1;dragPart=null;draggingMaterial=false;suppressClickUntil=Time.unscaledTime+.2f;if(b.HasPointerCapture(e.pointerId))b.ReleasePointer(e.pointerId);CancelSelection();},TrickleDown.TrickleDown);
             b.RegisterCallback<PointerCaptureOutEvent>(_=>{if(dragPart==definition){dragPointer=-1;dragPart=null;draggingMaterial=false;}});
         }
     }

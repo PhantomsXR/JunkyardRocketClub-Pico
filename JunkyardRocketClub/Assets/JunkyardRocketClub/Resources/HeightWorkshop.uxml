@@ -19,9 +19,13 @@
         <ui:Label name="attachment-label" class="attachment-label"/><ui:Button name="socket-list" text="查看兼容接口列表" class="text-link"/>
         <ui:VisualElement name="edit-controls"><ui:Label name="selection-description" class="context-copy"/><ui:VisualElement class="row"><ui:Button name="move-up" text="上移"/><ui:Button name="move-down" text="下移"/></ui:VisualElement><ui:VisualElement class="row"><ui:Button name="rotate-left" text="旋转 −"/><ui:Button name="rotate-right" text="旋转 +"/></ui:VisualElement><ui:VisualElement class="row"><ui:Button name="module-left" text="向左微调"/><ui:Button name="module-right" text="向右微调"/></ui:VisualElement><ui:Button name="nozzle-mode"/>
           <ui:VisualElement name="timing-controls"><ui:Label text="自动事件 · 发射前设定" class="field-caption"/><ui:Slider name="stage-delay" label="启动延时 / s" low-value="0" high-value="3" show-input-field="true"/><ui:Toggle name="stage-separate" label="自动分离"/><ui:Slider name="stage-time" label="分离时刻 / s" low-value="0.2" high-value="8" show-input-field="true"/><ui:Label name="timing-message" class="context-copy"/><ui:Button name="timing-apply" text="应用时序"/></ui:VisualElement>
-          <ui:Button name="replace-part" text="换一种同类材料"/>
+
         </ui:VisualElement>
-      </ui:ScrollView><ui:Button name="remove-core" text="拆下所选部件" class="destructive"/><ui:Button name="remove-module" text="拆下这条分支" class="destructive"/><ui:Button name="install" text="装到高亮接口" class="ink-button"/><ui:Label name="context-hint" class="small-tip"/>
+      </ui:ScrollView><ui:VisualElement name="part-actions" class="row part-actions"><ui:Button name="replace-part" text="更换"/><ui:Button name="remove-core" text="拆下" class="destructive"/><ui:Button name="remove-module" text="拆下" class="destructive"/><ui:Button name="selection-adjust" text="调整"/></ui:VisualElement><ui:Button name="install" text="装到高亮接口" class="ink-button"/><ui:Label name="context-hint" class="small-tip"/>
+    </ui:VisualElement>
+    <ui:VisualElement name="placement-bar" class="placement-bar paper screen-blocker">
+      <ui:VisualElement class="placement-heading"><ui:VisualElement class="placement-title"><ui:Label name="placement-name"/><ui:Label name="placement-caption"/></ui:VisualElement><ui:Button name="placement-cancel" text="×" class="close-button"/></ui:VisualElement>
+      <ui:VisualElement class="row placement-actions"><ui:Button name="placement-count" text="3 片对称"/><ui:Button name="placement-targets" text="选位置"/><ui:Button name="placement-buy" text="解锁"/><ui:Button name="placement-info" text="详情"/></ui:VisualElement>
     </ui:VisualElement>
     <ui:VisualElement name="socket-layer" picking-mode="Ignore"/>
     <ui:Label name="placement-prompt" text="选择亮起的接口，看看它装上去的样子。" class="placement-prompt" picking-mode="Ignore"/>

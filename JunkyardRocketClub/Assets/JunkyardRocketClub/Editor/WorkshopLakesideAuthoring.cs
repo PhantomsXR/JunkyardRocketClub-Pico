@@ -63,6 +63,42 @@ namespace JunkyardRocketClub.Editor
         }
         static void Edit(GameObject prefab,Action<GameObject> operation)
         {var path=AssetDatabase.GetAssetPath(prefab);var root=PrefabUtility.LoadPrefabContents(path);try{operation(root);PrefabUtility.SaveAsPrefabAsset(root,path);}finally{PrefabUtility.UnloadPrefabContents(root);WorkshopEditorTextEvents.PurgeDestroyedTargets();}}
+        [MenuItem("Junkyard Rocket Club/Environment/Repair terminal desk support")]
+        public static void RepairTerminalSupport()
+        {
+            if(EditorApplication.isPlaying)throw new InvalidOperationException("Stop Play before authoring.");
+            var catalog=AssetDatabase.LoadAssetAtPath<WorkshopAssets>(R+"Data/WorkshopAssets.asset");
+            var previous=WorkshopAssets.Active;WorkshopAssets.Active=catalog;
+            try
+            {
+                Edit(catalog.benchPrefab,TerminalSupport);
+                Edit(catalog.dashboardPrefab,root=>{var p=root.transform.position;p.z=.75f;root.transform.position=p;});
+                AssetDatabase.SaveAssets();
+            }
+            finally{WorkshopAssets.Active=previous;}
+        }
+        static void TerminalSupport(GameObject bench)
+        {
+            var old=bench.transform.Find("Terminal desk support");if(old)Object.DestroyImmediate(old.gameObject);
+            var bridge=bench.transform.Find("Pump bridge");
+            if(bridge){var scale=bridge.localScale;scale.z=.62f;bridge.localScale=scale;}
+            var support=new GameObject("Terminal desk support").transform;support.SetParent(bench.transform,false);
+            var oak=AssetDatabase.LoadAssetAtPath<Material>(R+"Art/Materials/Lakeside/OakLight.mat");
+            var dark=AssetDatabase.LoadAssetAtPath<Material>(R+"Art/Materials/Lakeside/OakDark.mat");
+            var steel=AssetDatabase.LoadAssetAtPath<Material>(R+"Art/Materials/Lakeside/Steel.mat");
+            // The terminal feet sit at y=.9986, beyond the original desktop's back edge.
+            // Seat the shelf on the desktop and brace its overhang into a rear timber rail.
+            Box("Terminal shelf",support,new Vector3(1.10f,.9766f,.94f),new Vector3(.76f,.044f,.68f),oak,true);
+            Box("Desktop seating rail",support,new Vector3(.95f,.9473f,.54f),new Vector3(.70f,.0146f,.28f),dark);
+            Box("Rear mounting rail",support,new Vector3(.95f,.79f,.535f),new Vector3(.70f,.28f,.07f),dark);
+            foreach(float x in new[]{.75f,1.20f})
+            {
+                Box("Shelf bracket plate",support,new Vector3(x,.79f,.578f),new Vector3(.065f,.28f,.016f),steel);
+                var a=new Vector3(x,.685f,.586f);var b=new Vector3(x,.9396f,1.18f);
+                var brace=Box("Shelf diagonal brace",support,(a+b)*.5f,new Vector3(.035f,Vector3.Distance(a,b),.035f),steel);
+                brace.transform.localRotation=Quaternion.FromToRotation(Vector3.up,b-a);
+            }
+        }
         static GameObject Box(string name,Transform parent,Vector3 p,Vector3 s,Material mat,bool collision=false)
         {return WorkshopArt.Shape(name,PrimitiveType.Cube,parent,p,s,mat,collision);}
         static TMP_Text Text(Transform parent,string text,Vector3 p,Vector2 s,float font,Color color,Quaternion rotation)
@@ -183,7 +219,7 @@ namespace JunkyardRocketClub.Editor
         }
         static void Terminal(GameObject root)
         {
-            root.transform.position=new Vector3(1.08f,1.608f,.65f);root.transform.rotation=Quaternion.Euler(0,13,0);root.transform.localScale=Vector3.one*1.10f;
+            root.transform.position=new Vector3(1.08f,1.608f,.75f);root.transform.rotation=Quaternion.Euler(0,13,0);root.transform.localScale=Vector3.one*1.10f;
             var terminal=root.GetComponent<WorkshopCRT>();foreach(var key in new[]{terminal.powerKey,terminal.manualKey}){key.transform.localScale=Vector3.one*.36f;key.cap.GetComponent<Renderer>().sharedMaterial=finishes["Ink"];}
             foreach(string name in new[]{"Pedestal neck","Pedestal foot","Anti-slip foot","Carry grip","Handle riser"})
                 foreach(var t in root.transform.Cast<Transform>().Where(t=>t.name==name).ToArray())Object.DestroyImmediate(t.gameObject);
@@ -310,6 +346,7 @@ namespace JunkyardRocketClub.Editor
                 sample.transform.localPosition=prefix=="01"?new Vector3(-1.14f,1.06f,-.08f):prefix=="03"?new Vector3(-.64f,1.015f,-.23f):new Vector3(-.68f,1.02f,.15f);
                 if(prefix=="01")sample.transform.localRotation=Quaternion.Euler(0,0,90);var bounds=WorkshopArt.VisualBounds(sample);sample.transform.position+=Vector3.up*(.997f-bounds.min.y);
             }
+            TerminalSupport(root);
             var clipboard=new GameObject("Design checklist");clipboard.transform.SetParent(root.transform,false);clipboard.transform.localPosition=new Vector3(-1.05f,1.016f,-.285f);clipboard.transform.localRotation=Quaternion.Euler(90,0,0);
             var text=Text(clipboard.transform,"",Vector3.zero,new Vector2(.29f,.35f),.28f,finishes["Ink"].color,Quaternion.identity);text.alignment=TextAlignmentOptions.TopLeft;text.textWrappingMode=TextWrappingModes.Normal;clipboard.AddComponent<WorkshopChecklist>().label=text;
         }

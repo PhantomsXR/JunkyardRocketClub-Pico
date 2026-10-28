@@ -59,6 +59,7 @@ namespace JunkyardRocketClub
             Preference("减少动态","settings-reduce-motion",S.progress.data.uiReduceMotion,v=>S.progress.data.uiReduceMotion=v);
             Preference("增强界面对比","settings-contrast",S.progress.data.uiHighContrast,v=>S.progress.data.uiHighContrast=v);
             Preference("静音","settings-muted",S.progress.data.muted,v=>{if(S.progress.data.muted!=v)S.ToggleSound();});
+            if(Touch)Preference("流畅画质 · 60 帧（关闭为省电 30 帧）","settings-quality",WorkshopMobileQuality.High,WorkshopMobileQuality.Set);
             Label(body,Touch?"点材料，再点高亮接口。单指拖空白旋转，双指缩放。所有拖动编辑都有可点击替代。":"点材料，再点接口；也可从材料盘拖放。拖空白旋转，滚轮缩放。Ctrl / Cmd + Z 撤销，Shift + Z 重做，Esc 取消或返回。","modal-copy");
             if(owner.CanAssemble)ActionButton(body,"清空当前作品",ConfirmClear,"clear-settings","destructive");
             ActionButton(body,"重看入门引导",()=>{CloseModal();collection.Close();owner.Tutorial.Restart();},"tutorial-restart","secondary-button");

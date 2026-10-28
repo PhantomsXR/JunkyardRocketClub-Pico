@@ -60,8 +60,9 @@ namespace JunkyardRocketClub
         }
         public void Resize()
         {
-            if(!opened||logs||scroll==null)return;float width=scroll.contentViewport.resolvedStyle.width;if(!float.IsFinite(width)||width<50)return;
-            int columns=UI.Touch?(width>=560?3:2):(width>=780?3:2);float margin=UI.Touch?11:16;foreach(var card in cards)card.style.width=(width-margin*columns-4)/columns;
+            if(!opened||scroll==null)return;page.Q<ScrollView>("archive-nav").mode=UI.Touch&&page.resolvedStyle.width<500?ScrollViewMode.Horizontal:ScrollViewMode.Vertical;
+            if(logs)return;float width=scroll.contentViewport.resolvedStyle.width;if(!float.IsFinite(width)||width<50)return;
+            int columns=UI.Touch?(width>=560?3:width>=340?2:1):(width>=780?3:2);float margin=UI.Touch?11:16;foreach(var card in cards)card.style.width=(width-margin*columns-4)/columns;
         }
         void Load(string id){if(Library.Load(id)){Close();UI.Toast("已恢复蓝图 · 载入也可以撤销");}else UI.Toast("当前还不能载入，待火箭回到工坊后再试。");}
         public void SaveCurrent()

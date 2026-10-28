@@ -10,7 +10,7 @@ namespace JunkyardRocketClub
     public sealed class HeightWorkshopInput:MonoBehaviour
     {
         HeightWorkshop owner;Camera view;WorkshopPart fin;Vector2 start;
-        int pointer=int.MinValue;bool blocked,orbit,touchEnabled;float initialY,pointerY,span,yaw,pitch=9,distance=1;Vector3 lastSize;Rect lastArea;bool editingFin;Vector2 down;
+        int pointer=int.MinValue;bool blocked,orbit,touchEnabled;float initialY,pointerY,span,yaw,pitch=9,distance=1,lastAspect;Vector3 lastSize;Rect lastArea;bool editingFin;Vector2 down;Vector2Int lastViewport;
         public void Setup(HeightWorkshop workshop)
         {
             owner=workshop;view=owner.session.rig.view;
@@ -27,7 +27,14 @@ namespace JunkyardRocketClub
                 var part=hit.collider.GetComponentInParent<WorkshopPart>();
                 if(part&&part.attached)
                 {
-                    orbit=false;owner.SelectPart(part);
+                    orbit=false;
+                    var seam=part==owner.session.bottle&&owner.session.reinforced?part.transform.Find("Reinforced seam"):null;
+                    if(seam)
+                    {
+                        var tapeBounds=WorkshopArt.VisibleModelBounds(seam.gameObject);tapeBounds.Expand(.012f);
+                        if(tapeBounds.Contains(hit.point)){owner.UI.SelectReinforcement();return true;}
+                    }
+                    owner.SelectPart(part);
                     if(part.definition.kind==PartKind.Fin)
                     {fin=part;initialY=part.assemblyPosition.y;pointerY=hit.point.y;}
                 }
@@ -64,15 +71,17 @@ namespace JunkyardRocketClub
             float depth=Mathf.Max(.58f,Mathf.Max(bounds.size.y/(2*tangent*area.height),Mathf.Max(bounds.size.x,bounds.size.z)/(2*tangent*view.aspect*area.width))*(owner.session.rig.touch?1.24f:1.12f))*distance;
             var rotation=Quaternion.Euler(pitch,yaw,0);var position=pivot+rotation*Vector3.back*depth;
             position-=rotation*new Vector3((area.center.x-.5f)*2*depth*tangent*view.aspect,(area.center.y-.5f)*2*depth*tangent,0);
-            view.transform.SetPositionAndRotation(position,rotation);lastArea=area;
+            view.transform.SetPositionAndRotation(position,rotation);lastArea=area;lastAspect=view.aspect;
         }
         void LateUpdate()
         {
             if(!CanNavigate)return;var size=owner.Build.LocalBounds().size;
-            if((size-lastSize).sqrMagnitude>.00001f||lastArea!=owner.UI.BenchArea){lastSize=size;Reframe();}
+            if((size-lastSize).sqrMagnitude>.00001f||lastArea!=owner.UI.BenchArea||!Mathf.Approximately(lastAspect,view.aspect)){lastSize=size;Reframe();}
         }
         void Update()
         {
+            var viewport=new Vector2Int(Screen.width,Screen.height);
+            if(lastViewport!=viewport){lastViewport=viewport;Cancel();span=0;owner.UI.CancelMaterialGesture();}
             if(!CanNavigate){Cancel();return;}
             if(touchEnabled)
             {
@@ -88,7 +97,7 @@ namespace JunkyardRocketClub
                 {
                     if(t.phase==TouchPhase.Began)PointerDown(t.touchId,t.screenPosition);
                     else if(t.phase==TouchPhase.Moved)PointerMove(t.touchId,t.screenPosition);
-                    else if(t.phase==TouchPhase.Ended||t.phase==TouchPhase.Canceled)PointerUp(t.touchId);
+                    else if(t.phase==TouchPhase.Ended||t.phase==TouchPhase.Canceled){PointerUp(t.touchId);if(t.phase==TouchPhase.Canceled)owner.UI.CancelMaterialGesture();}
                 }
             }
             // Mouse also supports the editor's touch preview; UI Toolkit owns button activation.

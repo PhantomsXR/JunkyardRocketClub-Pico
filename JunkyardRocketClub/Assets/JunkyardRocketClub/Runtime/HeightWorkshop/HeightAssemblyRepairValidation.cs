@@ -21,7 +21,7 @@ namespace JunkyardRocketClub
         void Log(string text,string stack,LogType type){if(type==LogType.Error||type==LogType.Exception)outcome.errors.Add(text);}
         void Press(string name)
         {
-            var root=club.UI.Document.rootVisualElement;var button=root.Q<Button>(name);
+            var root=club.UI.Document.rootVisualElement;var button=root.Q<Button>(name);if(name=="install"&&!HeightWorkshopUI.Visible(button))button=root.Q("socket-layer").Query<Button>().ToList().First(b=>b.ClassListContains("chosen"));
             Check(button!=null&&HeightWorkshopUI.Visible(button)&&button.enabledInHierarchy,"Available UI command: "+name);
             var commands=(Dictionary<Button,Action>)typeof(HeightWorkshopUI).GetField("commands",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(club.UI);commands[button]();club.UI.Refresh();
         }
@@ -31,7 +31,7 @@ namespace JunkyardRocketClub
         {
             yield return new WaitForSecondsRealtime(.8f);club=FindFirstObjectByType<HeightWorkshop>();s=club.session;original=s.progress;
             folder=Path.GetFullPath(Path.Combine(Application.dataPath,"../../Design/AssemblyRepairV6/"+(club.UI.Touch?(Screen.width/(float)Screen.height>2?"Mobile":"Mobile16x9"):"PC")));Directory.CreateDirectory(folder);
-            outcome.width=Screen.width;outcome.height=Screen.height;s.ClearAssembly();s.progress=new ClubProgress(Path.Combine(folder,"fixture-"+Guid.NewGuid().ToString("N")+".json"),true);s.progress.data.owned=s.shop.catalog.Select(d=>d.id).ToList();s.progress.data.tutorialSkipped=true;s.progress.data.uiScale=1;
+            outcome.width=Screen.width;outcome.height=Screen.height;s.progress=new ClubProgress(Path.Combine(Path.GetTempPath(),"jrc-assembly-"+Guid.NewGuid().ToString("N")+".json"),true);s.ClearAssembly();s.progress.data.owned=s.shop.catalog.Select(d=>d.id).ToList();s.progress.data.tutorialSkipped=true;s.progress.data.uiScale=1;
             var stack=new Stack<IEnumerator>();stack.Push(Run());
             while(stack.Count>0)
             {
@@ -60,7 +60,7 @@ namespace JunkyardRocketClub
             Check(s.Evaluate().finCount==6&&s.Evaluate().stability>.2f,"Upper fins contribute to actual flight stability and fin count");
             var root=club.UI.Document.rootVisualElement;club.UI.ChooseCategory(PartKind.Fin);club.UI.SelectFromPalette(D("F01"));yield return null;
             Check(root.Q<Label>("status-F01").text.Contains("已安装 ×6"),"Palette shows installed quantity on the same material tile");
-            Check(root.Q("installed-locations").Query<Button>().ToList().Count==2,"One material opens both installed bottle locations");
+            Check(root.Q("installed-locations").Query<Button>().ToList().Count==2,"The selected material retains both installed locations for detailed editing");
             var selectedFin=club.Build.Nodes.First(n=>n.parentId==third&&club.Build.Definition(n).kind==PartKind.Fin);club.UI.SelectInstance(Part(selectedFin.instanceId));Press("remove-module");
             Check(s.Evaluate().finCount==3&&club.Build.BodyCount==3,"Remove selected upper fin group without removing the bottle or other fin ring");
             s.UndoDesign();club.UI.Refresh();Check(s.Evaluate().finCount==6,"Undo restores the whole upper fin group with its radial poses");
@@ -78,9 +78,9 @@ namespace JunkyardRocketClub
             foreach(string bottle in new[]{second,third}){club.UI.Select(D("P02"));Check(club.UI.SetAttachmentTarget(bottle+"/bottom"),"Expose independent upper nozzle target");Press("install");Check(club.Build.Nodes.Any(n=>n.parentId==bottle&&n.definitionId=="P02")&&Part(Last.instanceId).attached,"UI command installs an independent nozzle on the selected upper stage");}
             Check(club.Build.Preflight(out _),"Multi-stage nozzles pass launch checks");
             Core();connector=Add("J03");second=Add("B01",connector+"/left");Add("P01",second+"/bottom");Add("F01",second+"/body",3);Add("R01",second+"/body");third=Add("B01",connector+"/right");Add("P01",third+"/bottom");Add("F01",third+"/body",3);Add("R01",third+"/body");Check(club.Build.Preflight(out _),"Parallel bottles accept visible fins, tape and independent nozzles");
-            club.UI.SelectFromPalette(D("R01"));yield return new WaitForSecondsRealtime(.25f);yield return new WaitForEndOfFrame();Capture("parallel-installed-tape");
+            club.UI.SelectInstance(Part(club.Build.Nodes.First(n=>n.definitionId=="R01").instanceId));yield return new WaitForSecondsRealtime(.25f);yield return new WaitForEndOfFrame();Capture("parallel-installed-tape");
             Check(root.Q("remove-module").worldBound.yMax<=root.Q("height-hud").worldBound.yMax+1,"Removal action remains visible in the same component panel");
-            club.UI.CancelSelection();club.Install(D("R01"),1);club.UI.SelectFromPalette(D("R01"));Check(root.Q("remove-core").resolvedStyle.display!=DisplayStyle.None,"Main-bottle tape is editable from its material tile too");Press("remove-core");Check(!s.reinforced&&club.UI.InstalledCount(D("R01"))==2,"Main tape removal preserves both upper tape instances");
+            club.UI.CancelSelection();club.Install(D("R01"),1);club.UI.SelectReinforcement();Check(root.Q("remove-core").resolvedStyle.display!=DisplayStyle.None,"Main-bottle tape has a dedicated edit selection");Press("remove-core");Check(!s.reinforced&&club.UI.InstalledCount(D("R01"))==2,"Main tape removal preserves both upper tape instances");
         }
         void Capture(string name){var image=ScreenCapture.CaptureScreenshotAsTexture();File.WriteAllBytes(Path.Combine(folder,name+".png"),image.EncodeToPNG());Destroy(image);}
     }

@@ -26,6 +26,7 @@ namespace JunkyardRocketClub
         public RocketPartDefinition Selected=>selected;
         public bool Touch=>S.rig.touch;
         public bool LeftHanded=>Touch&&S.progress.data.uiLeftHanded;
+        bool NarrowWindow=>Touch&&hud.resolvedStyle.width<520&&hud.resolvedStyle.height>=360;
         public bool ReduceMotion=>S.progress.data.uiReduceMotion;
         public HeightBlueprintPreview Thumbnails=>thumbnails;
 #if UNITY_EDITOR
@@ -44,7 +45,8 @@ namespace JunkyardRocketClub
             Bind("primary",Primary);Bind("countdown-cancel",()=>owner.Advance());Bind("bench-back",Back);Bind("undo",Undo);Bind("redo",()=>S.RedoDesign());
             Bind("toast-undo",()=>{if(toastUndo!=null){var action=toastUndo;toastUndo=null;if(Touch)toastUntil=0;action();}else if(!Touch)Undo();});
             Bind("camera-reset",()=>GetComponent<HeightWorkshopInput>()?.ResetView());Bind("clear",ConfirmClear);
-            Bind("selection-close",CancelSelection);Bind("socket-list",SocketList);Bind("install",Install);Bind("replace-part",()=>{choosingReplacement=true;mode=SelectionMode.None;targetChosen=false;ClearGhost();Toast("在材料盘选择同类材料，替换所选部件。");Refresh();});
+            Bind("selection-close",CancelSelection);Bind("socket-list",SocketList);Bind("install",Install);Bind("replace-part",BeginReplacement);Bind("selection-adjust",ToggleSelectionDetails);
+            Bind("placement-cancel",CancelSelection);Bind("placement-targets",SocketList);Bind("placement-info",PlacementInformation);Bind("placement-buy",BuySelected);Bind("placement-count",PlacementQuantity);
             Bind("remove-core",RemoveSelected);Bind("remove-module",RemoveSelected);
             Bind("add-another",()=>{nodeKey=null;Select(selected);});
             Bind("move-up",()=>MoveSelected(.02f));Bind("move-down",()=>MoveSelected(-.02f));Bind("rotate-left",()=>owner.RotateCore(category,-5));Bind("rotate-right",()=>owner.RotateCore(category,5));
@@ -62,7 +64,7 @@ namespace JunkyardRocketClub
             {var k=kind;var b=ActionButton(root.Q("categories"),CategoryName(k),()=>ChooseCategory(k),"category-"+k,"category-button");b.userData=k;}
             foreach(int n in new[]{1,2,3,4}){int quantity=n;var b=ActionButton(root.Q("quantities"),n+(n==1?" 件":" 片"),()=>{count=quantity;UpdateGhost();Refresh();},"quantity-"+n);b.userData=n;}
             root.RegisterCallback<KeyDownEvent>(KeyDown,TrickleDown.TrickleDown);hud.RegisterCallback<GeometryChangedEvent>(_=>{ApplySafeArea();RefreshLayout();});
-            SetupArtwork();SetupMobileHud();ChooseCategory(PartKind.Fin);Refresh();
+            SetupArtwork();SetupMobileHud();SetupMaterialBrowser();ChooseCategory(PartKind.Fin);Refresh();
         }
         public static string CategoryName(PartKind kind)=>kind==PartKind.Connector?"连接":kind==PartKind.Utility?"功能":WorkshopShop.CategoryName(kind);
         void Bind(string name,Action action){var b=root.Q<Button>(name);commands[b]=action;b.clicked+=()=>{if(!b.enabledInHierarchy)return;action();Refresh();};}
@@ -107,7 +109,7 @@ namespace JunkyardRocketClub
             Show("scene-shade",!watch);Show("top-bar",!countdown&&!watch&&!result);Show("brand",assemble&&!archive);Show("bench-back",archive||power||launch);Show("goal-note",!Touch&&assemble&&!archive);
             Text("work-name",archive?"俱乐部档案":S.ActiveDesignName);Text("points",S.progress.data.coins.ToString());Text("object-name",S.ActiveDesignName);
             var next=S.progress.NextHeightMilestone;Text("goal-title",next==null?"继续刷新纪录":"飞过 "+next.height.ToString("F0")+" m");Text("goal-data","个人纪录 "+S.progress.data.best.ToString("F1")+" m"+(next==null?"":" · 还差 "+Mathf.Max(0,next.height-S.progress.data.best).ToString("F1")+" m"));
-            Show("selection-panel",assemble&&!archive);Show("part-context",assemble&&mode!=SelectionMode.None&&!archive);Show("socket-layer",assemble&&mode==SelectionMode.Place&&!archive&&!modalOpen);
+            Show("selection-panel",assemble&&!archive);Show("part-context",assemble&&mode!=SelectionMode.None&&(!Touch||mode==SelectionMode.Edit)&&!archive);Show("socket-layer",assemble&&mode==SelectionMode.Place&&!archive&&!modalOpen);
             Show("placement-prompt",!Touch&&assemble&&mode==SelectionMode.Place&&S.progress.Owns(selected)&&!archive);Show("empty-bench",assemble&&!S.bottle&&!archive);Show("object-name",!Touch&&S.bottle&&assemble&&!archive);
             Show("workshop-tools",(assemble||power)&&!archive);Show("assembly-summary",!Touch&&assemble&&S.bottle&&!archive&&mode==SelectionMode.None);Show("power-panel",power&&!archive);Show("preflight-checks",(power||launch)&&!archive&&!watch&&!countdown&&!(Touch&&hud.resolvedStyle.width<620));Show("bottom",!archive&&!watch&&!result&&!countdown&&mode==SelectionMode.None);
             Show("countdown-panel",countdown);Show("flight-panel",watch);Show("height-ruler",watch);Show("flight-lock",watch);Show("spectator-controls",flying);Show("result-panel",result&&!archive);
@@ -123,11 +125,19 @@ namespace JunkyardRocketClub
             if(power)RefreshPreparation();if(countdown)Text("countdown",Mathf.CeilToInt(S.CountdownRemaining).ToString());
             if(watch)RefreshFlight(landing);else Show("record-beat",false);
             if(result&&!archive)RefreshResult();
-            if(S.Notice!=null&&S.Notice!=lastNotice){lastNotice=S.Notice;Toast(S.Notice);}RefreshToast();RefreshLayout();RefreshMobileHud();sceneShade?.SetFocus(BenchArea,!assemble&&!power);root.Query<HeightIcon>().ForEach(icon=>icon.RefreshColor());
+            if(S.Notice!=null&&S.Notice!=lastNotice){lastNotice=S.Notice;Toast(S.Notice);}RefreshToast();RefreshLayout();RefreshMobileHud();RefreshPlacementBar();sceneShade?.SetFocus(BenchArea,!assemble&&!power);root.Query<HeightIcon>().ForEach(icon=>icon.RefreshColor());
         }
         void ApplySafeArea()
         {
-            if(settings.renderMode!=PanelRenderMode.ScreenSpaceOverlay||root.resolvedStyle.width<=0)return;var safe=Screen.safeArea;
+            if(settings.renderMode!=PanelRenderMode.ScreenSpaceOverlay||root.resolvedStyle.width<=0)return;var safe=Touch?WorkshopIOSDevice.ContentSafeArea(Screen.safeArea):Screen.safeArea;
+            if(Touch)
+            {
+                // iPhone Duo reports unreliable DPI in some Unity versions. UIKit view points
+                // preserve physical touch sizes across displays and Split View without guessing DPI.
+                var points=WorkshopIOSDevice.ViewPoints;
+                int referenceHeight=points.y>0?Mathf.Max(320,Mathf.RoundToInt(points.y*440/393)):440;
+                if(settings.referenceResolution.y!=referenceHeight)settings.referenceResolution=new Vector2Int(952,referenceHeight);
+            }
 #if UNITY_EDITOR
             safe=EditorSafeArea??safe;
 #endif
@@ -145,7 +155,7 @@ namespace JunkyardRocketClub
             settings.scale=Mathf.Clamp(S.progress.data.uiScale<=0?1:S.progress.data.uiScale,1,1.5f);hud.EnableInClassList("left-handed",LeftHanded);hud.EnableInClassList("high-contrast",S.progress.data.uiHighContrast);
         }
         void RefreshLayout()
-        {if(hud==null)return;hud.EnableInClassList("narrow",Touch&&hud.resolvedStyle.width<620);hud.EnableInClassList("compact",hud.resolvedStyle.width<(Touch?760:1400));hud.EnableInClassList("short",hud.resolvedStyle.height<(Touch?350:760));collection?.Resize();}
+        {if(hud==null)return;hud.EnableInClassList("narrow",Touch&&hud.resolvedStyle.width<620);hud.EnableInClassList("compact",hud.resolvedStyle.width<(Touch?760:1400));hud.EnableInClassList("short",hud.resolvedStyle.height<(Touch?350:760));hud.EnableInClassList("window-narrow",NarrowWindow);hud.EnableInClassList("tiny-width",TinyWindow);collection?.Resize();}
         public Rect BenchArea
         {
             get
@@ -154,7 +164,17 @@ namespace JunkyardRocketClub
                 if(ContextOpen){if(LeftHanded)left=260;else right=Touch?260:320;bottom=Touch?100:130;}
                 if(owner.Step==HeightStep.Power){left=Touch?28:40;right=Touch?340:460;top=Touch?72:150;bottom=Touch?100:160;}
                 if(LeftHanded&&owner.Step==HeightStep.Power){left=340;right=28;}
+                if(NarrowWindow)bottom=180;
+                if(NarrowWindow&&(ContextOpen||owner.Step==HeightStep.Power))
+                {left=24;right=24;top=76;bottom=ContextOpen?Mathf.Max(220,h*.45f)+32:h*.5f+110;}
+                if(Touch&&mode==SelectionMode.Place){left=24;right=24;top=76;bottom=(NarrowWindow?180:100)+PlacementHeight+12;}
+                if(Touch&&mode==SelectionMode.Edit&&!selectionDetails&&NarrowWindow){left=24;right=24;top=76;bottom=340;}
                 var area=new Rect(left/w,1-(h-bottom)/h,Mathf.Max(.25f,(w-left-right)/w),Mathf.Max(.25f,(h-top-bottom)/h));
+                if(Touch)
+                {
+                    float x=Mathf.Clamp01(left/w),y=Mathf.Clamp01(bottom/h);
+                    area=new Rect(x,y,Mathf.Min(1-x,Mathf.Max(.1f,(w-left-right)/w)),Mathf.Min(1-y,Mathf.Max(.08f,(h-top-bottom)/h)));
+                }
                 if(settings.renderMode!=PanelRenderMode.ScreenSpaceOverlay)return area;
                 // Camera viewport and full-screen shade use full panel coordinates, not safe HUD coordinates.
                 var offset=root.WorldToLocal(hud.worldBound.position);float rw=Mathf.Max(1,root.resolvedStyle.width),rh=Mathf.Max(1,root.resolvedStyle.height);
@@ -168,7 +188,7 @@ namespace JunkyardRocketClub
             if(root?.panel==null)return false;if(modalOpen||CollectionOpen)return true;
             if(Touch&&(MobileCategoryOpen||Time.unscaledTime<mobileMenuDismissUntil))return true;
             var point=ScreenPoint(screen);var picked=root.panel.Pick(point);if(picked!=null&&picked!=root&&!root.Contains(picked))return true;
-            for(var at=picked;at!=null&&at!=root;at=at.parent)if(at is Button||at is Slider||at is TextField||at is Toggle||at.ClassListContains("screen-blocker"))return true;
+            for(var at=picked;at!=null&&at!=root;at=at.parent)if(at is Button||at is Slider||at is TextField||at is Toggle||at is DropdownField||at.ClassListContains("screen-blocker"))return true;
             return false;
         }
         Vector2 ScreenPoint(Vector2 screen)=>RuntimePanelUtils.ScreenToPanel(root.panel,new Vector2(screen.x,Screen.height-screen.y));
@@ -179,8 +199,10 @@ namespace JunkyardRocketClub
         public Vector3 ButtonWorldPoint(string name){var p=root.Q<Button>(name).worldBound.center;return panelObject.transform.TransformPoint(new Vector3((p.x-800)/500,(450-p.y)/500,0));}
         public bool RayInput(Ray ray,bool pressed,out float distance)
         {distance=0;if(S.rig.desktop||Touch||root?.panel==null)return false;var plane=new Plane(panelObject.transform.forward,panelObject.transform.position);if(!plane.Raycast(ray,out distance)||distance<0)return false;var p=panelObject.transform.InverseTransformPoint(ray.GetPoint(distance));var point=new Vector2(p.x*500+800,-p.y*500+450);if(pressed){var b=commands.Keys.FirstOrDefault(k=>Visible(k)&&k.enabledInHierarchy&&k.worldBound.Contains(point));if(b!=null)commands[b]();}return true;}
-        void Update(){timer+=Time.unscaledDeltaTime;if(timer>=.1f){timer=0;Refresh();}PollShortcuts();}
-        void LateUpdate(){if(root==null||!owner.FlightCamera)return;UpdateMotion();root.Q("camera-fade").style.opacity=ReduceMotion?0:owner.FlightCamera.Fade;PositionSockets();HighlightSelection();}
-        void OnDestroy(){ClearGhost();if(panelObject)Destroy(panelObject);if(settings)Destroy(settings);}
+        void Update(){timer+=Time.unscaledDeltaTime;if(timer>=.1f){timer=0;ApplySafeArea();Refresh();}PollShortcuts();}
+        void LateUpdate(){if(root==null||!owner.FlightCamera)return;TickMaterialBrowser();UpdateMotion();root.Q("camera-fade").style.opacity=ReduceMotion?0:owner.FlightCamera.Fade;PositionSockets();HighlightSelection();}
+        void OnApplicationFocus(bool focused){if(!focused)CancelMaterialGesture();}
+        void OnApplicationPause(bool paused){if(paused)CancelMaterialGesture();}
+        void OnDestroy(){if(materialBrowser!=null)EndBrowserGesture();ClearGhost();if(panelObject)Destroy(panelObject);if(settings)Destroy(settings);}
     }
 }

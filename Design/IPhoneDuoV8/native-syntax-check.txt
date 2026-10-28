@@ -1,0 +1,8 @@
+Native bridge syntax check: PASS
+SDK: iOS 27.1
+Target: arm64-apple-ios15.0
+Compiler: Apple clang++
+Flags: -fsyntax-only -fobjc-arc -x objective-c++
+Source: JunkyardRocketClub/Assets/Plugins/iOS/WorkshopIOSDevice.mm
+Headers: installed Unity 6000.6.5f1 iOS trampoline and iOS 27.1 UIKit/Foundation
+No object, app, Xcode project, link step or player build generated.

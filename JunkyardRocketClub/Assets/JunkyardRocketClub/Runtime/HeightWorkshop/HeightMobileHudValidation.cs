@@ -28,7 +28,7 @@ namespace JunkyardRocketClub
         {
             yield return new WaitForSecondsRealtime(.8f);club=FindFirstObjectByType<HeightWorkshop>();s=club.session;root=club.UI.Document.rootVisualElement;original=s.progress;
             folder=Path.GetFullPath(Path.Combine(Application.dataPath,"../../Design/MobileHudV7/"+(Screen.width/(float)Screen.height>2?"Wide":"16x9")));Directory.CreateDirectory(folder);
-            report.width=Screen.width;report.height=Screen.height;s.ClearAssembly();s.progress=new ClubProgress(Path.Combine(folder,"fixture-"+Guid.NewGuid().ToString("N")+".json"),true);s.progress.data.owned=s.shop.catalog.Select(d=>d.id).ToList();s.progress.data.tutorialSkipped=true;s.fill=.3f;s.pressure=0;s.liquid=WorkshopAssets.Active.liquids.First(d=>d.id=="water");club.RestorePreparation(0);
+            report.width=Screen.width;report.height=Screen.height;s.progress=new ClubProgress(Path.Combine(Path.GetTempPath(),"jrc-hud-"+Guid.NewGuid().ToString("N")+".json"),true);s.ClearAssembly();s.progress.data.owned=s.shop.catalog.Select(d=>d.id).ToList();s.progress.data.tutorialSkipped=true;s.fill=.3f;s.pressure=0;s.liquid=WorkshopAssets.Active.liquids.First(d=>d.id=="water");club.RestorePreparation(0);
             var stack=new Stack<IEnumerator>();stack.Push(Run());while(stack.Count>0)
             {
                 bool more=false;object next=null;try{more=stack.Peek().MoveNext();if(more)next=stack.Peek().Current;}catch(Exception e){report.error=e.ToString();break;}
@@ -72,7 +72,7 @@ namespace JunkyardRocketClub
             using(var e=PointerDownEvent.GetPooled(new Event{type=EventType.MouseDown,mousePosition=point,button=0}))dismiss.SendEvent(e);
             Check(!club.UI.MobileCategoryOpen&&club.UI.BlocksPointer(s.rig.view.WorldToScreenPoint(s.bottle.transform.position)),"Outside pointer event dismisses the picker without clicking through");
             club.UI.SelectFromPalette(D("F01"));yield return Settle();club.UI.Toast("当前接口已占用，请选择其他接口。",important:true);yield return Settle();
-            Check(!HeightWorkshopUI.Visible(root.Q("toast"))&&root.Q<Label>("context-hint").text.Contains("接口已占用"),"Actionable validation stays beside the component controls");Capture("component-feedback");
+            Check(!HeightWorkshopUI.Visible(root.Q("toast"))&&root.Q("placement-bar").ClassListContains("placement-error")&&root.Q<Button>("placement-info").text=="原因","Actionable validation stays beside the component controls");Capture("component-feedback");
             club.UI.CancelSelection();Check(!root.Q<Label>("hint").text.Contains("接口已占用"),"Leaving the component clears its stale validation message");
         }
         void Capture(string name){var t=ScreenCapture.CaptureScreenshotAsTexture();File.WriteAllBytes(Path.Combine(folder,name+".png"),t.EncodeToPNG());Destroy(t);}

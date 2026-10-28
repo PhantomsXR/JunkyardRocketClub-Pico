@@ -54,6 +54,15 @@ namespace JunkyardRocketClub
             mobileCategories.style.display=MobileCategoryOpen?DisplayStyle.Flex:DisplayStyle.None;
             mobileMenuDismiss.style.display=MobileCategoryOpen?DisplayStyle.Flex:DisplayStyle.None;
             mobileCategories.style.width=Mathf.Min(344,Mathf.Max(200,hud.resolvedStyle.width-32));
+            float contentWidth=mobileCategories.style.width.value.value-22;
+            int columns=contentWidth>=304?4:contentWidth>=228?3:2;
+            root.Q("categories").style.width=contentWidth;
+            foreach(var element in root.Q("categories").Children())
+            {element.style.width=Mathf.Floor(contentWidth/columns)-3;element.style.minWidth=48;}
+            root.Q("category-scroll").style.height=Mathf.Ceil(8f/columns)*52;
+            root.Q("category-scroll").style.minHeight=Mathf.Ceil(8f/columns)*52;
+            float popupHeight=Mathf.Ceil(8f/columns)*52+22;
+            mobileCategories.style.bottom=Mathf.Min(NarrowWindow?180:102,Mathf.Max(8,hud.resolvedStyle.height-popupHeight-8));
             mobileCategoryButton.text="材料\n"+CategoryName(category);mobileCategoryButton.tooltip="选择材料类别";
             mobileCategoryButton.EnableInClassList("selected",MobileCategoryOpen);
             Show("undo",S.CanUndo);Show("redo",S.CanRedo);

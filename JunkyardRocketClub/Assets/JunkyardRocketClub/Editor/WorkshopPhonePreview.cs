@@ -12,8 +12,16 @@ namespace JunkyardRocketClub.Editor
         public static void IPhone()=>SetSize(2532,1170);
         [MenuItem("Junkyard Rocket Club/Mobile/Preview Size/Android Wide")]
         public static void Android()=>SetSize(2400,1080);
+        [MenuItem("Junkyard Rocket Club/Mobile/Preview Size/iPhone Duo Outer (simulated 3x)")]
+        public static void DuoOuter()=>Duo(2034,1398);
+        [MenuItem("Junkyard Rocket Club/Mobile/Preview Size/iPhone Duo Inner (simulated 3x)")]
+        public static void DuoInner()=>Duo(2670,1878);
+        [MenuItem("Junkyard Rocket Club/Mobile/Preview Size/iPhone Duo Split View (simulated 3x)")]
+        public static void DuoSplit()=>Duo(1335,1878);
+        static void Duo(int width,int height){SetSize(width,height);EditorPrefs.SetBool(WorkshopPlatform.PreviewKey,true);EditorPrefs.SetFloat("JRC.iPhonePreview.PointScale",3);}
         public static void SetSize(int width,int height)
         {
+            EditorPrefs.SetFloat("JRC.iPhonePreview.PointScale",0);
             var assembly=typeof(EditorWindow).Assembly;var sizesType=assembly.GetType("UnityEditor.GameViewSizes");
             var singleton=typeof(ScriptableSingleton<>).MakeGenericType(sizesType).GetProperty("instance",BindingFlags.Public|BindingFlags.Static|BindingFlags.FlattenHierarchy).GetValue(null);
             var groupType=assembly.GetType("UnityEditor.GameViewSizeGroupType");

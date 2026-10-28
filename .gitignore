@@ -15,6 +15,9 @@
 *.booproj
 *.user
 
+# Disposable progress files created by editor validation runs.
+/Design/**/fixture-*.json*
+
 # Local diagnostics, credentials and signing material.
 mono_crash.*
 sysinfo.txt
