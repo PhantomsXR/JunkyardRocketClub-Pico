@@ -20,6 +20,7 @@ namespace JunkyardRocketClub
         void Bind()
         {
             var root=GetComponent<UIDocument>().rootVisualElement;
+            WorkshopControlSkin.Apply(root,shop.session.rig.touch);
             if(root!=interceptedRoot)
             {
                 interceptedRoot=root;

@@ -1,0 +1,43 @@
+{
+    "passed": true,
+    "failure": "",
+    "checks": [
+        "Seamless mipmapped flow/foam texture is assigned",
+        "Water shader compiles on the active graphics API",
+        "Use an actual intersecting scene rock rather than a test overlay",
+        "stone-oblique renders a visible contact band around the real rock",
+        "Foam pattern moves and breaks up over time",
+        "stone-oblique contact pixels disappear when foam is disabled",
+        "stone-top renders a visible contact band around the real rock",
+        "stone-top contact pixels disappear when foam is disabled",
+        "stone-low renders a visible contact band around the real rock",
+        "stone-low contact pixels disappear when foam is disabled",
+        "stone-orthographic renders a visible contact band around the real rock",
+        "stone-orthographic contact pixels disappear when foam is disabled",
+        "Deep open water does not receive intersection foam",
+        "Editor-compatible surface retains the mobile vertex budget"
+    ],
+    "errors": [],
+    "views": [
+        {
+            "view": "stone-oblique",
+            "foamPixels": 25790,
+            "disabledPixels": 0
+        },
+        {
+            "view": "stone-top",
+            "foamPixels": 14078,
+            "disabledPixels": 0
+        },
+        {
+            "view": "stone-low",
+            "foamPixels": 33881,
+            "disabledPixels": 0
+        },
+        {
+            "view": "stone-orthographic",
+            "foamPixels": 13099,
+            "disabledPixels": 0
+        }
+    ]
+}

@@ -9,6 +9,7 @@ namespace JunkyardRocketClub
         bool preparationPointer;Slider waterSlider,pressureSlider;VisualElement liquidPicker;
         void SetupPreparation()
         {
+            if(Touch)root.Q(className:"power-tabs").Add(root.Q("principles-open"));
             liquidPicker=root.Q("liquid-kind");
             foreach(var kind in WorkshopAssets.Active.liquids)
             {var liquid=kind;ActionButton(liquidPicker,liquid.title,()=>{if(!owner.CanAddPower||liquid==S.liquid)return;S.BeginHeightAssemblyBatch();try{S.SelectLiquid(liquid);}finally{S.EndHeightAssemblyBatch();}Toast("更换液体，已泄压。质量与流动特性已更新。");RefreshPreparation();},"liquid-"+liquid.id,"liquid-choice");}
@@ -32,10 +33,13 @@ namespace JunkyardRocketClub
             foreach(var kind in WorkshopAssets.Active.liquids){var choice=liquidPicker.Q<Button>("liquid-"+kind.id);choice.EnableInClassList("selected",S.liquid==kind);choice.SetEnabled(owner.CanAddPower);}
             waterSlider.SetValueWithoutNotify(S.fill);waterSlider.SetEnabled(owner.CanAddPower);pressureSlider.highValue=owner.PressureLimit;pressureSlider.SetValueWithoutNotify(owner.PreparedPressure);pressureSlider.SetEnabled(owner.CanAddPower&&S.fill>.01f);
             Text("fill-readout",(S.fill*100).ToString("F0")+" %");Text("power-readout",owner.PreparedPressure.ToString("F0")+" 格");Text("water-state",(S.liquid?S.liquid.title:"清水")+" · 起飞 "+(owner.Mass*1000).ToString("F0")+" g · 调整液量会泄压");
+            root.Q("water-share").style.width=Length.Percent(S.fill*100);root.Q("air-share").style.width=Length.Percent((1-S.fill)*100);
+            Text("air-space-readout","装液量\n空气空间 "+((1-S.fill)*100).ToString("F0")+"%");
             Button("water-tab","液量 "+(S.fill*100).ToString("F0")+"%",true);Button("pressure-tab","压力 "+owner.PreparedPressure.ToString("F0")+"格",true);
             root.Q("water-tab").EnableInClassList("selected",waterTab);root.Q("pressure-tab").EnableInClassList("selected",!waterTab);
             Show("water-group",!Touch||waterTab);Show("pressure-group",!Touch||!waterTab);
             var risk=root.Q<Label>("pressure-risk");risk.text=(owner.PressureRisk.StartsWith("安全")?"✓ ":"! ")+owner.PressureRisk;bool danger=owner.PressureRisk.StartsWith("危险"),edge=owner.PressureRisk.StartsWith("边缘");risk.EnableInClassList("danger",danger);risk.EnableInClassList("edge",edge);
+            pressureSlider.EnableInClassList("control-danger",danger);pressureSlider.EnableInClassList("control-edge",edge);
             float safe=Mathf.Clamp01(owner.WeakestBottle/Mathf.Max(1,owner.PressureLimit)),edgeEnd=Mathf.Clamp01(owner.WeakestBottle*1.23f/Mathf.Max(1,owner.PressureLimit));root.Q(className:"safe-band").style.width=Length.Percent(safe*100);root.Q(className:"edge-band").style.width=Length.Percent((edgeEnd-safe)*100);
             root.Q("pressure-marker").style.left=Length.Percent(Mathf.Clamp01(owner.PreparedPressure/Mathf.Max(1,owner.PressureLimit))*100);
             Button("pump","打气 +"+HeightCareerRules.Active.pressureStep.ToString("F0"),owner.CanAddPower&&S.fill>.01f&&owner.PreparedPressure<owner.PressureLimit);Button("vent",null,owner.CanAddPower&&owner.PreparedPressure>0);
@@ -72,7 +76,8 @@ namespace JunkyardRocketClub
         void RefreshFlight(bool landed)
         {
             float height=landed?S.lastHeight:Mathf.Max(0,S.LiveHeight),prior=S.CurrentReport?.previousBestHeight??S.progress.data.best;
-            Text("live-height",height.ToString("F1")+" m");Text("flight-state",landed?"已落地":S.IsSettling?"触地，正在停稳":S.LiveVelocity.y>0?"↑ 仍在上升":"↓ 正在回落");
+            bool water=S.CurrentReport?.WaterLanding==true;
+            Text("live-height",height.ToString("F1")+" m");Text("flight-state",landed?(S.LastFailure=="BOTTLE BURST"?"瓶体爆裂":water?"已落水":"已落地"):S.IsSettling?(water?"落水，正在停稳":"触地，正在停稳"):S.LiveVelocity.y>0?"↑ 仍在上升":"↓ 正在回落");
             Text("flight-record","本次最高 "+Mathf.Max(height,S.LivePeak).ToString("F1")+" m\n原纪录 "+prior.ToString("F1")+" m");
             float target=S.CurrentReport?.targetHeight??0;Text("ruler-top",Mathf.Max(25,Mathf.Ceil(Mathf.Max(height,target)/25)*25).ToString("F0")+" m");Text("ruler-target",target>0?target.ToString("F0")+" m 目标":"个人纪录");
             bool beat=height>prior+.3f&&height>1;Show("record-beat",beat);Text("record-beat","新纪录！再高一点。");
@@ -81,7 +86,7 @@ namespace JunkyardRocketClub
         void RefreshResult()
         {
             var report=S.LastReport;if(report==null)return;
-            Text("result-title",report.design?.name??S.ActiveDesignName);Text("result-message",S.LastWasRecord?"这堆破烂，真行。":report.peak<.4f?"先让它离地。":"又收集到一点线索。");
+            Text("result-title",report.design?.name??S.ActiveDesignName);Text("result-message",owner.Tutorial&&owner.Tutorial.JustCompleted?"已掌握试飞技巧！":report.failure=="BOTTLE BURST"?"气压超过了瓶体极限。":S.LastWasRecord?"这堆破烂，真行。":report.peak<.4f?"先让它离地。":"又收集到一点线索。");
             Text("result-height",report.peak.ToString("F1")+" m");float delta=report.peak-report.previousBestHeight;
             Text("result-record",report.wasRecord?"新纪录 ↑ "+Mathf.Max(0,delta).ToString("F1")+" m":delta<-.01f?"距离纪录 "+(-delta).ToString("F1")+" m":"与纪录持平");
             Text("result-goal",report.targetHeight>0?(report.peak>=report.targetHeight?"✓ 跨过了 ":"未达到 ")+report.targetHeight.ToString("F0")+" m 目标":"继续探索更高的造法");
@@ -89,7 +94,7 @@ namespace JunkyardRocketClub
             Text("result-points","+"+report.earnedCoins+" 金币");var reward=S.progress.LastHeightReward;
             Text("reward-detail","首达 +"+reward.milestones+"     纪录 +"+reward.record+"     资助 +"+reward.grant+"     研究 +"+reward.research);
             string evidence=!report.landed?"本次飞行提前结束，保留已有峰值。":report.DetachedCount>0?"有 "+report.DetachedCount+" 处结构失效。":report.SeparatedCount>0?"按预设完成了 "+report.SeparatedCount+" 次分离。":report.maximumAscentTilt>30?"上升出现明显偏斜。":"上升结构完整，没有明显翻滚。";
-            Text("result-observation",evidence);Text("result-detail",report.Advice(S.Mission));
+            Text("result-observation",report.WaterLanding?"已落入湖中，火箭经水的阻力与浮力停稳。":evidence);Text("result-detail",report.Advice(S.Mission));
             plot.Set(S.PreviousReport,report);Text("plot-caption",S.PreviousReport!=null?"实测高度 / 时间 · 实线本次，虚线上次":"首次实测高度 / 时间");
             Button("retry-same",null,owner.PrimaryAvailable);Button("result-modify",null,owner.PrimaryAvailable);Button("result-save",null,owner.PrimaryAvailable);
             if(lastReportId!=report.flightId){lastReportId=report.flightId;confirmRisk=false;}

@@ -89,7 +89,7 @@ namespace JunkyardRocketClub
         void Update()
         {
             if(!definition||!grab||!visual)return;
-            if(session.heightWorkshop&&WorkshopLooseLayout.UsesPointer(session))visual.gameObject.SetActive(attached||flightDetached||IsHeld);
+            if(session.heightWorkshop&&WorkshopLooseLayout.UsesPointer(session))visual.gameObject.SetActive(!burstHidden&&(attached||flightDetached||IsHeld));
             SetHighlight(guided||grab.isHovered||grab.isSelected||Time.unscaledTime<pointerUntil);
             if(snapBounce>0){snapBounce=Mathf.Max(0,snapBounce-Time.deltaTime);float t=1-snapBounce/.28f;visual.localScale=visualScale*(1+.085f*Mathf.Sin(t*Mathf.PI*2)*Mathf.Exp(-t*3));}
             if(!attached && !workbenchLoose && !IsHeld && (transform.position.y<.15f || Vector3.Distance(transform.position,home)>3f))
@@ -97,7 +97,7 @@ namespace JunkyardRocketClub
             else outOfReach=0f;
             if(IsHeld && session.CanEdit)session.Preview(this);
         }
-        Coroutine burst;
+        Coroutine burst;bool burstHidden;
         public void PlayBurst(){if(burst!=null)StopCoroutine(burst);burst=StartCoroutine(Burst());}
         System.Collections.IEnumerator Burst()
         {
@@ -106,12 +106,12 @@ namespace JunkyardRocketClub
                 foreach(var renderer in renderers){renderer.GetPropertyBlock(highlight);highlight.SetFloat("_Dissolve",t/.28f);renderer.SetPropertyBlock(highlight);}
                 yield return null;
             }
-            visual.gameObject.SetActive(false);burst=null;
+            burstHidden=true;visual.gameObject.SetActive(false);burst=null;
         }
         public void ResetPresentation()
         {
             if(burst!=null){StopCoroutine(burst);burst=null;}
-            visual.gameObject.SetActive(true);visual.localScale=visualScale;
+            burstHidden=false;visual.gameObject.SetActive(true);visual.localScale=visualScale;
             foreach(var r in renderers){r.GetPropertyBlock(highlight);highlight.SetFloat("_Dissolve",0);r.SetPropertyBlock(highlight);}
         }
         public void SnapFeedback(){snapBounce=.28f;}

@@ -13,6 +13,8 @@ namespace JunkyardRocketClub
         GameObject compound;
         CapsuleCollider roundedShell;BoxCollider buildShell;
         bool settling;float contactAt,stableAt=-1,firstImpact;Vector3 contactLocation;
+        WorkshopLakeSurface lake;bool waterContact;float floatSpan,floatCapacity;
+        public bool WaterContact=>waterContact;
         public bool IsSettling=>settling&&live;
         readonly Dictionary<WorkshopPart,Collider> shells=new Dictionary<WorkshopPart,Collider>();
         readonly List<Collider> ignoredDebris=new List<Collider>();
@@ -32,7 +34,7 @@ namespace JunkyardRocketClub
             body.isKinematic=false;body.useGravity=true;body.detectCollisions=true;
             body.mass=flight.CurrentMass;body.linearDamping=0;body.angularDamping=owner.heightWorkshop?.12f:.6f;
             body.maxAngularVelocity=12;body.solverIterations=12;body.solverVelocityIterations=8;
-            settling=false;stableAt=-1;
+            settling=false;stableAt=-1;waterContact=false;lake=FindAnyObjectByType<WorkshopLakeSurface>();floatSpan=owner.heightWorkshop?owner.heightWorkshop.Build.LocalBounds().size.y:owner.bottle.definition.height;
             if(owner.heightWorkshop){buildShell=GetComponent<BoxCollider>();roundedShell=GetComponent<CapsuleCollider>();if(!roundedShell)roundedShell=gameObject.AddComponent<CapsuleCollider>();roundedShell.direction=1;roundedShell.radius=WorkshopPolishedArt.BottleRadius(owner.bottle.definition)*.98f;roundedShell.height=Mathf.Max(owner.bottle.definition.height+.01f,roundedShell.radius*2);roundedShell.center=Vector3.zero;roundedShell.sharedMaterial=Resources.Load<PhysicsMaterial>("Polish/PETContact");roundedShell.enabled=true;if(buildShell)buildShell.enabled=false;}
             body.linearVelocity=model.velocity;body.angularVelocity=Vector3.zero;
             body.collisionDetectionMode=CollisionDetectionMode.ContinuousDynamic;body.interpolation=RigidbodyInterpolation.Interpolate;
@@ -53,9 +55,15 @@ namespace JunkyardRocketClub
         }
         void FixedUpdate()
         {
+            if(waterContact&&lake&&session&&!session.IsPaused&&!body.isKinematic)lake.FloatBody(body,floatCapacity,floatSpan);
             if(!live||session.IsPaused)return;
             Snapshot();
             UpdatePadRelease();
+            if(!waterContact&&lake&&model.elapsed>.25f&&lake.Contains(body.position)&&body.linearVelocity.y<0)
+            {
+                float low=body.position.y;foreach(var shell in body.GetComponentsInChildren<Collider>())if(shell.enabled&&!shell.isTrigger&&shell.attachedRigidbody==body)low=Mathf.Min(low,shell.bounds.min.y);
+                float level=lake.HeightAt(body.position,Time.time);if(low<=level)EnterWater(level);
+            }
             if(settling)
             {
                 model.elapsed+=Time.fixedDeltaTime;
@@ -90,7 +98,7 @@ namespace JunkyardRocketClub
             while(autoEventIndex<model.AutomaticEvents.Count)
             {
                 var e=model.AutomaticEvents[autoEventIndex++];session.CurrentReport?.events.Add(e);
-                if(e.kind!="STAGE_STARTED")DetachModules(e.partId);
+                if(e.kind!="STAGE_STARTED")DetachModules(e.partId,e.kind=="TANK_BURST");
                 session.feedback.Play(e.kind=="STAGE_STARTED"?"launch":"snap",body.position);
             }
             UpdateMass();body.AddForce(forces,ForceMode.Force);
@@ -172,6 +180,7 @@ namespace JunkyardRocketClub
             part.body.interpolation=RigidbodyInterpolation.Interpolate;part.body.collisionDetectionMode=CollisionDetectionMode.ContinuousDynamic;
             part.body.position=part.transform.position;part.body.rotation=part.transform.rotation;
             part.body.mass=part.definition.mass;part.body.linearVelocity=velocity;part.body.angularVelocity=spin;
+            if(lake){var floating=part.GetComponent<WorkshopLakeDebris>()??part.gameObject.AddComponent<WorkshopLakeDebris>();floating.Setup(lake,part.body,part.definition.mass*1.5f,.12f);}
             var debris=part.GetComponent<Collider>();ignoredDebris.Add(debris);
             foreach(var collider in body.GetComponentsInChildren<Collider>())if(collider.enabled)Physics.IgnoreCollision(debris,collider,true);
             spec=session.Evaluate();if(model.HasUnits)model.RemoveDryMass(part.definition.mass,part.assemblyPosition,session.heightWorkshop?session.heightWorkshop.Build.PartId(part):null);model.UpdateAssembly(spec);model.shedding=true;
@@ -182,7 +191,7 @@ namespace JunkyardRocketClub
             session.feedback.Play("fail",part.transform.position);
             session.Notify("尾翼实际脱落 · 火箭质量、重心与稳定性已改变");
         }
-        void DetachModules(string id)
+        void DetachModules(string id,bool burst=false)
         {
             if(!session.heightWorkshop)return;var pieces=session.heightWorkshop.Build.DetachVisuals(id);if(pieces.Length==0)return;
             var group=new GameObject("Separated structural branch");moduleDebris.Add(group);group.transform.SetParent(session.transform,false);group.transform.SetPositionAndRotation(pieces[0].transform.position,body.rotation);
@@ -200,7 +209,20 @@ namespace JunkyardRocketClub
                 mass+=part.definition.mass+(part.definition.kind==PartKind.Bottle?model.UnitLiquidMass(session.heightWorkshop.Build.PartId(part)):0);
             }
             var debrisBody=group.AddComponent<Rigidbody>();debrisBody.mass=Mathf.Max(.01f,mass);debrisBody.linearVelocity=body.GetPointVelocity(group.transform.position);debrisBody.angularVelocity=body.angularVelocity;debrisBody.collisionDetectionMode=CollisionDetectionMode.ContinuousDynamic;debrisBody.interpolation=RigidbodyInterpolation.Interpolate;
+            if(burst)session.feedback.Flight?.BottleBurst(group.transform.position,pieces[0].definition.color,debrisBody.linearVelocity,pieces);
+            if(lake)group.AddComponent<WorkshopLakeDebris>().Setup(lake,debrisBody,System.Linq.Enumerable.Sum(pieces,p=>p.definition.kind==PartKind.Bottle?p.definition.capacity:0),.35f);
             body.ResetInertiaTensor();RebuildAerodynamics();
+        }
+        void EnterWater(float level)
+        {
+            floatCapacity=0;foreach(var part in session.parts)if(part.attached&&!part.flightDetached&&part.definition.kind==PartKind.Bottle)floatCapacity+=part.definition.capacity;
+            floatSpan=session.heightWorkshop?session.heightWorkshop.Build.LocalBounds().size.y:session.bottle.definition.height;
+            waterContact=true;settling=true;contactAt=model.elapsed;firstImpact=body.linearVelocity.magnitude;contactLocation=new Vector3(body.position.x,level,body.position.z);
+            model.StopThrustAtContact();body.linearDamping=.65f;body.angularDamping=.8f;lake.Impact(contactLocation,firstImpact);
+            // The splash takes momentum into the surrounding water before buoyancy settles the hull.
+            body.AddForceAtPosition(-body.GetPointVelocity(contactLocation)*body.mass*.55f,contactLocation,ForceMode.Impulse);
+            session.CurrentReport?.events.Add(new FlightEvent{kind="WATER_CONTACT",time=model.elapsed,height=model.position.y});
+            session.feedback.Flight?.WaterImpact(contactLocation,firstImpact);session.Notify("落入湖中 · 水花与浮力会让火箭逐渐停稳");
         }
         public void Snapshot()
         {
@@ -238,7 +260,7 @@ namespace JunkyardRocketClub
         public void Stop()
         {
             RestorePadCollisions();
-            live=settling=false;if(roundedShell)roundedShell.enabled=false;if(buildShell)buildShell.enabled=true;
+            live=settling=waterContact=false;if(roundedShell)roundedShell.enabled=false;if(buildShell)buildShell.enabled=true;
             foreach(var debris in ignoredDebris)if(debris&&body)
                 foreach(var collider in body.GetComponentsInChildren<Collider>())if(collider)Physics.IgnoreCollision(debris,collider,false);
             ignoredDebris.Clear();shells.Clear();foreach(var group in moduleDebris)if(group){foreach(var part in session.parts)if(part&&part.transform.IsChildOf(group.transform))part.transform.SetParent(session.transform,true);Destroy(group);}moduleDebris.Clear();

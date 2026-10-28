@@ -27,6 +27,7 @@ namespace JunkyardRocketClub
         {
             document=GetComponent<UIDocument>();
             var root=document.rootVisualElement;
+            WorkshopControlSkin.Apply(root,flow.session.rig.touch);
             comparisonHost=root.Q("comparison-plot");comparisonLegend=root.Q<Label>("comparison-legend");comparisonAxis=root.Q<Label>("comparison-axis");
             comparisonHost.Clear();comparisonPlot=new FlightComparisonPlot();comparisonPlot.style.flexGrow=1;comparisonHost.Add(comparisonPlot);
             reportDetail=root.Q<Label>("report-detail");goalCaption=root.Q<Label>("goal-caption");

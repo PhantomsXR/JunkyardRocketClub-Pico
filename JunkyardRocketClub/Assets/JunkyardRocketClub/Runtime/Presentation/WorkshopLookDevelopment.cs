@@ -41,7 +41,7 @@ namespace JunkyardRocketClub
             var temporary=GameObject.CreatePrimitive(PrimitiveType.Sphere);var rockMesh=Instantiate(temporary.GetComponent<MeshFilter>().sharedMesh);Destroy(temporary);rockMesh.name="Smooth weathered stone";
             var vertices=rockMesh.vertices;for(int i=0;i<vertices.Length;i++){var p=vertices[i];float noise=1+.07f*Mathf.Sin(p.x*14+p.z*9)*Mathf.Cos(p.y*11);p*=noise;p.y=Mathf.Max(-.43f,p.y);vertices[i]=p;}rockMesh.vertices=vertices;rockMesh.RecalculateNormals();rockMesh.RecalculateBounds();ownedMeshes.Add(rockMesh);
             foreach(var original in GetComponentsInChildren<Transform>(true).Where(t=>t.name.StartsWith("Kenney nature/stone_")).ToArray())
-            {var bounds=WorkshopArt.VisibleModelBounds(original.gameObject);var go=new GameObject("Rounded shore stone");go.transform.SetParent(transform,false);go.transform.position=bounds.center;go.transform.localScale=bounds.size;go.AddComponent<MeshFilter>().sharedMesh=rockMesh;go.AddComponent<MeshRenderer>().sharedMaterial=stoneMaterial;original.gameObject.SetActive(false);RoundedRockCount++;}
+            {var bounds=WorkshopArt.VisibleModelBounds(original.gameObject);var go=new GameObject("Rounded shore stone");go.transform.SetParent(transform,false);go.transform.position=bounds.center;go.transform.localScale=bounds.size;go.AddComponent<MeshFilter>().sharedMesh=rockMesh;var renderer=go.AddComponent<MeshRenderer>();renderer.sharedMaterial=stoneMaterial;WorkshopLakeSurface.SeatShoreRock(go.transform,renderer.bounds);original.gameObject.SetActive(false);RoundedRockCount++;}
         }
         void ReplacePlants()
         {

@@ -49,9 +49,10 @@ namespace JunkyardRocketClub
                 pressure=flight.RemainingPressure,water=flight.water,mass=flight.CurrentMass,
                 position=flight.position,velocity=flight.velocity,angularVelocity=angularVelocity});
         }
+        public bool WaterLanding=>events.Exists(e=>e.kind=="WATER_CONTACT");
         public string ObservationText=>!HasFlight ? "未取得飞行数据" :
             "上升倾角 "+maximumAscentTilt.ToString("F0")+"° · 偏移 "+maximumHorizontalDistance.ToString("F1")+" m\n"+
-            "推进 "+poweredDuration.ToString("F2")+" s · 脱落 "+DetachedCount+" 件";
+            "推进 "+poweredDuration.ToString("F2")+" s · 脱落 "+DetachedCount+" 件"+(WaterLanding?" · 落水":"");
         public string Advice(WorkshopMission mission)
         {
             if(failure=="BOTTLE BURST")return "瓶体爆裂：降低压力，或提高瓶体耐压。";

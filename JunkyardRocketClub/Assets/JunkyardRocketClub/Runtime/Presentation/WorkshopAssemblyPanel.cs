@@ -23,6 +23,7 @@ namespace JunkyardRocketClub
         {
             owner=controller;document=GetComponent<UIDocument>();document.visualTreeAsset=layout;
             root=document.rootVisualElement;root.styleSheets.Add(styles);root.style.unityFontDefinition=FontDefinition.FromSDFFont(WorkshopAssets.Active.uiFont);
+            WorkshopControlSkin.Apply(root,owner.session.rig.touch);
             // All platforms share our scene-ray route. Prevent native Clickable from also firing.
             root.RegisterCallback<PointerDownEvent>(e=>e.StopImmediatePropagation(),TrickleDown.TrickleDown);
             root.RegisterCallback<PointerUpEvent>(e=>e.StopImmediatePropagation(),TrickleDown.TrickleDown);
@@ -46,6 +47,7 @@ namespace JunkyardRocketClub
             if(root!=current||!current.styleSheets.Contains(styles))
             {
                 root=current;root.styleSheets.Add(styles);root.style.unityFontDefinition=FontDefinition.FromSDFFont(WorkshopAssets.Active.uiFont);
+                WorkshopControlSkin.Apply(root,owner.session.rig.touch);
                 root.RegisterCallback<PointerDownEvent>(e=>e.StopImmediatePropagation(),TrickleDown.TrickleDown);
                 root.RegisterCallback<PointerUpEvent>(e=>e.StopImmediatePropagation(),TrickleDown.TrickleDown);
             }

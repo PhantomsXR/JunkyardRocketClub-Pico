@@ -322,8 +322,7 @@ namespace JunkyardRocketClub
             pump?.Pulse();
             if(pressure>spec.strength*1.23f)
             {
-                foreach(var p in parts)if(p.attached)p.PlayBurst();
-                for(int i=0;i<7;i++){float angle=i*Mathf.PI*2/7;var chunk=WorkshopArt.Shape("Bottle burst fragment",PrimitiveType.Cube,transform,launchPosition,new Vector3(.04f,.06f,.025f),WorkshopArt.Material(bottle.definition.color));chunk.AddComponent<BoxCollider>();var rb=chunk.AddComponent<Rigidbody>();rb.linearVelocity=new Vector3(Mathf.Cos(angle),.8f,Mathf.Sin(angle))*2;rb.angularVelocity=Vector3.one*4;Destroy(chunk,2);}
+                BurstBottle();
                 Finish(0,"BOTTLE BURST","Lower pressure or use the sturdier bottle.");feedback.Play("fail",launchPosition,hand);
             }
             else if(pressure>spec.strength)Notify("DANGER • VENT OR LAUNCH NOW");
@@ -353,7 +352,7 @@ namespace JunkyardRocketClub
         {
             phase=SessionPhase.Flying;var snapshot=Evaluate();flight=new RocketFlight(snapshot);plotCount=0;rocketScale=bottle.transform.localScale;
             CurrentReport.launchSpec=snapshot;CurrentReport.launchMass=flight.CurrentMass;
-            if(flight.finished){Finish(0,flight.failure,null);return;}
+            if(flight.finished){if(flight.failure=="BOTTLE BURST")BurstBottle();Finish(0,flight.failure,null);return;}
             physicsFlight=bottle.GetComponent<RocketPhysics>();if(!physicsFlight)physicsFlight=bottle.gameObject.AddComponent<RocketPhysics>();
             heightWorkshop?.Build.BeginFlight();physicsFlight.Launch(this,flight,snapshot);
             // Spray follows actual liquid propulsion, not the rocket's whole trajectory.
@@ -449,11 +448,26 @@ namespace JunkyardRocketClub
             {part.body.linearVelocity=Vector3.zero;part.body.angularVelocity=Vector3.zero;
              part.body.collisionDetectionMode=CollisionDetectionMode.ContinuousSpeculative;
              Place(part,bottle.transform,part.assemblyPosition,part.assemblyRotation,true);}
-            CurrentReport=null;MoveRocket(buildPosition);
+            CurrentReport=null;ResetRocketAtBench();
             if(heightWorkshop)heightWorkshop.OnRetry();
             if(rocketScale!=Vector3.zero)bottle.transform.localScale=rocketScale;
             foreach(var part in parts)if(part.attached){part.body.detectCollisions=true;part.ResetPresentation();}
-            pump?.CancelStroke();feedback.Play("snap",buildPosition,hand);Notify(heightWorkshop?"设计已返回 · 改一个零件再试试":"YOUR DESIGN IS BACK • CHANGE ONE THING AND TRY AGAIN");RefreshUI();
+            pump?.CancelStroke();feedback.Play("snap",buildPosition,hand);Notify(heightWorkshop?"已按蓝图重新备好 · 改一个变量再试试":"YOUR DESIGN IS BACK • CHANGE ONE THING AND TRY AGAIN");RefreshUI();
+        }
+        void ResetRocketAtBench()
+        {
+            if(transfer!=null){StopCoroutine(transfer);transfer=null;}IsTransferring=false;
+            if(!bottle)return;var body=bottle.body;
+            if(!body.isKinematic){body.linearVelocity=Vector3.zero;body.angularVelocity=Vector3.zero;}
+            body.collisionDetectionMode=CollisionDetectionMode.ContinuousSpeculative;body.isKinematic=true;body.useGravity=false;
+            body.position=buildPosition;body.rotation=Quaternion.identity;bottle.transform.SetPositionAndRotation(buildPosition,Quaternion.identity);
+            foreach(var part in parts)if(part.attached)part.SyncAssemblyPose();
+        }
+        void BurstBottle()
+        {
+            var pieces=parts.Where(p=>p.attached&&!p.flightDetached).ToArray();
+            feedback.Flight?.BottleBurst(bottle.transform.position,bottle.definition.color,Vector3.zero,pieces);
+            CurrentReport?.events.Add(new FlightEvent{kind="BOTTLE_BURST",time=flight?.elapsed??0,height=flight?.position.y??0});
         }
         void MoveRocket(Vector3 destination)
         {

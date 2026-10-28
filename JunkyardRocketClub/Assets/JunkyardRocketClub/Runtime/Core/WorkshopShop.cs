@@ -88,10 +88,10 @@ namespace JunkyardRocketClub
             if(!d||!session.CanEdit)return null;
             if(d.kind!=PartKind.Bottle&&!session.bottle){session.Notify("先装入瓶体，再添加配件");return null;}
             if(d.kind==PartKind.Bottle&&session.bottle||
-                (d.kind==PartKind.Nose||d.kind==PartKind.Nozzle)&&session.parts.Any(p=>p.attached&&p.definition.kind==d.kind))
+                (d.kind==PartKind.Nose||d.kind==PartKind.Nozzle)&&session.parts.Any(p=>CorePart(p)&&p.definition.kind==d.kind))
             {session.Notify("该接口已有部件，请在组件浮签中更换");return null;}
             if(d.kind==PartKind.Tape&&session.reinforced){session.Notify("瓶体已经加固");return null;}
-            if((d.kind==PartKind.Fin||d.kind==PartKind.Weight)&&session.parts.Count(p=>p.attached&&p.definition.kind==d.kind)>=WorkshopSession.MaxAccessoryCount)
+            if((d.kind==PartKind.Fin||d.kind==PartKind.Weight)&&session.parts.Count(p=>CorePart(p)&&p.definition.kind==d.kind)>=WorkshopSession.MaxAccessoryCount)
             {session.Notify("已达到该类部件的装配上限");return null;}
             if(!session.progress.Owns(d)&&!session.IsLoan(d)&&!session.progress.Buy(d))
             {session.Notify(session.progress.data.goals<d.unlockGoal?"部件尚未解锁":"金币不足");return null;}
@@ -99,6 +99,7 @@ namespace JunkyardRocketClub
             if(!session.TryInstall(part,true)){WorkshopLooseLayout.Park(part);return null;}
             Refresh();return part;
         }
+        bool CorePart(WorkshopPart part)=>part.attached&&(!session.heightWorkshop||!session.heightWorkshop.Build.OwnsPart(part));
         public void Refresh()
         {
             if(!displayStand||catalog==null)return;

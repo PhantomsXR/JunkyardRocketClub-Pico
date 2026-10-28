@@ -40,6 +40,9 @@ namespace JunkyardRocketClub
             settings.name="Height club screen UI";settings.targetTexture=null;settings.clearColor=false;settings.scale=1;settings.referenceResolution=Touch?new Vector2Int(952,440):new Vector2Int(1600,900);settings.match=1;
             document.panelSettings=settings;document.sortingOrder=20;document.visualTreeAsset=Resources.Load<VisualTreeAsset>("HeightWorkshop");panelObject.SetActive(true);
             root=document.rootVisualElement;hud=root.Q("height-hud");Show("modal-layer",false);root.styleSheets.Add(Resources.Load<StyleSheet>("HeightWorkshopStyles"));root.style.unityFontDefinition=FontDefinition.FromSDFFont(WorkshopAssets.Active.uiFont);
+            root.styleSheets.Add(Resources.Load<StyleSheet>("WorkshopSettings"));
+            WorkshopControlSkin.Apply(root,Touch);
+            Bind("modal-dismiss",CloseModal);
             SetSpatialConsole(!(S.rig.desktop||Touch));hud.EnableInClassList("touch",Touch);
             thumbnails=gameObject.AddComponent<HeightBlueprintPreview>();thumbnails.Setup(S);
             Bind("primary",Primary);Bind("countdown-cancel",()=>owner.Advance());Bind("bench-back",Back);Bind("undo",Undo);Bind("redo",()=>S.RedoDesign());
@@ -54,7 +57,7 @@ namespace JunkyardRocketClub
             Bind("water-tab",()=>{waterTab=true;Refresh();});Bind("pressure-tab",()=>{waterTab=false;Refresh();});
             Bind("fill",()=>{S.BeginHeightAssemblyBatch();try{owner.FillSoda();}finally{S.EndHeightAssemblyBatch();}});Bind("less-water",()=>owner.SetFill(S.fill-.1f));Bind("more-water",()=>owner.SetFill(S.fill+.1f));
             Bind("pump",()=>{S.BeginDesignEdit();owner.Pump();});Bind("vent",()=>{S.BeginDesignEdit();owner.ReleasePressure();});
-            SetupPreparation();Bind("preflight-checks",PreflightDetails);Bind("preflight-details",PreflightDetails);Bind("settings-open",Settings);
+            SetupPreparation();Bind("preflight-checks",PreflightDetails);Bind("preflight-details",PreflightDetails);Bind("settings-open",Settings);Bind("principles-open",()=>OpenWaterRocketPrinciples());
             Bind("result-modify",()=>owner.Advance());Bind("retry-same",()=>owner.RetrySame());Bind("result-save",()=>collection.SaveCurrent());Bind("reward-details",RewardDetails);
             Bind("result-library",()=>collection.OpenLogs());Bind("view-follow",()=>owner.FlightCamera.SetWide(false));Bind("view-wide",()=>owner.FlightCamera.SetWide(true));
             Bind("timing-apply",ApplyTiming);
@@ -64,7 +67,7 @@ namespace JunkyardRocketClub
             {var k=kind;var b=ActionButton(root.Q("categories"),CategoryName(k),()=>ChooseCategory(k),"category-"+k,"category-button");b.userData=k;}
             foreach(int n in new[]{1,2,3,4}){int quantity=n;var b=ActionButton(root.Q("quantities"),n+(n==1?" 件":" 片"),()=>{count=quantity;UpdateGhost();Refresh();},"quantity-"+n);b.userData=n;}
             root.RegisterCallback<KeyDownEvent>(KeyDown,TrickleDown.TrickleDown);hud.RegisterCallback<GeometryChangedEvent>(_=>{ApplySafeArea();RefreshLayout();});
-            SetupArtwork();SetupMobileHud();SetupMaterialBrowser();ChooseCategory(PartKind.Fin);Refresh();
+            SetupArtwork();SetupMobileHud();SetupMaterialBrowser();SetupHelpNudge();ChooseCategory(PartKind.Fin);Refresh();
         }
         public static string CategoryName(PartKind kind)=>kind==PartKind.Connector?"连接":kind==PartKind.Utility?"功能":WorkshopShop.CategoryName(kind);
         void Bind(string name,Action action){var b=root.Q<Button>(name);commands[b]=action;b.clicked+=()=>{if(!b.enabledInHierarchy)return;action();Refresh();};}
@@ -125,7 +128,7 @@ namespace JunkyardRocketClub
             if(power)RefreshPreparation();if(countdown)Text("countdown",Mathf.CeilToInt(S.CountdownRemaining).ToString());
             if(watch)RefreshFlight(landing);else Show("record-beat",false);
             if(result&&!archive)RefreshResult();
-            if(S.Notice!=null&&S.Notice!=lastNotice){lastNotice=S.Notice;Toast(S.Notice);}RefreshToast();RefreshLayout();RefreshMobileHud();RefreshPlacementBar();sceneShade?.SetFocus(BenchArea,!assemble&&!power);root.Query<HeightIcon>().ForEach(icon=>icon.RefreshColor());
+            if(S.Notice!=null&&S.Notice!=lastNotice){lastNotice=S.Notice;Toast(S.Notice);}RefreshToast();RefreshLayout();RefreshMobileHud();RefreshPlacementBar();RefreshHelpNudge();sceneShade?.SetFocus(BenchArea,!assemble&&!power);root.Query<HeightIcon>().ForEach(icon=>icon.RefreshColor());
         }
         void ApplySafeArea()
         {
@@ -155,7 +158,7 @@ namespace JunkyardRocketClub
             settings.scale=Mathf.Clamp(S.progress.data.uiScale<=0?1:S.progress.data.uiScale,1,1.5f);hud.EnableInClassList("left-handed",LeftHanded);hud.EnableInClassList("high-contrast",S.progress.data.uiHighContrast);
         }
         void RefreshLayout()
-        {if(hud==null)return;hud.EnableInClassList("narrow",Touch&&hud.resolvedStyle.width<620);hud.EnableInClassList("compact",hud.resolvedStyle.width<(Touch?760:1400));hud.EnableInClassList("short",hud.resolvedStyle.height<(Touch?350:760));hud.EnableInClassList("window-narrow",NarrowWindow);hud.EnableInClassList("tiny-width",TinyWindow);collection?.Resize();}
+        {if(hud==null)return;hud.EnableInClassList("narrow",Touch&&hud.resolvedStyle.width<620);hud.EnableInClassList("compact",hud.resolvedStyle.width<(Touch?760:1400));hud.EnableInClassList("short",hud.resolvedStyle.height<(Touch?350:760));hud.EnableInClassList("window-narrow",NarrowWindow);hud.EnableInClassList("tiny-width",TinyWindow);root.Q("modal-dialog")?.EnableInClassList("settings-compact",hud.resolvedStyle.width<560);root.Q("modal-dialog")?.EnableInClassList("settings-short",Touch&&hud.resolvedStyle.height<330);collection?.Resize();}
         public Rect BenchArea
         {
             get

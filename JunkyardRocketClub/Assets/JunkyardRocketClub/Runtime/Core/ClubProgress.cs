@@ -9,8 +9,9 @@ namespace JunkyardRocketClub
     [Serializable] public sealed class ClubSave
     {
         public int version=1,coins,goals,recordBands,activeMission;
-        public bool heightCatalogMigrated,tutorialSkipped;
+        public bool heightCatalogMigrated,tutorialSkipped,waterRocketHelpIntroduced;
         public int tutorialStep;
+        public string tutorialFirstFlightId;public bool tutorialCompletionSeen;
         public List<BuildNode> buildNodes=new List<BuildNode>();
         public List<SavedDesign> library=new List<SavedDesign>();
         public int nozzleMode=1;

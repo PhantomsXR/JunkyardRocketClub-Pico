@@ -182,7 +182,7 @@ namespace JunkyardRocketClub
             {
                 var d=Definition(n);var part=S.parts.FirstOrDefault(p=>!p.attached&&!p.IsHeld&&p.definition==d)??WorkshopPart.Spawn(d,S,S.buildPosition);
                 var parent=n.parentId=="root"?S.bottle.definition:Definition(nodes.First(x=>x.instanceId==n.parentId));part.FitBottleAttachment(parent);
-                visuals.Add(n.instanceId,part);part.attached=true;part.flightDetached=false;part.pointerParked=false;part.body.detectCollisions=true;part.transform.SetParent(S.bottle.transform,false);part.assemblyPosition=Position(n);part.assemblyRotation=SocketRotation(n,d);
+                visuals.Add(n.instanceId,part);part.ResetPresentation();part.attached=true;part.flightDetached=false;part.pointerParked=false;part.body.detectCollisions=true;part.transform.SetParent(S.bottle.transform,false);part.assemblyPosition=Position(n);part.assemblyRotation=SocketRotation(n,d);
                 part.transform.SetLocalPositionAndRotation(part.assemblyPosition,part.assemblyRotation);part.body.isKinematic=true;part.body.useGravity=false;part.body.position=part.transform.position;part.body.rotation=part.transform.rotation;
             }
             return true;

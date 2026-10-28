@@ -35,6 +35,7 @@ namespace JunkyardRocketClub
                 case "camera":Line(3,7,7,7,9,4,15,4,17,7,21,7,21,20,3,20,3,7);Circle(12,13,4);break;
                 case "book":Line(12,5,8,3,3,3,3,20,8,20,12,22,16,20,21,20,21,3,16,3,12,5,12,22);break;
                 case "settings":for(int i=0;i<8;i++){float angle=i*Mathf.PI/4;Line(12+Mathf.Cos(angle)*7,12+Mathf.Sin(angle)*7,12+Mathf.Cos(angle)*10,12+Mathf.Sin(angle)*10);}Circle(12,12,7);Circle(12,12,3);break;
+                case "help":Circle(12,12,9);Line(9,8,10,6,14,6,16,8,16,10,12,13,12,15);Circle(12,18,.5f);break;
                 case "coin":Circle(12,12,9);Circle(12,12,6);break;
                 case "check":Line(5,12,10,17,20,6);break;
                 case "lock":Line(6,10,18,10,18,21,6,21,6,10);Line(8,10,8,6,10,3,14,3,16,6,16,10);break;
@@ -83,7 +84,8 @@ namespace JunkyardRocketClub
             foreach(var button in root.Q("categories").Children())if(button is Button b){b.Add(new HeightIcon(b.userData.ToString()));b.AddToClassList("category-art");}
             void Icon(string name,string symbol,string caption)
             {var b=root.Q<Button>(name);b.text=caption;b.tooltip=caption.Length>0?caption:symbol=="settings"?"选项":"";b.Add(new HeightIcon(symbol));b.AddToClassList("icon-button");}
-            Icon("undo","undo","撤销");Icon("redo","redo","重做");Icon("camera-reset","camera","视角");Icon("collection-open","book","蓝图库");Icon("settings-open","settings","");
+            Icon("undo","undo","撤销");Icon("redo","redo","重做");Icon("camera-reset","camera","视角");Icon("collection-open","book","蓝图库");Icon("settings-open","help","");
+            root.Q("settings-open").tooltip="帮助与设置";
             root.Q("points").Add(new HeightIcon("coin"));
             root.Q("goal-note").Insert(0,new HeightPaperShape());
             var tape=new VisualElement{pickingMode=PickingMode.Ignore};tape.AddToClassList("paper-tape");root.Q("object-name").Add(tape);

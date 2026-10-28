@@ -268,7 +268,7 @@ namespace JunkyardRocketClub.Editor
             var garden=root.transform.Cast<Transform>().FirstOrDefault(t=>t.name=="Garden lawn");
             if(garden){garden.localScale=new Vector3(150,.2f,150);garden.GetComponent<Renderer>().sharedMaterial=finishes["Lawn"];}
             var scenery=new GameObject("Lakeside scenery").transform;scenery.SetParent(root.transform,false);
-            Model("OpenClubhouse",scenery);
+            Model("OpenClubhouse",scenery);WorkshopWorldEnvironment.OpenWorkshop(scenery);
             var ambience=new GameObject("Lakeside ambience");ambience.transform.SetParent(scenery,false);ambience.transform.localPosition=new Vector3(0,1.5f,9);
             ambience.AddComponent<WorkshopAmbience>().clip=AssetDatabase.LoadAssetAtPath<AudioClip>(R+"Audio/lakeside-ambience.wav");
             Box("Workshop floor physics",scenery,new Vector3(0,-.03f,-.5f),new Vector3(4.9f,.06f,3.16f),finishes["OakDark"],true).GetComponent<Renderer>().enabled=false;
@@ -286,7 +286,7 @@ namespace JunkyardRocketClub.Editor
             }
             Model("AlpineRidge",scenery).transform.localScale=new Vector3(1,.90f,1.10f);
             var lake=WorkshopArt.Shape("Lake with wind ripples",PrimitiveType.Cylinder,scenery,new Vector3(0,.023f,23),new Vector3(52,.009f,25),finishes["Blue"]);
-            var water=AssetDatabase.LoadAssetAtPath<Material>(R+"Art/Materials/Lakeside/Lake.mat");if(!water){water=new Material(Shader.Find("JunkyardRocketClub/Lakeside Water"));AssetDatabase.CreateAsset(water,R+"Art/Materials/Lakeside/Lake.mat");}lake.GetComponent<Renderer>().sharedMaterial=water;
+            var water=AssetDatabase.LoadAssetAtPath<Material>(R+"Art/Materials/Lakeside/Lake.mat");if(!water){water=new Material(Shader.Find("JunkyardRocketClub/Lakeside Water"));AssetDatabase.CreateAsset(water,R+"Art/Materials/Lakeside/Lake.mat");}lake.GetComponent<Renderer>().sharedMaterial=water;WorkshopStylizedWaterAuthoring.ConfigureSurface(lake);
             for(int i=0;i<48;i++)
             {
                 float x,z,scale;

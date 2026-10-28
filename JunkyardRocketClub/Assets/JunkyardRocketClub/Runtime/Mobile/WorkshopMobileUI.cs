@@ -16,6 +16,7 @@ namespace JunkyardRocketClub
             document=GetComponent<UIDocument>();settings=Instantiate(assets.mobilePanel);document.panelSettings=settings;document.sortingOrder=100;
             document.visualTreeAsset=assets.mobileUI;root=document.rootVisualElement;root.style.unityFontDefinition=FontDefinition.FromSDFFont(assets.uiFont);
             if(assets.mobileStyles)root.styleSheets.Add(assets.mobileStyles);
+            WorkshopControlSkin.Apply(root,true);
             root.pickingMode=PickingMode.Ignore;root.Q("phone-root").pickingMode=PickingMode.Ignore;safe=root.Q("safe");safe.pickingMode=PickingMode.Ignore;
             back=root.Q<Button>("back");Refresh();
         }

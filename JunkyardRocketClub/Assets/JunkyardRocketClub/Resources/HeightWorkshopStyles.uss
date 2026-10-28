@@ -100,9 +100,6 @@ ScrollView { flex-shrink:1; }
 .readout-row { flex-direction:row; align-items:center; justify-content:space-between; margin-top:14px; margin-bottom:6px; }
 .readout-row .number { font-size:31px; -unity-font-style:bold; }
 #water-slider, #pressure-slider { height:48px; min-height:48px; margin:0 8px 0 0; }
-.unity-base-slider__tracker { height:5px; background-color:rgb(194,191,169); border-radius:3px; }
-.unity-base-slider__dragger { width:22px; height:22px; margin-top:-8px; background-color:rgb(233,92,54); border-width:0; border-radius:11px; }
-.unity-base-slider__dragger-border { border-width:0; }
 .water-presets { margin-top:4px; margin-bottom:12px; }
 .water-presets Button { font-size:16px; }
 .pressure-scale { height:9px; min-height:9px; flex-direction:row; position:relative; margin-top:9px; margin-bottom:13px; border-radius:4px; }
@@ -232,7 +229,7 @@ TextField { min-height:48px; font-size:20px; margin-bottom:14px; }
 .touch .power-panel { right:24px; top:78px; bottom:94px; width:300px; padding:12px; }
 .touch .power-heading,.touch .power-subheading { display:none; }.touch .power-tabs { display:flex; margin-bottom:5px; }.touch .power-tabs Button { font-size:14px; padding:2px; }
 .touch .readout-row { margin-top:3px; margin-bottom:0; font-size:16px; }.touch .readout-row .number { font-size:24px; }
-.touch #water-slider,.touch #pressure-slider { height:42px; min-height:42px; }
+.touch #water-slider,.touch #pressure-slider { height:50px; min-height:50px; }
 .touch .water-presets { margin:0 0 4px; }.touch .water-presets Button { font-size:13px; min-height:44px; height:44px; }
 .touch #water-state { font-size:13px; margin:3px 0 0; }.touch .pressure-scale { margin:6px 0; height:8px; min-height:8px; }
 .touch .risk-box { font-size:14px; padding:7px 8px; margin:4px 0; min-height:32px; }.touch .pump-actions,.touch #preflight-details { display:none; }
@@ -282,8 +279,6 @@ Label { margin:0; padding:0; }
 .goal-title { height:42px; white-space:nowrap; }
 .goal-data { height:24px; margin-top:4px; white-space:nowrap; }
 .material-content { padding:16px 10px; }
-#part-browser .unity-scroller--vertical { width:6px; }
-#part-browser .unity-scroller--vertical .unity-scroller__low-button, #part-browser .unity-scroller--vertical .unity-scroller__high-button { display:none; }
 .part-tile { width:47%; height:140px; min-height:140px; padding:5px 2px; }
 .tile-copy { width:100%; }
 .tile-name { height:24px; white-space:nowrap; font-size:13px; }
@@ -322,10 +317,6 @@ Label { margin:0; padding:0; }
 .touch.narrow .result-links Button { margin-right:6px; font-size:12px; }
 
 .touch .toast { bottom:155px; }
-.unity-scroller--vertical { width:7px; margin-left:8px; }
-.unity-scroller--vertical .unity-scroller__low-button,.unity-scroller--vertical .unity-scroller__high-button { display:none; }
-.unity-scroller--vertical .unity-base-slider__dragger { background-color:rgb(116,145,134); border-width:0; border-radius:4px; min-width:5px; }
-.unity-scroller--vertical .unity-base-slider__tracker { background-color:rgba(31,62,64,.08); }
 
 .touch.short .tools { flex-direction:row; top:74px; bottom:auto; }
 .touch.narrow.preparing .checks { display:none; }
@@ -448,9 +439,6 @@ Button { transition-property:background-color,border-color; transition-duration:
 .touch.editing .materials { right:264px; }
 #remove-core,#remove-module { margin-top:8px; flex-shrink:0; }
 .touch #remove-core,.touch #remove-module { height:50px; min-height:50px; font-size:14px; }
-/* Slider thumb styles must not inflate the vertical scroll bar outside its panel. */
-.unity-scroller--vertical .unity-base-slider__dragger { width:5px; min-width:5px; margin-top:0; border-radius:3px; }
-.unity-scroller--vertical .unity-base-slider__tracker { width:3px; height:auto; top:0; bottom:0; }
 
 /* Phone-only HUD: one header, one material row, and context only when requested. */
 .touch .brand { width:auto; min-width:90px; flex-grow:1; flex-shrink:1; }
@@ -532,9 +520,6 @@ Button { transition-property:background-color,border-color; transition-duration:
 .touch .tile-state { display:flex; font-size:12px; height:17px; white-space:nowrap; }
 .touch .tile-name { height:19px; white-space:nowrap; text-overflow:ellipsis; overflow:hidden; }
 .touch .part-thumb { height:40px; min-height:40px; }
-.touch #part-browser .unity-scroller--horizontal { height:4px; min-height:4px; margin-top:2px; }
-.touch #part-browser .unity-scroller--horizontal .unity-scroller__low-button,.touch #part-browser .unity-scroller--horizontal .unity-scroller__high-button { display:none; }
-.touch #part-browser .unity-scroller--horizontal .unity-base-slider__dragger { height:3px; min-height:3px; border-radius:2px; background-color:rgba(241,230,205,.5); }
 .touch.editing #selection-panel,.touch.placing #selection-panel,.touch.left-handed.editing #selection-panel,.touch.left-handed.placing #selection-panel { left:16px; right:16px; height:76px; padding:7px; }
 .part-actions { flex-shrink:0; margin-top:8px; }
 .part-actions Button { flex-grow:1; flex-basis:0; min-width:0; padding:4px; margin-right:4px; }
@@ -561,3 +546,70 @@ Button { transition-property:background-color,border-color; transition-duration:
 .touch .placement-error #placement-caption { color:rgb(155,58,34); }
 .wallet { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .touch .wallet,.touch.compact .wallet { min-width:98px; }
+
+/* Optional science help reuses the existing header slot and modal safe area. */
+#settings-open.help-new { border-color:rgb(245,196,83); color:rgb(245,196,83); }
+.power-title { align-items:center; flex-shrink:0; margin-bottom:4px; }
+.power-title .power-heading { flex-grow:1; flex-shrink:1; min-width:0; margin:0; }
+#principles-open { min-width:70px; min-height:44px; height:44px; font-size:15px; margin-left:8px; padding:4px; }
+.touch #principles-open { min-width:64px; min-height:50px; height:50px; font-size:14px; }
+.air-space-track { height:7px; min-height:7px; flex-direction:row; margin:4px 0; border-radius:4px; overflow:hidden; }
+#water-share { background-color:rgb(36,145,199); }
+#air-share { background-color:rgb(229,166,56); }
+.air-space-readout { font-size:14px; margin-bottom:8px; white-space:normal; }
+.touch .air-space-readout { font-size:12px; }
+.modal-dialog.principles-dialog { width:700px; max-width:90%; padding:22px; }
+.principles-dialog .modal-title { font-size:25px; margin-bottom:10px; }
+.principles-dialog .modal-actions { margin-top:10px; flex-wrap:wrap; flex-shrink:0; }
+.principles-dialog .modal-actions Button { min-width:90px; margin-left:5px; margin-bottom:0; }
+.principles-stages { flex-shrink:0; margin-bottom:8px; }
+.principles-stages Button { flex-grow:1; flex-basis:0; min-width:0; min-height:44px; height:44px; font-size:15px; padding:3px; margin-right:4px; }
+.principles-stages #principles-play { flex-grow:0; flex-basis:70px; margin-right:0; }
+.principles-main { flex-direction:row; align-items:center; }
+.principles-picture { width:40%; flex-shrink:0; margin-right:14px; }
+.principles-diagram { height:210px; min-height:150px; }
+.principles-legend { font-size:12px; -unity-text-align:middle-center; white-space:normal; color:rgb(80,98,88); }
+.principles-copy { flex-grow:1; flex-shrink:1; min-width:0; }
+.principles-heading { font-size:21px; -unity-font-style:bold; white-space:normal; margin-bottom:12px; }
+.principles-explanation { font-size:18px; white-space:normal; color:rgb(65,84,77); margin-bottom:12px; }
+.principles-key { font-size:15px; white-space:normal; color:rgb(69,104,92); }
+.principles-experiment { margin-top:8px; padding:10px; background-color:rgba(34,51,62,.06); border-radius:6px; }
+.principles-control-label { font-size:16px; flex-grow:1; }
+.principles-amount { font-size:16px; -unity-font-style:bold; }
+#principles-fill { height:34px; min-height:34px; margin:2px 0; }
+.principles-tradeoff { font-size:15px; white-space:normal; }
+.principles-note { font-size:13px; white-space:normal; color:rgb(80,98,88); margin-top:9px; }
+.touch .modal-dialog.principles-dialog { width:620px; max-width:92%; max-height:92%; padding:14px 18px; }
+.touch .principles-dialog .modal-title { font-size:20px; margin-bottom:6px; }
+.touch .principles-dialog .modal-actions { margin-top:6px; }
+.touch .principles-dialog .modal-actions Button { min-height:50px; height:50px; font-size:14px; min-width:82px; padding:4px 8px; }
+.touch .principles-stages { margin-bottom:4px; }
+.touch .principles-stages Button { height:50px; min-height:50px; font-size:14px; }
+.touch .principles-diagram { height:146px; min-height:146px; }
+.touch .principles-picture { width:34%; margin-right:12px; }
+.touch .principles-heading { font-size:17px; margin-bottom:7px; }
+.touch .principles-explanation { font-size:14px; margin-bottom:7px; }
+.touch .principles-key { font-size:13px; }
+.touch .principles-experiment { margin-top:4px; padding:6px 9px; }
+.touch .principles-control-label,.touch .principles-amount { font-size:13px; }
+.touch #principles-fill { height:50px; min-height:50px; }
+.touch .principles-tradeoff,.touch .principles-note { font-size:12px; }
+.touch .principles-note { margin-top:6px; }
+.touch.window-narrow .principles-main { flex-direction:column; align-items:stretch; }
+.touch.window-narrow .principles-picture { width:100%; margin-right:0; }
+.touch.window-narrow .principles-diagram { height:160px; min-height:160px; }
+.touch.window-narrow .principles-heading { margin-top:8px; }
+.touch.window-narrow .principles-stages Button { font-size:12px; }
+.principles-tabs { margin-bottom:8px; flex-shrink:0; }
+.principles-tabs Button { flex-grow:1; flex-basis:0; min-width:0; height:44px; min-height:44px; margin-right:4px; font-size:17px; }
+#principles-experiment-tab { margin-right:0; }
+.touch .principles-tabs { margin-bottom:5px; }
+.touch .principles-tabs Button { height:50px; min-height:50px; font-size:15px; }
+.touch .principles-diagram { height:125px; min-height:125px; }
+.touch .principles-legend { font-size:11px; }
+.touch.window-narrow .principles-diagram { height:145px; min-height:145px; }
+.power-title #principles-open { flex-grow:0; flex-shrink:0; }
+.touch .power-title { display:none; }
+.touch .power-tabs #principles-open { flex-grow:0; flex-basis:64px; flex-shrink:0; width:64px; min-width:64px; min-height:50px; height:50px; margin-left:4px; margin-right:0; }
+.readout-row .air-space-readout { margin:0; flex-shrink:1; font-size:16px; }
+.touch .readout-row .air-space-readout { font-size:13px; }

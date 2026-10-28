@@ -71,7 +71,7 @@ namespace JunkyardRocketClub
             if(session.phase==SessionPhase.Result)
             {
                 if(landedAt<0)landedAt=Time.unscaledTime;
-                if(Time.unscaledTime-landedAt>=1.0f)ReturnToBench();return;
+                if(Time.unscaledTime-landedAt>=1.0f&&Time.unscaledTime>=(session.feedback.Flight?session.feedback.Flight.EffectHoldUntil:0))ReturnToBench();return;
             }
             if(session.phase==SessionPhase.Build){ReturnToBench();return;}
             if(session.phase!=SessionPhase.Flying)

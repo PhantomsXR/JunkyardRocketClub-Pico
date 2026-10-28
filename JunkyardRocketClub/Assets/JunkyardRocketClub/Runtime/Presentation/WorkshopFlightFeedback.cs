@@ -7,7 +7,7 @@ namespace JunkyardRocketClub
 {
     // Flight beats come from PhysX events. The presentation never invents milestones.
     [DefaultExecutionOrder(140)]
-    public sealed class WorkshopFlightFeedback:MonoBehaviour
+    public sealed partial class WorkshopFlightFeedback:MonoBehaviour
     {
         [Serializable] public sealed class Cue
         {public string kind,clip;public int frame;public float time,gain;public double dspTime;public Vector3 position;}
@@ -34,7 +34,7 @@ namespace JunkyardRocketClub
             thrust=Source("Pressure jet",.72f);thrust.clip=WorkshopAssets.Get<AudioClip>("Audio/thrust-loop");thrust.loop=true;
             air=Source("Flight air",.75f);air.clip=WorkshopAssets.Get<AudioClip>("Audio/flight-air");air.loop=true;
             var go=new GameObject("Flight pressure and contact spray");go.transform.SetParent(transform,false);mist=go.AddComponent<ParticleSystem>();mist.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);
-            var main=mist.main;main.playOnAwake=false;main.loop=false;main.maxParticles=96;main.simulationSpace=ParticleSystemSimulationSpace.World;main.startSpeed=0;main.startLifetime=.4f;main.startSize=.12f;main.gravityModifier=.6f;
+            var main=mist.main;main.playOnAwake=false;main.loop=false;main.maxParticles=256;main.simulationSpace=ParticleSystemSimulationSpace.World;main.startSpeed=0;main.startLifetime=.4f;main.startSize=.12f;main.gravityModifier=.6f;
             var emission=mist.emission;emission.enabled=false;var shape=mist.shape;shape.enabled=false;
             var fade=mist.colorOverLifetime;fade.enabled=true;var gradient=new Gradient();gradient.SetKeys(new[]{new GradientColorKey(Color.white,0),new GradientColorKey(Color.white,1)},new[]{new GradientAlphaKey(0,0),new GradientAlphaKey(1,.07f),new GradientAlphaKey(0,1)});fade.color=gradient;
             var size=mist.sizeOverLifetime;size.enabled=true;size.size=new ParticleSystem.MinMaxCurve(1,AnimationCurve.Linear(0,.45f,1,1.5f));
@@ -113,7 +113,7 @@ namespace JunkyardRocketClub
             AmbienceGain=Mathf.MoveTowards(AmbienceGain,flying||session.phase==SessionPhase.Countdown||Time.unscaledTime-landingAt<.6f?.48f:1,Time.unscaledDeltaTime*3);
             if(session.phase==SessionPhase.Build&&(LastStage!=""||mist.particleCount>0))ResetEffects();
             for(int i=0;i<rings.Length;i++)if(rings[i].enabled)
-            {ages[i]+=Time.deltaTime;float t=ages[i]/lifetimes[i];rings[i].transform.localScale=Vector3.one*Mathf.Lerp(.3f,radii[i],Mathf.Clamp01(t));var color=rings[i].startColor;color.a=Mathf.Clamp01(1-t);rings[i].startColor=rings[i].endColor=color;rings[i].widthMultiplier=1;rings[i].startWidth=rings[i].endWidth=.009f*Mathf.Clamp01(1-t);if(t>=1)rings[i].enabled=false;}
+            {ages[i]+=Time.deltaTime;float t=ages[i]/lifetimes[i];rings[i].transform.localScale=Vector3.one*Mathf.Lerp(.3f,radii[i],Mathf.Clamp01(t));var color=rings[i].startColor;color.a=Mathf.Clamp01(1-t)*(session.heightWorkshop?.28f:1);rings[i].startColor=rings[i].endColor=color;rings[i].widthMultiplier=1;rings[i].startWidth=rings[i].endWidth= (session.heightWorkshop?.005f:.009f)*Mathf.Clamp01(1-t);if(t>=1)rings[i].enabled=false;}
         }
         void LateUpdate()
         {
@@ -136,8 +136,8 @@ namespace JunkyardRocketClub
             caption.alpha=Mathf.Clamp01((1-t)/.22f);
         }
         public void ResetEffects()
-        {thrust.Stop();air.Stop();thrust.volume=air.volume=0;foreach(var source in sources.Values)source.Stop();mist.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);foreach(var ring in rings)ring.enabled=false;jetCore.enabled=false;caption.gameObject.SetActive(false);LastStage="";}
+        {ClearImpacts();thrust.Stop();air.Stop();thrust.volume=air.volume=0;foreach(var source in sources.Values)source.Stop();mist.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);foreach(var ring in rings)ring.enabled=false;jetCore.enabled=false;caption.gameObject.SetActive(false);LastStage="";}
         void OnDisable(){if(thrust)ResetEffects();}
-        void OnDestroy(){if(textMaterial)Destroy(textMaterial);}
+        void OnDestroy(){ClearImpacts();if(shardMesh)Destroy(shardMesh);if(shardMaterial)Destroy(shardMaterial);if(textMaterial)Destroy(textMaterial);}
     }
 }

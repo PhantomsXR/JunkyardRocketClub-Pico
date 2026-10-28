@@ -1,0 +1,69 @@
+/* Value controls and scroll-position controls intentionally have separate selectors. */
+.club-controls .club-value-slider { min-height:44px; }
+.club-controls .club-value-slider .unity-base-slider__drag-container { min-height:44px; }
+.club-controls-touch .club-value-slider,.club-controls-touch .club-value-slider .unity-base-slider__drag-container { min-height:50px; }
+.club-controls .club-value-slider .unity-base-slider__tracker { height:8px; min-height:8px; top:50%; margin-top:-4px; border-width:0; border-radius:4px; background-color:rgb(205,199,178); }
+.club-controls .club-value-slider .unity-base-slider__fill { height:8px; min-height:8px; border-width:0; border-radius:4px; background-color:rgb(78,128,123); }
+.club-controls .club-value-slider .unity-base-slider__dragger { top:50%; margin-top:-13px; width:28px; min-width:28px; height:26px; min-height:26px; border-width:2px; border-color:rgb(65,102,97); border-radius:9px; background-color:rgb(255,249,231); }
+.club-controls .club-value-slider .unity-base-slider__dragger-border { display:none; }
+.club-controls .club-slider-grip { position:absolute; left:0; right:0; top:0; bottom:0; flex-direction:row; justify-content:center; align-items:center; }
+.club-controls .club-grip-line { width:2px; height:8px; margin-left:1px; margin-right:1px; border-radius:1px; background-color:rgb(111,137,123); }
+.club-controls .club-value-slider:hover .unity-base-slider__dragger { border-color:rgb(42,80,78); background-color:rgb(255,253,243); }
+.club-controls .club-value-slider:focus .unity-base-slider__dragger { border-color:rgb(172,116,41); }
+.club-controls .club-value-slider .unity-base-slider__drag-container:active .unity-base-slider__dragger { background-color:rgb(245,218,154); border-color:rgb(124,86,39); }
+.club-controls .club-value-slider:disabled { opacity:.48; }
+.club-controls .club-value-slider:disabled .unity-base-slider__fill { background-color:rgb(142,153,137); }
+.club-controls #water-slider .unity-base-slider__fill,.club-controls #principles-fill .unity-base-slider__fill { background-color:rgb(64,139,155); }
+.club-controls .club-value-slider.control-edge .unity-base-slider__fill { background-color:rgb(183,140,57); }
+.club-controls .club-value-slider.control-danger .unity-base-slider__fill { background-color:rgb(181,89,65); }
+.club-controls-touch .club-value-slider .unity-base-slider__tracker,.club-controls-touch .club-value-slider .unity-base-slider__fill { height:10px; min-height:10px; }
+.club-controls-touch .club-value-slider .unity-base-slider__tracker { margin-top:-5px; }
+.club-controls-touch .club-value-slider .unity-base-slider__dragger { width:32px; min-width:32px; height:30px; min-height:30px; margin-top:-15px; border-radius:10px; }
+
+/* The scrollbar's hit lane is wider than its painted capsule. No arrows or box outlines. */
+.club-controls .unity-scroller { background-color:transparent; border-width:0; padding:0; }
+.club-controls .unity-scroller__low-button,.club-controls .unity-scroller__high-button { display:none; }
+.club-controls .unity-scroller .unity-base-slider { margin:0; padding:0; border-width:0; min-width:0; min-height:0; background-color:transparent; }
+.club-controls .unity-scroller .unity-base-slider__drag-container { margin:0; padding:0; border-width:0; background-color:transparent; }
+.club-controls .unity-scroller .unity-base-slider__dragger-border { display:none; }
+.club-controls .unity-scroller .unity-base-slider__tracker { border-width:0; background-color:rgba(241,230,205,.10); border-radius:4px; }
+.club-controls .unity-scroller .unity-base-slider__dragger { border-width:0; margin:0; border-radius:4px; background-color:rgb(171,190,176); }
+.club-controls .unity-scroller:hover .unity-base-slider__dragger { background-color:rgb(233,218,174); }
+.club-controls .unity-scroller .unity-base-slider:focus .unity-base-slider__dragger { background-color:rgb(233,190,99); }
+.club-controls .unity-scroller .unity-base-slider__drag-container:active .unity-base-slider__dragger { background-color:rgb(233,190,99); }
+.club-controls .unity-scroller--vertical { width:14px; min-width:14px; margin-left:4px; }
+.club-controls .unity-scroller--vertical .unity-base-slider__tracker { left:4px; right:4px; top:0; bottom:0; width:auto; height:auto; min-height:0; margin:0; }
+.club-controls .unity-scroller--vertical .unity-base-slider__dragger { left:4px; top:0; width:6px; min-width:6px; min-height:24px; }
+.club-controls .unity-scroller--horizontal { height:12px; min-height:12px; margin-top:2px; }
+.club-controls .unity-scroller--horizontal .unity-base-slider__tracker { left:0; right:0; top:4px; bottom:4px; width:auto; height:auto; min-height:0; margin:0; }
+.club-controls .unity-scroller--horizontal .unity-base-slider__dragger { top:4px; height:4px; min-height:4px; min-width:32px; }
+.club-controls-touch .unity-scroller--horizontal { height:6px; min-height:6px; }
+.club-controls-touch .unity-scroller--horizontal .unity-base-slider__tracker { top:1px; bottom:1px; }
+.club-controls-touch .unity-scroller--horizontal .unity-base-slider__dragger { top:1px; }
+.club-controls .paper .unity-scroller .unity-base-slider__tracker,.club-controls .archive-page .unity-scroller .unity-base-slider__tracker { background-color:rgba(34,65,64,.09); }
+.club-controls .paper .unity-scroller .unity-base-slider__dragger,.club-controls .archive-page .unity-scroller .unity-base-slider__dragger { background-color:rgb(93,130,119); }
+.club-controls .paper .unity-scroller:hover .unity-base-slider__dragger,.club-controls .archive-page .unity-scroller:hover .unity-base-slider__dragger { background-color:rgb(51,96,89); }
+.club-controls .paper .unity-scroller .unity-base-slider__drag-container:active .unity-base-slider__dragger,.club-controls .archive-page .unity-scroller .unity-base-slider__drag-container:active .unity-base-slider__dragger { background-color:rgb(146,105,47); }
+.club-controls .unity-scroller:disabled { opacity:.4; }
+
+/* The material tray retains its existing height on a phone. */
+.club-controls .touch #selection-panel .part-tile,.club-controls .touch.placing #selection-panel .part-tile.selected { height:52px; min-height:52px; }
+.club-controls .high-contrast .club-value-slider .unity-base-slider__tracker { background-color:rgb(180,174,151); }
+.club-controls .high-contrast .club-value-slider .unity-base-slider__fill { background-color:rgb(37,96,91); }
+.club-controls .high-contrast .club-value-slider .unity-base-slider__dragger { border-color:rgb(28,64,61); }
+.club-controls .high-contrast .unity-scroller .unity-base-slider__dragger { background-color:rgb(246,232,194); }
+.club-controls .high-contrast .paper .unity-scroller .unity-base-slider__dragger,.club-controls .high-contrast .archive-page .unity-scroller .unity-base-slider__dragger { background-color:rgb(35,82,75); }
+
+/* Labelled timing fields stack their caption above the track and its numeric entry. */
+.club-controls #timing-controls .club-value-slider { flex-direction:column; align-items:stretch; height:auto; min-height:82px; }
+.club-controls #timing-controls .club-value-slider > .unity-base-field__label { height:20px; min-height:20px; flex-grow:0; flex-shrink:0; margin-bottom:4px; }
+.club-controls #timing-controls .club-value-slider .unity-base-slider__input { min-width:0; height:50px; min-height:50px; flex-shrink:0; }
+.club-controls #timing-controls .club-value-slider .unity-base-slider__drag-container { min-width:50px; flex-grow:1; flex-shrink:1; flex-basis:0; }
+.club-controls .club-value-slider .unity-base-slider__text-field { width:62px; min-width:62px; flex-grow:0; flex-shrink:0; height:36px; min-height:36px; font-size:15px; margin:0 0 0 8px; align-self:center; }
+.club-controls .club-value-slider .unity-base-slider__text-field .unity-base-text-field__input { padding:4px 6px; border-radius:7px; border-width:1px; border-color:rgba(42,80,78,.35); background-color:rgb(255,249,231); color:rgb(34,65,63); font-size:15px; -unity-text-align:middle-center; }
+.club-controls .club-value-slider .unity-base-slider__text-field:focus .unity-base-text-field__input { border-color:rgb(172,116,41); }
+.club-controls .high-contrast #water-slider .unity-base-slider__fill,.club-controls .high-contrast #principles-fill .unity-base-slider__fill { background-color:rgb(32,89,104); }
+.club-controls .high-contrast .club-value-slider.control-edge .unity-base-slider__fill { background-color:rgb(131,91,29); }
+.club-controls .high-contrast .club-value-slider.control-danger .unity-base-slider__fill { background-color:rgb(136,51,35); }
+
+.club-controls .paper .club-value-slider .unity-base-slider__label { color:rgb(65,84,77); }

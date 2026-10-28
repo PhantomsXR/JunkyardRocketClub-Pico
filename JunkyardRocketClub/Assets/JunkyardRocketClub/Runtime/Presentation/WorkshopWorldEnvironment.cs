@@ -37,7 +37,8 @@ namespace JunkyardRocketClub
             if(old){foreach(var r in old.GetComponents<Renderer>())r.enabled=false;foreach(var collider in old.GetComponents<Collider>())collider.enabled=false;}
             foreach(var ridge in GetComponentsInChildren<Transform>(true).Where(t=>t.name=="AlpineRidge").ToArray())ridge.gameObject.SetActive(false);
             BuildTerrain(session.rig.touch?64:96,session.rig.touch?48:64);
-            RefineLake();
+            RefineLake();OpenWorkshop(transform);
+            var cameraData=session.rig.view.GetComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>();if(cameraData)cameraData.requiresDepthTexture=true;
         }
 
         static float Smooth(float a,float b,float value)=>Mathf.SmoothStep(0,1,Mathf.InverseLerp(a,b,value));
@@ -113,9 +114,15 @@ namespace JunkyardRocketClub
         void RefineLake()
         {
             var lake=GetComponentsInChildren<Transform>(true).FirstOrDefault(t=>t.name=="Lake with wind ripples");if(!lake)return;
-            const int segments=192;var vertices=new Vector3[segments+1];var normals=new Vector3[vertices.Length];var indices=new int[segments*3];vertices[0]=Vector3.up;normals[0]=Vector3.up;
-            for(int i=0;i<segments;i++){float angle=i*Mathf.PI*2/segments;vertices[i+1]=new Vector3(Mathf.Cos(angle)*.5f,1,Mathf.Sin(angle)*.5f);normals[i+1]=Vector3.up;indices[i*3]=0;indices[i*3+1]=(i+1)%segments+1;indices[i*3+2]=i+1;}
-            var mesh=new Mesh{name="Smooth lake surface"};mesh.vertices=vertices;mesh.normals=normals;mesh.triangles=indices;mesh.RecalculateBounds();meshes.Add(mesh);lake.GetComponent<MeshFilter>().sharedMesh=mesh;
+            lake.gameObject.AddComponent<WorkshopLakeSurface>().Setup(FindAnyObjectByType<WorkshopSession>().rig.touch);
+        }
+        public static int OpenWorkshop(Transform root)
+        {
+            int count=0;
+            foreach(var model in root.GetComponentsInChildren<Transform>(true).Where(t=>t.name=="OpenClubhouse"))
+                foreach(var part in model.GetComponentsInChildren<MeshRenderer>(true))
+                    if(!part.name.StartsWith("Oak deck board")&&part.gameObject.activeSelf){part.gameObject.SetActive(false);count++;}
+            return count;
         }
         void OnDestroy()
         {
