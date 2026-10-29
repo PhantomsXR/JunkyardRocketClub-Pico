@@ -1,0 +1,104 @@
+{
+  "passed": true,
+  "date": "2026-10-30",
+  "scope": "Replay-only PET mesh retention and iOS AVFoundation export pipeline; live-game bottle shader preserved",
+  "editor": {
+    "PC": {
+      "passed": true,
+      "checks": 56,
+      "errors": [],
+      "renderDiagnostics": [
+        "PET shell vertices=2469 tangent=True readable=False scale=(0.06, 0.36, 0.06) dissolve=0",
+        "PET shell vertices=2469 tangent=True readable=False scale=(0.05, 0.29, 0.05) dissolve=0",
+        "PET high-altitude visible pixels, mode 0=imported 1=no-tangent 2=GPU-only: 0: 23049",
+        "PET high-altitude visible pixels, mode 0=imported 1=no-tangent 2=GPU-only: 1: 22857",
+        "PET high-altitude visible pixels, mode 0=imported 1=no-tangent 2=GPU-only: 2: 22857"
+      ],
+      "evidence": "PC/validation.json",
+      "video": "/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/Design/MediaRepairV30/PC/JRC-20261030-013508-1e8e06.mp4"
+    },
+    "Phone": {
+      "passed": true,
+      "checks": 59,
+      "errors": [],
+      "renderDiagnostics": [
+        "PET shell vertices=2469 tangent=True readable=False scale=(0.06, 0.36, 0.06) dissolve=0",
+        "PET shell vertices=2469 tangent=True readable=False scale=(0.05, 0.29, 0.05) dissolve=0",
+        "PET high-altitude visible pixels, mode 0=imported 1=no-tangent 2=GPU-only: 0: 22209",
+        "PET high-altitude visible pixels, mode 0=imported 1=no-tangent 2=GPU-only: 1: 22083",
+        "PET high-altitude visible pixels, mode 0=imported 1=no-tangent 2=GPU-only: 2: 22083"
+      ],
+      "evidence": "Phone/validation.json",
+      "video": "/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/Design/MediaRepairV30/Phone/JRC-20261030-013840-888c21.mp4"
+    }
+  },
+  "nativeEncoder": {
+    "passed": true,
+    "platform": "macOS AVFoundation using the same Objective-C++ encoder source, UIKit branch excluded",
+    "playerBuild": false,
+    "testHarnessCompiled": true,
+    "deviceTest": false,
+    "cases": [
+      {
+        "case": "landscape",
+        "width": 1920,
+        "height": 1080,
+        "frames": 120,
+        "duration": "4.000000",
+        "audioDuration": "4.000000",
+        "audioRms": 0.08294696370123003,
+        "temporaryStreamsCleaned": true
+      },
+      {
+        "case": "portrait",
+        "width": 1080,
+        "height": 1920,
+        "frames": 120,
+        "duration": "4.000000",
+        "audioDuration": "4.000000",
+        "audioRms": 0.08294696370123003,
+        "temporaryStreamsCleaned": true
+      },
+      {
+        "case": "long",
+        "width": 640,
+        "height": 360,
+        "frames": 1800,
+        "duration": "60.000000",
+        "audioDuration": "60.000000",
+        "audioRms": 0.08294696370123003,
+        "temporaryStreamsCleaned": true
+      }
+    ],
+    "cancellationCleaned": true,
+    "sourceSHA256": "e5cdbf04a45a946e3f6b5bab19ea69835a04db28dcfdfc59485db36b7353a5a9"
+  },
+  "compilation": "compilation.json",
+  "localization": "localization.json",
+  "unityReturnedToEditMode": true,
+  "playerBuild": false,
+  "xcodeExport": false,
+  "serverBuild": false,
+  "testHarnessCompiled": true,
+  "physicalDeviceOperated": false,
+  "cloudChanged": false,
+  "syntheticScoresUploaded": false,
+  "limitations": [
+    "User confirmed iOS video export and bottle rendering on 2026-10-30. Other device cases, including album playback, were not separately confirmed.",
+    "Native encoder ran on macOS with shared source and real AVFoundation codecs; this does not certify iOS hardware.",
+    "Editor async pressure/error/cancel and album callback cases are fixtures; real shared-source native success and cancellation have separate evidence."
+  ],
+  "deviceRetest": [
+    "Record a new two-bottle flight; check PET bodies in replay, PNG and video at high altitude.",
+    "Export horizontal and vertical 1080p video, verify audio, completed save and album playback.",
+    "If export fails, provide the new diagnostic containing video/audio counts and writer statuses."
+  ],
+  "userDeviceFeedback": {
+    "date": "2026-10-30",
+    "platform": "iOS",
+    "videoExport": "passed, reported by user",
+    "bottleRendering": "passed, reported by user",
+    "deviceOperatedBy": "user",
+    "note": "User confirmed iOS video export and bottle rendering are working. Photos album playback and other device cases were not separately confirmed."
+  }
+}

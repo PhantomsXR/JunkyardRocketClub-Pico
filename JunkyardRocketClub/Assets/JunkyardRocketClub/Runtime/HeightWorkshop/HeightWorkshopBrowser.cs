@@ -132,7 +132,7 @@ namespace JunkyardRocketClub
             Button("placement-count",count+(selected.kind==PartKind.Fin?" 片对称":" 件"),true);Show("placement-count",own&&quantity);
             Show("placement-targets",own);Show("placement-buy",!own);
             Button("placement-targets",sockets.Count==0?"无可用位置":"选位置",sockets.Count>0);
-            Button("placement-buy",S.progress.data.goals<selected.unlockGoal?"解锁条件":"解锁 · "+S.progress.UnlockPrice(selected)+" 币",true);
+            Button("placement-buy",!S.progress.HasPartAccess(selected)?"解锁条件":"解锁 · "+S.progress.UnlockPrice(selected)+" 币",true);
             bool replacing=sockets.Count==1&&(sockets[0].key.StartsWith("replace:")||sockets[0].label.Contains("更换"));
             bool error=mobileStatusImportant&&Time.unscaledTime<mobileStatusUntil&&mobileStatusSelection==(selected?selected.id:"")+"|"+nodeKey;
             root.Q("placement-bar").EnableInClassList("placement-error",error);Button("placement-info",error?"原因":"详情",true);

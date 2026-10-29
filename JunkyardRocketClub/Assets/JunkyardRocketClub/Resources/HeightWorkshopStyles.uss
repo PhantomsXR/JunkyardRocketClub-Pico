@@ -613,3 +613,286 @@ Button { transition-property:background-color,border-color; transition-duration:
 .touch .power-tabs #principles-open { flex-grow:0; flex-basis:64px; flex-shrink:0; width:64px; min-width:64px; min-height:50px; height:50px; margin-left:4px; margin-right:0; }
 .readout-row .air-space-readout { margin:0; flex-shrink:1; font-size:16px; }
 .touch .readout-row .air-space-readout { font-size:13px; }
+
+/* The experiment target reuses the existing header footprint. */
+.goal-note { flex-direction:column; align-items:stretch; border-width:0; padding:12px 18px; }
+.goal-note:hover { background-color:transparent; }
+.goal-note .eyebrow { height:18px; margin-bottom:4px; font-size:12px; }
+.goal-title { height:34px; font-size:26px; }
+.goal-data { height:44px; margin-top:4px; font-size:13px; white-space:normal; }
+.touch .mobile-experiment-goal { height:50px; min-height:50px; min-width:90px; flex-grow:1; flex-shrink:1; flex-direction:column; align-items:flex-start; justify-content:center; padding:2px 6px; border-width:0; background-color:rgba(25,45,54,.75); overflow:hidden; }
+.mobile-goal-title { font-size:15px; height:23px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.touch .mobile-experiment-goal #autosave { color:rgb(209,221,205); font-size:12px; }
+.touch.narrow .mobile-goal-title { font-size:13px; }
+.touch.window-narrow .mobile-experiment-goal { display:none; }
+.experiment-goal-card { height:auto; min-height:100px; margin-bottom:10px; padding:14px 18px; flex-direction:column; align-items:stretch; white-space:normal; background-color:rgba(34,51,62,.04); border-color:rgba(34,51,62,.18); }
+.experiment-goal-card.selected { background-color:rgb(222,232,216); border-color:rgb(73,113,95); border-left-width:4px; color:rgb(34,51,62); }
+.experiment-goal-name { font-size:20px; -unity-font-style:bold; margin-bottom:4px; }
+.experiment-goal-condition { font-size:15px; color:rgb(76,92,83); margin-bottom:4px; }
+.experiment-goal-reward { font-size:14px; color:rgb(143,78,42); }
+.touch .experiment-goal-card { min-height:88px; padding:10px 13px; margin-bottom:8px; }
+.touch .experiment-goal-name { font-size:17px; }
+.touch .experiment-goal-condition,.touch .experiment-goal-reward { font-size:13px; }
+.experiment-kicker { font-size:13px; color:rgb(102,111,94); margin-bottom:5px; }
+.experiment-changes { font-size:20px; -unity-font-style:bold; margin-bottom:8px; }
+.experiment-measurements { font-size:17px; color:rgb(62,91,79); margin-bottom:12px; }
+.experiment-moments { font-size:15px; color:rgb(58,83,78); margin-top:6px; margin-bottom:7px; white-space:normal; }
+.experiment-caution { font-size:13px; color:rgb(101,105,89); margin-bottom:14px; }
+.result-points { font-size:20px; margin-top:16px; }
+.touch .experiment-kicker { font-size:11px; }
+.touch .experiment-changes { font-size:15px; margin-bottom:5px; }
+.touch .experiment-measurements { font-size:13px; margin-bottom:8px; }
+.touch .experiment-moments { font-size:12px; margin-bottom:5px; }
+.touch .experiment-caution { font-size:11px; margin-bottom:10px; }
+.touch .result-points { font-size:16px; margin-top:10px; }
+.settings-dialog .experiment-goal-card.selected { background-color:rgb(222,232,216); border-color:rgb(73,113,95); color:rgb(34,51,62); }
+.settings-dialog .experiment-goal-card.selected .experiment-goal-name { color:rgb(34,51,62); }
+.settings-dialog #goal-pick-auto { margin-bottom:10px; padding:4px 0; background-color:transparent; color:rgb(58,99,83); border-width:0; -unity-text-align:middle-left; }
+.settings-dialog #goal-pick-auto.selected { color:rgb(58,99,83); background-color:transparent; }
+.touch .result-message { height:auto; min-height:32px; white-space:normal; }
+.touch .mobile-experiment-goal { background-color:transparent; }
+.touch .mobile-experiment-goal:hover { background-color:rgba(25,45,54,.2); }
+.experiment-caution { margin-bottom:7px; }
+.result-advice { margin-bottom:12px; }
+.touch .experiment-caution { margin-bottom:5px; }
+.touch .result-advice { margin-bottom:9px; }
+
+/* Optional result-only highlight studio; all controls stay inside the safe modal. */
+.modal-dialog.highlights-dialog { width:900px; max-width:94%; max-height:94%; padding:20px; }
+.highlights-dialog .highlight-preview { height:260px; width:100%; background-color:rgb(28,46,52); margin-bottom:8px; flex-shrink:0; }
+.highlights-dialog .row { flex-wrap:wrap; }
+.highlights-dialog .row Button { flex-grow:1; min-width:70px; margin-right:6px; margin-bottom:6px; font-size:16px; min-height:44px; }
+.highlights-dialog .highlight-edit { flex-direction:row; }
+.highlights-dialog .highlight-edit Slider { flex-grow:1; width:45%; margin-right:14px; }
+.highlights-dialog TextField { margin-top:8px; margin-bottom:8px; }
+.highlights-dialog #highlight-status { font-size:15px; margin-top:8px; margin-bottom:6px; white-space:normal; }
+.highlights-dialog .modal-title { font-size:24px; margin-bottom:10px; }
+.highlights-dialog .modal-actions { margin-top:6px; }
+.touch .modal-dialog.highlights-dialog { width:700px; padding:14px; max-height:94%; }
+.touch .highlights-dialog .highlight-preview { height:170px; }
+.touch .highlights-dialog .row Button { font-size:14px; min-height:44px; padding:5px 8px; }
+.touch .highlights-dialog .modal-title { font-size:20px; margin-bottom:6px; }
+.touch .highlights-dialog #highlight-status { font-size:13px; }
+.short .highlights-dialog .highlight-preview { height:140px; }
+.result-links { flex-wrap:wrap; }
+.highlights-dialog .highlight-layout { flex-direction:row; }
+.highlights-dialog .highlight-media { width:49%; margin-right:18px; flex-shrink:0; }
+.highlights-dialog #highlight-inspector { width:48%; height:410px; flex-grow:1; }
+.highlights-dialog .highlight-media .highlight-preview { height:330px; }
+.highlights-dialog .highlight-edit { flex-direction:column; }
+.highlights-dialog .highlight-edit Slider { width:96%; margin-right:8px; }
+.highlights-dialog .highlight-edit .unity-base-field__label { min-width:0; width:100px; }
+.highlights-dialog Toggle { margin-top:7px; margin-bottom:7px; }
+.highlights-dialog Toggle .unity-toggle__input { flex-direction:row; justify-content:flex-start; }
+.highlights-dialog Toggle .unity-toggle__checkmark { width:22px; height:22px; border-top-left-radius:5px; border-top-right-radius:5px; border-bottom-left-radius:5px; border-bottom-right-radius:5px; background-color:rgb(246,239,218); border-left-width:1px; border-right-width:1px; border-top-width:1px; border-bottom-width:1px; border-left-color:rgb(78,128,122); border-right-color:rgb(78,128,122); border-top-color:rgb(78,128,122); border-bottom-color:rgb(78,128,122); }
+.touch .highlights-dialog #highlight-inspector { height:270px; }
+.touch .highlights-dialog .highlight-media .highlight-preview { height:235px; }
+.touch .highlights-dialog .highlight-media { width:43%; margin-right:12px; }
+.touch .highlights-dialog #highlight-inspector { width:55%; }
+.touch.window-narrow .highlights-dialog .highlight-layout { flex-direction:column; }
+.touch.window-narrow .highlights-dialog .highlight-media { width:100%; margin-right:0; }
+.touch.window-narrow .highlights-dialog #highlight-inspector { width:100%; height:230px; }
+.highlights-dialog Button.primary { background-color:rgb(233,92,54); color:rgb(255,247,230); border-color:rgb(156,64,44); }
+.highlights-dialog Button.primary:hover { background-color:rgb(247,112,71); }
+.highlights-dialog Button.primary:active { background-color:rgb(204,75,41); }
+
+/* V21: visible action affordances and a compact, preview-led film desk. */
+.action-with-icon { padding-left:42px; -unity-text-align:middle-left; }
+.action-with-icon > .club-icon { position:absolute; left:12px; top:50%; translate:0 -50%; width:21px; height:21px; }
+.result-links { margin-top:12px; }
+.result-links Button.action-with-icon { min-width:125px; height:45px; min-height:45px; padding:7px 12px 7px 39px; margin-right:8px; margin-bottom:5px; border-width:1px; border-radius:9px; border-color:rgba(39,81,76,.38); background-color:rgb(238,232,209); color:rgb(34,65,62); font-size:15px; flex-grow:1; }
+.result-links Button.action-with-icon:hover { background-color:rgb(216,228,207); border-color:rgb(56,113,101); }
+.result-links Button.action-with-icon:active { background-color:rgb(197,216,196); }
+.result-actions Button.action-with-icon { padding-left:46px; }
+.touch .result-links Button.action-with-icon { width:45%; min-width:0; flex-grow:1; min-height:40px; height:40px; margin-right:6px; margin-bottom:5px; padding-left:34px; padding-right:8px; font-size:13px; }
+.touch #result-library.action-with-icon { display:flex; }
+.touch .result-links .club-icon { width:18px; height:18px; left:10px; }
+.modal-dialog.highlights-dialog { width:1060px; max-width:95%; max-height:95%; padding:22px; background-color:rgb(18,42,50); color:rgb(245,237,215); border-radius:16px; }
+.highlights-dialog .modal-title { font-size:25px; color:rgb(245,237,215); margin-bottom:14px; }
+.highlights-dialog .highlight-layout { height:392px; flex-shrink:0; }
+.highlights-dialog .highlight-media { width:64%; margin-right:18px; }
+.highlights-dialog #highlight-inspector { width:34%; height:392px; padding:14px; background-color:rgb(242,234,212); color:rgb(29,58,62); border-radius:11px; }
+.highlights-dialog .highlight-stage { background-color:rgb(8,24,30); border-radius:10px; overflow:hidden; }
+.highlights-dialog .highlight-stage .highlight-preview { height:294px; margin:0; background-color:rgb(8,24,30); }
+.highlights-dialog .highlight-playback { flex-direction:row; align-items:center; height:42px; margin:4px 0; }
+.highlights-dialog .highlight-playback Button { min-height:34px; height:34px; min-width:65px; margin:0 5px 0 0; padding:4px 9px; border-radius:7px; background-color:rgb(33,65,70); color:rgb(246,238,217); border-color:rgb(65,100,99); font-size:13px; }
+.highlights-dialog .highlight-playback .action-with-icon { padding-left:32px; }
+.highlights-dialog .highlight-playback .club-icon { width:17px; height:17px; left:8px; }
+.highlights-dialog .highlight-time { flex-grow:1; font-size:12px; color:rgb(173,198,190); white-space:nowrap; -unity-text-align:middle-center; }
+.highlights-dialog .highlight-strip { height:44px; flex-direction:row; position:relative; border-radius:6px; overflow:hidden; flex-shrink:0; }
+.highlights-dialog .film-frame { width:16.666%; height:100%; flex-shrink:0; opacity:.62; }
+.highlights-dialog .highlight-range { position:absolute; top:0; bottom:0; border-width:2px; border-color:rgb(114,191,168); background-color:rgba(88,174,146,.13); border-radius:4px; }
+.highlights-dialog #highlight-timeline { position:absolute; left:0; right:0; top:0; bottom:0; margin:0; height:100%; }
+.highlights-dialog .movie-seek .unity-base-slider__tracker, .highlights-dialog .movie-seek .unity-base-slider__fill { background-color:transparent; border-width:0; }
+.highlights-dialog .movie-seek .unity-base-slider__drag-container { height:100%; margin:0; }
+.highlights-dialog .movie-seek .unity-base-slider__dragger { width:4px; min-width:4px; height:42px; background-color:rgb(255,243,209); border-width:0; border-radius:1px; }
+.highlights-dialog .movie-seek .club-slider-grip { display:none; }
+.highlights-dialog .studio-tabs, .highlights-dialog .studio-presets, .highlights-dialog .studio-file-tools { flex-direction:row; margin-bottom:10px; }
+.highlights-dialog #highlight-inspector Button { min-width:0; flex-grow:1; margin-right:5px; height:38px; min-height:38px; padding:4px 9px; background-color:rgb(250,245,229); border-width:1px; border-color:rgb(185,192,170); border-radius:7px; color:rgb(34,65,62); font-size:13px; }
+.highlights-dialog #highlight-inspector .action-with-icon { padding-left:30px; }
+.highlights-dialog #highlight-inspector .club-icon { width:16px; height:16px; left:8px; }
+.highlights-dialog #highlight-inspector Button.selected { background-color:rgb(44,92,84); color:rgb(250,243,221); border-color:rgb(44,92,84); }
+.highlights-dialog .studio-heading { font-size:17px; -unity-font-style:bold; margin-bottom:12px; color:rgb(27,58,61); }
+.highlights-dialog .studio-note { white-space:normal; font-size:12px; color:rgb(101,117,99); margin-top:10px; }
+.highlights-dialog .studio-summary { font-size:14px; color:rgb(43,88,77); margin-top:10px; white-space:normal; }
+.highlights-dialog #highlight-inspector Slider { flex-direction:column; margin:0 0 9px; height:60px; }
+.highlights-dialog #highlight-inspector Slider > .unity-base-field__label { width:auto; min-width:0; font-size:13px; margin-bottom:5px; }
+.highlights-dialog #highlight-inspector TextField { flex-direction:column; margin:0 0 12px; }
+.highlights-dialog #highlight-inspector TextField > .unity-base-field__label { min-width:0; font-size:13px; margin-bottom:6px; }
+.highlights-dialog #highlight-inspector Toggle { font-size:13px; margin:8px 0; }
+.highlights-dialog #highlight-status { font-size:13px; color:rgb(172,197,184); margin:10px 0 0; min-height:20px; white-space:normal; }
+.highlights-dialog .modal-actions Button { min-height:44px; height:44px; font-size:16px; border-radius:8px; background-color:rgb(36,68,73); color:rgb(245,237,215); border-color:rgb(69,103,102); }
+.highlights-dialog .modal-actions Button.primary { background-color:rgb(233,92,54); color:rgb(255,247,230); border-color:rgb(156,64,44); }
+.highlights-dialog .modal-actions .action-with-icon { padding-left:42px; }
+.touch .modal-dialog.highlights-dialog { width:740px; padding:13px 16px; max-height:96%; }
+.touch .highlights-dialog .modal-title { font-size:20px; margin-bottom:8px; }
+.touch .highlights-dialog .highlight-layout { height:270px; }
+.touch .highlights-dialog .highlight-media { width:53%; margin-right:12px; }
+.touch .highlights-dialog #highlight-inspector { width:45%; height:270px; padding:10px; }
+.touch .highlights-dialog .highlight-stage .highlight-preview { height:186px; }
+.touch .highlights-dialog .highlight-playback { height:38px; }
+.touch .highlights-dialog .highlight-playback Button { font-size:12px; min-width:52px; }
+.touch .highlights-dialog .highlight-time { font-size:10px; }
+.touch .highlights-dialog #highlight-inspector Button { font-size:12px; min-height:38px; height:38px; }
+.touch .highlights-dialog #highlight-status { font-size:11px; margin-top:7px; min-height:18px; }
+.touch .highlights-dialog .modal-actions Button { min-height:44px; height:44px; font-size:14px; }
+.touch .highlights-dialog .studio-heading { font-size:15px; }
+.touch.window-narrow .highlights-dialog .highlight-layout { height:auto; flex-direction:column; }
+.touch.window-narrow .highlights-dialog .highlight-media { width:100%; margin-right:0; }
+.touch.window-narrow .highlights-dialog #highlight-inspector { width:100%; height:230px; margin-top:10px; }
+.touch .result-links Button.action-with-icon { min-height:48px; height:48px; }
+.touch .highlights-dialog .highlight-playback { height:48px; }
+.touch .highlights-dialog .highlight-playback Button { min-height:44px; height:44px; }
+.touch .highlights-dialog .highlight-stage .highlight-preview { height:176px; }
+.touch .highlights-dialog #highlight-inspector Button { min-height:46px; height:46px; }
+#gas-experiments { margin-top:12px; min-height:46px; height:46px; background-color:rgb(239,233,210); color:rgb(37,83,75); border-color:rgb(113,147,128); border-width:1px; border-radius:8px; font-size:15px; }
+.gas-choice { min-height:50px; margin-bottom:10px; border-radius:9px; }
+.touch .highlights-dialog .modal-actions Button.action-with-icon { padding-left:42px; -unity-text-align:middle-left; }
+.touch .highlights-dialog .highlight-playback Button.action-with-icon { padding-left:32px; -unity-text-align:middle-left; }
+.highlights-dialog #highlight-timeline .unity-base-slider__input { height:100%; background-color:transparent; }
+.highlights-dialog #highlight-timeline .unity-base-slider__tracker,.highlights-dialog #highlight-timeline .unity-base-slider__fill { background-color:transparent; border-width:0; }
+.highlights-dialog #highlight-timeline .unity-base-slider__dragger { width:4px; min-width:4px; height:42px; min-height:42px; top:50%; margin-top:-21px; border-width:0; border-radius:1px; background-color:rgb(255,243,209); }
+.highlights-dialog #highlight-timeline .unity-base-slider__dragger-border { display:none; }
+.result-actions Button.action-with-icon { flex-grow:1; flex-basis:0; min-width:0; width:48%; }
+.result-actions #result-modify.action-with-icon,.result-actions #retry-same.action-with-icon { padding-left:44px; padding-right:12px; -unity-text-align:middle-left; }
+.touch .highlights-dialog #highlight-view { min-width:74px; }
+
+/* Club growth uses the existing modal; no persistent overlay during flight. */
+.modal-dialog.club-progression-dialog { width:800px; max-width:94%; }
+.club-progression-dialog .club-hero { background-color:rgb(35,76,71); color:rgb(246,238,215); padding:16px 20px; border-radius:12px; margin-bottom:16px; flex-shrink:0; }
+.club-progression-dialog .club-rank { font-size:26px; -unity-font-style:bold; color:rgb(246,238,215); margin-bottom:6px; }
+.club-progression-dialog .club-hero-meta { font-size:14px; white-space:normal; color:rgb(210,224,202); margin-top:3px; }
+.club-progression-dialog .club-progress-track { height:5px; margin-top:12px; border-radius:3px; background-color:rgba(243,234,211,.2); }
+.club-progression-dialog .club-progress-fill { height:100%; min-width:3px; border-radius:3px; background-color:rgb(232,188,91); }
+.club-progression-dialog .club-stage { border-left-width:3px; border-left-color:rgb(188,190,166); padding:12px 16px; margin-bottom:8px; background-color:rgba(31,72,66,.035); border-radius:7px; }
+.club-progression-dialog .club-stage.reached { border-left-color:rgb(53,108,91); background-color:rgba(53,108,91,.1); }
+.club-progression-dialog .club-stage-title { font-size:18px; -unity-font-style:bold; color:rgb(31,65,61); white-space:normal; margin-bottom:5px; }
+.club-progression-dialog .club-unlock-row { font-size:15px; white-space:normal; color:rgb(61,85,74); padding:10px 0; border-bottom-width:1px; border-bottom-color:rgba(53,86,72,.15); }
+.club-progression-dialog .club-branch-filters { flex-direction:row; flex-wrap:wrap; margin-bottom:6px; }
+.club-progression-dialog Button.club-filter { flex-grow:1; min-width:60px; height:44px; min-height:44px; margin:0 6px 6px 0; padding:4px 8px; font-size:15px; border-radius:8px; background-color:rgb(249,243,224); color:rgb(37,75,67); border-color:rgba(44,90,75,.3); }
+.club-progression-dialog Button.club-filter.selected { background-color:rgb(46,94,82); color:rgb(248,240,218); }
+.club-progression-dialog .experiment-goal-card { border-radius:10px; margin-bottom:10px; }
+.club-progression-dialog .experiment-goal-card:disabled { opacity:.7; }
+.club-progression-dialog .club-badge-list { margin-bottom:10px; }
+.club-progression-dialog Button.club-badge { height:auto; min-height:48px; margin-bottom:8px; padding:12px 16px; white-space:normal; -unity-text-align:middle-left; background-color:rgb(247,240,218); color:rgb(38,75,65); border-color:rgba(44,90,75,.3); border-radius:9px; font-size:16px; }
+.club-progression-dialog Button.club-badge.selected { background-color:rgb(46,94,82); color:rgb(248,240,218); }
+.club-progression-dialog .club-work { flex-direction:row; min-height:100px; padding:12px; margin-bottom:10px; border-radius:10px; background-color:rgba(42,85,73,.06); }
+.club-progression-dialog .club-work-image { width:100px; min-width:100px; height:92px; margin-right:14px; }
+.club-progression-dialog .club-work-copy { flex-grow:1; flex-shrink:1; justify-content:center; }
+.club-result-reward { background-color:rgba(44,101,74,.12); border-left-width:3px; border-left-color:rgb(57,110,79); border-radius:5px; padding:10px 12px; margin-bottom:14px; white-space:normal; font-size:16px; color:rgb(41,83,60); }
+.touch .modal-dialog.club-progression-dialog { width:680px; max-height:94%; }
+.touch .club-progression-dialog .club-hero { padding:12px 14px; margin-bottom:12px; }
+.touch .club-progression-dialog .club-rank { font-size:21px; }
+.touch .club-progression-dialog .club-hero-meta { font-size:12px; }
+.touch .club-progression-dialog .club-stage-title { font-size:15px; }
+.touch .club-progression-dialog Button.club-filter { min-height:46px; height:46px; font-size:13px; }
+.touch .club-progression-dialog Button.club-badge { min-height:48px; font-size:14px; }
+.touch .club-progression-dialog .club-work-image { width:72px; min-width:72px; height:76px; margin-right:9px; }
+.touch .club-result-reward { font-size:13px; padding:8px 10px; margin-bottom:9px; }
+.club-progression-dialog .club-hero.club-hero-compact { flex-direction:row; align-items:center; justify-content:space-between; padding:12px 16px; margin-bottom:10px; }
+.club-progression-dialog .club-hero-compact .club-rank { font-size:21px; margin-bottom:0; margin-right:12px; }
+.club-progression-dialog .club-hero-compact .club-hero-meta { margin-top:0; font-size:13px; }
+.touch .club-progression-dialog .club-hero.club-hero-compact { padding:9px 12px; min-height:42px; margin-bottom:8px; }
+.touch .club-progression-dialog .club-hero-compact .club-rank { font-size:18px; }
+.touch .club-progression-dialog .club-hero-compact .club-hero-meta { font-size:12px; }
+.club-progression-dialog #goal-pick-auto.club-filter { background-color:rgb(249,243,224); border-width:1px; border-color:rgba(44,90,75,.3); border-radius:8px; padding:4px 8px; min-height:44px; height:44px; margin:0 6px 6px 0; -unity-text-align:middle-center; }
+.touch .club-progression-dialog #goal-pick-auto.club-filter { min-height:46px; height:46px; font-size:13px; }
+/* On a landscape phone the target takes priority; rank remains on Journey/Wall. */
+.touch .modal-dialog.club-progression-dialog #club-page-1 .club-hero { display:none; }
+
+/* V23: a short result first, with the flight report behind an explicit disclosure. */
+#result-panel { left:50%; right:auto; top:auto; bottom:28px; width:900px; max-width:94%; max-height:90%; height:auto; min-height:0; translate:-50% 0; flex-direction:column; padding:24px; border-radius:18px; background-color:rgb(242,234,212); color:rgb(29,57,61); }
+#result-panel .result-summary-row { flex-direction:row; flex-shrink:0; min-height:145px; }
+#result-panel #result-hero-scroll { width:34%; min-height:0; height:auto; padding:0; margin-right:24px; background-color:transparent; }
+#result-panel #result-title { height:auto; font-size:15px; color:rgb(82,106,95); margin:0 0 3px; white-space:nowrap; text-overflow:ellipsis; overflow:hidden; }
+#result-panel #result-height { font-size:76px; color:rgb(30,61,65); margin:0; }
+#result-panel #result-record { border-width:0; padding:0; background-color:transparent; color:rgb(57,112,86); font-size:15px; margin:0; }
+#result-panel .result-summary-copy { flex-grow:1; flex-basis:0; justify-content:center; min-width:0; }
+#result-panel #result-message { font-size:25px; margin:0 0 8px; color:rgb(30,61,65); }
+#result-panel #result-summary { font-size:17px; white-space:normal; max-height:52px; overflow:hidden; color:rgb(77,99,87); margin-bottom:5px; }
+#result-panel #result-details { height:38px; min-height:38px; align-self:flex-start; padding:4px 12px; margin:0; border-radius:7px; background-color:rgba(46,94,82,.07); border-width:1px; border-color:rgba(46,94,82,.2); color:rgb(40,83,74); font-size:14px; }
+#result-panel #result-extra { display:none; width:auto; height:auto; min-height:0; flex-grow:1; flex-shrink:1; padding:12px 0 0; margin-top:10px; background-color:transparent; border-top-width:1px; border-top-color:rgba(42,85,73,.15); }
+#result-panel.result-expanded { height:80%; }
+#result-panel.result-expanded #result-extra { display:flex; }
+#result-panel #result-reading { flex-grow:1; flex-shrink:1; min-height:0; }
+#result-panel .result-actions { flex-direction:row; flex-shrink:0; margin-top:14px; }
+#result-panel .result-actions Button.action-with-icon { width:auto; flex-grow:1; flex-basis:0; min-width:0; height:50px; min-height:50px; padding:8px 14px 8px 43px; margin:0 10px 0 0; border-radius:9px; font-size:17px; -unity-text-align:middle-left; }
+#result-panel #retry-same { height:50px; min-height:50px; padding-left:43px; color:rgb(36,74,68); background-color:rgb(250,244,225); border-color:rgba(47,93,80,.3); }
+#result-panel #result-highlight { height:50px; min-height:50px; margin-right:0; padding-left:43px; color:rgb(36,74,68); background-color:rgb(250,244,225); border-color:rgba(47,93,80,.3); }
+#result-panel .result-links { flex-direction:row; flex-wrap:nowrap; margin-top:8px; }
+#result-panel .result-links Button.action-with-icon { width:auto; flex-grow:1; flex-basis:0; min-width:0; min-height:40px; height:40px; margin:0 8px 0 0; padding-left:34px; font-size:13px; }
+.touch #result-panel { width:740px; padding:14px 18px; bottom:14px; max-height:94%; }
+.touch #result-panel .result-summary-row { min-height:112px; }
+.touch #result-panel #result-hero-scroll { width:34%; margin-right:18px; padding:0; height:auto; min-height:0; }
+.touch #result-panel #result-title { font-size:12px; }
+.touch #result-panel #result-height { font-size:53px; }
+.touch #result-panel #result-record { font-size:12px; }
+.touch #result-panel #result-message { font-size:19px; margin-bottom:5px; }
+.touch #result-panel #result-summary { font-size:13px; max-height:36px; }
+.touch #result-panel #result-details { min-height:44px; height:44px; font-size:12px; padding:4px 10px; }
+.touch #result-panel .result-actions { margin-top:10px; }
+.touch #result-panel .result-actions Button.action-with-icon,.touch #result-panel #retry-same,.touch #result-panel #result-highlight { min-height:46px; height:46px; font-size:14px; padding-left:36px; padding-right:8px; margin-right:8px; }
+.touch #result-panel #result-highlight { margin-right:0; }
+.touch #result-panel .result-actions .club-icon { width:18px; height:18px; left:10px; }
+.touch #result-panel .result-links Button.action-with-icon { min-height:44px; height:44px; padding-left:29px; font-size:12px; }
+.touch #result-panel .result-links .club-icon { left:7px; width:17px; height:17px; }
+.touch.window-narrow #result-panel .result-summary-row { min-height:130px; }
+.touch.window-narrow #result-panel #result-hero-scroll { width:38%; margin-right:10px; }
+.touch.window-narrow #result-panel .result-actions Button.action-with-icon { padding-left:30px; font-size:12px; margin-right:5px; }
+.modal-dialog.gas-dialog { width:840px; max-width:95%; max-height:94%; padding:22px; }
+.gas-dialog .gas-context { font-size:15px; color:rgb(78,106,91); margin-bottom:14px; white-space:normal; }
+.gas-dialog .gas-grid { flex-direction:row; }
+.gas-dialog Button.gas-card { flex-grow:1; flex-basis:0; min-width:0; height:auto; min-height:260px; margin:0 10px 0 0; padding:18px; border-radius:13px; border-width:1px; border-color:rgb(181,193,169); background-color:rgb(248,243,226); color:rgb(32,67,64); align-items:stretch; }
+.gas-dialog #gas-helium { margin-right:0; }
+.gas-dialog Button.gas-card.selected { border-width:2px; border-color:rgb(47,108,87); background-color:rgb(223,235,216); }
+.gas-dialog .gas-symbol { font-size:37px; -unity-font-style:bold; color:rgb(46,100,86); margin-bottom:2px; }
+.gas-dialog .gas-name { font-size:21px; -unity-font-style:bold; margin-bottom:5px; }
+.gas-dialog .gas-role { font-size:13px; color:rgb(75,103,87); margin-bottom:18px; }
+.gas-dialog .gas-mass { font-size:28px; -unity-font-style:bold; }
+.gas-dialog .gas-caption { font-size:11px; color:rgb(96,116,94); margin-bottom:14px; }
+.gas-dialog .gas-note { font-size:13px; white-space:normal; flex-grow:1; }
+.gas-dialog .gas-state { font-size:13px; color:rgb(54,110,86); margin-top:12px; }
+.gas-dialog .gas-hint { font-size:13px; white-space:normal; color:rgb(90,110,91); margin-top:13px; }
+.touch .modal-dialog.gas-dialog { width:720px; padding:16px 18px; }
+.touch .gas-dialog .gas-context { font-size:12px; margin-bottom:10px; }
+.touch .gas-dialog Button.gas-card { min-height:183px; padding:11px 12px; margin-right:7px; }
+.touch .gas-dialog .gas-symbol { font-size:26px; }
+.touch .gas-dialog .gas-name { font-size:16px; margin-bottom:3px; }
+.touch .gas-dialog .gas-role { font-size:11px; margin-bottom:9px; }
+.touch .gas-dialog .gas-mass { font-size:21px; }
+.touch .gas-dialog .gas-caption { font-size:10px; margin-bottom:8px; }
+.touch .gas-dialog .gas-note,.touch .gas-dialog .gas-state,.touch .gas-dialog .gas-hint { font-size:11px; }
+.touch .gas-dialog .gas-state { margin-top:8px; }
+.gas-dialog .modal-actions Button.primary { background-color:rgb(43,92,81); color:rgb(249,241,218); border-color:rgb(43,92,81); }
+.gas-dialog .modal-actions Button.primary:hover { background-color:rgb(56,111,94); }
+.highlights-dialog #highlight-poster-preview { margin:6px 0; width:100%; min-height:44px; height:44px; background-color:rgb(46,94,82); color:rgb(250,243,222); }
+.gas-dialog .gas-caption { white-space:normal; }
+.highlights-dialog .poster-mode-note { margin-top:10px; color:rgb(185,208,196); font-size:12px; }
+/* The expanded view spends its space on analysis instead of repeating the score. */
+#result-panel.result-expanded { height:88%; }
+#result-panel.result-expanded .result-summary-row { min-height:44px; }
+#result-panel.result-expanded #result-hero-scroll,#result-panel.result-expanded #result-summary { display:none; }
+#result-panel.result-expanded .result-summary-copy { flex-direction:row; align-items:center; justify-content:space-between; }
+#result-panel.result-expanded #result-message { margin:0; }
+.touch.window-narrow #result-panel.result-expanded .result-summary-row { min-height:44px; }
+#result-panel #result-next { color:rgb(76,99,87); margin-top:10px; }

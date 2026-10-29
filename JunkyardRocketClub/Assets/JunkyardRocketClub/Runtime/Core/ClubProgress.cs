@@ -8,6 +8,7 @@ namespace JunkyardRocketClub
     [Serializable] public sealed class BlueprintPart { public string id; public int slot; public bool freePose; public Vector3 position; public Quaternion rotation; }
     [Serializable] public sealed class ClubSave
     {
+        public string gasId="air";
         public int version=1,coins,goals,recordBands,activeMission;
         public bool heightCatalogMigrated,tutorialSkipped,waterRocketHelpIntroduced;
         public int tutorialStep;
@@ -31,6 +32,10 @@ namespace JunkyardRocketClub
         public int heightRulesVersion,heightGrantCount;
         public List<float> heightMilestones=new List<float>();
         public List<string> heightResearch=new List<string>();
+        public string heightFocusGoal;
+        public int clubProgressionVersion,legacyHeightAccess=-1;
+        public string clubBadge;
+        public List<ClubAchievementWork> clubWorks=new List<ClubAchievementWork>();
         public float preparedPressure;
         public int padLevel=1;
         public bool chemicalUnlocked;
@@ -83,7 +88,7 @@ namespace JunkyardRocketClub
         {
             if(Owns(part))return true;
             int price=HeightEconomy?UnlockPrice(part):part.price;
-            if((data.goals<part.unlockGoal)||data.coins<price)return false;
+            if((HeightEconomy?!HasPartAccess(part):data.goals<part.unlockGoal)||data.coins<price)return false;
             data.coins-=price;data.owned.Add(part.id);Save();return true;
         }
         public int Settle(string flightId,float height,bool burst)

@@ -8,6 +8,11 @@ namespace JunkyardRocketClub
     {
         public Collider[] Surfaces {get;private set;}=System.Array.Empty<Collider>();
         public Bounds Bounds {get;private set;}
+        public void SetVerificationSurfaces(Collider[] surfaces)
+        {
+            Surfaces=surfaces;if(surfaces.Length==0)return;
+            var bounds=surfaces[0].bounds;foreach(var surface in surfaces)bounds.Encapsulate(surface.bounds);Bounds=bounds;
+        }
         public void Setup()
         {
             var cradle=GetComponentsInChildren<Transform>(true).FirstOrDefault(t=>t.name.StartsWith("LaunchCradle"));

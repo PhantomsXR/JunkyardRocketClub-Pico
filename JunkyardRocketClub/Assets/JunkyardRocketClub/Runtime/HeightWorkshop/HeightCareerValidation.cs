@@ -115,12 +115,13 @@ namespace JunkyardRocketClub
         }
         IEnumerator ResultScaleCheck()
         {
+            if(!HeightWorkshopUI.Visible(club.UI.Document.rootVisualElement.Q("result-extra")))yield return Tap("result-details");
             foreach(float scale in new[]{1.25f,1.5f})
             {
                 s.progress.data.uiScale=scale;club.UI.Refresh();yield return null;yield return null;yield return new WaitForEndOfFrame();
                 var root=club.UI.Document.rootVisualElement;foreach(string name in new[]{"result-modify","retry-same"})
                 {var b=root.Q<Button>(name);Check(HeightWorkshopUI.Visible(b)&&b.worldBound.xMin>=0&&b.worldBound.xMax<=root.resolvedStyle.width+.5f&&b.worldBound.yMin>=0&&b.worldBound.yMax<=root.resolvedStyle.height+.5f,"Result action fits at "+scale+": "+name);}
-                Check(root.Q<Button>("retry-same").worldBound.yMax<=root.Q<Button>("result-save").worldBound.yMin+.5f,"Enlarged result footer actions do not overlap at "+scale);Capture("result-scale-"+scale.ToString("F2"));
+                Check(root.Q<Button>("retry-same").worldBound.yMin>=root.Q<Button>("result-save").worldBound.yMax-.5f,"Enlarged result footer actions do not overlap at "+scale);Capture("result-scale-"+scale.ToString("F2"));
             }
             s.progress.data.uiScale=1;club.UI.Refresh();yield return null;yield return new WaitForEndOfFrame();
         }

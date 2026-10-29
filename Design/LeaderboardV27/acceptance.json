@@ -1,0 +1,49 @@
+{
+  "preparationComplete": true,
+  "productionReady": false,
+  "applicationOrServerBuilds": false,
+  "serverDeployed": false,
+  "productionDeployed": false,
+  "hostingPurchased": false,
+  "scope": "Independent verification, durable recovery and closed offline production preparation; Unity Editor on macOS, PC/phone previews. No target Linux/CPU/build validation claimed.",
+  "checks": {
+    "pc": {
+      "passed": true,
+      "count": 27
+    },
+    "phone": {
+      "passed": true,
+      "count": 27
+    },
+    "realDevelopment": {
+      "passed": true,
+      "count": 24
+    },
+    "gatewayRecovery": {
+      "passed": true,
+      "count": 30
+    }
+  },
+  "offlineProductionPreparationTests": 5,
+  "pureGatewayChecks": {
+    "sha256Vectors": 103,
+    "validBlueprint": 1,
+    "invalidBlueprints": 6
+  },
+  "pending": [
+    "server_artifact_not_built",
+    "target_cpu_parity_not_validated",
+    "hosting_and_budget_not_approved",
+    "production_credentials_not_provisioned"
+  ],
+  "evidence": {
+    "pc": "pc.json",
+    "phone": "phone.json",
+    "realDevelopment": "integration.json",
+    "gatewayRecovery": "backend-recovery.json",
+    "frozenWorld": "world.json",
+    "cloudReadback": "cloud-state.json",
+    "compilation": "compilation.json",
+    "productionPlan": "../../Backend/leaderboards/production.plan.json"
+  }
+}

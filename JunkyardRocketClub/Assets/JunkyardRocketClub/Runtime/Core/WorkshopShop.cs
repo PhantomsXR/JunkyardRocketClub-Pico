@@ -119,9 +119,9 @@ namespace JunkyardRocketClub
             }
             foreach(var card in cards){if(session.heightWorkshop)card.gameObject.SetActive(false);else card.Refresh();}inspector?.Refresh();
             if(session.heightWorkshop&&display)display.gameObject.SetActive(false);
-            if(categoryButton){categoryButton.label.text=CategoryName(category)+" ›";categoryButton.SetAvailable(session.CanEdit);}
+            if(categoryButton){ClubLocaleView.Set(categoryButton.label,CategoryName(category)+" ›");categoryButton.SetAvailable(session.CanEdit);}
             if(pageButton){pageButton.gameObject.SetActive(Array.FindAll(catalog,p=>p.kind==category).Length>ItemsPerPage);pageButton.SetAvailable(session.CanEdit);}
-            if(display)display.text=CategoryName(category)+"  ·  "+(page+1)+" / "+Mathf.Max(1,Mathf.CeilToInt((float)Array.FindAll(catalog,p=>p.kind==category).Length/ItemsPerPage))+"  /  取料架";
+            if(display)ClubLocaleView.Set(display,CategoryName(category)+"  ·  "+(page+1)+" / "+Mathf.Max(1,Mathf.CeilToInt((float)Array.FindAll(catalog,p=>p.kind==category).Length/ItemsPerPage))+"  /  取料架");
         }
         void Update(){timer+=Time.deltaTime;if(timer>.2f){timer=0;var held=session.parts.Find(p=>p.IsHeld);if(held)Inspect(held.definition,held.transform);Refresh();if(inspector&&inspectorMotion&&!inspectorMotion.Pinned&&!inspectorMotion.Dragging&&Time.unscaledTime>inspectUntil&&!session.parts.Exists(p=>p.IsHeld||p.grab.isHovered))inspector.gameObject.SetActive(false);}}
     }

@@ -7,7 +7,8 @@ namespace JunkyardRocketClub
     // Native vector artwork keeps the approved line icons sharp at every interface scale.
     public sealed class HeightIcon:VisualElement
     {
-        readonly string kind;Color lastColor;
+        string kind;Color lastColor;
+        public void SetSymbol(string symbol){if(kind==symbol)return;kind=symbol;MarkDirtyRepaint();}
         public HeightIcon(string icon){kind=icon;pickingMode=PickingMode.Ignore;AddToClassList("club-icon");generateVisualContent+=Draw;}
         public void RefreshColor(){var color=resolvedStyle.color;if(color!=lastColor){lastColor=color;MarkDirtyRepaint();}}
         void Draw(MeshGenerationContext context)
@@ -22,6 +23,12 @@ namespace JunkyardRocketClub
             }
             switch(kind)
             {
+                case "account":Circle(12,7,4);Line(4,21,4,18,7,14,17,14,20,18,20,21);break;
+                case "trophy":Line(7,3,17,3,17,10,15,14,9,14,7,10,7,3);Line(7,5,3,5,3,9,7,12);Line(17,5,21,5,21,9,17,12);Line(12,14,12,21);Line(8,21,16,21);break;
+                case "back":Line(15,5,8,12,15,19);break;
+                case "forward":Line(9,5,16,12,9,19);break;
+                case "close":Line(5,5,19,19);Line(19,5,5,19);break;
+                case "remove":Line(4,7,20,7);Line(7,7,8,21,16,21,17,7);Line(9,7,9,3,15,3,15,7);Line(11,11,11,17);Line(14,11,14,17);break;
                 case "Bottle":Line(9,3,15,3,15,7,18,11,18,21,6,21,6,11,9,7,9,3);Line(7,13,17,13);break;
                 case "Nose":Line(12,3,21,21,3,21,12,3);Line(7,17,17,17);break;
                 case "Fin":Line(5,3,20,19,20,21,5,21,5,3);Line(6,16,15,16);break;
@@ -38,6 +45,16 @@ namespace JunkyardRocketClub
                 case "help":Circle(12,12,9);Line(9,8,10,6,14,6,16,8,16,10,12,13,12,15);Circle(12,18,.5f);break;
                 case "coin":Circle(12,12,9);Circle(12,12,6);break;
                 case "check":Line(5,12,10,17,20,6);break;
+                case "play":Line(8,4,20,12,8,20,8,4);break;
+                case "pause":Line(8,4,8,20);Line(16,4,16,20);break;
+                case "save":Line(4,3,18,3,21,6,21,21,3,21,3,3,4,3);Line(7,3,7,10,17,10,17,3);Line(7,21,7,14,17,14,17,21);break;
+                case "chart":Line(4,3,4,21,22,21);Line(8,17,8,12);Line(13,17,13,8);Line(18,17,18,4);break;
+                case "film":Line(3,7,21,7,21,21,3,21,3,7);Line(3,7,3,3,21,3,21,7);Line(8,3,5,7);Line(15,3,12,7);Line(21,3,18,7);Line(10,11,16,14,10,17,10,11);break;
+                case "edit":Line(5,16,16,5,20,9,9,20,4,21,5,16);Line(13,8,17,12);break;
+                case "export":Line(12,16,12,3);Line(7,8,12,3,17,8);Line(4,14,4,21,20,21,20,14);break;
+                case "copy":Line(8,8,21,8,21,21,8,21,8,8);Line(16,5,16,3,3,3,3,16,5,16);break;
+                case "wide":Line(3,9,3,4,8,4);Line(16,4,21,4,21,9);Line(3,15,3,20,8,20);Line(16,20,21,20,21,15);break;
+                case "spark":Line(12,2,15,9,22,12,15,15,12,22,9,15,2,12,9,9,12,2);break;
                 case "lock":Line(6,10,18,10,18,21,6,21,6,10);Line(8,10,8,6,10,3,14,3,16,6,16,10);break;
             }
         }
@@ -83,13 +100,18 @@ namespace JunkyardRocketClub
             var previous=root.Q("scene-shade");int at=previous.parent.IndexOf(previous);var parent=previous.parent;previous.RemoveFromHierarchy();sceneShade=new HeightSceneShade{name="scene-shade"};parent.Insert(at,sceneShade);
             foreach(var button in root.Q("categories").Children())if(button is Button b){b.Add(new HeightIcon(b.userData.ToString()));b.AddToClassList("category-art");}
             void Icon(string name,string symbol,string caption)
-            {var b=root.Q<Button>(name);b.text=caption;b.tooltip=caption.Length>0?caption:symbol=="settings"?"选项":"";b.Add(new HeightIcon(symbol));b.AddToClassList("icon-button");}
-            Icon("undo","undo","撤销");Icon("redo","redo","重做");Icon("camera-reset","camera","视角");Icon("collection-open","book","蓝图库");Icon("settings-open","help","");
+            {var b=root.Q<Button>(name);ClubLocaleView.Set(b,caption);b.tooltip=caption.Length>0?caption:symbol=="settings"?"选项":"";b.Add(new HeightIcon(symbol));b.AddToClassList("icon-button");}
+            Icon("undo","undo","撤销");Icon("redo","redo","重做");Icon("camera-reset","camera","视角");Icon("clear","remove","快拆");Icon("collection-open","book","蓝图库");Icon("settings-open","help","");
+            root.Q("clear").tooltip="快拆选中部件；未选中时拆解整枚火箭。Delete / Backspace";
             root.Q("settings-open").tooltip="帮助与设置";
             root.Q("points").Add(new HeightIcon("coin"));
             root.Q("goal-note").Insert(0,new HeightPaperShape());
+            DecorateAction("result-modify","edit","继续改装");DecorateAction("retry-same","redo","原样再飞");
+            DecorateAction("result-save","save","保存蓝图");DecorateAction("reward-details","coin","收益明细");DecorateAction("result-library","chart","试验记录");DecorateAction("result-highlight","export","分享");
             var tape=new VisualElement{pickingMode=PickingMode.Ignore};tape.AddToClassList("paper-tape");root.Q("object-name").Add(tape);
         }
+        void DecorateAction(string name,string icon,string caption=null)
+        {var button=root.Q<Button>(name);if(button==null)return;if(caption!=null)ClubLocaleView.Set(button,caption);button.AddToClassList("action-with-icon");var art=button.Q<HeightIcon>();if(art==null)button.Add(new HeightIcon(icon));else art.SetSymbol(icon);}
         void ConfirmClear()=>Confirm("清空这次装配？","零件会归还，已购买的材料永久保留。这次清空可以撤销。","清空工作架",()=>{S.ResetDesign();CancelSelection();});
     }
 }

@@ -42,3 +42,31 @@
 菜单 `Junkyard Rocket Club > Flight > Validate visuals and audio` 启动验收。声音重新生成后，通过 `AgentScripts/FlightFeedbackAuthoring.cs` 的 `Run()` 使用 Editor AssetDatabase 导入并补齐资源引用。试听为 `Builds/Validation/FlightFeedback/audio-palette.wav`，循环音在试听拼接处另加淡入淡出，游戏使用原始循环与运行时增益包络。
 
 结果以 `Builds/Validation/FlightFeedback/editor-flight-feedback.json` 的最新 `passed` 为准。素材试听与自动测量不是人工听评，也不替代实际手机／Quest 扬声器与耳机检查。
+
+## 2026-10-28：声音第二轮打磨（当前版本）
+
+前文是首轮实现记录。本节及 `Design/AudioV18/` 的最新结果用于描述当前声音。
+
+本轮实际阅读了声音设计师 Greg Lester 的 [How Audio Is Manipulated In Games](https://www.gameaudiolearning.com/knowledgebase/how-audio-is-manipulated-in-games)、Plarium 音频制作人 Illia Gogoliev 的 [Mobile Audio: Challenges and Solutions](https://company.plarium.com/en/articles/mobile-audio-challenges-and-solutions/)、水声设计师 John Valasis 的 [Water Foley 访谈](https://krotos.studio/blog/water-foley-behind-the-scenes)，并查阅 Unity 的 [Audio Clip 导入设置](https://docs.unity3d.com/6000.0/Documentation/Manual/class-AudioClip.html) 与 [AudioSource 优先级](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/AudioSource-priority.html)。
+
+采用的原则：重要事件通过混音获得空间；声音随实际状态变化；水花、压力空气与材质撞击应有不同身份；重复操作使用受控变体；手机使用可辨认的中频主体和有限并发。声音品质与手机扬声器表现仍需人工听评，自动峰值检查不能替代这一步。
+
+### 当前声音
+
+- 原创合成音库共 52 个音频，48 kHz、24-bit、单声道，总长度约 37.2 秒。生成源位于仓库 `ArtSource/Audio/create_workshop_audio_v2.py`；素材由带限噪声、短暂材质共振、非等距水滴粒子与包络构成，没有采用第三方录音。材料与声音变化使用单独的随机数发生器，不扰动游戏物理的随机序列。
+- 起飞：短卡扣瞬态、PET 空腔和含水喷流。持续推进分为水流与空气两层；增益、音高与低通随实际压力变化，风声随真实速度变化。循环延长至 6 秒并处理接缝。
+- 后续级启动使用独立 `stage` 音，自动分离使用 `separate` 音，结构脱落使用 `break` 音。修复后续级调用整套 `Liftoff` 导致历史和表现被重置的问题；循环在真实推力恢复时重启。
+- 湖面接触使用专门的水花与水滴尾声，瓶体爆裂使用 PET 裂响与短促压力释放；这两个事件不再复用 `vent`。水面接触不叠加干地撞击。
+- 纸板尾翼、金属连接件与塑料瓶体有不同装配音。常用音色使用三个变体且不连续重复。同类装配在 55 ms 内去重，对称尾翼整组安装不会同时堆叠多声。
+- UI Toolkit 的固定按钮与动态卡片通过成功激活路径播放轻点击；如果动作本身已经发出装配等声音，则省略点击。滑杆在一次调整结束后反馈，不随每个拖动采样连续响。
+- 反馈音使用 6 个复用音源与独立成就音源；飞行关键事件、连续层与环境层独立控制。大事件短暂压低环境声，平滑恢复；静音立即归零。短音预加载，关闭导入归一化以保留设计的增益关系。
+
+### 验证与试听
+
+Unity 菜单：`Junkyard Rocket Club > Validation > Audio polish - PC/Phone (no build)`。导入菜单为 `Junkyard Rocket Club > Audio > Import polished bank (no build)`。
+
+验证使用独立临时存档、原生鼠标／触屏输入、1 倍时间的真实发射；覆盖干地接触、真实延迟启动与分离、落水、超压爆裂、静音和有限音源池。测试退出后恢复存档引用、音量、输入设备和时间倍率，不构建应用。每个平台结果存于 `Design/AudioV18/PC|Phone/validation.json`；`mixPeak` 是 Editor 对 AudioListener 的逐帧输出采样峰值，不是所有设备的真峰值保证。
+
+试听文件：`Design/AudioV18/audio-palette.wav`，顺序为按钮、纸板装配、金属装配、打气、装水、倒计时、起飞、水流循环、空气循环、推进收尾、最高点、干地落地、落水、爆裂、分离、纪录。该文件是独立素材试听，循环片段作了试听淡入淡出；游戏时序由实际物理驱动。
+
+2026-10-28 气体模型更新后回归：水流／空气层改为读取实际水推与气推比例，避免尚未启动的副瓶储水影响当前排气声音。待开启的延时推进单元存在时，推进间歇不会提前播放最终收尾提示；副瓶启动继续使用独立事件音。PC 和横屏手机均重新通过 55 项编辑器检查，包括实际分级／分离、落水、爆裂、循环重启、静音与混音余量；报告保存在 `Design/AudioV18/PC/validation.json` 和 `Phone/validation.json`。本轮没有构建。

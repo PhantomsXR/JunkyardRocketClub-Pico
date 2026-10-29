@@ -1,0 +1,52 @@
+{
+    "passed": true,
+    "failure": "",
+    "scope": "Real UGS development; Unity Editor macOS; no Player build",
+    "checks": [
+        "Authenticated player reads real weekly challenge",
+        "Duplicate prepare returns the same immutable ticket",
+        "Server rejects excess pressure",
+        "Existing ticket rejects a substituted blueprint",
+        "Direct client score writes are forbidden",
+        "Players cannot call trusted verification endpoint",
+        "Duplicate submit remains one pending run",
+        "A second real UGS identity is isolated",
+        "Another player cannot read a private run receipt",
+        "Trusted worker completes real queued run 1",
+        "Trusted worker completes real queued run 2",
+        "Canonical height comes from Unity re-simulation, ignoring forged local peak",
+        "Verified self entry is readable",
+        "Equal canonical decimetres share competition rank",
+        "Weekly verification also updates the fixed-rule all-time record",
+        "Terminal verified receipt is idempotent",
+        "Original device can inspect receiving device before authorizing",
+        "Code-Link signs a second SDK profile into the same real player identity",
+        "Linked identity reads the same verified leaderboard record"
+    ],
+    "simulations": [
+        {
+            "runId": "jrc_f022eb6782ab1049353480c758e50a5ae80fe092",
+            "inputHash": "dd11197b400b9d284ff8f6cf94696db376ec850080faacec824c104c87fdc333",
+            "status": "verified",
+            "reason": "",
+            "score": 339,
+            "peaks": [
+                33.85275650024414,
+                33.85275650024414
+            ],
+            "spread": 0.0
+        },
+        {
+            "runId": "jrc_953a3890541bd9830964a60b79634199b1276eb3",
+            "inputHash": "dd11197b400b9d284ff8f6cf94696db376ec850080faacec824c104c87fdc333",
+            "status": "verified",
+            "reason": "",
+            "score": 339,
+            "peaks": [
+                33.85275650024414,
+                33.85275650024414
+            ],
+            "spread": 0.0
+        }
+    ]
+}

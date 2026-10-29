@@ -49,7 +49,7 @@ namespace JunkyardRocketClub
             var lip=WorkshopArt.Shape("Threaded neck collar",PrimitiveType.Cylinder,root.transform,Vector3.down*d.height*.455f,new Vector3(radius*.71f,d.height*.014f,radius*.71f),Finish(ref enamel,new Color(.96f,.39f,.15f),.52f));
             for(int i=0;i<3;i++)WorkshopArt.Shape("Moulded thread "+i,PrimitiveType.Cylinder,root.transform,Vector3.down*(d.height*(.47f-i*.018f)),new Vector3(radius*.65f,d.height*.003f,radius*.65f),glass);
             var label=new GameObject("Printed club mark");label.transform.SetParent(root.transform,false);label.transform.localPosition=new Vector3(0,d.height*.027f,-radius*1.014f);
-            var text=label.AddComponent<TextMeshPro>();text.font=WorkshopAssets.Get<TMP_FontAsset>("Fonts/ClubChinese");text.text="JRC";text.fontSize=.22f;text.color=new Color(.13f,.29f,.29f);text.alignment=TextAlignmentOptions.Center;text.rectTransform.sizeDelta=new Vector2(radius*1.4f,d.height*.12f);text.textWrappingMode=TextWrappingModes.NoWrap;
+            var text=label.AddComponent<TextMeshPro>();text.font=WorkshopAssets.Get<TMP_FontAsset>("Fonts/ClubChinese");ClubLocaleView.Set(text,"JRC");text.fontSize=.22f;text.color=new Color(.13f,.29f,.29f);text.alignment=TextAlignmentOptions.Center;text.rectTransform.sizeDelta=new Vector2(radius*1.4f,d.height*.12f);text.textWrappingMode=TextWrappingModes.NoWrap;
             var owner=parent.GetComponent<WorkshopPart>();if(owner){var water=new GameObject("Sealed liquid interior");water.transform.SetParent(root.transform,false);water.AddComponent<WorkshopBottleLiquid>().Setup(owner,d.height,radius*.965f);}
             return root;
         }

@@ -68,7 +68,7 @@ namespace JunkyardRocketClub
             bool keep=nodeKey!=null&&choosingReplacement&&selected&&selected.kind==definition.kind;
             selectionDetails=false;
             choosingReplacement=false;if(!keep)nodeKey=null;bool changed=category!=definition.kind;selected=definition;category=definition.kind;mode=SelectionMode.Place;targetKey="root";targetChosen=false;
-            if(changed||tiles.Count==0)BuildMaterials();BuildSockets();Refresh();
+            if(changed||tiles.Count==0)BuildMaterials();BuildSockets();if(S.progress.Owns(selected)&&sockets.Count==0)Toast(OccupiedHint(),important:true);Refresh();
         }
         public void SelectInstance(WorkshopPart part)
         {
@@ -88,7 +88,7 @@ namespace JunkyardRocketClub
             if(builtCategory==category&&tiles.Count>0){RefreshMaterials();return;}
             RememberMaterialOffset();builtCategory=category;EndBrowserGesture();
             var host=root.Q("part-pages");Clear(host);tiles.Clear();
-            foreach(var d in S.shop.catalog.Where(d=>d.kind==category))
+            foreach(var d in S.shop.catalog.Where(d=>d.kind==category&&(!owner.Rankings||owner.Rankings.Allows(d))))
             {
                 var definition=d;var b=ActionButton(host,"",()=>{if(Time.unscaledTime>=suppressClickUntil)SelectFromPalette(definition);},"part-"+d.id,"part-tile");b.userData=d;
                 var image=new Image{image=PartImage(d),scaleMode=ScaleMode.ScaleToFit,pickingMode=PickingMode.Ignore};image.AddToClassList("part-thumb");b.Add(image);
@@ -109,27 +109,27 @@ namespace JunkyardRocketClub
             foreach(var b in root.Q("categories").Children().OfType<Button>())b.EnableInClassList("selected",(PartKind)b.userData==category);
             foreach(var pair in tiles)
             {
-                var d=(RocketPartDefinition)pair.Value.userData;bool own=S.progress.Owns(d),locked=S.progress.data.goals<d.unlockGoal;
+                var d=(RocketPartDefinition)pair.Value.userData;bool own=S.progress.Owns(d),locked=!S.progress.HasPartAccess(d);
                 pair.Value.EnableInClassList("selected",selected==d&&mode!=SelectionMode.None);pair.Value.EnableInClassList("locked",!own&&locked);
                 int installed=InstalledCount(d);pair.Value.EnableInClassList("installed",installed>0);
-                string status=installed>0?"已安装 ×"+installed:own?"可安装":locked?"锁定 "+UnlockHeight(d).ToString("F0")+" m":S.progress.UnlockPrice(d)+" 币 · 永久";
+                string status=installed>0?"已安装 ×"+installed:own?"可安装":locked?"待解锁 "+UnlockHeight(d).ToString("F0")+" m":S.progress.UnlockPrice(d)+" 币 · 永久";
                 pair.Value.Q<Label>("status-"+d.id).text=status;pair.Value.tooltip=d.title+" · "+status;pair.Value.SetEnabled(owner.CanAssemble);
             }
         }
-        float UnlockHeight(RocketPartDefinition d)=>d.unlockGoal<=0?0:HeightCareerRules.Active.milestones[Mathf.Clamp(d.unlockGoal-1,0,HeightCareerRules.Active.milestones.Length-1)].height;
+        float UnlockHeight(RocketPartDefinition d)=>ClubProgress.PartUnlockHeight(d);
         void RefreshSelection()
         {
             if(!selected||mode==SelectionMode.None)return;
-            bool place=mode==SelectionMode.Place,own=S.progress.Owns(selected),locked=S.progress.data.goals<selected.unlockGoal;
+            bool place=mode==SelectionMode.Place,own=S.progress.Owns(selected),locked=!S.progress.HasPartAccess(selected);
             RefreshInstalledLocations();Show("add-another",!place&&selectionDetails&&selected.kind!=PartKind.Bottle);
             hud.EnableInClassList("details-open",selectionDetails&&!place);
             Show("part-tradeoff",selectionDetails||!Touch&&place);Show("edit-controls",!place&&selectionDetails);
             Show("selection-adjust",!place);Button("selection-adjust",selectionDetails?"收起调整":"调整",true);
             Show("replace-part",!place);Show("part-actions",!place);Button("replace-part","更换",true);
-            Text("context-mode",place?(own?"准备安装":locked?"高度解锁":"永久材料设计权"):"编辑已装部件");Text("part-name",selected.title);
+            Text("context-mode",place?(own?"准备安装":locked?"成长解锁":"永久材料设计权"):"编辑已装部件");Text("part-name",selected.title);
             Text("part-tradeoff",selected.description);Text("part-data",(selected.ability==ModuleAbility.Spring?"留在发射架上":"单件质量 "+(selected.mass*1000).ToString("F0")+" g")+(!Touch?" · 成本 "+selected.buildCost:""));
             Show("quantity-row",place&&nodeKey==null&&(category==PartKind.Fin||category==PartKind.Weight&&targetKey=="root"));
-            foreach(var b in root.Q("quantities").Children().OfType<Button>()){int n=(int)b.userData;b.EnableInClassList("selected",n==count);b.text=n+(category==PartKind.Weight?" 件":" 片");}
+            foreach(var b in root.Q("quantities").Children().OfType<Button>()){int n=(int)b.userData;b.EnableInClassList("selected",n==count);ClubLocaleView.Set(b,n+(category==PartKind.Weight?" 件":" 片"));}
             Show("install",place&&!own);Show("attachment-label",place);Show("socket-list",place&&own);
             if(place)
             {
@@ -137,12 +137,12 @@ namespace JunkyardRocketClub
                 Show("remove-core",false);Show("remove-module",false);
                 string signature=selected.id+"|"+nodeKey+"|"+(S.bottle?S.bottle.definition.id:"")+"|"+string.Join(";",owner.Build.Nodes.Select(n=>n.instanceId+":"+n.definitionId))+"|"+S.parts.Count(p=>p.attached&&!owner.Build.OwnsPart(p)&&p.definition.kind==PartKind.Nose);
                 if(signature!=socketSignature)BuildSockets();
-                string attachment=own?(sockets.Count==0?"当前没有兼容的空接口":targetChosen?sockets.FirstOrDefault(s=>s.key==targetKey)?.label:"先点作品上的高亮接口"):locked?"达到 "+UnlockHeight(selected).ToString("F0")+" m 后可购买":"购买设计权，之后安装免费";
-                if(own&&category==PartKind.Nozzle)attachment+="\n串联储压瓶共用主喷口；并联 / 分离瓶独立安装。";
+                string attachment=own?(sockets.Count==0?OccupiedHint():targetChosen?sockets.FirstOrDefault(s=>s.key==targetKey)?.label:"先点作品上的高亮接口"):locked?S.progress.PartAccessText(selected):"购买设计权，之后安装免费";
+                if(own&&category==PartKind.Nozzle)attachment+="\n串联储压瓶共用主喷口；并联 / 分离 / 延时瓶独立安装。";
                 Text("attachment-label",attachment);
                 string caption=own?(targetChosen?"装到高亮接口":"先选择一个接口"):locked?"查看解锁条件":S.progress.data.coins<S.progress.UnlockPrice(selected)?"还差 "+(S.progress.UnlockPrice(selected)-S.progress.data.coins)+" 金币":"购买设计权 · "+S.progress.UnlockPrice(selected)+" 币";
                 Button("install",caption,owner.CanAssemble&&(!own||targetChosen));
-                Text("context-hint",category==PartKind.Nozzle?"串联储压瓶共用主瓶喷口；并联、分离瓶体可安装独立喷嘴。":own?"Esc / 取消不会改变作品。安装后可撤销。":"失败不消耗材料；已拥有的零件仍能免费实验。");
+                Text("context-hint",category==PartKind.Nozzle?"串联储压瓶共用主瓶喷口；并联、分离、延时瓶体可安装独立喷嘴。":own?"Esc / 取消不会改变作品。安装后可撤销。":"失败不消耗材料；已拥有的零件仍能免费实验。");
             }
             else
             {
@@ -154,7 +154,7 @@ namespace JunkyardRocketClub
                 Show("remove-core",!graph&&category!=PartKind.Bottle);Show("remove-module",graph);
                 if(graph)Button("remove-module","拆下",true);
                 else Button("remove-core","拆下",true);
-                Show("timing-controls",graph&&selected.ability==ModuleAbility.Separation);Text("context-hint","修改会自动保存。可撤销上一项操作。");
+                Show("timing-controls",graph&&(selected.ability==ModuleAbility.Separation||selected.ability==ModuleAbility.DelayValve));Text("context-hint","修改会自动保存。可撤销上一项操作。");
             }
         }
         void RemoveSelected()
@@ -163,6 +163,17 @@ namespace JunkyardRocketClub
             var node=owner.Build.Nodes.FirstOrDefault(n=>n.instanceId==nodeKey);
             void Remove(){if(node!=null)owner.Build.Remove(node.instanceId);else owner.RemoveCore(category);CancelSelection();}
             if(node!=null&&category!=PartKind.Fin&&owner.Build.RemovalNodes(node.instanceId).Count()>3)Confirm("拆下这条分支？","会连带拆下 "+owner.Build.RemovalNodes(node.instanceId).Count()+" 件材料。全部可再次使用，也可以撤销。","拆下分支",Remove);else Remove();
+        }
+        public bool QuickDetachSelected()
+        {
+            if(!owner.CanAssemble||ModalOpen||CollectionOpen||mode!=SelectionMode.Edit||!selected)return false;
+            if(category==PartKind.Bottle&&nodeKey==null)ConfirmClear();else RemoveSelected();return true;
+        }
+        string OccupiedHint()
+        {
+            if(selected&&selected.kind==PartKind.Nose&&owner.Build.Nodes.Any(n=>n.parentId=="root"&&n.socket=="top"))return "顶部被连接器占用。先选中连接器快拆，或选择上层瓶体。";
+            if(selected&&selected.kind==PartKind.Connector&&S.parts.Any(p=>p.attached&&!owner.Build.OwnsPart(p)&&p.definition.kind==PartKind.Nose))return "顶部已有头锥。先选中头锥快拆，再安装连接器。";
+            return "位置已占用或不兼容。可点“更换”接口，或选中部件快拆。";
         }
         void MoveSelected(float amount)
         {if(nodeKey!=null)owner.Build.MoveNode(nodeKey,Vector3.up*amount);else owner.MoveCore(category,amount);}
@@ -185,7 +196,7 @@ namespace JunkyardRocketClub
         void BuySelected()
         {
             var d=selected;int cost=S.progress.UnlockPrice(d);
-            if(S.progress.data.goals<d.unlockGoal){Information("再高一点，就能用它。",d.title+"需要达到 "+UnlockHeight(d).ToString("F0")+" m 后解锁。当前纪录 "+S.progress.data.best.ToString("F1")+" m。已拥有的材料仍能继续实验。");return;}
+            if(!S.progress.HasPartAccess(d)){Information("解锁 "+d.title,S.progress.PartAccessText(d)+"。\n当前纪录 "+S.progress.data.best.ToString("F1")+" m。已拥有的材料仍能继续实验。");return;}
             if(S.progress.data.coins<cost){Information("还差 "+(cost-S.progress.data.coins)+" 金币","购买的是永久使用权，不是单次消耗。可以先用已拥有的材料继续免费试飞，突破纪录或完成研究订单获取金币。");return;}
             Confirm("永久解锁 "+d.title,"花费 "+cost+" 金币购买设计权。之后安装与重试均免费。\n钱包 "+S.progress.data.coins+" → "+(S.progress.data.coins-cost),"确认解锁",()=>{if(S.progress.Buy(d)){S.feedback.Play("record",S.buildPosition);Toast("已永久解锁 "+d.title);BuildSockets();}});
         }
@@ -207,6 +218,14 @@ namespace JunkyardRocketClub
                     }
                 }
                 if(valid)result.Add(new SocketChoice{key=target.key,label=TargetLabel(target.key)});
+            }
+            // Occupied compatible sockets remain actionable. Preserve children and fin-group
+            // symmetry; a failed graph validation must never remove an existing branch.
+            foreach(var group in owner.Build.Nodes.Where(n=>owner.Build.Definition(n).kind==selected.kind).GroupBy(n=>selected.kind==PartKind.Fin?n.parentId:n.instanceId))
+            {
+                var occupied=group.First();var copy=owner.Build.Capture();
+                foreach(var member in owner.Build.EditGroup(occupied))copy.First(n=>n.instanceId==member.instanceId).definitionId=selected.id;
+                if(HeightBuildGraph.Validate(copy,S.bottle.definition,S.shop.catalog,out _))result.Add(new SocketChoice{key="replace:"+occupied.instanceId,label="更换 "+FriendlyNode(occupied)});
             }
             var current=owner.Build.Nodes.FirstOrDefault(n=>n.instanceId==nodeKey);
             if(current!=null&&owner.Build.Definition(current).kind==selected.kind)

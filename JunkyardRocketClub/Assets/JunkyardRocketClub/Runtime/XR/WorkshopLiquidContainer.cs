@@ -15,8 +15,8 @@ namespace JunkyardRocketClub
         public void Setup(WorkshopSession owner,RocketLiquidDefinition value,Vector3 location)
         {
             session=owner;definition=value;home=location;transform.position=location;grab=GetComponent<XRGrabInteractable>();body=GetComponent<Rigidbody>();
-            if(titleLabel){titleLabel.text=value.title;titleLabel.font=WorkshopAssets.Get<TMP_FontAsset>("Fonts/ClubChinese");}
-            if(formulaLabel)formulaLabel.text=value.id=="water"?"H2O":value.id=="cola"?"COLA":"FIZZ";
+            if(titleLabel){ClubLocaleView.Set(titleLabel,value.title);titleLabel.font=WorkshopAssets.Get<TMP_FontAsset>("Fonts/ClubChinese");}
+            if(formulaLabel)ClubLocaleView.Set(formulaLabel,value.id=="water"?"H2O":value.id=="cola"?"COLA":"FIZZ");
             if(labelBand){bandMaterial=new Material(labelBand.sharedMaterial);bandMaterial.color=value.color;labelBand.sharedMaterial=bandMaterial;}
             foreach(var renderer in new[]{liquidVolume,liquidSurface})if(renderer)
             {

@@ -1,0 +1,23 @@
+V25 排行榜 UI / Unity 内测试
+
+当前状态：UI 已接入，PC、手机排行榜与原有手机实验流程最终回归完成。
+最终通过：PC 172 项；手机 212 项；原有手机实验流程 91 项。最终三次运行捕获到的 Error/Exception 均为 0。
+已覆盖结算入口定位到对应周期及附近名次、紧凑排名与详情同排、展开分析隐藏重复排名，及返回后恢复排名。
+
+Unity 6000.6.5f1 / macOS 编辑器 / 当前 iOS 目标。
+PC 1600x900、1280x720、1024x768；手机 1334x750、2532x1170、2034x1398。
+移动测试通过 Input System 的原生 Touchscreen 状态进行真实点击和拖动。
+PC 使用原生 Mouse 滚轮/点击、Keyboard Escape；弹窗保留原有 Tab 焦点管理。
+检查全屏遮罩与模拟摄像头/底部安全区、固定个人成绩、列表滚动、详情返回、规则页、请求取消、乱序响应、关闭后迟到响应、150% UI 缩放，以及一次真实刚体飞行后的结算入口。
+
+默认运行：无在线后端，明确显示排行榜尚未开放；不伪造选手、排名或已验证成绩。
+测试源与演示回执仅编译进 Unity 编辑器，榜单有明确测试数据提示。
+普通本地飞行不显示线上名次；回执需匹配飞行 ID 和物理版本。
+排名与飞行详情同排，展开分析时不重复显示排名，主要操作仍为改装/再飞/分享三项。
+
+数据扩展：IHeightRankingSource / HeightWorkshopUI.SetRankingSource / RankingChallengeRequested。
+本轮不包含账号、UGS 接入、成绩上传、权威模拟部署或实际挑战启动。
+未构建 Player、APK、Xcode 工程；没有 Android/iPhone 实机验证。
+
+复现菜单：Junkyard Rocket Club > Validation > Ranking UI - PC / Phone (no build)。
+截图及逐项检查：PC/、Phone/。Attempts/ 保留修复前的 150% 缩放问题截图。

@@ -17,7 +17,7 @@ namespace JunkyardRocketClub
         public bool feedsRoot;
         public Vector3 position,liquidCenter;public float height;public string[] detachNodeIds;
     }
-    public sealed class HeightBuildGraph:MonoBehaviour
+    public sealed partial class HeightBuildGraph:MonoBehaviour
     {
         public const int MaxNodes=32,MaxBodies=5,MaxDepth=8;
         HeightWorkshop owner;WorkshopSession S=>owner.session;
@@ -58,7 +58,7 @@ namespace JunkyardRocketClub
             {
                 if(n==null||string.IsNullOrEmpty(n.instanceId)||n.instanceId.Length<4||n.instanceId.Length>64||n.instanceId=="root"||!map.TryAdd(n.instanceId,n)){error="结构实例 ID 缺失或重复";return false;}
                 var d=Array.Find(catalog,p=>p.id==n.definitionId);
-                if(!d||!float.IsFinite(n.offset.sqrMagnitude)||n.offset.magnitude>.04f||!float.IsFinite(n.radialAngle)||n.radialAngle<0||n.radialAngle>=360||!float.IsFinite(n.delay)||!float.IsFinite(n.separation)||n.delay<0||n.delay>3||n.separation<n.delay+.2f||n.separation>8){error="零件缺失、位置或自动时序超出范围";return false;}
+                if(!d||!float.IsFinite(n.offset.sqrMagnitude)||n.offset.magnitude>.04f||!float.IsFinite(n.radialAngle)||n.radialAngle<0||n.radialAngle>=360||!float.IsFinite(n.delay)||!float.IsFinite(n.separation)||n.delay<0||n.delay>3||(d.ability==ModuleAbility.Separation&&n.separation<n.delay+.2f)||n.separation>8){error="零件缺失、位置或自动时序超出范围";return false;}
                 if(d.kind==PartKind.Bottle)bodies++;
             }
             if(bodies>MaxBodies){error="最多使用五个瓶体";return false;}
@@ -69,6 +69,7 @@ namespace JunkyardRocketClub
                 if(!Compatible(parent,d,n.socket)){error="接口不兼容或缺少父节点："+d.title;return false;}
                 string key=n.parentId+"/"+n.socket+(n.socket=="body"?"/"+n.definitionId+(d.kind==PartKind.Fin?"/"+n.radialAngle.ToString("F2",System.Globalization.CultureInfo.InvariantCulture):""):"");
                 if(!occupied.Add(key)){error="接口已被占用："+parent.title;return false;}
+                if((d.ability==ModuleAbility.FinExtension||d.ability==ModuleAbility.Fairing)&&items.Count(x=>x.parentId==n.parentId&&Array.Find(catalog,p=>p.id==x.definitionId).ability==d.ability)>1){error="同一瓶体只需一个"+d.title;return false;}
                 if(d.kind==PartKind.Fin&&items.Count(x=>x.parentId==n.parentId&&Array.Find(catalog,p=>p.id==x.definitionId).kind==PartKind.Fin)>4){error="每个瓶体最多四片尾翼";return false;}
                 var seen=new HashSet<string>{n.instanceId};string cursor=n.parentId;int depth=0;
                 while(cursor!="root")
@@ -76,7 +77,7 @@ namespace JunkyardRocketClub
             }
             return true;
         }
-        bool IsReservoir(BuildNode n)=>Definition(n).kind==PartKind.Bottle&&!Ancestors(n).Any(a=>Definition(a).ability==ModuleAbility.Parallel||Definition(a).ability==ModuleAbility.Separation);
+        bool IsReservoir(BuildNode n)=>Definition(n).kind==PartKind.Bottle&&!Ancestors(n).Any(a=>Definition(a).ability==ModuleAbility.Parallel||Definition(a).ability==ModuleAbility.Separation||Definition(a).ability==ModuleAbility.DelayValve);
         public bool Preflight(out string error)
         {
             if(!Validate(nodes,S.bottle?S.bottle.definition:null,S.shop.catalog,out error))return false;
@@ -109,13 +110,13 @@ namespace JunkyardRocketClub
             string parent="root",socket=d.ability==ModuleAbility.Parallel||d.kind==PartKind.Utility?"body":"top";
             if(target!="root"){int split=target.LastIndexOf('/');if(split<1)return false;parent=target.Substring(0,split);socket=target.Substring(split+1);}
             var parentNode=nodes.FirstOrDefault(n=>n.instanceId==parent);
-            if(d.kind==PartKind.Nozzle&&parentNode!=null&&IsReservoir(parentNode)){S.Notify("串联储压瓶共用主瓶喷口；独立喷嘴用于并联或分离瓶体");return false;}
+            if(d.kind==PartKind.Nozzle&&parentNode!=null&&IsReservoir(parentNode)){S.Notify("串联储压瓶共用主瓶喷口；独立喷嘴用于并联、分离或延时瓶体");return false;}
             if(parent=="root"&&socket=="top"&&S.parts.Any(p=>p.attached&&!OwnsPart(p)&&p.definition.kind==PartKind.Nose)){S.Notify("先拆下主瓶头锥，腾出顶部连接接口");return false;}
             var next=Capture();int number=d.kind==PartKind.Fin?Mathf.Clamp(count,1,4):1;
             if(d.kind==PartKind.Fin&&nodes.Any(n=>n.parentId==parent&&Definition(n).kind==PartKind.Fin)){S.Notify("该瓶已有尾翼组，请选中已装尾翼进行更换或拆卸");return false;}
-            for(int i=0;i<number;i++)next.Add(new BuildNode{instanceId=Guid.NewGuid().ToString("N"),definitionId=d.id,parentId=parent,socket=socket,radialAngle=i*360f/number});
+            for(int i=0;i<number;i++)next.Add(new BuildNode{instanceId=Guid.NewGuid().ToString("N"),definitionId=d.id,parentId=parent,socket=socket,autoSeparate=d.ability!=ModuleAbility.DelayValve,radialAngle=i*360f/number});
             if(!Validate(next,S.bottle.definition,S.shop.catalog,out var error)){S.Notify(error);return false;}
-            S.BeginDesignEdit();Restore(next);S.SaveBlueprint();S.Notify("已连接 "+d.title+" · 父子结构已更新");return true;
+            S.BeginDesignEdit();Restore(next);S.feedback.AssemblyAudio(d,S.buildPosition);S.SaveBlueprint();S.Notify("已连接 "+d.title+" · 父子结构已更新");return true;
         }
         public bool ReplaceNode(string id,RocketPartDefinition definition)
         {
@@ -124,13 +125,13 @@ namespace JunkyardRocketClub
             if(Definition(node).kind!=definition.kind)return false;
             foreach(var member in EditGroup(node))next.First(n=>n.instanceId==member.instanceId).definitionId=definition.id;
             if(!Validate(next,S.bottle.definition,S.shop.catalog,out var error)){S.Notify(error);return false;}
-            S.BeginDesignEdit();Restore(next);S.SaveBlueprint();return true;
+            S.BeginDesignEdit();Restore(next);S.feedback.AssemblyAudio(definition,S.buildPosition);S.SaveBlueprint();return true;
         }
         public bool Remove(string id)
         {
             if(!owner.CanAssemble||!nodes.Any(n=>n.instanceId==id))return false;
             S.BeginDesignEdit();var removed=RemovalNodes(id).Select(n=>n.instanceId).ToHashSet();var next=Capture().Where(n=>!removed.Contains(n.instanceId)).ToList();
-            Restore(next);S.SaveBlueprint();S.Notify("已拆下子结构 · 所有材料可再次使用");return true;
+            Restore(next);S.feedback.Play("unsnap",S.buildPosition);S.SaveBlueprint();S.Notify("已拆下子结构 · 所有材料可再次使用");return true;
         }
         public bool MoveNode(string id,Vector3 delta)
         {
@@ -140,8 +141,8 @@ namespace JunkyardRocketClub
         public bool SetTiming(string id,float delay,float separation,bool autoSeparate)
         {
             if(!owner.CanAssemble)return false;var n=nodes.FirstOrDefault(x=>x.instanceId==id);
-            if(n==null||Definition(n).ability!=ModuleAbility.Separation||!float.IsFinite(delay)||!float.IsFinite(separation)||delay<0||delay>3||separation<delay+.2f||separation>8)return false;
-            S.BeginDesignEdit();n.delay=delay;n.separation=separation;n.autoSeparate=autoSeparate;S.SaveBlueprint();return true;
+            if(n==null||(Definition(n).ability!=ModuleAbility.Separation&&Definition(n).ability!=ModuleAbility.DelayValve)||!float.IsFinite(delay)||!float.IsFinite(separation)||delay<0||delay>3||(Definition(n).ability==ModuleAbility.Separation&&separation<delay+.2f)||separation>8)return false;
+            S.BeginDesignEdit();n.delay=delay;n.separation=separation;n.autoSeparate=Definition(n).ability==ModuleAbility.Separation&&autoSeparate;S.SaveBlueprint();return true;
         }
         public IEnumerable<BuildNode> Descendants(string id)=>nodes.Where(n=>n.instanceId==id||Ancestors(n).Any(p=>p.instanceId==id));
         public IEnumerable<BuildNode> EditGroup(BuildNode node)=>Definition(node).kind==PartKind.Fin?nodes.Where(n=>n.parentId==node.parentId&&Definition(n).kind==PartKind.Fin):new[]{node};
@@ -154,6 +155,7 @@ namespace JunkyardRocketClub
             var definition=Definition(node);var parentDefinition=parent==null?S.bottle.definition:Definition(parent);
             if(parent!=null)parentPosition=Position(parent);
             var offset=SocketOffset(parentDefinition,definition,node.socket,node.radialAngle);
+            if(definition.ability==ModuleAbility.FinExtension)offset=Vector3.up*FinAnchor(node.parentId,parentDefinition);
             return parentPosition+offset+node.offset;
         }
         public static Vector3 SocketOffset(RocketPartDefinition parent,RocketPartDefinition child,string socket,float angle=0)
@@ -164,6 +166,7 @@ namespace JunkyardRocketClub
             if(socket=="top")return Vector3.up*(parent.height*.5f+(child.kind==PartKind.Connector?child.height*.5f-.003f:0));
             if(socket=="bottom")return Vector3.down*(parent.height*.5f+.03f);
             if(child.kind==PartKind.Fin){float a=angle*Mathf.Deg2Rad,r=WorkshopPolishedArt.BottleRadius(parent)+.004f;return new Vector3(Mathf.Cos(a)*r,-parent.height*.25f,Mathf.Sin(a)*r);}
+            if(child.ability==ModuleAbility.Fairing)return Vector3.zero;
             if(child.kind==PartKind.Weight)return new Vector3(0,parent.height*.15f,-WorkshopPolishedArt.BottleRadius(parent)-.015f);
             if(child.ability==ModuleAbility.Spring)return Vector3.down*(parent.height*.5f+.07f);
             if(child.ability==ModuleAbility.Balloon)return Vector3.up*(parent.height*.5f+.18f);
@@ -183,7 +186,7 @@ namespace JunkyardRocketClub
                 var d=Definition(n);var part=S.parts.FirstOrDefault(p=>!p.attached&&!p.IsHeld&&p.definition==d)??WorkshopPart.Spawn(d,S,S.buildPosition);
                 var parent=n.parentId=="root"?S.bottle.definition:Definition(nodes.First(x=>x.instanceId==n.parentId));part.FitBottleAttachment(parent);
                 visuals.Add(n.instanceId,part);part.ResetPresentation();part.attached=true;part.flightDetached=false;part.pointerParked=false;part.body.detectCollisions=true;part.transform.SetParent(S.bottle.transform,false);part.assemblyPosition=Position(n);part.assemblyRotation=SocketRotation(n,d);
-                part.transform.SetLocalPositionAndRotation(part.assemblyPosition,part.assemblyRotation);part.body.isKinematic=true;part.body.useGravity=false;part.body.position=part.transform.position;part.body.rotation=part.transform.rotation;
+                part.transform.SetLocalPositionAndRotation(part.MountPosition,part.assemblyRotation);part.body.isKinematic=true;part.body.useGravity=false;part.body.position=part.transform.position;part.body.rotation=part.transform.rotation;
             }
             return true;
         }
@@ -199,9 +202,10 @@ namespace JunkyardRocketClub
             var d=Definition(n);float drag=d.drag,multiplier=1;
             bool axial=!Ancestors(n).Any(a=>Definition(a).ability==ModuleAbility.Parallel);
             if(d.kind==PartKind.Bottle&&axial)drag=d.drag*.25f+Mathf.Max(0,d.drag-S.bottle.definition.drag)*.75f;
+            if(d.kind==PartKind.Bottle)drag*=nodes.Where(c=>c.parentId==n.instanceId&&Definition(c).ability==ModuleAbility.Fairing&&Present(c)).Select(c=>Definition(c).dragMultiplier).DefaultIfEmpty(1).First();
             if(d.kind==PartKind.Nose)
             {if(axial){drag=0;multiplier=d.drag;}else{var parent=nodes.FirstOrDefault(p=>p.instanceId==n.parentId);drag=parent!=null?-Definition(parent).drag*Mathf.Max(0,1-d.drag):0;}}
-            return new FlightPartMass{id=n.instanceId,mass=d.mass,drag=drag,noseMultiplier=multiplier,position=Position(n),ability=d.ability,thrust=d.auxiliaryThrust,duration=d.auxiliaryDuration};
+            return new FlightPartMass{id=n.instanceId,mass=d.mass,drag=drag,noseMultiplier=multiplier,position=NodeMountPosition(n),ability=d.ability,thrust=d.auxiliaryThrust,duration=d.auxiliaryDuration};
         }
         public void Augment(ref RocketSpec spec)
         {
@@ -210,7 +214,7 @@ namespace JunkyardRocketClub
             foreach(var n in nodes)
             {
                 var d=Definition(n);var p=visuals.GetValueOrDefault(n.instanceId);if(p&&p.flightDetached)continue;
-                var pos=Position(n);
+                var pos=NodeMountPosition(n);
                 if(d.ability==ModuleAbility.Spring){spec.launchImpulse+=d.impulse;continue;}
                 spec.dryMass+=d.mass;spec.dryMoment+=pos*d.mass;
                 spec.drag+=d.kind==PartKind.Nose?0:d.drag;
@@ -225,13 +229,15 @@ namespace JunkyardRocketClub
                         continue;
                     }
                     var nozzle=nodes.FirstOrDefault(x=>x.parentId==n.instanceId&&Definition(x).kind==PartKind.Nozzle);
-                    var ancestors=Ancestors(n).ToArray();var release=ancestors.FirstOrDefault(x=>Definition(x).ability==ModuleAbility.Separation);
+                    var ancestors=Ancestors(n).ToArray();var valve=ancestors.FirstOrDefault(x=>Definition(x).ability==ModuleAbility.DelayValve);var release=ancestors.FirstOrDefault(x=>Definition(x).ability==ModuleAbility.Separation);
                     float limit=ancestors.Where(x=>Definition(x).kind==PartKind.Connector).Select(x=>Definition(x).connectionLoad).DefaultIfEmpty(10000).Min()+(S.reinforced&&S.tape?S.tape.strength*.3f:0);
                     var unit=new PropulsionUnitSpec{id=n.instanceId,capacity=d.capacity,nozzleArea=nozzle!=null?Definition(nozzle).nozzleArea*(Definition(nozzle).id=="P04"?new[]{.6f,1f,1.5f}[S.nozzleMode]:1):0,strength=BottleStrength(n),connectionLoad=limit,position=pos-Vector3.up*(d.height*.5f+.03f)};
                     unit.liquidCenter=pos;unit.height=d.height;
-                    if(release!=null)
+                    unit.startDelay=ancestors.Where(x=>Definition(x).ability==ModuleAbility.DelayValve).Sum(x=>x.delay);
+                    foreach(var gate in ancestors.Where(x=>Definition(x).ability==ModuleAbility.DelayValve))unit.nozzleArea*=Definition(gate).flowMultiplier;
+                    if(release!=null||valve!=null)
                     {
-                        var subtree=Descendants(release.instanceId).ToArray();unit.startDelay=release.delay;unit.separationTime=release.autoSeparate?release.separation:-1;unit.detachId=release.instanceId;
+                        var anchor=release??valve;var subtree=Descendants(anchor.instanceId).ToArray();unit.startDelay+=release?.delay??0;unit.separationTime=release!=null&&release.autoSeparate?release.separation:-1;unit.detachId=anchor.instanceId;
                         unit.detachNodeIds=subtree.Select(x=>x.instanceId).ToArray();unit.detachedDryMass=subtree.Sum(x=>Definition(x).mass);unit.detachedDrag=subtree.Sum(x=>Definition(x).drag);
                     }
                     else {unit.detachNodeIds=Descendants(n.instanceId).Select(x=>x.instanceId).ToArray();unit.detachId=n.instanceId;unit.detachedDryMass=Descendants(n.instanceId).Sum(x=>Definition(x).mass);unit.detachedDrag=Descendants(n.instanceId).Sum(x=>Definition(x).drag);}
@@ -240,6 +246,7 @@ namespace JunkyardRocketClub
                 if(d.ability==ModuleAbility.Balloon){spec.auxiliaryThrust+=d.auxiliaryThrust;spec.auxiliaryDuration=Mathf.Max(spec.auxiliaryDuration,d.auxiliaryDuration);}
                 if(d.kind==PartKind.Nose){var parent=nodes.FirstOrDefault(x=>x.instanceId==n.parentId);spec.drag-=Mathf.Max(0,1-d.drag)*(parent!=null?Definition(parent).drag:0);}
             }
+            ApplyFairings(ref spec);
             spec.units=units.ToArray();
             spec.flightParts=nodes.Where(n=>Definition(n).ability!=ModuleAbility.Spring&&(!visuals.TryGetValue(n.instanceId,out var part)||!part.flightDetached)).Select(FlightPart).ToArray();
             spec.drag=RocketFlight.StructuralDrag(spec.baseDrag,spec.flightParts);
@@ -253,7 +260,7 @@ namespace JunkyardRocketClub
                 for(int i=0;i<8;i++)
                 {
                     var corner=box.center+Vector3.Scale(box.size*.5f,new Vector3((i&1)==0?-1:1,(i&2)==0?-1:1,(i&4)==0?-1:1));
-                    bounds.Encapsulate(p.assemblyPosition+p.assemblyRotation*corner);
+                    bounds.Encapsulate(p.MountPosition+p.assemblyRotation*corner);
                 }
             }
             return bounds;
@@ -276,7 +283,7 @@ namespace JunkyardRocketClub
             foreach(var n in nodes)if(visuals.TryGetValue(n.instanceId,out var p)&&p.attached&&!p.flightDetached)
             {
                 if(Definition(n).ability==ModuleAbility.Spring&&S.phase!=SessionPhase.Build&&S.phase!=SessionPhase.Mounted&&S.phase!=SessionPhase.Countdown)continue;
-                p.transform.SetParent(S.bottle.transform,false);p.assemblyPosition=Position(n);p.transform.SetLocalPositionAndRotation(p.assemblyPosition,p.assemblyRotation);p.body.position=p.transform.position;p.body.rotation=p.transform.rotation;
+                p.transform.SetParent(S.bottle.transform,false);p.assemblyPosition=Position(n);p.transform.SetLocalPositionAndRotation(p.MountPosition,p.assemblyRotation);p.body.position=p.transform.position;p.body.rotation=p.transform.rotation;
             }
         }
     }

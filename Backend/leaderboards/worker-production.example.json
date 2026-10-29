@@ -1,0 +1,9 @@
+{
+  "enabled": false,
+  "productionApproved": false,
+  "projectId": "8cce2e85-f8f6-46b1-93e1-c7678efd2e35",
+  "environmentId": "5230607f-f508-4795-9975-6d413d37cfb4",
+  "credentialFile": "/run/secrets/jrc-production-verifier.json",
+  "checkpointFile": "/var/lib/jrc-verifier/production/checkpoint.json",
+  "environmentHash": "HeightWorkshop-6000.6.5f1-p10-fixed72-v1:world:6eec997c4217c608265b6d7adde23659c1b9a918e6456a17df62a00f47b09432"
+}

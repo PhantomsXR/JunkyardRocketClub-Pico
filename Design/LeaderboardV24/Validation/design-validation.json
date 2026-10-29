@@ -1,0 +1,26 @@
+{
+  "scoringProbePassed": true,
+  "runs": 30,
+  "checks": 238,
+  "quantizedScoresIdenticalPerInput": true,
+  "maximumSpreadMetres": 3.0517578125e-05,
+  "designViewportStateCases": 17,
+  "designLayoutChecks": "All 17 screenshots completed; no page horizontal overflow or clipped controls in the base layouts.",
+  "notTested": [
+    "physical devices",
+    "server platform",
+    "network ranking",
+    "UGS authentication",
+    "actual server anti-cheat"
+  ],
+  "productionLeaderboardImplemented": false,
+  "playerBuilds": 0,
+  "interactionChecks": {
+    "nearbyRangeContainsPlayer": true,
+    "playerDetailOpenedByActualClick": true,
+    "escapeReturnsToSameRange": true,
+    "wheelScrollTopPixels": 113,
+    "pinnedScoreBottomPixels": 369,
+    "phonePrimaryTargetHeightPixels": 44
+  }
+}

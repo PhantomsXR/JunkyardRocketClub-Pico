@@ -15,6 +15,7 @@ namespace JunkyardRocketClub
             public readonly List<LoosePose> loose=new List<LoosePose>();
         }
         readonly List<DesignState> history=new List<DesignState>(),redoHistory=new List<DesignState>();
+        public void ResetDesignHistory(){history.Clear();redoHistory.Clear();}
         public bool CanRedo=>CanEdit&&(!heightWorkshop||heightWorkshop.CanAssemble||heightWorkshop.CanAddPower)&&redoHistory.Count>0&&!parts.Exists(p=>p.IsHeld);
         public bool CanUndo=>CanEdit&&(!heightWorkshop||heightWorkshop.CanAssemble||heightWorkshop.CanAddPower)&&(!inspection||!inspection.Pending)&&history.Count>0&&!parts.Exists(p=>p.IsHeld);
         public bool CanReset=>CanEdit&&(!heightWorkshop||heightWorkshop.CanAssemble)&&(!inspection||!inspection.Pending)&&bottle&&!parts.Exists(p=>p.IsHeld);

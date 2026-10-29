@@ -7,7 +7,7 @@ namespace JunkyardRocketClub
 {
     [Serializable] public sealed class SavedDesign
     {
-        public string name="试验号", liquid="water", tape;
+        public string name="试验号", liquid="water", tape,gasId="air";
         public bool favorite;public string libraryId;public float bestHeight;
         public List<BuildNode> nodes=new List<BuildNode>();
         public int nozzleMode=1;
@@ -23,7 +23,7 @@ namespace JunkyardRocketClub
                 id=p.id,slot=p.slot,freePose=p.freePose,position=p.position,rotation=p.rotation});
             return result;
         }
-        public SavedDesign Copy()=>new SavedDesign{nozzleMode=nozzleMode,nodes=BuildNode.CopyAll(nodes),favorite=favorite,libraryId=libraryId,bestHeight=bestHeight,version=version,preparedPressure=preparedPressure,name=name,liquid=liquid,tape=tape,saved=saved,fill=fill,power=power,launchAngle=launchAngle,pieces=CopyParts(pieces)};
+        public SavedDesign Copy()=>new SavedDesign{gasId=RocketGasDefinition.Normalize(gasId),nozzleMode=nozzleMode,nodes=BuildNode.CopyAll(nodes),favorite=favorite,libraryId=libraryId,bestHeight=bestHeight,version=version,preparedPressure=preparedPressure,name=name,liquid=liquid,tape=tape,saved=saved,fill=fill,power=power,launchAngle=launchAngle,pieces=CopyParts(pieces)};
         public static bool SameParts(SavedDesign a,SavedDesign b,PartKind kind,RocketPartDefinition[] catalog)
         {
             var unused=new List<BlueprintPart>();
@@ -52,7 +52,7 @@ namespace JunkyardRocketClub
         public bool ShowingComparison {get;private set;}
         public SavedDesign CaptureDesign()
         {
-            var state=new SavedDesign{nozzleMode=nozzleMode,nodes=heightWorkshop?heightWorkshop.Build.Capture():new List<BuildNode>(),preparedPressure=heightWorkshop?heightWorkshop.PreparedPressure:0,name=heightWorkshop?ActiveDesignName:SelectedDesign?.name??"试验号",saved=bottle!=null,
+            var state=new SavedDesign{gasId=RocketGasDefinition.Normalize(gasId),nozzleMode=nozzleMode,nodes=heightWorkshop?heightWorkshop.Build.Capture():new List<BuildNode>(),preparedPressure=heightWorkshop?heightWorkshop.PreparedPressure:0,name=heightWorkshop?ActiveDesignName:SelectedDesign?.name??"试验号",saved=bottle!=null,
                 liquid=liquid?liquid.id:"water",fill=fill,power=launchPower,launchAngle=launchAngle,tape=tape?tape.id:null};
             if(bottle)state.pieces.Add(new BlueprintPart{id=bottle.definition.id,slot=-1});
             foreach(var p in installed)state.pieces.Add(new BlueprintPart{id=p.definition.id,slot=p.slot,
@@ -64,7 +64,7 @@ namespace JunkyardRocketClub
             get
             {
                 var saved=SelectedDesign;if(saved==null||!saved.saved)return false;var current=CaptureDesign();
-                if(current.nozzleMode!=saved.nozzleMode||Mathf.Abs(current.preparedPressure-saved.preparedPressure)>.01f||current.liquid!=saved.liquid||(current.tape??"")!=(saved.tape??"")||Mathf.Abs(current.fill-saved.fill)>.005f||Mathf.Abs(current.power-saved.power)>.001f||Mathf.Abs(current.launchAngle-saved.launchAngle)>.01f)return false;
+                if(RocketGasDefinition.Normalize(current.gasId)!=RocketGasDefinition.Normalize(saved.gasId)||current.nozzleMode!=saved.nozzleMode||Mathf.Abs(current.preparedPressure-saved.preparedPressure)>.01f||current.liquid!=saved.liquid||(current.tape??"")!=(saved.tape??"")||Mathf.Abs(current.fill-saved.fill)>.005f||Mathf.Abs(current.power-saved.power)>.001f||Mathf.Abs(current.launchAngle-saved.launchAngle)>.01f)return false;
                 if(JsonUtility.ToJson(new NodeList{nodes=current.nodes})!=JsonUtility.ToJson(new NodeList{nodes=saved.nodes}))return false;
                 foreach(var kind in new[]{PartKind.Bottle,PartKind.Nose,PartKind.Fin,PartKind.Nozzle,PartKind.Weight})
                     if(!SavedDesign.SameParts(current,saved,kind,shop.catalog))return false;
@@ -116,7 +116,7 @@ namespace JunkyardRocketClub
             if(!CanRestoreDesign(design)){Notify("蓝图含缺失或未拥有的零件；当前设计已保留。");return false;}
             BeginDesignEdit();if(heightWorkshop)progress.data.heightDesignName=HeightBlueprintLibrary.CleanName(design.name);ClearAssembly();
             progress.data.buildNodes=BuildNode.CopyAll(design.nodes);progress.data.blueprint=SavedDesign.CopyParts(design.pieces);progress.data.water=design.fill;
-            progress.data.liquid=design.liquid;progress.data.launchPower=design.power;progress.data.tape=design.tape;
+            progress.data.gasId=RocketGasDefinition.Normalize(design.gasId);progress.data.liquid=design.liquid;progress.data.launchPower=design.power;progress.data.tape=design.tape;
             nozzleMode=design.nozzleMode;fill=design.fill;launchPower=design.power;launchAngle=design.launchAngle;liquid=Array.Find(WorkshopAssets.Active.liquids,l=>l.id==design.liquid);
             RestoreBlueprint();if(heightWorkshop)heightWorkshop.RestorePreparation(design.preparedPressure);SaveBlueprint();Notify(DesignLabel+"已读取 · 可撤销这次读取");feedback.Play("snap",buildPosition,hand);return true;
         }
@@ -124,7 +124,7 @@ namespace JunkyardRocketClub
         {if(design==null||!design.saved)return false;design.nodes??=new List<BuildNode>();return CanRestoreDesign(design);}
         bool CanRestoreDesign(SavedDesign design)
         {
-            if(design.nozzleMode<0||design.nozzleMode>2||design.version!=1||!float.IsFinite(design.preparedPressure)||design.preparedPressure<0||design.preparedPressure>HeightCareerRules.Active.maximumPressure||design.pieces==null||design.pieces.Count==0||!float.IsFinite(design.fill)||!float.IsFinite(design.power)||
+            if(!RocketGasDefinition.Known(design.gasId)||design.nozzleMode<0||design.nozzleMode>2||design.version!=1||!float.IsFinite(design.preparedPressure)||design.preparedPressure<0||design.preparedPressure>HeightCareerRules.Active.maximumPressure||design.pieces==null||design.pieces.Count==0||!float.IsFinite(design.fill)||!float.IsFinite(design.power)||
                 !float.IsFinite(design.launchAngle)||design.launchAngle<0||design.launchAngle>15||design.fill<0||design.fill>.85f||design.power<.45f||design.power>.85f||
                 !Array.Exists(WorkshopAssets.Active.liquids,l=>l.id==design.liquid))return false;
             int[] counts=new int[8];var slots=new HashSet<int>();

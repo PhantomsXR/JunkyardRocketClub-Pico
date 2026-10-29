@@ -73,10 +73,25 @@ namespace JunkyardRocketClub
         void BuildDisplayPage(VisualElement page)
         {
             var card=SettingsSection(page,null);
+            BuildLanguageSetting(card);
             SettingsChoice(card,"界面缩放","文字与按钮一起调整。","settings-scale",new[]{"100%","125%","150%"},Mathf.Clamp(Mathf.RoundToInt((S.progress.data.uiScale-1)*4),0,2),i=>{S.progress.data.uiScale=1+i*.25f;ApplyPreferences();});
             if(Touch)SettingsChoice(card,"操作侧","将常用操作放在顺手的一侧。","settings-hand",new[]{"右手","左手"},S.progress.data.uiLeftHanded?1:0,i=>{S.progress.data.uiLeftHanded=i==1;Refresh();});
             SettingsSwitch(card,"减少动态","简化界面过渡，原理动画改为手动播放。","settings-reduce-motion",S.progress.data.uiReduceMotion,v=>S.progress.data.uiReduceMotion=v);
             SettingsSwitch(card,"增强对比","加深文字和控件，提高辨识度。","settings-contrast",S.progress.data.uiHighContrast,v=>{S.progress.data.uiHighContrast=v;Refresh();});
+        }
+        void BuildLanguageSetting(VisualElement card)
+        {
+            var row=SettingsRow(card,"语言","选择界面语言。无需重新启动。");row.AddToClassList("settings-language-row");
+            var choices=new System.Collections.Generic.List<string>{ClubLocale.Translate("跟随系统")};choices.AddRange(ClubLocale.NativeNames);
+            int selected=ClubLocale.Preference=="system"?0:Array.IndexOf(ClubLocale.Codes,ClubLocale.Preference)+1;
+            var picker=new DropdownField(choices,Mathf.Max(0,selected)){name="settings-language"};picker.AddToClassList("locale-native");row.Add(picker);
+            picker.RegisterValueChangedCallback(e=>
+            {
+                int index=picker.choices.IndexOf(e.newValue);if(index<0)return;
+                ClubLocale.Select(index==0?"system":ClubLocale.Codes[index-1]);
+                var refreshed=new System.Collections.Generic.List<string>{ClubLocale.Translate("跟随系统")};refreshed.AddRange(ClubLocale.NativeNames);
+                picker.choices=refreshed;picker.SetValueWithoutNotify(refreshed[index]);SettingSaved();ClubLocaleView.ApplyTree(root);
+            });
         }
         void BuildSoundPage(VisualElement page)
         {
@@ -99,8 +114,9 @@ namespace JunkyardRocketClub
             load=ActionButton(actions,"读取当前槽",()=>{if(S.LoadDesign())CloseModal();},"design-load","settings-tool");
             duplicate=ActionButton(actions,"复制到另一槽",()=>{owner.DuplicateDesign();Text("settings-status","✓ 已复制到另一快速槽");RefreshTools();},"design-copy","settings-tool");
             slot=ActionButton(actions,"切换 A / B",()=>{S.SelectDesign();Text("settings-status","当前快速槽："+S.DesignLabel);RefreshTools();},"design-slot","settings-tool");RefreshTools();
+            ActionButton(page,"选择下一次实验目标  ›",ExperimentGoals,"experiment-goals","settings-link");
             var orders=new VisualElement();orders.AddToClassList("settings-orders");orders.style.display=DisplayStyle.None;
-            Button research=null;research=ActionButton(page,"查看研究订单  +",()=>{bool open=orders.style.display.value==DisplayStyle.None;orders.style.display=open?DisplayStyle.Flex:DisplayStyle.None;research.text=open?"收起研究订单  −":"查看研究订单  +";},"settings-research-open","settings-link");page.Add(orders);
+            Button research=null;research=ActionButton(page,"查看研究订单  +",()=>{bool open=orders.style.display.value==DisplayStyle.None;orders.style.display=open?DisplayStyle.Flex:DisplayStyle.None;ClubLocaleView.Set(research,open?"收起研究订单  −":"查看研究订单  +");},"settings-research-open","settings-link");page.Add(orders);
             foreach(var order in HeightCareerRules.Active.research)Label(orders,(S.progress.data.heightResearch.Contains(order.id)?"✓ ":"○ ")+order.title+" · +"+order.coins,"settings-order");
             if(owner.CanAssemble)ActionButton(page,"清空当前作品…",ConfirmClear,"clear-settings","settings-destructive");
         }

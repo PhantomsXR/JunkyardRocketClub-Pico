@@ -1,0 +1,394 @@
+{
+  "environmentId": "0ee7403f-c8a5-4fd7-8d68-c8fd76078c76",
+  "publicEnabled": true,
+  "verificationEnabled": true,
+  "physicsVersion": 10,
+  "budget": 60,
+  "maximumPressure": 48,
+  "parts": [
+    {
+      "id": "B01",
+      "title": "330ml 轻瓶",
+      "source": "01",
+      "kind": 0,
+      "mass": 0.034,
+      "drag": 0.38,
+      "strength": 66,
+      "capacity": 0.33,
+      "height": 0.29,
+      "price": 0,
+      "buildCost": 12,
+      "unlockGoal": 0,
+      "starter": true,
+      "width": 0.86,
+      "description": "容量与装水质量需要取舍；耐受和阻力由瓶形决定。"
+    },
+    {
+      "id": "B02",
+      "title": "500ml 可乐瓶",
+      "source": "01",
+      "kind": 0,
+      "mass": 0.048,
+      "drag": 0.48,
+      "strength": 74,
+      "capacity": 0.5,
+      "height": 0.36,
+      "price": 0,
+      "buildCost": 16,
+      "unlockGoal": 0,
+      "starter": true,
+      "width": 1,
+      "description": "容量与装水质量需要取舍；耐受和阻力由瓶形决定。"
+    },
+    {
+      "id": "N01",
+      "title": "纸杯头",
+      "source": "03",
+      "kind": 1,
+      "mass": 0.006,
+      "drag": 0.94,
+      "strength": 35,
+      "capacity": 0,
+      "height": 0.12,
+      "price": 0,
+      "buildCost": 3,
+      "unlockGoal": 0,
+      "starter": true,
+      "description": "减小迎风阻力；加重头锥还能前移重心，但会增加起飞质量。"
+    },
+    {
+      "id": "F01",
+      "title": "小纸板尾翼",
+      "source": "04",
+      "kind": 2,
+      "mass": 0.006,
+      "drag": 0.07,
+      "strength": 56,
+      "capacity": 0,
+      "height": 0.12,
+      "price": 0,
+      "buildCost": 3,
+      "unlockGoal": 0,
+      "starter": true,
+      "finArea": 0.008,
+      "description": "面积、后置距离和对称性提供稳定；同时增加阻力和质量。"
+    },
+    {
+      "id": "F02",
+      "title": "大纸板尾翼",
+      "source": "05",
+      "kind": 2,
+      "mass": 0.011,
+      "drag": 0.17,
+      "strength": 64,
+      "capacity": 0,
+      "height": 0.12,
+      "price": 0,
+      "buildCost": 5,
+      "unlockGoal": 0,
+      "starter": true,
+      "finArea": 0.015,
+      "description": "面积、后置距离和对称性提供稳定；同时增加阻力和质量。"
+    },
+    {
+      "id": "P01",
+      "title": "细喷嘴",
+      "source": "06",
+      "kind": 3,
+      "mass": 0.009,
+      "drag": 0,
+      "strength": 150,
+      "capacity": 0,
+      "height": 0.12,
+      "price": 0,
+      "buildCost": 6,
+      "unlockGoal": 0,
+      "starter": true,
+      "nozzleArea": 2.8e-05,
+      "description": "小喷口持续更久，大喷口起飞爆发更强。可调喷嘴在发射前切换工况。"
+    },
+    {
+      "id": "P02",
+      "title": "标准喷嘴",
+      "source": "20",
+      "kind": 3,
+      "mass": 0.012,
+      "drag": 0,
+      "strength": 150,
+      "capacity": 0,
+      "height": 0.12,
+      "price": 0,
+      "buildCost": 7,
+      "unlockGoal": 0,
+      "starter": true,
+      "nozzleArea": 5e-05,
+      "description": "小喷口持续更久，大喷口起飞爆发更强。可调喷嘴在发射前切换工况。"
+    },
+    {
+      "id": "R01",
+      "title": "普通胶带",
+      "source": "08",
+      "kind": 4,
+      "mass": 0.012,
+      "drag": 0.01,
+      "strength": 16,
+      "capacity": 0,
+      "height": 0.12,
+      "price": 0,
+      "buildCost": 4,
+      "unlockGoal": 0,
+      "starter": true,
+      "description": "提升瓶体与连接耐受，同时增加质量与成本。"
+    }
+  ],
+  "catalogHash": "c718adacdda63c02fc7a598d33601db9d5ad3a9306b22aab3972249a7e81664b",
+  "rulesHash": "8cf8f53df0bb773726f4c1e6fda3edec41d98c38de6138ce7737e853cbecad01",
+  "environmentHash": "HeightWorkshop-6000.6.5f1-p10-fixed72-v1",
+  "worldHash": null,
+  "weekly": {
+    "id": "jrc-height-p10-v1-20261026",
+    "leaderboardId": "jrc-height-p10-v1-20261026",
+    "title": "小瓶，大野心",
+    "summary": "相同材料，相同预算。\n你的设计能再高一点吗？",
+    "materialPool": "标准单瓶材料池",
+    "materials": "330 / 500ml 瓶、纸杯头、纸板尾翼、细 / 标准喷嘴、普通胶带",
+    "budget": 60,
+    "maximumPressure": 48,
+    "gasDescription": "空气 / 氮气",
+    "liquidDescription": "水",
+    "rulesVersion": "p10-standard-v1",
+    "allowedParts": [
+      "B01",
+      "B02",
+      "N01",
+      "F01",
+      "F02",
+      "P01",
+      "P02",
+      "R01"
+    ],
+    "endsUtc": "2026-11-02T00:00:00+00:00",
+    "referenceDesign": {
+      "name": "小瓶，向上",
+      "liquid": "water",
+      "tape": "",
+      "gasId": "air",
+      "favorite": false,
+      "libraryId": "",
+      "bestHeight": 0.0,
+      "nodes": [],
+      "nozzleMode": 1,
+      "version": 1,
+      "preparedPressure": 48,
+      "saved": true,
+      "fill": 0.30000001192092896,
+      "power": 0.6499999761581421,
+      "launchAngle": 0.0,
+      "pieces": [
+        {
+          "id": "B02",
+          "slot": -1,
+          "freePose": false,
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          }
+        },
+        {
+          "id": "P01",
+          "slot": 101,
+          "freePose": true,
+          "position": {
+            "x": 0.0,
+            "y": -0.21000000834465027,
+            "z": 0.0
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        {
+          "id": "F01",
+          "slot": 0,
+          "freePose": true,
+          "position": {
+            "x": 0.06700000166893005,
+            "y": -0.09000000357627869,
+            "z": 0.0
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        {
+          "id": "F01",
+          "slot": 1,
+          "freePose": true,
+          "position": {
+            "x": -0.033500004559755325,
+            "y": -0.09000000357627869,
+            "z": 0.05802370235323906
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": -0.866025447845459,
+            "z": 0.0,
+            "w": 0.4999999701976776
+          }
+        },
+        {
+          "id": "F01",
+          "slot": 2,
+          "freePose": true,
+          "position": {
+            "x": -0.03349999338388443,
+            "y": -0.09000000357627869,
+            "z": -0.05802370607852936
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": -0.8660253882408142,
+            "z": 0.0,
+            "w": -0.5000000596046448
+          }
+        }
+      ]
+    }
+  },
+  "allTime": {
+    "id": "jrc-height-p10-v1-all",
+    "leaderboardId": "jrc-height-p10-v1-all",
+    "title": "一直，向上",
+    "summary": "相同材料，相同预算。\n你的设计能再高一点吗？",
+    "materialPool": "标准单瓶材料池",
+    "materials": "330 / 500ml 瓶、纸杯头、纸板尾翼、细 / 标准喷嘴、普通胶带",
+    "budget": 60,
+    "maximumPressure": 48,
+    "gasDescription": "空气 / 氮气",
+    "liquidDescription": "水",
+    "rulesVersion": "p10-standard-v1",
+    "allowedParts": [
+      "B01",
+      "B02",
+      "N01",
+      "F01",
+      "F02",
+      "P01",
+      "P02",
+      "R01"
+    ],
+    "endsUtc": "2099-01-01T00:00:00Z",
+    "referenceDesign": {
+      "name": "小瓶，向上",
+      "liquid": "water",
+      "tape": "",
+      "gasId": "air",
+      "favorite": false,
+      "libraryId": "",
+      "bestHeight": 0.0,
+      "nodes": [],
+      "nozzleMode": 1,
+      "version": 1,
+      "preparedPressure": 48,
+      "saved": true,
+      "fill": 0.30000001192092896,
+      "power": 0.6499999761581421,
+      "launchAngle": 0.0,
+      "pieces": [
+        {
+          "id": "B02",
+          "slot": -1,
+          "freePose": false,
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          }
+        },
+        {
+          "id": "P01",
+          "slot": 101,
+          "freePose": true,
+          "position": {
+            "x": 0.0,
+            "y": -0.21000000834465027,
+            "z": 0.0
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        {
+          "id": "F01",
+          "slot": 0,
+          "freePose": true,
+          "position": {
+            "x": 0.06700000166893005,
+            "y": -0.09000000357627869,
+            "z": 0.0
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        {
+          "id": "F01",
+          "slot": 1,
+          "freePose": true,
+          "position": {
+            "x": -0.033500004559755325,
+            "y": -0.09000000357627869,
+            "z": 0.05802370235323906
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": -0.866025447845459,
+            "z": 0.0,
+            "w": 0.4999999701976776
+          }
+        },
+        {
+          "id": "F01",
+          "slot": 2,
+          "freePose": true,
+          "position": {
+            "x": -0.03349999338388443,
+            "y": -0.09000000357627869,
+            "z": -0.05802370607852936
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": -0.8660253882408142,
+            "z": 0.0,
+            "w": -0.5000000596046448
+          }
+        }
+      ]
+    }
+  }
+}

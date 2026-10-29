@@ -16,7 +16,7 @@ namespace JunkyardRocketClub
             var go=WorkshopArt.Shape(name,PrimitiveType.Cylinder,transform,position,new Vector3(.065f,.065f,.065f),WorkshopArt.Material(color));
             go.AddComponent<CapsuleCollider>();var body=go.AddComponent<Rigidbody>();body.isKinematic=true;body.useGravity=false;
             var grab=go.AddComponent<XRGrabInteractable>();grab.useDynamicAttach=true;grab.throwOnDetach=false;
-            var label=new GameObject(name+" 标签").AddComponent<TMPro.TextMeshPro>();label.transform.SetParent(transform,false);label.transform.position=position+new Vector3(0,.11f,-.04f);label.font=WorkshopAssets.Get<TMPro.TMP_FontAsset>("Fonts/ClubChinese");label.text=name;label.fontSize=.27f;label.rectTransform.sizeDelta=new Vector2(.22f,.06f);label.alignment=TMPro.TextAlignmentOptions.Center;label.color=WorkshopArt.Ink;
+            var label=new GameObject(name+" 标签").AddComponent<TMPro.TextMeshPro>();label.transform.SetParent(transform,false);label.transform.position=position+new Vector3(0,.11f,-.04f);label.font=WorkshopAssets.Get<TMPro.TMP_FontAsset>("Fonts/ClubChinese");ClubLocaleView.Set(label,name);label.fontSize=.27f;label.rectTransform.sizeDelta=new Vector2(.22f,.06f);label.alignment=TMPro.TextAlignmentOptions.Center;label.color=WorkshopArt.Ink;
             go.AddComponent<HeightPowerProp>().Setup(owner,action,available,label.gameObject);
         }
     }

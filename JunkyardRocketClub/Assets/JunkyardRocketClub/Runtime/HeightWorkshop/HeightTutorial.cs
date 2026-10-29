@@ -44,7 +44,7 @@ namespace JunkyardRocketClub
             bool show=!owner.UI.ContextOpen&&!owner.UI.ModalOpen&&s.phase!=SessionPhase.Result&&!owner.UI.CollectionOpen&&!s.progress.data.tutorialSkipped&&Step<6&&s.phase!=SessionPhase.Flying&&s.phase!=SessionPhase.Countdown;
             panel.style.display=show?DisplayStyle.Flex:DisplayStyle.None;
             string[] instructions={"01 · 给半成品装 2–4 片尾翼，试试对称安装。","02 · 按组装完成，在动力面板加水。","03 · 使用自动充气，观察质量与结构风险。","04 · 送上发射台，再点火。起飞后只能观看。","05 · 观察最高点，落地后查看原因。","06 · 改一点水量、气压或部件，再试飞一次；材料可以重复使用。"};
-            if(show)text.text=instructions[Mathf.Clamp(Step,0,5)];
+            if(show)ClubLocaleView.Set(text,instructions[Mathf.Clamp(Step,0,5)]);
         }
     }
 }

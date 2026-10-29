@@ -84,7 +84,7 @@ namespace JunkyardRocketClub
         }
         IEnumerator Run()
         {
-            Check(s.shop.catalog.Length==32&&s.shop.catalog.Select(d=>d.id).Distinct().Count()==32,"GDD catalogue has exactly 32 distinct configured materials");
+            Check(s.shop.catalog.Length==35&&s.shop.catalog.Select(d=>d.id).Distinct().Count()==35,"Catalogue has the original 32 materials plus three distinct functional parts");
             Check(s.shop.catalog.Count(d=>d.kind==PartKind.Bottle)==8&&s.shop.catalog.Count(d=>d.kind==PartKind.Connector)==4&&s.shop.catalog.Count(d=>d.kind==PartKind.Utility)==2,"Catalogue covers bottle shapes, all four connectors and both functional parts");
             string runFolder=Path.Combine(folder,"runs",Guid.NewGuid().ToString("N"));Directory.CreateDirectory(runFolder);string path=Path.GetFullPath(Path.Combine(runFolder,"height-structures-save.json"));
             s.ClearAssembly();s.progress=new ClubProgress(path,true);s.progress.data.owned=s.shop.catalog.Select(d=>d.id).ToList();s.progress.data.tutorialSkipped=true;s.bestHeight=0;s.phase=SessionPhase.Build;

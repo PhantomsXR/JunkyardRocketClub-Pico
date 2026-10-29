@@ -11,6 +11,9 @@ namespace JunkyardRocketClub
         sealed class VisualCache {public Transform visual;public MeshFilter[] filters;public Renderer[] renderers;}
         readonly Dictionary<WorkshopPart,VisualCache> cache=new Dictionary<WorkshopPart,VisualCache>();
         readonly List<MeshFilter> draws=new List<MeshFilter>();
+        IReadOnlyList<MeshFilter> presentation;
+        // A replay supplies disposable visual meshes for this render, then restores live geometry.
+        public void UsePresentation(IReadOnlyList<MeshFilter> geometry){presentation=geometry;RefreshContact();}
         WorkshopLakeSurface lake;WorkshopSession session;Material material;RenderTexture raw,horizontal,band;CommandBuffer commands;bool wasActive;
         public int ContributorCount {get;private set;}
         public int DrawCount {get;private set;}
@@ -39,7 +42,16 @@ namespace JunkyardRocketClub
         {
             if(!lake||!session||!material||commands==null)return;
             draws.Clear();ContributorCount=DrawCount=0;Bounds combined=default;bool any=false;
-            foreach(var part in session.parts)
+            if(presentation!=null)
+            {
+                foreach(var filter in presentation)
+                {
+                    if(!filter||!filter.sharedMesh||!filter.gameObject.activeInHierarchy)continue;var renderer=filter.GetComponent<Renderer>();if(!renderer||!renderer.enabled)continue;
+                    var bounds=renderer.bounds;if(!lake.Contains(bounds.center))continue;float height=lake.HeightAt(bounds.center,Time.time);if(bounds.min.y>height+.012f||bounds.max.y<height-.012f)continue;
+                    ContributorCount++;if(!any){combined=bounds;any=true;}else combined.Encapsulate(bounds);draws.Add(filter);
+                }
+            }
+            else foreach(var part in session.parts)
             {
                 if(!part||(!part.attached&&!part.flightDetached)||!part.Visual||!part.Visual.gameObject.activeInHierarchy)continue;
                 var data=Visual(part);Bounds bounds=default;bool visible=false;

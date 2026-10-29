@@ -6,13 +6,28 @@ namespace JunkyardRocketClub
 {
     [Serializable] public sealed class HeightMilestone { public string title; public float height; public int coins; }
     [Serializable] public sealed class HeightResearch
-    {public string id,title;public float height,maxMass=1000,maxTilt=180;public int coins,maxCost=100000,maxDetached=100,maxSeparated=100;}
+    {
+        public string id,title,requiredPart,branch,rewardPart,gasId,comparison;public float height,maxMass=1000,maxTilt=180,minIgnitionDelay;public int minimumFins,unlockGoals,minBottles,minSeparated;public bool requiresGasPhase;
+        public int coins,maxCost=100000,maxDetached=100,maxSeparated=100,maxBottles=100;
+        // The goal card and settlement deliberately share the same rule.
+        public bool Meets(FlightReport report)=>report!=null&&report.HasFlight&&report.peak>=height&&report.buildCost<=maxCost&&
+            report.launchMass<=maxMass&&report.maximumAscentTilt<=maxTilt&&report.DetachedCount<=maxDetached&&
+            report.SeparatedCount<=maxSeparated&&(maxBottles>=100||report.BottleCount<=maxBottles)&&
+            (!requiresGasPhase||report.gasPoweredDuration>.01f)&&(string.IsNullOrEmpty(requiredPart)||report.HasPart(requiredPart))&&
+            (minimumFins<=0||report.FinsOnMount(requiredPart)>=minimumFins)&&(minIgnitionDelay<=0||report.IgnitionThrough(requiredPart)>=minIgnitionDelay)&&
+            (minBottles<=0||report.BottleCount<int.MaxValue&&report.BottleCount>=minBottles)&&report.SeparatedCount>=minSeparated&&
+            (string.IsNullOrEmpty(gasId)||RocketGasDefinition.Normalize(report.launchSpec.gasId)==gasId)&&
+            (string.IsNullOrEmpty(comparison)||report.comparisonType==comparison);
+    }
     [Serializable] public sealed class HeightCareerRules
     {
         public int version=1, initialCoins=35, launchGrant=3, grantLimit=6;
         public float recordMultiplier=8, maximumMass=2, maximumPressure=220, pressureStep=8, fixedStep=1f/72;
         public HeightMilestone[] milestones=Array.Empty<HeightMilestone>();
         public HeightResearch[] research=Array.Empty<HeightResearch>();
+        public HeightClubStage[] stages=Array.Empty<HeightClubStage>();
+        public HeightResearchBranch[] branches=Array.Empty<HeightResearchBranch>();
+        public HeightPartUnlock[] partUnlocks=Array.Empty<HeightPartUnlock>();
         static HeightCareerRules active;
         public static HeightCareerRules Active
         {
@@ -38,11 +53,12 @@ namespace JunkyardRocketClub
     {
         public HeightReward LastHeightReward {get;private set;}=new HeightReward();
         public HeightMilestone NextHeightMilestone=>Array.Find(HeightCareerRules.Active.milestones,m=>data.best<m.height);
-        public bool CanBuy(RocketPartDefinition part)=>Owns(part)||data.coins>=UnlockPrice(part)&&data.goals>=part.unlockGoal;
+        public bool CanBuy(RocketPartDefinition part)=>Owns(part)||data.coins>=UnlockPrice(part)&&(HeightEconomy?HasPartAccess(part):data.goals>=part.unlockGoal);
         void InitializeHeightCareer()
         {
             // Upgrade the old height save in place. Purchases, coins and blueprints survive;
             // previously reached milestones are marked claimed without retroactive rewards.
+            bool legacy=data.heightRulesVersion>=2||data.settled.Count>0||data.owned.Count>0||data.best>0||data.blueprint.Count>0;
             data.heightMilestones??=new List<float>();data.heightResearch??=new List<string>();
             if(data.heightRulesVersion<2)
             {
@@ -52,6 +68,7 @@ namespace JunkyardRocketClub
                 data.heightRulesVersion=2;
             }
             data.goals=Array.FindAll(HeightCareerRules.Active.milestones,m=>data.best>=m.height).Length;
+            InitializeClubProgression(legacy);
         }
         public int SettleHeight(string flightId,float height,bool valid)
         {
@@ -74,12 +91,12 @@ namespace JunkyardRocketClub
         public int RewardHeightResearch(FlightReport report)
         {
             if(report==null||!report.HasFlight||!data.settled.Contains(report.flightId))return 0;
+            report.researchCompleted??=new List<string>();report.designRewards??=new List<string>();
             int earned=0;
             foreach(var order in HeightCareerRules.Active.research)
-                if(report.peak>=order.height&&report.buildCost<=order.maxCost&&report.launchMass<=order.maxMass&&
-                    report.maximumAscentTilt<=order.maxTilt&&report.DetachedCount<=order.maxDetached&&report.SeparatedCount<=order.maxSeparated&&!data.heightResearch.Contains(order.id))
-                {data.heightResearch.Add(order.id);earned+=order.coins;}
-            LastHeightReward.research+=earned;data.coins=Mathf.Min(100000,data.coins+earned);Save();return earned;
+                if(order.Meets(report)&&!data.heightResearch.Contains(order.id))
+                {data.heightResearch.Add(order.id);earned+=order.coins;report.researchCompleted.Add(order.id);if(GrantResearchPart(order))report.designRewards.Add(order.rewardPart);}
+            RecordClubWork(report);LastHeightReward.research+=earned;data.coins=Mathf.Min(100000,data.coins+earned);Save();return earned;
         }
     }
 }

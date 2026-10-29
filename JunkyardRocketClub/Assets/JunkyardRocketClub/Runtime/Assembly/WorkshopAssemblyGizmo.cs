@@ -20,7 +20,7 @@ namespace JunkyardRocketClub
             for(int i=0;i<3;i++)
             {
                 var label=new GameObject("Axis "+"XYZ"[i]).AddComponent<TMPro.TextMeshPro>();label.transform.SetParent(transform,false);
-                label.font=WorkshopAssets.Get<TMPro.TMP_FontAsset>("Fonts/ClubChinese");label.text="XYZ"[i].ToString();label.fontSize=.20f;label.color=colors[i];label.alignment=TMPro.TextAlignmentOptions.Center;label.rectTransform.sizeDelta=new Vector2(.035f,.03f);labels[i]=label;label.gameObject.SetActive(false);
+                label.font=WorkshopAssets.Get<TMPro.TMP_FontAsset>("Fonts/ClubChinese");ClubLocaleView.Set(label,"XYZ"[i].ToString());label.fontSize=.20f;label.color=colors[i];label.alignment=TMPro.TextAlignmentOptions.Center;label.rectTransform.sizeDelta=new Vector2(.035f,.03f);labels[i]=label;label.gameObject.SetActive(false);
             }
         }
         public Vector3 Pivot

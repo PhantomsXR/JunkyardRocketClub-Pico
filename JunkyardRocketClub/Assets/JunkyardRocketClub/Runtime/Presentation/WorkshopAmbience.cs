@@ -5,7 +5,7 @@ namespace JunkyardRocketClub
     public sealed class WorkshopAmbience:MonoBehaviour
     {
         public AudioClip clip;
-        AudioSource source;WorkshopSession session;float timer;
+        AudioSource source;WorkshopSession session;
         void Start()
         {
             source=GetComponent<AudioSource>();source.clip=clip;source.loop=true;source.playOnAwake=false;
@@ -14,9 +14,11 @@ namespace JunkyardRocketClub
         }
         void Update()
         {
-            timer+=Time.unscaledDeltaTime;if(timer<.2f)return;timer=0;
             if(!session)session=FindAnyObjectByType<WorkshopSession>();
-            if(source)source.volume=session&&session.feedback?session.feedback.soundVolume*.32f*(session.feedback.Flight?session.feedback.Flight.AmbienceGain:1):0;
+            if(!source)return;
+            if(session&&session.IsPaused){source.Pause();return;}source.UnPause();
+            float target=session&&session.feedback?session.feedback.soundVolume*.23f*(session.feedback.Flight?session.feedback.Flight.AmbienceGain:1):0;
+            if(session&&session.feedback.soundVolume<=0)source.volume=0;else source.volume=Mathf.MoveTowards(source.volume,target,Time.unscaledDeltaTime*.8f);
         }
     }
 }

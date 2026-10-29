@@ -4,7 +4,7 @@ using UnityEngine.XR;
 
 namespace JunkyardRocketClub
 {
-    public sealed class FeedbackDirector : MonoBehaviour
+    public sealed partial class FeedbackDirector : MonoBehaviour
     {
         public float hapticScale = 1f;
         public float soundVolume = .7f;
@@ -15,17 +15,14 @@ namespace JunkyardRocketClub
         AudioSource celebration;
         int voiceIndex;
         ParticleSystem particles,waterMist;
+        public Renderer HighlightWaterMist=>waterMist?waterMist.GetComponent<ParticleSystemRenderer>():null;
         float previousVolume=-1;
         LineRenderer[] rings;
         float[] ringAge,ringRadius;
         int nextRing;
         void Awake()
         {
-            voices=new AudioSource[4];
-            for(int i=0;i<voices.Length;i++){var audio=new GameObject("Spatial feedback "+i);audio.transform.SetParent(transform,false);voices[i]=audio.AddComponent<AudioSource>();voices[i].spatialBlend=.75f;voices[i].minDistance=.35f;voices[i].maxDistance=14;voices[i].rolloffMode=AudioRolloffMode.Linear;voices[i].dopplerLevel=0;}
-            var fanfare=new GameObject("Club record fanfare");fanfare.transform.SetParent(transform,false);celebration=fanfare.AddComponent<AudioSource>();celebration.spatialBlend=0;
-            foreach(var key in new[]{"grab","snap","pump","vent","count","launch","record","fail","tap"})
-                clips[key]=WorkshopAssets.Get<AudioClip>("Audio/"+key);
+            SetupAudio();
             var go=new GameObject("Celebration and water mist"); go.transform.SetParent(transform,false);
             particles=go.AddComponent<ParticleSystem>(); particles.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);
             var main=particles.main;main.playOnAwake=false;main.loop=false;main.duration=1.2f;main.startLifetime=new ParticleSystem.MinMaxCurve(.5f,1.1f);main.simulationSpace=ParticleSystemSimulationSpace.World;
@@ -52,19 +49,18 @@ namespace JunkyardRocketClub
         }
         public void Play(string key, Vector3 position, XRNode? hand=null, float pitch=1f)
         {
-            if(key=="launch"&&Flight)Flight.Liftoff();
-            else if(clips.TryGetValue(key,out var clip) && clip&&(!lastAudio.TryGetValue(key,out float at)||Time.unscaledTime-at>.035f))
-            {lastAudio[key]=Time.unscaledTime;var source=key=="record"?celebration:voices[voiceIndex++%voices.Length];source.Stop();source.transform.position=position;source.pitch=pitch;source.volume=soundVolume*.75f;source.PlayOneShot(clip);}
+            if(key=="launch"&&Flight){AudioEventCount++;Flight.Liftoff();}
+            else PlayFeedbackAudio(key,position,pitch);
             if(hand.HasValue)
             {
                 var device=InputDevices.GetDeviceAtXRNode(hand.Value);
                 if(device.TryGetHapticCapabilities(out var capabilities) && capabilities.supportsImpulse)
-                    device.SendHapticImpulse(0, Mathf.Clamp01((key=="snap"?.43f:key=="launch"?.7f:key=="grab"?.12f:key=="tap"?.16f:.22f)*hapticScale*Mathf.Clamp(pitch,.8f,1.5f)), key=="launch"?.14f:key=="snap"?.06f:.03f);
+                    device.SendHapticImpulse(0, Mathf.Clamp01((key.StartsWith("snap")?.43f:key=="launch"?.7f:key=="grab"?.12f:key=="tap"?.16f:.22f)*hapticScale*Mathf.Clamp(pitch,.8f,1.5f)), key=="launch"?.14f:key.StartsWith("snap")?.06f:.03f);
             }
             if(key=="record"&&!hand.HasValue)foreach(var node in new[]{XRNode.LeftHand,XRNode.RightHand}){var device=InputDevices.GetDeviceAtXRNode(node);if(device.TryGetHapticCapabilities(out var caps)&&caps.supportsImpulse)device.SendHapticImpulse(0,.35f*hapticScale,.09f);}
             if(key=="record")Burst(position,new Color(1,.76f,.26f),34);
             if(key=="fail")Halo(position,WorkshopArt.Orange,.10f);
-            if(key=="snap")Halo(position,WorkshopArt.Teal,.075f);
+            if(key.StartsWith("snap"))Halo(position,WorkshopArt.Teal,.075f);
         }
         public void Burst(Vector3 position,Color color,int count)
         {
@@ -92,9 +88,9 @@ namespace JunkyardRocketClub
         }
         void Update()
         {
-            if(Mathf.Abs(previousVolume-soundVolume)>.01f){previousVolume=soundVolume;foreach(var voice in voices)voice.volume=soundVolume*.75f;celebration.volume=soundVolume*.75f;}
+            if(Mathf.Abs(previousVolume-soundVolume)>.01f){previousVolume=soundVolume;RefreshAudioGain();}
             for(int i=0;i<rings.Length;i++)if(rings[i].enabled){ringAge[i]+=Time.deltaTime;rings[i].transform.localScale=Vector3.one*ringRadius[i]*(1+ringAge[i]*3);rings[i].widthMultiplier=1;rings[i].startWidth=rings[i].endWidth=.007f*Mathf.Max(0,1-ringAge[i]/.28f);if(ringAge[i]>.28f)rings[i].enabled=false;}
         }
-        void OnApplicationPause(bool paused){if(paused){foreach(var voice in voices)voice.Stop();celebration.Stop();}}
+        void OnApplicationPause(bool paused){if(paused)StopAudio();}
     }
 }

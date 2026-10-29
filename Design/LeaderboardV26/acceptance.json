@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "environment": "development",
+  "scope": "Unity Editor macOS; PC mouse and simulated landscape phone/touch/safe area. No Player builds or device installation.",
+  "checks": {
+    "cloud": {
+      "passed": true,
+      "checks": 19,
+      "errors": 0,
+      "source": "integration.json"
+    },
+    "pcUI": {
+      "passed": true,
+      "checks": 173,
+      "errors": 0,
+      "source": "UIRegression/PC/validation.json"
+    },
+    "phoneUI": {
+      "passed": true,
+      "checks": 213,
+      "errors": 0,
+      "source": "UIRegression/Phone/validation.json"
+    },
+    "pcWorkflow": {
+      "passed": true,
+      "checks": 37,
+      "errors": 0,
+      "source": "PC/workflow.json"
+    },
+    "phoneWorkflow": {
+      "passed": true,
+      "checks": 43,
+      "errors": 0,
+      "source": "Phone/workflow.json"
+    }
+  },
+  "total": 485,
+  "productionReady": false,
+  "productionRemaining": "Independent always-on trusted Unity simulation worker, production deployment, cross-platform determinism and capacity verification.",
+  "credentials": "Owner-only local file outside the Unity project; ignored by Git; no client service credentials."
+}

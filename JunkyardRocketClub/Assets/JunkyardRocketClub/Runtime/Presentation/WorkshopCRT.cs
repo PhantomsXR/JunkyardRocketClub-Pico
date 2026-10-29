@@ -38,7 +38,7 @@ namespace JunkyardRocketClub
         public void Setup(WorkshopFlow flow)
         {
             Create();powerKey.pressMetres=.006f;manualKey.pressMetres=.006f;powerKey.Configure(h=>flow.session.CyclePower(h),flow.session.feedback);
-            manualKey.Configure(h=>flow.dashboard.ToggleMenu(),flow.session.feedback);manualKey.label.text="菜单";manualKey.name="终端菜单";
+            manualKey.Configure(h=>flow.dashboard.ToggleMenu(),flow.session.feedback);ClubLocaleView.Set(manualKey.label,"菜单");manualKey.name="终端菜单";
             var input=screen.gameObject.AddComponent<WorkshopScreenInput>();input.dashboard=flow.dashboard;
             var collider=screen.gameObject.AddComponent<MeshCollider>();collider.sharedMesh=screen.GetComponent<MeshFilter>().sharedMesh;
             var touch=screen.gameObject.AddComponent<BoxCollider>();touch.isTrigger=true;touch.center=Vector3.back*.02f;touch.size=new Vector3(.764f,.573f,.015f);
@@ -47,7 +47,7 @@ namespace JunkyardRocketClub
         {
             bool available=session.CanEdit;
             powerKey.SetAvailable(available);manualKey.SetAvailable(!session.IsPaused);
-            powerKey.label.text="气压 "+Mathf.RoundToInt(session.launchPower*100)+"%";
+            ClubLocaleView.Set(powerKey.label,"气压 "+Mathf.RoundToInt(session.launchPower*100)+"%");
         }
         void OnDestroy()
         {

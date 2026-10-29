@@ -1,0 +1,33 @@
+{
+    "passed": false,
+    "failure": "System.Exception: Denied album permission retains PNG and shows an honest result\n  at JunkyardRocketClub.HeightMediaRepairValidation.Check (System.Boolean condition, System.String text) [0x0001b] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/HeightWorkshop/HeightMediaRepairValidation.cs:34 \n  at JunkyardRocketClub.HeightMediaRepairValidation+<Run>d__33.MoveNext () [0x00479] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/HeightWorkshop/HeightMediaRepairValidation.cs:104 \n  at JunkyardRocketClub.HeightMediaRepairValidation+<Driver>d__34.MoveNext () [0x002e7] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/HeightWorkshop/HeightMediaRepairValidation.cs:121 ",
+    "video": "",
+    "checks": [
+        "Prepare main bottle and nozzle",
+        "Attach J04",
+        "Attach B01",
+        "Attach P01",
+        "Presentation-only clip is ready",
+        "Recording retains PET shell mesh tracks",
+        "Recorded PET is visible and not dissolved",
+        "Recorded PET is visible and not dissolved",
+        "PET visibly contributes at 193 m, mesh mode=0",
+        "PET visibly contributes at 193 m, mesh mode=1",
+        "PET visibly contributes at 193 m, mesh mode=2",
+        "Scene export is native 1080p without dynamic resolution",
+        "PBR scene produces detailed nonempty pixels",
+        "Export restores mobile render scale",
+        "Reachable highlight-tab-style",
+        "Native hit highlight-tab-style",
+        "Reachable highlight-save-card",
+        "Native hit highlight-save-card"
+    ],
+    "errors": [],
+    "renderDiagnostics": [
+        "PET shell vertices=2469 tangent=True readable=False scale=(0.06, 0.36, 0.06) dissolve=0",
+        "PET shell vertices=2469 tangent=True readable=False scale=(0.05, 0.29, 0.05) dissolve=0",
+        "PET high-altitude visible pixels, mode 0=imported 1=no-tangent 2=GPU-only: 0: 23049",
+        "PET high-altitude visible pixels, mode 0=imported 1=no-tangent 2=GPU-only: 1: 22875",
+        "PET high-altitude visible pixels, mode 0=imported 1=no-tangent 2=GPU-only: 2: 22854"
+    ]
+}

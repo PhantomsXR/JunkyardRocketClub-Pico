@@ -1,0 +1,16 @@
+{
+  "development": {
+    "cloud-code": [
+      "HeightRankings",
+      "HeightVerification"
+    ],
+    "leaderboards": [
+      "Weekly Height",
+      "All Time Height"
+    ]
+  },
+  "production": {
+    "cloud-code": [],
+    "leaderboards": []
+  }
+}

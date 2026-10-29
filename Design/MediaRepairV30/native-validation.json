@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "platform": "macOS AVFoundation using the same Objective-C++ encoder source, UIKit branch excluded",
+  "playerBuild": false,
+  "testHarnessCompiled": true,
+  "deviceTest": false,
+  "cases": [
+    {
+      "case": "landscape",
+      "width": 1920,
+      "height": 1080,
+      "frames": 120,
+      "duration": "4.000000",
+      "audioDuration": "4.000000",
+      "audioRms": 0.08294696370123003,
+      "temporaryStreamsCleaned": true
+    },
+    {
+      "case": "portrait",
+      "width": 1080,
+      "height": 1920,
+      "frames": 120,
+      "duration": "4.000000",
+      "audioDuration": "4.000000",
+      "audioRms": 0.08294696370123003,
+      "temporaryStreamsCleaned": true
+    },
+    {
+      "case": "long",
+      "width": 640,
+      "height": 360,
+      "frames": 1800,
+      "duration": "60.000000",
+      "audioDuration": "60.000000",
+      "audioRms": 0.08294696370123003,
+      "temporaryStreamsCleaned": true
+    }
+  ],
+  "cancellationCleaned": true,
+  "sourceSHA256": "e5cdbf04a45a946e3f6b5bab19ea69835a04db28dcfdfc59485db36b7353a5a9"
+}

@@ -23,16 +23,18 @@ namespace JunkyardRocketClub
         public HeightTutorial Tutorial {get;private set;}
         public HeightBlueprintLibrary Library {get;private set;}
         public HeightBuildGraph Build {get;private set;}
+        public HeightHighlightCapture Highlights {get;private set;}
+        public HeightOnlineRankingSession Rankings {get;private set;}
         public bool AssemblyReady=>session.bottle&&session.HasCustomNozzle&&Build.Preflight(out _);
-        public bool CanMount=>CanAddPower&&AssemblyReady&&PowerReady&&Mass<=HeightCareerRules.Active.maximumMass;
+        public bool CanMount=>CanAddPower&&AssemblyReady&&PowerReady&&Mass<=HeightCareerRules.Active.maximumMass&&(!Rankings||!Rankings.Participating||session.BuildCost<=Rankings.Challenge.budget);
         public bool PowerReady=>session.fill>.01f&&PreparedPressure>=12;
         public int Level=>1;
-        public float Mass {get{var s=session.Evaluate();return s.dryMass+s.capacityLitres*session.fill*s.liquidDensity;}}
+        public float Mass {get{var s=session.Evaluate();return s.dryMass+s.capacityLitres*session.fill*s.liquidDensity+RocketGasReservoir.StoredGasMass(s.capacityLitres,session.fill,PreparedPressure,session.gasId);}}
         public static float PadMass(int level)=>HeightCareerRules.Active.maximumMass;
         public static float PadHeight(int level)=>float.PositiveInfinity;
         public static float PadPressure(int level)=>HeightCareerRules.Active.maximumPressure;
         public int UpgradePrice=>0;
-        public float PressureLimit=>Mathf.Min(HeightCareerRules.Active.maximumPressure,session.Evaluate().strength*1.3f);
+        public float PressureLimit=>Mathf.Min(HeightCareerRules.Active.maximumPressure,session.Evaluate().strength*1.3f,Rankings&&Rankings.Participating?Rankings.Challenge.maximumPressure:float.PositiveInfinity);
         public float WeakestBottle=>Mathf.Min(session.Evaluate().strength,Build.Nodes.Where(n=>Build.Definition(n).kind==PartKind.Bottle).Select(n=>Build.BottleStrength(n)).DefaultIfEmpty(float.MaxValue).Min());
         public string PressureRisk=>PreparedPressure>WeakestBottle*1.23f?"危险 · 已超过结构极限":PreparedPressure>WeakestBottle?"边缘 · 可能发生结构失效":"安全 · 结构耐受范围内";
         public string StageTitle=>Step==HeightStep.Assembly?"选择组件，组装火箭":Step==HeightStep.Power?"添加动力":"点火发射";
@@ -45,6 +47,10 @@ namespace JunkyardRocketClub
         public bool PrimaryAvailable=>(session.phase!=SessionPhase.Result||!FlightCamera||FlightCamera.ResultsReady)&&session.progress!=null&&!session.IsTransferring&&!session.parts.Any(p=>p.IsHeld)&&
             (session.phase==SessionPhase.Result||session.phase==SessionPhase.Countdown||Step==HeightStep.Assembly&&AssemblyReady||Step==HeightStep.Power&&CanMount||Step==HeightStep.Launch&&(session.phase==SessionPhase.Mounted||session.phase==SessionPhase.Pumping));
         public HeightFlightCamera FlightCamera {get;private set;}
+#if UNITY_EDITOR || UNITY_SERVER
+        internal void SetupVerification(WorkshopSession owner)
+        {session=owner;enabled=false;Build=gameObject.AddComponent<HeightBuildGraph>();Build.Setup(this);}
+#endif
         bool preparing;Label crtNumbers;RocketSchematic crtSchematic;
         public void Setup(WorkshopFlow owner)
         {
@@ -58,7 +64,9 @@ namespace JunkyardRocketClub
             Build=gameObject.AddComponent<HeightBuildGraph>();Build.Setup(this);
             Library=gameObject.AddComponent<HeightBlueprintLibrary>();Library.Setup(this);
             FlightCamera=gameObject.AddComponent<HeightFlightCamera>();FlightCamera.Setup(session);
+            Highlights=gameObject.AddComponent<HeightHighlightCapture>();Highlights.Setup(session);
             UI=gameObject.AddComponent<HeightWorkshopUI>();UI.Setup(this);
+            Rankings=gameObject.AddComponent<HeightOnlineRankingSession>();Rankings.Setup(this);
             Tutorial=gameObject.AddComponent<HeightTutorial>();Tutorial.Setup(this,UI.Document.rootVisualElement);
             gameObject.AddComponent<HeightWorkshopInput>().Setup(this);
 
@@ -67,8 +75,8 @@ namespace JunkyardRocketClub
             foreach(var item in GetComponentsInChildren<Transform>(true))if(item.name=="Liquid info enamel")item.gameObject.SetActive(false);
             foreach(var label in GetComponentsInChildren<TMPro.TMP_Text>(true))
             {
-                label.text=label.text?.Replace("旧物火箭俱乐部","破烂火箭社").Replace("旧物火箭\n俱乐部","破烂\n火箭社");
-                if(!string.IsNullOrEmpty(label.text)&&(label.text=="我的设计"||label.text.Contains("GOOD\nIDEAS")||label.text.Contains("实验\n探索")||label.text.Contains("动手 · 探索")||label.text.Contains("小小的创意")||label.text.Contains("Small Rockets")))label.gameObject.SetActive(false);
+                var sourceText=ClubLocaleView.SourceText(label);ClubLocaleView.Set(label,sourceText?.Replace("旧物火箭俱乐部","破烂火箭社").Replace("旧物火箭\n俱乐部","破烂\n火箭社"));
+                if(!string.IsNullOrEmpty(sourceText)&&(sourceText=="我的设计"||sourceText.Contains("GOOD\nIDEAS")||sourceText.Contains("实验\n探索")||sourceText.Contains("动手 · 探索")||sourceText.Contains("小小的创意")||sourceText.Contains("Small Rockets")))label.gameObject.SetActive(false);
             }
         }
         public void Advance(XRNode? hand=null)
@@ -89,7 +97,16 @@ namespace JunkyardRocketClub
             if(session.phase!=SessionPhase.Mounted){preparing=false;yield break;}
             FlightCamera.Begin();
             while(session.IsTransferring)yield return null;
-            session.pressure=PreparedPressure;Step=HeightStep.Launch;preparing=false;
+            session.pressure=PreparedPressure;
+            if(Rankings&&Rankings.Participating)
+            {
+                session.Notify("正在锁定挑战设计…");
+                var pending=Rankings.LockAsync(session.CurrentReport);
+                while(!pending.IsCompleted)yield return null;
+                if(pending.IsFaulted||pending.IsCanceled){session.Vent();preparing=false;session.Notify("挑战设计未锁定，请检查预算、材料和网络后重试");yield break;}
+                if(session.phase!=SessionPhase.Mounted){preparing=false;yield break;}
+            }
+            Step=HeightStep.Launch;preparing=false;
             session.Notify("第 3 步 · 点火发射");UI?.Refresh();
         }
         public void Back()
@@ -119,7 +136,7 @@ namespace JunkyardRocketClub
             if(!CanAddPower)return false;
             var water=WorkshopAssets.Active.liquids.FirstOrDefault(d=>d.id=="water")??WorkshopAssets.Active.liquids[0];
             session.SelectLiquid(session.liquid?session.liquid:water);SetFill(.3f);
-            session.feedback.Play("vent",session.buildPosition);session.Notify("装液 30% · 接着打气，或调整液量作对比");return true;
+            session.feedback.Play("pour",session.buildPosition);session.Notify("装液 30% · 接着打气，或调整液量作对比");return true;
         }
         public bool Pump(XRNode? hand=null)
         {
@@ -193,7 +210,7 @@ namespace JunkyardRocketClub
         }
         public bool Install(RocketPartDefinition definition,int count)
         {
-            if(!CanAssemble)return false;
+            if(!CanAssemble||(Rankings&& !Rankings.Allows(definition)))return false;
             if(definition.kind==PartKind.Connector||definition.kind==PartKind.Utility)return Build.Add(definition,"root");
             if(!session.progress.Owns(definition)){session.Notify("先达到高度目标，用金币永久解锁，再安装");return false;}
             if(definition.kind==PartKind.Nose&&Build.Nodes.Any(n=>n.parentId=="root"&&n.socket=="top")){session.Notify("顶部已有连接结构，请把头锥安装到上层瓶体");return false;}
@@ -231,12 +248,12 @@ namespace JunkyardRocketClub
         public void RefreshFlow()
         {
             if(session.progress==null)return;
-            flow.primary.SetAvailable(PrimaryAvailable);flow.primary.label.text=PrimaryText;flow.primary.attention=PrimaryAvailable;
-            flow.trayLabel.text=StageTitle;flow.trayLabel.gameObject.SetActive(false);
+            flow.primary.SetAvailable(PrimaryAvailable);ClubLocaleView.Set(flow.primary.label,PrimaryText);flow.primary.attention=PrimaryAvailable;
+            ClubLocaleView.Set(flow.trayLabel,StageTitle);flow.trayLabel.gameObject.SetActive(false);
             flow.gauge.SetActive(Step!=HeightStep.Assembly);flow.instruction=Hint;
             foreach(var p in session.parts){p.Guide(CanAssemble&&!session.bottle&&p.definition.kind==PartKind.Bottle);p.Lock(!CanAssemble);}
             flow.dashboard.Refresh(session.Evaluate());
-            if(session.pressureText)session.pressureText.text=(session.phase==SessionPhase.Build?PreparedPressure:session.TelemetryPressure).ToString("F0")+" 格";
+            if(session.pressureText)ClubLocaleView.Set(session.pressureText,(session.phase==SessionPhase.Build?PreparedPressure:session.TelemetryPressure).ToString("F0")+" 格");
         }
         public void RefreshCRT(UIDocument document)
         {
@@ -251,7 +268,7 @@ namespace JunkyardRocketClub
             }
             var spec=session.Evaluate();crtSchematic.Set(session,spec);
             float pressure=session.phase==SessionPhase.Build?PreparedPressure:session.TelemetryPressure;
-            crtNumbers.text="当前高度  "+(session.phase==SessionPhase.Flying?session.LiveHeight:0).ToString("F1")+" m\n\n起飞质量  "+(Mass*1000).ToString("F0")+" g\n\n压力  "+pressure.ToString("F0")+" 格\n\n稳定性  "+Mathf.RoundToInt(spec.stability*100)+"%\n\n最高纪录  "+session.bestHeight.ToString("F1")+" m";
+            ClubLocaleView.Set(crtNumbers,"当前高度  "+(session.phase==SessionPhase.Flying?session.LiveHeight:0).ToString("F1")+" m\n\n起飞质量  "+(Mass*1000).ToString("F0")+" g\n\n压力  "+pressure.ToString("F0")+" 格\n\n稳定性  "+Mathf.RoundToInt(spec.stability*100)+"%\n\n最高纪录  "+session.bestHeight.ToString("F1")+" m");
         }
     }
 }

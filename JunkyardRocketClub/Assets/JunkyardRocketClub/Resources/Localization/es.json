@@ -1,0 +1,7171 @@
+{
+  "code": "es",
+  "translationStage": "machine-assisted draft with curated UI and physics terminology",
+  "entries": [
+    {
+      "key": "t_bcf9e13677f5",
+      "source": "\n\n研究设计权直接永久获得；已经拥有时不重复转换成金币。相同高度不会重复领取纪录与里程碑奖励。",
+      "value": "\n\nLos derechos de investigación y diseño se obtienen de forma directa y permanente; no se convertirán en monedas si ya se poseen. Los récords y las recompensas por hitos no se reclamarán repetidamente al mismo nivel."
+    },
+    {
+      "key": "t_241fccadc3cc",
+      "source": "\n串联储压瓶共用主喷口；并联 / 分离 / 延时瓶独立安装。",
+      "value": "\nLos tanques de presión conectados en serie comparten la boquilla principal; los tanques en paralelo/separados/con retardo se instalan de forma independiente."
+    },
+    {
+      "key": "t_0522965db8f6",
+      "source": "\n出口直径 ",
+      "value": "\nDiámetro de salida "
+    },
+    {
+      "key": "t_887519658b31",
+      "source": "\n喷射效率 ",
+      "value": "\nEficiencia de inyección "
+    },
+    {
+      "key": "t_6024cc31af46",
+      "source": "\n开放购买：",
+      "value": "\nCompra abierta:"
+    },
+    {
+      "key": "t_197dba26e916",
+      "source": "\n材料 ",
+      "value": "\nMateriales "
+    },
+    {
+      "key": "t_5626c8e5b8d4",
+      "source": "\n材料用量 ",
+      "value": "\nUso de materiales "
+    },
+    {
+      "key": "t_ac8ea57b093f",
+      "source": "\n气体：",
+      "value": "\nGas:"
+    },
+    {
+      "key": "t_00b1e55021b7",
+      "source": "\n瓶高 ",
+      "value": "\nAltura de la botella "
+    },
+    {
+      "key": "t_498f76dbe02c",
+      "source": "\n研究订单 +",
+      "value": "\nOrden de investigación +"
+    },
+    {
+      "key": "t_747ed41961f8",
+      "source": "\n等待原设备确认 · 关联码会自动过期",
+      "value": "\nEn espera de confirmación del equipo original · El código de asociación caducará automáticamente"
+    },
+    {
+      "key": "t_9dd46c49dfdb",
+      "source": "\n纪录改进 +",
+      "value": "\nMejora del registro +"
+    },
+    {
+      "key": "t_6fc7b4b0e0ac",
+      "source": "\n耐压增加 +",
+      "value": "\nMayor resistencia a la presión +"
+    },
+    {
+      "key": "t_4b6cc1820eb3",
+      "source": "\n试验资助 +",
+      "value": "\nFinanciación de pruebas +"
+    },
+    {
+      "key": "t_399858a11753",
+      "source": "\n起飞后不能修改结构或参数",
+      "value": "\nLa estructura o los parámetros no se pueden modificar después del despegue"
+    },
+    {
+      "key": "t_df0175cdfe55",
+      "source": "\n起飞质量 ",
+      "value": "\nMasa de despegue "
+    },
+    {
+      "key": "t_843fab3053ad",
+      "source": "\n配平系数 +",
+      "value": "\nFactor de prueba +"
+    },
+    {
+      "key": "t_2080eba9d229",
+      "source": "\n阻力倍率 ×",
+      "value": "\nCoeficiente de arrastre ×"
+    },
+    {
+      "key": "t_4a25541a8d28",
+      "source": "\n预算 ",
+      "value": "\nPresupuesto "
+    },
+    {
+      "key": "t_71caff7f6c02",
+      "source": "     研究 +",
+      "value": "     Investigación +"
+    },
+    {
+      "key": "t_cd8fa39b58af",
+      "source": "     纪录 +",
+      "value": "     Récord +"
+    },
+    {
+      "key": "t_f13e3479af43",
+      "source": "     资助 +",
+      "value": "     Financiación +"
+    },
+    {
+      "key": "t_d177b5081ec8",
+      "source": "    实线：",
+      "value": "    Línea sólida:"
+    },
+    {
+      "key": "t_75a00b3c9b89",
+      "source": "   阻力 ",
+      "value": "   Resistencia "
+    },
+    {
+      "key": "t_b0246bd46cdc",
+      "source": "  /  取料架",
+      "value": "  / Soporte para recoger"
+    },
+    {
+      "key": "t_dba32a570368",
+      "source": "  ·  含游戏音效",
+      "value": "  · Incluye efectos de sonido del juego"
+    },
+    {
+      "key": "t_c1f1ccea3257",
+      "source": "  ·  容量 ",
+      "value": "  · Capacidad "
+    },
+    {
+      "key": "t_d9954de13bc8",
+      "source": "  ·  面积 ",
+      "value": "  · Área "
+    },
+    {
+      "key": "t_a59ab446ae52",
+      "source": " / 26 g · 取料架可借用",
+      "value": " / 26 g · El soporte para recoger está disponible para préstamo"
+    },
+    {
+      "key": "t_6d8e726d4862",
+      "source": " / 新纪录",
+      "value": " / Nuevo récord"
+    },
+    {
+      "key": "t_58debbc8911a",
+      "source": " cm²\n强度 ",
+      "value": " cm²\nResistencia "
+    },
+    {
+      "key": "t_224b8f52b737",
+      "source": " g\n\n压力  ",
+      "value": " g\n\nPresión  "
+    },
+    {
+      "key": "t_8fe842675f9e",
+      "source": " g · 推进 ",
+      "value": " g · Propulsión "
+    },
+    {
+      "key": "t_5a2e79af5341",
+      "source": " g · 水推 ",
+      "value": " g · Propulsión acuática "
+    },
+    {
+      "key": "t_ccd3fa75ebb3",
+      "source": " g · 稳定倾向 ",
+      "value": " g · Tendencia a la estabilidad "
+    },
+    {
+      "key": "t_21bace1d7d8d",
+      "source": " g · 调整液量会泄压",
+      "value": " g · Ajustar el volumen del líquido liberará presión"
+    },
+    {
+      "key": "t_6494e6c9e772",
+      "source": " g 内；保留其余设置，观察高度变化。",
+      "value": " g Dentro; mantenga el resto de la configuración y observe el cambio de altura."
+    },
+    {
+      "key": "t_94d32171ebac",
+      "source": " g，请回工坊减少负重。",
+      "value": " g, por favor, regrese al taller para reducir la carga."
+    },
+    {
+      "key": "t_46a3ebad8863",
+      "source": " kg/L · 流量效率 ",
+      "value": " kg/L · Eficiencia de flujo "
+    },
+    {
+      "key": "t_36c985ac1a29",
+      "source": " m\n\n起飞质量  ",
+      "value": " m\n\nMasa de despegue  "
+    },
+    {
+      "key": "t_d630500774f8",
+      "source": " m\n原纪录 ",
+      "value": " m\nRécord original "
+    },
+    {
+      "key": "t_b9109dead565",
+      "source": " m · 均值 ",
+      "value": " m · Promedio "
+    },
+    {
+      "key": "t_5355fab252bf",
+      "source": " m · 研究 ",
+      "value": " m · Investigación "
+    },
+    {
+      "key": "t_e207771dc499",
+      "source": " m · 继续改进自己的作品",
+      "value": " m · Continúa mejorando tu trabajo"
+    },
+    {
+      "key": "t_84ddaed5d82d",
+      "source": " m · 质量 ",
+      "value": " m · Masa "
+    },
+    {
+      "key": "t_26bac8444b6d",
+      "source": " m · 起飞质量 ",
+      "value": " m · Masa de despegue "
+    },
+    {
+      "key": "t_db46381b66a5",
+      "source": " m · 首达 +",
+      "value": " m · Primer impacto +"
+    },
+    {
+      "key": "t_83c93e07949e",
+      "source": " m 后可购买",
+      "value": " m Disponible para la compra"
+    },
+    {
+      "key": "t_dbb8b0d24b29",
+      "source": " m 目标",
+      "value": " m Objetivo"
+    },
+    {
+      "key": "t_9fd96398e41f",
+      "source": " m 解锁",
+      "value": " m Desbloquear"
+    },
+    {
+      "key": "t_a0e6c465c2bc",
+      "source": " ml\n耐压 ",
+      "value": " ml\nResistencia a la presión "
+    },
+    {
+      "key": "t_fc573493866d",
+      "source": " ml · 气压 ",
+      "value": " ml · Presión atmosférica "
+    },
+    {
+      "key": "t_89ea21306209",
+      "source": " mm\n面积 ",
+      "value": " mm\nÁrea "
+    },
+    {
+      "key": "t_f294cda93f09",
+      "source": " m。已拥有的材料仍能继续实验。",
+      "value": " m. Los materiales existentes aún se pueden usar para experimentación adicional."
+    },
+    {
+      "key": "t_e56949825610",
+      "source": " s    高度 0–",
+      "value": " s Altitud 0–"
+    },
+    {
+      "key": "t_42a44d1f14c5",
+      "source": " s / 气推 ",
+      "value": " s / Empuje de aire "
+    },
+    {
+      "key": "t_d8b9bdd00d9f",
+      "source": " s · 脱落 ",
+      "value": " s · Desprendimiento "
+    },
+    {
+      "key": "t_d221cfe20424",
+      "source": " s 分离",
+      "value": " s Separación"
+    },
+    {
+      "key": "t_c5da0db44d82",
+      "source": " s 后实际启动",
+      "value": " s Arranque real después de s"
+    },
+    {
+      "key": "t_33104f5c2b3e",
+      "source": " s 脱落",
+      "value": " s Desprendimiento"
+    },
+    {
+      "key": "t_c75906baeb27",
+      "source": " · 下一次 · ",
+      "value": " · Siguiente · "
+    },
+    {
+      "key": "t_6073bf8cd3c7",
+      "source": " · 其余设定相同",
+      "value": " · Otros ajustes iguales"
+    },
+    {
+      "key": "t_ee266076ddfa",
+      "source": " · 删除后可以恢复",
+      "value": " · Se puede restaurar después de la eliminación"
+    },
+    {
+      "key": "t_546b111a6ed5",
+      "source": " · 原设计保留",
+      "value": " · Diseño original conservado"
+    },
+    {
+      "key": "t_6f36da347d87",
+      "source": " · 可自由试射",
+      "value": " · Prueba de encendido gratuita disponible"
+    },
+    {
+      "key": "t_e5b0c907d15b",
+      "source": " · 可读取",
+      "value": " · Legible"
+    },
+    {
+      "key": "t_31ae79a7bb2f",
+      "source": " · 密度 ",
+      "value": " · Densidad "
+    },
+    {
+      "key": "t_0c1876f246f2",
+      "source": " · 对称尾翼组",
+      "value": " · Ensamblaje simétrico del ala de cola"
+    },
+    {
+      "key": "t_9780ef9af28a",
+      "source": " · 尚未保存",
+      "value": " · Aún no guardado"
+    },
+    {
+      "key": "t_3e3497780010",
+      "source": " · 尾翼 ",
+      "value": " · Ala de cola "
+    },
+    {
+      "key": "t_099dc7e489bc",
+      "source": " · 尾翼在 ",
+      "value": " · Ala de cola en "
+    },
+    {
+      "key": "t_3e17f3f6d630",
+      "source": " · 尾翼自动吸附，可上下拖动",
+      "value": " · La aleta de cola se acopla automáticamente y se puede mover hacia arriba y hacia abajo."
+    },
+    {
+      "key": "t_22f840cd8d77",
+      "source": " · 已保存",
+      "value": " · Guardado"
+    },
+    {
+      "key": "t_9184bfd6b991",
+      "source": " · 已修改",
+      "value": " · Modificado"
+    },
+    {
+      "key": "t_276e3ca042b9",
+      "source": " · 已安装",
+      "value": " · Instalado"
+    },
+    {
+      "key": "t_9a4c6a1047b2",
+      "source": " · 开放 ",
+      "value": " · Abierto "
+    },
+    {
+      "key": "t_8e4c9c800a7a",
+      "source": " · 成本 ",
+      "value": " · Costo "
+    },
+    {
+      "key": "t_746f404f99b8",
+      "source": " · 打开排行榜可返回自由工坊",
+      "value": " · Abrir la clasificación para volver al Taller Gratuito"
+    },
+    {
+      "key": "t_ccf221decdd0",
+      "source": " · 拆卸会归还其子部件",
+      "value": " · El desmontaje devolverá sus piezas secundarias"
+    },
+    {
+      "key": "t_44af1a06d01a",
+      "source": " · 更换",
+      "value": " · Reemplazar"
+    },
+    {
+      "key": "t_b9c47d16cedf",
+      "source": " · 未保存",
+      "value": " · No guardado"
+    },
+    {
+      "key": "t_e05a23311936",
+      "source": " · 本设备已登录",
+      "value": " · Este dispositivo está conectado"
+    },
+    {
+      "key": "t_826cdf14cdab",
+      "source": " · 查看其他实验",
+      "value": " · Ver otros experimentos"
+    },
+    {
+      "key": "t_a34b5bfdd369",
+      "source": " · 模型 v",
+      "value": " · Modelo v"
+    },
+    {
+      "key": "t_6599bec61629",
+      "source": " · 气压上限 ",
+      "value": " · Límite superior de presión de aire "
+    },
+    {
+      "key": "t_dfea9460c043",
+      "source": " · 液体：",
+      "value": " · Líquido:"
+    },
+    {
+      "key": "t_db3368f231c4",
+      "source": " · 父子结构已更新",
+      "value": " · Estructura padre-hijo actualizada"
+    },
+    {
+      "key": "t_ab4c98444303",
+      "source": " · 继续研究可获得材料设计权",
+      "value": " · Continuar la investigación para obtener los derechos de diseño del material"
+    },
+    {
+      "key": "t_7895ce77c953",
+      "source": " · 编辑",
+      "value": " · Editar"
+    },
+    {
+      "key": "t_d16fad066527",
+      "source": " · 获得 ",
+      "value": " · Obtener "
+    },
+    {
+      "key": "t_7d9bd22ded83",
+      "source": " · 落水",
+      "value": " · Aterrizaje en el agua"
+    },
+    {
+      "key": "t_654508af47e6",
+      "source": " · 起飞 ",
+      "value": " · Despegue "
+    },
+    {
+      "key": "t_7e231ea9b8a8",
+      "source": " · 距上一名 ",
+      "value": " · Distancia desde el lugar anterior "
+    },
+    {
+      "key": "t_49142cfec495",
+      "source": " · 达成 ",
+      "value": " · Logro "
+    },
+    {
+      "key": "t_c5fa10d23d41",
+      "source": " · 配重 ",
+      "value": " · Peso "
+    },
+    {
+      "key": "t_406479728cb7",
+      "source": " · 重新充气后试飞",
+      "value": " · Vuelo de prueba después de repostar"
+    },
+    {
+      "key": "t_1ec6ff407244",
+      "source": " · 预览\n质量 ",
+      "value": " · Vista previa de la masa "
+    },
+    {
+      "key": "t_996ba57a8e6f",
+      "source": " · 高级实验",
+      "value": " · Experimento avanzado"
+    },
+    {
+      "key": "t_bf26aa0ade4d",
+      "source": " 个实例 · 名称 / 编号 / 状态",
+      "value": " Instancias · Nombre / Número / Estado"
+    },
+    {
+      "key": "t_6799be9a6f5f",
+      "source": " 个瓶体",
+      "value": " Botellas"
+    },
+    {
+      "key": "t_421f465daee8",
+      "source": " 件",
+      "value": " Objetos"
+    },
+    {
+      "key": "t_342431da3562",
+      "source": " 件材料。全部可再次使用，也可以撤销。",
+      "value": " Objetos de material. Todos se pueden reutilizar o deshacer."
+    },
+    {
+      "key": "t_ec3c0fb32767",
+      "source": " 内；保留动力设置再试。",
+      "value": " Dentro; mantenga la configuración de energía e inténtelo de nuevo."
+    },
+    {
+      "key": "t_6ded4e175cd7",
+      "source": " 副本",
+      "value": " Copia"
+    },
+    {
+      "key": "t_88dcd60dc670",
+      "source": " 压力   ·   推荐 ",
+      "value": " Presión · Recomendación "
+    },
+    {
+      "key": "t_29281cde078d",
+      "source": " 名",
+      "value": " Nombre"
+    },
+    {
+      "key": "t_f3ddfbdb51b5",
+      "source": " 名 · ",
+      "value": " Nombre · "
+    },
+    {
+      "key": "t_af9560f19762",
+      "source": " 处",
+      "value": " Ubicación"
+    },
+    {
+      "key": "t_50315fda0c1d",
+      "source": " 处结构失效。",
+      "value": " Ubicación: Fallo estructural"
+    },
+    {
+      "key": "t_5ab7e0f9b728",
+      "source": " 天 ",
+      "value": " Día "
+    },
+    {
+      "key": "t_8f82ece04f3a",
+      "source": " 小时",
+      "value": " Hora"
+    },
+    {
+      "key": "t_5aa524f654b0",
+      "source": " 币",
+      "value": " Moneda"
+    },
+    {
+      "key": "t_da719813fe01",
+      "source": " 币 · 永久",
+      "value": " Moneda · Permanente"
+    },
+    {
+      "key": "t_43d079cc546a",
+      "source": " 构筑成本",
+      "value": " Costo de construcción"
+    },
+    {
+      "key": "t_a91ac7de9c72",
+      "source": " 标签",
+      "value": " Etiqueta"
+    },
+    {
+      "key": "t_6d1f8ad23ef0",
+      "source": " 格",
+      "value": " Cuadrícula"
+    },
+    {
+      "key": "t_caada8a93e31",
+      "source": " 格\n\n稳定性  ",
+      "value": " Cuadrícula\n\nEstabilidad  "
+    },
+    {
+      "key": "t_1bdf587a2689",
+      "source": " 格  ·  阻力 ",
+      "value": " Cuadrícula · Resistencia "
+    },
+    {
+      "key": "t_4a0641efd883",
+      "source": " 格  ·  阻力 +",
+      "value": " Cuadrícula · Resistencia +"
+    },
+    {
+      "key": "t_02ca45ed53de",
+      "source": " 格 · 历史最高 ",
+      "value": " Cuadrícula · Máximo histórico "
+    },
+    {
+      "key": "t_af7682789a29",
+      "source": " 次 · ",
+      "value": " Tiempos · "
+    },
+    {
+      "key": "t_d195f4012a26",
+      "source": " 次分离。",
+      "value": " Tiempos de separación"
+    },
+    {
+      "key": "t_da0757b59ad5",
+      "source": " 款 · 向下滚动",
+      "value": " Estilo · Desplazarse hacia abajo"
+    },
+    {
+      "key": "t_408a6f9d7448",
+      "source": " 片",
+      "value": " Pieza"
+    },
+    {
+      "key": "t_0f1f5b3bde27",
+      "source": " 片对称",
+      "value": " Pieza simétrica"
+    },
+    {
+      "key": "t_0ec324fe0355",
+      "source": " 片对称尾翼一起编辑",
+      "value": " Pieza simétrica · Edición de ala de cola"
+    },
+    {
+      "key": "t_3d2e40bcc58f",
+      "source": " 片尾翼",
+      "value": " Pieza · Ala de cola"
+    },
+    {
+      "key": "t_e28bd632c974",
+      "source": " 片尾翼 · 水量 ",
+      "value": " Pieza · Ala de cola · Volumen de agua "
+    },
+    {
+      "key": "t_a75b779c9259",
+      "source": " 片；可换个高度与角度",
+      "value": " Pieza; Se puede cambiar la altura y el ángulo"
+    },
+    {
+      "key": "t_5c8401acfa47",
+      "source": " 瓶",
+      "value": " Botella"
+    },
+    {
+      "key": "t_267578506a92",
+      "source": " 的作品",
+      "value": " Funciona"
+    },
+    {
+      "key": "t_1c1829fa00a0",
+      "source": " 的蓝图码",
+      "value": " Código de plano"
+    },
+    {
+      "key": "t_715877ff035b",
+      "source": " 种",
+      "value": " Tipo"
+    },
+    {
+      "key": "t_a8e71fa55ba5",
+      "source": " 米",
+      "value": " Arroz"
+    },
+    {
+      "key": "t_081fc3219df4",
+      "source": " 米解锁",
+      "value": " Arroz · Desbloquear"
+    },
+    {
+      "key": "t_044ad9e1ca97",
+      "source": " 金币",
+      "value": " Monedas de oro"
+    },
+    {
+      "key": "t_9b7255c9e650",
+      "source": " 金币\n",
+      "value": " Monedas de oro\n"
+    },
+    {
+      "key": "t_3d63401478a4",
+      "source": " 金币 · ",
+      "value": " Monedas de oro · "
+    },
+    {
+      "key": "t_ed81edd999ff",
+      "source": " 金币 · 余额 ",
+      "value": " Monedas de oro · Saldo "
+    },
+    {
+      "key": "t_50ef0a0e52b2",
+      "source": " 金币 · 持有 ",
+      "value": " Monedas de oro · Reserva "
+    },
+    {
+      "key": "t_08e8aeb821bb",
+      "source": " 金币购买设计权。之后安装与重试均免费。\n钱包 ",
+      "value": " Monedas de oro · Comprar derechos de diseño La instalación y el reintento posterior son gratuitos. Cartera "
+    },
+    {
+      "key": "t_d7f51b45f320",
+      "source": " 项研究",
+      "value": " Investigación"
+    },
+    {
+      "key": "t_250608845e87",
+      "source": " 项，获得「",
+      "value": " Objeto obtenido"
+    },
+    {
+      "key": "t_6b2f970f15df",
+      "source": " 项：",
+      "value": " Objeto:"
+    },
+    {
+      "key": "t_ce3f33e7d00d",
+      "source": "! 缺少主瓶体",
+      "value": "¡Falta el cuerpo principal!"
+    },
+    {
+      "key": "t_89397183b7be",
+      "source": "! 缺少有效喷嘴",
+      "value": "¡Falta la boquilla efectiva!"
+    },
+    {
+      "key": "t_84d9da0e84e3",
+      "source": "! 超出 ",
+      "value": "¡Excede el límite! "
+    },
+    {
+      "key": "t_3ed78aceb229",
+      "source": "%\n\n最高纪录  ",
+      "value": "%\n\nRécord más alto  "
+    },
+    {
+      "key": "t_83d6d5065319",
+      "source": "%\n气泡气压 +",
+      "value": "%\nPresión de burbuja +"
+    },
+    {
+      "key": "t_fd600fa5bf4a",
+      "source": "% · 压力 ",
+      "value": "% · Presión "
+    },
+    {
+      "key": "t_af5afabedab3",
+      "source": "% · 可以取消",
+      "value": "% · Se puede cancelar"
+    },
+    {
+      "key": "t_4d814496fd9b",
+      "source": "% · 空气 ",
+      "value": "% · Aire "
+    },
+    {
+      "key": "t_b1cbae887c40",
+      "source": "01 · 给半成品装 2–4 片尾翼，试试对称安装。",
+      "value": "01 · Coloque de 2 a 4 aletas de cola en el producto semiacabado e intente una instalación simétrica."
+    },
+    {
+      "key": "t_9446e407a36a",
+      "source": "02 · 按组装完成，在动力面板加水。",
+      "value": "02 · Presione «Ensamblaje completo» y agregue agua al panel de alimentación."
+    },
+    {
+      "key": "t_14c371628f0d",
+      "source": "03 · 使用自动充气，观察质量与结构风险。",
+      "value": "03 · Use el inflado automático para observar la masa y los riesgos estructurales."
+    },
+    {
+      "key": "t_8b93c94a67c1",
+      "source": "04 · 送上发射台，再点火。起飞后只能观看。",
+      "value": "04. Colocar en la plataforma de lanzamiento y encender. Solo es posible la observación después del despegue."
+    },
+    {
+      "key": "t_183c5828759a",
+      "source": "05 · 观察最高点，落地后查看原因。",
+      "value": "05. Observar el punto más alto; investigar la causa después del aterrizaje."
+    },
+    {
+      "key": "t_b9be57dee1b9",
+      "source": "06 · 改一点水量、气压或部件，再试飞一次；材料可以重复使用。",
+      "value": "06. Modificar el volumen de agua, la presión del aire o los componentes, y volver a realizar un vuelo de prueba; los materiales se pueden reutilizar."
+    },
+    {
+      "key": "t_f5ed01a80f47",
+      "source": "1 · 储能",
+      "value": "1. Almacenamiento de energía"
+    },
+    {
+      "key": "t_5c911d91a63d",
+      "source": "1.5L 可乐瓶",
+      "value": "Botella de Coca-Cola de 1,5 L"
+    },
+    {
+      "key": "t_be0233cb7ba9",
+      "source": "16:9 横版",
+      "value": "Versión horizontal 16:9"
+    },
+    {
+      "key": "t_cc7af84a8b29",
+      "source": "1L 瓶",
+      "value": "Botella de 1 L"
+    },
+    {
+      "key": "t_7f3ba56127ab",
+      "source": "2 · 喷射",
+      "value": "2. Jet"
+    },
+    {
+      "key": "t_9f9b73cddf26",
+      "source": "250 g 内飞过 40 m",
+      "value": "Vuelo interno de 250 g a más de 40 m"
+    },
+    {
+      "key": "t_4f1327cad7c1",
+      "source": "2L 大瓶",
+      "value": "Botella grande de 2 L"
+    },
+    {
+      "key": "t_c5ee1cefe63e",
+      "source": "3 · 惯性",
+      "value": "3. Inercia"
+    },
+    {
+      "key": "t_9e9516a16f33",
+      "source": "3 片对称",
+      "value": "Simetría de 3 piezas"
+    },
+    {
+      "key": "t_63c80d7c5bdd",
+      "source": "330ml 轻瓶",
+      "value": "Botella ligera de 330 ml"
+    },
+    {
+      "key": "t_dc7e485e0c17",
+      "source": "45 成本内飞过 10 m",
+      "value": "45 Coste Vuelo interno Más de 10 m"
+    },
+    {
+      "key": "t_a8920de926ad",
+      "source": "500ml 可乐瓶",
+      "value": "Botella de Coca-Cola de 500 ml"
+    },
+    {
+      "key": "t_adcff96c6d3c",
+      "source": "750ml 饮料瓶",
+      "value": "Botella de bebida de 750 ml"
+    },
+    {
+      "key": "t_2da9ed6be5f7",
+      "source": "9:16 竖版",
+      "value": "Diseño vertical 9:16"
+    },
+    {
+      "key": "t_9127e7e09495",
+      "source": "Ctrl / Cmd + Z 撤销，Shift + Z 重做，Esc 返回。",
+      "value": "Ctrl/Cmd + Z Deshacer, Shift + Z Rehacer, Esc Intro."
+    },
+    {
+      "key": "t_7b822a12fdff",
+      "source": "Esc / 取消不会改变作品。安装后可撤销。",
+      "value": "Esc / Cancelar no modifica la acción. Se puede deshacer después de la instalación."
+    },
+    {
+      "key": "t_a1c0e0f6acfa",
+      "source": "PC 和手机可使用同一排行榜身份。本地生涯和蓝图库分别保存在各自设备。",
+      "value": "PC y móvil pueden usar la misma identidad de la clasificación. La carrera local y la biblioteca de planos se guardan en sus respectivos dispositivos."
+    },
+    {
+      "key": "t_c808fdf197f9",
+      "source": "PC 设备",
+      "value": "Dispositivo PC"
+    },
+    {
+      "key": "t_ac7ee48d5246",
+      "source": "ml 瓶",
+      "value": "Botella de ml"
+    },
+    {
+      "key": "t_f1128961d874",
+      "source": "° · 偏移 ",
+      "value": "° · Desplazamiento "
+    },
+    {
+      "key": "t_b604bf03d6b9",
+      "source": "° · 向目标环方向倾斜",
+      "value": "° · Inclinar hacia el anillo objetivo"
+    },
+    {
+      "key": "t_798c3c869891",
+      "source": "”使用你的排行榜身份。请核对关联码：",
+      "value": "\"Usar tu identidad de la clasificación\". Verifica el código de asociación:"
+    },
+    {
+      "key": "t_0ec3d215ce47",
+      "source": "‹ 工坊",
+      "value": "‹ Taller"
+    },
+    {
+      "key": "t_c67de8b041a7",
+      "source": "↑ 惯性上升",
+      "value": "↑ Ascenso inercial"
+    },
+    {
+      "key": "t_1bd30366a372",
+      "source": "↑ 水流推进",
+      "value": "↑ Propulsión por flujo de agua"
+    },
+    {
+      "key": "t_8b51edd4d88a",
+      "source": "↓ 正在回落",
+      "value": "↓ Retroceso"
+    },
+    {
+      "key": "t_4d1591608e41",
+      "source": "↶ 撤销",
+      "value": "↶ Deshacer"
+    },
+    {
+      "key": "t_7c7376266e12",
+      "source": "↷ 重做",
+      "value": "↷ Rehacer"
+    },
+    {
+      "key": "t_842671d08304",
+      "source": "✓ 主喷嘴就绪",
+      "value": "✓ Boquilla principal lista"
+    },
+    {
+      "key": "t_65d98e21d983",
+      "source": "✓ 使用中",
+      "value": "✓ En uso"
+    },
+    {
+      "key": "t_41c2dcd38d6a",
+      "source": "✓ 完成 · ",
+      "value": "✓ Completado "
+    },
+    {
+      "key": "t_33fb80f5ceb8",
+      "source": "✓ 已保存",
+      "value": "✓ Guardado"
+    },
+    {
+      "key": "t_efcc5a4f62ed",
+      "source": "✓ 已保存到 ",
+      "value": "✓ Guardado en "
+    },
+    {
+      "key": "t_22b7290c6c0d",
+      "source": "✓ 已保存到 {0}",
+      "value": "✓ Guardado en {0}"
+    },
+    {
+      "key": "t_d105f3be0adb",
+      "source": "✓ 已复制到另一快速槽",
+      "value": "✓ Copiado a otra ranura rápida"
+    },
+    {
+      "key": "t_51a60c00ee70",
+      "source": "✓ 待确认",
+      "value": "✓ Pendiente de confirmación"
+    },
+    {
+      "key": "t_ff43f8a3545f",
+      "source": "✓ 结构连接完整",
+      "value": "✓ Conexión estructural completa"
+    },
+    {
+      "key": "t_b05ac51b6ba8",
+      "source": "✓ 连接完整   ✓ 喷嘴就绪",
+      "value": "✓ Conexión completa ✓ Boquilla lista"
+    },
+    {
+      "key": "t_f1f2629dd33d",
+      "source": "。\n当前纪录 ",
+      "value": "Récord actual "
+    },
+    {
+      "key": "t_a235bb5f4de1",
+      "source": "。尾翼后置距离、对称性和配重共同影响姿态。",
+      "value": "La ​​distancia hacia atrás, la simetría y el contrapeso de la aleta de cola afectan la actitud."
+    },
+    {
+      "key": "t_0d56c4df7eca",
+      "source": "」直接获得",
+      "value": "\"Obtener directamente\""
+    },
+    {
+      "key": "t_495ef79637de",
+      "source": "」称号。",
+      "value": "\"Título\"."
+    },
+    {
+      "key": "t_c5f0b3d52799",
+      "source": "一起，向上",
+      "value": "Juntos, hacia arriba"
+    },
+    {
+      "key": "t_4a07326f88a9",
+      "source": "上升倾角 ",
+      "value": "Ángulo de ascenso "
+    },
+    {
+      "key": "t_c307359a0cfe",
+      "source": "上升出现明显偏斜。",
+      "value": "Inclinación significativa durante el ascenso."
+    },
+    {
+      "key": "t_44bfba331cd4",
+      "source": "上升时穿过侧向目标环 · 完整落地",
+      "value": "Atravesando el bucle de objetivo lateral durante el ascenso: aterrizaje completo"
+    },
+    {
+      "key": "t_258036c3d094",
+      "source": "上升明显偏斜：试着把尾翼向后移动并均匀摆放。",
+      "value": "Inclinación significativa durante el ascenso: intente mover la aleta de cola hacia atrás y posicionarla uniformemente."
+    },
+    {
+      "key": "t_c8d36c79b759",
+      "source": "上升结构完整，没有明显翻滚。",
+      "value": "Estructura de ascenso completa, sin balanceo significativo."
+    },
+    {
+      "key": "t_0f793236d971",
+      "source": "上接口",
+      "value": "Conectar a la interfaz"
+    },
+    {
+      "key": "t_2df4615ec6c4",
+      "source": "上架并发射",
+      "value": "A la plataforma"
+    },
+    {
+      "key": "t_f664edd9036b",
+      "source": "上次",
+      "value": "Última vez"
+    },
+    {
+      "key": "t_7e3a51c95001",
+      "source": "上次 / 本次最高点",
+      "value": "Última / Máxima actual Punto"
+    },
+    {
+      "key": "t_4633f266e754",
+      "source": "上次同步的成绩",
+      "value": "Puntuación de la última sincronización"
+    },
+    {
+      "key": "t_f853a70b1204",
+      "source": "上移",
+      "value": "Ascender"
+    },
+    {
+      "key": "t_acfc4e74a650",
+      "source": "下一步",
+      "value": "Siguiente paso"
+    },
+    {
+      "key": "t_f477077b7fb1",
+      "source": "下一阶段 · ",
+      "value": "Siguiente etapa "
+    },
+    {
+      "key": "t_8a8542f69648",
+      "source": "下一页",
+      "value": "Página siguiente"
+    },
+    {
+      "key": "t_a856dbc1a170",
+      "source": "下次 · ",
+      "value": "Próxima vez "
+    },
+    {
+      "key": "t_e75e8b4e5c97",
+      "source": "下移",
+      "value": "Bajar"
+    },
+    {
+      "key": "t_2be2d16f2cc5",
+      "source": "不会删除当前正在装配的作品。可从档案的“恢复上次删除”找回。",
+      "value": "La ​​pieza ensamblada actualmente no se eliminará. Se puede recuperar desde la sección \"Restaurar última eliminación\" del archivo."
+    },
+    {
+      "key": "t_494fd16feccb",
+      "source": "不自动分离",
+      "value": "Sin separación automática"
+    },
+    {
+      "key": "t_3f5addde2ef5",
+      "source": "世界轴",
+      "value": "Eje mundial"
+    },
+    {
+      "key": "t_c293aa3fbd38",
+      "source": "两个瓶体保持连接，完整飞过 25 m",
+      "value": "Ambas botellas permanecen conectadas y vuelan completamente más de 25 m"
+    },
+    {
+      "key": "t_999438ff65c8",
+      "source": "个人新纪录",
+      "value": "Nuevo récord"
+    },
+    {
+      "key": "t_0c69cfb6ed6a",
+      "source": "个人纪录",
+      "value": "Récord personal"
+    },
+    {
+      "key": "t_f508e4b594ac",
+      "source": "个人纪录 ",
+      "value": "Récord personal "
+    },
+    {
+      "key": "t_6601a63e5f8d",
+      "source": "个人解锁不影响参赛材料",
+      "value": "El desbloqueo personal no afecta los materiales de entrada"
+    },
+    {
+      "key": "t_c034abf3cb74",
+      "source": "中心轴心",
+      "value": "Eje central"
+    },
+    {
+      "key": "t_1ea27e355c72",
+      "source": "串联储压瓶共用主喷口，请拆下额外喷嘴",
+      "value": "Las botellas presurizadas conectadas en serie comparten la boquilla principal; retire la boquilla adicional."
+    },
+    {
+      "key": "t_87871e60516a",
+      "source": "串联储压瓶共用主瓶喷口；并联、分离、延时瓶体可安装独立喷嘴。",
+      "value": "Las botellas presurizadas conectadas en serie comparten la boquilla principal; Las botellas en paralelo, separadas y con retardo pueden equiparse con boquillas independientes."
+    },
+    {
+      "key": "t_839d834ba51d",
+      "source": "串联储压瓶共用主瓶喷口；独立喷嘴用于并联、分离或延时瓶体",
+      "value": "Los cilindros de almacenamiento conectados en serie comparten una boquilla principal común; para el montaje de cilindros en paralelo, separados o con retardo, se utilizan boquillas independientes."
+    },
+    {
+      "key": "t_99250f4764e4",
+      "source": "为这枚半成品装上尾翼，然后准备第一次发射",
+      "value": "Coloque las aletas de cola en este producto semiacabado y prepárese para el primer lanzamiento."
+    },
+    {
+      "key": "t_67fdd3731357",
+      "source": "主瓶",
+      "value": "Cilindro principal"
+    },
+    {
+      "key": "t_b3833a1c433d",
+      "source": "主瓶 / 更换或安装",
+      "value": "Cilindro principal / Sustitución o instalación"
+    },
+    {
+      "key": "t_ead64f3820b2",
+      "source": "主瓶 · 对称尾翼组一起编辑",
+      "value": "Cilindro principal · Conjunto de aleta de cola simétrica ensamblado"
+    },
+    {
+      "key": "t_8ecc21ee6807",
+      "source": "主瓶 · 已安装 ",
+      "value": "Cilindro principal · Instalado "
+    },
+    {
+      "key": "t_cc6d2cebc780",
+      "source": "主瓶 · 更换瓶身",
+      "value": "Cilindro principal · Cuerpo del cilindro de repuesto"
+    },
+    {
+      "key": "t_e2232ac3ebf0",
+      "source": "主瓶上的 ",
+      "value": "En el cilindro principal "
+    },
+    {
+      "key": "t_0a31496b47b2",
+      "source": "主瓶上的部件",
+      "value": "Componentes del cilindro principal"
+    },
+    {
+      "key": "t_f6e23bf85e55",
+      "source": "主瓶体：",
+      "value": "Cuerpo del cilindro principal:"
+    },
+    {
+      "key": "t_184a0fa6e5c4",
+      "source": "主瓶喷口",
+      "value": "Boquilla del cilindro principal"
+    },
+    {
+      "key": "t_2f5d23b5da0a",
+      "source": "主瓶安装位",
+      "value": "Posición de montaje del cilindro principal"
+    },
+    {
+      "key": "t_2f30af396fe4",
+      "source": "主瓶尾翼环",
+      "value": "Anillo de la aleta de cola del cilindro principal"
+    },
+    {
+      "key": "t_6099df031e83",
+      "source": "主瓶辅助位",
+      "value": "Posición auxiliar del cilindro principal"
+    },
+    {
+      "key": "t_6aa350e2574b",
+      "source": "主瓶连接位",
+      "value": "Posición de conexión del cilindro principal"
+    },
+    {
+      "key": "t_d3edcffdca8e",
+      "source": "主瓶顶部",
+      "value": "Parte superior del depósito principal"
+    },
+    {
+      "key": "t_79a2bf350672",
+      "source": "主瓶顶部已有头锥，请先拆下或移到上层瓶体",
+      "value": "El cono de la cabeza ya está en la parte superior del depósito principal. Retírelo o colóquelo en la parte superior del depósito."
+    },
+    {
+      "key": "t_41df2dafa93f",
+      "source": "了解水火箭原理",
+      "value": "Comprender el principio de funcionamiento de un cohete de agua."
+    },
+    {
+      "key": "t_092c3220f061",
+      "source": "仅用一个瓶体飞过 25 m",
+      "value": "Vuela 25 m usando solo una botella."
+    },
+    {
+      "key": "t_43d64c0f2499",
+      "source": "从一个瓶子开始，做点怪东西。",
+      "value": "Empieza con una botella y haz algo inusual."
+    },
+    {
+      "key": "t_08afd7a7fa1d",
+      "source": "从一个瓶子开始，每次改一点，再试飞一次。",
+      "value": "Empieza con una botella, modifícala un poco cada vez y luego vuelve a probarla en vuelo."
+    },
+    {
+      "key": "t_03abfc52d3db",
+      "source": "从取料架借用配重，至少安装 26 g。",
+      "value": "Toma prestados contrapesos del estante de materiales e instala al menos 26 g."
+    },
+    {
+      "key": "t_df7006ca0697",
+      "source": "从这里开始",
+      "value": "Empieza aquí."
+    },
+    {
+      "key": "t_5b09e67d2b17",
+      "source": "任务已全部完成",
+      "value": "La misión ha finalizado."
+    },
+    {
+      "key": "t_966c2c5ac5ae",
+      "source": "任务已改变；这里比较飞行测量，任务结果分别判定。",
+      "value": "La misión ha cambiado; compara las mediciones de vuelo aquí y determina los resultados de la misión por separado."
+    },
+    {
+      "key": "t_4d83ad7f85be",
+      "source": "任务按完成顺序推进 · 达成后继续下一项",
+      "value": "Las tareas progresan en orden de finalización. Continúa con la siguiente tarea después de completarla."
+    },
+    {
+      "key": "t_45a5edcc3359",
+      "source": "任务达成",
+      "value": "Tarea completada"
+    },
+    {
+      "key": "t_e30c8c5443c4",
+      "source": "任务达成 · 试射报告",
+      "value": "Tarea completada - Informe de prueba de disparo"
+    },
+    {
+      "key": "t_480211f2d34a",
+      "source": "任意角度 · 可撤销",
+      "value": "Cualquier ángulo - Cancelable"
+    },
+    {
+      "key": "t_f0c2459ecfac",
+      "source": "会连带拆下 ",
+      "value": "Se eliminará junto con el objeto. "
+    },
+    {
+      "key": "t_957b45a04a23",
+      "source": "作品 ",
+      "value": "Obra de arte "
+    },
+    {
+      "key": "t_83174824af77",
+      "source": "作品 · ",
+      "value": "Obra de arte "
+    },
+    {
+      "key": "t_ce656a27e686",
+      "source": "作品任务牌",
+      "value": "Tarjeta de tarea de la obra de arte"
+    },
+    {
+      "key": "t_58dcd8b3c33b",
+      "source": "作品台",
+      "value": "Soporte para la obra de arte"
+    },
+    {
+      "key": "t_82f25edf4508",
+      "source": "作品名字",
+      "value": "Nombre de la obra de arte"
+    },
+    {
+      "key": "t_0c82ded5dd4e",
+      "source": "作品架回工作台",
+      "value": "Devolver la obra de arte al banco de trabajo"
+    },
+    {
+      "key": "t_f07429e81175",
+      "source": "作品架背板",
+      "value": "Placa trasera del soporte para la obra de arte"
+    },
+    {
+      "key": "t_b1ce11d1a107",
+      "source": "作品记录",
+      "value": "Registro de la obra de arte"
+    },
+    {
+      "key": "t_a04cdabeb942",
+      "source": "你可以随时返回工作台。",
+      "value": "Puedes volver al banco de trabajo en cualquier momento."
+    },
+    {
+      "key": "t_cdfd0b34e491",
+      "source": "使用",
+      "value": "En uso"
+    },
+    {
+      "key": "t_fa48e8938940",
+      "source": "使用中",
+      "value": "En uso"
+    },
+    {
+      "key": "t_5a5fd4bee44c",
+      "source": "使用已有排行榜账号",
+      "value": "Usando una cuenta de la tabla de clasificación existente"
+    },
+    {
+      "key": "t_f6dceef1329d",
+      "source": "使用氦气并观察气体推进，飞过 10 m",
+      "value": "Usando helio y observando la propulsión de gas, volando a más de 10 m"
+    },
+    {
+      "key": "t_2d8e8314aaf6",
+      "source": "使用氮气并观察气体推进，飞过 10 m",
+      "value": "Usando nitrógeno y observando la propulsión de gas, volando a más de 10 m"
+    },
+    {
+      "key": "t_3a8dda67461c",
+      "source": "侧面",
+      "value": "Vista lateral"
+    },
+    {
+      "key": "t_3cad2274e009",
+      "source": "保存分享卡",
+      "value": "Guardar tarjeta compartida"
+    },
+    {
+      "key": "t_6ae43b8832c7",
+      "source": "保存到当前槽",
+      "value": "Guardar en la ranura actual"
+    },
+    {
+      "key": "t_a759dd2529f1",
+      "source": "保存名称",
+      "value": "Guardar nombre"
+    },
+    {
+      "key": "t_778c339528ef",
+      "source": "保存并返回",
+      "value": "Guardar y regresar"
+    },
+    {
+      "key": "t_b1c6c6d4da0c",
+      "source": "保存当前构筑",
+      "value": "Guardar construcción actual"
+    },
+    {
+      "key": "t_6030c81fcbf5",
+      "source": "保存蓝图",
+      "value": "Guardar plano"
+    },
+    {
+      "key": "t_c58a0bd14dc2",
+      "source": "保持其余设置，只改变水量或喷嘴，继续比较高度。",
+      "value": "Mantener el resto de la configuración, cambiar solo el flujo de agua o la boquilla y continuar comparando la altura."
+    },
+    {
+      "key": "t_56d5840ffe5b",
+      "source": "保持其余设置，拆下延长座再试；比较上升倾角和最高点。",
+      "value": "Mantener el resto de la configuración, retirar el soporte de extensión e intentarlo de nuevo; comparar el ángulo de ascenso y el punto más alto."
+    },
+    {
+      "key": "t_75e933f676e8",
+      "source": "保持同一造法与设置，完整复测一次",
+      "value": "Mantenga el mismo método de construcción y configuración, y realice una nueva prueba completa."
+    },
+    {
+      "key": "t_15ce1b508a1e",
+      "source": "保持当前气体",
+      "value": "Mantenga el gas actual."
+    },
+    {
+      "key": "t_7046b3303d81",
+      "source": "保持水量、气压和其他部件，拆下整流套再试；比较减阻是否抵得上增重。",
+      "value": "Mantenga el volumen de agua, la presión de aire y los demás componentes, retire el manguito rectificador y vuelva a probar; compare si la reducción de la resistencia se compensa con el aumento de peso."
+    },
+    {
+      "key": "t_826c98c1b650",
+      "source": "保持瓶体、喷口和气压，只改一档水量；比较水流与气体推进各持续多久。",
+      "value": "Mantenga el cuerpo de la botella, la boquilla y la presión de aire, y solo cambie el volumen de agua; compare la duración del flujo de agua y la propulsión de gas."
+    },
+    {
+      "key": "t_b227647e8bef",
+      "source": "保持瓶体、喷嘴和压力相同，每次只改水量，再比较试飞记录。",
+      "value": "Mantenga el mismo cuerpo de botella, boquilla y presión, y solo cambie el volumen de agua en cada ocasión, y luego compare los registros de vuelo de prueba."
+    },
+    {
+      "key": "t_74db526bff00",
+      "source": "保持瓶体、液量和喷口相同，比较下一次试飞。",
+      "value": "Mantenga el mismo cuerpo de botella, volumen de líquido y boquilla, y compare los resultados del siguiente vuelo de prueba."
+    },
+    {
+      "key": "t_e67de029fbdc",
+      "source": "保留其余设置，只改变液量；高低都可以，比较两次完整试飞的结果。",
+      "value": "Mantenga la configuración restante, y solo cambie el volumen de líquido; se acepta un volumen alto o bajo, y compare los resultados de dos vuelos de prueba completos."
+    },
+    {
+      "key": "t_b5d2577e6098",
+      "source": "保留原预设",
+      "value": "Mantenga la configuración preestablecida original."
+    },
+    {
+      "key": "t_4bc672d2b634",
+      "source": "保留设计，再做一次原样复测。",
+      "value": "Conservar el diseño y realizar otra prueba."
+    },
+    {
+      "key": "t_8e0e736dec9e",
+      "source": "修改会自动保存。可撤销上一项操作。",
+      "value": "Las modificaciones se guardarán automáticamente. La operación anterior se puede deshacer."
+    },
+    {
+      "key": "t_09f7f5884618",
+      "source": "俱乐部",
+      "value": "Club"
+    },
+    {
+      "key": "t_c7bffbc16f8f",
+      "source": "俱乐部排行榜",
+      "value": "Clasificación del Club"
+    },
+    {
+      "key": "t_c0b08f398441",
+      "source": "俱乐部排行榜尚未开放",
+      "value": "Clasificación del Club (Aún no disponible)"
+    },
+    {
+      "key": "t_1ccbd57e8124",
+      "source": "俱乐部档案",
+      "value": "Archivo del Club"
+    },
+    {
+      "key": "t_0ae6feeda4b4",
+      "source": "俱乐部补给 · 免费",
+      "value": "Suministros del Club - Gratis"
+    },
+    {
+      "key": "t_fb27b4da0c17",
+      "source": "俱乐部达成作品",
+      "value": "Logros del Club"
+    },
+    {
+      "key": "t_5952ed8e5843",
+      "source": "倒数前仍可返回调整",
+      "value": "Se puede volver para ajustar antes de la cuenta regresiva"
+    },
+    {
+      "key": "t_29fa7bf72170",
+      "source": "倒计时 ",
+      "value": "Cuenta regresiva "
+    },
+    {
+      "key": "t_6a09634f69a2",
+      "source": "倒计时已锁定设计 · 可取消发射",
+      "value": "Diseño de cuenta regresiva bloqueado - Se puede cancelar el lanzamiento"
+    },
+    {
+      "key": "t_2aedc43f44a6",
+      "source": "借用一件",
+      "value": "Tomar prestado un objeto"
+    },
+    {
+      "key": "t_61cf8c6da439",
+      "source": "借用免费",
+      "value": "Tomar prestado gratis"
+    },
+    {
+      "key": "t_1b9f4ef1a9a8",
+      "source": "倾斜罐子，靠近瓶体上沿",
+      "value": "Inclinar la lata, cerca del borde superior de la botella"
+    },
+    {
+      "key": "t_5f40d901f145",
+      "source": "偏离环心 ",
+      "value": "Descentrado "
+    },
+    {
+      "key": "t_637ac60eb676",
+      "source": "偏稳",
+      "value": "Estable"
+    },
+    {
+      "key": "t_38b042ed2653",
+      "source": "充气档 ",
+      "value": "Modo de inflado "
+    },
+    {
+      "key": "t_9b590aa3c6b1",
+      "source": "先保存两种造法。",
+      "value": "Guarda primero ambos métodos de construcción."
+    },
+    {
+      "key": "t_5018ed584903",
+      "source": "先保存分享卡或导出视频。",
+      "value": "Guarda primero la tarjeta para compartir o exporta el video."
+    },
+    {
+      "key": "t_f7b2942c50c0",
+      "source": "先保留一个瓶体，拆下额外瓶体与连接架，再观察高度。",
+      "value": "Conserva una botella, retira la botella adicional y el marco de conexión, y observa la altitud."
+    },
+    {
+      "key": "t_aa42b2bf877f",
+      "source": "先修复高亮的连接问题，再试飞。",
+      "value": "Soluciona primero el problema de conexión resaltado y luego realiza una prueba de vuelo."
+    },
+    {
+      "key": "t_bb7a5006dce0",
+      "source": "先减少一点液量，让起飞质量回到 ",
+      "value": "Reduce ligeramente el volumen de líquido para mejorar la masa del despegue. "
+    },
+    {
+      "key": "t_17a389daa150",
+      "source": "先减少材料费用，再比较飞行高度。",
+      "value": "Reduce primero los costos de material y luego compara la altitud de vuelo."
+    },
+    {
+      "key": "t_d56445dcdb86",
+      "source": "先加水，再加压到至少 12 格",
+      "value": "Agrega agua primero y luego presuriza a al menos 12 bares."
+    },
+    {
+      "key": "t_5c7773635f6d",
+      "source": "先在新设备选择“使用已有账号”，然后把它显示的关联码输入这里。",
+      "value": "En el nuevo dispositivo, selecciona \"Usar cuenta existente\" e introduce el código de asociación que aparece aquí."
+    },
+    {
+      "key": "t_615f0dd45d26",
+      "source": "先安装瓶体",
+      "value": "Instala primero el cuerpo de la botella."
+    },
+    {
+      "key": "t_adac4c64c133",
+      "source": "先安装饮料瓶",
+      "value": "Instala primero la botella de bebida."
+    },
+    {
+      "key": "t_8bc4a2dd4ed8",
+      "source": "先完成动力准备，并确认发射台载重",
+      "value": "Completa primero la preparación de energía y confirma la carga de la plataforma de lanzamiento."
+    },
+    {
+      "key": "t_50e2243cc4e8",
+      "source": "先完成或取消当前部件操作",
+      "value": "Completa o cancela primero la operación del componente actual."
+    },
+    {
+      "key": "t_4bc34b96146f",
+      "source": "先完成或取消部件操作，再试射",
+      "value": "Completa o cancela primero la operación del componente y luego realiza una prueba de disparo."
+    },
+    {
+      "key": "t_1b339f13efe2",
+      "source": "先完成组装，再添加动力",
+      "value": "Primero, completa el ensamblaje y luego añade energía."
+    },
+    {
+      "key": "t_900c5e2a8372",
+      "source": "先建立一份飞行基准。",
+      "value": "Primero, establece una base de vuelo."
+    },
+    {
+      "key": "t_9afaf4f9b241",
+      "source": "先打磨你的设计，个人纪录照常保存。",
+      "value": "Primero, perfecciona tu diseño; conserva tus registros personales como siempre."
+    },
+    {
+      "key": "t_76198af3fe72",
+      "source": "先把瓶子放到拼装底座。",
+      "value": "Primero, coloca la botella en la base de ensamblaje."
+    },
+    {
+      "key": "t_f098a587bd77",
+      "source": "先拆下一种非必要部件，把成本降到 ",
+      "value": "Primero, elimina un componente innecesario para reducir costes. "
+    },
+    {
+      "key": "t_455b554dfe75",
+      "source": "先拆下主瓶头锥，腾出顶部连接接口",
+      "value": "Primero, retira el cono principal de la botella para liberar la interfaz de conexión superior."
+    },
+    {
+      "key": "t_e2f5508c2354",
+      "source": "先放下手中的部件，再试射",
+      "value": "Primero, deja los componentes que tienes en la mano y luego realiza una prueba de disparo."
+    },
+    {
+      "key": "t_237bb3080011",
+      "source": "先放下手中的零件再调校",
+      "value": "Primero, deja las piezas que tienes en la mano y luego ajústalas."
+    },
+    {
+      "key": "t_4d00b86518dd",
+      "source": "先整理一份旧蓝图，再复制；当前作品不会丢失。",
+      "value": "Primero, organiza un plano antiguo y luego cópialo; el trabajo actual no se perderá."
+    },
+    {
+      "key": "t_aa954398ddeb",
+      "source": "先点作品上的高亮接口",
+      "value": "Primero, haz clic en la interfaz resaltada en el trabajo."
+    },
+    {
+      "key": "t_97f5a157c544",
+      "source": "先给瓶体安装整流套，记录高度与起飞质量。",
+      "value": "Primero, instala la cubierta protectora en el cuerpo de la botella y registra la altitud y la masa de despegue."
+    },
+    {
+      "key": "t_edefdf523f83",
+      "source": "先装入瓶体，再添加配件",
+      "value": "Primero, instala el cuerpo de la botella y luego añade los accesorios."
+    },
+    {
+      "key": "t_5a3968fb5ece",
+      "source": "先装好一个瓶体。",
+      "value": "Primero, instala un cuerpo de botella."
+    },
+    {
+      "key": "t_b7f627a1b8c9",
+      "source": "先装饮料瓶，再装一个喷嘴；尾翼可以对称复制",
+      "value": "Primero, instala la botella de bebida y luego la boquilla; la aleta de cola se puede copiar simétricamente."
+    },
+    {
+      "key": "t_87b37f5f6b2e",
+      "source": "先让自己的火箭离地，观察水与气体的两段推进。",
+      "value": "Primero, deja que tu cohete despegue y observa la propulsión en dos etapas de agua y gas."
+    },
+    {
+      "key": "t_d4e382e58ae2",
+      "source": "先达到高度目标，用金币永久解锁，再安装",
+      "value": "Primero, alcanza la altitud objetivo, desbloquéalo permanentemente con monedas de oro y luego instálalo."
+    },
+    {
+      "key": "t_371e8220aa4f",
+      "source": "先选择一个兼容接口。",
+      "value": "Primero, selecciona una interfaz compatible."
+    },
+    {
+      "key": "t_3c33877870ae",
+      "source": "先选择一个接口",
+      "value": "Primero, selecciona una interfaz."
+    },
+    {
+      "key": "t_03e3e5a1b0cf",
+      "source": "先选择一个瓶身",
+      "value": "Primero, selecciona un cuerpo de botella."
+    },
+    {
+      "key": "t_532591743c19",
+      "source": "免费借用",
+      "value": "Préstamo gratuito."
+    },
+    {
+      "key": "t_e4152e616dd2",
+      "source": "免费取用",
+      "value": "Colección gratuita."
+    },
+    {
+      "key": "t_3daa593fc128",
+      "source": "全景",
+      "value": "Vista panorámica."
+    },
+    {
+      "key": "t_5c55a67935af",
+      "source": "全部",
+      "value": "Todo."
+    },
+    {
+      "key": "t_c0581e8e6fae",
+      "source": "共同材料池",
+      "value": "Banco de materiales común."
+    },
+    {
+      "key": "t_669b05767a15",
+      "source": "共同材料池：",
+      "value": "Banco de materiales común:"
+    },
+    {
+      "key": "t_9c894857e4a6",
+      "source": "关联一台新设备",
+      "value": "Asociar un nuevo dispositivo."
+    },
+    {
+      "key": "t_acf5002484f4",
+      "source": "关联码",
+      "value": "Código de asociación."
+    },
+    {
+      "key": "t_723f7ca04cbc",
+      "source": "关联码可能已过期，请在新设备重新生成后再试。",
+      "value": "Es posible que el código de asociación haya caducado. Genere un nuevo código en un dispositivo nuevo e inténtelo de nuevo."
+    },
+    {
+      "key": "t_9769aba34c02",
+      "source": "关联码已过期或网络中断，请返回后重试。",
+      "value": "El código de asociación ha caducado o la conexión de red está interrumpida. Vuelva atrás e inténtelo de nuevo."
+    },
+    {
+      "key": "t_3fd47edce45b",
+      "source": "关闭",
+      "value": "Cerrar"
+    },
+    {
+      "key": "t_14273a787af3",
+      "source": "关闭声音",
+      "value": "Silenciar sonido"
+    },
+    {
+      "key": "t_c1f6c0672eaa",
+      "source": "关闭排行榜，返回工作台",
+      "value": "Cerrar la clasificación, volver al banco de trabajo"
+    },
+    {
+      "key": "t_32d25917bc00",
+      "source": "再装一件",
+      "value": "Instalar otro objeto"
+    },
+    {
+      "key": "t_04885bec4af6",
+      "source": "冒险试飞",
+      "value": "Vuelo de prueba de aventura"
+    },
+    {
+      "key": "t_d615fa1b9f0e",
+      "source": "冲高挑战",
+      "value": "Desafío de gran altitud"
+    },
+    {
+      "key": "t_b53be09930f4",
+      "source": "准备中",
+      "value": "Preparando"
+    },
+    {
+      "key": "t_3c04d845bb24",
+      "source": "准备升空",
+      "value": "Listo para el despegue"
+    },
+    {
+      "key": "t_05df4fdcb714",
+      "source": "准备好看它翻车了吗？",
+      "value": "¿Listo para ver el accidente?"
+    },
+    {
+      "key": "t_adf67c505c0e",
+      "source": "准备安装",
+      "value": "Listo para instalar"
+    },
+    {
+      "key": "t_0fcf5bdd4313",
+      "source": "准备起飞",
+      "value": "Listo para despegar"
+    },
+    {
+      "key": "t_c1553916f6a9",
+      "source": "减小迎风阻力；加重头锥还能前移重心，但会增加起飞质量。",
+      "value": "Reducir el viento de frente; añadir peso al cono de la nariz también puede desplazar el centro de gravedad hacia adelante, pero aumentará la masa al despegue."
+    },
+    {
+      "key": "t_cdb4eb56c306",
+      "source": "减少动态",
+      "value": "Reducir la dinámica"
+    },
+    {
+      "key": "t_95a4c6b10d4b",
+      "source": "出口面积",
+      "value": "Zona de salida"
+    },
+    {
+      "key": "t_0932f2c4a63e",
+      "source": "出场称号",
+      "value": "Título de entrada"
+    },
+    {
+      "key": "t_7e564575eb7d",
+      "source": "分享",
+      "value": "Compartir"
+    },
+    {
+      "key": "t_67dde1d7b2f6",
+      "source": "分享卡 · 1:1 · 1080×1080",
+      "value": "Tarjeta para compartir · 1:1 · 1080×1080"
+    },
+    {
+      "key": "t_de550ba1cc79",
+      "source": "分享卡已保存。可分享文件，或继续剪一个片段。",
+      "value": "Tarjeta para compartir guardada. Puede compartir el archivo o continuar cortando un segmento."
+    },
+    {
+      "key": "t_f7ece65e805f",
+      "source": "分享卡未能保存，请检查剩余空间后重试。",
+      "value": "Error al guardar la tarjeta para compartir. Compruebe el espacio disponible e inténtelo de nuevo."
+    },
+    {
+      "key": "t_7aeae6204892",
+      "source": "分享文件",
+      "value": "Compartir el archivo"
+    },
+    {
+      "key": "t_2e52be0fa958",
+      "source": "分享这次试飞",
+      "value": "Compartir este vuelo de prueba"
+    },
+    {
+      "key": "t_e36eb765882e",
+      "source": "分子量与空气接近，差异可能很小。适合检查同条件复测。",
+      "value": "El peso molecular es similar al del aire, y la diferencia puede ser muy pequeña. Adecuado para comprobar la repetición de la prueba en las mismas condiciones."
+    },
+    {
+      "key": "t_56665d32ac1f",
+      "source": "分离时仍有推进液被抛弃：尝试延后分离，再比较高度。",
+      "value": "Se seguía expulsando fluido propulsor durante la separación: Intente retrasar la separación y compare la altitud."
+    },
+    {
+      "key": "t_adab178cee49",
+      "source": "分离时机",
+      "value": "Tiempo de separación"
+    },
+    {
+      "key": "t_11b1bb0a733c",
+      "source": "分离至少要晚于启动 0.2 s；当前设定未应用。",
+      "value": "La separación debe producirse al menos 0,2 segundos después del arranque; la configuración actual no se aplica."
+    },
+    {
+      "key": "t_6eb40259a185",
+      "source": "分类取料架",
+      "value": "Estante de recogida de pedidos"
+    },
+    {
+      "key": "t_33ec1f6e45e1",
+      "source": "切换 A / B",
+      "value": "Interruptor A/B"
+    },
+    {
+      "key": "t_c367e15f65b8",
+      "source": "列表选择与模型选择相同\n不改变镜头或安装位置",
+      "value": "Selección de lista (igual que la selección de modelo): no cambiar la lente ni la posición de montaje"
+    },
+    {
+      "key": "t_b5e1bb61b32e",
+      "source": "删除 ",
+      "value": "Eliminar "
+    },
+    {
+      "key": "t_9d2c7686061e",
+      "source": "删除蓝图",
+      "value": "Eliminar plano"
+    },
+    {
+      "key": "t_598e8f100b18",
+      "source": "删除这份蓝图",
+      "value": "Eliminar este plano"
+    },
+    {
+      "key": "t_9bdad0099bd6",
+      "source": "到发射架",
+      "value": "A la plataforma de lanzamiento"
+    },
+    {
+      "key": "t_76cbbfa2f26c",
+      "source": "到达最高点",
+      "value": "Alcanzar el punto más alto"
+    },
+    {
+      "key": "t_0da8f3ee6f1e",
+      "source": "到达最高点 · 开始回落",
+      "value": "Alcanzar el punto más alto · Comenzar la caída"
+    },
+    {
+      "key": "t_d444806fc213",
+      "source": "到这里结束",
+      "value": "Fin aquí"
+    },
+    {
+      "key": "t_a0da18257b77",
+      "source": "刷新个人纪录",
+      "value": "Actualizar récord personal"
+    },
+    {
+      "key": "t_58d13d9e0007",
+      "source": "刷新排行榜",
+      "value": "Actualizar clasificación"
+    },
+    {
+      "key": "t_d2e07d48a324",
+      "source": "前 10 名",
+      "value": "Top 10"
+    },
+    {
+      "key": "t_64d727e9cf73",
+      "source": "前 30 秒",
+      "value": "Top 30 segundos"
+    },
+    {
+      "key": "t_41495b2dffe2",
+      "source": "副本已保存，原设计保留",
+      "value": "Copia guardada, diseño original conservado"
+    },
+    {
+      "key": "t_52e34c842830",
+      "source": "副瓶启动",
+      "value": "Botella secundaria activada"
+    },
+    {
+      "key": "t_9ed93887b168",
+      "source": "副瓶耐受超限：降低压力，或更换更强的瓶体。",
+      "value": "Tolerancia de botella secundaria excedida: Reducir Presión o sustituir por una botella más resistente."
+    },
+    {
+      "key": "t_2101c5774539",
+      "source": "副瓶需经延时阀在 ",
+      "value": "La botella auxiliar debe pasar por la válvula de retardo. "
+    },
+    {
+      "key": "t_25f5ce57a190",
+      "source": "功能",
+      "value": "Utilidad"
+    },
+    {
+      "key": "t_594c3ff1acba",
+      "source": "加固",
+      "value": "Cinta"
+    },
+    {
+      "key": "t_c525fbad97d9",
+      "source": "加固样品",
+      "value": "Reforzar la muestra"
+    },
+    {
+      "key": "t_b88dcd1f7dcd",
+      "source": "加固瓶",
+      "value": "Reforzar la botella"
+    },
+    {
+      "key": "t_521f0cd36903",
+      "source": "加固胶带",
+      "value": "Reforzar la cinta"
+    },
+    {
+      "key": "t_ed0533cd5282",
+      "source": "加深文字和控件，提高辨识度。",
+      "value": "Mejorar el texto y los controles para una mejor legibilidad."
+    },
+    {
+      "key": "t_7e929238af4a",
+      "source": "加重头锥",
+      "value": "Cono de cabezal ponderado"
+    },
+    {
+      "key": "t_9656f3644514",
+      "source": "加长瓶",
+      "value": "Botella extendida"
+    },
+    {
+      "key": "t_c9f16bb1e9d3",
+      "source": "动力",
+      "value": "Alimentación"
+    },
+    {
+      "key": "t_ccfbb6249780",
+      "source": "动手 · 探索",
+      "value": "Práctica · Exploración"
+    },
+    {
+      "key": "t_07471ebfc9fb",
+      "source": "动画为原理示意。游戏压力采用虚构标定，液体与零件属性按游戏规则平衡。",
+      "value": "La animación muestra el principio. La presión del juego se calibra ficticiamente y las propiedades de los líquidos y las piezas se equilibran según las reglas del juego."
+    },
+    {
+      "key": "t_b4768aedb4af",
+      "source": "半速",
+      "value": "Media velocidad"
+    },
+    {
+      "key": "t_2bf893f3bb67",
+      "source": "单件质量 ",
+      "value": "Calidad de una sola pieza "
+    },
+    {
+      "key": "t_3f71a5f1fd9e",
+      "source": "单指拖空白旋转，双指缩放。",
+      "value": "Use un dedo para arrastrar el espacio en blanco para rotarlo y dos dedos para hacer zoom."
+    },
+    {
+      "key": "t_ba90f4f57c48",
+      "source": "单瓶 · 3 片尾翼",
+      "value": "Botella individual · 3 piezas de aletas caudales"
+    },
+    {
+      "key": "t_6d70c110bb27",
+      "source": "单瓶挑战",
+      "value": "Desafío de una sola botella"
+    },
+    {
+      "key": "t_bf2aee38a21b",
+      "source": "危险",
+      "value": "Peligro"
+    },
+    {
+      "key": "t_4b05307be4d7",
+      "source": "危险 · 已超过结构极限",
+      "value": "Peligro · Límite estructural excedido"
+    },
+    {
+      "key": "t_048e6cea31c1",
+      "source": "卸下",
+      "value": "Quitar"
+    },
+    {
+      "key": "t_89d9daf37f95",
+      "source": "历史数据",
+      "value": "Datos históricos"
+    },
+    {
+      "key": "t_822805d6491b",
+      "source": "历史高度受水量、压力与仿真版本影响，不等于某个零件一定更强。",
+      "value": "La altura histórica se ve afectada por el volumen de agua, la presión y la versión de simulación, lo que no significa que una determinada parte sea necesariamente más fuerte."
+    },
+    {
+      "key": "t_30fe3f304c98",
+      "source": "压力",
+      "value": "Presión"
+    },
+    {
+      "key": "t_3b27725b0442",
+      "source": "压力 ",
+      "value": "Presión "
+    },
+    {
+      "key": "t_0607cb49cadf",
+      "source": "压力 {0} 格",
+      "value": "Presión {0} unidades"
+    },
+    {
+      "key": "t_eb1941658da6",
+      "source": "压力危险，放气或立即发射。",
+      "value": "Presión peligrosa, desinflar o incendiar inmediatamente."
+    },
+    {
+      "key": "t_ed754f4c5fec",
+      "source": "压缩空气推动水排出；空气膨胀时压力降低。喷射结束后，火箭还会依靠惯性继续上升，再受重力与阻力影响回落。",
+      "value": "El aire comprimido expulsa el agua; la presión disminuye cuando el aire se expande. Una vez completada la inyección, el cohete seguirá ascendiendo por inercia y luego retrocederá debido a la influencia de la gravedad y la resistencia."
+    },
+    {
+      "key": "t_f029d9cb4a76",
+      "source": "原因",
+      "value": "Razón"
+    },
+    {
+      "key": "t_0a49a750dd57",
+      "source": "原安装位置已有部件 · 可拿起后选择其他位置",
+      "value": "Ya hay componentes en la ubicación de instalación original. Puedes recogerlos y seleccionar otra ubicación."
+    },
+    {
+      "key": "t_09323e02bc03",
+      "source": "原样再飞",
+      "value": "Volar de nuevo"
+    },
+    {
+      "key": "t_4506d4063f59",
+      "source": "原样复测",
+      "value": "Vuelva a realizar la prueba tal como está"
+    },
+    {
+      "key": "t_33bcf456573a",
+      "source": "原样复测 · 检查这次能否重复上次的表现",
+      "value": "Vuelva a realizar la prueba tal como está y verifique si el rendimiento de la última vez se puede repetir esta vez"
+    },
+    {
+      "key": "t_d6041354b83d",
+      "source": "原理 ?",
+      "value": "¿Principio?"
+    },
+    {
+      "key": "t_bf3f0ae86c52",
+      "source": "原理与资料来源",
+      "value": "Principios y fuentes de datos"
+    },
+    {
+      "key": "t_7ad78b4c9978",
+      "source": "原理动画",
+      "value": "Animación principal"
+    },
+    {
+      "key": "t_3447fd1df3de",
+      "source": "原理示意 · 不改当前作品 · 资料：NASA Glenn",
+      "value": "Principio · No cambiar el trabajo actual · Datos: NASA Glenn"
+    },
+    {
+      "key": "t_3509b108b685",
+      "source": "原瓶口 · 可试射",
+      "value": "Boca de botella original · Probable"
+    },
+    {
+      "key": "t_5b819b261dca",
+      "source": "原速",
+      "value": "Velocidad original"
+    },
+    {
+      "key": "t_4a426f9355dc",
+      "source": "参加挑战",
+      "value": "Participa en el desafío"
+    },
+    {
+      "key": "t_e317f719bd7a",
+      "source": "双瓶协作",
+      "value": "Colaboración con doble botella."
+    },
+    {
+      "key": "t_02f1babe715d",
+      "source": "双瓶自动分离一次，无结构失效飞过 25 m",
+      "value": "Las dos botellas se separaron automáticamente una vez y volaron más de 25 m sin fallas estructurales."
+    },
+    {
+      "key": "t_59ec62432e51",
+      "source": "反复优化",
+      "value": "Optimización repetida"
+    },
+    {
+      "key": "t_0d729d034bdf",
+      "source": "发 射",
+      "value": "Lanzamiento"
+    },
+    {
+      "key": "t_e368129eeec6",
+      "source": "发射",
+      "value": "Lanzamiento"
+    },
+    {
+      "key": "t_503132b82192",
+      "source": "发射前，最后看一眼。",
+      "value": "Una última mirada antes del lanzamiento."
+    },
+    {
+      "key": "t_9758585ad809",
+      "source": "发射台 Lv.",
+      "value": "Plataforma de lanzamiento Lv."
+    },
+    {
+      "key": "t_44b97cf4ef79",
+      "source": "发射架正在自动供气。",
+      "value": "El lanzador suministra aire automáticamente."
+    },
+    {
+      "key": "t_b999f0460063",
+      "source": "发射检查 · 查看明细 →",
+      "value": "Inspección de lanzamiento · Ver detalles →"
+    },
+    {
+      "key": "t_eab5586808fc",
+      "source": "发射角",
+      "value": "Ángulo de lanzamiento"
+    },
+    {
+      "key": "t_cc46c5b9d395",
+      "source": "发射角 ",
+      "value": "Ángulo de lanzamiento "
+    },
+    {
+      "key": "t_6ead9c82dbdf",
+      "source": "取回作品",
+      "value": "Recuperar obras"
+    },
+    {
+      "key": "t_0402b9bd2031",
+      "source": "取回作品 ",
+      "value": "Recuperar obras "
+    },
+    {
+      "key": "t_2ab064e29994",
+      "source": "取回选中的作品构筑",
+      "value": "Recuperar la construcción de obra seleccionada"
+    },
+    {
+      "key": "t_7447b67b9e84",
+      "source": "取料",
+      "value": "Recuperación"
+    },
+    {
+      "key": "t_2cd0f3be8738",
+      "source": "取消",
+      "value": "Cancelar"
+    },
+    {
+      "key": "t_9cf88eb203e0",
+      "source": "取消倒数",
+      "value": "Cancelar cuenta regresiva"
+    },
+    {
+      "key": "t_5b2d4ad51cca",
+      "source": "取消倒计时",
+      "value": "Cancelar cuenta regresiva"
+    },
+    {
+      "key": "t_06db3ab6fb71",
+      "source": "取消发射",
+      "value": "Cancelar inicio"
+    },
+    {
+      "key": "t_7eefaaff791f",
+      "source": "取消导出",
+      "value": "Cancelar exportación"
+    },
+    {
+      "key": "t_372286ff900c",
+      "source": "取消输入",
+      "value": "Cancelar entrada"
+    },
+    {
+      "key": "t_25dd0c1bda9e",
+      "source": "取消，保留本机账号",
+      "value": "Cancelar, mantener cuenta local"
+    },
+    {
+      "key": "t_98df5be83c57",
+      "source": "取用免费",
+      "value": "De uso gratuito"
+    },
+    {
+      "key": "t_2e4240b72585",
+      "source": "变更 ",
+      "value": "Cambiar "
+    },
+    {
+      "key": "t_23f8545eb45d",
+      "source": "另存一份，保留原设计，下一次大胆一点。",
+      "value": "Guarde otra copia, conserve el diseño original y sea más atrevido la próxima vez."
+    },
+    {
+      "key": "t_83f3fff89b1a",
+      "source": "另存或复制一份设计，再比较成本、起飞质量和历史高度。原设计会保留。",
+      "value": "Guarde o copie un diseño y compare el costo, la masa del despegue y la altitud histórica. Se mantendrá el diseño original."
+    },
+    {
+      "key": "t_4ff489f98446",
+      "source": "另存蓝图",
+      "value": "Guardar plano como otro"
+    },
+    {
+      "key": "t_da3d798a829f",
+      "source": "只在离架瞬间提供冲量；留在发射台，不在空中提供操控。",
+      "value": "Solo proporciona impulso en el momento de salir del cuadro; permanece en la plataforma de lanzamiento y no proporciona control en el aire."
+    },
+    {
+      "key": "t_74190895675d",
+      "source": "只把延时改变 0.2 秒再试；比较第二次启动的高度，以及最终最高点。",
+      "value": "Cambie solo el retraso en 0,2 segundos y vuelva a intentarlo; compare la altura del segundo inicio y el punto más alto final."
+    },
+    {
+      "key": "t_3c8f037b8f5d",
+      "source": "只改变",
+      "value": "Sólo cambio"
+    },
+    {
+      "key": "t_87704181d2c1",
+      "source": "只改变液量、气压或一个零件，再比较实际结果。",
+      "value": "Cambie solo el volumen de fluido, la presión del aire o una parte y compare los resultados reales."
+    },
+    {
+      "key": "t_d375b6144b25",
+      "source": "只改变液量，完成两次 10 m 以上的完整试飞",
+      "value": "Cambie únicamente el volumen del líquido y complete dos vuelos de prueba completos de más de 10 m"
+    },
+    {
+      "key": "t_0243f0927fd3",
+      "source": "只读观赛 · 发射后无法操控火箭",
+      "value": "Visualización de solo lectura · No se puede controlar el cohete después del lanzamiento"
+    },
+    {
+      "key": "t_49d44ecf44f3",
+      "source": "可以试射。尾翼靠近尾部、环绕均匀会飞得更稳。",
+      "value": "El disparo de prueba está disponible. Si la cola está cerca de la cola y en círculos uniformes, volará de manera más estable."
+    },
+    {
+      "key": "t_1f7ebcd3a87d",
+      "source": "可使用",
+      "value": "Disponible"
+    },
+    {
+      "key": "t_cbac2e6c8445",
+      "source": "可反复试飞，保留本期最高的已验证成绩。\n同分并列；规则发生变化时单独开榜。\n正式挑战需要在线确认；离线时仍可自由试飞。",
+      "value": "Los vuelos de prueba se pueden repetir y se conservarán los resultados más altos verificados de este período.\nEmpate con el mismo puntaje; Se abrirán clasificaciones separadas cuando cambien las reglas.\nEl desafío oficial requiere confirmación en línea; aún puedes probarlo libremente sin conexión."
+    },
+    {
+      "key": "t_06c13d98da3c",
+      "source": "可安装",
+      "value": "Instalable"
+    },
+    {
+      "key": "t_2ffe513a2764",
+      "source": "可用金币购买设计权",
+      "value": "Las monedas de oro se pueden utilizar para comprar derechos de diseño."
+    },
+    {
+      "key": "t_8cbd119d9013",
+      "source": "可能爆裂，材料仍会保留",
+      "value": "Puede explotar, quedará material"
+    },
+    {
+      "key": "t_183338b5d954",
+      "source": "可调喷嘴",
+      "value": "Boquilla ajustable"
+    },
+    {
+      "key": "t_1cf1d4d0b24b",
+      "source": "右侧",
+      "value": "Lado derecho"
+    },
+    {
+      "key": "t_f4fdd40c6b4c",
+      "source": "右手",
+      "value": "Mano derecha"
+    },
+    {
+      "key": "t_f6a5d87fe2fb",
+      "source": "合拢",
+      "value": "Cerrar"
+    },
+    {
+      "key": "t_e97966d87763",
+      "source": "同一瓶体只需一个",
+      "value": "Sólo se necesita una botella para la misma botella"
+    },
+    {
+      "key": "t_71f09ae12966",
+      "source": "同一瓶体需要 ",
+      "value": "La misma botella necesita "
+    },
+    {
+      "key": "t_bd31af01f824",
+      "source": "同一造法原样复测，两次均完整飞过 10 m",
+      "value": "Se volvió a probar el mismo método de construcción y en ambas ocasiones voló completamente más de 10 m."
+    },
+    {
+      "key": "t_5ba2f6dcdcdc",
+      "source": "同方案 ",
+      "value": "Mismo plan "
+    },
+    {
+      "key": "t_4ced5d930e94",
+      "source": "同方案 1 次实测 · 原样复测可查看范围",
+      "value": "1 medición real con el mismo plan · Rango visible de la nueva prueba original"
+    },
+    {
+      "key": "t_2c59581bfce9",
+      "source": "同时改变多项；结果反映综合影响，可再只改一项试射。",
+      "value": "Cambiar varios elementos al mismo tiempo; el resultado refleja el impacto integral y solo puede cambiar una toma de prueba."
+    },
+    {
+      "key": "t_5bc24eae2458",
+      "source": "同规则下的已验证成绩。",
+      "value": "Resultados verificados bajo las mismas reglas."
+    },
+    {
+      "key": "t_492a334a1af2",
+      "source": "同预算",
+      "value": "Mismo presupuesto"
+    },
+    {
+      "key": "t_0325124f1a3e",
+      "source": "名次",
+      "value": "Clasificación"
+    },
+    {
+      "key": "t_c42ceaadac8f",
+      "source": "后掠尾翼",
+      "value": "Cola barrida"
+    },
+    {
+      "key": "t_a6e74b9da8c3",
+      "source": "向右微调",
+      "value": "Afinar a la derecha"
+    },
+    {
+      "key": "t_d4b61c0aaf95",
+      "source": "向左微调",
+      "value": "Ajuste fino hacia la izquierda"
+    },
+    {
+      "key": "t_2064ba6dcb4c",
+      "source": "吸附：关",
+      "value": "Adsorción: Desactivada"
+    },
+    {
+      "key": "t_de517b8eee4e",
+      "source": "吸附：开",
+      "value": "Adsorción: Activada"
+    },
+    {
+      "key": "t_bc5ea03810f6",
+      "source": "喷口",
+      "value": "Caño"
+    },
+    {
+      "key": "t_b25082cee559",
+      "source": "喷口档位",
+      "value": "Engranaje de boquilla"
+    },
+    {
+      "key": "t_cc8a190a4d38",
+      "source": "喷嘴",
+      "value": "Boquilla"
+    },
+    {
+      "key": "t_af2c6c56ebe7",
+      "source": "喷嘴工况 · ",
+      "value": "Condiciones de funcionamiento de la boquilla · "
+    },
+    {
+      "key": "t_14b7329abb83",
+      "source": "喷射结束，还能继续上升",
+      "value": "La inyección ha terminado y el ascenso puede continuar."
+    },
+    {
+      "key": "t_48012cab74a5",
+      "source": "喷流向下 ↓    火箭受推向上 ↑",
+      "value": "El chorro fluye hacia abajo ↓ El cohete es empujado hacia arriba ↑"
+    },
+    {
+      "key": "t_c94e406426e9",
+      "source": "回到实验",
+      "value": "Volver al experimento"
+    },
+    {
+      "key": "t_c10e724d39a2",
+      "source": "回到工坊",
+      "value": "Volver al taller"
+    },
+    {
+      "key": "t_6e64b8cc105f",
+      "source": "回工作台",
+      "value": "Regreso al banco de trabajo"
+    },
+    {
+      "key": "t_d34c5355ee2d",
+      "source": "固定面板",
+      "value": "Panel fijo"
+    },
+    {
+      "key": "t_5a2c64a79ada",
+      "source": "圆头锥",
+      "value": "Cono de punta redonda"
+    },
+    {
+      "key": "t_fae9ff492045",
+      "source": "在 ",
+      "value": "En "
+    },
+    {
+      "key": "t_e302a6b08a03",
+      "source": "在准备步骤的高级气体实验中选择",
+      "value": "Seleccionar en el experimento de gas avanzado del paso de preparación"
+    },
+    {
+      "key": "t_6e13731b9aad",
+      "source": "在原设备打开“俱乐部 → 账号 → 关联一台新设备”，输入这里的关联码。只在你自己的设备之间使用。",
+      "value": "Abra \"Club → Cuenta → Asociar un nuevo dispositivo\" en el dispositivo original e ingrese el código de asociación aquí. Úselo solo entre sus propios dispositivos."
+    },
+    {
+      "key": "t_4fcd75488100",
+      "source": "在原设备确认关联",
+      "value": "Confirmar asociación en dispositivo original"
+    },
+    {
+      "key": "t_846c66e85b40",
+      "source": "在同一瓶体装好延长座和 3 片尾翼，保持水量与气压再试。",
+      "value": "Instale el asiento de extensión y las tres aletas traseras en la misma botella, mantenga el volumen de agua y la presión del aire y vuelva a intentarlo."
+    },
+    {
+      "key": "t_df80b9f45c4a",
+      "source": "在材料盘选择瓶身，再点工作架安装。",
+      "value": "Seleccione el cuerpo de la botella en la bandeja de material y luego haga clic en Work Rack para instalar."
+    },
+    {
+      "key": "t_7610e5f46a65",
+      "source": "在这台设备使用已有账号",
+      "value": "Usar una cuenta existente en este dispositivo"
+    },
+    {
+      "key": "t_2588b5b9bacc",
+      "source": "均衡",
+      "value": "Saldo"
+    },
+    {
+      "key": "t_5b990fea82e8",
+      "source": "均衡喷嘴",
+      "value": "Boquilla equilibrada"
+    },
+    {
+      "key": "t_8c8e96df48f7",
+      "source": "增强对比",
+      "value": "Alto contraste"
+    },
+    {
+      "key": "t_9a1228e7dae1",
+      "source": "声画",
+      "value": "Sonido e imagen"
+    },
+    {
+      "key": "t_a2f266e6d75b",
+      "source": "声音与画质",
+      "value": "Calidad de imagen y sonido"
+    },
+    {
+      "key": "t_aa589cb87de6",
+      "source": "复制为新蓝图",
+      "value": "Copiar como nuevo plano"
+    },
+    {
+      "key": "t_585fc2743466",
+      "source": "复制到另一槽",
+      "value": "Copiar a otra ranura"
+    },
+    {
+      "key": "t_b4cca22b485d",
+      "source": "复制蓝图",
+      "value": "Copiar plano"
+    },
+    {
+      "key": "t_8eba2e1c1f26",
+      "source": "复制蓝图码",
+      "value": "Copiar código de plano"
+    },
+    {
+      "key": "t_afd6a78abf90",
+      "source": "多瓶、延时和分离时机。",
+      "value": "Múltiples botellas, retraso y tiempo de separación."
+    },
+    {
+      "key": "t_1be483d3ff26",
+      "source": "多瓶创意",
+      "value": "Múltiples botellas de creatividad."
+    },
+    {
+      "key": "t_f1027438fac8",
+      "source": "多瓶接力",
+      "value": "Relé multibotella"
+    },
+    {
+      "key": "t_f49bd6f3cdb9",
+      "source": "多瓶结构或自动时序",
+      "value": "Estructura multibotella o sincronización automática"
+    },
+    {
+      "key": "t_cd968366faf0",
+      "source": "大喷嘴",
+      "value": "Boquilla grande"
+    },
+    {
+      "key": "t_0a46a158f6e9",
+      "source": "大塑料尾翼",
+      "value": "Ala trasera de plástico grande"
+    },
+    {
+      "key": "t_9022c63a6c2c",
+      "source": "大塑料翼",
+      "value": "Grandes alas de plástico"
+    },
+    {
+      "key": "t_14de6bf246c6",
+      "source": "大尾翼",
+      "value": "Alerón trasero grande"
+    },
+    {
+      "key": "t_9b953901c582",
+      "source": "大纸板尾翼",
+      "value": "Ala trasera de cartón grande"
+    },
+    {
+      "key": "t_46929eb2eae4",
+      "source": "大纸板翼",
+      "value": "Grandes alas de cartón"
+    },
+    {
+      "key": "t_32c1332ebeca",
+      "source": "大配重",
+      "value": "Contrapeso grande"
+    },
+    {
+      "key": "t_1559a0a78fce",
+      "source": "失效",
+      "value": "Fallo"
+    },
+    {
+      "key": "t_3fe110344996",
+      "source": "失败不消耗材料；已拥有的零件仍能免费实验。",
+      "value": "El fracaso no consume materiales; Las piezas que ya posees aún se pueden experimentar de forma gratuita."
+    },
+    {
+      "key": "t_9bea2277470b",
+      "source": "头锥",
+      "value": "Cono"
+    },
+    {
+      "key": "t_583d60e4570b",
+      "source": "奖励已领取",
+      "value": "Se ha recibido la recompensa."
+    },
+    {
+      "key": "t_c8aaf0e80de6",
+      "source": "存在明显偏心力矩：检查左右喷口对称性，或调整配重。",
+      "value": "Hay un momento excéntrico evidente: compruebe la simetría de las boquillas izquierda y derecha, o ajuste el contrapeso."
+    },
+    {
+      "key": "t_afb63a620bdc",
+      "source": "安全",
+      "value": "Seguridad"
+    },
+    {
+      "key": "t_482af6e90ca0",
+      "source": "安全 · 结构耐受范围内",
+      "value": "Seguridad · Dentro del rango de tolerancia estructural"
+    },
+    {
+      "key": "t_ad10345b0cd3",
+      "source": "安装到其他接口",
+      "value": "Instalar en otras interfaces"
+    },
+    {
+      "key": "t_29ac7043f743",
+      "source": "安装失败，当前作品保持。",
+      "value": "La instalación falló, el trabajo actual permanece."
+    },
+    {
+      "key": "t_296525d17e0a",
+      "source": "安装提示",
+      "value": "Indicaciones de instalación"
+    },
+    {
+      "key": "t_8f08ed19d1da",
+      "source": "安装数量",
+      "value": "Cantidad de instalación"
+    },
+    {
+      "key": "t_c91101f3397d",
+      "source": "安装整流套、500 g 内飞过 40 m",
+      "value": "Instale el manguito rectificador, vuele 40 m dentro de 500 g"
+    },
+    {
+      "key": "t_8fbba1b708f2",
+      "source": "安装此件",
+      "value": "Instale esta pieza"
+    },
+    {
+      "key": "t_6e01f5ca13bf",
+      "source": "完善自己的代表作品，向 130 m 工坊纪录发起挑战。",
+      "value": "Perfecciona tu trabajo representativo y desafía el récord del taller de 130 m."
+    },
+    {
+      "key": "t_fcdb6e3b04a3",
+      "source": "完成 ",
+      "value": "Completo "
+    },
+    {
+      "key": "t_a3354aa3b58c",
+      "source": "完成一次试飞，留下第一份作品。",
+      "value": "Completa un vuelo de prueba y abandona el primer trabajo."
+    },
+    {
+      "key": "t_b34268847a76",
+      "source": "完成两次试射后可查看对比。",
+      "value": "Después de completar dos disparos de prueba, puede ver la comparación."
+    },
+    {
+      "key": "t_7e730d3cd543",
+      "source": "完成有效挑战并验证后，才会显示正式排名。",
+      "value": "La clasificación oficial no se mostrará hasta que se completen y verifiquen los desafíos válidos."
+    },
+    {
+      "key": "t_313bf2c1cfe0",
+      "source": "完成第一次发射后，实测轨迹与原因会留在这里。",
+      "value": "Después de completar el primer lanzamiento, la trayectoria medida y los motivos permanecerán aquí."
+    },
+    {
+      "key": "t_1265b913376c",
+      "source": "完整且倾角≤15°飞过 25 m",
+      "value": "Completo y con un ángulo de inclinación ≤15° voló más de 25 m"
+    },
+    {
+      "key": "t_3e55c4f946fc",
+      "source": "完整试飞",
+      "value": "Vuelo de prueba completo"
+    },
+    {
+      "key": "t_f5727e303a0c",
+      "source": "完整飞过 10 m，且没有结构失效。",
+      "value": "Vuelo completo de 10 m sin fallo estructural."
+    },
+    {
+      "key": "t_5e933611b32a",
+      "source": "实测高度 / 时间 · 实线本次，虚线上次",
+      "value": "Altura/tiempo real medido · Línea continua esta vez, línea de puntos la última vez"
+    },
+    {
+      "key": "t_d09585a132d8",
+      "source": "实际尾翼脱落：降低压力，或换更强的尾翼。",
+      "value": "El alerón trasero real se cae: reduzca la presión o reemplácelo con un alerón trasero más fuerte."
+    },
+    {
+      "key": "t_5e42855db36d",
+      "source": "实验",
+      "value": "Experimentos"
+    },
+    {
+      "key": "t_06044ae1b9e8",
+      "source": "实验\n探索",
+      "value": "Experimento\nExploración"
+    },
+    {
+      "key": "t_0fbbadeb2e55",
+      "source": "实验室小课堂 · 约 15 秒",
+      "value": "Lección de laboratorio · Aproximadamente 15 segundos"
+    },
+    {
+      "key": "t_af8224694626",
+      "source": "实验音效、操作提示与环境声。",
+      "value": "Efectos de sonido experimentales, indicaciones de operación y sonidos ambientales."
+    },
+    {
+      "key": "t_8e958c890c89",
+      "source": "容易偏斜",
+      "value": "Fácil de desviar"
+    },
+    {
+      "key": "t_047ef498a18b",
+      "source": "容积越大，液体与气体空间越多；重量也会增加。",
+      "value": "Cuanto mayor es el volumen, más espacio hay para el líquido y el gas; el peso también aumentará."
+    },
+    {
+      "key": "t_c9ce50166049",
+      "source": "容量与装水质量需要取舍；耐受和阻力由瓶形决定。",
+      "value": "Existe un equilibrio entre capacidad y masa del agua; La tolerancia y la resistencia están determinadas por la forma de la botella."
+    },
+    {
+      "key": "t_1888502ea650",
+      "source": "容量检查 ",
+      "value": "Verificación de capacidad "
+    },
+    {
+      "key": "t_071ede9bec73",
+      "source": "宽出口爆发强；窄出口喷射久。",
+      "value": "La salida ancha tiene un fuerte estallido; la salida estrecha tiene un chorro largo."
+    },
+    {
+      "key": "t_7d497daa2ffd",
+      "source": "宽喷嘴",
+      "value": "Boquilla ancha"
+    },
+    {
+      "key": "t_d6724a53a37d",
+      "source": "宽胖瓶",
+      "value": "Botella ancha y gorda"
+    },
+    {
+      "key": "t_fadd9464ec88",
+      "source": "密度系数 ",
+      "value": "Coeficiente de densidad "
+    },
+    {
+      "key": "t_bc4b2dbbb77b",
+      "source": "对比",
+      "value": "Comparación"
+    },
+    {
+      "key": "t_5b6d30f619c6",
+      "source": "对称数量",
+      "value": "Cantidad simétrica"
+    },
+    {
+      "key": "t_a857c4c3606d",
+      "source": "对称片数",
+      "value": "Número de cortes simétricos"
+    },
+    {
+      "key": "t_c033798591b1",
+      "source": "导入 / 分享",
+      "value": "Importar/Compartir"
+    },
+    {
+      "key": "t_03a579f1bd8d",
+      "source": "导入为独立蓝图",
+      "value": "Importar como plano independiente"
+    },
+    {
+      "key": "t_44d6c848ae24",
+      "source": "导入成功，当前作品保留",
+      "value": "Importación exitosa, trabajo actual retenido"
+    },
+    {
+      "key": "t_6b10a2cd236e",
+      "source": "导出失败，回放仍保留。可重试或先保存分享卡。",
+      "value": "Falló la exportación, la reproducción continúa. Puedes intentarlo de nuevo o guardar la tarjeta compartida primero."
+    },
+    {
+      "key": "t_e2b2d672a8f2",
+      "source": "导出视频",
+      "value": "Exportar vídeo"
+    },
+    {
+      "key": "t_9ad82ffeb0cc",
+      "source": "将允许“",
+      "value": "Permitirá \""
+    },
+    {
+      "key": "t_c553f86cafc0",
+      "source": "将同一瓶体的尾翼后移 4 cm，增大稳定力臂；支架会增加质量和阻力。",
+      "value": "Mueva el ala trasera de la misma botella hacia atrás 4 cm para aumentar el brazo estabilizador; el soporte aumentará la masa y la resistencia."
+    },
+    {
+      "key": "t_569b29632c13",
+      "source": "将常用操作放在顺手的一侧。",
+      "value": "Coloque las operaciones de uso frecuente en el lado que le resulte más conveniente."
+    },
+    {
+      "key": "t_a858e9d6ef9f",
+      "source": "小喷口持续更久，大喷口起飞爆发更强。可调喷嘴在发射前切换工况。",
+      "value": "Los respiraderos pequeños duran más, los respiraderos más grandes despegan y explotan con más potencia. La boquilla ajustable cambia las condiciones de trabajo antes del lanzamiento."
+    },
+    {
+      "key": "t_5b77e32780c5",
+      "source": "小塑料尾翼",
+      "value": "Ala trasera pequeña de plástico"
+    },
+    {
+      "key": "t_7527d9ddbf89",
+      "source": "小塑料翼",
+      "value": "Pequeñas alas de plástico"
+    },
+    {
+      "key": "t_beecaa5e42a5",
+      "source": "小小的创意",
+      "value": "Un poco de creatividad"
+    },
+    {
+      "key": "t_c4808882e2d5",
+      "source": "小小突破",
+      "value": "Pequeño avance"
+    },
+    {
+      "key": "t_4b9c81b9e5d2",
+      "source": "小尾翼",
+      "value": "Ala de cola pequeña"
+    },
+    {
+      "key": "t_05041aabef79",
+      "source": "小纸板尾翼",
+      "value": "Ala trasera pequeña de cartón"
+    },
+    {
+      "key": "t_56cc7594e617",
+      "source": "小纸板翼",
+      "value": "Pequeñas alas de cartón"
+    },
+    {
+      "key": "t_37e199a15656",
+      "source": "小配重",
+      "value": "Contrapeso pequeño"
+    },
+    {
+      "key": "t_7b0407a1e857",
+      "source": "尖头锥",
+      "value": "Cono puntiagudo"
+    },
+    {
+      "key": "t_30440fb031e0",
+      "source": "尚无完整复测",
+      "value": "Aún no se ha realizado una nueva prueba completa"
+    },
+    {
+      "key": "t_b352781aa0ac",
+      "source": "尚无样品",
+      "value": "Aún no hay muestra"
+    },
+    {
+      "key": "t_60f6fb982bba",
+      "source": "尚未参与排名",
+      "value": "Aún no he participado en el ranking"
+    },
+    {
+      "key": "t_8a558786cc8f",
+      "source": "尚未解锁",
+      "value": "Aún no desbloqueado"
+    },
+    {
+      "key": "t_30d0863ae9d1",
+      "source": "尚未解锁或金币不足，原部件已保留",
+      "value": "No se ha desbloqueado o no hay suficientes monedas de oro y se han conservado las piezas originales."
+    },
+    {
+      "key": "t_e68a91ecb4c7",
+      "source": "尝试独立喷口、延时启动和分离，让结构参与设计。",
+      "value": "Pruebe con boquillas independientes, inicio y separación retardados y deje que la estructura participe en el diseño."
+    },
+    {
+      "key": "t_dc15e7d1255d",
+      "source": "尾翼",
+      "value": "Aletas"
+    },
+    {
+      "key": "t_e11c424891df",
+      "source": "尾翼、重心和原样复测。",
+      "value": "Cola, centro de gravedad y volver a probar como están."
+    },
+    {
+      "key": "t_51faee91623e",
+      "source": "尾翼位置太近或已达 ",
+      "value": "La posición de la cola está demasiado cerca o ha alcanzado "
+    },
+    {
+      "key": "t_71c89f6b489b",
+      "source": "尾翼后移实验",
+      "value": "Experimento de movimiento de la cola hacia atrás"
+    },
+    {
+      "key": "t_0f455f5387e7",
+      "source": "尾翼实际脱落 · 火箭质量、重心与稳定性已改变",
+      "value": "La cola realmente se cae. La masa, el centro de gravedad y la estabilidad del cohete han cambiado."
+    },
+    {
+      "key": "t_e8f4bf1a4fb0",
+      "source": "尾翼延长座",
+      "value": "Base de extensión de cola"
+    },
+    {
+      "key": "t_9f76b2f282cb",
+      "source": "尾翼延长座搭配同瓶 3 片尾翼，飞过 25 m",
+      "value": "La base de extensión de cola está equipada con 3 aletas de cola de la misma botella, volando a más de 25 m"
+    },
+    {
+      "key": "t_a74a6e90836c",
+      "source": "尾翼沿瓶身自由摆放。靠近尾部、均匀分布更稳定。",
+      "value": "La aleta caudal se coloca libremente a lo largo del cuerpo de la botella. Cerca de la cola y distribuidos uniformemente son más estables."
+    },
+    {
+      "key": "t_9672a64c387d",
+      "source": "尾翼脱落",
+      "value": "El alerón de cola se cae"
+    },
+    {
+      "key": "t_7d5bccf535a3",
+      "source": "尾翼脱落：降低压力，或换强韧尾翼。",
+      "value": "La aleta caudal se cae: reduzca la presión o reemplácela con una aleta caudal más fuerte."
+    },
+    {
+      "key": "t_41d81350e624",
+      "source": "尾翼面积",
+      "value": "Área de la cola"
+    },
+    {
+      "key": "t_cac890eacecc",
+      "source": "工作架 · 安装主瓶",
+      "value": "Rejilla de trabajo·Instalar la botella principal"
+    },
+    {
+      "key": "t_5ca6730d4415",
+      "source": "工具",
+      "value": "Herramientas"
+    },
+    {
+      "key": "t_b9f543ca3248",
+      "source": "工坊纪录",
+      "value": "Registros de taller"
+    },
+    {
+      "key": "t_6a24b14f33c7",
+      "source": "左侧",
+      "value": "Lado izquierdo"
+    },
+    {
+      "key": "t_dd393f376304",
+      "source": "左手",
+      "value": "Mano izquierda"
+    },
+    {
+      "key": "t_b3272e212ddf",
+      "source": "已上架或正在飞行 · 放气后可修改构筑",
+      "value": "Ya en el estante o en vuelo·La estructura se puede modificar después de desinflar"
+    },
+    {
+      "key": "t_c2e69b675c2e",
+      "source": "已保存 ",
+      "value": "Guardado "
+    },
+    {
+      "key": "t_c51d22bb547f",
+      "source": "已保存 · 位置、液体与气压一同保留",
+      "value": "Guardado · La posición, el líquido y la presión del aire se mantienen juntos"
+    },
+    {
+      "key": "t_9b2a59e83c35",
+      "source": "已保存 · 可撤销",
+      "value": "Guardado · Puede revocarse"
+    },
+    {
+      "key": "t_3df4294a9bed",
+      "source": "已切换",
+      "value": "Conmutado"
+    },
+    {
+      "key": "t_04eff415b881",
+      "source": "已删除蓝图",
+      "value": "Plano eliminado"
+    },
+    {
+      "key": "t_611fccdb9bc7",
+      "source": "已取回达成作品 · ",
+      "value": "Se ha recuperado el trabajo completado · "
+    },
+    {
+      "key": "t_228003973854",
+      "source": "已取消导出，回放仍保留。",
+      "value": "La exportación se canceló y la reproducción aún se conserva."
+    },
+    {
+      "key": "t_9ea62ce08e99",
+      "source": "已取消数值输入",
+      "value": "Entrada numérica cancelada"
+    },
+    {
+      "key": "t_f7707ae79a94",
+      "source": "已另存为 ",
+      "value": "Guardado como "
+    },
+    {
+      "key": "t_4ed33310ab7a",
+      "source": "已回到工作台",
+      "value": "Regreso al banco de trabajo"
+    },
+    {
+      "key": "t_50f38a5af5cd",
+      "source": "已固定 · 可抓取重新摆放",
+      "value": "Corregido · Se puede tomar y reorganizar"
+    },
+    {
+      "key": "t_d135f5176fd8",
+      "source": "已在左侧选中材料 · 确认安装或解锁",
+      "value": "Se ha seleccionado el material de la izquierda · Confirmar instalación o desbloqueo"
+    },
+    {
+      "key": "t_cce28dd1fcdf",
+      "source": "已复制到剪贴板",
+      "value": "Copiado al portapapeles"
+    },
+    {
+      "key": "t_a8ed2aef94cd",
+      "source": "已复制到另一蓝图槽，原方案仍保留",
+      "value": "Copiado en otra ranura de plano, el plano original permanece"
+    },
+    {
+      "key": "t_a8b6c39dcabf",
+      "source": "已安装",
+      "value": "Instalado"
+    },
+    {
+      "key": "t_5ac920768c16",
+      "source": "已安装 ",
+      "value": "Instalado "
+    },
+    {
+      "key": "t_630532d32638",
+      "source": "已安装 ×",
+      "value": "Instalado ×"
+    },
+    {
+      "key": "t_f838d1ef1773",
+      "source": "已完成 · ",
+      "value": "Completado · "
+    },
+    {
+      "key": "t_7f6ff10e1507",
+      "source": "已恢复删除的蓝图",
+      "value": "Planos eliminados restaurados"
+    },
+    {
+      "key": "t_84c3b7e5f143",
+      "source": "已恢复蓝图 · 载入也可以撤销",
+      "value": "El plano ha sido restaurado · La carga también se puede cancelar"
+    },
+    {
+      "key": "t_e151d51cf710",
+      "source": "已恢复记录中的造法，不重新发放奖励",
+      "value": "La creación del método en el registro se ha restaurado y las recompensas no se volverán a emitir."
+    },
+    {
+      "key": "t_fb515756b9cd",
+      "source": "已拆下子结构 · 所有材料可再次使用",
+      "value": "Subestructura eliminada · Todos los materiales se pueden reutilizar"
+    },
+    {
+      "key": "t_1e0d7460a2dc",
+      "source": "已拥有 · 永久免费取用",
+      "value": "Ya en propiedad · Acceso gratuito para siempre"
+    },
+    {
+      "key": "t_802aa63e5424",
+      "source": "已拥有的材料可重复使用。\n失败也不会消耗材料。",
+      "value": "Los materiales existentes se pueden reutilizar.\nNo se consumirán materiales si fallas."
+    },
+    {
+      "key": "t_66e9b699d80a",
+      "source": "已按蓝图重新备好 · 改一个变量再试试",
+      "value": "Preparado nuevamente según el plano · Cambie una variable y vuelva a intentarlo"
+    },
+    {
+      "key": "t_d10d93b28132",
+      "source": "已掌握试飞技巧",
+      "value": "Habilidades de vuelo de prueba dominadas"
+    },
+    {
+      "key": "t_7bdb9ff92667",
+      "source": "已掌握试飞技巧！改一个变量，比较下一次高度。",
+      "value": "¡Domina las habilidades de vuelo de prueba! Cambie una variable y compare la siguiente altura."
+    },
+    {
+      "key": "t_fef96e34f77b",
+      "source": "已撤销",
+      "value": "Cancelado"
+    },
+    {
+      "key": "t_b09431fb8b16",
+      "source": "已撤销上一次调整",
+      "value": "El último ajuste ha sido cancelado."
+    },
+    {
+      "key": "t_af2f38eeafdd",
+      "source": "已撤销上一步 · 可重做",
+      "value": "El paso anterior se ha deshecho · se puede rehacer"
+    },
+    {
+      "key": "t_bdefcb52fdf0",
+      "source": "已放入工作台左侧取料盘。",
+      "value": "Se ha colocado la bandeja de recogida en el lado izquierdo de la mesa de trabajo."
+    },
+    {
+      "key": "t_434203a723b4",
+      "source": "已更新",
+      "value": "Actualizado"
+    },
+    {
+      "key": "t_0c0c5d2d25f8",
+      "source": "已永久拥有",
+      "value": "Ya es propiedad permanente"
+    },
+    {
+      "key": "t_944d956f5f05",
+      "source": "已永久解锁 ",
+      "value": "Desbloqueado permanentemente "
+    },
+    {
+      "key": "t_02de41468dd9",
+      "source": "已生成 ",
+      "value": "Generado "
+    },
+    {
+      "key": "t_bf56da73c525",
+      "source": "已落入湖中，火箭经水的阻力与浮力停稳。",
+      "value": "Al caer al lago, el cohete se detuvo debido a la resistencia y flotabilidad del agua."
+    },
+    {
+      "key": "t_9f659d295d1a",
+      "source": "已落地",
+      "value": "Aterrizó"
+    },
+    {
+      "key": "t_38a81971d63d",
+      "source": "已落地\n<size=70%>准备查看试射记录</size>",
+      "value": "Aterrizado\n<size=70%>Listo para ver los registros de disparo de prueba</size>"
+    },
+    {
+      "key": "t_ba6033b9f984",
+      "source": "已落地 · 查看试射记录",
+      "value": "Aterrizado·Ver registro de disparo de prueba"
+    },
+    {
+      "key": "t_0202f2f5e850",
+      "source": "已落水",
+      "value": "Cayendo al agua"
+    },
+    {
+      "key": "t_9ea8beecdbd6",
+      "source": "已装位置 · 点击编辑或拆下",
+      "value": "Ubicación instalada · Haga clic para editar o eliminar"
+    },
+    {
+      "key": "t_e4cf2de9b47f",
+      "source": "已解锁",
+      "value": "Desbloqueado"
+    },
+    {
+      "key": "t_f0312704b9a7",
+      "source": "已读取 · 可撤销这次读取",
+      "value": "Lectura·Esta lectura se puede deshacer"
+    },
+    {
+      "key": "t_9a95d32c4dab",
+      "source": "已超出高度上限",
+      "value": "Se ha superado el límite superior de altura"
+    },
+    {
+      "key": "t_9ee5c17b7c22",
+      "source": "已跨过目标高度 · 等待落地判定",
+      "value": "La altura del objetivo ha sido cruzada · Esperando determinación de aterrizaje"
+    },
+    {
+      "key": "t_6ffb2bd8ce8b",
+      "source": "已达到供气上限",
+      "value": "Se ha alcanzado el límite superior de suministro de aire."
+    },
+    {
+      "key": "t_e92650ef19d2",
+      "source": "已达到该类部件的装配上限",
+      "value": "Se ha alcanzado el límite superior de ensamblaje de este tipo de componente."
+    },
+    {
+      "key": "t_af5d75e7c0a1",
+      "source": "已达成 · ",
+      "value": "Logrado · "
+    },
+    {
+      "key": "t_5abfb24a9e3a",
+      "source": "已返回自由工坊，原设计已恢复",
+      "value": "Regresado al taller gratuito y el diseño original ha sido restaurado."
+    },
+    {
+      "key": "t_7170137fae26",
+      "source": "已进入标准挑战 · 水 / 空气或氮气 · 60 预算 · 48 气压",
+      "value": "Desafío estándar ingresado · Agua/Aire o Nitrógeno · 60 Presupuesto · 48 Presión de aire"
+    },
+    {
+      "key": "t_1f672b9b18d1",
+      "source": "已连接 ",
+      "value": "Conectado "
+    },
+    {
+      "key": "t_12998e4eab31",
+      "source": "已重做",
+      "value": "Rehecho"
+    },
+    {
+      "key": "t_2fb689647244",
+      "source": "已重做上一步",
+      "value": "El paso anterior ha sido rehecho."
+    },
+    {
+      "key": "t_739a7c008cf7",
+      "source": "带到工作台安装",
+      "value": "Llévelo al banco de trabajo para su instalación."
+    },
+    {
+      "key": "t_63f4f0e3efbf",
+      "source": "带到工作台装配",
+      "value": "Llevar al banco de trabajo para su montaje."
+    },
+    {
+      "key": "t_5439081bcf78",
+      "source": "带载试射",
+      "value": "Prueba de disparo con carga"
+    },
+    {
+      "key": "t_a57cfcb8428d",
+      "source": "帮助",
+      "value": "Ayuda"
+    },
+    {
+      "key": "t_256f94db64b5",
+      "source": "帮助与设置",
+      "value": "Ayuda y ajustes"
+    },
+    {
+      "key": "t_d3d8c67851a1",
+      "source": "帮助里的示意操作不会改变火箭。",
+      "value": "La operación de gestos en la ayuda no cambiará el cohete."
+    },
+    {
+      "key": "t_fda389ed184f",
+      "source": "平滑该瓶体外形，降低瓶身阻力；增加 4 g 与材料成本，轻小构筑未必获益。",
+      "value": "Suaviza la forma de la botella y reduce la resistencia de la botella; Agregar 4 gy el costo del material no necesariamente se beneficia de una estructura liviana y pequeña."
+    },
+    {
+      "key": "t_2046a8dfecf7",
+      "source": "并联安装架",
+      "value": "Soporte de montaje paralelo"
+    },
+    {
+      "key": "t_e3f887cd7723",
+      "source": "幻想动力舱",
+      "value": "Cabina eléctrica de fantasía"
+    },
+    {
+      "key": "t_2de1ca43b539",
+      "source": "幻想燃料",
+      "value": "Combustible De Fantasía"
+    },
+    {
+      "key": "t_f0b7d6dac60e",
+      "source": "应用时序",
+      "value": "Momento de aplicación"
+    },
+    {
+      "key": "t_f853d1778431",
+      "source": "延时接力",
+      "value": "Relé retardado"
+    },
+    {
+      "key": "t_780a82e2be80",
+      "source": "延时阀让副瓶在 0.7 s 后启动，不分离飞过 10 m",
+      "value": "La válvula de retardo permite que la botella secundaria arranque después de 0,7 s y vuele más de 10 m sin separación."
+    },
+    {
+      "key": "t_d10a1eff9182",
+      "source": "开启声音",
+      "value": "Activar sonido"
+    },
+    {
+      "key": "t_390f93ab6e68",
+      "source": "开始  ",
+      "value": "Inicio  "
+    },
+    {
+      "key": "t_b75bc1cff373",
+      "source": "开始排出",
+      "value": "Iniciar descarga"
+    },
+    {
+      "key": "t_31b9c07d8853",
+      "source": "引线",
+      "value": "Cable conductor"
+    },
+    {
+      "key": "t_6ea3a06727eb",
+      "source": "弹簧起飞架",
+      "value": "Soporte de despegue con resorte"
+    },
+    {
+      "key": "t_dcd3671addab",
+      "source": "强度 ",
+      "value": "Fuerza "
+    },
+    {
+      "key": "t_b841058cf971",
+      "source": "当前 ",
+      "value": "Actual "
+    },
+    {
+      "key": "t_a20605cfa8ef",
+      "source": "当前 · ",
+      "value": "Actual · "
+    },
+    {
+      "key": "t_f0ae6d2aaf53",
+      "source": "当前不能保存，请稍后再试",
+      "value": "No se puede guardar actualmente. Vuelva a intentarlo más tarde."
+    },
+    {
+      "key": "t_36e26a559822",
+      "source": "当前作品仍在自动保存。可以先整理旧蓝图，空出一个位置；删除可以恢复。",
+      "value": "El trabajo actual todavía se guarda automáticamente. Primero puede ordenar los planos antiguos y dejar un espacio disponible; eliminarlos puede restaurarlos."
+    },
+    {
+      "key": "t_5ddff4afab27",
+      "source": "当前使用",
+      "value": "Uso actual"
+    },
+    {
+      "key": "t_0e2076f2c15a",
+      "source": "当前压力超过结构极限，可能爆裂。失败不会消耗已拥有的材料。",
+      "value": "La presión actual excede el límite estructural y puede explotar. El fracaso no consume los materiales que ya se poseen."
+    },
+    {
+      "key": "t_d446fac253fe",
+      "source": "当前快速槽：",
+      "value": "Ranura rápida actual:"
+    },
+    {
+      "key": "t_d49630038988",
+      "source": "当前快速槽：{0}",
+      "value": "Ranura rápida actual: {0}"
+    },
+    {
+      "key": "t_7d41200e59bf",
+      "source": "当前气压",
+      "value": "Presión de aire actual"
+    },
+    {
+      "key": "t_4ba67f6e3956",
+      "source": "当前没有兼容的空位置",
+      "value": "Actualmente no hay ninguna ubicación vacía compatible"
+    },
+    {
+      "key": "t_a05bb181ad72",
+      "source": "当前没有兼容的空接口",
+      "value": "Actualmente no existe ninguna interfaz vacía compatible"
+    },
+    {
+      "key": "t_99ccc68662ea",
+      "source": "当前火箭",
+      "value": "Cohete actual"
+    },
+    {
+      "key": "t_b2730d2c231f",
+      "source": "当前离线 · 以下为上次查看的排名",
+      "value": "Actualmente fuera de línea · La siguiente es la clasificación vista por última vez"
+    },
+    {
+      "key": "t_dc71d6499118",
+      "source": "当前还不能载入，待火箭回到工坊后再试。",
+      "value": "Aún no se puede cargar, inténtelo nuevamente después de que el cohete regrese al taller."
+    },
+    {
+      "key": "t_e22974c82e59",
+      "source": "当前高度",
+      "value": "Altitud actual"
+    },
+    {
+      "key": "t_fbc37aad8036",
+      "source": "当前高度  ",
+      "value": "Altitud actual  "
+    },
+    {
+      "key": "t_a8b81e18f10d",
+      "source": "待装原件",
+      "value": "Piezas originales a instalar"
+    },
+    {
+      "key": "t_4d4e36007a6b",
+      "source": "待解锁 ",
+      "value": "Para desbloquear "
+    },
+    {
+      "key": "t_571d256cabcf",
+      "source": "待达成",
+      "value": "Por lograr"
+    },
+    {
+      "key": "t_1909380a9643",
+      "source": "快拆结构",
+      "value": "Estructura de liberación rápida"
+    },
+    {
+      "key": "t_24baf2907c66",
+      "source": "快速对照实验",
+      "value": "Experimento de control rápido"
+    },
+    {
+      "key": "t_29d6a931d97d",
+      "source": "恢复上次删除",
+      "value": "Restaurar la última eliminación"
+    },
+    {
+      "key": "t_5e34b335c981",
+      "source": "惯性向上 ↑    重力向下 ↓",
+      "value": "Inercia hacia arriba ↑ gravedad hacia abajo ↓"
+    },
+    {
+      "key": "t_1ad2462c3d7c",
+      "source": "成本 ",
+      "value": "Costo "
+    },
+    {
+      "key": "t_b56c2eab06a4",
+      "source": "成本、质量和减阻取舍。",
+      "value": "Compensaciones de costo, masa y reducción de resistencia."
+    },
+    {
+      "key": "t_e7dff7db3945",
+      "source": "成本超出 ",
+      "value": "El costo excede "
+    },
+    {
+      "key": "t_13d305624f1a",
+      "source": "成果墙",
+      "value": "Muro de logros"
+    },
+    {
+      "key": "t_8f6a3c1281f0",
+      "source": "成绩验证中",
+      "value": "Verificación de puntuación en curso"
+    },
+    {
+      "key": "t_b83a41b4646b",
+      "source": "成绩验证中 · 确认后显示排名",
+      "value": "Verificación de puntuación en curso · Mostrar clasificación después de la confirmación"
+    },
+    {
+      "key": "t_3c76e1a3655c",
+      "source": "成长与实验",
+      "value": "Crecimiento y Experimentación"
+    },
+    {
+      "key": "t_9b68b769fd12",
+      "source": "成长解锁",
+      "value": "Crecimiento desbloqueado"
+    },
+    {
+      "key": "t_b70bb4acc048",
+      "source": "我",
+      "value": "Yo"
+    },
+    {
+      "key": "t_757555b9e1a0",
+      "source": "我的代表作品",
+      "value": "Mi representante trabaja"
+    },
+    {
+      "key": "t_9ae1f735f158",
+      "source": "我的怪火箭",
+      "value": "Mi extraño cohete"
+    },
+    {
+      "key": "t_004b5e9e56e5",
+      "source": "我的本周最佳",
+      "value": "Lo mejor de la semana"
+    },
+    {
+      "key": "t_77209467c816",
+      "source": "我的蓝图",
+      "value": "Mi plano"
+    },
+    {
+      "key": "t_9256a4ada915",
+      "source": "我的设计",
+      "value": "Mi diseño"
+    },
+    {
+      "key": "t_1769e68c82ee",
+      "source": "我的长期最佳",
+      "value": "Mi mejor resultado a largo plazo"
+    },
+    {
+      "key": "t_5109275d1beb",
+      "source": "我的附近",
+      "value": "Mi barrio"
+    },
+    {
+      "key": "t_82ef18ba6372",
+      "source": "或摆放",
+      "value": "O lugar"
+    },
+    {
+      "key": "t_b07784226fb0",
+      "source": "所有决定已经锁定",
+      "value": "Todas las decisiones han sido bloqueadas"
+    },
+    {
+      "key": "t_d01d1c0dae02",
+      "source": "手动上架打气",
+      "value": "Colocar manualmente en el estante e inflar"
+    },
+    {
+      "key": "t_1e39e7a7715d",
+      "source": "手动气压需调至 ",
+      "value": "Es necesario ajustar la presión de aire manual para "
+    },
+    {
+      "key": "t_b295cec85d13",
+      "source": "手动调校：打气增加压力，按发射开始倒计时。",
+      "value": "Ajuste manual: Bombee el aire para aumentar la presión y presione Lanzar para iniciar la cuenta regresiva."
+    },
+    {
+      "key": "t_74d872d7b31d",
+      "source": "手机画质：",
+      "value": "Calidad de imagen del teléfono móvil:"
+    },
+    {
+      "key": "t_4d91d591d3f8",
+      "source": "手机设备",
+      "value": "Equipos de telefonía móvil"
+    },
+    {
+      "key": "t_fd688f45fefc",
+      "source": "扎带套组",
+      "value": "Juego de bridas para cables"
+    },
+    {
+      "key": "t_c4378b496018",
+      "source": "打开 NASA 实验活动 ↗",
+      "value": "Abrir actividades experimentales de la NASA ↗"
+    },
+    {
+      "key": "t_5ce61e97627d",
+      "source": "打开 NASA 水火箭原理 ↗",
+      "value": "Principio abierto del cohete de agua de la NASA ↗"
+    },
+    {
+      "key": "t_e14b974fd616",
+      "source": "打气 +",
+      "value": "Anímate +"
+    },
+    {
+      "key": "t_959f0ae0beca",
+      "source": "打气 +8",
+      "value": "Anímate +8"
+    },
+    {
+      "key": "t_c604f77eec5f",
+      "source": "打气一次",
+      "value": "Anímate una vez"
+    },
+    {
+      "key": "t_f9d4d93cd727",
+      "source": "打气使瓶内空气压缩。水不靠燃烧提供能量；释放时，空气膨胀，把水从喷嘴推出。",
+      "value": "Inflar para comprimir el aire en la botella. El agua no depende de la combustión para proporcionar energía; cuando se suelta, el aire se expande y empuja el agua fuera de la boquilla."
+    },
+    {
+      "key": "t_e29e3e1ffbad",
+      "source": "找回散落零件",
+      "value": "Recuperar piezas dispersas"
+    },
+    {
+      "key": "t_32b16b6eb0cb",
+      "source": "把你的造法带走。",
+      "value": "Llévate tu creación."
+    },
+    {
+      "key": "t_a7d2d0e1ca0b",
+      "source": "把取舍摆在一起。",
+      "value": "Junte las compensaciones."
+    },
+    {
+      "key": "t_34d905bcae65",
+      "source": "抬头看发射架；按取消可返回拼装。",
+      "value": "Mire hacia el lanzador; presione Cancelar para regresar al ensamblaje."
+    },
+    {
+      "key": "t_675d2b7b9ed0",
+      "source": "拆下",
+      "value": "Quitar"
+    },
+    {
+      "key": "t_baba94503361",
+      "source": "拆下分支",
+      "value": "Quitar la rama"
+    },
+    {
+      "key": "t_aa72fafbb1c1",
+      "source": "拆下这条分支？",
+      "value": "¿Eliminar esta rama?"
+    },
+    {
+      "key": "t_9441c6259df6",
+      "source": "拖动下方胶片可预览。起止点只改变导出范围。",
+      "value": "Arrastre la película a continuación para obtener una vista previa. Los puntos de inicio y fin solo cambian el rango de exportación."
+    },
+    {
+      "key": "t_d694c13f1d19",
+      "source": "拖动圆球自由旋转 · 松手保存",
+      "value": "Arrastra la bola para girar libremente · Suéltala para guardar"
+    },
+    {
+      "key": "t_d5713f1ce8fc",
+      "source": "拖动散件，完成后放在工作台\n",
+      "value": "Arrastre las piezas y colóquelas en el banco de trabajo una vez finalizadas\n"
+    },
+    {
+      "key": "t_044feb7c2b2e",
+      "source": "拖动空白旋转，滚轮缩放。",
+      "value": "Arrastre el espacio en blanco para rotar y la rueda para hacer zoom."
+    },
+    {
+      "key": "t_3f475724f309",
+      "source": "拖动部件调整位置 · 松手保存",
+      "value": "Arrastre la pieza para ajustar su posición · Suelte para guardar"
+    },
+    {
+      "key": "t_b32eb42089a3",
+      "source": "拿取一件",
+      "value": "Toma una pieza"
+    },
+    {
+      "key": "t_acb0970edc4a",
+      "source": "拿起",
+      "value": "Recoger"
+    },
+    {
+      "key": "t_69ed3d72fe8c",
+      "source": "按当前设置比较：储气 ",
+      "value": "Comparar según la configuración actual: almacenamiento de gas "
+    },
+    {
+      "key": "t_e53e6d38467b",
+      "source": "按设备状态选择流畅体验或节省电量。",
+      "value": "Seleccione una experiencia fluida o ahorre energía según el estado del dispositivo."
+    },
+    {
+      "key": "t_6819e55183b9",
+      "source": "按预设完成了 ",
+      "value": "Completado por defecto "
+    },
+    {
+      "key": "t_9a63ab9fa337",
+      "source": "挑战中",
+      "value": "Desafiante"
+    },
+    {
+      "key": "t_d0745c9a768e",
+      "source": "挑战将在开放后公布材料与规则。",
+      "value": "Los materiales y las reglas se anunciarán después de que se abra el desafío."
+    },
+    {
+      "key": "t_96207e375e06",
+      "source": "挑战成绩尚未送达，联网后点“重试提交”",
+      "value": "Aún no se han recibido los resultados del desafío. Después de conectarse a Internet, haga clic en \"Reintentar envío\""
+    },
+    {
+      "key": "t_6d3b8942cc9d",
+      "source": "挑战暂未开放",
+      "value": "El desafío aún no está abierto"
+    },
+    {
+      "key": "t_9acb40f496f5",
+      "source": "挑战物理版本已更新，请刷新排行榜",
+      "value": "La versión física del desafío ha sido actualizada, actualice las clasificaciones"
+    },
+    {
+      "key": "t_cee3fbcca3b2",
+      "source": "挑战蓝图无法读取，请刷新排行榜",
+      "value": "El plano del desafío no se puede leer; actualice la lista de clasificación"
+    },
+    {
+      "key": "t_91af2a40c692",
+      "source": "挑战设计未锁定，请检查预算、材料和网络后重试",
+      "value": "El diseño del desafío no está bloqueado, verifique el presupuesto, los materiales y la red y vuelva a intentarlo"
+    },
+    {
+      "key": "t_85a0f7023e8e",
+      "source": "排行榜回复为空",
+      "value": "La respuesta de clasificación está vacía"
+    },
+    {
+      "key": "t_3280b92cb4f5",
+      "source": "排行榜尚未连接到指定云项目",
+      "value": "La tabla de clasificación no se ha conectado al proyecto de nube especificado"
+    },
+    {
+      "key": "t_fe508f26ed78",
+      "source": "排行榜账号",
+      "value": "Cuenta de clasificación"
+    },
+    {
+      "key": "t_959d261e5b11",
+      "source": "排行榜账号与设备关联",
+      "value": "Clasificación de cuenta y asociación de dispositivo"
+    },
+    {
+      "key": "t_a5557b475a53",
+      "source": "排行榜账号已关联",
+      "value": "Se ha asociado una cuenta de ranking"
+    },
+    {
+      "key": "t_6291e32d5cd1",
+      "source": "排行榜账号已切换，请重新打开",
+      "value": "La cuenta de clasificación ha sido cambiada, vuelva a abrirla."
+    },
+    {
+      "key": "t_0d4d65aedece",
+      "source": "接下来可以获得",
+      "value": "A continuación puedes obtener"
+    },
+    {
+      "key": "t_1da1ad15ca23",
+      "source": "接力",
+      "value": "Relé"
+    },
+    {
+      "key": "t_a8e66bd82e35",
+      "source": "接力工程师",
+      "value": "Ingeniero de retransmisiones"
+    },
+    {
+      "key": "t_41a868a4d2af",
+      "source": "接口不兼容或缺少父节点：",
+      "value": "La interfaz es incompatible o falta el nodo principal:"
+    },
+    {
+      "key": "t_733f9e51ca23",
+      "source": "接口完整",
+      "value": "La interfaz está completa."
+    },
+    {
+      "key": "t_1e8dc2f234e4",
+      "source": "接口已有零件，先拆下再替换",
+      "value": "La interfaz ya tiene piezas, quítelas primero y luego reemplácelas."
+    },
+    {
+      "key": "t_96fc50188aa5",
+      "source": "接口已被占用：",
+      "value": "La interfaz está ocupada:"
+    },
+    {
+      "key": "t_9862664c86ff",
+      "source": "接缝胶带",
+      "value": "Cinta de costura"
+    },
+    {
+      "key": "t_84f63c8d8d65",
+      "source": "接触湖水",
+      "value": "Contacto con agua de lago"
+    },
+    {
+      "key": "t_71fed2d9c5bc",
+      "source": "接近空气",
+      "value": "Cerca del aire"
+    },
+    {
+      "key": "t_29c6fad4b43a",
+      "source": "推力不足：少装液体，或换宽喷嘴。",
+      "value": "Empuje insuficiente: Llenar menos líquido, o cambiar la boquilla por una más ancha."
+    },
+    {
+      "key": "t_e0ff6ac57af5",
+      "source": "推进",
+      "value": "Avance"
+    },
+    {
+      "key": "t_0ba14a485da6",
+      "source": "推进 ",
+      "value": "Avance "
+    },
+    {
+      "key": "t_66553aa8846c",
+      "source": "推进液",
+      "value": "Fluido de propulsión"
+    },
+    {
+      "key": "t_97014ef70c0e",
+      "source": "推进结束",
+      "value": "Fin del avance"
+    },
+    {
+      "key": "t_74cb026755c5",
+      "source": "推进结束\n<size=70%>惯性上升</size>",
+      "value": "Fin del avance\n<size=70%>Inercia creciente</size>"
+    },
+    {
+      "key": "t_946220e6f02a",
+      "source": "推进结束 · 惯性上升",
+      "value": "Fin de la propulsión·Ascenso inercial"
+    },
+    {
+      "key": "t_277c52c08fe6",
+      "source": "提前结束",
+      "value": "Terminar temprano"
+    },
+    {
+      "key": "t_4ea90d9f67be",
+      "source": "提升瓶体与连接耐受，同时增加质量与成本。",
+      "value": "Mejore la tolerancia de la botella y la conexión al mismo tiempo que aumenta la masa y el costo."
+    },
+    {
+      "key": "t_44ce7ae909bb",
+      "source": "搜索",
+      "value": "Buscar"
+    },
+    {
+      "key": "t_926a50b98ece",
+      "source": "撤销",
+      "value": "Deshacer"
+    },
+    {
+      "key": "t_c3396195e91c",
+      "source": "播放",
+      "value": "Jugar"
+    },
+    {
+      "key": "t_afb3cd58e5ab",
+      "source": "操作侧",
+      "value": "Lado de operación"
+    },
+    {
+      "key": "t_ea5689332762",
+      "source": "操作指南",
+      "value": "Guía de operación"
+    },
+    {
+      "key": "t_fc4a846e9468",
+      "source": "操作指南  ›",
+      "value": "Guía de operación ›"
+    },
+    {
+      "key": "t_9ab11ac92328",
+      "source": "收益明细",
+      "value": "Detalles de ingresos"
+    },
+    {
+      "key": "t_3263a97c6c60",
+      "source": "收纳到材料架",
+      "value": "Almacenar en rack de materiales"
+    },
+    {
+      "key": "t_c940987e46b4",
+      "source": "收藏你的好点子。",
+      "value": "Guarda tus buenas ideas."
+    },
+    {
+      "key": "t_c2ffac3155f7",
+      "source": "收起研究订单  −",
+      "value": "Cerrar orden de investigación -"
+    },
+    {
+      "key": "t_78354ba464a7",
+      "source": "收起精细调整",
+      "value": "Cerrar ajuste fino"
+    },
+    {
+      "key": "t_90bc61c512b0",
+      "source": "收起调整",
+      "value": "Ajuste de colapso"
+    },
+    {
+      "key": "t_293d3ffabf21",
+      "source": "改一个零件，再试一种造法。材料永久保留。",
+      "value": "Cambie una pieza y pruebe con otro método de fabricación. Los materiales se conservan permanentemente."
+    },
+    {
+      "key": "t_309e8ac61000",
+      "source": "改一处，再试 →",
+      "value": "Cambia una cosa y vuelve a intentarlo →"
+    },
+    {
+      "key": "t_6e2585eaa785",
+      "source": "改一点，再试一次",
+      "value": "Cambia un poco y vuelve a intentarlo"
+    },
+    {
+      "key": "t_1966836a29cd",
+      "source": "改动自动保存 · 材料永久可用",
+      "value": "Los cambios se guardan automáticamente·Los materiales están disponibles permanentemente"
+    },
+    {
+      "key": "t_bc9979ecd4b8",
+      "source": "改变水量，已泄压。再加压即可。",
+      "value": "Cambie el volumen de agua y libere la presión. Simplemente agregue más presión."
+    },
+    {
+      "key": "t_2a2ab4e6ca6b",
+      "source": "改变液体、尾翼位置或气压，比较下一次飞行。",
+      "value": "Cambie los fluidos, la posición de la cola o la presión del aire y compárelo con el siguiente vuelo."
+    },
+    {
+      "key": "t_7ecfe16230ae",
+      "source": "改装副本",
+      "value": "Copia modificada"
+    },
+    {
+      "key": "t_e27212424855",
+      "source": "改装这枚火箭",
+      "value": "Modifica este cohete"
+    },
+    {
+      "key": "t_7284a280692f",
+      "source": "放入瓶体即可试射；其他配件均可选装。",
+      "value": "Ponlo en la botella y podrás probar el fuego; Otros accesorios son opcionales."
+    },
+    {
+      "key": "t_84798d788f3e",
+      "source": "放入瓶体即可试射；喷嘴、尾翼、头锥均为可选。",
+      "value": "Simplemente póngalo en la botella y podrá probar el fuego; la boquilla, la aleta caudal y el cono de la nariz son opcionales."
+    },
+    {
+      "key": "t_7e178c0e2077",
+      "source": "放在前段可提高稳定；放在后段或一侧可能使设计更难控制。",
+      "value": "Colocarlo en la sección delantera puede mejorar la estabilidad; colocarlo en la sección trasera o en un lado puede hacer que el diseño sea más difícil de controlar."
+    },
+    {
+      "key": "t_1f9da3dad675",
+      "source": "放气 · 返回拼装",
+      "value": "Desinflar · Volver al montaje"
+    },
+    {
+      "key": "t_48a210bed65a",
+      "source": "散件 · 未安装",
+      "value": "Piezas · No instalado"
+    },
+    {
+      "key": "t_2295c2641efb",
+      "source": "整流取舍",
+      "value": "Compensación de rectificación"
+    },
+    {
+      "key": "t_d4862818a8af",
+      "source": "整理中…",
+      "value": "Organizando..."
+    },
+    {
+      "key": "t_4f58c33b8a09",
+      "source": "整理蓝图",
+      "value": "Organizar plano"
+    },
+    {
+      "key": "t_4c6c78f4b5ad",
+      "source": "文件已保存，暂时无法打开系统分享。稍后可以再次尝试。",
+      "value": "El archivo se ha guardado y no se puede abrir para compartirlo con el sistema en este momento. Puedes volver a intentarlo más tarde."
+    },
+    {
+      "key": "t_0946663ed7f6",
+      "source": "文字与按钮一起调整。",
+      "value": "El texto y los botones se ajustan juntos."
+    },
+    {
+      "key": "t_1fda144f34c1",
+      "source": "新的个人纪录",
+      "value": "Nuevo registro personal"
+    },
+    {
+      "key": "t_26a1ee8bfe81",
+      "source": "新纪录 +",
+      "value": "Nuevo registro +"
+    },
+    {
+      "key": "t_a871683db957",
+      "source": "新纪录！再高一点。",
+      "value": "¡Nuevo récord! Un poco más arriba."
+    },
+    {
+      "key": "t_c304bedf8af5",
+      "source": "新设备",
+      "value": "Equipo nuevo"
+    },
+    {
+      "key": "t_ac3b2ab3c830",
+      "source": "新设备现可查看同一排行榜身份和成绩。本地生涯存档仍各自保留。",
+      "value": "Los nuevos dispositivos ahora pueden ver la misma identidad y resultados de la tabla de clasificación. Las salvaciones de carrera local aún se conservan individualmente."
+    },
+    {
+      "key": "t_16bedddc54dc",
+      "source": "新造法",
+      "value": "Nuevo método de creación"
+    },
+    {
+      "key": "t_6f949ac3522d",
+      "source": "方案",
+      "value": "Plano"
+    },
+    {
+      "key": "t_ad6de16c7ffe",
+      "source": "方案 ",
+      "value": "Plano "
+    },
+    {
+      "key": "t_f68e98dded2c",
+      "source": "方案 A",
+      "value": "Plan A"
+    },
+    {
+      "key": "t_f38c7f422a5c",
+      "source": "方案一",
+      "value": "Opción 1"
+    },
+    {
+      "key": "t_503286d3d711",
+      "source": "方案二",
+      "value": "Opción 2"
+    },
+    {
+      "key": "t_340642defee8",
+      "source": "方案改名",
+      "value": "Cambiar el nombre del plan"
+    },
+    {
+      "key": "t_68eb90fa809e",
+      "source": "旋转",
+      "value": "Rotación"
+    },
+    {
+      "key": "t_c1600169d129",
+      "source": "旋转 +",
+      "value": "Girar +"
+    },
+    {
+      "key": "t_8326c8270f5a",
+      "source": "旋转 −",
+      "value": "Rotación -"
+    },
+    {
+      "key": "t_a55e0264a805",
+      "source": "无。快拆结构可设启动与分离；独立延时阀只预设启动。",
+      "value": "Ninguno. La estructura de liberación rápida se puede configurar para iniciar y separar; la válvula de retardo independiente solo está preestablecida para arrancar."
+    },
+    {
+      "key": "t_4b0b5fcb42fb",
+      "source": "无可用位置",
+      "value": "No hay ubicación disponible"
+    },
+    {
+      "key": "t_253ff3e00015",
+      "source": "无法安装 · 点原因查看",
+      "value": "No se puede instalar · Haga clic en el motivo para ver"
+    },
+    {
+      "key": "t_a7ed5c44eb65",
+      "source": "无法找到这个关联码，请检查拼写和有效期。",
+      "value": "No se puede encontrar este código de asociación, verifique la ortografía y el período de validez."
+    },
+    {
+      "key": "t_c419a8369343",
+      "source": "无法读取蓝图码，当前构筑已保留",
+      "value": "No se puede leer el código del plano, la compilación actual ha sido reservada"
+    },
+    {
+      "key": "t_f01a20aa67e5",
+      "source": "旧报告没有完整构筑信息；再次试射后可比较设计。",
+      "value": "El informe anterior no tiene información completa sobre la construcción; el diseño se puede comparar después de otra prueba."
+    },
+    {
+      "key": "t_517057a82d43",
+      "source": "旧报告缺少构筑快照 · 可比较飞行测量",
+      "value": "Informe antiguo al que le falta una instantánea de compilación · Mediciones de vuelo comparables"
+    },
+    {
+      "key": "t_1bc32e24f42b",
+      "source": "旧物火箭\n俱乐部",
+      "value": "Viejo Cohete\nClub"
+    },
+    {
+      "key": "t_a7e7503f76e9",
+      "source": "旧物火箭俱乐部",
+      "value": "Club de cohetes usado"
+    },
+    {
+      "key": "t_6640d3be3076",
+      "source": "旧物火箭俱乐部   /   从再试一次开始",
+      "value": "Old Object Rocket Club / Empieza intentando de nuevo"
+    },
+    {
+      "key": "t_b525a66042c1",
+      "source": "旧记录",
+      "value": "Registros antiguos"
+    },
+    {
+      "key": "t_6f0ad86f3e36",
+      "source": "旧试验",
+      "value": "Prueba antigua"
+    },
+    {
+      "key": "t_8c6232462e80",
+      "source": "时间 0–",
+      "value": "Tiempo 0–"
+    },
+    {
+      "key": "t_fe76e31d24dd",
+      "source": "显示文件",
+      "value": "Mostrar archivo"
+    },
+    {
+      "key": "t_34baa38070a2",
+      "source": "普通胶带",
+      "value": "Cinta ordinaria"
+    },
+    {
+      "key": "t_8d12fc0d4eb2",
+      "source": "暂停",
+      "value": "Pausa"
+    },
+    {
+      "key": "t_d8c0476550a7",
+      "source": "暂无作品",
+      "value": "Aún no funciona"
+    },
+    {
+      "key": "t_df10efce4370",
+      "source": "暂无完整复测",
+      "value": "Aún no se ha realizado una nueva prueba completa"
+    },
+    {
+      "key": "t_b1b10c2993ed",
+      "source": "暂时无法连接，可稍后重新打开。",
+      "value": "No se puede conectar temporalmente, se puede volver a abrir más tarde."
+    },
+    {
+      "key": "t_731d30b48163",
+      "source": "暂时没连上俱乐部",
+      "value": "Aún no estoy conectado al club"
+    },
+    {
+      "key": "t_916afcd85322",
+      "source": "更换",
+      "value": "Reemplazo"
+    },
+    {
+      "key": "t_7318a86295a4",
+      "source": "更换 ",
+      "value": "Reemplazo "
+    },
+    {
+      "key": "t_244032b96c93",
+      "source": "更换液体，已泄压。质量与流动特性已更新。",
+      "value": "Reemplace el fluido y libere la presión. Se han actualizado las propiedades de masa y flujo."
+    },
+    {
+      "key": "t_d1133dd684b3",
+      "source": "更轻，排气更快",
+      "value": "Escape más ligero y rápido"
+    },
+    {
+      "key": "t_d68fe05665a7",
+      "source": "曼妥思",
+      "value": "Mentos"
+    },
+    {
+      "key": "t_b10dfd1acecf",
+      "source": "最多使用五个瓶体",
+      "value": "Utilice hasta cinco botellas"
+    },
+    {
+      "key": "t_f825a6764d98",
+      "source": "最近 20 次试验 · 恢复不重新发放奖励",
+      "value": "Las últimas 20 pruebas · Recuperar sin volver a emitir recompensas"
+    },
+    {
+      "key": "t_045d39036963",
+      "source": "最近一次试飞 · 回放不消耗材料，也不重复结算。",
+      "value": "El último vuelo de prueba · La repetición no consume materiales y no requiere liquidación repetida."
+    },
+    {
+      "key": "t_39e925e8d356",
+      "source": "最高 ",
+      "value": "Más Alto "
+    },
+    {
+      "key": "t_950cfacaff61",
+      "source": "最高点\n<size=85%>",
+      "value": "Punto más alto\n<tamaño=85%>"
+    },
+    {
+      "key": "t_c6315dbcfe0b",
+      "source": "最高点落在 25–35 米之间",
+      "value": "El punto más alto se encuentra entre 25 y 35 metros."
+    },
+    {
+      "key": "t_975b402421f0",
+      "source": "最高点超出目标；先降低一档气压再比较。",
+      "value": "El punto más alto excede el objetivo; Primero reduzca la presión del aire en una marcha y luego compare."
+    },
+    {
+      "key": "t_d8d8909a81ec",
+      "source": "最高纪录",
+      "value": "Récord más alto"
+    },
+    {
+      "key": "t_6b29d71a86c7",
+      "source": "最高高度",
+      "value": "Altura máxima"
+    },
+    {
+      "key": "t_a6815db95ff5",
+      "source": "有 ",
+      "value": "Sí "
+    },
+    {
+      "key": "t_0d07a38ad487",
+      "source": "有作品后才能另存蓝图。当前材料和金币都保持不变。",
+      "value": "El plano solo se puede guardar después de que haya un trabajo. Los materiales actuales y el oro se mantienen sin cambios."
+    },
+    {
+      "key": "t_30eaaa2c2b7f",
+      "source": "有部件脱落",
+      "value": "Las piezas se caen"
+    },
+    {
+      "key": "t_6a1be012c99c",
+      "source": "未保存",
+      "value": "No guardado"
+    },
+    {
+      "key": "t_a06b580f7534",
+      "source": "未到达目标环高度",
+      "value": "No se alcanzó la altura del anillo objetivo"
+    },
+    {
+      "key": "t_74761ebca140",
+      "source": "未取得完整测量，调整后再试。",
+      "value": "No se obtuvo la medida completa, ajuste y vuelva a intentar."
+    },
+    {
+      "key": "t_b00423d962ab",
+      "source": "未取得飞行数据",
+      "value": "Datos de vuelo no obtenidos"
+    },
+    {
+      "key": "t_6dbdca681206",
+      "source": "未命名作品",
+      "value": "Obra sin título"
+    },
+    {
+      "key": "t_b111d783da93",
+      "source": "未明显离架；试着改变液量或喷嘴，观察起飞变化。",
+      "value": "No hay una salida obvia del avión; Intente cambiar el volumen de fluido o la boquilla y observe los cambios en el despegue."
+    },
+    {
+      "key": "t_8f5b5b905e50",
+      "source": "未确认落地",
+      "value": "Aterrizaje no confirmado"
+    },
+    {
+      "key": "t_a4fb23003dcc",
+      "source": "未穿过 · 离环心 ",
+      "value": "No superado · Desde el centro del ring "
+    },
+    {
+      "key": "t_39b9eef08ed0",
+      "source": "未能完成关联",
+      "value": "No se pudo completar la asociación"
+    },
+    {
+      "key": "t_4fb0bca6eb76",
+      "source": "未贴合有效连接 · 已恢复",
+      "value": "Conexión válida no vinculada · Restaurada"
+    },
+    {
+      "key": "t_525c2423b638",
+      "source": "未起飞 · 瓶体爆裂",
+      "value": "No despegó·La botella estalló"
+    },
+    {
+      "key": "t_862177da2b06",
+      "source": "未通过核验",
+      "value": "No se pudo pasar la verificación"
+    },
+    {
+      "key": "t_4cf551002d66",
+      "source": "未通过核验 · 本次成绩未入榜",
+      "value": "No se pudo pasar la verificación · Esta vez los resultados no se incluyeron en la lista"
+    },
+    {
+      "key": "t_1968ca235bea",
+      "source": "本周挑战",
+      "value": "El desafío de esta semana"
+    },
+    {
+      "key": "t_81f798c65036",
+      "source": "本周第 ",
+      "value": "El capítulo de esta semana "
+    },
+    {
+      "key": "t_e03401aa9e47",
+      "source": "本期已结束",
+      "value": "Esta edición ha finalizado"
+    },
+    {
+      "key": "t_cabf0dd2e377",
+      "source": "本期材料\n",
+      "value": "Materiales para esta edición\n"
+    },
+    {
+      "key": "t_049bc88d2bf1",
+      "source": "本次",
+      "value": "Esta vez"
+    },
+    {
+      "key": "t_c718d2235429",
+      "source": "本次 +",
+      "value": "Esta vez +"
+    },
+    {
+      "key": "t_81a3bee0c1c0",
+      "source": "本次发射蓝图已保存",
+      "value": "Se ha guardado el plano para este lanzamiento."
+    },
+    {
+      "key": "t_6f3a54bce552",
+      "source": "本次收益 +",
+      "value": "Este ingreso +"
+    },
+    {
+      "key": "t_476ae1f90ec6",
+      "source": "本次最高",
+      "value": "El más alto esta vez"
+    },
+    {
+      "key": "t_b3efd4249fb5",
+      "source": "本次最高 ",
+      "value": "El más alto esta vez "
+    },
+    {
+      "key": "t_d4e5f3ed177a",
+      "source": "本次最高点",
+      "value": "El punto más alto esta vez"
+    },
+    {
+      "key": "t_d743256cf849",
+      "source": "本次没有液体；先加入液体再比较。",
+      "value": "Esta vez no hay líquido; agregue líquido primero y luego compare."
+    },
+    {
+      "key": "t_e5300e5e0541",
+      "source": "本次测量已保留 · 对照条件不足，建议原样复测",
+      "value": "Esta medición se ha conservado. Las condiciones de control son insuficientes. Se recomienda volver a realizar la prueba tal como está."
+    },
+    {
+      "key": "t_5347f1bd6cf1",
+      "source": "本次目标 · 点击切换 ›",
+      "value": "El objetivo de esta vez · Haz clic para cambiar ›"
+    },
+    {
+      "key": "t_b11c3762ede6",
+      "source": "本次飞行提前结束，保留已有峰值。",
+      "value": "Este vuelo finalizó temprano y se mantuvo el valor máximo existente."
+    },
+    {
+      "key": "t_f93f37878967",
+      "source": "本次飞行提前结束；重试以取得完整报告。",
+      "value": "Este vuelo terminó temprano; Inténtelo de nuevo para obtener un informe completo."
+    },
+    {
+      "key": "t_e2ad715c61e6",
+      "source": "本项要求不分离",
+      "value": "Este requisito no está separado"
+    },
+    {
+      "key": "t_e140c977bfb9",
+      "source": "材料",
+      "value": "Materiales"
+    },
+    {
+      "key": "t_fb72592393fe",
+      "source": "材料\n",
+      "value": "Materiales\n"
+    },
+    {
+      "key": "t_ec3facd5300a",
+      "source": "材料 ",
+      "value": "Materiales "
+    },
+    {
+      "key": "t_1ae50eccbfe8",
+      "source": "材料超支 ",
+      "value": "Material excedente "
+    },
+    {
+      "key": "t_334a12d4c7c9",
+      "source": "构筑与设置相同 · 检查重复试射差异",
+      "value": "Misma construcción y configuración · Verifique si hay diferencias en las pruebas repetidas"
+    },
+    {
+      "key": "t_9ae8f7e3040d",
+      "source": "查看 ",
+      "value": "Ver "
+    },
+    {
+      "key": "t_e31b750eaa1b",
+      "source": "查看 / 改装",
+      "value": "Ver/modificar"
+    },
+    {
+      "key": "t_02b11b87f7d7",
+      "source": "查看兼容接口列表",
+      "value": "Ver lista de interfaces compatibles"
+    },
+    {
+      "key": "t_1162d538b4a7",
+      "source": "查看参数后选用并注入 30%",
+      "value": "Verificar los parámetros y seleccionar e inyectar 30%"
+    },
+    {
+      "key": "t_13bb020b502c",
+      "source": "查看目标、条件与奖励",
+      "value": "Ver objetivos, condiciones y recompensas"
+    },
+    {
+      "key": "t_3df0999a78fd",
+      "source": "查看研究订单  +",
+      "value": "Ver orden de investigación +"
+    },
+    {
+      "key": "t_1ded1db6e745",
+      "source": "查看解锁条件",
+      "value": "Ver condiciones de desbloqueo"
+    },
+    {
+      "key": "t_1e8fc4fb1cc6",
+      "source": "查看质量、结构与自动时序 →",
+      "value": "Calidad de visualización, estructura y sincronización automática →"
+    },
+    {
+      "key": "t_003174163e7d",
+      "source": "查看超重原因",
+      "value": "Comprueba los motivos del sobrepeso"
+    },
+    {
+      "key": "t_2d03f1db424b",
+      "source": "标准喷嘴",
+      "value": "Boquilla estándar"
+    },
+    {
+      "key": "t_68b264e0e859",
+      "source": "标准基线",
+      "value": "Línea base estándar"
+    },
+    {
+      "key": "t_bca0c8c9551e",
+      "source": "标准挑战 · 长期纪录",
+      "value": "Desafío Estándar · Récord a Largo Plazo"
+    },
+    {
+      "key": "t_06f2f8e0a8f4",
+      "source": "格",
+      "value": "Cuadrícula"
+    },
+    {
+      "key": "t_ef7a67ba8e27",
+      "source": "检查设备",
+      "value": "Comprobar equipo"
+    },
+    {
+      "key": "t_fd1f5aff24e0",
+      "source": "模型 v",
+      "value": "Modelo V"
+    },
+    {
+      "key": "t_eb0ebe525031",
+      "source": "横版 16:9",
+      "value": "Versión horizontal 16:9"
+    },
+    {
+      "key": "t_7a8dcf0f78b2",
+      "source": "正在取回排名",
+      "value": "Recuperando clasificaciones"
+    },
+    {
+      "key": "t_bf4eb0c1268d",
+      "source": "正在导出 ",
+      "value": "Exportando "
+    },
+    {
+      "key": "t_eec74eb5d70a",
+      "source": "正在恢复排行榜账号，请稍候",
+      "value": "La cuenta de clasificación se está restaurando, espere."
+    },
+    {
+      "key": "t_54a2d3e5232d",
+      "source": "正在查看 · ",
+      "value": "Visualización · "
+    },
+    {
+      "key": "t_ecefbb44828f",
+      "source": "正在生成关联码…",
+      "value": "Generando código de asociación..."
+    },
+    {
+      "key": "t_5ba81b1879eb",
+      "source": "正在连接账号…",
+      "value": "Conectando cuentas..."
+    },
+    {
+      "key": "t_b10b1df545b5",
+      "source": "正在锁定挑战设计…",
+      "value": "Diseño de desafío de bloqueo..."
+    },
+    {
+      "key": "t_e06d64d67623",
+      "source": "此件已安装",
+      "value": "Esta pieza ha sido instalada"
+    },
+    {
+      "key": "t_d1cc4201d971",
+      "source": "每一阶段都带来新的设计选择。研究路线可自由切换，不必反复刷同一项。",
+      "value": "Cada etapa trae nuevas opciones de diseño. Las rutas de investigación se pueden cambiar libremente, por lo que no es necesario repasar el mismo elemento una y otra vez."
+    },
+    {
+      "key": "t_3273e1a5219c",
+      "source": "每个人，从同一张工作台开始。",
+      "value": "Todos parten del mismo banco de trabajo."
+    },
+    {
+      "key": "t_8cb31ba00163",
+      "source": "每个瓶体最多四片尾翼",
+      "value": "Cada botella puede tener hasta cuatro aletas caudales"
+    },
+    {
+      "key": "t_133be092ce6e",
+      "source": "每周挑战",
+      "value": "Desafío Semanal"
+    },
+    {
+      "key": "t_afb1cf64dad2",
+      "source": "每次试验，都留一点线索。",
+      "value": "Cada vez que lo intentes, deja una pequeña pista."
+    },
+    {
+      "key": "t_841bc7392c06",
+      "source": "比上次纪录高 ",
+      "value": "Más alto que el récord anterior "
+    },
+    {
+      "key": "t_bc9c9253bbd8",
+      "source": "比较增重和减阻，用更少的材料飞得更好。",
+      "value": "Comparando el aumento de peso y la reducción de la resistencia, vuela mejor con menos material."
+    },
+    {
+      "key": "t_bc4fbda3a12d",
+      "source": "气体",
+      "value": "Gasolina"
+    },
+    {
+      "key": "t_a7259143e152",
+      "source": "气体\n",
+      "value": "Gasolina\n"
+    },
+    {
+      "key": "t_e1dbc30c03cd",
+      "source": "气体 ",
+      "value": "Gasolina "
+    },
+    {
+      "key": "t_c410fb1a6398",
+      "source": "气体接力",
+      "value": "Relé de gas"
+    },
+    {
+      "key": "t_71d226570436",
+      "source": "气体研究员",
+      "value": "Investigador de gases"
+    },
+    {
+      "key": "t_3fd1c644c889",
+      "source": "气体：",
+      "value": "Gasolina:"
+    },
+    {
+      "key": "t_ca664b3ef3d5",
+      "source": "气体：空气 · 高级实验",
+      "value": "Gas: Aire·Experimento Avanzado"
+    },
+    {
+      "key": "t_e5439a233aaa",
+      "source": "气压 ",
+      "value": "Presión del aire "
+    },
+    {
+      "key": "t_06394cdf2eec",
+      "source": "气压 {0} 格",
+      "value": "Presión {0} unidades"
+    },
+    {
+      "key": "t_0cf695dcdd3a",
+      "source": "气压 ≤ ",
+      "value": "Presión del aire ≤ "
+    },
+    {
+      "key": "t_39cfca9c26f3",
+      "source": "气压档位",
+      "value": "Engranaje de presión de aire"
+    },
+    {
+      "key": "t_3ecc046be07c",
+      "source": "气压调校",
+      "value": "Ajuste de la presión del aire"
+    },
+    {
+      "key": "t_0ff55735096d",
+      "source": "气压预设 ",
+      "value": "Presión de aire preestablecida "
+    },
+    {
+      "key": "t_c4720bbb85a6",
+      "source": "气泵辅助",
+      "value": "Asistencia de bomba de aire"
+    },
+    {
+      "key": "t_04a78960ec85",
+      "source": "气球辅助推进器",
+      "value": "Propulsor auxiliar del globo"
+    },
+    {
+      "key": "t_f851c29b2e3f",
+      "source": "氦气",
+      "value": "Helio"
+    },
+    {
+      "key": "t_0191912c4b27",
+      "source": "氦气试验",
+      "value": "Prueba de helio"
+    },
+    {
+      "key": "t_a266f3fb0add",
+      "source": "氮气",
+      "value": "Nitrógeno"
+    },
+    {
+      "key": "t_c0fb3d23787f",
+      "source": "氮气试验",
+      "value": "Prueba de nitrógeno"
+    },
+    {
+      "key": "t_327b54d04f71",
+      "source": "水",
+      "value": "Agua"
+    },
+    {
+      "key": "t_75483b45d512",
+      "source": "水 ",
+      "value": "Agua "
+    },
+    {
+      "key": "t_14ba3be36aae",
+      "source": "水与空气需要取舍，通过试飞寻找合适的水量。",
+      "value": "Existe un equilibrio entre el agua y el aire, y es necesario encontrar la cantidad adecuada de agua mediante vuelos de prueba."
+    },
+    {
+      "key": "t_a1a009b36f05",
+      "source": "水与空气，需要取舍",
+      "value": "Agua y aire, tú eliges"
+    },
+    {
+      "key": "t_1eb9399d1d6a",
+      "source": "水向下喷，火箭向上飞",
+      "value": "El agua cae hacia abajo, los cohetes vuelan hacia arriba"
+    },
+    {
+      "key": "t_e35d2baf5b2a",
+      "source": "水排出时，空气空间增大，压力逐渐降低；火箭也因为排出水而变轻。",
+      "value": "Cuando se descarga el agua, el espacio de aire aumenta y la presión disminuye gradualmente; El cohete también se vuelve más ligero debido a la descarga de agua."
+    },
+    {
+      "key": "t_3f860827e5a9",
+      "source": "水排尽后，余气还能提供短暂推力。压力平衡后，火箭依靠惯性爬升，再受重力与阻力影响回落。",
+      "value": "Después de drenar el agua, el aire restante aún puede proporcionar un empuje a corto plazo. Una vez equilibrada la presión, el cohete depende de la inercia para ascender y luego cae debido a la influencia de la gravedad y la resistencia."
+    },
+    {
+      "key": "t_1133a517520c",
+      "source": "水火箭 · ",
+      "value": "Cohete De Agua · "
+    },
+    {
+      "key": "t_112416854728",
+      "source": "水火箭为什么能飞？",
+      "value": "¿Cómo vuela un cohete de agua?"
+    },
+    {
+      "key": "t_564973f543ad",
+      "source": "水较多：更重，留给压缩空气的空间更小。",
+      "value": "Más agua: más pesada, dejando menos espacio para el aire comprimido."
+    },
+    {
+      "key": "t_eca61f936eef",
+      "source": "水较少：可喷出的水少，整体也更轻。",
+      "value": "Menos agua: se puede rociar menos agua y el cuerpo en general es más liviano."
+    },
+    {
+      "key": "t_97d2024e2e81",
+      "source": "水量",
+      "value": "Volumen de agua"
+    },
+    {
+      "key": "t_bd5716cb4869",
+      "source": "水量 ",
+      "value": "Volumen de agua "
+    },
+    {
+      "key": "t_5d1bdd18557b",
+      "source": "水量 {0}%",
+      "value": "Agua {0} %"
+    },
+    {
+      "key": "t_c97cde70f81e",
+      "source": "水量、压力将在下一步调节",
+      "value": "El volumen y la presión del agua se ajustarán en el siguiente paso"
+    },
+    {
+      "key": "t_032c11cfbf19",
+      "source": "水量取舍",
+      "value": "Selección del volumen de agua"
+    },
+    {
+      "key": "t_1cc59283e0eb",
+      "source": "永久材料设计权",
+      "value": "Derechos permanentes de diseño de materiales."
+    },
+    {
+      "key": "t_4d99ca06a288",
+      "source": "永久解锁 ",
+      "value": "Desbloquear permanentemente "
+    },
+    {
+      "key": "t_2daefbbd619f",
+      "source": "永久解锁后可重复安装",
+      "value": "Instalación repetible después del desbloqueo permanente"
+    },
+    {
+      "key": "t_6be3302e2b1f",
+      "source": "没有万能参数，留一次实验给好奇心。",
+      "value": "No existen parámetros universales, quedando un experimento para la curiosidad."
+    },
+    {
+      "key": "t_12f6d72c00fd",
+      "source": "泄压",
+      "value": "Alivio de presión"
+    },
+    {
+      "key": "t_207301a74f54",
+      "source": "泡沫尖头",
+      "value": "Punta de espuma"
+    },
+    {
+      "key": "t_6b702df48072",
+      "source": "流畅 · 60 帧",
+      "value": "Liso · 60 cuadros"
+    },
+    {
+      "key": "t_ccb7e2430b2a",
+      "source": "流线效率",
+      "value": "Optimice la eficiencia"
+    },
+    {
+      "key": "t_584eaefaae6e",
+      "source": "液体",
+      "value": "Líquido"
+    },
+    {
+      "key": "t_053fa36de04b",
+      "source": "液体 + 压缩空气",
+      "value": "Líquido + aire comprimido"
+    },
+    {
+      "key": "t_02d134136f08",
+      "source": "液体补给",
+      "value": "Suministro de líquido"
+    },
+    {
+      "key": "t_af6650b94d09",
+      "source": "液体补给 · 拿起倾倒\n",
+      "value": "Reposición de líquidos · Recoger y verter\n"
+    },
+    {
+      "key": "t_9a645cb38c09",
+      "source": "液体补给 · 点罐查看\n",
+      "value": "Reposición de líquidos · Click en el tanque para ver\n"
+    },
+    {
+      "key": "t_2ec0de51342b",
+      "source": "液量",
+      "value": "Volumen de líquido"
+    },
+    {
+      "key": "t_19b449bccf5f",
+      "source": "液量 ",
+      "value": "Volumen de líquido "
+    },
+    {
+      "key": "t_4dc303b8c80d",
+      "source": "液量、工质和两段推进。",
+      "value": "Volumen de líquido, fluido de trabajo y propulsión en dos etapas."
+    },
+    {
+      "key": "t_4e7c9b773738",
+      "source": "液量对照",
+      "value": "Control de volumen de líquido"
+    },
+    {
+      "key": "t_270b0ac4795b",
+      "source": "添加动力",
+      "value": "Agregar potencia"
+    },
+    {
+      "key": "t_c8ae978f0f5a",
+      "source": "清水",
+      "value": "Agua clara"
+    },
+    {
+      "key": "t_1ef3de06b32e",
+      "source": "清空",
+      "value": "Borrar"
+    },
+    {
+      "key": "t_86c9b65b17da",
+      "source": "清空工作架",
+      "value": "Rejilla de trabajo transparente"
+    },
+    {
+      "key": "t_2d5cb01e8543",
+      "source": "清空当前作品…",
+      "value": "Borrar trabajos actuales..."
+    },
+    {
+      "key": "t_9f742032a852",
+      "source": "清空这次装配？",
+      "value": "¿Limpiar este ensamblaje?"
+    },
+    {
+      "key": "t_0fceaa3ada1f",
+      "source": "游戏声音",
+      "value": "Sonidos del juego"
+    },
+    {
+      "key": "t_61d5544afc60",
+      "source": "火箭上架后，点击泵或拉压泵柄打气。",
+      "value": "Después de colocar el cohete en el estante, haga clic en la bomba o tire y presione la manija de la bomba para inflar."
+    },
+    {
+      "key": "t_b5967b60fe70",
+      "source": "火箭就位中…",
+      "value": "El cohete está en posición..."
+    },
+    {
+      "key": "t_dc0382573de9",
+      "source": "火箭已上架 · 自动供气或手动微调",
+      "value": "El cohete está en los estantes·Suministro de aire automático o ajuste manual"
+    },
+    {
+      "key": "t_327ce8042df9",
+      "source": "火箭已就位 · 发射后只看设计飞得多高",
+      "value": "El cohete está en su lugar. Después del lanzamiento, basta con mirar a qué altura está diseñado para volar."
+    },
+    {
+      "key": "t_abd93cdb1e52",
+      "source": "火箭正在上升",
+      "value": "El cohete se eleva"
+    },
+    {
+      "key": "t_481e80e0b247",
+      "source": "火箭正在上架，请稍候。",
+      "value": "El cohete está siendo colocado en los estantes, espere."
+    },
+    {
+      "key": "t_45b02441dd0b",
+      "source": "火箭正在回落",
+      "value": "El cohete retrocede"
+    },
+    {
+      "key": "t_98a91f9f67d5",
+      "source": "火箭正在移动，请稍候",
+      "value": "El cohete se está moviendo, por favor espere."
+    },
+    {
+      "key": "t_e3478caf44ef",
+      "source": "火箭正在移至发射架。",
+      "value": "El cohete se mueve hacia el lanzador."
+    },
+    {
+      "key": "t_5f5ffbbc8430",
+      "source": "火箭正在转运",
+      "value": "El cohete está en tránsito."
+    },
+    {
+      "key": "t_47280c2e3960",
+      "source": "火箭轴",
+      "value": "Eje de cohete"
+    },
+    {
+      "key": "t_7657a71607db",
+      "source": "火箭返回工作台后可拿取零件。",
+      "value": "Las piezas se pueden obtener después de que el cohete regrese al banco de trabajo."
+    },
+    {
+      "key": "t_89f3f7e1a774",
+      "source": "炸了。",
+      "value": "Explotó."
+    },
+    {
+      "key": "t_2b4c197f95a7",
+      "source": "点击瓶体放到底座即可试射；拖动自由摆放。",
+      "value": "Haga clic en la botella y colóquela en la base para probar el fuego; arrástrelo para colocarlo libremente."
+    },
+    {
+      "key": "t_612d4acd0aab",
+      "source": "点击罐子装入 30%",
+      "value": "Haga clic en el frasco para cargar el 30%"
+    },
+    {
+      "key": "t_54a295d575ca",
+      "source": "点击返回，定位并修复缺件",
+      "value": "Haga clic en Volver para localizar y reparar las piezas faltantes"
+    },
+    {
+      "key": "t_8508ebf066b2",
+      "source": "点材料，再点高亮位置安装。点已装部件可更换、拆下或调整；整组尾翼可一次撤销。",
+      "value": "Haga clic en el material, luego haga clic en la ubicación resaltada para instalar. Las piezas instaladas se pueden reemplazar, quitar o ajustar haciendo clic en ellas; Todo el ala trasera se puede quitar a la vez."
+    },
+    {
+      "key": "t_aed43e9976a1",
+      "source": "点火发射",
+      "value": "Lanzamiento del encendido"
+    },
+    {
+      "key": "t_8023c79f1c2a",
+      "source": "点火发射！",
+      "value": "¡Lanzar!"
+    },
+    {
+      "key": "t_aee530f7f4f8",
+      "source": "点火端",
+      "value": "Extremo de encendido"
+    },
+    {
+      "key": "t_fbe2a89767cf",
+      "source": "点选名称，模型同步高亮",
+      "value": "Haga clic en el nombre y el modelo se resaltará simultáneamente"
+    },
+    {
+      "key": "t_26719fcb66d6",
+      "source": "点选比较",
+      "value": "Haga clic para comparar"
+    },
+    {
+      "key": "t_efffa5a63fa0",
+      "source": "点选记录查看作品 · 相同成绩并列",
+      "value": "Haga clic en el registro para ver los trabajos · Mismos resultados empatados"
+    },
+    {
+      "key": "t_8391076cf49f",
+      "source": "点高亮位置安装",
+      "value": "Haga clic en la posición resaltada para instalar"
+    },
+    {
+      "key": "t_f984a5c27c3b",
+      "source": "点高亮位置更换",
+      "value": "Cambiar la posición de resaltado"
+    },
+    {
+      "key": "t_3ace90093ab3",
+      "source": "熟悉的基准。先用空气取得一次记录，再比较其他气体。",
+      "value": "Puntos de referencia familiares. Tome primero una grabación con aire y luego compárela con otros gases."
+    },
+    {
+      "key": "t_765857f216b2",
+      "source": "爆裂",
+      "value": "Explosión"
+    },
+    {
+      "key": "t_908e56fe5ed8",
+      "source": "片段",
+      "value": "Fragmento"
+    },
+    {
+      "key": "t_c8e19ce87856",
+      "source": "片段 ",
+      "value": "Fragmento "
+    },
+    {
+      "key": "t_d949f6d77fba",
+      "source": "独立延时阀",
+      "value": "Válvula de retardo independiente"
+    },
+    {
+      "key": "t_888f360fcbcf",
+      "source": "玩家 / 作品",
+      "value": "Jugador/Trabajo"
+    },
+    {
+      "key": "t_f77019b0a7d6",
+      "source": "瓶体",
+      "value": "Cuerpo de botella"
+    },
+    {
+      "key": "t_39f7fd5db7b7",
+      "source": "瓶体 ",
+      "value": "Cuerpo de botella "
+    },
+    {
+      "key": "t_9b355b6769d5",
+      "source": "瓶体 ›",
+      "value": "Botella ›"
+    },
+    {
+      "key": "t_a03ea9cbc0c4",
+      "source": "瓶体即可发射 · 所有配件均可选",
+      "value": "La botella está lista para su lanzamiento · Todos los accesorios son opcionales"
+    },
+    {
+      "key": "t_3efbc14f3f7b",
+      "source": "瓶体已就绪 · 所有配件可选 · 按发射试射",
+      "value": "La botella está lista · Todos los accesorios son opcionales · Presione iniciar para probar el fuego"
+    },
+    {
+      "key": "t_2442c79ff872",
+      "source": "瓶体已就绪 · 配件任选，完成后添加动力",
+      "value": "El cuerpo de la botella está listo · Accesorios opcionales, agregue energía una vez finalizado"
+    },
+    {
+      "key": "t_7c23e411d067",
+      "source": "瓶体已就绪；配件可选，按发射即可试射。",
+      "value": "El cuerpo de la botella está listo; Los accesorios son opcionales, presione Iniciar para probar el fuego."
+    },
+    {
+      "key": "t_0a5e0c0f2e0d",
+      "source": "瓶体已经加固",
+      "value": "El cuerpo de la botella ha sido reforzado."
+    },
+    {
+      "key": "t_4ac187a46287",
+      "source": "瓶体爆裂",
+      "value": "Explosión de botella"
+    },
+    {
+      "key": "t_3f7efc2e3553",
+      "source": "瓶体爆裂：减少打气，或换耐压瓶。",
+      "value": "La botella explota: reduzca el bombeo o sustitúyala por una botella resistente a la presión."
+    },
+    {
+      "key": "t_4271c90fb0b7",
+      "source": "瓶体爆裂：降低压力，或提高瓶体耐压。",
+      "value": "Explosión de botella: Reduzca la presión o aumente la resistencia a la presión de la botella."
+    },
+    {
+      "key": "t_65542154c01e",
+      "source": "瓶内气体 · 整箭约 ",
+      "value": "Gas en la botella · Aprox. "
+    },
+    {
+      "key": "t_2945ea5708d1",
+      "source": "瓶身整流套",
+      "value": "Manguito de rectificación del cuerpo de la botella"
+    },
+    {
+      "key": "t_648bbb7d5f3b",
+      "source": "生成关联码",
+      "value": "Generar código de asociación"
+    },
+    {
+      "key": "t_f9f4e86ac895",
+      "source": "生成蓝图码",
+      "value": "Generar código de plano"
+    },
+    {
+      "key": "t_0566946c53f0",
+      "source": "用原样再飞保留全部设置；两次均完整飞过 10 m 即可。",
+      "value": "Vuele como está y mantenga todas las configuraciones; simplemente vuela más de 10 m dos veces."
+    },
+    {
+      "key": "t_df314d79cddd",
+      "source": "用延时阀连接副瓶，并给副瓶安装独立喷口。",
+      "value": "Utilice una válvula de retardo para conectar la botella auxiliar e instale una boquilla independiente para la botella auxiliar."
+    },
+    {
+      "key": "t_df4315fe6618",
+      "source": "用短连接器接上第二个瓶体，保留连接，比较增重与储气空间。",
+      "value": "Conecte la segunda botella con un conector corto, mantenga la conexión y compare el aumento de peso y el espacio de almacenamiento de gas."
+    },
+    {
+      "key": "t_cf2214a182f9",
+      "source": "用至少两个瓶体完成试飞。",
+      "value": "Completa el vuelo de prueba con al menos dos botellas."
+    },
+    {
+      "key": "t_7f8cbcf42ce8",
+      "source": "用视角按钮回到工作台正面。",
+      "value": "Utilice el botón de perspectiva para regresar al frente del banco de trabajo."
+    },
+    {
+      "key": "t_69bc4d6cf19d",
+      "source": "用这次造法改装",
+      "value": "Modificar usando este método de fabricación"
+    },
+    {
+      "key": "t_a984b47bfbbd",
+      "source": "画质模式",
+      "value": "Modo de calidad de imagen"
+    },
+    {
+      "key": "t_d051df30a636",
+      "source": "画面",
+      "value": "Pantalla"
+    },
+    {
+      "key": "t_1569b85592f7",
+      "source": "画面质量随当前 PC 配置运行。",
+      "value": "La calidad de la imagen funciona con la configuración actual de la PC."
+    },
+    {
+      "key": "t_785d65c70fde",
+      "source": "界面",
+      "value": "Interfaz"
+    },
+    {
+      "key": "t_3a3ebd8ad659",
+      "source": "界面缩放",
+      "value": "Zoom de interfaz"
+    },
+    {
+      "key": "t_e4a1c31a43b1",
+      "source": "留在发射架上",
+      "value": "Quédate en el lanzador"
+    },
+    {
+      "key": "t_f972246a1912",
+      "source": "百米俱乐部",
+      "value": "Club de los 100 Metros"
+    },
+    {
+      "key": "t_20998b625983",
+      "source": "目标 · ",
+      "value": "Objetivo · "
+    },
+    {
+      "key": "t_b64699092225",
+      "source": "目标最高点",
+      "value": "Objetivo punto más alto"
+    },
+    {
+      "key": "t_7d2224db8850",
+      "source": "目标环偏右 1.4 m · 调整角度与气压",
+      "value": "El anillo objetivo está 1,4 m a la derecha · Ajuste el ángulo y la presión del aire"
+    },
+    {
+      "key": "t_5209add05660",
+      "source": "目标高度",
+      "value": "Altura del objetivo"
+    },
+    {
+      "key": "t_f73990295e5a",
+      "source": "目标高度环已就位",
+      "value": "El anillo de altitud objetivo está en su lugar"
+    },
+    {
+      "key": "t_8e26ce2f254e",
+      "source": "相同压力下更轻，但膨胀与排气也会变化。更轻不等于一定飞得更高。",
+      "value": "Es más ligero bajo la misma presión, pero la expansión y el escape también cambiarán. Ser más ligero no significa necesariamente volar más alto."
+    },
+    {
+      "key": "t_6526df2a0093",
+      "source": "相同材料，相同预算。\n用设计超越自己的纪录。",
+      "value": "Mismos materiales, mismo presupuesto.\nUtiliza el diseño para superar tus propios récords."
+    },
+    {
+      "key": "t_5536f8bfb7b3",
+      "source": "省料实验",
+      "value": "Experimento de ahorro de material"
+    },
+    {
+      "key": "t_d6d4625c564f",
+      "source": "省电",
+      "value": "Ahorro de energía"
+    },
+    {
+      "key": "t_f58913c30655",
+      "source": "省电 · 30 帧",
+      "value": "Ahorro de energía · 30 fotogramas"
+    },
+    {
+      "key": "t_82a68752d715",
+      "source": "看原理动画  →",
+      "value": "Ver animación del principio →"
+    },
+    {
+      "key": "t_148dacf2d542",
+      "source": "看对比",
+      "value": "Ver comparación"
+    },
+    {
+      "key": "t_99e4cd1f1095",
+      "source": "看报告",
+      "value": "Leer el informe"
+    },
+    {
+      "key": "t_81b584c53ab9",
+      "source": "看火箭飞行，落地后查看设计报告。",
+      "value": "Observe el vuelo del cohete y verifique el informe de diseño después del aterrizaje."
+    },
+    {
+      "key": "t_adb7365c0604",
+      "source": "看看空气怎样推水，再亲手试试水量的取舍。",
+      "value": "Vea cómo el aire empuja el agua y luego pruebe la elección del volumen de agua con sus propias manos."
+    },
+    {
+      "key": "t_5c1a8cd28605",
+      "source": "知道风险，继续",
+      "value": "Conozca los riesgos, continúe"
+    },
+    {
+      "key": "t_68a05667555d",
+      "source": "短宽尾翼",
+      "value": "Cola corta y ancha"
+    },
+    {
+      "key": "t_18c743739ec0",
+      "source": "短尾翼",
+      "value": "Ala de cola corta"
+    },
+    {
+      "key": "t_5b25305ca524",
+      "source": "短连接器",
+      "value": "Conector corto"
+    },
+    {
+      "key": "t_5d0046b74c32",
+      "source": "研究员 ",
+      "value": "Investigador "
+    },
+    {
+      "key": "t_0c8d7faae9c6",
+      "source": "研究员 {0}",
+      "value": "Investigador {0}"
+    },
+    {
+      "key": "t_083c6873aa81",
+      "source": "研究路线",
+      "value": "Ruta de investigación"
+    },
+    {
+      "key": "t_9a998acb6531",
+      "source": "破烂\n火箭社",
+      "value": "Trapos\nRocket Club"
+    },
+    {
+      "key": "t_e3f5411fbded",
+      "source": "破烂火箭社",
+      "value": "Junkyard Rocket Club"
+    },
+    {
+      "key": "t_ea6dae001819",
+      "source": "破烂火箭社 / 自由实验",
+      "value": "Broken Rocket Club / Experimento gratuito"
+    },
+    {
+      "key": "t_89aaac20cc93",
+      "source": "硬塑尖头",
+      "value": "Punta de plástico duro"
+    },
+    {
+      "key": "t_09b3921a4f98",
+      "source": "确认关联",
+      "value": "Confirmar asociación"
+    },
+    {
+      "key": "t_40868cc21174",
+      "source": "确认关联设备",
+      "value": "Confirmar dispositivos asociados"
+    },
+    {
+      "key": "t_1dc510933d2d",
+      "source": "确认后先卸压，再重新充气；其余设计保持。",
+      "value": "Después de la confirmación, libere la presión primero y luego vuelva a inflar; Mantén el resto del diseño."
+    },
+    {
+      "key": "t_8d5675026228",
+      "source": "确认更换",
+      "value": "Confirmar reemplazo"
+    },
+    {
+      "key": "t_4e660ba996cd",
+      "source": "确认解锁",
+      "value": "Confirmar desbloqueo"
+    },
+    {
+      "key": "t_cae7e64fb449",
+      "source": "社员",
+      "value": "Miembro"
+    },
+    {
+      "key": "t_2c50abd5c4d0",
+      "source": "社团旅程",
+      "value": "Viaje al club"
+    },
+    {
+      "key": "t_6e3c3296ac9d",
+      "source": "社团晋级 · ",
+      "value": "Promoción de clubes · "
+    },
+    {
+      "key": "t_a379d59b3a3e",
+      "source": "社团阶段 · ",
+      "value": "Etapa comunitaria · "
+    },
+    {
+      "key": "t_ad053e945118",
+      "source": "社团阶段已全部达成 · 继续打磨自己的作品",
+      "value": "Se han logrado todas las etapas del club · Continúa puliendo tus trabajos"
+    },
+    {
+      "key": "t_84edd3377758",
+      "source": "称号会显示在结算页。每条研究路线完成两项即可获得对应称号。",
+      "value": "El título se mostrará en la página de liquidación. Completar dos de cada ruta de investigación le otorgará el título correspondiente."
+    },
+    {
+      "key": "t_fc6bb436b8ca",
+      "source": "移动",
+      "value": "Mover"
+    },
+    {
+      "key": "t_13dccf109ec0",
+      "source": "移动中…",
+      "value": "Moviendo..."
+    },
+    {
+      "key": "t_8d972cf00664",
+      "source": "稳定",
+      "value": "Estable"
+    },
+    {
+      "key": "t_a6ee8418c4b8",
+      "source": "稳定倾向",
+      "value": "Tendencia estable"
+    },
+    {
+      "key": "t_3401f8422d99",
+      "source": "稳定倾向：",
+      "value": "Tendencia estable:"
+    },
+    {
+      "key": "t_4434fd4faf29",
+      "source": "稳定改进",
+      "value": "Mejora estable"
+    },
+    {
+      "key": "t_a6e81e9bdfdc",
+      "source": "稳定飞行",
+      "value": "Vuelo estable"
+    },
+    {
+      "key": "t_288f8ddc767e",
+      "source": "稳稳升空",
+      "value": "Despegue constante"
+    },
+    {
+      "key": "t_a44b1a6e280f",
+      "source": "稳稳号",
+      "value": "Número de Wenwen"
+    },
+    {
+      "key": "t_e8157235d82b",
+      "source": "稳飞调校师",
+      "value": "Ajustador de vuelo constante"
+    },
+    {
+      "key": "t_dd4a875013d7",
+      "source": "空气",
+      "value": "Aire"
+    },
+    {
+      "key": "t_b0f68002066b",
+      "source": "空气 / 氮气",
+      "value": "Aire / Nitrógeno"
+    },
+    {
+      "key": "t_acd127197be8",
+      "source": "空气储能 · 水是推进介质",
+      "value": "Almacenamiento de energía del aire·El agua es el medio de propulsión"
+    },
+    {
+      "key": "t_b4dd3b0a8952",
+      "source": "空气储能，水提供喷射质量",
+      "value": "El aire almacena energía, el agua proporciona masa de chorro"
+    },
+    {
+      "key": "t_caa290950d87",
+      "source": "空气阻力",
+      "value": "Resistencia del aire"
+    },
+    {
+      "key": "t_1e20c5516313",
+      "source": "穿环",
+      "value": "Perforación"
+    },
+    {
+      "key": "t_2c249d4123ec",
+      "source": "穿环成功 · 等待落地判定",
+      "value": "Penetración del anillo exitosa · Esperando determinación de aterrizaje"
+    },
+    {
+      "key": "t_8609788e2143",
+      "source": "穿环试射",
+      "value": "Prueba de penetración del anillo"
+    },
+    {
+      "key": "t_0771bc12ae16",
+      "source": "穿环达成 · 偏差 ",
+      "value": "Penetración del anillo lograda·Desviación "
+    },
+    {
+      "key": "t_9ca11696fdc8",
+      "source": "竖版 9:16",
+      "value": "Versión vertical 9:16"
+    },
+    {
+      "key": "t_52da482907b1",
+      "source": "竞速头锥",
+      "value": "Cono de cabeza de carreras"
+    },
+    {
+      "key": "t_3a80ac7110e6",
+      "source": "竞速头锥阻力低，但更重；比较轻量与高速设计。",
+      "value": "El cono de nariz de carreras tiene baja resistencia pero es más pesado; Diseño comparativamente ligero y de alta velocidad."
+    },
+    {
+      "key": "t_73a126e3d45c",
+      "source": "竞速尾翼",
+      "value": "Alerón trasero de carreras"
+    },
+    {
+      "key": "t_25d76e74514e",
+      "source": "竞速尾翼低阻且强韧，但更重；比较高压与轻量设计。",
+      "value": "La cola de carreras tiene poca resistencia y es fuerte, pero más pesada; compara el diseño liviano y de alta presión."
+    },
+    {
+      "key": "t_5cb4da1dc70d",
+      "source": "竞速瓶",
+      "value": "Botella de carreras"
+    },
+    {
+      "key": "t_e993633bcf6e",
+      "source": "符合条件的研究自动完成；切换目标不会改变火箭。",
+      "value": "La investigación elegible se completa automáticamente; Cambiar de objetivo no cambiará el cohete."
+    },
+    {
+      "key": "t_9552fe3bd366",
+      "source": "第 ",
+      "value": "No. "
+    },
+    {
+      "key": "t_e7224b6472a6",
+      "source": "第 2 步 · 调整水量并打气",
+      "value": "Paso 2·Ajustar el volumen de agua e inflar"
+    },
+    {
+      "key": "t_0c9854cd5e18",
+      "source": "第 3 步 · 点火发射",
+      "value": "Paso 3·Encendido y lanzamiento"
+    },
+    {
+      "key": "t_62c61f8b203f",
+      "source": "第一份基准 · 下次只改一项，看看差别",
+      "value": "Primer punto de referencia · Cambie solo un elemento la próxima vez y vea la diferencia"
+    },
+    {
+      "key": "t_993d2b5b204a",
+      "source": "第一份纪录，等你来写。",
+      "value": "El primer registro está esperando que usted lo escriba."
+    },
+    {
+      "key": "t_93e40b12e10f",
+      "source": "第一份飞行纪录",
+      "value": "El primer registro de vuelo"
+    },
+    {
+      "key": "t_a4a29759c933",
+      "source": "第一次离地",
+      "value": "Dejando el suelo por primera vez"
+    },
+    {
+      "key": "t_d64c3e3088f4",
+      "source": "第一次？点右上角 ? 看原理",
+      "value": "¿Primera vez? Haga clic en la esquina superior derecha? para ver el principio"
+    },
+    {
+      "key": "t_3ca277828250",
+      "source": "简化界面过渡，原理动画改为手动播放。",
+      "value": "Simplifique la transición de la interfaz y cambie la animación principal a reproducción manual."
+    },
+    {
+      "key": "t_bd9931a9cd3f",
+      "source": "精彩瞬间",
+      "value": "Momentos maravillosos"
+    },
+    {
+      "key": "t_8cdb62d75126",
+      "source": "精确数值（cm / °）",
+      "value": "Valor exacto (cm/°)"
+    },
+    {
+      "key": "t_c4191d491338",
+      "source": "精细",
+      "value": "Bien"
+    },
+    {
+      "key": "t_e6f018156d3b",
+      "source": "精细调整",
+      "value": "Ajuste fino"
+    },
+    {
+      "key": "t_7008f06a8bd7",
+      "source": "纤细瓶",
+      "value": "Botella delgada"
+    },
+    {
+      "key": "t_5466a4e8b110",
+      "source": "纵向或双侧承载瓶体；超过连接承载会脱落。快拆按发射前时序自动分离。",
+      "value": "Cargar la botella longitudinalmente o por ambos lados; se caerá si se excede la carga de conexión. El cierre rápido se separa automáticamente según la secuencia previa al lanzamiento."
+    },
+    {
+      "key": "t_dc038329d216",
+      "source": "纸杯头",
+      "value": "Cabezal de vaso de papel"
+    },
+    {
+      "key": "t_b6c827f544a4",
+      "source": "纸杯头锥",
+      "value": "Cono De Vaso De Papel"
+    },
+    {
+      "key": "t_b74d67ddf175",
+      "source": "纸板尾翼",
+      "value": "Cola de cartón"
+    },
+    {
+      "key": "t_783d638053ea",
+      "source": "组件",
+      "value": "Componente"
+    },
+    {
+      "key": "t_526a0d003d34",
+      "source": "组装",
+      "value": "Montaje"
+    },
+    {
+      "key": "t_9751f29f6869",
+      "source": "组装完成  →",
+      "value": "Montaje completado →"
+    },
+    {
+      "key": "t_8d5d298ac4ce",
+      "source": "细喷嘴",
+      "value": "Boquilla fina"
+    },
+    {
+      "key": "t_77a0ab2cdb16",
+      "source": "细长瓶",
+      "value": "Botella delgada"
+    },
+    {
+      "key": "t_309bb7a95371",
+      "source": "终端菜单",
+      "value": "Menú terminal"
+    },
+    {
+      "key": "t_f92097d639f3",
+      "source": "结束  ",
+      "value": "Fin  "
+    },
+    {
+      "key": "t_3b15fa5b2ac0",
+      "source": "结构",
+      "value": "Estructura"
+    },
+    {
+      "key": "t_359ffc870899",
+      "source": "结构\n",
+      "value": "Estructura\n"
+    },
+    {
+      "key": "t_b8a04f3e29cb",
+      "source": "结构失效 ",
+      "value": "Fallo estructural "
+    },
+    {
+      "key": "t_baf42ff23d67",
+      "source": "结构实例 ID 缺失或重复",
+      "value": "Falta el ID de instancia de estructura o está duplicado"
+    },
+    {
+      "key": "t_11c7ac1398f6",
+      "source": "结构实验",
+      "value": "Experimento estructural"
+    },
+    {
+      "key": "t_a111562eadee",
+      "source": "结构已检查，准备好就发射",
+      "value": "Estructura revisada, lista para lanzarse"
+    },
+    {
+      "key": "t_a018a95a658a",
+      "source": "结构断开、循环或过深",
+      "value": "Estructura rota, en bucle o demasiado profunda"
+    },
+    {
+      "key": "t_fbff851737fd",
+      "source": "结构超过部件数限制或缺少主瓶",
+      "value": "La estructura excede el límite de piezas o falta la botella principal"
+    },
+    {
+      "key": "t_07a32222002d",
+      "source": "给这个造法换个名字。",
+      "value": "Asigne un nuevo nombre a este método."
+    },
+    {
+      "key": "t_b5e6811525a7",
+      "source": "给这次好点子起个名。",
+      "value": "Dale un nombre a esta buena idea."
+    },
+    {
+      "key": "t_13db1def4daf",
+      "source": "继续下一项",
+      "value": "Continúe con el siguiente elemento"
+    },
+    {
+      "key": "t_da8b4b778416",
+      "source": "继续刷新纪录",
+      "value": "Continuar estableciendo récords"
+    },
+    {
+      "key": "t_2be579ca4655",
+      "source": "继续刷新自己的纪录",
+      "value": "Continúe actualizando su propio registro"
+    },
+    {
+      "key": "t_d6ff2ddafc73",
+      "source": "继续改装",
+      "value": "Modificar"
+    },
+    {
+      "key": "t_3422075a7872",
+      "source": "编辑器测试数据 · 非在线排名",
+      "value": "Datos de prueba del editor · Clasificación sin conexión"
+    },
+    {
+      "key": "t_9c98f0b52f0f",
+      "source": "编辑已装部件",
+      "value": "Editar piezas instaladas"
+    },
+    {
+      "key": "t_fb02514c9ead",
+      "source": "编辑这条分支",
+      "value": "Editar esta rama"
+    },
+    {
+      "key": "t_2558152cfe14",
+      "source": "缺少发射蓝图",
+      "value": "Falta el plano de lanzamiento"
+    },
+    {
+      "key": "t_e097fb10d440",
+      "source": "缺少喷嘴 · 在材料盘选择喷嘴",
+      "value": "Boquilla faltante · Seleccione la boquilla en la bandeja de material"
+    },
+    {
+      "key": "t_87d31c084e2d",
+      "source": "缺少喷嘴，不能形成有效推进接口",
+      "value": "Falta de boquillas, incapaces de formar una interfaz de propulsión efectiva"
+    },
+    {
+      "key": "t_8620d4d52066",
+      "source": "缺少有效喷嘴",
+      "value": "Falta una boquilla válida"
+    },
+    {
+      "key": "t_2405fca315da",
+      "source": "翻车也值得记录",
+      "value": "También vale la pena registrar el rollover"
+    },
+    {
+      "key": "t_e8f9a8aa2537",
+      "source": "翻车现场",
+      "value": "Fallo espectacular"
+    },
+    {
+      "key": "t_5b527d91cf28",
+      "source": "耐压强度",
+      "value": "Resistencia a la compresión"
+    },
+    {
+      "key": "t_b527ba1df648",
+      "source": "耐压瓶",
+      "value": "Botella resistente a la presión"
+    },
+    {
+      "key": "t_6ec2c75f1cf8",
+      "source": "胶带提高耐压，也增加质量。",
+      "value": "La cinta mejora la resistencia a la presión y también aumenta la masa."
+    },
+    {
+      "key": "t_ae2b22c2b9a5",
+      "source": "脱落",
+      "value": "Cayendo"
+    },
+    {
+      "key": "t_86433e35beb1",
+      "source": "自动事件",
+      "value": "Evento automático"
+    },
+    {
+      "key": "t_845d810be19b",
+      "source": "自动事件 · 发射前设定",
+      "value": "Evento automático · Configuración antes del lanzamiento"
+    },
+    {
+      "key": "t_d1fcc2fa697b",
+      "source": "自动保留最高纪录、稳定飞行和多瓶创意的代表造法，新试飞不会挤掉更好的作品。",
+      "value": "Conserva automáticamente el método de creación representativo de récord más alto, vuelo estable y creatividad de múltiples botellas. El nuevo vuelo de prueba no desplazará trabajos mejores."
+    },
+    {
+      "key": "t_5c5306e9c023",
+      "source": "自动分离",
+      "value": "Separación automática"
+    },
+    {
+      "key": "t_5afcb41cd468",
+      "source": "自动推荐",
+      "value": "Recomendación automática"
+    },
+    {
+      "key": "t_0d9fbf78f947",
+      "source": "自动时序已保存，起飞后锁定。",
+      "value": "La secuencia automática se ha guardado y bloqueado después del despegue."
+    },
+    {
+      "key": "t_b01c73886b31",
+      "source": "自由取料 · 自由拼装",
+      "value": "Gratis para llevar materiales · Gratis para ensamblar"
+    },
+    {
+      "key": "t_f87eebfdca60",
+      "source": "自由摆放",
+      "value": "Colocación gratuita"
+    },
+    {
+      "key": "t_dbb3d945ccf1",
+      "source": "自由旋转",
+      "value": "Giros Gratis"
+    },
+    {
+      "key": "t_76af7fcdd008",
+      "source": "自由试飞成绩不计入挑战榜",
+      "value": "Los resultados de los vuelos de prueba gratuitos no están incluidos en la lista de desafíos"
+    },
+    {
+      "key": "t_2fb8a2011143",
+      "source": "自选喷嘴",
+      "value": "Boquilla opcional"
+    },
+    {
+      "key": "t_1d5fb5a33bda",
+      "source": "节俭工程师",
+      "value": "Ingeniero frugal"
+    },
+    {
+      "key": "t_3f0e5c97fad1",
+      "source": "花费 ",
+      "value": "Gasto "
+    },
+    {
+      "key": "t_4ce4cafdd056",
+      "source": "菜单",
+      "value": "Menú"
+    },
+    {
+      "key": "t_1c38393f6339",
+      "source": "落入湖中",
+      "value": "Cayendo al lago"
+    },
+    {
+      "key": "t_f61786410eb1",
+      "source": "落入湖中 · 水花与浮力会让火箭逐渐停稳",
+      "value": "Caer al lago · El chapoteo y la flotabilidad harán que el cohete se detenga gradualmente"
+    },
+    {
+      "key": "t_490444d3406d",
+      "source": "落地速度 ",
+      "value": "Velocidad de aterrizaje "
+    },
+    {
+      "key": "t_63aadd1bcf23",
+      "source": "落水了",
+      "value": "Cayendo al agua"
+    },
+    {
+      "key": "t_dfaff8782cb2",
+      "source": "落水，正在停稳",
+      "value": "Caer al agua, detenerse"
+    },
+    {
+      "key": "t_ef2f63edef4d",
+      "source": "蓝图名称",
+      "value": "Nombre del plano"
+    },
+    {
+      "key": "t_9a7f90c0f947",
+      "source": "蓝图含未解锁、缺失或不兼容零件",
+      "value": "El plano contiene piezas desbloqueadas, faltantes o incompatibles"
+    },
+    {
+      "key": "t_49d5373d806c",
+      "source": "蓝图含缺失或未拥有的零件；当前设计已保留。",
+      "value": "El plano contiene piezas faltantes o sin propietario; Se ha mantenido el diseño actual."
+    },
+    {
+      "key": "t_3b2ceb32df23",
+      "source": "蓝图库",
+      "value": "Planos"
+    },
+    {
+      "key": "t_9202b837d03e",
+      "source": "蓝图库已满。",
+      "value": "La biblioteca de planos está llena."
+    },
+    {
+      "key": "t_cd9ea0e0536d",
+      "source": "蓝图库已满或当前不能保存",
+      "value": "La biblioteca de planos está llena o no se puede guardar actualmente."
+    },
+    {
+      "key": "t_94a2821b3666",
+      "source": "蓝图码",
+      "value": "Código de plano"
+    },
+    {
+      "key": "t_e9a52a263112",
+      "source": "蓝图码包含零件、参数和预设时序。导入会创建独立蓝图，不覆盖当前作品。",
+      "value": "El código de plano contiene piezas, parámetros y tiempos preestablecidos. La importación creará un modelo independiente y no sobrescribirá el trabajo actual."
+    },
+    {
+      "key": "t_c25852217ae5",
+      "source": "蓝图码已复制。朋友导入后就能试造同款。",
+      "value": "Se ha copiado el código del plano. Los amigos pueden probar el mismo estilo después de importarlo."
+    },
+    {
+      "key": "t_26c612c1c79c",
+      "source": "蓝图码校验失败或版本不兼容",
+      "value": "Error en la verificación del código plano o la versión es incompatible"
+    },
+    {
+      "key": "t_105e3aaf7e4f",
+      "source": "蓝图码格式或长度无效",
+      "value": "El formato o la longitud del código del plano no es válido"
+    },
+    {
+      "key": "t_0612df872401",
+      "source": "虚线：",
+      "value": "Línea discontinua:"
+    },
+    {
+      "key": "t_36f4cfe733bc",
+      "source": "装入火箭",
+      "value": "Cohete de carga"
+    },
+    {
+      "key": "t_bbbd5ca6d8b8",
+      "source": "装到高亮接口",
+      "value": "Instalar para resaltar la interfaz"
+    },
+    {
+      "key": "t_1ba43e5f028b",
+      "source": "装回原位",
+      "value": "Vuelva a colocarlo en su lugar"
+    },
+    {
+      "key": "t_88f539aee5c3",
+      "source": "装水比例\n",
+      "value": "Relación de llenado de agua\n"
+    },
+    {
+      "key": "t_aed71e50f7aa",
+      "source": "装液 30% · 接着打气，或调整液量作对比",
+      "value": "Llene el líquido al 30% · Luego infle o ajuste el volumen del líquido para comparar"
+    },
+    {
+      "key": "t_83379d88b14a",
+      "source": "装液量",
+      "value": "Volumen de llenado de líquido"
+    },
+    {
+      "key": "t_26bd6dc37c57",
+      "source": "装液量\n储气空间 ",
+      "value": "Volumen de líquido\nEspacio de almacenamiento de gas "
+    },
+    {
+      "key": "t_f262badacb76",
+      "source": "观察",
+      "value": "Observación"
+    },
+    {
+      "key": "t_93cd3832890f",
+      "source": "观察水流与气体两段推进，飞过 10 m",
+      "value": "Observe la propulsión en dos etapas de flujo de agua y gas, volando a más de 10 m."
+    },
+    {
+      "key": "t_cee954619e9a",
+      "source": "观察穿环偏差；先只改一档发射角，再做原样复测。",
+      "value": "Observe la desviación de penetración del anillo; Primero cambie solo el ángulo de emisión a una marcha y luego vuelva a probar como está."
+    },
+    {
+      "key": "t_5bf7a928994e",
+      "source": "规则与材料",
+      "value": "Reglas y Materiales"
+    },
+    {
+      "key": "t_89c3e9d8bd81",
+      "source": "视角",
+      "value": "Vista"
+    },
+    {
+      "key": "t_d0531600fe8e",
+      "source": "视频与卡片均可先预览，再保存。",
+      "value": "Primero se puede obtener una vista previa de los videos y las tarjetas y luego guardarlos."
+    },
+    {
+      "key": "t_b4e2fd7f6a75",
+      "source": "视频已保存，包含本次游戏音效。可预览或分享文件。",
+      "value": "El vídeo se ha guardado, incluidos los efectos de sonido de este juego. Los archivos se pueden previsualizar o compartir."
+    },
+    {
+      "key": "t_c2942e73aec2",
+      "source": "视频水印与测量",
+      "value": "Marcas de agua y medición de vídeo"
+    },
+    {
+      "key": "t_70fba17fffb7",
+      "source": "解锁",
+      "value": "Desbloquear"
+    },
+    {
+      "key": "t_e2f1a596cbfe",
+      "source": "解锁 ",
+      "value": "Desbloquear "
+    },
+    {
+      "key": "t_0297bfee2821",
+      "source": "解锁 · ",
+      "value": "Desbloquear · "
+    },
+    {
+      "key": "t_39cf76cd48c5",
+      "source": "解锁条件",
+      "value": "Condiciones de desbloqueo"
+    },
+    {
+      "key": "t_697185cbd4ad",
+      "source": "触地，正在停稳",
+      "value": "Tocar el suelo y detenerse"
+    },
+    {
+      "key": "t_2929851762ed",
+      "source": "触屏造法",
+      "value": "Método de creación de pantalla táctil"
+    },
+    {
+      "key": "t_d963ca7d6ba8",
+      "source": "让作品自己说话",
+      "value": "Que el trabajo hable por sí solo"
+    },
+    {
+      "key": "t_588c42530b07",
+      "source": "记录达到容量上限，仅可导出已记录部分。",
+      "value": "El registro ha alcanzado el límite superior de capacidad y solo se puede exportar la parte grabada."
+    },
+    {
+      "key": "t_8b8f3711ad2a",
+      "source": "设备已关联",
+      "value": "El dispositivo está asociado"
+    },
+    {
+      "key": "t_154c80fe15e1",
+      "source": "设置快拆结构的自动分离；先保证完整飞行，再微调分离时机。",
+      "value": "Configure la separación automática de la estructura de liberación rápida; primero asegúrese de que el vuelo sea completo y luego ajuste el tiempo de separación."
+    },
+    {
+      "key": "t_6746e89bd14e",
+      "source": "设置自动保存",
+      "value": "Guardado automático"
+    },
+    {
+      "key": "t_3a457783de60",
+      "source": "设计对比 · 两次实际试射",
+      "value": "Comparación de diseños · Dos cocciones de prueba reales"
+    },
+    {
+      "key": "t_db8224783bf6",
+      "source": "设计已经锁定 · 现在只管看它飞",
+      "value": "El diseño está bloqueado · Ahora solo míralo volar"
+    },
+    {
+      "key": "t_cbee466c0ed6",
+      "source": "设计已返回",
+      "value": "Diseño devuelto"
+    },
+    {
+      "key": "t_03327b5ab23a",
+      "source": "设计权",
+      "value": "Derechos de diseño"
+    },
+    {
+      "key": "t_e815e703ba9f",
+      "source": "设计正在返回工作台。",
+      "value": "El diseño regresa al banco de trabajo."
+    },
+    {
+      "key": "t_7c99c3d6d0a8",
+      "source": "试 射",
+      "value": "Prueba de disparo"
+    },
+    {
+      "key": "t_cdd7bde3cb86",
+      "source": "试射已结束",
+      "value": "El disparo de prueba finalizó"
+    },
+    {
+      "key": "t_03bebcb1e65e",
+      "source": "试射报告",
+      "value": "Informe de prueba"
+    },
+    {
+      "key": "t_d5cac5935179",
+      "source": "试调水量",
+      "value": "Ajuste de prueba del volumen de agua"
+    },
+    {
+      "key": "t_7c72b2674130",
+      "source": "试飞准备 →",
+      "value": "Preparar →"
+    },
+    {
+      "key": "t_670f9318310c",
+      "source": "试飞完成",
+      "value": "Vuelo de prueba completado"
+    },
+    {
+      "key": "t_bbe3a13815c5",
+      "source": "试飞照常。稍后再来看看排名。",
+      "value": "El vuelo de prueba es como de costumbre. Consulta las clasificaciones más tarde."
+    },
+    {
+      "key": "t_ccdb3f753ffd",
+      "source": "试验号",
+      "value": "Número de prueba"
+    },
+    {
+      "key": "t_d22314524142",
+      "source": "试验记录",
+      "value": "Registro de prueba"
+    },
+    {
+      "key": "t_683839050d2b",
+      "source": "该接口已有部件，请在组件浮签中更换",
+      "value": "Esta interfaz ya tiene componentes; reemplácelos en la etiqueta flotante del componente."
+    },
+    {
+      "key": "t_afb07114b67a",
+      "source": "该瓶已有尾翼组，请选中已装尾翼进行更换或拆卸",
+      "value": "Esta botella ya tiene un juego de aletas traseras. Seleccione la aleta trasera instalada para reemplazarla o quitarla."
+    },
+    {
+      "key": "t_fcd8b8acaef5",
+      "source": "该类部件已达当前装配上限",
+      "value": "Este tipo de componente ha alcanzado el límite de ensamblaje actual"
+    },
+    {
+      "key": "t_979a332955c8",
+      "source": "详情",
+      "value": "Detalles"
+    },
+    {
+      "key": "t_9f6fee1aba17",
+      "source": "语言",
+      "value": "Idioma"
+    },
+    {
+      "key": "t_f09732af3298",
+      "source": "请先保存或选择一份蓝图",
+      "value": "Primero guarde o seleccione un plano"
+    },
+    {
+      "key": "t_d1dc6458ae73",
+      "source": "请先加水",
+      "value": "Por favor agregue agua primero"
+    },
+    {
+      "key": "t_50ba9fa77ea5",
+      "source": "请先安装瓶体",
+      "value": "Primero instale la botella"
+    },
+    {
+      "key": "t_7635fd47b032",
+      "source": "请先完成当前动力步骤",
+      "value": "Primero complete el paso de energía actual"
+    },
+    {
+      "key": "t_78a88b08f4f9",
+      "source": "请先返回组装台，再参加挑战",
+      "value": "Regrese a la mesa de montaje antes de participar en el desafío."
+    },
+    {
+      "key": "t_83d651fb508f",
+      "source": "请回到组装，或先使用现有蓝图槽",
+      "value": "Vuelva al ensamblaje o utilice primero la ranura para planos existente"
+    },
+    {
+      "key": "t_016f55d75413",
+      "source": "请安装有效喷嘴，再进入动力准备",
+      "value": "Instale una boquilla válida antes de ingresar a la preparación de energía"
+    },
+    {
+      "key": "t_8fa76e04928f",
+      "source": "请放入瓶体",
+      "value": "Por favor, póngalo en la botella."
+    },
+    {
+      "key": "t_0a9816913253",
+      "source": "请输入新设备上显示的关联码。",
+      "value": "Ingrese el código de asociación que se muestra en el nuevo dispositivo."
+    },
+    {
+      "key": "t_9d059808f616",
+      "source": "读取已存方案",
+      "value": "Leer el plan guardado"
+    },
+    {
+      "key": "t_a3c05a20d45a",
+      "source": "读取当前槽",
+      "value": "Leer la ranura actual"
+    },
+    {
+      "key": "t_f65c42a2540b",
+      "source": "调整",
+      "value": "Ajuste"
+    },
+    {
+      "key": "t_da7ff8f4f709",
+      "source": "调整 · ",
+      "value": "Ajuste · "
+    },
+    {
+      "key": "t_d80c68c9756e",
+      "source": "调整坐姿高度",
+      "value": "Ajustar la altura del asiento"
+    },
+    {
+      "key": "t_e184aa3dae4a",
+      "source": "调整尾翼、配重或头锥，然后准备动力",
+      "value": "Ajuste la cola, el contrapeso o el cono de morro, luego prepárese para la potencia"
+    },
+    {
+      "key": "t_d91250fe2215",
+      "source": "调整尾翼与重心，让同一套设计稳定地重复升空。",
+      "value": "Ajuste la cola y el centro de gravedad para permitir que el mismo diseño se levante de manera estable y repetida."
+    },
+    {
+      "key": "t_b03bcd8af75f",
+      "source": "调校",
+      "value": "Ajuste"
+    },
+    {
+      "key": "t_690e038660ec",
+      "source": "调节水量并打气，观察质量与结构风险",
+      "value": "Ajustar el volumen de agua y bombear aire, y observar la masa y los riesgos estructurales."
+    },
+    {
+      "key": "t_78c9ac37ac18",
+      "source": "调节液量与气压，控制最高点",
+      "value": "Ajuste el volumen del líquido y la presión del aire para controlar el punto más alto"
+    },
+    {
+      "key": "t_311bb313fdec",
+      "source": "账号",
+      "value": "Cuenta"
+    },
+    {
+      "key": "t_c2f1efd11331",
+      "source": "质量 ",
+      "value": "Calidad "
+    },
+    {
+      "key": "t_5487d364f228",
+      "source": "质量差异小，适合精细对照。",
+      "value": "La diferencia de masa es pequeña y adecuada para una comparación fina."
+    },
+    {
+      "key": "t_9bca0d51719f",
+      "source": "质量超出 ",
+      "value": "La masa supera "
+    },
+    {
+      "key": "t_786fadb37a9f",
+      "source": "购买并带到工作台",
+      "value": "Comprar y llevar al banco de trabajo"
+    },
+    {
+      "key": "t_5860326bde00",
+      "source": "购买并拿取",
+      "value": "Compra y toma"
+    },
+    {
+      "key": "t_be5dc3b7d192",
+      "source": "购买并更换 · ",
+      "value": "Compra y reemplazo · "
+    },
+    {
+      "key": "t_f9de8e98b2bc",
+      "source": "购买并装入",
+      "value": "Compra e instalación"
+    },
+    {
+      "key": "t_4b7858a7b273",
+      "source": "购买的是永久使用权，不是单次消耗。可以先用已拥有的材料继续免费试飞，突破纪录或完成研究订单获取金币。",
+      "value": "Lo que se compra es un derecho de uso permanente, no un consumo único. Puedes utilizar los materiales que ya posees para continuar vuelos de prueba gratuitos, batir récords o completar pedidos de investigación para obtener monedas de oro."
+    },
+    {
+      "key": "t_01721886d31f",
+      "source": "购买设计权 · ",
+      "value": "Compra de derechos de diseño · "
+    },
+    {
+      "key": "t_d82a00e098c9",
+      "source": "购买设计权，之后安装免费",
+      "value": "Compre derechos de diseño e instálelo gratis"
+    },
+    {
+      "key": "t_59db0d9307dc",
+      "source": "购价 ",
+      "value": "Precio de compra "
+    },
+    {
+      "key": "t_6eb32cbec3b6",
+      "source": "费用 ",
+      "value": "Tarifas "
+    },
+    {
+      "key": "t_36ca458a92bd",
+      "source": "资料来源",
+      "value": "Fuente"
+    },
+    {
+      "key": "t_2bfcc88c3740",
+      "source": "起飞 ",
+      "value": "Despegue "
+    },
+    {
+      "key": "t_49c1e1149339",
+      "source": "起飞 {0} g",
+      "value": "Despegue {0} g"
+    },
+    {
+      "key": "t_a4c6b4938416",
+      "source": "起飞后，结构、压力与自动事件全部锁定，只能观赛。压力为虚构游戏单位。",
+      "value": "Después del despegue, la estructura, la presión y los eventos automáticos están bloqueados y solo puedes ver el juego. La presión es una unidad de juego ficticia."
+    },
+    {
+      "key": "t_069be200cc1e",
+      "source": "起飞学徒",
+      "value": "Aprendiz de despegue"
+    },
+    {
+      "key": "t_ff51938e94a6",
+      "source": "起飞推力偏低：增加一档压力，再比较高度和稳定性。",
+      "value": "El empuje de despegue es bajo: aumente la presión en una marcha y compare la altitud y la estabilidad."
+    },
+    {
+      "key": "t_b5f648674196",
+      "source": "起飞质量 ",
+      "value": "Calidad del despegue "
+    },
+    {
+      "key": "t_e13b49ca8396",
+      "source": "起飞质量 {0} g",
+      "value": "Masa de despegue {0} g"
+    },
+    {
+      "key": "t_8a2243ebcb16",
+      "source": "起飞质量 {0} g   ·   {1} 构筑成本",
+      "value": "Masa de despegue {0} g · {1} Costo de construcción"
+    },
+    {
+      "key": "t_767dfa7378d6",
+      "source": "起飞！",
+      "value": "¡Despega!"
+    },
+    {
+      "key": "t_da39bfdc595a",
+      "source": "超出质量上限，请减少负重",
+      "value": "Se excede el límite superior de masa; reduzca la carga."
+    },
+    {
+      "key": "t_75ca955b620f",
+      "source": "超过 ",
+      "value": "Exceder "
+    },
+    {
+      "key": "t_63941d8287e7",
+      "source": "越飞越高",
+      "value": "Volando cada vez más alto"
+    },
+    {
+      "key": "t_9bd550b5a86a",
+      "source": "距上一名还差 ",
+      "value": "Aún lejos del anterior "
+    },
+    {
+      "key": "t_022259d454fd",
+      "source": "距离纪录 {0} m",
+      "value": "A {0} m del récord"
+    },
+    {
+      "key": "t_2822119c3ef8",
+      "source": "距结束 ",
+      "value": "Desde el final "
+    },
+    {
+      "key": "t_735d31ed2d1b",
+      "source": "跟随",
+      "value": "Seguir"
+    },
+    {
+      "key": "t_b514e254b6c7",
+      "source": "跟随物件",
+      "value": "Seguir objeto"
+    },
+    {
+      "key": "t_217cfe7db1e3",
+      "source": "跟随系统",
+      "value": "Idioma del sistema"
+    },
+    {
+      "key": "t_ca28c968a709",
+      "source": "跳过引导",
+      "value": "Saltar arranque"
+    },
+    {
+      "key": "t_0be868ffa5cf",
+      "source": "轻装上阵",
+      "value": "Viaja ligero"
+    },
+    {
+      "key": "t_2b81dc69db79",
+      "source": "轻量",
+      "value": "Ligero"
+    },
+    {
+      "key": "t_1305d1b930e2",
+      "source": "轻量优化",
+      "value": "Optimización ligera"
+    },
+    {
+      "key": "t_b21b13f18e8b",
+      "source": "轻量号",
+      "value": "Número ligero"
+    },
+    {
+      "key": "t_b83c063c30ee",
+      "source": "轻量瓶",
+      "value": "Botella ligera"
+    },
+    {
+      "key": "t_98eabcf1b1e1",
+      "source": "轻量设计师",
+      "value": "Diseñador ligero"
+    },
+    {
+      "key": "t_ce05ef1a562b",
+      "source": "载入改装",
+      "value": "Modificación de carga"
+    },
+    {
+      "key": "t_c9efc8fc788b",
+      "source": "载荷",
+      "value": "Carga"
+    },
+    {
+      "key": "t_35799abd1e05",
+      "source": "载货号",
+      "value": "Número de carga"
+    },
+    {
+      "key": "t_bd42b8f72d35",
+      "source": "较上次 ",
+      "value": "Comparado con la última vez "
+    },
+    {
+      "key": "t_9f1021f80fd9",
+      "source": "较上次：高度 ",
+      "value": "Comparado con la última vez: altura "
+    },
+    {
+      "key": "t_be9b2b9bcbaf",
+      "source": "边缘",
+      "value": "Borde"
+    },
+    {
+      "key": "t_26f212f9f038",
+      "source": "边缘 · 可能发生结构失效",
+      "value": "Borde · Posible falla estructural"
+    },
+    {
+      "key": "t_bae68e907c05",
+      "source": "达到 ",
+      "value": "Alcance "
+    },
+    {
+      "key": "t_a535bcf92d64",
+      "source": "达到 20 米 · 携带至少 26 g 配重",
+      "value": "Alcanza 20 metros · Llevar al menos 26 g de contrapeso"
+    },
+    {
+      "key": "t_f5c5cbd6e43a",
+      "source": "达到 20 米 · 材料费用不超过 60",
+      "value": "Alcance de 20 metros · El costo del material no supera los 60"
+    },
+    {
+      "key": "t_82d44959008a",
+      "source": "达到参数牌上的高度后解锁。",
+      "value": "Se desbloquea después de alcanzar la altura en la placa de parámetros."
+    },
+    {
+      "key": "t_572cf45ba436",
+      "source": "返回",
+      "value": "Volver"
+    },
+    {
+      "key": "t_3afb81f9007b",
+      "source": "返回任务 / 报告",
+      "value": "Volver a tarea/informe"
+    },
+    {
+      "key": "t_c8e36a974872",
+      "source": "返回修复",
+      "value": "Regreso a reparación"
+    },
+    {
+      "key": "t_7085e2771704",
+      "source": "返回原理",
+      "value": "Principio de retorno"
+    },
+    {
+      "key": "t_de7efab05d73",
+      "source": "返回工作台",
+      "value": "Regreso al banco de trabajo"
+    },
+    {
+      "key": "t_e9e75d3037fb",
+      "source": "返回工坊",
+      "value": "Regreso al taller"
+    },
+    {
+      "key": "t_08d9b6f47e88",
+      "source": "返回帮助",
+      "value": "Volver para ayudar"
+    },
+    {
+      "key": "t_fcd8fe63b5a8",
+      "source": "返回成绩  ‹",
+      "value": "Volver a los resultados ‹"
+    },
+    {
+      "key": "t_6dd5ba16ead9",
+      "source": "返回拼装",
+      "value": "Regreso al montaje"
+    },
+    {
+      "key": "t_e2293cee1f6b",
+      "source": "返回排行榜",
+      "value": "Volver a la lista de clasificación"
+    },
+    {
+      "key": "t_c36a56906e1a",
+      "source": "返回组装台后可退出挑战",
+      "value": "Puedes salir del desafío después de regresar a la estación de ensamblaje"
+    },
+    {
+      "key": "t_b0f16cb26fdd",
+      "source": "返回自由工坊",
+      "value": "Regresar al Taller Gratuito"
+    },
+    {
+      "key": "t_8de5be7bf441",
+      "source": "返回视频预览",
+      "value": "Volver a la vista previa del vídeo"
+    },
+    {
+      "key": "t_6937b5b1991f",
+      "source": "还差 ",
+      "value": "Sigue siendo malo "
+    },
+    {
+      "key": "t_cfb6d7e7232b",
+      "source": "还未安装本项实验部件",
+      "value": "Este componente experimental aún no se ha instalado"
+    },
+    {
+      "key": "t_5dbd513e300a",
+      "source": "还没有你的挑战成绩",
+      "value": "Aún no hay ningún resultado del desafío para ti"
+    },
+    {
+      "key": "t_239444dd16ae",
+      "source": "还没有收藏的造法。\n把当前作品另存为第一份蓝图，再大胆改一版。",
+      "value": "Aún no hay forma de crear una colección.\nGuarde el trabajo actual como el primer plano y luego revíselo con audacia."
+    },
+    {
+      "key": "t_28224b3b6e67",
+      "source": "还没离架",
+      "value": "Aún no está disponible"
+    },
+    {
+      "key": "t_31aafb855bc3",
+      "source": "还需要一个喷嘴",
+      "value": "Se necesita una boquilla más"
+    },
+    {
+      "key": "t_6be3998d0e75",
+      "source": "还需观察完整的气体推进阶段",
+      "value": "También es necesario observar la etapa completa de propulsión a gas."
+    },
+    {
+      "key": "t_1e3d697c0f82",
+      "source": "这东西居然能飞",
+      "value": "Esta cosa realmente puede volar"
+    },
+    {
+      "key": "t_7edc654973d5",
+      "source": "这台设备会切换到另一台设备的排行榜身份。本地生涯与蓝图库会保留；本机原匿名身份的成绩不会合并。",
+      "value": "Este dispositivo cambiará al estado de clasificación de otro dispositivo. Se conservará la biblioteca local de carreras y planos; los resultados de la identidad anónima local no se fusionarán."
+    },
+    {
+      "key": "t_74a45a6bfbdd",
+      "source": "这是两次实际试射；再重复一次，验证变化是否稳定。",
+      "value": "Estos son dos disparos de prueba reales; repítalos nuevamente para verificar si los cambios son estables."
+    },
+    {
+      "key": "t_5fd07c06aa1a",
+      "source": "这次作为基准，下次保留其余设置再比较。",
+      "value": "Este tiempo se utiliza como punto de referencia y las configuraciones restantes se conservarán para compararlas la próxima vez."
+    },
+    {
+      "key": "t_7d3df4ec28f5",
+      "source": "这次改了什么",
+      "value": "¿Qué se cambió esta vez?"
+    },
+    {
+      "key": "t_f663e8382e15",
+      "source": "这次，飞得更高",
+      "value": "Esta vez, vuela más alto"
+    },
+    {
+      "key": "t_813c670d5c33",
+      "source": "远景",
+      "value": "Visión"
+    },
+    {
+      "key": "t_a5574109f020",
+      "source": "连接",
+      "value": "Unión"
+    },
+    {
+      "key": "t_a0f9835e67fd",
+      "source": "连接件",
+      "value": "Conector"
+    },
+    {
+      "key": "t_6845136c5b86",
+      "source": "连接件承载超限：换更强连接架，或减小喷口爆发力。",
+      "value": "La capacidad de carga del conector excede el límite: reemplace el conector por uno más fuerte o reduzca la fuerza explosiva de la boquilla."
+    },
+    {
+      "key": "t_671bf60b2a1d",
+      "source": "连接失效",
+      "value": "Fallo de conexión"
+    },
+    {
+      "key": "t_6107d6894937",
+      "source": "连接无效",
+      "value": "Conexión no válida"
+    },
+    {
+      "key": "t_5aa0189dc2f3",
+      "source": "连接有效",
+      "value": "La conexión es válida."
+    },
+    {
+      "key": "t_a7e03e59b1cc",
+      "source": "连接根部",
+      "value": "Conectar la raíz"
+    },
+    {
+      "key": "t_273b9e3c261b",
+      "source": "连接点尚未贴合瓶身，或与同类部件太近 · 可继续移动",
+      "value": "El punto de conexión aún no encaja en el cuerpo de la botella o está demasiado cerca de piezas similares · Puede continuar moviéndose"
+    },
+    {
+      "key": "t_f8b20ac1d134",
+      "source": "退出挑战后可关联账号",
+      "value": "Las cuentas se pueden vincular después de salir del desafío"
+    },
+    {
+      "key": "t_6fdecbd3e65d",
+      "source": "送上发射台  →",
+      "value": "Enviar a la plataforma de lanzamiento →"
+    },
+    {
+      "key": "t_6334ec2f91e4",
+      "source": "选位置",
+      "value": "Seleccionar ubicación"
+    },
+    {
+      "key": "t_1d9a6298f97d",
+      "source": "选择一种同类材料，再点要更换的位置。",
+      "value": "Seleccione un material similar y haga clic en la posición que desea reemplazar."
+    },
+    {
+      "key": "t_7f07dce7bb04",
+      "source": "选择下一次实验目标  ›",
+      "value": "Seleccionar el siguiente objetivo del experimento ›"
+    },
+    {
+      "key": "t_9fa8b6c4e5eb",
+      "source": "选择亮起的接口，看看它装上去的样子。",
+      "value": "Seleccione la interfaz iluminada y vea cómo se ve cuando está instalada."
+    },
+    {
+      "key": "t_67c8a5eaf7b2",
+      "source": "选择你想留下的瞬间",
+      "value": "Elige el momento que quieres conservar"
+    },
+    {
+      "key": "t_ce32b77f493e",
+      "source": "选择安装位置",
+      "value": "Seleccione la ubicación de instalación"
+    },
+    {
+      "key": "t_1a7632db11e9",
+      "source": "选择材料类别",
+      "value": "Seleccionar categoría de material"
+    },
+    {
+      "key": "t_f3ef52b8a4b4",
+      "source": "选择此液体",
+      "value": "Seleccione este líquido"
+    },
+    {
+      "key": "t_50daa4548077",
+      "source": "选择气体",
+      "value": "Seleccionar gas"
+    },
+    {
+      "key": "t_2491a2c5d9b6",
+      "source": "选择界面语言。无需重新启动。",
+      "value": "El idioma cambia al instante."
+    },
+    {
+      "key": "t_43ac4ff02a18",
+      "source": "选择组件",
+      "value": "Seleccionar componente"
+    },
+    {
+      "key": "t_bb66f23460bd",
+      "source": "选择组件，组装火箭",
+      "value": "Seleccionar componentes y ensamblar el cohete."
+    },
+    {
+      "key": "t_11915c1e69fb",
+      "source": "选用并注入 30%",
+      "value": "Seleccionar e inyectar 30%"
+    },
+    {
+      "key": "t_bb7486f4410f",
+      "source": "选项",
+      "value": "Opciones"
+    },
+    {
+      "key": "t_3003b30de419",
+      "source": "通过控制变量，对比水量与充气条件。游戏里也可以保持瓶体、喷嘴和压力相同，每次只改水量，再比较实际试飞记录。",
+      "value": "Comparar el volumen de agua y las condiciones de aireación mediante el control de variables. En el juego, también puedes mantener la botella, la boquilla y la presión iguales, solo cambiar el volumen de agua cada vez y luego comparar los registros de vuelo de prueba reales."
+    },
+    {
+      "key": "t_7d88f51ef52c",
+      "source": "部件尚未解锁",
+      "value": "Pieza aún no desbloqueada"
+    },
+    {
+      "key": "t_988871b02a28",
+      "source": "部件局部轴",
+      "value": "Eje local parcial"
+    },
+    {
+      "key": "t_c3eb3b070a0c",
+      "source": "配平系数",
+      "value": "Coeficiente de compensación"
+    },
+    {
+      "key": "t_39d09730dc80",
+      "source": "配重",
+      "value": "Lastre"
+    },
+    {
+      "key": "t_7990e193fed1",
+      "source": "配重 ",
+      "value": "Contrapeso "
+    },
+    {
+      "key": "t_d0801d41b434",
+      "source": "配重不足 · 还需 ",
+      "value": "Contrapeso insuficiente · Se necesita más "
+    },
+    {
+      "key": "t_64925568fc3e",
+      "source": "配重放在上部改善稳定，代价是增加质量。",
+      "value": "Colocar el contrapeso en la parte superior mejora la estabilidad a expensas del aumento de masa."
+    },
+    {
+      "key": "t_03717b6f1070",
+      "source": "重做",
+      "value": "Rehacer"
+    },
+    {
+      "key": "t_0d0cbac2eee5",
+      "source": "重命名",
+      "value": "Cambiar nombre"
+    },
+    {
+      "key": "t_4c5a69acca79",
+      "source": "重播",
+      "value": "Repetición"
+    },
+    {
+      "key": "t_68891ab35cab",
+      "source": "重新连接",
+      "value": "Reconectar"
+    },
+    {
+      "key": "t_1319c81d39dc",
+      "source": "重看入门引导  ›",
+      "value": "Revise la guía introductoria ›"
+    },
+    {
+      "key": "t_cb5d682bac3d",
+      "source": "重置",
+      "value": "Restablecer"
+    },
+    {
+      "key": "t_8e864203241b",
+      "source": "重试提交",
+      "value": "Reintentar envío"
+    },
+    {
+      "key": "t_5081ead9bbce",
+      "source": "重量",
+      "value": "Peso"
+    },
+    {
+      "key": "t_bd7dbdf02196",
+      "source": "金币  ",
+      "value": "Monedas de oro  "
+    },
+    {
+      "key": "t_e55f88c1ebbc",
+      "source": "金币不足",
+      "value": "Monedas de oro insuficientes"
+    },
+    {
+      "key": "t_2b5240a1b4c9",
+      "source": "金币不足，完成高度挑战获取金币。",
+      "value": "Monedas de oro insuficientes, completa el desafío alto para obtener monedas de oro."
+    },
+    {
+      "key": "t_b5d8f52dc875",
+      "source": "金色：空气   蓝色：水",
+      "value": "Oro: Aire Azul: Agua"
+    },
+    {
+      "key": "t_99b9d8b2a57e",
+      "source": "锁定 · ",
+      "value": "Bloquear · "
+    },
+    {
+      "key": "t_8518dd1e6896",
+      "source": "长喷射",
+      "value": "Chorro largo"
+    },
+    {
+      "key": "t_0cbd5adcebc6",
+      "source": "长期第 ",
+      "value": "Largo plazo "
+    },
+    {
+      "key": "t_a42618e2a440",
+      "source": "长期纪录",
+      "value": "Registro a largo plazo"
+    },
+    {
+      "key": "t_41a400016988",
+      "source": "长窄尾翼",
+      "value": "Cola larga y estrecha"
+    },
+    {
+      "key": "t_a67405219105",
+      "source": "长连接器",
+      "value": "Conector largo"
+    },
+    {
+      "key": "t_d78d51361fe5",
+      "source": "阀门开启后保持连接",
+      "value": "Mantener conectado después de que se abre la válvula"
+    },
+    {
+      "key": "t_10bcbccb050f",
+      "source": "阻力倍率越低，越利于冲高。",
+      "value": "Cuanto menor sea el multiplicador de resistencia, mejor será para aumentar."
+    },
+    {
+      "key": "t_717d20eacf1b",
+      "source": "隔离副瓶，按预设延时开启独立喷嘴；不自动分离，阀体增重并损失部分流量。",
+      "value": "Aislar la botella auxiliar y abrir la boquilla independiente según el retardo preestablecido; sin separación automática, el cuerpo de la válvula ganará peso y perderá parte del flujo."
+    },
+    {
+      "key": "t_3c5066f0dbed",
+      "source": "零件会归还，已购买的材料永久保留。这次清空可以撤销。",
+      "value": "Las piezas se devolverán y los materiales adquiridos se conservarán permanentemente. Esta limpieza se puede deshacer."
+    },
+    {
+      "key": "t_2226af143cfe",
+      "source": "零件已回到取料盘 · 可撤销这次重置",
+      "value": "Las piezas se han devuelto a la bandeja de recogida · Este reinicio se puede deshacer"
+    },
+    {
+      "key": "t_e95cd72c6028",
+      "source": "零件缺失、位置或自动时序超出范围",
+      "value": "Falta pieza, posición o sincronización automática fuera de rango"
+    },
+    {
+      "key": "t_af57769915e3",
+      "source": "需要完成自动分离",
+      "value": "Es necesario completar la separación automática"
+    },
+    {
+      "key": "t_97c81bd4c4cb",
+      "source": "需要至少 ",
+      "value": "Requiere al menos "
+    },
+    {
+      "key": "t_bba4a348d17a",
+      "source": "需要观察",
+      "value": "Necesidad de observar"
+    },
+    {
+      "key": "t_a5619a7140d7",
+      "source": "面积 ",
+      "value": "Área "
+    },
+    {
+      "key": "t_4817ee00228a",
+      "source": "面积、后置距离和对称性提供稳定；同时增加阻力和质量。",
+      "value": "El área, la distancia hacia atrás y la simetría proporcionan estabilidad; mientras aumenta la resistencia y la masa."
+    },
+    {
+      "key": "t_6f2a4a02e60e",
+      "source": "顶部",
+      "value": "Arriba"
+    },
+    {
+      "key": "t_26b0ffa327e4",
+      "source": "顶部已有连接结构，请把头锥安装到上层瓶体",
+      "value": "Hay una estructura de conexión en la parte superior; instale la punta cónica en el cuerpo superior de la botella."
+    },
+    {
+      "key": "t_be14bff0df79",
+      "source": "顶部撤销按钮可返回上一步。",
+      "value": "El botón deshacer en la parte superior puede volver al paso anterior."
+    },
+    {
+      "key": "t_bd8dbd572473",
+      "source": "预算",
+      "value": "Presupuesto"
+    },
+    {
+      "key": "t_eaff3e0c219e",
+      "source": "预算 ",
+      "value": "Presupuesto "
+    },
+    {
+      "key": "t_7610a7397ead",
+      "source": "预算使用\n",
+      "value": "Uso del presupuesto\n"
+    },
+    {
+      "key": "t_0c021a33efb2",
+      "source": "预装衰减辅助推力，增加迎风阻力；装偏了也会产生力矩。",
+      "value": "Preinstalado para atenuar el empuje auxiliar y aumentar la resistencia a barlovento; si se instala desalineado, también se generará torsión."
+    },
+    {
+      "key": "t_341d8174c0af",
+      "source": "预览分享卡",
+      "value": "Tarjeta para compartir vista previa"
+    },
+    {
+      "key": "t_2deceb2b1c09",
+      "source": "预设开启延时，始终保持连接。串联阀门延时累加。",
+      "value": "Retraso de inicio predeterminado, mantener siempre conectado. Se acumulan retrasos en las válvulas en serie."
+    },
+    {
+      "key": "t_6e391de271cb",
+      "source": "预设气压",
+      "value": "Presión de aire preestablecida"
+    },
+    {
+      "key": "t_d9576ca3545a",
+      "source": "预设自动执行，起飞后不能改变。",
+      "value": "El valor preestablecido se ejecuta automáticamente y no se puede cambiar después del despegue."
+    },
+    {
+      "key": "t_ef640a4bf0cf",
+      "source": "飞得过高 · 超出 ",
+      "value": "Volando demasiado alto · Más allá "
+    },
+    {
+      "key": "t_28938196086a",
+      "source": "飞行中",
+      "value": "En vuelo"
+    },
+    {
+      "key": "t_9536556c1be9",
+      "source": "飞行偏斜：把尾翼移到下部并均匀分布。",
+      "value": "Desviación del vuelo: Mover la cola hacia la parte inferior y distribuirla uniformemente."
+    },
+    {
+      "key": "t_4ba8f6dbec13",
+      "source": "飞行分析",
+      "value": "Análisis de vuelo"
+    },
+    {
+      "key": "t_183ad8a79896",
+      "source": "飞行未确认落地 · 本次不判达成",
+      "value": "El vuelo no ha confirmado el aterrizaje. Esta vez no se considerará un éxito."
+    },
+    {
+      "key": "t_278f9e4abc5e",
+      "source": "飞行模型已更新；可查看测量差异，请在当前版本重新复测。",
+      "value": "El modelo de vuelo ha sido actualizado; Se pueden ver las diferencias de medición; vuelva a realizar la prueba en la versión actual."
+    },
+    {
+      "key": "t_98c98c3f7ee1",
+      "source": "飞行详情  ›",
+      "value": "Detalles del vuelo ›"
+    },
+    {
+      "key": "t_880094e0b89d",
+      "source": "飞行遥测",
+      "value": "Telemetría de vuelo"
+    },
+    {
+      "key": "t_495c1db1ae5a",
+      "source": "飞过 ",
+      "value": "Sobrevolar "
+    },
+    {
+      "key": "t_0279d81fc1d8",
+      "source": "首份飞行报告",
+      "value": "Primer informe de vuelo"
+    },
+    {
+      "key": "t_7d925d2e9650",
+      "source": "首次 +",
+      "value": "Primera vez +"
+    },
+    {
+      "key": "t_2e994e758374",
+      "source": "首次实测高度 / 时间",
+      "value": "Primera altitud/tiempo medido"
+    },
+    {
+      "key": "t_d2436cb55dd0",
+      "source": "首次里程碑 +",
+      "value": "Primer hito +"
+    },
+    {
+      "key": "t_287217d63a86",
+      "source": "首达 +",
+      "value": "[T1416] Shouda +"
+    },
+    {
+      "key": "t_93c376bb8c61",
+      "source": "高压与容积",
+      "value": "Alta presión y volumen"
+    },
+    {
+      "key": "t_968dd036cbb1",
+      "source": "高度",
+      "value": "Altura"
+    },
+    {
+      "key": "t_8680ad77ed5a",
+      "source": "高度上限",
+      "value": "Límite superior de altura"
+    },
+    {
+      "key": "t_1982613b1ac5",
+      "source": "高度不足 · 还差 ",
+      "value": "Altura insuficiente·No es suficiente "
+    },
+    {
+      "key": "t_7181108823b5",
+      "source": "高度控制",
+      "value": "Control de altura"
+    },
+    {
+      "key": "t_c4914c93c74b",
+      "source": "高度是否更好，要用试飞验证。",
+      "value": "Es necesario verificar si la altura es mejor mediante un vuelo de prueba."
+    },
+    {
+      "key": "t_eddc804b871d",
+      "source": "高度还差 ",
+      "value": "La altura aún es baja "
+    },
+    {
+      "key": "t_795daa726164",
+      "source": "高度里程碑已完成 · 继续研究与收藏自己的作品",
+      "value": "Se ha completado un hito de alto nivel · Continúe investigando y recopilando sus propios trabajos"
+    },
+    {
+      "key": "t_989f3f639cdd",
+      "source": "高爆发",
+      "value": "Ráfaga alta"
+    },
+    {
+      "key": "t_360f84fe5ce5",
+      "source": "高速喷嘴",
+      "value": "Boquilla de alta velocidad"
+    },
+    {
+      "key": "t_f5d8285b3d5a",
+      "source": "鼠标造法",
+      "value": "Cómo crear un mouse"
+    },
+    {
+      "key": "t_7ef98180db8b",
+      "source": "＋ 另存当前",
+      "value": "+ Guardar actual"
+    },
+    {
+      "key": "t_d5e00547931e",
+      "source": "，两次都完整飞过 10 m",
+      "value": ", voló completamente más de 10 m dos veces"
+    },
+    {
+      "key": "t_da85ce97c611",
+      "source": "，再重新充气试飞。",
+      "value": "y luego volver a inflarlo para el vuelo de prueba."
+    },
+    {
+      "key": "t_2d077276a2e9",
+      "source": "：延时 ",
+      "value": ": Retraso "
+    },
+    {
+      "key": "t_74214c7f737f",
+      "source": "；或完成「",
+      "value": "; o completo \""
+    }
+  ]
+}

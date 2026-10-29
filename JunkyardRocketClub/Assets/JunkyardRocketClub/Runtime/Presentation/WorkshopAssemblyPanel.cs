@@ -150,27 +150,27 @@ namespace JunkyardRocketClub
         void UpdateDetails()
         {
             var p=owner.Selected;var d=p.definition;var c=owner.Candidate;
-            if(owner.Mode==AssemblyInspectionMode.SelectPart){title.text="选择组件";state.text=FilteredCount+" 个实例 · 名称 / 编号 / 状态";details.text="列表选择与模型选择相同\n不改变镜头或安装位置";return;}
-            title.text=owner.Mode==AssemblyInspectionMode.Replace?"更换"+WorkshopShop.CategoryName(d.kind):owner.IsAdjusting?"调整 · "+ClubText.Part(d):ClubText.Part(d);
-            state.text=(p.attached?"已安装":"散件 · 未安装")+"  /  #"+p.instanceNumber.ToString("D2")+(owner.Mode==AssemblyInspectionMode.Replace?"  /  "+FilteredCount+" 款 · 向下滚动":"");
+            if(owner.Mode==AssemblyInspectionMode.SelectPart){ClubLocaleView.Set(title,"选择组件");ClubLocaleView.Set(state,FilteredCount+" 个实例 · 名称 / 编号 / 状态");ClubLocaleView.Set(details,"列表选择与模型选择相同\n不改变镜头或安装位置");return;}
+            ClubLocaleView.Set(title,owner.Mode==AssemblyInspectionMode.Replace?"更换"+WorkshopShop.CategoryName(d.kind):owner.IsAdjusting?"调整 · "+ClubText.Part(d):ClubText.Part(d));
+            ClubLocaleView.Set(state,(p.attached?"已安装":"散件 · 未安装")+"  /  #"+p.instanceNumber.ToString("D2")+(owner.Mode==AssemblyInspectionMode.Replace?"  /  "+FilteredCount+" 款 · 向下滚动":""));
             if(owner.Mode==AssemblyInspectionMode.Replace&&c)
             {
-                details.text=ClubText.Part(c)+" · 预览\n质量 "+(d.mass*1000).ToString("F0")+" → "+(c.mass*1000).ToString("F0")+" g\n"+
+                ClubLocaleView.Set(details,ClubText.Part(c)+" · 预览\n质量 "+(d.mass*1000).ToString("F0")+" → "+(c.mass*1000).ToString("F0")+" g\n"+
                     (d.kind==PartKind.Fin?"面积 "+(d.finArea*10000).ToString("F0")+" → "+(c.finArea*10000).ToString("F0")+" cm²\n":"")+
-                    "强度 "+d.strength.ToString("F0")+" → "+c.strength.ToString("F0")+"   阻力 "+d.drag.ToString("F2")+" → "+c.drag.ToString("F2");
+                    "强度 "+d.strength.ToString("F0")+" → "+c.strength.ToString("F0")+"   阻力 "+d.drag.ToString("F2")+" → "+c.drag.ToString("F2"));
                 bool locked=owner.session.progress.data.goals<c.unlockGoal&&!owner.session.IsLoan(c),owned=owner.session.progress.Owns(c)||owner.session.IsLoan(c);
-                confirm.text=locked?"达到 "+ClubProgress.Targets[Mathf.Clamp(c.unlockGoal-1,0,7)]+" m 解锁":owned?"确认更换":"购买并更换 · "+c.price;
+                ClubLocaleView.Set(confirm,locked?"达到 "+ClubProgress.Targets[Mathf.Clamp(c.unlockGoal-1,0,7)]+" m 解锁":owned?"确认更换":"购买并更换 · "+c.price);
                 confirm.SetEnabled(!locked&&(owned||owner.session.progress.data.coins>=c.price));
                 foreach(var tile in library.Query<Button>(className:"part-tile").ToList())tile.EnableInClassList("chosen",ReferenceEquals(tile.userData,c));
             }
             else if(owner.IsAdjusting)
             {
-                bool valid=owner.session.ValidAssemblyPose(p);details.text=(owner.Readout??"任意角度 · 可撤销")+"  /  "+(valid?"连接有效":"连接无效");confirm.SetEnabled(valid);
-                if(undo!=null){undo.text=owner.session.EditingAssemblyPose?"取消输入":"撤销";undo.SetEnabled(owner.session.EditingAssemblyPose||owner.AdjustmentUndoCount>0&&owner.session.CanUndo);}
-                confirm.text=owner.session.EditingAssemblyPose?"保存并返回":"返回";
+                bool valid=owner.session.ValidAssemblyPose(p);ClubLocaleView.Set(details,(owner.Readout??"任意角度 · 可撤销")+"  /  "+(valid?"连接有效":"连接无效"));confirm.SetEnabled(valid);
+                if(undo!=null){ClubLocaleView.Set(undo,owner.session.EditingAssemblyPose?"取消输入":"撤销");undo.SetEnabled(owner.session.EditingAssemblyPose||owner.AdjustmentUndoCount>0&&owner.session.CanUndo);}
+                ClubLocaleView.Set(confirm,owner.session.EditingAssemblyPose?"保存并返回":"返回");
             }
-            else if(owner.Mode==AssemblyInspectionMode.Loose)details.text="拖动散件，完成后放在工作台\n"+(owner.Readout??"");
-            else details.text=WorkshopShop.PartData(d)+"\n材料用量 "+d.buildCost;
+            else if(owner.Mode==AssemblyInspectionMode.Loose)ClubLocaleView.Set(details,"拖动散件，完成后放在工作台\n"+(owner.Readout??""));
+            else ClubLocaleView.Set(details,WorkshopShop.PartData(d)+"\n材料用量 "+d.buildCost);
         }
         Rect Bounds(VisualElement e)=>WorkshopSpatialUI.ElementBounds(root,e);
         bool PlanePoint(Ray ray,out Vector2 point,out float t,bool clip=true)

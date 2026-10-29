@@ -1,0 +1,38 @@
+{
+  "scope": "Unity in-game replay/export polish; existing project brand and renderer retained.",
+  "brief": {
+    "device": "Actual player rocket and measured flight data",
+    "brand": "Existing cream/ink-green/orange and Chinese sans; physical water spray retained",
+    "timing": "30 fps mobile encoding budget; 1 s title, selected replay, 1.5 s result hold",
+    "audio": "Reconstructed original game event sounds, no fabricated soundtrack"
+  },
+  "review": [
+    {
+      "lens": "director",
+      "evidence": [
+        "PC/film-sheet.png",
+        "Phone/film-sheet.png"
+      ],
+      "finding": "Flight remains the focal action. Title and score are deliberate held states. Wide view intentionally makes the rocket smaller; follow remains the default."
+    },
+    {
+      "lens": "art-copy-ui",
+      "evidence": [
+        "Phone/result-ready.png",
+        "Phone/studio-open.png",
+        "Phone/studio-style.png",
+        "PC/film-outro.png"
+      ],
+      "fixed": [
+        "Footer icon/label overlap on phone",
+        "Collapsed result primary buttons",
+        "Generic slider thumb over filmstrip",
+        "Unnecessary English overlay labels"
+      ],
+      "remaining": "Portrait preview is letterboxed in the landscape editor; encoded portrait fills its own frame."
+    }
+  ],
+  "checks": "Actual Editor input and media decode results are in per-platform validation.json and media-check.json. No Player/device build or device-native sharing test.",
+  "openP0": 0,
+  "openP1": 0
+}

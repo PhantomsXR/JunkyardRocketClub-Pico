@@ -18,7 +18,7 @@ namespace JunkyardRocketClub
             if(owner.session.progress==null)return;
             if(level!=owner.Level)
             {
-                level=owner.Level;label.text="发射台 Lv."+level;ring.startColor=ring.endColor=level>=3?WorkshopArt.Orange:WorkshopArt.Teal;
+                level=owner.Level;ClubLocaleView.Set(label,"发射台 Lv."+level);ring.startColor=ring.endColor=level>=3?WorkshopArt.Orange:WorkshopArt.Teal;
                 for(int i=0;i<3;i++)
                 {
                     var t=pad.Find("Support "+i);if(!t)t=WorkshopArt.Shape("Support "+i,PrimitiveType.Cube,pad,new Vector3(Mathf.Cos(i*Mathf.PI*2/3)*.27f,.13f,Mathf.Sin(i*Mathf.PI*2/3)*.27f),new Vector3(.035f,.26f,.035f),WorkshopArt.TealMat).transform;

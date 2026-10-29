@@ -10,6 +10,8 @@ namespace JunkyardRocketClub
         readonly Vector4[] impacts=new Vector4[4];int nextImpact;Mesh mesh;Renderer surface;MaterialPropertyBlock properties;
         internal Vector4[] WaveImpacts=>impacts;
         public int ImpactCount {get;private set;}
+        public float SimulationTime {get;set;}=float.NaN;
+        float Clock=>float.IsNaN(SimulationTime)?Time.time:SimulationTime;
         public int SurfaceVertices=>mesh?mesh.vertexCount:0;
         public void Setup(bool mobile)
         {
@@ -45,16 +47,16 @@ namespace JunkyardRocketClub
             return Level+wind*(1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.74f,1,Radius(p))));
         }
         public void Impact(Vector3 point,float speed)
-        {if(!Contains(point))return;ImpactCount++;impacts[nextImpact++%impacts.Length]=new Vector4(point.x,point.z,Time.time,Mathf.Clamp(speed/8,.2f,1.5f));PushImpacts();}
+        {if(!Contains(point))return;ImpactCount++;impacts[nextImpact++%impacts.Length]=new Vector4(point.x,point.z,Clock,Mathf.Clamp(speed/8,.2f,1.5f));PushImpacts();}
         internal void SetMovingContact(Texture texture,Vector4 rect,bool active)
         {if(properties==null||!surface)return;properties.SetTexture("_DynamicContactMask",texture?texture:Texture2D.blackTexture);properties.SetVector("_DynamicContactRect",rect);properties.SetFloat("_DynamicContactActive",active?1:0);surface.SetPropertyBlock(properties);}
-        void PushImpacts(){properties.SetVectorArray("_LakeImpacts",impacts);surface.SetPropertyBlock(properties);}
+        void PushImpacts(){if(properties==null||!surface)return;properties.SetVectorArray("_LakeImpacts",impacts);surface.SetPropertyBlock(properties);}
         public void FloatBody(Rigidbody body,float capacityLitres,float span)
         {
             for(int i=0;i<3;i++)
             {
                 Vector3 point=body.position+body.transform.up*((i-1)*span*.35f);if(!Contains(point))continue;
-                float sub=Mathf.Clamp01((HeightAt(point,Time.time)-point.y+.07f)/.14f);
+                float sub=Mathf.Clamp01((HeightAt(point,Clock)-point.y+.07f)/.14f);
                 body.AddForceAtPosition((Vector3.up*(Mathf.Max(.01f,capacityLitres)*9.81f)-body.GetPointVelocity(point)*body.mass*3.5f)*sub/3,point,ForceMode.Force);
             }
         }

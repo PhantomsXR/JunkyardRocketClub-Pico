@@ -28,3 +28,23 @@ sysinfo.txt
 *.jks
 *.p12
 *.pfx
+
+# Private development leaderboard service credentials (outside Unity Assets).
+/.local/leaderboard/
+
+# Local browser automation sessions and generated presentation output.
+/.playwright-cli/
+/output/
+
+# Generated validation saves and encoded media; keep reports and screenshots.
+/Design/**/Validation/runs/
+/Design/**/*.bak
+/Design/**/*.mp4
+/Design/**/*.avi
+/Design/**/*.partial.*
+
+# Editor and tooling caches.
+__pycache__/
+*.pyc
+.vscode/
+.idea/

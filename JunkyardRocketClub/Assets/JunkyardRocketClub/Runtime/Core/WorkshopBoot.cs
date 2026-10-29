@@ -201,7 +201,7 @@ namespace JunkyardRocketClub
             var go=Instantiate(title=="试 射"&&assets.launchButtonPrefab?assets.launchButtonPrefab:assets.buttonPrefab,world);go.name=title;go.transform.position=pos;
             var button=go.GetComponent<WorkshopButton>();button.Configure(action,session.feedback);
             button.SetPaint(material);
-            button.label.text=title;
+            ClubLocaleView.Set(button.label,title);
             var glyph=button.cap.Find("Glyph Launch")??button.cap.Find("Glyph Undo");bool emblem=title=="试 射"||title=="撤销"||title=="重置";
             if(glyph){glyph.gameObject.SetActive(emblem);if(title=="重置"){glyph.Find("Undo arrow").gameObject.SetActive(false);glyph.Find("Reset arrow").gameObject.SetActive(true);}}
             if(emblem)
@@ -220,7 +220,7 @@ namespace JunkyardRocketClub
         TMP_Text Text(string text,Vector3 pos,Vector2 size,float font,Color color)
         {
             var go=new GameObject("Label "+text);go.transform.SetParent(world,false);go.transform.position=pos;
-            var tmp=go.AddComponent<TextMeshPro>();tmp.font=WorkshopAssets.Get<TMP_FontAsset>("Fonts/ClubChinese")??TMP_Settings.defaultFontAsset;tmp.text=text;tmp.fontSize=font;tmp.color=color;tmp.alignment=TextAlignmentOptions.Center;tmp.textWrappingMode=TextWrappingModes.Normal;tmp.rectTransform.sizeDelta=size;
+            var tmp=go.AddComponent<TextMeshPro>();tmp.font=WorkshopAssets.Get<TMP_FontAsset>("Fonts/ClubChinese")??TMP_Settings.defaultFontAsset;ClubLocaleView.Set(tmp,text);tmp.fontSize=font;tmp.color=color;tmp.alignment=TextAlignmentOptions.Center;tmp.textWrappingMode=TextWrappingModes.Normal;tmp.rectTransform.sizeDelta=size;
             tmp.enableAutoSizing=true;tmp.fontSizeMin=font*.65f;tmp.fontSizeMax=font;return tmp;
         }
     }

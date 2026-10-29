@@ -104,32 +104,32 @@ namespace JunkyardRocketClub
             if(title==null)return;
             if(liquidDefinition)
             {
-                title.text=liquidDefinition.title;kind.text="液体补给";
-                data.text="密度系数 "+liquidDefinition.density.ToString("F2")+"\n喷射效率 "+Mathf.RoundToInt(liquidDefinition.flowEfficiency*100)+"%\n气泡气压 +"+liquidDefinition.carbonation.ToString("F0")+" 格";
-                hint.text=liquidDefinition.description;price.text="俱乐部补给 · 免费";take.style.display=DisplayStyle.Flex;take.text=shop.session.rig.touch?(shop.session.bottle?"选用并注入 30%":"请先安装瓶体"):"选择此液体";take.SetEnabled(shop.session.CanEdit&&(!shop.session.rig.touch||shop.session.bottle));
-                if(pin!=null){pin.style.display=shop.session.rig.touch?DisplayStyle.None:DisplayStyle.Flex;pin.text=shop.inspectorMotion?.Pinned==true?"跟随物件":"固定面板";}return;
+                ClubLocaleView.Set(title,liquidDefinition.title);ClubLocaleView.Set(kind,"液体补给");
+                ClubLocaleView.Set(data,"密度系数 "+liquidDefinition.density.ToString("F2")+"\n喷射效率 "+Mathf.RoundToInt(liquidDefinition.flowEfficiency*100)+"%\n气泡气压 +"+liquidDefinition.carbonation.ToString("F0")+" 格");
+                ClubLocaleView.Set(hint,liquidDefinition.description);ClubLocaleView.Set(price,"俱乐部补给 · 免费");take.style.display=DisplayStyle.Flex;ClubLocaleView.Set(take,shop.session.rig.touch?(shop.session.bottle?"选用并注入 30%":"请先安装瓶体"):"选择此液体");take.SetEnabled(shop.session.CanEdit&&(!shop.session.rig.touch||shop.session.bottle));
+                if(pin!=null){pin.style.display=shop.session.rig.touch?DisplayStyle.None:DisplayStyle.Flex;ClubLocaleView.Set(pin,shop.inspectorMotion?.Pinned==true?"跟随物件":"固定面板");}return;
             }
             if(!definition)return;
-            title.text=ClubText.Part(definition);data.text=inspection?WorkshopShop.PartData(definition):WorkshopShop.PartData(definition).Split('\n')[0];kind.text=inspection?"正在查看 · "+WorkshopShop.CategoryName(definition.kind):WorkshopShop.CategoryName(definition.kind);
+            ClubLocaleView.Set(title,ClubText.Part(definition));ClubLocaleView.Set(data,inspection?WorkshopShop.PartData(definition):WorkshopShop.PartData(definition).Split('\n')[0]);ClubLocaleView.Set(kind,inspection?"正在查看 · "+WorkshopShop.CategoryName(definition.kind):WorkshopShop.CategoryName(definition.kind));
             var progress=shop.session.progress;if(progress==null)return;
             bool loan=shop.session.IsLoan(definition),locked=!loan&&progress.data.goals<definition.unlockGoal,owned=progress.Owns(definition)||loan;
-            hint.text=inspection?WorkshopShop.PartHint(definition):locked?"达到 "+ClubProgress.Targets[Mathf.Clamp(definition.unlockGoal-1,0,7)]+" 米解锁":owned?"已拥有 · 永久免费取用":definition.price+" 金币 · 持有 "+progress.data.coins;
-            if(!inspection&&owned)hint.text="费用 "+definition.buildCost+" · "+(loan?"免费借用":"免费取用");
-            if(price!=null)price.text="材料 "+definition.buildCost+" · "+(loan?"借用免费":locked?"尚未解锁":owned?"取用免费":"购价 "+definition.price+" 金币");
-            if(pin!=null){pin.style.display=inspection&&!shop.session.rig.touch?DisplayStyle.Flex:DisplayStyle.None;pin.text=shop.inspectorMotion?.Pinned==true?"跟随物件":"固定面板";}
+            ClubLocaleView.Set(hint,inspection?WorkshopShop.PartHint(definition):locked?"达到 "+ClubProgress.Targets[Mathf.Clamp(definition.unlockGoal-1,0,7)]+" 米解锁":owned?"已拥有 · 永久免费取用":definition.price+" 金币 · 持有 "+progress.data.coins);
+            if(!inspection&&owned)ClubLocaleView.Set(hint,"费用 "+definition.buildCost+" · "+(loan?"免费借用":"免费取用"));
+            if(price!=null)ClubLocaleView.Set(price,"材料 "+definition.buildCost+" · "+(loan?"借用免费":locked?"尚未解锁":owned?"取用免费":"购价 "+definition.price+" 金币"));
+            if(pin!=null){pin.style.display=inspection&&!shop.session.rig.touch?DisplayStyle.Flex:DisplayStyle.None;ClubLocaleView.Set(pin,shop.inspectorMotion?.Pinned==true?"跟随物件":"固定面板");}
             take.style.display=inspection?DisplayStyle.Flex:DisplayStyle.None;
-            take.text=loan?"借用一件":locked?"尚未解锁":owned?"拿取一件":progress.data.coins<definition.price?"金币不足": "购买并拿取";
+            ClubLocaleView.Set(take,loan?"借用一件":locked?"尚未解锁":owned?"拿取一件":progress.data.coins<definition.price?"金币不足": "购买并拿取");
             take.SetEnabled(shop.session.CanEdit&&!locked&&(owned||progress.data.coins>=definition.price));
             if(inspection&&shop.session.rig.touch&&Actual)
             {
                 bool ready=Actual.definition.kind==PartKind.Bottle||shop.session.bottle;
-                take.text=Actual.attached?"此件已安装":ready?(Phone.NeedsWorkbenchView?"带到工作台安装":"安装此件"):"先安装瓶体";
+                ClubLocaleView.Set(take,Actual.attached?"此件已安装":ready?(Phone.NeedsWorkbenchView?"带到工作台安装":"安装此件"):"先安装瓶体");
                 take.SetEnabled(shop.session.CanEdit&&!Actual.attached&&ready);
             }
             else if(inspection&&WorkshopLooseLayout.UsesPointer(shop.session))
             {
                 bool ready=definition.kind==PartKind.Bottle||shop.session.bottle;
-                take.text=!ready?"先安装瓶体":locked?"尚未解锁":owned?(Phone&&Phone.NeedsWorkbenchView?"带到工作台装配":"装入火箭"):(Phone&&Phone.NeedsWorkbenchView?"购买并带到工作台":"购买并装入");
+                ClubLocaleView.Set(take,!ready?"先安装瓶体":locked?"尚未解锁":owned?(Phone&&Phone.NeedsWorkbenchView?"带到工作台装配":"装入火箭"):(Phone&&Phone.NeedsWorkbenchView?"购买并带到工作台":"购买并装入"));
                 take.SetEnabled(ready&&shop.session.CanEdit&&!locked&&(owned||progress.data.coins>=definition.price));
             }
             if(inspection)

@@ -1,0 +1,370 @@
+{
+    "passed": true,
+    "failure": "",
+    "checks": [
+        "Catalog retains the original 32 parts and adds three unique parts",
+        "Prepare B02 with three symmetric fins",
+        "Blowdown stays finite, conserves gas and settles at ambient: 1E-05",
+        "Blowdown stays finite, conserves gas and settles at ambient: 4E-05",
+        "Air duration follows nozzle flow rather than a fixed 0.3 seconds",
+        "Water expulsion expands and cools a conserved gas charge",
+        "Wet phase follows the chosen polytropic expansion",
+        "Ambient air supplies no free thrust",
+        "A sealed nozzle does not lose gas",
+        "A weak charge stops expelling water at ambient without creating suction",
+        "Launch mass includes compressed air",
+        "Contact cannot restart propulsion or a delayed unit",
+        "Complete gas-aware trajectories are repeatable",
+        "Reservoir impulse converges across 36 and 144 Hz caller steps",
+        "Finite complete flight at fill 0",
+        "Finite complete flight at fill 0.05",
+        "Finite complete flight at fill 0.3",
+        "Finite complete flight at fill 0.6",
+        "Finite complete flight at fill 0.85",
+        "Prepare B01 with three symmetric fins",
+        "Install U04 at root",
+        "Sleeve adds mass and reduces body drag on B01",
+        "Prepare B02 with three symmetric fins",
+        "Install U04 at root",
+        "Sleeve adds mass and reduces body drag on B02",
+        "Prepare B04 with three symmetric fins",
+        "Install U04 at root",
+        "Sleeve adds mass and reduces body drag on B04",
+        "Prepare B06 with three symmetric fins",
+        "Install U04 at root",
+        "Sleeve adds mass and reduces body drag on B06",
+        "Prepare B07 with three symmetric fins",
+        "Install U04 at root",
+        "Sleeve adds mass and reduces body drag on B07",
+        "Prepare B08 with three symmetric fins",
+        "Install U04 at root",
+        "Sleeve adds mass and reduces body drag on B08",
+        "Sleeve has both winning and losing cases in the sampled builds (2 / 34)",
+        "Prepare B02 with three symmetric fins",
+        "Available native action part-U03",
+        "Pointer reaches part-U03",
+        "Available native action socket-0",
+        "Pointer reaches socket-0",
+        "Tail rail moves real fins without changing their saved adjustment",
+        "Tail extension trades mass and drag for a stronger stability lever",
+        "Duplicate tail rails on the same bottle are rejected",
+        "Available native action part-U04",
+        "Pointer reaches part-U04",
+        "Available native action socket-0",
+        "Pointer reaches socket-0",
+        "Duplicate sleeves on the same bottle are rejected",
+        "Functional parts survive blueprint restoration",
+        "Reload does not apply the tail offset twice",
+        "Undo preserves the functional attachment graph",
+        "Restore complete functional build",
+        "Functional build passes preparation",
+        "Transfer completes",
+        "Actual launch begins",
+        "Live flight reaches a real gas-discharge phase",
+        "Actual rigidbody settles",
+        "Camera returns after contact",
+        "Report records both wet and gas propulsion under the new model",
+        "Air transition is recorded without detaching a bottle",
+        "Actual flight completes the tail-extension experiment",
+        "Actual flight completes the air-relay experiment",
+        "Actual flight completes the sleeve experiment",
+        "Original version-one blueprints remain loadable",
+        "Prepare B02 with three symmetric fins",
+        "Install J05 at root",
+        "Install B02 at 0d302a1a73974c14a8375486f449cccb/upper",
+        "Install P01 at ffe9adc895aa447f8629eebf540fb1e9/bottom",
+        "Install F01 at ffe9adc895aa447f8629eebf540fb1e9/body",
+        "Install U03 at ffe9adc895aa447f8629eebf540fb1e9/body",
+        "Install U04 at ffe9adc895aa447f8629eebf540fb1e9/body",
+        "An upper bottle's fin rail does not move the root fins",
+        "An upper sleeve reduces its own bottle drag without changing root drag",
+        "Remove upper-bottle test modules through blueprint restoration",
+        "A valve-fed bottle accepts its own nozzle",
+        "Valve isolates, delays and restricts its own outlet while remaining attached",
+        "Available native action selection-adjust",
+        "Pointer reaches selection-adjust",
+        "Valve inspector exposes ignition without irrelevant separation controls",
+        "Available native action timing-apply",
+        "Pointer reaches timing-apply",
+        "Native slider applies the independent valve delay",
+        "Valve timing survives save/load without auto separation",
+        "Functional build passes preparation",
+        "Transfer completes",
+        "Actual launch begins",
+        "Actual rigidbody settles",
+        "Camera returns after contact",
+        "Actual valve ignition preserves the attached upper bottle",
+        "Delayed propulsion gap cannot claim final burnout or apogee",
+        "Delayed experiment graph marks the measured second ignition",
+        "Actual delayed launch completes the valve experiment",
+        "Functional experiments cannot pay twice",
+        "Prepare B02 with three symmetric fins",
+        "Old-physics results are not presented as a controlled comparison",
+        "Available native action goal-note",
+        "Pointer reaches goal-note",
+        "All three functional experiments are discoverable in the goal chooser",
+        "Available native action modal-close",
+        "Pointer reaches modal-close"
+    ],
+    "errors": [],
+    "fairingProbes": [
+        {
+            "bottle": "B01",
+            "fill": 0.15000000596046448,
+            "pressure": 36.29999923706055,
+            "plain": 11.418131828308105,
+            "sleeve": 10.417915344238281
+        },
+        {
+            "bottle": "B01",
+            "fill": 0.15000000596046448,
+            "pressure": 52.79999923706055,
+            "plain": 19.29521942138672,
+            "sleeve": 17.75933265686035
+        },
+        {
+            "bottle": "B01",
+            "fill": 0.30000001192092896,
+            "pressure": 36.29999923706055,
+            "plain": 17.6632080078125,
+            "sleeve": 16.445743560791016
+        },
+        {
+            "bottle": "B01",
+            "fill": 0.30000001192092896,
+            "pressure": 52.79999923706055,
+            "plain": 28.9949951171875,
+            "sleeve": 27.314868927001953
+        },
+        {
+            "bottle": "B01",
+            "fill": 0.5,
+            "pressure": 36.29999923706055,
+            "plain": 15.484848976135254,
+            "sleeve": 14.529436111450195
+        },
+        {
+            "bottle": "B01",
+            "fill": 0.5,
+            "pressure": 52.79999923706055,
+            "plain": 28.131895065307617,
+            "sleeve": 26.75415802001953
+        },
+        {
+            "bottle": "B02",
+            "fill": 0.15000000596046448,
+            "pressure": 40.70000076293945,
+            "plain": 17.911348342895508,
+            "sleeve": 16.76641082763672
+        },
+        {
+            "bottle": "B02",
+            "fill": 0.15000000596046448,
+            "pressure": 59.20000076293945,
+            "plain": 30.263782501220703,
+            "sleeve": 28.671903610229492
+        },
+        {
+            "bottle": "B02",
+            "fill": 0.30000001192092896,
+            "pressure": 40.70000076293945,
+            "plain": 25.530988693237305,
+            "sleeve": 24.324573516845703
+        },
+        {
+            "bottle": "B02",
+            "fill": 0.30000001192092896,
+            "pressure": 59.20000076293945,
+            "plain": 41.96208190917969,
+            "sleeve": 40.58336639404297
+        },
+        {
+            "bottle": "B02",
+            "fill": 0.5,
+            "pressure": 40.70000076293945,
+            "plain": 20.93697166442871,
+            "sleeve": 19.986072540283203
+        },
+        {
+            "bottle": "B02",
+            "fill": 0.5,
+            "pressure": 59.20000076293945,
+            "plain": 38.51054382324219,
+            "sleeve": 37.37981033325195
+        },
+        {
+            "bottle": "B04",
+            "fill": 0.15000000596046448,
+            "pressure": 62.0,
+            "plain": 44.6131591796875,
+            "sleeve": 43.61082077026367
+        },
+        {
+            "bottle": "B04",
+            "fill": 0.15000000596046448,
+            "pressure": 62.0,
+            "plain": 44.6131591796875,
+            "sleeve": 43.61082077026367
+        },
+        {
+            "bottle": "B04",
+            "fill": 0.30000001192092896,
+            "pressure": 62.0,
+            "plain": 56.301761627197266,
+            "sleeve": 55.72193908691406
+        },
+        {
+            "bottle": "B04",
+            "fill": 0.30000001192092896,
+            "pressure": 62.0,
+            "plain": 56.301761627197266,
+            "sleeve": 55.72193908691406
+        },
+        {
+            "bottle": "B04",
+            "fill": 0.5,
+            "pressure": 62.0,
+            "plain": 44.714111328125,
+            "sleeve": 43.967689514160156
+        },
+        {
+            "bottle": "B04",
+            "fill": 0.5,
+            "pressure": 62.0,
+            "plain": 44.714111328125,
+            "sleeve": 43.967689514160156
+        },
+        {
+            "bottle": "B06",
+            "fill": 0.15000000596046448,
+            "pressure": 62.0,
+            "plain": 50.49470901489258,
+            "sleeve": 50.23572540283203
+        },
+        {
+            "bottle": "B06",
+            "fill": 0.15000000596046448,
+            "pressure": 62.0,
+            "plain": 50.49470901489258,
+            "sleeve": 50.23572540283203
+        },
+        {
+            "bottle": "B06",
+            "fill": 0.30000001192092896,
+            "pressure": 62.0,
+            "plain": 56.740455627441406,
+            "sleeve": 56.632205963134766
+        },
+        {
+            "bottle": "B06",
+            "fill": 0.30000001192092896,
+            "pressure": 62.0,
+            "plain": 56.740455627441406,
+            "sleeve": 56.632205963134766
+        },
+        {
+            "bottle": "B06",
+            "fill": 0.5,
+            "pressure": 62.0,
+            "plain": 29.321725845336914,
+            "sleeve": 28.687894821166992
+        },
+        {
+            "bottle": "B06",
+            "fill": 0.5,
+            "pressure": 62.0,
+            "plain": 29.321725845336914,
+            "sleeve": 28.687894821166992
+        },
+        {
+            "bottle": "B07",
+            "fill": 0.15000000596046448,
+            "pressure": 45.10000228881836,
+            "plain": 23.922670364379883,
+            "sleeve": 22.53827667236328
+        },
+        {
+            "bottle": "B07",
+            "fill": 0.15000000596046448,
+            "pressure": 62.0,
+            "plain": 38.051292419433594,
+            "sleeve": 36.083656311035156
+        },
+        {
+            "bottle": "B07",
+            "fill": 0.30000001192092896,
+            "pressure": 45.10000228881836,
+            "plain": 32.89947509765625,
+            "sleeve": 31.408926010131836
+        },
+        {
+            "bottle": "B07",
+            "fill": 0.30000001192092896,
+            "pressure": 62.0,
+            "plain": 51.44570541381836,
+            "sleeve": 49.51417922973633
+        },
+        {
+            "bottle": "B07",
+            "fill": 0.5,
+            "pressure": 45.10000228881836,
+            "plain": 25.794593811035156,
+            "sleeve": 24.689807891845703
+        },
+        {
+            "bottle": "B07",
+            "fill": 0.5,
+            "pressure": 62.0,
+            "plain": 44.915977478027344,
+            "sleeve": 43.390499114990234
+        },
+        {
+            "bottle": "B08",
+            "fill": 0.15000000596046448,
+            "pressure": 62.0,
+            "plain": 43.17988967895508,
+            "sleeve": 43.058204650878906
+        },
+        {
+            "bottle": "B08",
+            "fill": 0.15000000596046448,
+            "pressure": 62.0,
+            "plain": 43.17988967895508,
+            "sleeve": 43.058204650878906
+        },
+        {
+            "bottle": "B08",
+            "fill": 0.30000001192092896,
+            "pressure": 62.0,
+            "plain": 53.04838180541992,
+            "sleeve": 53.44444274902344
+        },
+        {
+            "bottle": "B08",
+            "fill": 0.30000001192092896,
+            "pressure": 62.0,
+            "plain": 53.04838180541992,
+            "sleeve": 53.44444274902344
+        },
+        {
+            "bottle": "B08",
+            "fill": 0.5,
+            "pressure": 62.0,
+            "plain": 39.76258087158203,
+            "sleeve": 39.454898834228516
+        },
+        {
+            "bottle": "B08",
+            "fill": 0.5,
+            "pressure": 62.0,
+            "plain": 39.76258087158203,
+            "sleeve": 39.454898834228516
+        }
+    ],
+    "heights": [
+        40.04550552368164,
+        15.714771270751953
+    ],
+    "narrowGasDuration": 0.5527769327163696,
+    "wideGasDuration": 0.13750019669532776
+}

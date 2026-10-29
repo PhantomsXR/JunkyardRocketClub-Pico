@@ -1,0 +1,10 @@
+{
+    "passed": false,
+    "failure": "System.InvalidOperationException: zh-Hans coin balance has room for all digits\n  at JunkyardRocketClub.ClubLocalizationPlayCheck.Check (System.Boolean okay, System.String text) [0x0001b] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/Localization/ClubLocalizationPlayCheck.cs:23 \n  at JunkyardRocketClub.ClubLocalizationPlayCheck+<Run>d__26.MoveNext () [0x002a1] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/Localization/ClubLocalizationPlayCheck.cs:74 \n  at JunkyardRocketClub.ClubLocalizationPlayCheck+<Driver>d__25.MoveNext () [0x00265] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/Localization/ClubLocalizationPlayCheck.cs:56 ",
+    "checks": [
+        "System language matching and English fallback",
+        "zh-Hans complete offline table with stable keys",
+        "zh-Hans selection persists"
+    ],
+    "errors": []
+}

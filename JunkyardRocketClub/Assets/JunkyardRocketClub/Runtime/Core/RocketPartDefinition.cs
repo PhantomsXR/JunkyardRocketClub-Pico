@@ -1,10 +1,11 @@
 using System;
+using System.Linq;
 using UnityEngine;
 
 namespace JunkyardRocketClub
 {
     public enum PartKind { Bottle, Nose, Fin, Nozzle, Tape, Weight, Connector, Utility }
-    public enum ModuleAbility { None, Serial, Parallel, Separation, Spring, Balloon }
+    public enum ModuleAbility { None, Serial, Parallel, Separation, Spring, Balloon, FinExtension, Fairing, DelayValve }
     public enum SessionPhase { Build, Mounted, Pumping, Countdown, Flying, Result }
 
     [CreateAssetMenu(menuName = "Junkyard Rocket Club/Part")]
@@ -14,6 +15,7 @@ namespace JunkyardRocketClub
         public string title;
         public ModuleAbility ability;
         public float impulse,auxiliaryThrust,auxiliaryDuration,connectionLoad=10000;
+        public float finExtension,dragMultiplier=1,flowMultiplier=1;
         public string description;
         public PartKind kind;
         public string model;
@@ -37,6 +39,7 @@ namespace JunkyardRocketClub
     [Serializable]
     public struct RocketSpec
     {
+        public string gasId;
         public float dryMass, capacityLitres, fill, pressure, drag, stability, strength, nozzleArea,finStrength;
         public float liquidDensity,flowEfficiency;
         public float motorThrust,motorDuration,motorFuelMass;
@@ -57,20 +60,23 @@ namespace JunkyardRocketClub
         public string failure;
         public bool shedding;
         RocketSpec spec;
-        readonly float initialAir, gasPressure,density,efficiency;
+        readonly float density,efficiency;
+        readonly RocketGasReservoir reservoir=new RocketGasReservoir();
+        bool propulsionStopped,singleGasStarted;
+        public float WaterThrust {get;private set;}
+        public float GasThrust {get;private set;}
+        public float StoredGasMass=>HasUnits?units.Where(u=>!u.removed).Sum(u=>u.tank.GasMass):reservoir.GasMass;
+        public float GasTemperature=>HasUnits?units.Where(u=>!u.removed).Select(u=>u.tank.Temperature).DefaultIfEmpty(RocketGasReservoir.InitialTemperature).Average():reservoir.Temperature;
         float asymmetry;
         public bool HasThrust {get;private set;}
         public RocketSpec CurrentSpec=>spec;
         public float LaunchPressure {get;private set;}
-        float airTime;
 
         public RocketFlight(RocketSpec snapshot)
         {
             spec = snapshot;density=snapshot.liquidDensity>0?snapshot.liquidDensity:1;efficiency=snapshot.flowEfficiency>0?snapshot.flowEfficiency:1;
             water = snapshot.capacityLitres * snapshot.fill;
-            initialAir = Mathf.Max(.04f, snapshot.capacityLitres - water);
-            // Game pressure units are converted internally; no real-world construction UI.
-            gasPressure = 101325f + snapshot.pressure * 8000f;
+            reservoir.Initialize(snapshot.capacityLitres,snapshot.fill,snapshot.pressure,snapshot.gasId);
             pressure = snapshot.pressure;
             LaunchPressure=snapshot.pressure;
             asymmetry = Mathf.Max(0f, .7f - snapshot.stability);
@@ -80,33 +86,25 @@ namespace JunkyardRocketClub
             { failure = "BOTTLE BURST"; finished = true; }
         }
 
-        public float RemainingPressure=>HasUnits?UnitPressure:water>0?pressure:pressure*Mathf.Clamp01(1-airTime/.3f);
-        public float CurrentMass=>HasUnits?UnitMass:Mathf.Max(.04f,spec.dryMass+water*density+spec.motorFuelMass*Mathf.Clamp01(1-elapsed/Mathf.Max(.01f,spec.motorDuration)));
+        public float RemainingPressure=>HasUnits?UnitPressure:reservoir.GaugePressure;
+        public float CurrentMass=>HasUnits?UnitMass:Mathf.Max(.04f,spec.dryMass+water*density+reservoir.GasMass+spec.motorFuelMass*Mathf.Clamp01(1-elapsed/Mathf.Max(.01f,spec.motorDuration)));
         // Shared water/air model supplies Newtons to PhysX at FixedUpdate.
         public Vector3 PropulsionForces(float dt,Vector3 currentVelocity,Vector3? orientation=null)
         {
             if(finished||dt<=0)return Vector3.zero;
             if(HasUnits)return UnitForces(dt,currentVelocity,orientation??Vector3.up);
             elapsed += dt;
-            var mass = Mathf.Max(.04f, spec.dryMass + water*density);
-            float thrust = 0f;
-            if(spec.motorDuration>0)
-            {thrust=elapsed<=spec.motorDuration?spec.motorThrust:0;pressure=0;}
-            else if (water > 0f)
+            float thrust=0;WaterThrust=GasThrust=0;
+            if(!propulsionStopped)
             {
-                var air = Mathf.Max(.04f, spec.capacityLitres - water);
-                var delta = Mathf.Max(0f, gasPressure * Mathf.Pow(initialAir / air, 1.25f) - 101325f);
-                pressure = delta / 8000f;
-                var exhaust = Mathf.Sqrt(2f * delta / (1000f*density));
-                var flow = .68f * efficiency * spec.nozzleArea * exhaust * 1000f;
-                var expelled = Mathf.Min(water, flow * dt);
-                thrust = expelled*density / dt * exhaust;
-                water -= expelled;
-            }
-            else if (airTime < .3f)
-            {
-                airTime += dt;
-                thrust = Mathf.Max(0f, pressure) * .026f * (1f - airTime / .3f);
+                if(spec.motorDuration>0){thrust=elapsed<=spec.motorDuration?spec.motorThrust:0;pressure=0;}
+                else
+                {
+                    thrust=reservoir.Advance(dt,spec.hasNozzle?spec.nozzleArea:0,density,efficiency);
+                    water=reservoir.WaterLitres;pressure=reservoir.GaugePressure;
+                    WaterThrust=reservoir.WaterForce;GasThrust=reservoir.GasForce;
+                    if(GasThrust>.001f&&!singleGasStarted){singleGasStarted=true;AutomaticEvents.Add(new FlightEvent{kind="GAS_DISCHARGE_STARTED",partId="root",time=elapsed,height=position.y});}
+                }
             }
             tilt = asymmetry * Mathf.Clamp(elapsed * .35f, 0f, 1f);
             var direction = new Vector3(Mathf.Sin(elapsed * 3f) * tilt, 1f - tilt * .5f, tilt * .3f).normalized;
@@ -117,9 +115,9 @@ namespace JunkyardRocketClub
         }
         public void UpdateAssembly(RocketSpec value)
         {if(HasUnits){spec.stability=value.stability;spec.finCount=value.finCount;spec.drag=value.drag;spec.baseDrag=value.baseDrag;}else spec=value;asymmetry=Mathf.Max(0,.7f-spec.stability);}
-        public void StopThrustAtContact(){HasThrust=false;}
+        public void StopThrustAtContact(){propulsionStopped=true;HasThrust=false;WaterThrust=GasThrust=0;}
         public void CompleteFlight(string reason)
-        {finished=true;failure=reason;}
+        {StopThrustAtContact();finished=true;failure=reason;}
 
         public void Step(float dt)
         {
@@ -130,7 +128,7 @@ namespace JunkyardRocketClub
             peak = Mathf.Max(peak, position.y);
             if (elapsed > .5f && position.y < .05f && peak < .4f)
             { failure = "LOW THRUST"; finished = true; }
-            else if (elapsed > .5f && velocity.y <= 0f && peak > .4f && !HasPendingUnit)
+            else if (elapsed > .5f && velocity.y <= 0f && peak > .4f && !HasPendingPropulsion && !HasThrust)
             {
                 finished = true;
                 failure = null; // Deterministic scan stops at apogee; it is not a live landing report.

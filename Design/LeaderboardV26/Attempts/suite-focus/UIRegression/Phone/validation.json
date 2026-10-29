@@ -1,0 +1,12 @@
+{
+    "passed": false,
+    "failure": "System.Exception: Native input reaches focused Unity Game view\n  at JunkyardRocketClub.HeightRankingUIPlayCheck.Check (System.Boolean okay, System.String name) [0x00026] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/HeightWorkshop/HeightRankingUIPlayCheck.cs:43 \n  at JunkyardRocketClub.HeightRankingUIPlayCheck+<Gesture>d__26.MoveNext () [0x0009f] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/HeightWorkshop/HeightRankingUIPlayCheck.cs:52 \n  at JunkyardRocketClub.HeightRankingUIPlayCheck+<Driver>d__32.MoveNext () [0x003c3] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/HeightWorkshop/HeightRankingUIPlayCheck.cs:126 ",
+    "checks": [
+        "Prepare a real free build for UI regression B02",
+        "Prepare a real free build for UI regression P01",
+        "Prepare a real free build for UI regression F01",
+        "Available native button ranking-open",
+        "Pointer can reach ranking-open"
+    ],
+    "errors": []
+}

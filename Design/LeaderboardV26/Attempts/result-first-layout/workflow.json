@@ -1,0 +1,28 @@
+{
+    "passed": false,
+    "failure": "InvalidOperationException: Result entrance keeps horizontal centering\n  at JunkyardRocketClub.HeightOnlineWorkflowPlayCheck.Check (System.Boolean okay, System.String text) [0x00021] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/HeightWorkshop/HeightOnlineWorkflowPlayCheck.cs:23 \n  at JunkyardRocketClub.HeightOnlineWorkflowPlayCheck.Run () [0x00c6b] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/HeightWorkshop/HeightOnlineWorkflowPlayCheck.cs:72 ",
+    "checks": [
+        "Available action: ranking-open",
+        "Pointer reaches ranking-open",
+        "Real cloud challenge becomes joinable",
+        "Real board fits safe area",
+        "ranking-account fits panel",
+        "ranking-close fits panel",
+        "ranking-join fits panel",
+        "Available action: ranking-account",
+        "Pointer reaches ranking-account",
+        "Real account panel is available",
+        "Available action: modal-close",
+        "Pointer reaches modal-close",
+        "Returns from account to leaderboard",
+        "Available action: ranking-join",
+        "Pointer reaches ranking-join",
+        "Native UI joins an isolated standard challenge",
+        "Standard challenge reference obeys server rules",
+        "Challenge palette does not expose unavailable materials",
+        "Actual mount locks the frozen blueprint with Cloud Code",
+        "Actual client flight reaches settlement",
+        "Settlement automatically submits one pending run",
+        "Pending verification is visible in the result"
+    ]
+}

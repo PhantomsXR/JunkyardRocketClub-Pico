@@ -1,0 +1,8 @@
+{
+    "passed": false,
+    "failure": "InvalidOperationException: Real cloud challenge becomes joinable\n  at JunkyardRocketClub.HeightOnlineWorkflowPlayCheck.Check (System.Boolean okay, System.String text) [0x00021] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/HeightWorkshop/HeightOnlineWorkflowPlayCheck.cs:23 \n  at JunkyardRocketClub.HeightOnlineWorkflowPlayCheck.Wait (System.Func`1[TResult] ready, System.String text, System.Int32 milliseconds) [0x000a2] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/HeightWorkshop/HeightOnlineWorkflowPlayCheck.cs:26 \n  at JunkyardRocketClub.HeightOnlineWorkflowPlayCheck.Run () [0x00450] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/HeightWorkshop/HeightOnlineWorkflowPlayCheck.cs:58 ",
+    "checks": [
+        "Available action: ranking-open",
+        "Pointer reaches ranking-open"
+    ]
+}

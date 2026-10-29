@@ -1,0 +1,43 @@
+.settings-language-row { flex-wrap: wrap; }
+#settings-language { min-width: 220px; flex-grow: 1; margin-left: 16px; }
+#settings-language .unity-base-popup-field__input { background-color: rgb(248,243,224); border-radius: 8px; border-width: 1px; border-color: rgb(185,183,158); min-height: 42px; padding-left: 12px; padding-right: 10px; color: rgb(33,58,64); }
+.locale-latin .category-button { font-size: 15px; }
+.locale-latin .settings-tab { font-size: 16px; flex-grow: 1; }
+.locale-latin .settings-segment { font-size: 15px; white-space: normal; }
+.locale-latin .touch .category-button { font-size: 11px; }
+.locale-latin .touch #primary { font-size: 15px; }
+.locale-latin .touch .settings-tab { font-size: 13px; }
+.locale-latin .touch .settings-segment { font-size: 12px; }
+.touch #settings-language { min-width: 170px; margin-left: 8px; }
+.wallet { min-width: 132px; flex-shrink: 0; }
+#height-hud.touch .wallet { min-width: 100px; }
+
+/* Give translated copy a real wrapping box; unconstrained labels overflow the tile. */
+.part-tile { height: 150px; min-height: 150px; }
+.part-tile .tile-copy { width: 100%; min-width: 0; flex-shrink: 1; }
+.part-tile .tile-name { width: 100%; min-width: 0; height: 36px; white-space: normal; overflow: hidden; text-overflow: ellipsis; }
+.part-tile .tile-state { width: 100%; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.locale-latin .category-art { font-size: 11px; white-space: normal; overflow: hidden; }
+.locale-latin .overline, .locale-latin #autosave { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.locale-latin .goal-title { font-size: 23px; white-space: normal; overflow: hidden; }
+.locale-latin .goal-data { font-size: 13px; }
+.locale-latin .wallet { min-width: 132px; flex-shrink: 0; }
+.locale-latin #collection-open { min-width: 150px; flex-shrink: 0; font-size: 16px; }
+.locale-latin .tools .icon-button { min-width: 128px; flex-shrink: 0; font-size: 14px; }
+.locale-latin .touch .wallet { min-width: 100px; }
+.locale-latin .touch #collection-open { min-width: 105px; font-size: 13px; }
+.locale-latin .touch .tools .icon-button { min-width: 50px; }
+.locale-latin .touch .goal-title { font-size: 14px; }
+.touch .part-tile .tile-copy { width: auto; flex-basis: 0; flex-grow: 1; }
+.touch .part-tile .tile-name { height: 19px; font-size: 12px; white-space: nowrap; }
+.locale-latin .touch .category-art { font-size: 11px; }
+.locale-latin .touch .mobile-category-menu { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.locale-latin .touch.narrow #collection-open { min-width: 50px; }
+
+.club-locale-menu .unity-base-dropdown__container-outer { background-color: rgb(248,243,224); border-color: rgb(156,162,139); border-width: 1px; border-radius: 8px; padding: 5px; }
+.club-locale-menu .unity-base-dropdown__container-inner { background-color: transparent; max-height: 260px; }
+.club-locale-menu .unity-base-dropdown__item { min-height: 44px; height: 44px; margin: 1px 0; padding: 5px 8px; border-radius: 5px; background-color: transparent; }
+.club-locale-menu .unity-base-dropdown__label { font-size: 16px; color: rgb(33,58,64); white-space: nowrap; }
+.club-locale-menu .unity-base-dropdown__item:hover { background-color: rgb(222,225,201); }
+.club-locale-menu .unity-base-dropdown__item:checked { background-color: rgb(203,218,196); }
+.club-locale-menu .unity-base-dropdown__checkmark { -unity-background-image-tint-color: rgb(33,74,68); }

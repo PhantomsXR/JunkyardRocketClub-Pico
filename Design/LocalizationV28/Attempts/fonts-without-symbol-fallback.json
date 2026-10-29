@@ -1,0 +1,22 @@
+{
+    "passed": false,
+    "checks": [
+        "zh-Hans: 925 characters prewarmed; UI atlases=1, TMP atlases=1",
+        "zh-Hant: 935 characters prewarmed; UI atlases=1, TMP atlases=1",
+        "ja: 856 characters prewarmed; UI atlases=1, TMP atlases=1",
+        "ko: 705 characters prewarmed; UI atlases=1, TMP atlases=1",
+        "latin: 228 characters prewarmed; UI atlases=1, TMP atlases=1"
+    ],
+    "missing": [
+        "zh-Hans UI: ↵↶↷",
+        "zh-Hans TMP: ↵↶↷",
+        "zh-Hant UI: ↵↶↷",
+        "zh-Hant TMP: ↵↶↷",
+        "ja UI: ↵↶↷",
+        "ja TMP: ↵↶↷",
+        "ko UI: ↵↶↷",
+        "ko TMP: ↵↶↷",
+        "latin UI: ↵↶↷",
+        "latin TMP: ↵↶↷"
+    ]
+}

@@ -1,0 +1,62 @@
+{
+  "implementationValidated": true,
+  "nativeTranslationReleaseReviewComplete": false,
+  "scope": "Twelve offline interface locales for the existing PC and landscape-mobile workshop. Machine-assisted draft with curated common UI and physics terms.",
+  "engine": "Unity 6000.6.5f1, macOS Metal Editor, active iOS project; no Player/server build",
+  "locales": [
+    "zh-Hans",
+    "zh-Hant",
+    "en",
+    "ja",
+    "ko",
+    "fr",
+    "de",
+    "es",
+    "pt-BR",
+    "it",
+    "ru",
+    "id"
+  ],
+  "entriesPerLocale": 1433,
+  "extraDisplayEntriesPerLocale": 8,
+  "checks": {
+    "PC": {
+      "passed": true,
+      "count": 380,
+      "errors": 0
+    },
+    "Phone": {
+      "passed": true,
+      "count": 388,
+      "errors": 0
+    }
+  },
+  "offlineChecks": 111,
+  "fontsMissingGlyphs": [],
+  "gameplayInputsMatchExistingCloudHashes": true,
+  "gameplayInputFingerprints": {
+    "HeightParts.json": "c718adacdda63c02fc7a598d33601db9d5ad3a9306b22aab3972249a7e81664b",
+    "HeightCareerRules.json": "8cf8f53df0bb773726f4c1e6fda3edec41d98c38de6138ce7737e853cbecad01"
+  },
+  "runtimeTranslationNetworkCalls": false,
+  "playerOrServerBuilds": false,
+  "cloudConfigurationChanges": false,
+  "physicalDeviceTests": false,
+  "gitCommitCreated": false,
+  "evidence": {
+    "pc": "PC/validation.json",
+    "phone": "Phone/validation.json",
+    "fonts": "fonts.json",
+    "offline": "offline-validation.json",
+    "compilation": "compilation.json",
+    "migration": "display-migration.json",
+    "guide": "../../Tools/localization/README.md"
+  },
+  "limitations": [
+    "Native speaker review is still needed for machine-assisted descriptions and concatenated legacy sentences.",
+    "No iPhone/Android device or exported-video encoder validation in this task. TMP card/video-overlay typography was rendered directly in Unity.",
+    "Old failures are kept in Attempts; the ATG font mode, coin width and test touch-event settling issues have been corrected."
+  ],
+  "editorReturnedToEditMode": true,
+  "runtimePreferenceAndInputRestoredByChecks": true
+}

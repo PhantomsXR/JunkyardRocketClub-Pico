@@ -1,0 +1,46 @@
+{
+    "passed": false,
+    "failure": "InvalidOperationException: Restart reruns a simulation that never produced a durable result\n  at JunkyardRocketClub.Editor.HeightVerificationPreparationCheck.Check (System.Boolean yes, System.String description) [0x0001f] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/HeightVerificationPreparationCheck.cs:30 \n  at JunkyardRocketClub.Editor.HeightVerificationPreparationCheck.Run () [0x00f2d] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/HeightVerificationPreparationCheck.cs:76 ",
+    "scope": "Unity Editor; independent PhysX and durable-worker recovery; no build",
+    "checks": [
+        "Workshop initialized",
+        "Frozen world includes authored ground and launch cradle",
+        "Independent scene completes two consistent actual rocket flights",
+        "Independent simulation preserves the exact free design and progress instance",
+        "Independent simulation never writes the player's save",
+        "Main scene roots stay in place; no scene transfer",
+        "Global time settings remain unchanged",
+        "Legacy reference simulator completes",
+        "Independent result matches existing game/reference within 0.05m and the same 0.1m score",
+        "Nitrogen also runs through the shared gas model consistently",
+        "Cancellation prevents starting an unwanted simulation",
+        "Changed frozen input is rejected before physics",
+        "Lost publication response leaves a durable computed checkpoint",
+        "Restart discovers a published receipt without recomputing or rescoring",
+        "Expired lease is reacquired and the immutable computed score is reused",
+        "A development checkpoint cannot be replayed into production",
+        "Interrupted simulation keeps its claimed checkpoint"
+    ],
+    "simulations": [
+        {
+            "score": 339,
+            "repetitions": 2,
+            "repeatSpread": 0.0,
+            "peaks": [
+                33.852630615234375,
+                33.852630615234375
+            ],
+            "failure": ""
+        },
+        {
+            "score": 338,
+            "repetitions": 2,
+            "repeatSpread": 0.0,
+            "peaks": [
+                33.754634857177734,
+                33.754634857177734
+            ],
+            "failure": ""
+        }
+    ]
+}

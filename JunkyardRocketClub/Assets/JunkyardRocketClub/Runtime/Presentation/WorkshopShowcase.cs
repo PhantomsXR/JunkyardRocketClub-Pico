@@ -24,13 +24,13 @@ namespace JunkyardRocketClub
             var returnGo=Instantiate(WorkshopAssets.Active.buttonPrefab,transform);returnGo.name="作品架回工作台";
             returnGo.transform.localPosition=new Vector3(-2.28f,.68f,1.35f);returnGo.transform.localScale=Vector3.one*.8f;
             var returnButton=returnGo.GetComponent<WorkshopButton>();returnButton.Configure(h=>session.rig.Teleport(new Vector3(0,0,-1.35f)),session.feedback);
-            returnButton.SetPaint(WorkshopArt.TealMat);returnButton.label.text="回工作台";
+            returnButton.SetPaint(WorkshopArt.TealMat);ClubLocaleView.Set(returnButton.label,"回工作台");
             Refresh();
         }
         TMP_Text Label(string text,Vector3 position,Vector2 size,float font)
         {
             var go=new GameObject(text);go.transform.SetParent(transform,false);go.transform.localPosition=position;
-            var label=go.AddComponent<TextMeshPro>();label.font=WorkshopAssets.Get<TMP_FontAsset>("Fonts/ClubChinese");label.text=text;label.fontSize=font;
+            var label=go.AddComponent<TextMeshPro>();label.font=WorkshopAssets.Get<TMP_FontAsset>("Fonts/ClubChinese");ClubLocaleView.Set(label,text);label.fontSize=font;
             label.color=WorkshopArt.Cream;label.alignment=TextAlignmentOptions.Center;label.rectTransform.sizeDelta=size;label.enableAutoSizing=true;label.fontSizeMin=font*.65f;label.fontSizeMax=font;
             label.ForceMeshUpdate();return label;
         }

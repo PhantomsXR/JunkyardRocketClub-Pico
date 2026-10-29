@@ -43,12 +43,12 @@ namespace JunkyardRocketClub
             bool ready=session.bottle!=null;
             primary.SetAvailable(!session.Repeating&&!session.IsTransferring&&((build&&ready&&(!session.inspection||!session.inspection.Pending))||(air&&session.pressure>=12&&!session.autoPreparing)||phase==SessionPhase.Countdown||phase==SessionPhase.Result));
             primary.attention=primary.Available;
-            primary.label.text=phase==SessionPhase.Flying?"飞行中":session.Repeating||session.IsTransferring||session.autoPreparing?"准备中":build?"发射":phase==SessionPhase.Countdown?"取消发射":phase==SessionPhase.Result?(session.CanContinueMission?"继续下一项":"返回拼装"):"发 射";
+            ClubLocaleView.Set(primary.label,phase==SessionPhase.Flying?"飞行中":session.Repeating||session.IsTransferring||session.autoPreparing?"准备中":build?"发射":phase==SessionPhase.Countdown?"取消发射":phase==SessionPhase.Result?(session.CanContinueMission?"继续下一项":"返回拼装"):"发 射");
             if(secondary)secondary.gameObject.SetActive(air);if(waterButton)waterButton.SetActive(build);gauge.SetActive(true);if(pumpStroke)pumpStroke.gameObject.SetActive(air);
             if(catalogButton)catalogButton.gameObject.SetActive(build);
             if(undoButton)undoButton.SetAvailable(session.CanUndo);if(resetButton)resetButton.SetAvailable(session.CanReset);
             int goal=session.progress==null?0:session.progress.data.goals;
-            if(target)target.text=session.Mission.title+" · "+session.Mission.RuleText;
+            if(target)ClubLocaleView.Set(target,session.Mission.title+" · "+session.Mission.RuleText);
             if(build)
             {
                 instruction=!session.bottle?"放入瓶体即可试射；喷嘴、尾翼、头锥均为可选。":spec.stability<.65f?"可以试射。尾翼靠近尾部、环绕均匀会飞得更稳。":"瓶体已就绪；配件可选，按发射即可试射。";
@@ -72,7 +72,7 @@ namespace JunkyardRocketClub
                 // An item already grabbed or lying on the bench must remain physically present.
                 if(next&&nextPart==null)nextPart=part;
             }
-            trayLabel.gameObject.SetActive(build);trayLabel.text=nextPart?ClubText.Part(nextPart.definition):"自由取料 · 自由拼装";
+            trayLabel.gameObject.SetActive(build);ClubLocaleView.Set(trayLabel,nextPart?ClubText.Part(nextPart.definition):"自由取料 · 自由拼装");
             trayRing.gameObject.SetActive(nextPart!=null);
             if(nextPart)trayRing.position=new Vector3(nextPart.home.x,1.001f,nextPart.home.z);
         }

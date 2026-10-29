@@ -6,16 +6,38 @@ namespace JunkyardRocketClub
     {
         FlightReport previous,current;
         Label heightLabel,timeLabel;
+        readonly Label[] momentLabels=new Label[3];
+        public bool ShowMoments {get;set;}
         public bool PaperTheme {get;set;}
         public float TimeLimit {get;private set;}
         public float HeightLimit {get;private set;}
-        public FlightComparisonPlot(){pickingMode=PickingMode.Ignore;generateVisualContent+=Draw;heightLabel=Axis();heightLabel.style.left=4;heightLabel.style.top=0;timeLabel=Axis();timeLabel.style.right=2;timeLabel.style.bottom=1;}
+        public FlightComparisonPlot()
+        {
+            pickingMode=PickingMode.Ignore;generateVisualContent+=Draw;heightLabel=Axis();heightLabel.style.left=4;heightLabel.style.top=0;timeLabel=Axis();timeLabel.style.right=2;timeLabel.style.bottom=1;
+            for(int i=0;i<3;i++)
+            {
+                var label=momentLabels[i]=Axis();label.style.width=16;label.style.height=16;label.style.fontSize=10;label.style.unityTextAlign=TextAnchor.MiddleCenter;
+                label.style.backgroundColor=new Color(.96f,.91f,.8f);label.style.color=new Color(.45f,.21f,.1f);label.style.borderTopLeftRadius=8;label.style.borderTopRightRadius=8;label.style.borderBottomLeftRadius=8;label.style.borderBottomRightRadius=8;label.style.display=DisplayStyle.None;
+            }
+            RegisterCallback<GeometryChangedEvent>(_=>PositionMoments());
+        }
         Label Axis(){var label=new Label{pickingMode=PickingMode.Ignore};label.style.position=Position.Absolute;label.style.fontSize=11;Add(label);return label;}
         public void Set(FlightReport before,FlightReport after)
         {
             if(previous==before&&current==after)return;previous=before;current=after;
             TimeLimit=Mathf.Max(1,before?.duration??0,after?.duration??0);
-            HeightLimit=Mathf.Max(5,before?.peak??0,after?.peak??0)*1.1f;heightLabel.text=HeightLimit.ToString("F0")+" m";timeLabel.text="0 → "+TimeLimit.ToString("F1")+" s";heightLabel.style.color=timeLabel.style.color=PaperTheme?new Color(.25f,.33f,.29f):new Color(.8f,.86f,.75f);MarkDirtyRepaint();
+            HeightLimit=Mathf.Max(5,before?.peak??0,after?.peak??0)*1.1f;ClubLocaleView.Set(heightLabel,HeightLimit.ToString("F0")+" m");ClubLocaleView.Set(timeLabel,"0 → "+TimeLimit.ToString("F1")+" s");heightLabel.style.color=timeLabel.style.color=PaperTheme?new Color(.25f,.33f,.29f):new Color(.8f,.86f,.75f);PositionMoments();MarkDirtyRepaint();
+        }
+        void PositionMoments()
+        {
+            var moments=ShowMoments&&current?.HasFlight==true?current.ExperimentMoments():null;
+            for(int i=0;i<3;i++)
+            {
+                var label=momentLabels[i];bool visible=moments!=null&&i<moments.Count;label.style.display=visible?DisplayStyle.Flex:DisplayStyle.None;if(!visible)continue;
+                var e=moments[i].measurement;ClubLocaleView.Set(label,(i+1).ToString());
+                label.style.left=Mathf.Clamp(2+Mathf.Clamp01(e.time/TimeLimit)*(contentRect.width-4)-8,2,Mathf.Max(2,contentRect.width-18));
+                label.style.top=Mathf.Clamp(contentRect.height-2-Mathf.Clamp01(e.height/HeightLimit)*(contentRect.height-4)-8,2,Mathf.Max(2,contentRect.height-18));
+            }
         }
         void Draw(MeshGenerationContext ctx)
         {

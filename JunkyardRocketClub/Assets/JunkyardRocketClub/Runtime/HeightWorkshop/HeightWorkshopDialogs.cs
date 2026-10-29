@@ -11,11 +11,13 @@ namespace JunkyardRocketClub
         bool modalOpen;VisualElement focusBeforeModal;float shortcutAt;
         void ResetModalPresentation()
         {
-            foreach(var style in new[]{"principles-dialog","settings-dialog","settings-guide-dialog"})root.Q("modal-dialog").RemoveFromClassList(style);
+            CancelRankingIdentityFlow();ResetRankingPresentation();
+            foreach(var style in new[]{"principles-dialog","settings-dialog","settings-guide-dialog","experiment-goals-dialog","highlights-dialog","club-progression-dialog","gas-dialog","ranking-dialog","ranking-account-dialog"})root.Q("modal-dialog").RemoveFromClassList(style);
             Clear(root.Q("modal-nav"));Show("modal-nav",false);Show("modal-dismiss",false);
         }
         public VisualElement OpenModal(string title)
         {
+            ReleaseHighlightView();
             ResetModalPresentation();
             if(!modalOpen)focusBeforeModal=root.focusController?.focusedElement as VisualElement;
             modalOpen=true;Clear(root.Q("modal-body"));Clear(root.Q("modal-actions"));Text("modal-title",title);Show("modal-layer",true);ClearGhost();
@@ -23,7 +25,7 @@ namespace JunkyardRocketClub
             root.schedule.Execute(()=>FocusFirstModal());return root.Q("modal-body");
         }
         public void CloseModal()
-        {modalOpen=false;ResetModalPresentation();Show("modal-layer",false);Clear(root.Q("modal-body"));Clear(root.Q("modal-actions"));if(focusBeforeModal!=null&&focusBeforeModal.panel!=null&&Visible(focusBeforeModal))focusBeforeModal.Focus();focusBeforeModal=null;Refresh();}
+        {if(highlightExporting){highlightCancel=true;return;}ReleaseHighlightView();modalOpen=false;ResetModalPresentation();Show("modal-layer",false);Clear(root.Q("modal-body"));Clear(root.Q("modal-actions"));if(focusBeforeModal!=null&&focusBeforeModal.panel!=null&&Visible(focusBeforeModal))focusBeforeModal.Focus();focusBeforeModal=null;Refresh();}
         public Button ModalAction(string text,Action action,string name=null,bool primary=false)
         {var b=ActionButton(root.Q("modal-actions"),text,action,name,primary?"primary":"secondary-button");return b;}
         public void Information(string title,string message)
@@ -41,11 +43,13 @@ namespace JunkyardRocketClub
                 var focus=ModalFocusables().ToList();if(focus.Count==0)return;var current=root.focusController?.focusedElement as VisualElement;int index=focus.FindIndex(x=>x==current||current!=null&&x.Contains(current));index=(index+(e.shiftKey?-1:1)+focus.Count)%focus.Count;focus[index].Focus();e.StopImmediatePropagation();return;
             }
             if(modalOpen||EditingText())return;
+            if(e.keyCode==KeyCode.Delete||e.keyCode==KeyCode.Backspace){if(QuickDetachOnce())e.StopImmediatePropagation();return;}
             if((e.ctrlKey||e.commandKey)&&e.keyCode==KeyCode.Z){if(e.shiftKey)S.RedoDesign();else Undo();e.StopImmediatePropagation();}
         }
         void Escape()
-        {if(modalOpen){CloseModal();return;}if(MobileCategoryOpen){CloseMobileCategories();return;}if(CollectionOpen){collection.Close();return;}if(S.phase==SessionPhase.Countdown){owner.Advance();return;}if(mode!=SelectionMode.None||choosingReplacement){CancelSelection();return;}if(owner.CanAddPower)owner.Back();}
+        {if(RankingOpen){RankingBack();return;}if(modalOpen){CloseModal();return;}if(MobileCategoryOpen){CloseMobileCategories();return;}if(CollectionOpen){collection.Close();return;}if(S.phase==SessionPhase.Countdown){owner.Advance();return;}if(mode!=SelectionMode.None||choosingReplacement){CancelSelection();return;}if(owner.CanAddPower)owner.Back();}
         void EscapeOnce(){if(Time.unscaledTime-shortcutAt<.12f)return;shortcutAt=Time.unscaledTime;Escape();}
+        bool QuickDetachOnce(){if(Time.unscaledTime-shortcutAt<.12f||!QuickDetachSelected())return false;shortcutAt=Time.unscaledTime;return true;}
         bool EditingText(){for(var at=root.focusController?.focusedElement as VisualElement;at!=null;at=at.parent)if(at is TextField||at.ClassListContains("unity-base-text-field__input")||at.name=="unity-text-input")return true;return false;}
         void PollShortcuts()
         {
@@ -54,6 +58,7 @@ namespace JunkyardRocketClub
             if(EditingText())return;
             bool focused=root.focusController?.focusedElement is Button||root.focusController?.focusedElement is Slider||modalOpen;
             if(k.escapeKey.wasPressedThisFrame)EscapeOnce();
+            if(!modalOpen&&(k.deleteKey.wasPressedThisFrame||k.backspaceKey.wasPressedThisFrame))QuickDetachOnce();
             if(!focused&&(k.ctrlKey.isPressed||k.leftMetaKey.isPressed||k.rightMetaKey.isPressed)&&k.zKey.wasPressedThisFrame){shortcutAt=Time.unscaledTime;if(k.shiftKey.isPressed)S.RedoDesign();else Undo();Refresh();}
         }
     }

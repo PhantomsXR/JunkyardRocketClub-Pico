@@ -1,0 +1,75 @@
+{
+  "date": "2026-10-30",
+  "implementationAndEditorChecksComplete": true,
+  "checks": {
+    "PC": {
+      "passed": true,
+      "count": 63,
+      "errorsAndEllipsisWarnings": 0
+    },
+    "Phone": {
+      "passed": true,
+      "count": 66,
+      "errorsAndEllipsisWarnings": 0
+    }
+  },
+  "actualEditorEncodedMedia": {
+    "PC": {
+      "width": 1920,
+      "height": 1080,
+      "fps": "30/1",
+      "codec": "h264",
+      "audio": "aac",
+      "sampleRate": "48000",
+      "color": "bt709",
+      "fixture": "Isolated presentation-only scene snapshots, not a real flight score"
+    },
+    "Phone": {
+      "width": 1080,
+      "height": 1920,
+      "fps": "30/1",
+      "codec": "h264",
+      "audio": "aac",
+      "sampleRate": "48000",
+      "color": "bt709",
+      "fixture": "Isolated presentation-only scene snapshots, not a real flight score"
+    }
+  },
+  "iosNativeSyntax": {
+    "passed": true,
+    "mode": "clang++ -fsyntax-only -fobjc-arc; no emitted object or executable",
+    "sdk": "macOS SDK, shared AVFoundation/Photos code only; UIKit sharing excluded by platform guard",
+    "iPhoneOSSDKAvailable": false
+  },
+  "photoLibraryTests": "Editor-injected saved/denied callbacks. Local PNG retention and UI acknowledgements checked. Actual Photos insertion is not claimed.",
+  "asyncTests": "Editor-injected backpressure, delayed finalization, encoder error and cancellation. Real Editor H.264/AAC encoding checked separately.",
+  "gameplayInputsMatchExistingCloudHashes": true,
+  "gameplayInputFingerprints": {
+    "HeightParts.json": "c718adacdda63c02fc7a598d33601db9d5ad3a9306b22aab3972249a7e81664b",
+    "HeightCareerRules.json": "8cf8f53df0bb773726f4c1e6fda3edec41d98c38de6138ce7737e853cbecad01"
+  },
+  "localizationChecks": 111,
+  "extraEntriesPerLocale": 18,
+  "playerOrServerBuilds": false,
+  "connectedDeviceTests": false,
+  "cloudChanges": false,
+  "gitCommitCreated": false,
+  "deviceTestingOwner": "User, as requested. No phone operation or build performed.",
+  "manualDeviceChecks": [
+    "iOS: allow add-only Photos permission and verify both PNG and MP4 appear in Photos.",
+    "iOS: deny permission, verify the local export is retained and system sharing remains available; then allow in Settings and retry.",
+    "Check 1080p landscape/portrait playback, audio sync, bottle transparency, liquid, water foam, atmosphere and absence of pink/black materials on the actual GPU.",
+    "Cancel a longer export, verify UI responsiveness and a subsequent successful export; check occupied-stage replacement and quick detach/undo."
+  ],
+  "coreMotionPlistWarning": "No application code directly reads the reported system preference file. The warning was not reproduced in Editor and is not treated as proof of the encoder cause.",
+  "evidence": {
+    "pc": "PC/validation.json",
+    "phoneEditorPreview": "Phone/validation.json",
+    "compilation": "compilation.json",
+    "fonts": "fonts.json",
+    "localization": "localization.json",
+    "pcMedia": "PC/media-probe.json",
+    "portraitMedia": "Phone/media-probe.json"
+  },
+  "notes": "Previous failures are retained in Attempts. Font weight mapping was fixed after reproducing the Ellipsis warning. Original user save reference, interface language, virtual input devices, preview preference and Edit Mode were restored."
+}

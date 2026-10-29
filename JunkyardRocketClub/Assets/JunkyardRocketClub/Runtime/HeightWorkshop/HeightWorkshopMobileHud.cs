@@ -43,7 +43,7 @@ namespace JunkyardRocketClub
             mobileStatusRaw=text;mobileStatusImportant=important;mobileStatusUntil=Time.unscaledTime+(important?5:2.2f);
             mobileStatusSelection=(selected?selected.id:"")+"|"+nodeKey;
             string shortText=text.StartsWith("设计已返回")?"已回到工作台":text.StartsWith("已撤销")?"已撤销":text.StartsWith("已重做")?"已重做":text.Split('·','\n')[0].Trim();
-            mobileStatus=shortText.Length>24?shortText.Substring(0,23)+"…":shortText;
+            mobileStatus=shortText;
         }
         void ClearMobileWarning()
         {if(Touch&&mobileStatusImportant){mobileStatusImportant=false;mobileStatusUntil=0;}}
@@ -63,11 +63,12 @@ namespace JunkyardRocketClub
             root.Q("category-scroll").style.minHeight=Mathf.Ceil(8f/columns)*52;
             float popupHeight=Mathf.Ceil(8f/columns)*52+22;
             mobileCategories.style.bottom=Mathf.Min(NarrowWindow?180:102,Mathf.Max(8,hud.resolvedStyle.height-popupHeight-8));
-            mobileCategoryButton.text="材料\n"+CategoryName(category);mobileCategoryButton.tooltip="选择材料类别";
+            ClubLocaleView.Set(mobileCategoryButton,ClubLocale.IsCjk?"材料\n"+CategoryName(category):CategoryName(category));mobileCategoryButton.tooltip="选择材料类别";
             mobileCategoryButton.EnableInClassList("selected",MobileCategoryOpen);
             Show("undo",S.CanUndo);Show("redo",S.CanRedo);
             bool active=Time.unscaledTime<mobileStatusUntil;
-            Text("autosave",active?mobileStatus:"改动自动保存");root.Q("autosave").tooltip=active?mobileStatusRaw:"改动自动保存";
+            string status=ClubLocale.Translate(mobileStatus);if(status.Length>24)status=status.Substring(0,23)+"…";
+            Text("autosave",active?ClubLocale.Raw(status):ExperimentGoalCompact());root.Q("autosave").tooltip=active?mobileStatusRaw:HeightExperimentGoals.Current(S.progress).conditions;
             bool contextError=active&&mobileStatusImportant&&ContextOpen&&mobileStatusSelection==(selected?selected.id:"")+"|"+nodeKey;
             root.Q("part-context").EnableInClassList("mobile-inline-feedback",contextError);
             if(contextError)Text("context-hint",mobileStatusRaw);

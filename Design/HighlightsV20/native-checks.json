@@ -1,0 +1,15 @@
+{
+  "checks": [
+    {
+      "name": "Android Java source check against API 34, no Unity Java dependency",
+      "passed": true
+    },
+    {
+      "name": "iOS Objective-C++ syntax check against iOS SDK 27.1, deployment iOS 15",
+      "passed": true
+    }
+  ],
+  "playerBuildPerformed": false,
+  "deviceRuntimeTested": false,
+  "gradleOrXcodeLinkTested": false
+}

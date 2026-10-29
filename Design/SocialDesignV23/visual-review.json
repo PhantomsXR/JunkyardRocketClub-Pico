@@ -1,0 +1,32 @@
+{
+  "brief": "Retain the game brand. Share the actual rocket and one measured result; show three comparable gases; keep report details behind disclosure.",
+  "brandExceptions": [
+    "Existing cream, ink-green and orange",
+    "Existing Chinese sans and physical game particles"
+  ],
+  "evidence": [
+    "PC/share-card.png",
+    "PC/burst-card.png",
+    "PC/film-sheet.png",
+    "Phone/film-sheet.png",
+    "Phone/result-ready.png",
+    "Phone/gas-selected.png",
+    "Phone/poster-preview.png"
+  ],
+  "review": {
+    "director": "The selected replay starts immediately, follows the rocket, and ends in a short score hold. Full-frame photos carry the shared card.",
+    "artAndUI": "Removed solid watermark plates, repeated report text and the default six-button grid. Preselected gas and current gas are differentiated. Rechecked small and large UI screenshots.",
+    "fixedDuringReview": [
+      "Phone icon-spacing assertion now measures actual icon geometry",
+      "Text outline reduced after actual PNG review",
+      "Editor encoder no longer uses the low default bitrate",
+      "Low-contrast optional next-step text recolored for the light surface",
+      "Card preview hides video-only format controls"
+    ]
+  },
+  "limits": [
+    "Social platforms have different overlays; margins are a conservative project layout",
+    "Mobile device-native export and system sharing were not exercised",
+    "These artifacts are short validation clips, not marketing trailers"
+  ]
+}

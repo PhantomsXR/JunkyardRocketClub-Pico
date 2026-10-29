@@ -7,7 +7,7 @@ namespace JunkyardRocketClub
 {
     [Serializable] public sealed class FlightSample
     {
-        public float time, height, tilt, pressure, water, mass;
+        public float time, height, tilt, pressure, water, mass,gasMass,gasTemperature;
         public Vector3 position, velocity, angularVelocity;
     }
     [Serializable] public sealed class FlightEvent
@@ -15,18 +15,22 @@ namespace JunkyardRocketClub
         public string kind, partId;
         public float time, height, distance, massBefore, massAfter, stabilityBefore, stabilityAfter,liquidDiscarded;
     }
-    [Serializable] public sealed class FlightReport
+    [Serializable] public sealed partial class FlightReport
     {
         public string flightId, missionId, missionTitle, liquidId, completedUtc, failure;
-        public const int CurrentPhysicsVersion=8;
+        public const int CurrentPhysicsVersion=10;
         public int buildCost,physicsVersion,earnedCoins;
         public float previousBestHeight,targetHeight;
         public bool wasRecord;
         public SavedDesign design;
         public string designLabel;
+        public string focusGoalId,focusGoalTitle;
+        public string comparisonType;
+        public List<string> researchCompleted=new List<string>(),designRewards=new List<string>();
         public RocketSpec launchSpec;
         public float launchMass, initialPayload, retainedPayload, peak, duration, poweredDuration,
             maximumAscentTilt, maximumHorizontalDistance, landingSpeed;
+        public float waterPoweredDuration,gasPoweredDuration;float lastObservedTime;
         public bool landed, completed, missionSucceeded, automaticPressure;
         public List<FlightSample> samples=new List<FlightSample>();
         public List<FlightEvent> events=new List<FlightEvent>();
@@ -38,15 +42,16 @@ namespace JunkyardRocketClub
         {
             peak=Mathf.Max(peak,flight.position.y);duration=flight.elapsed;
             float tilt=Vector3.Angle(up,Vector3.up);
-            // End ascent statistics at the first apogee; landing rebound is not a new ascent.
-            if(flight.peak>.4f&&flight.elapsed>.15f&&flight.velocity.y<=0)ascentEnded=true;
+            // A coast between delayed stages is still part of the launch ascent.
+            if(flight.peak>.4f&&flight.elapsed>.15f&&flight.velocity.y<=0&&!flight.HasPendingPropulsion&&!flight.HasThrust)ascentEnded=true;
             if(!ascentEnded&&flight.velocity.y>.1f)maximumAscentTilt=Mathf.Max(maximumAscentTilt,tilt);
             maximumHorizontalDistance=Mathf.Max(maximumHorizontalDistance,new Vector2(flight.position.x,flight.position.z).magnitude);
-            if(powered)poweredDuration=flight.elapsed;
+            float delta=Mathf.Max(0,flight.elapsed-lastObservedTime);lastObservedTime=flight.elapsed;
+            if(powered)poweredDuration+=delta;if(flight.WaterThrust>.001f)waterPoweredDuration+=delta;if(flight.GasThrust>.001f)gasPoweredDuration+=delta;
             if(flight.elapsed<nextSample||samples.Count>=512)return;
             nextSample=flight.elapsed+.05f;
             samples.Add(new FlightSample{time=flight.elapsed,height=flight.position.y,tilt=tilt,
-                pressure=flight.RemainingPressure,water=flight.water,mass=flight.CurrentMass,
+                pressure=flight.RemainingPressure,water=flight.water,mass=flight.CurrentMass,gasMass=flight.StoredGasMass,gasTemperature=flight.GasTemperature,
                 position=flight.position,velocity=flight.velocity,angularVelocity=angularVelocity});
         }
         public bool WaterLanding=>events.Exists(e=>e.kind=="WATER_CONTACT");
@@ -76,6 +81,7 @@ namespace JunkyardRocketClub
         public List<string> ChangesFrom(FlightReport previous,RocketPartDefinition[] catalog)
         {
             var changes=new List<string>();if(previous==null)return changes;
+            if(RocketGasDefinition.Normalize(launchSpec.gasId)!=RocketGasDefinition.Normalize(previous.launchSpec.gasId))changes.Add("气体");
             if(liquidId!=previous.liquidId)changes.Add("液体");
             if(Mathf.Abs(launchSpec.fill-previous.launchSpec.fill)>.005f)changes.Add("液量");
             if(automaticPressure&&previous.automaticPressure&&design!=null&&previous.design!=null)
@@ -83,11 +89,12 @@ namespace JunkyardRocketClub
             else if(automaticPressure!=previous.automaticPressure||Mathf.Abs(launchSpec.pressure-previous.launchSpec.pressure)>.01f)changes.Add("气压调校");
             if(design!=null&&previous.design!=null)
             {
-                foreach(var kind in new[]{PartKind.Bottle,PartKind.Nose,PartKind.Fin,PartKind.Nozzle,PartKind.Weight})
+                foreach(var kind in new[]{PartKind.Bottle,PartKind.Nose,PartKind.Fin,PartKind.Nozzle,PartKind.Weight,PartKind.Connector,PartKind.Utility})
                     if(!SavedDesign.SameParts(design,previous.design,kind,catalog))changes.Add(WorkshopShop.CategoryName(kind)+"或摆放");
                 if(Mathf.Abs(design.launchAngle-previous.design.launchAngle)>.01f)changes.Add("发射角");
                 if((design.tape??"")!=(previous.design.tape??""))changes.Add("加固");
-                if(design.nodes.Count!=previous.design.nodes.Count||!HeightBlueprintLibrary.Same(design,previous.design)&&changes.Count==0)changes.Add("结构或自动时序");
+                if(design.nozzleMode!=previous.design.nozzleMode)changes.Add("喷口档位");
+                if(!HeightBlueprintLibrary.SameNodes(design,previous.design))changes.Add("多瓶结构或自动时序");
             }
             return changes;
         }

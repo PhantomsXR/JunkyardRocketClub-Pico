@@ -1,0 +1,10 @@
+{
+    "passed": false,
+    "failure": "InvalidOperationException: Verification world checksum changed\n  at JunkyardRocketClub.Verification.HeightVerificationWorld.InstantiateIn (UnityEngine.SceneManagement.Scene scene, JunkyardRocketClub.WorkshopSession session) [0x001b6] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/Verification/HeightVerificationWorld.cs:92 \n  at JunkyardRocketClub.Verification.HeightVerificationSimulation.Run (JunkyardRocketClub.Verification.HeightVerificationJob job, System.Threading.CancellationToken cancellation) [0x006ac] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/Verification/HeightVerificationSimulation.cs:40 \n  at JunkyardRocketClub.Verification.HeightVerificationSimulation.Run (JunkyardRocketClub.Verification.HeightVerificationJob job, System.Threading.CancellationToken cancellation) [0x00985] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/Verification/HeightVerificationSimulation.cs:60 \n  at JunkyardRocketClub.Editor.HeightVerificationPreparationCheck.Run () [0x0039e] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/HeightVerificationPreparationCheck.cs:47 ",
+    "scope": "Unity Editor; independent PhysX and durable-worker recovery; no build",
+    "checks": [
+        "Workshop initialized",
+        "Frozen world includes authored ground and launch cradle"
+    ],
+    "simulations": []
+}

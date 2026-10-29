@@ -17,6 +17,7 @@ namespace JunkyardRocketClub
         public int instanceNumber;
         public Vector3 home;
         public Vector3 assemblyPosition;
+        public Vector3 MountPosition=>assemblyPosition+(session&&session.heightWorkshop&&session.heightWorkshop.Build?session.heightWorkshop.Build.FinMountOffset(this):Vector3.zero);
         public Quaternion assemblyRotation=Quaternion.identity;
         float outOfReach;
         Transform visual;
@@ -121,7 +122,7 @@ namespace JunkyardRocketClub
             if(!attached||flightDetached||definition.kind==PartKind.Bottle)return;
             if(session.heightWorkshop&&definition.kind==PartKind.Fin&&IsHeld){session.heightWorkshop.ArrangeFins(transform.localPosition.y);return;}
             // Separate interactable rigidbodies must follow the bottle after physics interpolation.
-            transform.SetLocalPositionAndRotation(assemblyPosition+(session.inspection?session.inspection.OffsetFor(this):Vector3.zero),assemblyRotation);
+            transform.SetLocalPositionAndRotation(MountPosition+(session.inspection?session.inspection.OffsetFor(this):Vector3.zero),assemblyRotation);
             body.position=transform.position;body.rotation=transform.rotation;
         }
         void SetHighlight(bool active)
@@ -145,9 +146,11 @@ namespace JunkyardRocketClub
         RocketPartDefinition attachmentBottle;
         public void FitBottleAttachment(RocketPartDefinition bottle)
         {
-            if(definition.kind!=PartKind.Tape||attachmentBottle==bottle)return;attachmentBottle=bottle;
+            if(attachmentBottle==bottle)return;
+            bool fitted=definition.ability==ModuleAbility.FinExtension||definition.ability==ModuleAbility.Fairing;
+            if(definition.kind!=PartKind.Tape&&!fitted)return;attachmentBottle=bottle;
             if(visual){visual.gameObject.SetActive(false);Destroy(visual.gameObject);}
-            visual=WorkshopPolishedArt.Reinforcement(bottle,transform).transform;visualScale=visual.localScale;
+            visual=(fitted?HeightModuleArt.Create(definition,transform,bottle):WorkshopPolishedArt.Reinforcement(bottle,transform)).transform;visualScale=visual.localScale;
             renderers=visual.GetComponentsInChildren<Renderer>();FitLooseCollider();WorkshopSpatialUI.InvalidateGeometry();
         }
         public void ChangeDefinition(RocketPartDefinition value)

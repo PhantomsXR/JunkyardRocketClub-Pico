@@ -1,0 +1,121 @@
+{
+  "PC": {
+    "passed": true,
+    "checks": 195,
+    "runtimeErrors": 0,
+    "actualHeights": [
+      33.85275650024414,
+      33.85275650024414,
+      33.761512756347656
+    ],
+    "career": [
+      {
+        "target": 10.0,
+        "actual": 18.51334571838379,
+        "coins": 157,
+        "bottle": "B01",
+        "nozzle": "P01",
+        "fin": "F01",
+        "nose": "N01",
+        "tape": ""
+      },
+      {
+        "target": 25.0,
+        "actual": 29.069732666015625,
+        "coins": 340,
+        "bottle": "B01",
+        "nozzle": "P01",
+        "fin": "F01",
+        "nose": "N01",
+        "tape": ""
+      },
+      {
+        "target": 50.0,
+        "actual": 57.75891876220703,
+        "coins": 480,
+        "bottle": "B02",
+        "nozzle": "P01",
+        "fin": "F03",
+        "nose": "N01",
+        "tape": ""
+      },
+      {
+        "target": 65.0,
+        "actual": 78.50379943847656,
+        "coins": 619,
+        "bottle": "B03",
+        "nozzle": "P01",
+        "fin": "F03",
+        "nose": "N01",
+        "tape": ""
+      },
+      {
+        "target": 80.0,
+        "actual": 92.73341369628906,
+        "coins": 792,
+        "bottle": "B03",
+        "nozzle": "P01",
+        "fin": "F03",
+        "nose": "N01",
+        "tape": ""
+      },
+      {
+        "target": 100.0,
+        "actual": 114.47714233398438,
+        "coins": 1177,
+        "bottle": "B04",
+        "nozzle": "P01",
+        "fin": "F03",
+        "nose": "N01",
+        "tape": ""
+      },
+      {
+        "target": 110.0,
+        "actual": 121.13053131103516,
+        "coins": 1457,
+        "bottle": "B04",
+        "nozzle": "P01",
+        "fin": "F03",
+        "nose": "N02",
+        "tape": ""
+      },
+      {
+        "target": 120.0,
+        "actual": 135.1829071044922,
+        "coins": 1751,
+        "bottle": "B04",
+        "nozzle": "P01",
+        "fin": "F05",
+        "nose": "N01",
+        "tape": ""
+      },
+      {
+        "target": 130.0,
+        "actual": 143.40582275390625,
+        "coins": 1773,
+        "bottle": "B04",
+        "nozzle": "P01",
+        "fin": "F05",
+        "nose": "N02",
+        "tape": ""
+      }
+    ]
+  },
+  "Phone": {
+    "passed": true,
+    "checks": 97,
+    "runtimeErrors": 0,
+    "actualHeights": [
+      33.85275650024414,
+      33.85275650024414,
+      33.761512756347656
+    ],
+    "career": []
+  },
+  "regression": {
+    "passed": true,
+    "checks": 78
+  },
+  "playerBuilds": false,
+  "playtimeHypothesisValidated": false
+}

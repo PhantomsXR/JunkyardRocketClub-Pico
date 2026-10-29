@@ -17,7 +17,7 @@ namespace JunkyardRocketClub
         public static void ApplySlider(Slider slider)
         {
             // A Scroller owns a Slider too. Never give it a parameter knob, fill, or grip.
-            if(slider.GetFirstAncestorOfType<Scroller>()!=null||slider.ClassListContains("club-value-slider"))return;
+            if(slider.GetFirstAncestorOfType<Scroller>()!=null||slider.ClassListContains("movie-seek")||slider.ClassListContains("club-value-slider"))return;
             slider.AddToClassList("club-value-slider");slider.fill=true;
             var thumb=slider.Q("unity-dragger");if(thumb==null)return;
             var grip=new VisualElement{pickingMode=PickingMode.Ignore};grip.AddToClassList("club-slider-grip");thumb.Add(grip);

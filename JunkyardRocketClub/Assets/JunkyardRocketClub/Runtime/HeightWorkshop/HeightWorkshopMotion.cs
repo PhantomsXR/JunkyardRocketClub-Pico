@@ -5,7 +5,7 @@ namespace JunkyardRocketClub
 {
     public sealed partial class HeightWorkshopUI
     {
-        sealed class EntryMotion {public VisualElement element;public float time;}
+        sealed class EntryMotion {public VisualElement element;public float time;public Translate resting;}
         readonly List<EntryMotion> entryMotion=new List<EntryMotion>();int countdownBeat=-1;
         static readonly HashSet<string> MotionPanels=new HashSet<string>{"part-context","power-panel","modal-dialog","result-panel","flight-panel","toast"};
         void EnterMotion(VisualElement element)
@@ -13,8 +13,15 @@ namespace JunkyardRocketClub
             // Only the dialog moves; translating the full-screen mask exposes an edge during entry.
             if(element.name=="modal-layer")element=root.Q("modal-dialog");
             if(ReduceMotion||!MotionPanels.Contains(element.name))return;
-            entryMotion.RemoveAll(m=>m.element==element);entryMotion.Add(new EntryMotion{element=element});
-            element.style.opacity=0;element.style.translate=new Translate(0,9,0);
+            entryMotion.RemoveAll(m=>m.element==element);var motion=new EntryMotion{element=element,resting=element.resolvedStyle.translate};entryMotion.Add(motion);
+            if(element.name=="result-panel")motion.resting=new Translate(Length.Percent(-50),new Length(0),0);
+            element.style.opacity=0;ApplyEntryOffset(motion,9);
+        }
+        static void ApplyEntryOffset(EntryMotion motion,float offset)
+        {
+            // Keep the stylesheet's centering (for example result-panel's -50% X).
+            var rest=motion.resting;float y=rest.y.unit==LengthUnit.Percent?motion.element.layout.height*rest.y.value/100f:rest.y.value;
+            motion.element.style.translate=new Translate(rest.x,new Length(y+offset,LengthUnit.Pixel),rest.z);
         }
         void UpdateMotion()
         {
@@ -22,7 +29,7 @@ namespace JunkyardRocketClub
             for(int i=entryMotion.Count-1;i>=0;i--)
             {
                 var motion=entryMotion[i];motion.time+=Time.unscaledDeltaTime;float t=ReduceMotion?1:Mathf.Clamp01(motion.time/.18f),ease=1-Mathf.Pow(1-t,3);
-                motion.element.style.opacity=ease;motion.element.style.translate=new Translate(0,9*(1-ease),0);
+                motion.element.style.opacity=ease;ApplyEntryOffset(motion,9*(1-ease));
                 if(t>=1){motion.element.style.translate=StyleKeyword.Null;entryMotion.RemoveAt(i);}
             }
             if(S.phase==SessionPhase.Countdown)

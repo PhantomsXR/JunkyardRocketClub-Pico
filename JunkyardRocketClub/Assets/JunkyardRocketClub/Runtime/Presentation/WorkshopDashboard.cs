@@ -51,56 +51,56 @@ namespace JunkyardRocketClub
             for(int i=0;i<4;i++){steps[i].EnableInClassList("current",i==stage);steps[i].EnableInClassList("done",i<stage);}
             readout.EnableInClassList("telemetry",stage==2);readout.EnableInClassList("report",stage==3);
             bool ready=s.bottle!=null;
-            heading.text=stage==0?(s.progress.data.activeMission+1)+" / "+WorkshopMission.All.Length+" · "+(s.progress.CampaignCompleted?"任务已全部完成":s.Mission.title):stage==1?"气压调校":s.phase==SessionPhase.Countdown?"准备起飞":s.phase==SessionPhase.Flying?"飞行遥测":s.LastReport!=null&&s.LastReport.missionSucceeded?"任务达成 · 试射报告":"试射报告";
-            instruction.text=flow.instruction;RefreshMissionStrip();
+            ClubLocaleView.Set(heading,stage==0?(s.progress.data.activeMission+1)+" / "+WorkshopMission.All.Length+" · "+(s.progress.CampaignCompleted?"任务已全部完成":s.Mission.title):stage==1?"气压调校":s.phase==SessionPhase.Countdown?"准备起飞":s.phase==SessionPhase.Flying?"飞行遥测":s.LastReport!=null&&s.LastReport.missionSucceeded?"任务达成 · 试射报告":"试射报告");
+            ClubLocaleView.Set(instruction,flow.instruction);RefreshMissionStrip();
             document.rootVisualElement.EnableInClassList("result",stage==3);
             schematicHost.style.display=statsHost.style.display=stage==3?DisplayStyle.None:DisplayStyle.Flex;
-            if(goalCaption!=null)goalCaption.text=stage==3?"本次最高点":"目标最高点";
+            if(goalCaption!=null)ClubLocaleView.Set(goalCaption,stage==3?"本次最高点":"目标最高点");
             if(reportDetail!=null)
             {reportDetail.style.display=stage==3?DisplayStyle.Flex:DisplayStyle.None;
              var report=s.LastReport;
-             reportDetail.text=report==null?"":report.ObservationText+"\n"+
+             ClubLocaleView.Set(reportDetail,report==null?"":report.ObservationText+"\n"+
                  (report.landed?"落地速度 "+report.landingSpeed.ToString("F1")+" m/s":"未确认落地")+
-                 (report.DetachedCount>0?" · 尾翼在 "+report.events.Find(e=>e.kind=="PART_DETACHED").time.ToString("F2")+" s 脱落":"");}
-            badge.text=stage==0?(ready?"READY":"STANDBY"):stage==1?"PRESSURE":stage==2?"FLIGHT":"REPORT";
-            fluid.text=(spec.capacityLitres*s.VisibleWaterFraction*1000).ToString("F0")+" ml";
-            pressureCaption.text=stage==0?"预设气压":"当前气压";
-            pressure.text=(stage==0?Mathf.Min(spec.strength*.85f,spec.strength*s.launchPower+(s.liquid?s.liquid.carbonation:0)):s.TelemetryPressure).ToString("F0")+" 格";
-            stability.text=Mathf.RoundToInt(spec.stability*100)+" %";
+                 (report.DetachedCount>0?" · 尾翼在 "+report.events.Find(e=>e.kind=="PART_DETACHED").time.ToString("F2")+" s 脱落":""));}
+            ClubLocaleView.Set(badge,stage==0?(ready?"READY":"STANDBY"):stage==1?"PRESSURE":stage==2?"FLIGHT":"REPORT");
+            ClubLocaleView.Set(fluid,(spec.capacityLitres*s.VisibleWaterFraction*1000).ToString("F0")+" ml");
+            ClubLocaleView.Set(pressureCaption,stage==0?"预设气压":"当前气压");
+            ClubLocaleView.Set(pressure,(stage==0?Mathf.Min(spec.strength*.85f,spec.strength*s.launchPower+(s.liquid?s.liquid.carbonation:0)):s.TelemetryPressure).ToString("F0")+" 格");
+            ClubLocaleView.Set(stability,Mathf.RoundToInt(spec.stability*100)+" %");
             if(stage==0)
             {
-                readout.text=(s.liquid?s.liquid.title:"清水")+" / "+Mathf.RoundToInt(s.fill*100)+"%\n"+(s.bottle?(s.HasCustomNozzle?"自选喷嘴":"原瓶口 · 可试射"):"请放入瓶体")+" · 尾翼 "+spec.finCount+"\n起飞质量 "+((spec.dryMass+spec.capacityLitres*s.fill*(spec.liquidDensity>0?spec.liquidDensity:1))*1000).ToString("F0")+" g · "+s.launchAngle.ToString("F0")+"°";
+                ClubLocaleView.Set(readout,(s.liquid?s.liquid.title:"清水")+" / "+Mathf.RoundToInt(s.fill*100)+"%\n"+(s.bottle?(s.HasCustomNozzle?"自选喷嘴":"原瓶口 · 可试射"):"请放入瓶体")+" · 尾翼 "+spec.finCount+"\n起飞质量 "+((spec.dryMass+spec.capacityLitres*s.fill*(spec.liquidDensity>0?spec.liquidDensity:1))*1000).ToString("F0")+" g · "+s.launchAngle.ToString("F0")+"°");
                 desired=spec.stability;
             }
-            else if(stage==1){readout.text=s.pressure.ToString("F0")+" / "+spec.strength.ToString("F0")+" 压力   ·   推荐 "+(spec.strength*.6f).ToString("F0")+"–"+(spec.strength*.8f).ToString("F0");desired=Mathf.Clamp01(s.pressure/spec.strength);}
-            else if(stage==2){readout.text=s.phase==SessionPhase.Countdown?"倒计时 "+Mathf.CeilToInt(s.CountdownRemaining):s.LiveHeight.ToString("F1")+" 米";desired=s.phase==SessionPhase.Countdown?1-s.CountdownRemaining/3:Mathf.Clamp01(s.LiveHeight/s.Mission.minimumHeight);}
-            else {readout.text=s.LastReport==null?"":s.Mission.ResultText(s.LastReport)+"\n材料 "+s.LastReport.buildCost+" · 配重 "+(s.LastReport.retainedPayload*1000).ToString("F0")+" g";
+            else if(stage==1){ClubLocaleView.Set(readout,s.pressure.ToString("F0")+" / "+spec.strength.ToString("F0")+" 压力   ·   推荐 "+(spec.strength*.6f).ToString("F0")+"–"+(spec.strength*.8f).ToString("F0"));desired=Mathf.Clamp01(s.pressure/spec.strength);}
+            else if(stage==2){ClubLocaleView.Set(readout,s.phase==SessionPhase.Countdown?"倒计时 "+Mathf.CeilToInt(s.CountdownRemaining):s.LiveHeight.ToString("F1")+" 米");desired=s.phase==SessionPhase.Countdown?1-s.CountdownRemaining/3:Mathf.Clamp01(s.LiveHeight/s.Mission.minimumHeight);}
+            else {ClubLocaleView.Set(readout,s.LastReport==null?"":s.Mission.ResultText(s.LastReport)+"\n材料 "+s.LastReport.buildCost+" · 配重 "+(s.LastReport.retainedPayload*1000).ToString("F0")+" g");
                 desired=s.LastReport!=null&&s.LastReport.missionSucceeded?1:Mathf.Clamp01(s.lastHeight/s.Mission.minimumHeight);}
             bool compare=stage==3&&s.ShowingComparison&&s.CanCompareReports;
             document.rootVisualElement.EnableInClassList("comparison-view",compare);
             comparisonHost.style.display=comparisonLegend.style.display=comparisonAxis.style.display=compare?DisplayStyle.Flex:DisplayStyle.None;
             int goal=s.progress.data.goals;
-            if(goalLabel!=null)goalLabel.text=stage==3?s.lastHeight.ToString("F1")+" m":s.Mission.TargetText;
+            if(goalLabel!=null)ClubLocaleView.Set(goalLabel,stage==3?s.lastHeight.ToString("F1")+" m":s.Mission.TargetText);
             goalLabel.style.fontSize=stage!=3&&s.Mission.kind==MissionKind.TargetRing?29:stage==3&&s.ShowingComparison?42:49;
-            if(wallet!=null)wallet.text="金币  "+s.progress.data.coins;
+            if(wallet!=null)ClubLocaleView.Set(wallet,"金币  "+s.progress.data.coins);
             schematic?.Set(s,spec);
-            summary.text=stage==3&&s.LastReport!=null?s.RepeatSummary:s.Mission.BuildStatus(s.BuildCost,s.PayloadMass);
+            ClubLocaleView.Set(summary,stage==3&&s.LastReport!=null?s.RepeatSummary:s.Mission.BuildStatus(s.BuildCost,s.PayloadMass));
             if(stage==0)
             {
-                instruction.text=s.Notice??s.Mission.RuleText;
-                wallet.text=s.DesignLabel+(s.SelectedDesign.saved?(s.CurrentMatchesSaved?" · 已保存":" · 已修改"):" · 未保存");
+                ClubLocaleView.Set(instruction,s.Notice??s.Mission.RuleText);
+                ClubLocaleView.Set(wallet,s.DesignLabel+(s.SelectedDesign.saved?(s.CurrentMatchesSaved?" · 已保存":" · 已修改"):" · 未保存"));
             }
-            if(stage==3&&wallet!=null)wallet.text="本次 +"+s.LastEarned+" 金币 · 余额 "+s.progress.data.coins;
+            if(stage==3&&wallet!=null)ClubLocaleView.Set(wallet,"本次 +"+s.LastEarned+" 金币 · 余额 "+s.progress.data.coins);
             if(compare)
             {
                 var before=s.PreviousReport;var after=s.LastReport;
-                heading.text="设计对比 · 两次实际试射";goalCaption.text="上次 / 本次最高点";
-                goalLabel.text=before.peak.ToString("F1")+" → "+after.peak.ToString("F1")+" m";
-                readout.text=after.ChangesText(before,s.shop.catalog);reportDetail.style.display=DisplayStyle.None;
-                comparisonLegend.text="虚线："+(before.designLabel??"上次")+"    实线："+(after.designLabel??"本次");
+                ClubLocaleView.Set(heading,"设计对比 · 两次实际试射");ClubLocaleView.Set(goalCaption,"上次 / 本次最高点");
+                ClubLocaleView.Set(goalLabel,before.peak.ToString("F1")+" → "+after.peak.ToString("F1")+" m");
+                ClubLocaleView.Set(readout,after.ChangesText(before,s.shop.catalog));reportDetail.style.display=DisplayStyle.None;
+                ClubLocaleView.Set(comparisonLegend,"虚线："+(before.designLabel??"上次")+"    实线："+(after.designLabel??"本次"));
                 comparisonPlot.Set(before,after);
-                comparisonAxis.text="时间 0–"+comparisonPlot.TimeLimit.ToString("F1")+" s    高度 0–"+comparisonPlot.HeightLimit.ToString("F0")+" m";
-                summary.text=after.Comparison(before);instruction.text=after.ComparisonCaution(before,s.shop.catalog);
+                ClubLocaleView.Set(comparisonAxis,"时间 0–"+comparisonPlot.TimeLimit.ToString("F1")+" s    高度 0–"+comparisonPlot.HeightLimit.ToString("F0")+" m");
+                ClubLocaleView.Set(summary,after.Comparison(before));ClubLocaleView.Set(instruction,after.ComparisonCaution(before,s.shop.catalog));
             }
             if(crt)crt.Refresh(s);
             progress.EnableInClassList("danger",stage==1&&s.pressure>spec.strength*.85f);

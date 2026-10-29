@@ -1,0 +1,57 @@
+{
+    "passed": true,
+    "failure": "",
+    "scope": "Unity Editor; independent PhysX and durable-worker recovery; no build",
+    "errors": [],
+    "checks": [
+        "Workshop initialized",
+        "Frozen world includes authored ground and launch cradle",
+        "Independent scene completes two consistent actual rocket flights",
+        "Independent simulation preserves the exact free design and progress instance",
+        "Independent simulation never writes the player's save",
+        "Main scene roots stay in place; no scene transfer",
+        "Global time settings remain unchanged",
+        "Legacy reference simulator completes",
+        "Independent result matches existing game/reference within 0.05m and the same 0.1m score",
+        "Nitrogen also runs through the shared gas model consistently",
+        "Cancellation prevents starting an unwanted simulation",
+        "Changed frozen input is rejected before physics",
+        "Lost publication response leaves a durable computed checkpoint",
+        "Restart discovers a published receipt without recomputing or rescoring",
+        "Expired lease is reacquired and the immutable computed score is reused",
+        "A development checkpoint cannot be replayed into production",
+        "Interrupted simulation keeps its claimed checkpoint",
+        "Restart reruns a simulation that never produced a durable result",
+        "Quarantined publication keeps its server status and does not block the next queue item",
+        "A checkpoint cannot be owned by two worker instances at once",
+        "Corrupt checkpoints stop for recovery instead of silently claiming a second task",
+        "Deterministically invalid simulations receive an explicit rejected receipt",
+        "Continuous loop backs off after a transient failure and exits cleanly after cancellation",
+        "Server entry does not run without an enabled reviewed configuration",
+        "Production transport is closed by default",
+        "Reviewed physics world is exported for future server packaging without a build",
+        "No Unity errors during independent physics and recovery checks"
+    ],
+    "simulations": [
+        {
+            "score": 339,
+            "repetitions": 2,
+            "repeatSpread": 0.0,
+            "peaks": [
+                33.852630615234375,
+                33.852630615234375
+            ],
+            "failure": ""
+        },
+        {
+            "score": 338,
+            "repetitions": 2,
+            "repeatSpread": 0.0,
+            "peaks": [
+                33.754634857177734,
+                33.754634857177734
+            ],
+            "failure": ""
+        }
+    ]
+}

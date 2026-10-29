@@ -64,7 +64,18 @@
       "maxCost": 45,
       "maxMass": 1000,
       "maxTilt": 180,
-      "maxDetached": 100
+      "maxDetached": 100,
+      "branch": "lightness",
+      "rewardPart": "N02"
+    },
+    {
+      "id": "gas-baseline",
+      "title": "观察水流与气体两段推进，飞过 10 m",
+      "height": 10,
+      "coins": 20,
+      "requiresGasPhase": true,
+      "branch": "propulsion",
+      "rewardPart": "P03"
     },
     {
       "id": "stable",
@@ -75,7 +86,18 @@
       "maxMass": 1000,
       "maxTilt": 15,
       "maxDetached": 0,
-      "maxSeparated": 0
+      "maxSeparated": 0,
+      "branch": "stability",
+      "rewardPart": "U03"
+    },
+    {
+      "id": "single",
+      "title": "仅用一个瓶体飞过 25 m",
+      "height": 25,
+      "coins": 30,
+      "maxBottles": 1,
+      "branch": "lightness",
+      "rewardPart": "B03"
     },
     {
       "id": "light",
@@ -85,7 +107,275 @@
       "maxCost": 100000,
       "maxMass": 0.25,
       "maxTilt": 180,
-      "maxDetached": 100
+      "maxDetached": 100,
+      "branch": "lightness",
+      "rewardPart": "U04"
+    },
+    {
+      "id": "rear-fin",
+      "title": "尾翼延长座搭配同瓶 3 片尾翼，飞过 25 m",
+      "height": 25,
+      "coins": 35,
+      "requiredPart": "U03",
+      "minimumFins": 3,
+      "unlockGoals": 1,
+      "maxTilt": 25,
+      "branch": "stability",
+      "rewardPart": "F05"
+    },
+    {
+      "id": "sleeve",
+      "title": "安装整流套、500 g 内飞过 40 m",
+      "height": 40,
+      "coins": 45,
+      "requiredPart": "U04",
+      "maxMass": 0.5,
+      "unlockGoals": 2,
+      "branch": "lightness",
+      "rewardPart": "B07"
+    },
+    {
+      "id": "valve",
+      "title": "延时阀让副瓶在 0.7 s 后启动，不分离飞过 10 m",
+      "height": 10,
+      "coins": 55,
+      "requiredPart": "J05",
+      "minIgnitionDelay": 0.7,
+      "maxSeparated": 0,
+      "unlockGoals": 4,
+      "branch": "structure",
+      "rewardPart": "J04"
+    },
+    {
+      "id": "repeat",
+      "title": "同一造法原样复测，两次均完整飞过 10 m",
+      "height": 10,
+      "coins": 25,
+      "branch": "stability",
+      "comparison": "repeat",
+      "maxDetached": 0
+    },
+    {
+      "id": "water-control",
+      "title": "只改变液量，完成两次 10 m 以上的完整试飞",
+      "height": 10,
+      "coins": 30,
+      "branch": "propulsion",
+      "comparison": "液量",
+      "maxDetached": 0
+    },
+    {
+      "id": "gas-nitrogen",
+      "title": "使用氮气并观察气体推进，飞过 10 m",
+      "height": 10,
+      "coins": 25,
+      "branch": "propulsion",
+      "gasId": "nitrogen",
+      "requiresGasPhase": true
+    },
+    {
+      "id": "gas-helium",
+      "title": "使用氦气并观察气体推进，飞过 10 m",
+      "height": 10,
+      "coins": 25,
+      "branch": "propulsion",
+      "gasId": "helium",
+      "requiresGasPhase": true
+    },
+    {
+      "id": "double",
+      "title": "两个瓶体保持连接，完整飞过 25 m",
+      "height": 25,
+      "coins": 45,
+      "branch": "structure",
+      "minBottles": 2,
+      "maxDetached": 0,
+      "maxSeparated": 0,
+      "unlockGoals": 3,
+      "rewardPart": "J05"
+    },
+    {
+      "id": "separate",
+      "title": "双瓶自动分离一次，无结构失效飞过 25 m",
+      "height": 25,
+      "coins": 50,
+      "branch": "structure",
+      "minBottles": 2,
+      "minSeparated": 1,
+      "maxDetached": 0,
+      "unlockGoals": 3
+    }
+  ],
+  "stages": [
+    {
+      "id": "start",
+      "title": "起飞学徒",
+      "height": 0,
+      "description": "先让自己的火箭离地，观察水与气体的两段推进。"
+    },
+    {
+      "id": "steady",
+      "title": "稳定飞行",
+      "height": 10,
+      "description": "调整尾翼与重心，让同一套设计稳定地重复升空。"
+    },
+    {
+      "id": "light",
+      "title": "轻量优化",
+      "height": 25,
+      "description": "比较增重和减阻，用更少的材料飞得更好。"
+    },
+    {
+      "id": "multi",
+      "title": "多瓶接力",
+      "height": 50,
+      "description": "尝试独立喷口、延时启动和分离，让结构参与设计。"
+    },
+    {
+      "id": "hundred",
+      "title": "百米俱乐部",
+      "height": 100,
+      "description": "完善自己的代表作品，向 130 m 工坊纪录发起挑战。"
+    }
+  ],
+  "branches": [
+    {
+      "id": "stability",
+      "title": "稳定",
+      "badge": "稳飞调校师",
+      "description": "尾翼、重心和原样复测。",
+      "badgeCount": 2
+    },
+    {
+      "id": "lightness",
+      "title": "轻量",
+      "badge": "轻量设计师",
+      "description": "成本、质量和减阻取舍。",
+      "badgeCount": 2
+    },
+    {
+      "id": "propulsion",
+      "title": "动力",
+      "badge": "气体研究员",
+      "description": "液量、工质和两段推进。",
+      "badgeCount": 2
+    },
+    {
+      "id": "structure",
+      "title": "结构",
+      "badge": "接力工程师",
+      "description": "多瓶、延时和分离时机。",
+      "badgeCount": 2
+    }
+  ],
+  "partUnlocks": [
+    {
+      "id": "B03",
+      "goals": 1
+    },
+    {
+      "id": "B04",
+      "goals": 2
+    },
+    {
+      "id": "B05",
+      "goals": 3
+    },
+    {
+      "id": "B06",
+      "goals": 7
+    },
+    {
+      "id": "B07",
+      "goals": 2
+    },
+    {
+      "id": "B08",
+      "goals": 4
+    },
+    {
+      "id": "N02",
+      "goals": 1
+    },
+    {
+      "id": "N03",
+      "goals": 3
+    },
+    {
+      "id": "N04",
+      "goals": 5
+    },
+    {
+      "id": "F03",
+      "goals": 1
+    },
+    {
+      "id": "F04",
+      "goals": 3
+    },
+    {
+      "id": "F05",
+      "goals": 2
+    },
+    {
+      "id": "F06",
+      "goals": 4
+    },
+    {
+      "id": "J01",
+      "goals": 3
+    },
+    {
+      "id": "J02",
+      "goals": 4
+    },
+    {
+      "id": "J03",
+      "goals": 5
+    },
+    {
+      "id": "J04",
+      "goals": 6
+    },
+    {
+      "id": "J05",
+      "goals": 4
+    },
+    {
+      "id": "P03",
+      "goals": 2
+    },
+    {
+      "id": "P04",
+      "goals": 5
+    },
+    {
+      "id": "W01",
+      "goals": 1
+    },
+    {
+      "id": "W02",
+      "goals": 3
+    },
+    {
+      "id": "R02",
+      "goals": 2
+    },
+    {
+      "id": "U01",
+      "goals": 2
+    },
+    {
+      "id": "U02",
+      "goals": 8
+    },
+    {
+      "id": "U03",
+      "goals": 1
+    },
+    {
+      "id": "U04",
+      "goals": 2
     }
   ]
 }

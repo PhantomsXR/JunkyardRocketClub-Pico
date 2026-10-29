@@ -1,0 +1,212 @@
+{
+    "passed": true,
+    "failure": "",
+    "checks": [
+        "Non-repeating mono variation: tap",
+        "Non-repeating mono variation: snap",
+        "Non-repeating mono variation: snap-paper",
+        "Non-repeating mono variation: snap-metal",
+        "Non-repeating mono variation: launch",
+        "Non-repeating mono variation: land",
+        "Non-repeating mono variation: water",
+        "Non-repeating mono variation: burst",
+        "Non-repeating mono variation: stage",
+        "Non-repeating mono variation: separate",
+        "Native audio action available: settings-open",
+        "Actual screen button emits one quiet UI cue",
+        "Native audio action available: modal-close",
+        "Prepare physical B02 rocket",
+        "Cardboard assembly has a paper sound",
+        "Connector assembly has a metal sound",
+        "Rocket is ready",
+        "Pad transfer completes",
+        "Launch resolves",
+        "Water propulsion layer follows real thrust",
+        "Launch foreground ducks the outdoor bed",
+        "Air phase has a separate pressure-air layer",
+        "Real physics reaches a result",
+        "Contact and camera return complete",
+        "Dry flight has actual liftoff, exhaust, apogee and contact cues",
+        "Ground sound belongs to contact rather than a delayed result card",
+        "Retry clears the propulsion loops",
+        "Prepare physical B02 rocket",
+        "Add delayed stage",
+        "Add upper bottle",
+        "Add upper nozzle",
+        "Schedule real delayed ignition",
+        "Rocket is ready",
+        "Pad transfer completes",
+        "Launch resolves",
+        "Real upper stage emits its own ignition cue",
+        "Stage start preserves the flight cue history",
+        "Propulsion restarts after the delayed stage",
+        "Automatic separation has its own latch/air sound",
+        "Actual rocket contacts the lake",
+        "Real physics reaches a result",
+        "Contact and camera return complete",
+        "Lake impact uses a splash and droplet tail",
+        "Water contact does not add a dry ground thud",
+        "Prepare physical B01 rocket",
+        "Rocket is ready",
+        "Pad transfer completes",
+        "Launch resolves",
+        "Real physics reaches a result",
+        "Contact and camera return complete",
+        "Pressure failure has a dedicated PET crack and air release",
+        "Native audio action available: result-modify",
+        "Master mute reaches silence including ambience and UI",
+        "Sampled Unity listener mix is audible with clipping headroom",
+        "Feedback uses the fixed voice pool"
+    ],
+    "errors": [],
+    "cues": [
+        {
+            "kind": "LIFTOFF",
+            "clip": "launch-2",
+            "frame": 334,
+            "time": 5.667166709899902,
+            "gain": 0.8999999761581421,
+            "dspTime": 8641.066666666668,
+            "position": {
+                "x": 0.0,
+                "y": 1.3329999446868896,
+                "z": 5.5
+            }
+        },
+        {
+            "kind": "PROPULSION_ENDED",
+            "clip": "coast",
+            "frame": 364,
+            "time": 6.166666507720947,
+            "gain": 0.6600000262260437,
+            "dspTime": 8641.557333333334,
+            "position": {
+                "x": 0.03668860346078873,
+                "y": 8.561384201049805,
+                "z": 5.523019313812256
+            }
+        },
+        {
+            "kind": "APOGEE",
+            "clip": "apogee",
+            "frame": 502,
+            "time": 8.472222328186035,
+            "gain": 0.699999988079071,
+            "dspTime": 8643.882666666666,
+            "position": {
+                "x": 0.37907546758651733,
+                "y": 35.18416976928711,
+                "z": 5.740492343902588
+            }
+        },
+        {
+            "kind": "LANDED",
+            "clip": "land-1",
+            "frame": 731,
+            "time": 12.333333015441895,
+            "gain": 0.7968919277191162,
+            "dspTime": 8647.722666666667,
+            "position": {
+                "x": 2.052252769470215,
+                "y": 0.0006853640079498291,
+                "z": 6.972415447235107
+            }
+        },
+        {
+            "kind": "LIFTOFF",
+            "clip": "launch-1",
+            "frame": 1111,
+            "time": 18.737634658813477,
+            "gain": 0.8999999761581421,
+            "dspTime": 8654.122666666666,
+            "position": {
+                "x": 0.0,
+                "y": 1.3329999446868896,
+                "z": 5.5
+            }
+        },
+        {
+            "kind": "STAGE_STARTED",
+            "clip": "stage-1",
+            "frame": 1187,
+            "time": 20.0,
+            "gain": 0.6200000047683716,
+            "dspTime": 8655.402666666667,
+            "position": {
+                "x": 0.030365165323019028,
+                "y": 3.3376288414001465,
+                "z": 5.518953323364258
+            }
+        },
+        {
+            "kind": "PROPULSION_ENDED",
+            "clip": "coast",
+            "frame": 1217,
+            "time": 20.5,
+            "gain": 0.6600000262260437,
+            "dspTime": 8655.914666666667,
+            "position": {
+                "x": -0.28672993183135986,
+                "y": 5.166672229766846,
+                "z": 5.320859432220459
+            }
+        },
+        {
+            "kind": "APOGEE",
+            "clip": "apogee",
+            "frame": 1260,
+            "time": 21.22222137451172,
+            "gain": 0.699999988079071,
+            "dspTime": 8656.618666666667,
+            "position": {
+                "x": -1.0238624811172485,
+                "y": 7.664647579193115,
+                "z": 4.861366271972656
+            }
+        },
+        {
+            "kind": "AUTO_SEPARATED",
+            "clip": "separate-2",
+            "frame": 1291,
+            "time": 21.75,
+            "gain": 0.6200000047683716,
+            "dspTime": 8657.152,
+            "position": {
+                "x": -1.4828933477401733,
+                "y": 6.331384181976318,
+                "z": 4.576607704162598
+            }
+        },
+        {
+            "kind": "WATER_CONTACT",
+            "clip": "water-2",
+            "frame": 1304,
+            "time": 21.95833396911621,
+            "gain": 0.6170454621315002,
+            "dspTime": 8657.365333333333,
+            "position": {
+                "x": 2.007629632949829,
+                "y": 0.05720002204179764,
+                "z": 22.984134674072266
+            }
+        },
+        {
+            "kind": "BOTTLE_BURST",
+            "clip": "burst-1",
+            "frame": 1727,
+            "time": 29.384784698486328,
+            "gain": 0.8799999952316284,
+            "dspTime": 8664.768,
+            "position": {
+                "x": 0.0,
+                "y": 1.2979999780654907,
+                "z": 5.5
+            }
+        }
+    ],
+    "mixPeak": 0.3627071976661682,
+    "mutePeak": 0.0,
+    "maxWaterGain": 0.335999995470047,
+    "maxGasGain": 0.25200000405311584,
+    "audibleFrames": 1804
+}

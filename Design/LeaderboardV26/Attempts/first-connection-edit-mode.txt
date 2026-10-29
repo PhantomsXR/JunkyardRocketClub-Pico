@@ -1,0 +1,4 @@
+Unity.Services.Core.ServicesInitializationException: You are attempting to initialize Unity Services in Edit Mode. Unity Services can only be initialized in Play Mode
+  at Unity.Services.Core.UnityServices.InitializeAsync (Unity.Services.Core.InitializationOptions options) [0x0002a] in ./Library/PackageCache/com.unity.services.core@3464cb68d709/Runtime/Core/UnityServices.cs:130 
+  at JunkyardRocketClub.HeightOnlineRankingSource.Initialize () [0x00053] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/HeightWorkshop/HeightOnlineRankingSource.cs:42 
+  at JunkyardRocketClub.Editor.HeightOnlineRankingEditor.CheckConnection () [0x00073] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/HeightOnlineRankingEditor.cs:20 

@@ -183,7 +183,7 @@ namespace JunkyardRocketClub
                 {
                     Shape("Bottle label ink band",PrimitiveType.Cube,root.transform,new Vector3(0,.066f,-.067f),new Vector3(.050f,.027f,.002f),TealMat);
                     var label=new GameObject("Bottle club label");label.transform.SetParent(root.transform,false);label.transform.localPosition=new Vector3(0,.066f,-.069f);
-                    var text=label.AddComponent<TextMeshPro>();text.font=WorkshopAssets.Get<TMP_FontAsset>("Fonts/ClubChinese");text.text="JRC";text.fontSize=.24f;text.enableAutoSizing=true;text.fontSizeMin=.18f;text.fontSizeMax=.24f;text.textWrappingMode=TextWrappingModes.NoWrap;text.color=Cream;text.alignment=TextAlignmentOptions.Center;text.rectTransform.sizeDelta=new Vector2(.05f,.026f);text.ForceMeshUpdate();
+                    var text=label.AddComponent<TextMeshPro>();text.font=WorkshopAssets.Get<TMP_FontAsset>("Fonts/ClubChinese");ClubLocaleView.Set(text,"JRC");text.fontSize=.24f;text.enableAutoSizing=true;text.fontSizeMin=.18f;text.fontSizeMax=.24f;text.textWrappingMode=TextWrappingModes.NoWrap;text.color=Cream;text.alignment=TextAlignmentOptions.Center;text.rectTransform.sizeDelta=new Vector2(.05f,.026f);text.ForceMeshUpdate();
                     var part=parent.GetComponent<WorkshopPart>();
                     if(part){var water=new GameObject("Liquid interior");water.transform.SetParent(root.transform,false);water.AddComponent<WorkshopBottleLiquid>().Setup(part,def.height,.052f);}
                 }

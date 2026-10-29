@@ -15,7 +15,7 @@ namespace JunkyardRocketClub
             EnsureFlight();BurstCount++;LastStage="BOTTLE_BURST";EffectHoldUntil=Time.unscaledTime+1.45f;
             foreach(var part in pieces)if(part)part.PlayBurst();
             ImpactSpray(position,new Color(.85f,.97f,1,.65f),60,2.5f,.045f,.12f);
-            session.feedback.Play("vent",position,null,.72f);
+            PlayFlightAudio("BOTTLE_BURST","burst",position,.88f);
             if(!shardMesh)
             {
                 shardMesh=new Mesh{name="Curved PET burst strip"};var vertices=new Vector3[10];var triangles=new int[24];
@@ -31,7 +31,7 @@ namespace JunkyardRocketClub
                 var body=go.AddComponent<Rigidbody>();body.mass=.002f;body.linearVelocity=velocity+radial*Random.Range(1.0f,2.2f);body.angularVelocity=Random.insideUnitSphere*12;body.collisionDetectionMode=CollisionDetectionMode.ContinuousDynamic;
                 impactDebris.Add(go);Destroy(go,2.6f);
             }
-            cues.Add(new Cue{kind="BOTTLE_BURST",frame=Time.frameCount,time=Time.time,position=position,dspTime=AudioSettings.dspTime,gain=.8f,clip="vent"});
+
         }
         public void WaterImpact(Vector3 position,float speed)
         {
@@ -42,8 +42,8 @@ namespace JunkyardRocketClub
                 int i=nextRing++%rings.Length;var line=rings[i];line.transform.position=position+Vector3.up*(.006f+j*.001f);line.enabled=true;line.startColor=line.endColor=new Color(.76f,.94f,.91f,.72f);
                 ages[i]=-j*.08f;radii[i]=Mathf.Lerp(.35f,1.1f,force)+j*.12f;lifetimes[i]=1.1f+j*.15f;
             }
-            session.feedback.Play("vent",position,null,1.18f);
-            cues.Add(new Cue{kind="WATER_CONTACT",frame=Time.frameCount,time=Time.time,position=position,dspTime=AudioSettings.dspTime,gain=.65f,clip="vent"});
+            PlayFlightAudio("WATER_CONTACT","water",position,Mathf.Lerp(.48f,.82f,force));
+
         }
         void ImpactSpray(Vector3 point,Color color,int count,float speed,float minSize,float maxSize)
         {

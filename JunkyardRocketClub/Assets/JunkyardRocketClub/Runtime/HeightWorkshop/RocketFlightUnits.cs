@@ -9,11 +9,12 @@ namespace JunkyardRocketClub
     public sealed partial class RocketFlight
     {
         sealed class Unit
-        {public PropulsionUnitSpec definition;public float water,pressure,airTime,initialAir,lastForce;public bool started,removed;}
+        {public PropulsionUnitSpec definition;public readonly RocketGasReservoir tank=new RocketGasReservoir();public float water=>tank.WaterLitres;public float pressure=>tank.GaugePressure;public float lastForce;public bool started,removed,gasStarted;}
+        readonly List<Unit> rootGroup=new List<Unit>();readonly RocketGasReservoir sharedReservoir=new RocketGasReservoir();
         Unit[] units;float removedDryMass;Vector3 removedMoment;
         readonly HashSet<string> removedParts=new HashSet<string>();
         public readonly List<FlightEvent> AutomaticEvents=new List<FlightEvent>();
-        bool HasPendingUnit=>HasUnits&&units.Any(u=>!u.removed&&!u.started&&u.definition.startDelay>elapsed&&u.water>0);
+        public bool HasPendingPropulsion=>!propulsionStopped&&HasUnits&&units.Any(u=>!u.removed&&!u.started&&!u.definition.feedsRoot&&u.definition.startDelay>elapsed&&u.pressure>0);
         public bool HasUnits=>units!=null&&units.Length>0;
         public IEnumerable<(Vector3 position,float pressure)> ActiveJets=>HasUnits?units.Where(u=>!u.removed&&u.lastForce>.001f&&u.water>.0001f).Select(u=>(u.definition.position,u.pressure)):Enumerable.Empty<(Vector3,float)>();
         public float UnitFill(string id)
@@ -22,45 +23,53 @@ namespace JunkyardRocketClub
         {var u=units?.FirstOrDefault(u=>u.definition.id==id);return u==null?0:u.water*density;}
         public Vector3 LastLocalTorque {get;private set;}
         public Vector3 LiquidMoment=>HasUnits?units.Where(u=>!u.removed).Aggregate(Vector3.zero,(v,u)=>v+(u.definition.liquidCenter+Vector3.up*u.definition.height*(-.4f+.4f*u.water/Mathf.Max(.01f,u.definition.capacity)))*u.water*density):Vector3.zero;
+        public Vector3 GasMoment=>HasUnits?units.Where(u=>!u.removed).Aggregate(Vector3.zero,(v,u)=>v+(u.definition.liquidCenter+Vector3.up*u.definition.height*.4f*u.water/Mathf.Max(.001f,u.definition.capacity))*u.tank.GasMass):Vector3.zero;
         public Vector3 DryMoment=>spec.dryMoment-removedMoment;
-        float UnitMass=>Mathf.Max(.04f,spec.dryMass-removedDryMass+units.Where(u=>!u.removed).Sum(u=>u.water)*density);
-        float UnitPressure=>units.Where(u=>!u.removed).Select(u=>u.water>0?u.pressure:u.pressure*Mathf.Clamp01(1-u.airTime/.3f)).DefaultIfEmpty(0).Max();
+        float UnitMass=>Mathf.Max(.04f,spec.dryMass-removedDryMass+units.Where(u=>!u.removed).Sum(u=>u.water*density+u.tank.GasMass));
+        float UnitPressure=>units.Where(u=>!u.removed).Select(u=>u.pressure).DefaultIfEmpty(0).Max();
         void InitializeUnits(RocketSpec snapshot)
         {
             if(snapshot.units==null||snapshot.units.Length==0)return;
             if(spec.baseDrag<=0)spec.baseDrag=snapshot.drag;
-            units=snapshot.units.Select(d=>new Unit{definition=d,water=d.capacity*snapshot.fill,pressure=snapshot.pressure,initialAir=Mathf.Max(.04f,d.capacity*(1-snapshot.fill))}).ToArray();
+            sharedReservoir.SelectGas(snapshot.gasId);
+            units=snapshot.units.Select(d=>{var unit=new Unit{definition=d};unit.tank.Initialize(d.capacity,snapshot.fill,snapshot.pressure,snapshot.gasId);return unit;}).ToArray();
             water=units.Sum(u=>u.water);velocity=Vector3.up*snapshot.launchImpulse/UnitMass;
         }
         Vector3 UnitForces(float dt,Vector3 currentVelocity,Vector3 up)
         {
-            elapsed+=dt;float thrust=0;LastLocalTorque=Vector3.zero;
-            var center=(DryMoment+LiquidMoment)/CurrentMass;
+            elapsed+=dt;float thrust=0;WaterThrust=GasThrust=0;LastLocalTorque=Vector3.zero;
+            var center=(DryMoment+LiquidMoment+GasMoment)/CurrentMass;
             foreach(var u in units)
             {
-                var d=u.definition;u.lastForce=0;if(u.removed)continue;
+                var d=u.definition;u.lastForce=0;if(u.removed||propulsionStopped)continue;
                 if(d.detachId!=null&&elapsed>=.06f&&LaunchPressure>d.strength*1.23f){DetachUnit(u,"TANK_BURST");continue;}
                 if(d.detachId!=null&&d.separationTime>=0&&elapsed>=d.separationTime){DetachUnit(u,"AUTO_SEPARATED");continue;}
                 if(elapsed<d.startDelay)continue;
                 if(!u.started){u.started=true;if(d.startDelay>0)AutomaticEvents.Add(new FlightEvent{kind="STAGE_STARTED",partId=d.id,time=elapsed,height=position.y});}
                 if(d.feedsRoot)continue;
                 float force=0;
-                var group=d.id=="root"?units.Where(x=>!x.removed&&(x.definition.id=="root"||x.definition.feedsRoot)).ToArray():new[]{u};
-                float groupWater=group.Sum(x=>x.water),capacity=group.Sum(x=>x.definition.capacity),initial=group.Sum(x=>x.initialAir);
-                if(groupWater>0&&d.nozzleArea>0)
+                RocketGasReservoir active=u.tank;
+                if(d.id=="root")
                 {
-                    float air=Mathf.Max(.04f,capacity-groupWater);
-                    float gas=101325+LaunchPressure*8000;
-                    float delta=Mathf.Max(0,gas*Mathf.Pow(initial/air,1.25f)-101325);
-                    float exhaust=Mathf.Sqrt(2*delta/(1000*density));
-                    float flow=.68f*efficiency*d.nozzleArea*exhaust*1000;
-                    float expelled=Mathf.Min(groupWater,flow*dt);force=expelled*density/dt*exhaust;
-                    foreach(var storage in group){storage.pressure=delta/8000;storage.water=Mathf.Max(0,storage.water-expelled*storage.water/groupWater);}
+                    rootGroup.Clear();foreach(var candidate in units)if(!candidate.removed&&(candidate.definition.id=="root"||candidate.definition.feedsRoot))rootGroup.Add(candidate);
+                    float capacity=0,liquid=0,mass=0,heat=0;
+                    foreach(var member in rootGroup){capacity+=member.definition.capacity;liquid+=member.water;mass+=member.tank.GasMass;heat+=member.tank.GasMass*member.tank.Temperature;}
+                    sharedReservoir.SetState(capacity,liquid,mass,mass>0?heat/mass:RocketGasReservoir.InitialTemperature);active=sharedReservoir;
                 }
-                else if(groupWater<=.0001f&&u.airTime<.3f)
-                {u.airTime+=dt;foreach(var storage in group)storage.airTime=u.airTime;force=Mathf.Max(0,u.pressure)*.026f*Mathf.Clamp01(1-u.airTime/.3f);}
+                float beforeWater=active.WaterLitres;
+                force=active.Advance(dt,d.nozzleArea,density,efficiency);
+                if(d.id=="root")
+                {
+                    foreach(var member in rootGroup)
+                    {
+                        float liquid=beforeWater>0?active.WaterLitres*member.water/beforeWater:0;
+                        float airVolume=member.definition.capacity-liquid;
+                        member.tank.SetState(member.definition.capacity,liquid,active.GasMass*airVolume/Mathf.Max(.001f,active.CapacityLitres-active.WaterLitres),active.Temperature);
+                    }
+                }
+                if(active.GasForce>.001f&&!u.gasStarted){u.gasStarted=true;AutomaticEvents.Add(new FlightEvent{kind="GAS_DISCHARGE_STARTED",partId=d.id,time=elapsed,height=position.y});}
                 if(d.detachId!=null&&force>d.connectionLoad){DetachUnit(u,"CONNECTION_FAILED");continue;}
-                u.lastForce=force;thrust+=force;LastLocalTorque+=Vector3.Cross(d.position-center,Vector3.up*force);
+                u.lastForce=force;thrust+=force;WaterThrust+=active.WaterForce;GasThrust+=active.GasForce;LastLocalTorque+=Vector3.Cross(d.position-center,Vector3.up*force);
             }
             foreach(var storage in units.Where(u=>!u.removed&&u.definition.feedsRoot))
             {
@@ -68,7 +77,7 @@ namespace JunkyardRocketClub
                 if(carried*thrust/Mathf.Max(.04f,CurrentMass)>d.connectionLoad)DetachUnit(storage,"CONNECTION_FAILED");
             }
             foreach(var part in spec.flightParts??Array.Empty<FlightPartMass>())
-                if(part.ability==ModuleAbility.Balloon&&!removedParts.Contains(part.id)&&elapsed<part.duration)
+                if(!propulsionStopped&&part.ability==ModuleAbility.Balloon&&!removedParts.Contains(part.id)&&elapsed<part.duration)
                 {float force=part.thrust*Mathf.Clamp01(1-elapsed/Mathf.Max(.01f,part.duration));thrust+=force;LastLocalTorque+=Vector3.Cross(part.position-center,Vector3.up*force);}
             water=units.Where(u=>!u.removed).Sum(u=>u.water);pressure=UnitPressure;HasThrust=thrust>.001f;
             tilt=currentVelocity.sqrMagnitude>.0001f?Vector3.Cross(up,currentVelocity.normalized).magnitude:0;

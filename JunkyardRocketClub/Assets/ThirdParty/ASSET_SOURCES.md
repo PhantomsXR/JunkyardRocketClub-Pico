@@ -11,6 +11,7 @@
 | Kenney Space Kit 1.0 | https://kenney.nl/assets/space-kit | CC0 1.0 | 头锥、喷嘴、尾翼的源模型 |
 | Kenney Particle Pack 1.0 | https://kenney.nl/assets/particle-pack | CC0 1.0 | 纪录庆祝闪光 |
 | Noto Sans CJK SC Regular | https://github.com/notofonts/noto-cjk | SIL Open Font License 1.1 | 中文 UI；字体原文件与授权随工程保留 |
+| STIX Two Math Regular | https://github.com/google/fonts/tree/main/ofl/stixtwomath | SIL Open Font License 1.1 | 多语言 UI / TMP 的 ↶、↷ 回退字形；源字体和 OFL 位于 STIX 子目录 |
 
 CC0 资源可以用于个人与商业项目，也允许改造。未要求署名，但本工程保留创作者与来源。字体遵循 OFL.txt，不单独销售字体。
 
@@ -34,3 +35,7 @@ CC0 资源可以用于个人与商业项目，也允许改造。未要求署名�
 - Poly Haven **Kloofendal 48d Partly Cloudy (Pure Sky)**：Greg Zaal / Jarod Guest，[官方资产页](https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky)，CC0。2K HDR 用于天空和 Editor 一次性反射采样，来源、校验值见 `polyhaven-sky-manifest.json`。下载 MD5 已与官方 API 清单一致。原程序天空 Shader 保留备用。
 
 远山独立重建源：`ArtSource/Lakeside/create_alpine_ridge.py` / `JRC_AlpineRidge.blend`；9457 顶点、18432 三角形，工程原创。PET 纵向压筋版为 4864 三角形。
+
+## V28 多语言字体（2026-10-29）
+
+Noto 原字体用于 12 种语言和玩家名称；五组 UI/TMP 预热图集与两组回退图集由 `Editor/ClubLocaleFontBuilder.cs` 在 Unity 中生成，位于 `Resources/Localization/Fonts`。STIX 官方字体由 Google Fonts 的上述仓库取得，不包含第三方执行脚本；未采用的 Noto Symbols 候选已清理。字体遵循各自 OFL，不单独销售字体。

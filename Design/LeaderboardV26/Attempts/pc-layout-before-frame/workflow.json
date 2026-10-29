@@ -1,0 +1,12 @@
+{
+    "passed": false,
+    "failure": "InvalidOperationException: ranking-join fits panel\n  at JunkyardRocketClub.HeightOnlineWorkflowPlayCheck.Check (System.Boolean okay, System.String text) [0x00021] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/HeightWorkshop/HeightOnlineWorkflowPlayCheck.cs:23 \n  at JunkyardRocketClub.HeightOnlineWorkflowPlayCheck.Fits (System.String name) [0x000eb] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/HeightWorkshop/HeightOnlineWorkflowPlayCheck.cs:46 \n  at JunkyardRocketClub.HeightOnlineWorkflowPlayCheck.Run () [0x00495] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/HeightWorkshop/HeightOnlineWorkflowPlayCheck.cs:58 ",
+    "checks": [
+        "Available action: ranking-open",
+        "Pointer reaches ranking-open",
+        "Real cloud challenge becomes joinable",
+        "Real board fits safe area",
+        "ranking-account fits panel",
+        "ranking-close fits panel"
+    ]
+}

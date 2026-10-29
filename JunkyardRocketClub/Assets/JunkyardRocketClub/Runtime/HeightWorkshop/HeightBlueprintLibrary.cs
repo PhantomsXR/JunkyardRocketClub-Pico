@@ -52,7 +52,7 @@ namespace JunkyardRocketClub
         {S.Retry();while(S.IsTransferring)yield return null;S.RestoreDesign(design);}
         public static bool Same(SavedDesign a,SavedDesign b)
         {
-            if(a==null||b==null||a.nozzleMode!=b.nozzleMode||Mathf.Abs(a.fill-b.fill)>.001f||Mathf.Abs(a.preparedPressure-b.preparedPressure)>.01f||a.liquid!=b.liquid||(a.tape??"")!=(b.tape??"")||Mathf.Abs(a.launchAngle-b.launchAngle)>.01f)return false;
+            if(a==null||b==null||RocketGasDefinition.Normalize(a.gasId)!=RocketGasDefinition.Normalize(b.gasId)||a.nozzleMode!=b.nozzleMode||Mathf.Abs(a.fill-b.fill)>.001f||Mathf.Abs(a.preparedPressure-b.preparedPressure)>.01f||a.liquid!=b.liquid||(a.tape??"")!=(b.tape??"")||Mathf.Abs(a.launchAngle-b.launchAngle)>.01f)return false;
             string P(BlueprintPart p)=>p.id+":"+p.slot+":"+p.position.ToString("F4")+":"+p.rotation.ToString("F4");
             return a.pieces.Select(P).OrderBy(p=>p).SequenceEqual(b.pieces.Select(P).OrderBy(p=>p))&&NodeSignature(a.nodes)==NodeSignature(b.nodes);
         }
@@ -63,6 +63,7 @@ namespace JunkyardRocketClub
             {if(depth>HeightBuildGraph.MaxDepth)return "invalid";var parent=nodes.FirstOrDefault(p=>p.instanceId==n.parentId);return (parent==null?"root":Path(parent,depth+1))+"/"+n.socket+"="+n.definitionId;}
             return string.Join("|",nodes.Select(n=>Path(n)+n.offset.ToString("F4")+n.radialAngle.ToString("F2")+n.delay.ToString("F3")+n.separation.ToString("F3")+n.autoSeparate).OrderBy(s=>s));
         }
+        public static bool SameNodes(SavedDesign a,SavedDesign b)=>a!=null&&b!=null&&NodeSignature(a.nodes)==NodeSignature(b.nodes);
         public void Record(FlightReport report)
         {foreach(var d in Designs)if(Same(d,report.design))d.bestHeight=Mathf.Max(d.bestHeight,report.peak);S.progress.Save();}
         static string Checksum(string text)
@@ -104,7 +105,7 @@ namespace JunkyardRocketClub
             foreach(var n in design.nodes??new List<BuildNode>())
             {var d=S.shop.catalog.FirstOrDefault(x=>x.id==n.definitionId);if(!d)continue;if(d.ability!=ModuleAbility.Spring)mass+=d.mass;cost+=d.buildCost;if(d.kind==PartKind.Bottle)capacity+=d.capacity;}
             var tape=S.shop.catalog.FirstOrDefault(d=>d.id==design.tape);if(tape){mass+=tape.mass;cost+=tape.buildCost;}
-            var liquid=WorkshopAssets.Active.liquids.FirstOrDefault(l=>l.id==design.liquid);mass+=capacity*design.fill*(liquid?liquid.density:1);
+            var liquid=WorkshopAssets.Active.liquids.FirstOrDefault(l=>l.id==design.liquid);mass+=capacity*design.fill*(liquid?liquid.density:1)+RocketGasReservoir.StoredGasMass(capacity,design.fill,design.preparedPressure,design.gasId);
             float stability=Mathf.Clamp01(Mathf.Clamp01(area*24)*(area>.0001f?1-Mathf.Clamp01(symmetry.magnitude/area):0)+balance);
             return "成本 "+cost+" · 起飞 "+(mass*1000).ToString("F0")+" g · 稳定倾向 "+(stability*100).ToString("F0")+"%\n"+fins+" 片尾翼 · 水量 "+(design.fill*100).ToString("F0")+"% · 压力 "+design.preparedPressure.ToString("F0")+" 格 · 历史最高 "+design.bestHeight.ToString("F1")+" m";
         }
