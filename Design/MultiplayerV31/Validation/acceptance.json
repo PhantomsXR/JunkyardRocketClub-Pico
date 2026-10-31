@@ -1,0 +1,26 @@
+{
+  "status": "awaiting_design_review",
+  "date": "2026-10-31",
+  "scope": "Multiplayer rules, LAN and online authority design, PC and landscape mobile interface mock-ups",
+  "prototypeOnly": true,
+  "unityCodeChanged": false,
+  "packagesInstalled": false,
+  "playerBuild": false,
+  "serverBuild": false,
+  "cloudResourcesChanged": false,
+  "realNetworkOrPhysicsTest": false,
+  "layoutCases": 50,
+  "prototypeInteractionChecks": 27,
+  "proposalsRequiringReview": [
+    "LAN first with offline host authority; online service authority later",
+    "Freeze then authoritative pre-simulation and synchronized playback",
+    "Three rounds, 5 minutes, shared material pool; budget and structure limits are untested candidates",
+    "Friendly matches separate from official leaderboards; no LAN host migration in first release"
+  ],
+  "entry": "review.html",
+  "references": "review.html#network",
+  "evidence": [
+    "Validation/layout.json",
+    "Validation/interactions.json"
+  ]
+}

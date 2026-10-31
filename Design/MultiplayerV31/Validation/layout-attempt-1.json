@@ -1,0 +1,22 @@
+{
+  "cases": 50,
+  "passed": false,
+  "failures": [
+    {
+      "device": "phone",
+      "view": "entry",
+      "reason": "Entry content pushed network help and create-room actions below visible content; corrected by separating scrolling body and fixed footer."
+    },
+    {
+      "device": "small",
+      "view": "entry",
+      "reason": "Entry content pushed network help and create-room actions below visible content; corrected by separating scrolling body and fixed footer."
+    },
+    {
+      "device": "small-large",
+      "view": "entry",
+      "reason": "Entry content pushed network help and create-room actions below visible content; corrected by separating scrolling body and fixed footer."
+    }
+  ],
+  "errors": []
+}

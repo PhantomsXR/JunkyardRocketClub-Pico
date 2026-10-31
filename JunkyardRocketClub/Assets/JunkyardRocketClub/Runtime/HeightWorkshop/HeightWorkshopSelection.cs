@@ -88,7 +88,7 @@ namespace JunkyardRocketClub
             if(builtCategory==category&&tiles.Count>0){RefreshMaterials();return;}
             RememberMaterialOffset();builtCategory=category;EndBrowserGesture();
             var host=root.Q("part-pages");Clear(host);tiles.Clear();
-            foreach(var d in S.shop.catalog.Where(d=>d.kind==category&&(!owner.Rankings||owner.Rankings.Allows(d))))
+            foreach(var d in S.shop.catalog.Where(d=>d.kind==category&&(!owner.Rankings||owner.Rankings.Allows(d))&&(!owner.Friends||owner.Friends.Allows(d))))
             {
                 var definition=d;var b=ActionButton(host,"",()=>{if(Time.unscaledTime>=suppressClickUntil)SelectFromPalette(definition);},"part-"+d.id,"part-tile");b.userData=d;
                 var image=new Image{image=PartImage(d),scaleMode=ScaleMode.ScaleToFit,pickingMode=PickingMode.Ignore};image.AddToClassList("part-thumb");b.Add(image);
@@ -105,15 +105,18 @@ namespace JunkyardRocketClub
         void RefreshMaterials()
         {
             if(S.progress==null)return;
-            Text("category-title",CategoryName(category));Text("catalog-count",S.shop.catalog.Count(d=>d.kind==category)+" 种");
-            foreach(var b in root.Q("categories").Children().OfType<Button>())b.EnableInClassList("selected",(PartKind)b.userData==category);
+            Text("category-title",CategoryName(category));Text("catalog-count",S.shop.catalog.Count(d=>d.kind==category&&(!owner.Friends||owner.Friends.Allows(d))&&(!owner.Rankings||owner.Rankings.Allows(d)))+" 种");
+            foreach(var b in root.Q("categories").Children().OfType<Button>())
+            {b.EnableInClassList("selected",(PartKind)b.userData==category);b.style.display=owner.Friends&&owner.Friends.Active&&!S.shop.catalog.Any(d=>d.kind==(PartKind)b.userData&&owner.Friends.Allows(d))?DisplayStyle.None:DisplayStyle.Flex;}
             foreach(var pair in tiles)
             {
                 var d=(RocketPartDefinition)pair.Value.userData;bool own=S.progress.Owns(d),locked=!S.progress.HasPartAccess(d);
                 pair.Value.EnableInClassList("selected",selected==d&&mode!=SelectionMode.None);pair.Value.EnableInClassList("locked",!own&&locked);
                 int installed=InstalledCount(d);pair.Value.EnableInClassList("installed",installed>0);
                 string status=installed>0?"已安装 ×"+installed:own?"可安装":locked?"待解锁 "+UnlockHeight(d).ToString("F0")+" m":S.progress.UnlockPrice(d)+" 币 · 永久";
-                pair.Value.Q<Label>("status-"+d.id).text=status;pair.Value.tooltip=d.title+" · "+status;pair.Value.SetEnabled(owner.CanAssemble);
+                if(owner.Friends&&owner.Friends.Active)status=installed>0?ClubLocale.Get("已装 ×{0}",installed):ClubLocale.Get("{0} 金币 / 件",d.buildCost);
+                if(owner.Friends&&owner.Friends.LimitedMaterials)status=ClubLocale.Get("已装{0}/{1}",installed,owner.Friends.MaterialOwned(d));
+                pair.Value.Q<Label>("status-"+d.id).text=status;pair.Value.tooltip=d.title+" · "+status+(owner.Friends&&owner.Friends.Active&&!owner.Friends.LimitedMaterials?" · "+ClubLocale.Get("{0} 金币 / 件",d.buildCost):"");pair.Value.SetEnabled(owner.CanAssemble);
             }
         }
         float UnlockHeight(RocketPartDefinition d)=>ClubProgress.PartUnlockHeight(d);
@@ -127,7 +130,7 @@ namespace JunkyardRocketClub
             Show("selection-adjust",!place);Button("selection-adjust",selectionDetails?"收起调整":"调整",true);
             Show("replace-part",!place);Show("part-actions",!place);Button("replace-part","更换",true);
             Text("context-mode",place?(own?"准备安装":locked?"成长解锁":"永久材料设计权"):"编辑已装部件");Text("part-name",selected.title);
-            Text("part-tradeoff",selected.description);Text("part-data",(selected.ability==ModuleAbility.Spring?"留在发射架上":"单件质量 "+(selected.mass*1000).ToString("F0")+" g")+(!Touch?" · 成本 "+selected.buildCost:""));
+            Text("part-tradeoff",selected.description);Text("part-data",(selected.ability==ModuleAbility.Spring?"留在发射架上":"单件质量 "+(selected.mass*1000).ToString("F0")+" g")+(!Touch||owner.Friends&&owner.Friends.Active?owner.Friends&&owner.Friends.LimitedMaterials?" · 已选 "+owner.Friends.MaterialOwned(selected)+" 件":" · 成本 "+selected.buildCost:""));
             Show("quantity-row",place&&nodeKey==null&&(category==PartKind.Fin||category==PartKind.Weight&&targetKey=="root"));
             foreach(var b in root.Q("quantities").Children().OfType<Button>()){int n=(int)b.userData;b.EnableInClassList("selected",n==count);ClubLocaleView.Set(b,n+(category==PartKind.Weight?" 件":" 片"));}
             Show("install",place&&!own);Show("attachment-label",place);Show("socket-list",place&&own);

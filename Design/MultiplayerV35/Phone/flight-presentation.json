@@ -1,0 +1,32 @@
+{
+    "passed": true,
+    "phone": true,
+    "playerBuild": false,
+    "failure": "",
+    "physicsPeak": 28.9559268951416,
+    "renderedPeak": 28.949424743652344,
+    "maxAirborneTelemetryPoseDifference": 4.76837158203125e-7,
+    "maxWorldPoseError": 0.0,
+    "initialWorldHeight": 1.3330004215240479,
+    "landingWorldHeight": 0.40000849962234497,
+    "checks": [
+        "Physical scores and repeatability preserved",
+        "Starter actually rises, reaches apogee and contacts ground",
+        "Airborne root pose matches completed physics step rather than interpolated display transform",
+        "Replay records actual water and gas propulsion",
+        "Recorded water visibly drains instead of an empty bottle throughout",
+        "Network codec preserves origin, liquid and propulsion",
+        "Countdown rocket starts at the actual launch pad without a floating origin",
+        "No water jet fires during countdown",
+        "Water propulsion produces a visible bounded spray",
+        "Every displayed airborne/falling metre matches the replay, without height compression",
+        "Visible flight peak agrees with physical peak within sampling tolerance",
+        "Landing reaches recorded ground level instead of hovering above the lake",
+        "Propulsion stops after flight/contact",
+        "Follow-self frames the real rocket at full world height",
+        "Source camera and depth-of-field mode restored",
+        "Temporary flight actors and camera disposed",
+        "Flight playback preserves solo save, gold and blueprint"
+    ],
+    "errors": []
+}

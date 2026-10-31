@@ -1,0 +1,29 @@
+{
+    "passed": true,
+    "host": true,
+    "phone": false,
+    "pid": 14883,
+    "frames": 648,
+    "scenario": "two-editor-host-loss",
+    "error": "",
+    "diagnostics": "0.53 Server welcome 45a7 Lobby\n0.56 Client welcomed\n0.66 Server welcome f97f Lobby",
+    "checks": [
+        "Distinct authenticated identities over LAN address",
+        "Authority opens editor round 1",
+        "Both pure trajectories received 1",
+        "Exactly-once confirmed points 1",
+        "Host exits to solo",
+        "Solo gold/progression/blueprint restored exactly",
+        "Independent Editor actually advanced frames"
+    ],
+    "rounds": [
+        {
+            "round": 1,
+            "run": "57f91fb2bd21496e8710edbbe08cbbef",
+            "scoreHash": "b4b91488940710b0715beeca2817db3bf0d29eaee40b5427b7f1b9192104cb2e",
+            "replayHash": "49d10532506f5f48a5aead7132b65e0378d31d2f3270f5d90d2f863a98bbd45a",
+            "observedStartUtc": 1793430618.225
+        }
+    ],
+    "errors": []
+}

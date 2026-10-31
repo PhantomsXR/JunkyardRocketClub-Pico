@@ -1,0 +1,49 @@
+{
+    "passed": true,
+    "host": false,
+    "phone": false,
+    "pid": 19769,
+    "frames": 2041,
+    "scenario": "two-editor-manual",
+    "error": "",
+    "diagnostics": "0.17 Client welcomed\n11.07 Client connection closed: \n11.19 Client welcomed",
+    "checks": [
+        "Distinct authenticated identities over LAN address",
+        "Authority opens editor round 1",
+        "Both pure trajectories received 1",
+        "Exactly-once confirmed points 1",
+        "Reconnection keeps original identity",
+        "Authority opens editor round 2",
+        "Both pure trajectories received 2",
+        "Exactly-once confirmed points 2",
+        "Authority opens editor round 3",
+        "Both pure trajectories received 3",
+        "Exactly-once confirmed points 3",
+        "Solo gold/progression/blueprint restored exactly",
+        "Independent Editor actually advanced frames"
+    ],
+    "rounds": [
+        {
+            "round": 1,
+            "run": "5036b165faae48efa0cffc0cac16086c",
+            "scoreHash": "ed7a1d9c446d8bf230b7d6c1ee3f93f4c3ec570527dd3bc22b315cd26ac14283",
+            "replayHash": "6794ddcd81e84c8616ca6b445bee639128eaf99cc4cc4d4887ec576e9987cf8e",
+            "observedStartUtc": 1793430523.815
+        },
+        {
+            "round": 2,
+            "run": "85199771e5a540ae9a15812fb7a255a1",
+            "scoreHash": "4d2c1d458312cd34c2c0fb2356d051283bf4bfa8a71876cfe6e9ffe9f4cc8026",
+            "replayHash": "2d32f121564158fe352ec77481b4690bd8df53b02e80a2ff72ca5de0510e4ce9",
+            "observedStartUtc": 1793430534.665
+        },
+        {
+            "round": 3,
+            "run": "34e4c3da372940b59c02b98d5c530039",
+            "scoreHash": "ec55ec236ef0e991f74d9bd12ec5923052db85cf2eab099a6d02b6ba8e684f65",
+            "replayHash": "da0199025922debe9f4c29f904e634018dd12d4925faf99f141ec2924c846d40",
+            "observedStartUtc": 1793430545.355
+        }
+    ],
+    "errors": []
+}

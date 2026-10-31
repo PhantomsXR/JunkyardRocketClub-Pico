@@ -52,6 +52,7 @@ namespace JunkyardRocketClub
             if(heightWorkshop&&!heightWorkshop.CanAssemble)return false;
             if(!CanEdit||EditingAssemblyPose||!part||!part.attached||part.IsHeld||!definition||part.definition.kind!=definition.kind)return false;
             if(part.definition==definition)return true;
+            if(heightWorkshop&&heightWorkshop.Friends&&!heightWorkshop.Friends.CanReplaceMaterial(part,definition))return false;
             if(!progress.Owns(definition)&&!IsLoan(definition)&&!progress.Buy(definition))return false;
             BeginDesignEdit();part.ChangeDefinition(definition);
             if(part==bottle)foreach(var p in installed)

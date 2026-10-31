@@ -1,0 +1,60 @@
+{
+  "scope": "HTML design only; no game or network verification",
+  "passed": true,
+  "count": 13,
+  "checks": [
+    {
+      "name": "Guest confirms rules",
+      "passed": true
+    },
+    {
+      "name": "Confirmation can be cancelled",
+      "passed": true
+    },
+    {
+      "name": "Three-two-two timing in rules",
+      "passed": true
+    },
+    {
+      "name": "Next round uses common start barrier",
+      "passed": true
+    },
+    {
+      "name": "No editable workshop before common start",
+      "passed": true
+    },
+    {
+      "name": "Review-only common start enters workshop",
+      "passed": true
+    },
+    {
+      "name": "pc lobby visible primary navigation",
+      "passed": true
+    },
+    {
+      "name": "pc round visible primary navigation",
+      "passed": true
+    },
+    {
+      "name": "phone lobby visible primary navigation",
+      "passed": true
+    },
+    {
+      "name": "phone round visible primary navigation",
+      "passed": true
+    },
+    {
+      "name": "small lobby visible primary navigation",
+      "passed": true
+    },
+    {
+      "name": "small round visible primary navigation",
+      "passed": true
+    },
+    {
+      "name": "Rule review loads updated prototype",
+      "passed": true
+    }
+  ],
+  "errors": []
+}

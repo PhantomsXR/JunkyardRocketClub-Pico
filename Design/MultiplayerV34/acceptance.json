@@ -1,0 +1,154 @@
+{
+  "date": "2026-10-31",
+  "passed": true,
+  "checks": 180,
+  "reports": [
+    {
+      "path": "two-editor-manual/host.json",
+      "checks": 12,
+      "passed": true,
+      "pid": 14883
+    },
+    {
+      "path": "two-editor-manual/guest.json",
+      "checks": 13,
+      "passed": true,
+      "pid": 19769
+    },
+    {
+      "path": "two-editor-host-loss/host.json",
+      "checks": 7,
+      "passed": true,
+      "pid": 14883
+    },
+    {
+      "path": "two-editor-host-loss/guest.json",
+      "checks": 8,
+      "passed": true,
+      "pid": 19769
+    },
+    {
+      "path": "two-editor-discovery/host.json",
+      "checks": 12,
+      "passed": true,
+      "pid": 14883
+    },
+    {
+      "path": "two-editor-discovery/guest.json",
+      "checks": 21,
+      "passed": true,
+      "pid": 20703
+    },
+    {
+      "path": "native-discovery.json",
+      "checks": 19,
+      "passed": true
+    },
+    {
+      "path": "UI/Phone/lan-three-rounds.json",
+      "checks": 66,
+      "passed": true
+    },
+    {
+      "path": "UI/Phone/discovery-ui.json",
+      "checks": 22,
+      "passed": true
+    }
+  ],
+  "crossEditorComparisons": [
+    {
+      "scenario": "two-editor-manual",
+      "distinctEditorProcesses": true,
+      "rounds": [
+        {
+          "round": 1,
+          "runIdReplayAndScoreHashesMatch": true,
+          "observedStageStartSkewMs": 26
+        },
+        {
+          "round": 2,
+          "runIdReplayAndScoreHashesMatch": true,
+          "observedStageStartSkewMs": 7
+        },
+        {
+          "round": 3,
+          "runIdReplayAndScoreHashesMatch": true,
+          "observedStageStartSkewMs": 2
+        }
+      ]
+    },
+    {
+      "scenario": "two-editor-host-loss",
+      "distinctEditorProcesses": true,
+      "rounds": [
+        {
+          "round": 1,
+          "runIdReplayAndScoreHashesMatch": true,
+          "observedStageStartSkewMs": 8
+        }
+      ]
+    },
+    {
+      "scenario": "two-editor-discovery",
+      "distinctEditorProcesses": true,
+      "rounds": [
+        {
+          "round": 1,
+          "runIdReplayAndScoreHashesMatch": true,
+          "observedStageStartSkewMs": 17
+        },
+        {
+          "round": 2,
+          "runIdReplayAndScoreHashesMatch": true,
+          "observedStageStartSkewMs": 10
+        },
+        {
+          "round": 3,
+          "runIdReplayAndScoreHashesMatch": true,
+          "observedStageStartSkewMs": 21
+        }
+      ]
+    }
+  ],
+  "scope": "Actual independent Unity Editor processes on one macOS host, native Bonjour discovery, real TLS sessions, landscape touch preview in Unity",
+  "applicationBuild": false,
+  "cloudChanged": false,
+  "gitCommitted": false,
+  "physicalMobileTested": false,
+  "windowsNativeApiExecuted": false,
+  "iosPlistAndAndroidJavaChecks": "platform-configuration.json",
+  "compilation": "compilation.json",
+  "latestPhonePreview": "UI/Phone/discovery-list.png",
+  "observedSkewIsNotDisplayLatencyOrP95": true,
+  "sourceHashesAtFinalReview": {
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Resources/HeightFriendsStyles.uss": "7ebeff7f0ebb1d39b4ccc06b5517dd1a1464f1e532f22fa1537f38c99ad4fb81",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/HeightWorkshop/HeightWorkshopFriends.cs": "78c4046dbae9649bd7e0c121726c73e2e7aea5d8c34d95a4e90f24b936e73e20",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/Multiplayer/HeightAndroidDns.cs": "11d464b97405273f2a7dbbe8bf0d45a7c75cf0711ed730ed2d88a6a20ccd0770",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/Multiplayer/HeightAppleDns.cs": "54916eed6c5a475238bf734387413ed344df404075ccfdf4a24a54596f6d1b24",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/Multiplayer/HeightFriendMatch.cs": "8796d5be33a9b8ae264f7a9b72364c5ab17de5bbcf5e17a1a89a129ab4466fde",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/Multiplayer/HeightLanDiscovery.cs": "4c4d77e1146e8fed82d1837915232367963eff7caf8f923c35bc438760bbf3d6",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/Multiplayer/HeightLanPlatform.cs": "b6faa9520bbad37899c8c5755835e1d24d63f529d2d66a536600686d8f5323ea",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/Multiplayer/HeightLanSession.cs": "85de10ca8a08bbbdf2f5acb5959cbca0f4e96ae5ecfcd315a74047b5bcb911c4",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/Multiplayer/HeightLanTransport.cs": "70a82268d6c527442adfc943e52f9aa9447a0c5d94a5336fe4ad5d27e442496e",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/Multiplayer/HeightMatchPresentation.cs": "c5e1eb2357109836b5a08ac352a7a18351f08fd61a1ae9a6f2547cfd3c0f9c24",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/Multiplayer/HeightMatchReplay.cs": "af777d9e66a429af1c4dbc5477731c118121d39ed5813c93195b9f805e135f9c",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/Multiplayer/HeightMatchRoom.cs": "d0c9ea1d4eff6cd806eb15def4937c356fd1a6de3a614910191e26db2303a65a",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/Multiplayer/HeightMatchRules.cs": "f501e553c0b3a0beaaf133ff9a7b1aaae423cac6c4f6350511549dcac3faa9d4",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/Multiplayer/HeightRoomCertificate.cs": "b2aabac326b155cbe964e263684b339f984730420fdb279b9196fe30ea80b650",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/Multiplayer/HeightWindowsDns.cs": "6a27af43c93a6f04f55e5442565e85c3f2fabeb582ddd5debcc9632eef5164b1",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/Multiplayer/WorkshopMatchSimulation.cs": "8c47f11439b3f3b673a321491653b157edbe5f3b45e2814c5bd5414bfbcf1fa5",
+    "JunkyardRocketClub/Assets/Plugins/Android/JRCFriends.androidlib/AndroidManifest.xml": "a9b948f34961e212981d656cfef7750bb7218ca7402eed5fb145ba25d56e8eee",
+    "JunkyardRocketClub/Assets/Plugins/Android/JRCFriends.androidlib/AndroidManifest37.xml": "73b0bffa61328e0b73cd4c7b960cf4495ff678a8bbc28a61bca09e8c75a1aac4",
+    "JunkyardRocketClub/Assets/Plugins/Android/JRCFriends.androidlib/build.gradle": "0af4fc0518c3c4b97bae018ef2781d009037dbb3e179669fbc1f2b6e6322ccd5",
+    "JunkyardRocketClub/Assets/Plugins/Android/JRCFriends.androidlib/src/com/jrc/friends/LocalRooms.java": "28c1bdfc67342b828bbcf1e2d8271976c81aabd0b61f537a0318922e3b5bd63a"
+  },
+  "provenance": "Reports cover the staged implementation. Final Android manifest selection, Windows-only cleanup and non-behavioral harness screenshot timing edits were statically checked/compiled afterward; no claim that Windows or phone native APIs were executed. Historical failed attempts remain in Attempts. Cross-Editor discovery-list capture predates layout paint; use latestPhonePreview for visual review.",
+  "pendingHardwareChecks": [
+    "PC and phone alternate hosting on the same Wi-Fi",
+    "Local-network permission denial and regrant",
+    "Three rounds, leave and restore solo save",
+    "Background/reconnect before and after 30 seconds",
+    "Host departure preserves confirmed scores without declaring a champion",
+    "Windows native DNS-SD execution"
+  ]
+}

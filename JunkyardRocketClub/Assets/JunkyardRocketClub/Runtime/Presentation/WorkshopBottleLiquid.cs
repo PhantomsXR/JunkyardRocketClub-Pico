@@ -9,6 +9,7 @@ namespace JunkyardRocketClub
     public sealed class WorkshopBottleLiquid:MonoBehaviour
     {
         WorkshopPart part;Mesh surface,volume;MeshRenderer volumeRenderer,surfaceRenderer,volumeAbsorption,surfaceAbsorption;
+        bool playback;float playbackFraction;
         MaterialPropertyBlock properties,transition;readonly List<Material> ownedMaterials=new List<Material>();
         readonly List<Vector3> cut=new List<Vector3>(256),cap=new List<Vector3>(257),normals=new List<Vector3>(257);
         readonly List<Vector2> capUV=new List<Vector2>(257);readonly List<int> triangles=new List<int>(768);
@@ -25,6 +26,11 @@ namespace JunkyardRocketClub
         public int SurfaceVertexCount=>cap.Count;
         public void Setup(WorkshopPart owner,float bottleHeight,float bottleRadius)
         {properties=new MaterialPropertyBlock();transition=new MaterialPropertyBlock();part=owner;height=bottleHeight;radius=bottleRadius;min=-height*.465f;max=height*.47f;Build();}
+        // Recorded actors contain no WorkshopPart/session. They use the same liquid geometry
+        // and shader with a sampled fraction, without touching live simulation or saved designs.
+        public void SetupPlayback(float bottleHeight,float bottleRadius)
+        {playback=true;Setup(null,bottleHeight,bottleRadius);}
+        public void SetPlaybackFraction(float value){playbackFraction=Mathf.Clamp01(value);}
         float RadiusAt(float y)=>radius*WorkshopPolishedArt.RadiusAt(y/height+.5f);
         void Build()
         {
@@ -56,14 +62,14 @@ namespace JunkyardRocketClub
         }
         void LateUpdate()
         {
-            if(!part||!part.session||!surface||samples==null)return;var session=part.session;if(session.IsPaused)return;
-            float dt=Mathf.Clamp(Time.deltaTime,.0001f,.05f),wanted=part.attached?session.LiquidFractionFor(part):0;displayed=Mathf.MoveTowards(displayed,wanted,dt*3);
+            if(!surface||samples==null||!playback&&(!part||!part.session))return;var session=part?part.session:null;if(session&&session.IsPaused)return;
+            float dt=Mathf.Clamp(Time.deltaTime,.0001f,.05f),wanted=playback?playbackFraction:part.attached?session.LiquidFractionFor(part):0;displayed=playback?wanted:Mathf.MoveTowards(displayed,wanted,dt*3);
             volumeRenderer.enabled=surfaceRenderer.enabled=volumeAbsorption.enabled=surfaceAbsorption.enabled=displayed>.002f;if(!volumeRenderer.enabled){sampled=false;return;}
-            var body=part.flightDetached?part.GetComponentInParent<Rigidbody>():session.bottle?session.bottle.body:part.body;
+            var body=playback?null:part.flightDetached?part.GetComponentInParent<Rigidbody>():session.bottle?session.bottle.body:part.body;
             // An offset point also detects rotation about the bottle centre (Alec Tremblay's breakdown).
             var probePosition=transform.TransformPoint(Vector3.up*height*.35f);
             Vector3 velocity=body&&!body.isKinematic?body.GetPointVelocity(probePosition):sampled?(probePosition-lastProbePosition)/dt:Vector3.zero;
-            bool transfer=session.IsTransferring||!sampled||(transform.position-lastPosition).sqrMagnitude>1;
+            bool transfer=session&&session.IsTransferring||!sampled||(transform.position-lastPosition).sqrMagnitude>1;
             var acceleration=transfer?Vector3.zero:Vector3.ClampMagnitude((velocity-lastVelocity)/dt,100);
             filteredAcceleration=Vector3.Lerp(filteredAcceleration,acceleration,1-Mathf.Exp(-dt*9));
             var effectiveGravity=Physics.gravity-filteredAcceleration;
@@ -81,7 +87,7 @@ namespace JunkyardRocketClub
                 float index=Mathf.Clamp(displayed*SampleCount-.5f,0,SampleCount-1);int lower=Mathf.FloorToInt(index);level=Mathf.Lerp(projections[lower],projections[Mathf.Min(SampleCount-1,lower+1)],index-lower);
                 RebuildSurface();lastNormal=planeNormal;lastFraction=displayed;int filled=0;foreach(var point in samples)if(Vector3.Dot(point,planeNormal)<=level)filled++;SampledVolumeFraction=filled/(float)SampleCount;
             }
-            var liquid=session.liquid;properties.Clear();properties.SetColor("_WaterTint",liquid?liquid.color:new Color(.1f,.63f,.78f));properties.SetVector("_LiquidPlane",new Vector4(planeNormal.x,planeNormal.y,planeNormal.z,level));
+            var liquid=session?session.liquid:null;properties.Clear();properties.SetColor("_WaterTint",liquid?liquid.color:new Color(.1f,.63f,.78f));properties.SetVector("_LiquidPlane",new Vector4(planeNormal.x,planeNormal.y,planeNormal.z,level));
             // Art-directed absorption coefficients in inverse metres; independent of physical density.
             properties.SetVector("_Absorption",liquid&&liquid.id=="cola"?new Vector4(20,42,58,0):liquid&&liquid.id=="soda"?new Vector4(.8f,7,26,0):new Vector4(1.2f,.4f,.15f,0));properties.SetFloat("_Carbonation",liquid?Mathf.Clamp01(liquid.carbonation/12):0);properties.SetFloat("_Radius",radius);properties.SetFloat("_MinY",min);properties.SetFloat("_MaxY",max);properties.SetFloat("_Agitation",agitation);properties.SetFloat("_WaveStrength",.00015f+slosh.magnitude*.004f+agitation*.0005f);
             volumeRenderer.GetPropertyBlock(transition);properties.SetFloat("_Dissolve",transition.GetFloat("_Dissolve"));properties.SetFloat("_IsSurface",0);volumeRenderer.SetPropertyBlock(properties);volumeAbsorption.SetPropertyBlock(properties);properties.SetFloat("_IsSurface",1);surfaceRenderer.SetPropertyBlock(properties);surfaceAbsorption.SetPropertyBlock(properties);

@@ -1,0 +1,178 @@
+{
+    "passed": true,
+    "phone": false,
+    "build": false,
+    "failure": "",
+    "checks": [
+        "Operable UI action: friends-open",
+        "Safe area, target size and layout: 01-entry ",
+        "Operable UI action: friends-manual",
+        "Malformed invite cannot be joined",
+        "Operable UI action: friends-entry-back",
+        "Operable UI action: friends-host",
+        "Host needs a second player",
+        "Safe area, target size and layout: 02-lobby-two ",
+        "Two real network members",
+        "Safe area, target size and layout: 03-lobby-four ",
+        "Four visible lobby seats",
+        "Operable UI action: friends-rules",
+        "Safe area, target size and layout: 04-rules ",
+        "Operable UI action: modal-close",
+        "Safe area, target size and layout: 05-lobby-large ",
+        "Operable UI action: friends-primary",
+        "Safe area, target size and layout: 06-building ",
+        "PC and phone use horizontal real material browser",
+        "Desktop water slider edits real design",
+        "Safe area, target size and layout: 08-building-large ",
+        "Operable UI action: friends-primary",
+        "Safe area, target size and layout: 09-submitted ",
+        "Submitted design cannot still expose active installation controls",
+        "Operable UI action: friends-primary",
+        "Withdrawing restores actual assembly UI",
+        "Operable UI action: friends-primary",
+        "Safe area, target size and layout: 10-countdown ",
+        "Safe area, target size and layout: 11-flight ",
+        "World tags follow actual spectator actors",
+        "Operable UI action: friends-view-self",
+        "Safe area, target size and layout: 12-follow-self ",
+        "Operable UI action: friends-view-wide",
+        "Safe area, target size and layout: 13-result-1 ",
+        "Result metric matches authority round 1",
+        "Operable UI action: friends-primary",
+        "Next-round ready waits for other players",
+        "Operable UI action: friends-primary",
+        "Safe area, target size and layout: 13-result-2 ",
+        "Result metric matches authority round 2",
+        "Operable UI action: friends-primary",
+        "Next-round ready waits for other players",
+        "Operable UI action: friends-primary",
+        "Safe area, target size and layout: 15-final ",
+        "Result metric matches authority round 3",
+        "Safe area, target size and layout: 16-final-large ",
+        "Operable UI action: friends-menu",
+        "Operable UI action: friends-match-data",
+        "Match data reads actual total height",
+        "Operable UI action: modal-close",
+        "Operable UI action: friends-primary",
+        "Safe area, target size and layout: 17-workshop-restored ",
+        "Friend-specific styles removed after leaving",
+        "Single-player tools restored after leaving",
+        "Original player save and coins unchanged"
+    ],
+    "errors": [],
+    "warnings": [],
+    "layouts": [
+        {
+            "view": "01-entry",
+            "width": 1600.0,
+            "height": 900.0,
+            "buttons": 4,
+            "issues": []
+        },
+        {
+            "view": "02-lobby-two",
+            "width": 1600.0,
+            "height": 900.0,
+            "buttons": 4,
+            "issues": []
+        },
+        {
+            "view": "03-lobby-four",
+            "width": 1600.0,
+            "height": 900.0,
+            "buttons": 4,
+            "issues": []
+        },
+        {
+            "view": "04-rules",
+            "width": 1600.0,
+            "height": 900.0,
+            "buttons": 1,
+            "issues": []
+        },
+        {
+            "view": "05-lobby-large",
+            "width": 1600.0,
+            "height": 900.0,
+            "buttons": 4,
+            "issues": []
+        },
+        {
+            "view": "06-building",
+            "width": 1600.0,
+            "height": 900.0,
+            "buttons": 5,
+            "issues": []
+        },
+        {
+            "view": "08-building-large",
+            "width": 1600.0,
+            "height": 900.0,
+            "buttons": 5,
+            "issues": []
+        },
+        {
+            "view": "09-submitted",
+            "width": 1600.0,
+            "height": 900.0,
+            "buttons": 3,
+            "issues": []
+        },
+        {
+            "view": "10-countdown",
+            "width": 1600.0,
+            "height": 900.0,
+            "buttons": 0,
+            "issues": []
+        },
+        {
+            "view": "11-flight",
+            "width": 1600.0,
+            "height": 900.0,
+            "buttons": 0,
+            "issues": []
+        },
+        {
+            "view": "12-follow-self",
+            "width": 1600.0,
+            "height": 900.0,
+            "buttons": 0,
+            "issues": []
+        },
+        {
+            "view": "13-result-1",
+            "width": 1600.0,
+            "height": 900.0,
+            "buttons": 2,
+            "issues": []
+        },
+        {
+            "view": "13-result-2",
+            "width": 1600.0,
+            "height": 900.0,
+            "buttons": 2,
+            "issues": []
+        },
+        {
+            "view": "15-final",
+            "width": 1600.0,
+            "height": 900.0,
+            "buttons": 2,
+            "issues": []
+        },
+        {
+            "view": "16-final-large",
+            "width": 1600.0,
+            "height": 900.0,
+            "buttons": 2,
+            "issues": []
+        },
+        {
+            "view": "17-workshop-restored",
+            "width": 1600.0,
+            "height": 900.0,
+            "buttons": 0,
+            "issues": []
+        }
+    ]
+}

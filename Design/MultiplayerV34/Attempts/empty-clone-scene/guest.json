@@ -1,0 +1,13 @@
+{
+    "passed": false,
+    "host": false,
+    "phone": true,
+    "pid": 19769,
+    "frames": 0,
+    "scenario": "two-editor-manual",
+    "error": "System.TimeoutException: Boot phase= failure=\n  at JunkyardRocketClub.Editor.HeightCrossEditorCheck.Until (System.Func`1[TResult] done, System.String name, System.Double seconds) [0x00034] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/HeightCrossEditorCheck.cs:39 \n  at JunkyardRocketClub.Editor.HeightCrossEditorCheck.Run () [0x0017e] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/HeightCrossEditorCheck.cs:50 ",
+    "diagnostics": "",
+    "checks": [],
+    "rounds": [],
+    "errors": []
+}

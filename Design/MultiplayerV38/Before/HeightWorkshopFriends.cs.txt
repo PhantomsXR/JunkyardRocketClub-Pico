@@ -1,0 +1,158 @@
+using System;
+using System.Linq;
+using UnityEngine;
+using UnityEngine.UIElements;
+using JunkyardRocketClub.Multiplayer;
+namespace JunkyardRocketClub
+{
+    public sealed partial class HeightWorkshopUI
+    {
+        HeightFriendMatch friends;VisualElement friendLayer,friendPanel,friendRows;Label friendTitle,friendStatus,friendGold,friendTimer;
+        readonly System.Collections.Generic.Dictionary<VisualElement,StyleEnum<DisplayStyle>> friendDisplays=new System.Collections.Generic.Dictionary<VisualElement,StyleEnum<DisplayStyle>>();bool friendFollow;float friendCopiedUntil;Button friendMain,friendBack,friendSecondary,friendRules;Slider friendWater;string friendView;int friendRound;bool friendHiding;
+        public void SetupFriendsUI(HeightFriendMatch controller)
+        {
+            friends=controller;root.styleSheets.Add(Resources.Load<StyleSheet>("HeightFriendsStyles"));
+            var open=ActionButton(root.Q("top-bar"),"一起上天",OpenFriends,"friends-open","hud-button");
+            friendLayer=new VisualElement{name="friends-layer",pickingMode=PickingMode.Ignore};friendLayer.AddToClassList("friends-layer");hud.Insert(hud.IndexOf(root.Q("modal-layer")),friendLayer);friendLayer.style.display=DisplayStyle.None;
+        }
+        HeightLanDiscovery friendBrowser;VisualElement friendRooms;Label friendSearchStatus;string friendRoomsKey;float friendSearchAt;int friendSearchGeneration;bool friendJoining;
+        void StopFriendBrowse(){friendSearchGeneration++;friendBrowser?.Dispose();friendBrowser=null;friendRoomsKey=null;}
+        void StartFriendBrowse()=>BeginFriendBrowse(true);
+        void ResumeFriendBrowse()=>BeginFriendBrowse(false);
+        async void BeginFriendBrowse(bool allowPermissionPrompt)
+        {
+            StopFriendBrowse();int generation=friendSearchGeneration;friendSearchAt=Time.unscaledTime;
+            if(friendRooms!=null)Clear(friendRooms);
+            try
+            {
+                await HeightLanPlatform.EnsurePermission(allowPermissionPrompt);if(generation!=friendSearchGeneration||!modalOpen)return;
+                friendBrowser=new HeightLanDiscovery(HeightLanSession.CompatibilitySignature(WorkshopAssets.Active.matchWorld));friendBrowser.Browse();RefreshFriendBrowser();
+            }
+            catch(Exception e){if(generation==friendSearchGeneration&&friendSearchStatus!=null)friendSearchStatus.text=e.Message;}
+        }
+        void RefreshFriendBrowser()
+        {
+            if(friendBrowser==null||!modalOpen||friendRooms==null)return;friendBrowser.Tick();
+            var rooms=friendBrowser.Rooms;string key=string.Join("/",rooms.Select(r=>r.roomId+"/"+r.address+"/"+r.port+"/"+r.version+"/"+r.pin+"/"+r.name));
+            friendSearchStatus.text=friendBrowser.Error??(rooms.Count>0?"找到 "+rooms.Count+" 个好友房 · 选择房主加入":Time.unscaledTime-friendSearchAt<3?"正在查找同一 Wi-Fi 的好友房…":"还没发现房间 · 请让朋友创建房间，或使用邀请地址");
+            if(key==friendRoomsKey)return;friendRoomsKey=key;Clear(friendRooms);
+            foreach(var offer in rooms)
+            {
+                var row=ActionButton(friendRooms,"",()=>{var name=root.Q<TextField>("friends-name").value;EnterFriend(false,name,offer.Invite);},"friends-room-"+offer.roomId,"friends-room");
+                Label(row,ClubLocale.Raw(offer.name)+"的房间","friends-room-name");Label(row,offer.compatible?"局域网好友房 · 加入 →":"游戏或材料版本不同","friends-room-caption");row.SetEnabled(offer.compatible);
+            }
+            WorkshopControlSkin.Apply(friendRooms,Touch);
+        }
+        public void RefreshFriendCatalog(){builtCategory=(PartKind)(-1);ChooseCategory(category);Refresh();}
+        void OpenFriends()
+        {
+            if(friendJoining)return;if(friends.Active){RefreshFriends();return;}
+            if(owner.Rankings.Participating){Information("先返回自由工坊","请退出标准挑战，再加入好友房。单人设计会保留。");return;}
+            var body=OpenModal("一起上天 · 局域网好友房");root.Q("modal-dialog").AddToClassList("friends-dialog");
+            Label(body,"同一网络 · 2–4 人 · 三轮预算大师","modal-copy");
+            Label(body,"每轮 100 比赛金币，材料统一，不扣单人金币。","context-copy");
+            var name=new TextField("你的名字"){name="friends-name",value="火箭搭子",maxLength=24};body.Add(name);
+            var searchHead=new VisualElement();searchHead.AddToClassList("friends-search-head");body.Add(searchHead);
+            Label(searchHead,"附近的好友房","modal-copy");ActionButton(searchHead,"重新搜索",StartFriendBrowse,"friends-refresh","secondary-button");
+            friendSearchStatus=Label(body,"正在搜索…","context-copy","friends-search-status");friendRooms=new VisualElement{name="friends-discovered"};body.Add(friendRooms);
+            var manual=new Foldout{text="使用邀请地址",name="friends-manual",value=false};body.Add(manual);
+            var invite=new TextField("房主邀请地址"){name="friends-invite",maxLength=256};manual.Add(invite);
+            Label(manual,"搜索不到时，可粘贴房主复制的完整邀请地址。","context-copy");var join=ActionButton(manual,"通过地址加入",()=>EnterFriend(false,name.value,invite.value),"friends-join","secondary-button");join.SetEnabled(false);invite.RegisterValueChangedCallback(e=>join.SetEnabled(!string.IsNullOrWhiteSpace(e.newValue)));
+            ModalAction("返回",CloseModal,"friends-entry-back");ModalAction("创建房间",()=>EnterFriend(true,name.value,null),"friends-host",true);StartFriendBrowse();
+        }
+        async void EnterFriend(bool host,string name,string invite)
+        {
+            if(friendJoining)return;
+            if(string.IsNullOrWhiteSpace(name)){Toast("先填写一个玩家名字");return;}
+            friendJoining=true;CloseModal();
+            try{await friends.Enter(host,invite,name.Trim());}catch(Exception e){Information("未能连接好友房",e.Message);}
+            finally{friendJoining=false;}
+            RefreshFriends();
+        }
+        void LeaveFriends()
+        {Confirm("离开好友房？",friends.Network.IsHost?"你是局域网房主，离开会结束这场房间。单人设计会恢复。":"已冻结的本轮设计仍参与结算。单人设计会恢复。","离开房间",()=>friends.Leave());}
+        void BuildFriendView(string view)
+        {
+            Clear(friendLayer);friendPanel=new VisualElement{name="friends-panel"};friendPanel.AddToClassList("friends-panel");friendLayer.Add(friendPanel);
+            var head=new VisualElement();head.AddToClassList("friends-head");friendPanel.Add(head);
+            friendTitle=Label(head,"一起上天","friends-title","friends-title");friendRules=ActionButton(head,"规则",ShowFriendRules,"friends-rules","secondary-button");friendBack=ActionButton(head,"离开",LeaveFriends,"friends-leave","secondary-button");
+            friendStatus=Label(friendPanel,"正在连接房间…","friends-status","friends-status");
+            friendGold=Label(friendPanel,"","friends-gold","friends-gold");friendTimer=Label(friendPanel,"","friends-timer","friends-timer");
+            friendRows=new ScrollView(ScrollViewMode.Vertical){name="friends-players"};friendRows.AddToClassList("friends-players");friendPanel.Add(friendRows);
+            for(int i=0;i<4;i++){var row=new VisualElement{name="friend-row-"+i};row.AddToClassList("friend-player");friendRows.Add(row);Label(row,(i+1).ToString(),"friend-number");Label(row,"","friend-name","friend-name-"+i);Label(row,"","friend-score","friend-score-"+i);}
+            friendWater=new Slider("水量",.1f,.7f){name="friends-water",value=S.fill};friendWater.AddToClassList("friends-water");friendWater.RegisterValueChangedCallback(e=>friends.SetFill(e.newValue));friendPanel.Add(friendWater);
+            var actions=new VisualElement();actions.AddToClassList("friends-actions");friendPanel.Add(actions);
+            friendSecondary=ActionButton(actions,"规则",FriendSecondary,"friends-secondary","secondary-button");
+            friendMain=ActionButton(actions,"等待连接",()=>FriendPrimary(),"friends-primary","primary");friendView=view;WorkshopControlSkin.Apply(friendPanel,Touch);
+        }
+        void FriendSecondary()
+        {
+            var state=friends.Network.State;if(state==null)return;
+            if(state.phase==HeightMatchPhase.Lobby){GUIUtility.systemCopyBuffer=friends.Network.Invite;friendCopiedUntil=Time.unscaledTime+2;RefreshFriends();}
+            else if(state.phase==HeightMatchPhase.Building){Undo();}
+            else if(friends.Watching){friendFollow=!friendFollow;friends.LookAt(friendFollow?"me":null);}
+            else ShowFriendRules();
+        }
+        void ShowFriendRules()=>Information("预算大师 · 本局规则","三轮搭建 3 / 2 / 2 分钟，每轮 100 比赛金币，不扣单人金币。统一 20 种材料，最多 3 瓶、24 件、六层；固定水和空气，10%–70% 液量，自动安全充气。\n\n所有人共同冻结、共同发射，峰值高度量化到 0.1 m。同高并列并跳位；有效零高度参与排名，未提交不计分。\n\n2 人积分 3 / 1；3 人 5 / 3 / 1；4 人 5 / 3 / 2 / 1。总积分相同时依次比较总高度、单次最高，仍相同则并列。结果不进入正式排行榜，也不发放单人生涯奖励。");
+        void FriendPrimary()
+        {
+            var state=friends.Network.State;if(state==null)return;
+            switch(state.phase)
+            {
+                case HeightMatchPhase.Lobby:friends.Action(friends.Network.IsHost?"start":friends.Member.confirmed?"unconfirm":"confirm");break;
+                case HeightMatchPhase.Building:friends.Action(friends.Member.submitted?"unready":"submit");break;
+                case HeightMatchPhase.Results:friends.Action("next");break;
+                case HeightMatchPhase.Complete:case HeightMatchPhase.Closed:friends.Leave();break;
+            }
+        }
+        public void RefreshFriends()
+        {
+            RefreshFriendBrowser();if(friends==null||friendLayer==null)return;
+            bool active=friends.Active;friendLayer.style.display=active?DisplayStyle.Flex:DisplayStyle.None;
+            var state=friends.Network?.State;bool building=state?.phase==HeightMatchPhase.Building;bool watching=friends.Watching;
+            bool hide=active&&!building;
+            if(hide)
+            {
+                foreach(var child in hud.Children())if(child!=friendLayer&&child.name!="modal-layer"){if(!friendHiding)friendDisplays[child]=child.style.display;child.style.display=DisplayStyle.None;}
+                friendHiding=true;
+            }
+            else if(friendHiding){friendHiding=false;foreach(var old in friendDisplays)if(old.Key!=null)old.Key.style.display=old.Value;friendDisplays.Clear();Refresh();return;}
+            if(!active){friendView=null;friendFollow=false;return;}
+            if(building){Show("top-bar",false);Show("bottom",false);Show("assembly-summary",false);Show("preflight-checks",false);Show("power-panel",false);Show("collection-open",false);Show("goal-mobile",false);}
+            friendLayer.EnableInClassList("friends-building",building);friendLayer.EnableInClassList("friends-watching",watching);friendLayer.EnableInClassList("friends-touch",Touch);friendLayer.EnableInClassList("friends-error",!string.IsNullOrEmpty(friends.BusyError)||!string.IsNullOrEmpty(friends.Network.Failure));
+            string view=state==null?"connecting":state.phase.ToString();if(friendView!=view||friendRound!=(state?.round??0)){BuildFriendView(view);friendRound=state?.round??0;}
+            if(state==null){friendMain.SetEnabled(false);return;}
+            friendRules.style.display=state.phase==HeightMatchPhase.Lobby?DisplayStyle.Flex:DisplayStyle.None;
+            var me=friends.Member;double remaining=Math.Max(0,state.deadline-friends.Network.ServerNow);
+            friendTitle.text=watching?"第 "+state.round+" / 3 轮 · 观赛":state.phase==HeightMatchPhase.Lobby?"湖边火箭局":state.phase==HeightMatchPhase.Complete?"这局，造得漂亮。":"预算大师 · 第 "+state.round+" / 3 轮";
+            friendStatus.text=friends.BusyError??friends.Network.Failure??(!friends.Network.Connected&&state.phase!=HeightMatchPhase.Complete&&state.phase!=HeightMatchPhase.Closed?"连接断开，正在恢复；已提交的设计会保留。":state.phase==HeightMatchPhase.Lobby?"局域网 · 请全员确认同一份规则":state.phase==HeightMatchPhase.Building?(me?.submitted==true?"设计已提交；冻结前可以取消":"一起开工。提交前还能继续改。 "):state.phase==HeightMatchPhase.Computing?"检查已提交设计，准备共同发射…":state.phase==HeightMatchPhase.Buffering?"同步观赛轨迹，等大家一起发射…":state.phase==HeightMatchPhase.Countdown?"设计已锁定，准备一起上天":state.phase==HeightMatchPhase.Flying?"即时高度 · 非最终名次":state.phase==HeightMatchPhase.Results?"看清这次的差距，再一起改一轮。":state.phase==HeightMatchPhase.Closed?state.reason:"好友赛成绩 · 不进入正式排行榜");
+            if(state.phase==HeightMatchPhase.Lobby&&friends.Network.DiscoveryError!=null)friendStatus.text=friends.Network.DiscoveryError;
+            friendGold.text=state.phase==HeightMatchPhase.Lobby?"每轮 100 比赛金币 · 20 种统一材料":building?"比赛金币 · 已用 "+S.BuildCost+" / 100":"";
+            friendTimer.text=state.phase==HeightMatchPhase.Lobby?"3 轮 · 3 / 2 / 2 分钟":state.phase==HeightMatchPhase.Countdown?Math.Ceiling(remaining).ToString():state.phase==HeightMatchPhase.Complete||state.phase==HeightMatchPhase.Closed?"":"剩余 "+TimeSpan.FromSeconds(remaining).ToString(@"mm\:ss");
+            var members=state.members.ToArray();if(state.phase==HeightMatchPhase.Results||state.phase==HeightMatchPhase.Complete)members=state.members.OrderByDescending(m=>state.phase==HeightMatchPhase.Complete?m.totalPoints:m.submitted?m.roundScore:-1).ThenByDescending(m=>m.totalHeight).ThenByDescending(m=>m.bestHeight).ToArray();
+            float flightAt=state.phase==HeightMatchPhase.Flying&&friends.Network.Replays.Count>0?Mathf.Max(0,(float)(friends.Network.ServerNow-(state.deadline-friends.Network.Replays.Values.Max(c=>c.duration)))):0;
+            for(int i=0;i<4;i++)
+            {
+                var row=friendRows.Q("friend-row-"+i);row.style.display=i<members.Length?DisplayStyle.Flex:DisplayStyle.None;if(i>=members.Length)continue;var p=members[i];
+                int place=i+1;
+                if(state.phase==HeightMatchPhase.Results)place=1+members.Count(m=>m.submitted&&m.roundScore>p.roundScore);
+                else if(state.phase==HeightMatchPhase.Complete)place=1+members.Count(m=>m.totalPoints>p.totalPoints||m.totalPoints==p.totalPoints&&(m.totalHeight>p.totalHeight||m.totalHeight==p.totalHeight&&m.bestHeight>p.bestHeight));
+                row.Q<Label>(className:"friend-number").text=state.phase==HeightMatchPhase.Results&&!p.submitted?"—":place.ToString();
+                row.Q<Label>("friend-name-"+i).enableRichText=false;ClubLocaleView.Set(row.Q<Label>("friend-name-"+i),ClubLocale.Raw(p.name)+(p.id==friends.Network.ClientId?" · 我":""));
+                row.Q<Label>("friend-score-"+i).text=state.phase==HeightMatchPhase.Lobby?(p.id==state.hostId?"房主":p.confirmed?"已确认规则":"待确认"):state.phase==HeightMatchPhase.Results?(p.submitted?(p.roundScore*.1f).ToString("F1")+" m · +"+p.roundPoints+" 分"+(p.nextReady?" · 已准备":""):"缺席 · 0 分"):state.phase==HeightMatchPhase.Complete?p.totalPoints+" 分 · 合计 "+(p.totalHeight*.1f).ToString("F1")+" m":state.phase==HeightMatchPhase.Flying&&friends.Network.Replays.TryGetValue(p.id,out var clip)?Mathf.Max(0,clip.At(flightAt).height).ToString("F1")+" m":!p.connected?"重连中":p.submitted?"已提交":"搭建中";
+            }
+            friendWater.style.display=building?DisplayStyle.Flex:DisplayStyle.None;friendWater.SetEnabled(friends.Editing);friendWater.SetValueWithoutNotify(S.fill);friendWater.label="水量 "+Mathf.RoundToInt(S.fill*100)+"% · 自动充气";
+            friendMain.text=state.phase==HeightMatchPhase.Lobby?(friends.Network.IsHost?"开始搭建":me?.confirmed==true?"取消确认":"确认规则"):building?(me?.submitted==true?"取消提交":"提交并准备"):state.phase==HeightMatchPhase.Results?(me?.nextReady==true?"等待共同开工":"下一轮准备"):state.phase==HeightMatchPhase.Complete||state.phase==HeightMatchPhase.Closed?"返回自由工坊":"等待共同发射";
+            bool enabled=state.phase==HeightMatchPhase.Closed||state.phase==HeightMatchPhase.Complete||friends.Network.Connected&&(state.phase==HeightMatchPhase.Lobby?(friends.Network.IsHost?members.Length>=2&&members.Where(m=>m.id!=state.hostId).All(m=>m.confirmed&&m.connected):true):building?me!=null:state.phase==HeightMatchPhase.Results?me?.nextReady==false:state.phase==HeightMatchPhase.Complete||state.phase==HeightMatchPhase.Closed);
+            string preflight=null;
+            if(building&&friends.Network.Connected&&me?.submitted==false){preflight=friends.Preflight(out _);friendMain.tooltip=preflight;enabled&=preflight==null;if(preflight!=null)friendStatus.text=preflight;}
+            friendLayer.EnableInClassList("friends-error",!friends.Network.Connected&&state.phase!=HeightMatchPhase.Complete&&state.phase!=HeightMatchPhase.Closed||preflight!=null||!string.IsNullOrEmpty(friends.BusyError)||!string.IsNullOrEmpty(friends.Network.Failure));
+            friendLayer.EnableInClassList("friends-overbudget",building&&S.BuildCost>HeightMatchRules.Gold);
+            friendMain.SetEnabled(enabled&&(!friends.Network.CommandPending||state.phase==HeightMatchPhase.Closed||state.phase==HeightMatchPhase.Complete));friendMain.style.display=watching?DisplayStyle.None:DisplayStyle.Flex;friendRows.style.display=building?DisplayStyle.None:DisplayStyle.Flex;
+            friendSecondary.text=state.phase==HeightMatchPhase.Lobby?"复制邀请地址":watching?(friendFollow?"查看全员":"跟随自己"):building?"撤销":"规则";
+            friendSecondary.SetEnabled(!building||friends.Editing&&S.CanUndo);
+            friendSecondary.userData=state.phase;
+            if(Time.unscaledTime<friendCopiedUntil)friendStatus.text="已复制邀请地址，让朋友粘贴加入。";
+        }
+    }
+}

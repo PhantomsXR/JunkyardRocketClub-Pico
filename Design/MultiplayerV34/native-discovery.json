@@ -1,0 +1,26 @@
+{
+    "passed": true,
+    "failure": "",
+    "scope": "Actual system DNS-SD publish/resolve/remove and bounded metadata validation; does not simulate a connected player",
+    "checks": [
+        "Unicode authored name and pinned private endpoint accepted",
+        "Public endpoint rejected",
+        "Unsupported IPv6 endpoint rejected",
+        "Invalid port rejected",
+        "Incompatible versions remain visible but not joinable",
+        "Invalid room rejected",
+        "Invalid pin rejected",
+        "Invalid sig rejected",
+        "Control characters rejected",
+        "Bounded TXT preserves all public metadata",
+        "Truncated TXT rejected",
+        "No resume or host credential advertised",
+        "Lobby disconnect resumes original identity and slot",
+        "Expired lobby guest slot is released",
+        "Lobby host can resume within grace period",
+        "Voluntary lobby host exit closes room",
+        "Actual native Bonjour/DNS-SD preserves port, pin, version and name",
+        "Multiple interfaces do not duplicate a room",
+        "Native withdrawal removes stale listing"
+    ]
+}

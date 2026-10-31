@@ -23,6 +23,15 @@ namespace JunkyardRocketClub
             }
             switch(kind)
             {
+                case "users":Circle(9,7,3);Circle(18,8,2.5f);Line(2,21,2,17,5,13,12,13,15,17,15,21);Line(18,14,21,17,21,21);break;
+                case "more":Circle(5,12,.8f);Circle(12,12,.8f);Circle(19,12,.8f);break;
+                case "plus":Line(12,4,12,20);Line(4,12,20,12);break;
+                case "clock":Circle(12,12,9);Line(12,6,12,12,16,14);break;
+                case "water":Line(12,2,5,12,4,16,6,20,10,22,14,22,18,20,20,16,19,12,12,2);break;
+                case "wifi":Line(3,8,7,5,12,4,17,5,21,8);Line(6,12,9,10,15,10,18,12);Line(9,16,12,14,15,16);Circle(12,20,.8f);break;
+                case "flag":Line(5,22,5,3,12,3,15,6,21,6,21,15,14,15,11,12,5,12);break;
+                case "target":Circle(12,12,9);Circle(12,12,5);Circle(12,12,1);break;
+                case "exit":Line(10,3,4,3,4,21,10,21);Line(10,12,22,12,17,7);Line(22,12,17,17);break;
                 case "account":Circle(12,7,4);Line(4,21,4,18,7,14,17,14,20,18,20,21);break;
                 case "trophy":Line(7,3,17,3,17,10,15,14,9,14,7,10,7,3);Line(7,5,3,5,3,9,7,12);Line(17,5,21,5,21,9,17,12);Line(12,14,12,21);Line(8,21,16,21);break;
                 case "back":Line(15,5,8,12,15,19);break;

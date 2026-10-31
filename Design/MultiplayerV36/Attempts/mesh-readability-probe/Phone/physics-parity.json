@@ -1,0 +1,21 @@
+{
+    "passed": false,
+    "phone": true,
+    "playerBuild": false,
+    "cloudChanged": false,
+    "failure": "System.InvalidOperationException: Live solo collision geometry matches the multiplayer/ranked snapshot regardless of visual LOD\n  at JunkyardRocketClub.Editor.HeightPhysicsParityValidation.Check (System.Boolean value, System.String message) [0x0001a] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/HeightPhysicsParityValidation.cs:40 \n  at JunkyardRocketClub.Editor.HeightPhysicsParityValidation.Run () [0x00238] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/HeightPhysicsParityValidation.cs:52 ",
+    "checks": [],
+    "errors": [
+        "Not allowed to access vertices on mesh 'Pad_Collar' (isReadable is false; Read/Write must be enabled in import settings)",
+        "Not allowed to access triangles/indices on mesh 'Pad_Collar' (isReadable is false; Read/Write must be enabled in import settings)",
+        "Not allowed to access vertices on mesh 'Pad_Foot' (isReadable is false; Read/Write must be enabled in import settings)",
+        "Not allowed to access triangles/indices on mesh 'Pad_Foot' (isReadable is false; Read/Write must be enabled in import settings)",
+        "Not allowed to access vertices on mesh 'Pad_Jaw' (isReadable is false; Read/Write must be enabled in import settings)",
+        "Not allowed to access triangles/indices on mesh 'Pad_Jaw' (isReadable is false; Read/Write must be enabled in import settings)",
+        "Not allowed to access vertices on mesh 'Pad_Jaw.001' (isReadable is false; Read/Write must be enabled in import settings)",
+        "Not allowed to access triangles/indices on mesh 'Pad_Jaw.001' (isReadable is false; Read/Write must be enabled in import settings)",
+        "Not allowed to access vertices on mesh 'Pad_Stem' (isReadable is false; Read/Write must be enabled in import settings)",
+        "Not allowed to access triangles/indices on mesh 'Pad_Stem' (isReadable is false; Read/Write must be enabled in import settings)"
+    ],
+    "cases": []
+}

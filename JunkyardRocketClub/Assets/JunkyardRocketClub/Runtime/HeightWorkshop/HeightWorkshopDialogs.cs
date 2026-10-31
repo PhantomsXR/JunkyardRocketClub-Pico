@@ -11,8 +11,8 @@ namespace JunkyardRocketClub
         bool modalOpen;VisualElement focusBeforeModal;float shortcutAt;
         void ResetModalPresentation()
         {
-            CancelRankingIdentityFlow();ResetRankingPresentation();
-            foreach(var style in new[]{"principles-dialog","settings-dialog","settings-guide-dialog","experiment-goals-dialog","highlights-dialog","club-progression-dialog","gas-dialog","ranking-dialog","ranking-account-dialog"})root.Q("modal-dialog").RemoveFromClassList(style);
+            StopFriendBrowse();CancelRankingIdentityFlow();ResetRankingPresentation();
+            foreach(var style in new[]{"principles-dialog","settings-dialog","settings-guide-dialog","experiment-goals-dialog","highlights-dialog","club-progression-dialog","gas-dialog","ranking-dialog","ranking-account-dialog","friends-dialog","friends-entry-dialog"})root.Q("modal-dialog").RemoveFromClassList(style);
             Clear(root.Q("modal-nav"));Show("modal-nav",false);Show("modal-dismiss",false);
         }
         public VisualElement OpenModal(string title)
@@ -47,7 +47,7 @@ namespace JunkyardRocketClub
             if((e.ctrlKey||e.commandKey)&&e.keyCode==KeyCode.Z){if(e.shiftKey)S.RedoDesign();else Undo();e.StopImmediatePropagation();}
         }
         void Escape()
-        {if(RankingOpen){RankingBack();return;}if(modalOpen){CloseModal();return;}if(MobileCategoryOpen){CloseMobileCategories();return;}if(CollectionOpen){collection.Close();return;}if(S.phase==SessionPhase.Countdown){owner.Advance();return;}if(mode!=SelectionMode.None||choosingReplacement){CancelSelection();return;}if(owner.CanAddPower)owner.Back();}
+        {if(friends!=null&&friends.Active&&!modalOpen&&mode==SelectionMode.None){ShowFriendMenu();return;}if(RankingOpen){RankingBack();return;}if(modalOpen){CloseModal();return;}if(MobileCategoryOpen){CloseMobileCategories();return;}if(CollectionOpen){collection.Close();return;}if(S.phase==SessionPhase.Countdown){owner.Advance();return;}if(mode!=SelectionMode.None||choosingReplacement){CancelSelection();return;}if(owner.CanAddPower)owner.Back();}
         void EscapeOnce(){if(Time.unscaledTime-shortcutAt<.12f)return;shortcutAt=Time.unscaledTime;Escape();}
         bool QuickDetachOnce(){if(Time.unscaledTime-shortcutAt<.12f||!QuickDetachSelected())return false;shortcutAt=Time.unscaledTime;return true;}
         bool EditingText(){for(var at=root.focusController?.focusedElement as VisualElement;at!=null;at=at.parent)if(at is TextField||at.ClassListContains("unity-base-text-field__input")||at.name=="unity-text-input")return true;return false;}

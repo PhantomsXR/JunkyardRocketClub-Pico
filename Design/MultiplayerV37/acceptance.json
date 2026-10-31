@@ -1,0 +1,41 @@
+{
+  "version": "V37",
+  "status": "设计稿待用户审核，未进入 Unity 开发",
+  "scope": "HTML 可点击原型、视觉规范、来源研究；并非 Unity 实机验收",
+  "entry": "review.html",
+  "documents": [
+    "standards.html",
+    "research.html",
+    "design-spec.json"
+  ],
+  "layoutAudit": "output/playwright/layout-audit.json",
+  "interactionAudit": "output/playwright/interaction-audit.json",
+  "contrastAudit": "contrast-audit.json",
+  "sourceVerification": "source-verification.json",
+  "limitations": [
+    "EN/DE 仅控件长度样例，不是全部 12 种语言翻译",
+    "150% 仅压力预览，200% 和最终字体需 Unity 回归",
+    "安全区数值为演示；实际接入读取设备 Screen.safeArea",
+    "未验证网络、物理、存档、移动系统权限、真实触控或屏幕阅读器",
+    "卡片价格/成绩都是示例，不更改经济平衡",
+    "尚未实现 Unity 世界标签避让，开发时需按投影和镜头验证"
+  ],
+  "unityModifiedThisTurn": false,
+  "built": false,
+  "deployed": false,
+  "gitCommitted": false,
+  "browserChecks": {
+    "layoutCases": 55,
+    "layoutPassed": true,
+    "interactionChecks": 32,
+    "interactionPassed": true,
+    "pageErrors": []
+  },
+  "representativeScreenshots": [
+    "output/playwright/pc-lobby.png",
+    "output/playwright/phone-lobby.png",
+    "output/playwright/phone-build.png",
+    "output/playwright/phone-flight.png",
+    "output/playwright/phone-round.png"
+  ]
+}

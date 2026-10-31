@@ -1,4 +1,3 @@
-#if UNITY_EDITOR || UNITY_SERVER
 using UnityEngine;
 namespace JunkyardRocketClub.Verification
 {
@@ -8,4 +7,3 @@ namespace JunkyardRocketClub.Verification
         void OnDestroy(){if(mesh)Destroy(mesh);if(material)Destroy(material);}
     }
 }
-#endif

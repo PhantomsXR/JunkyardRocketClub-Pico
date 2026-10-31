@@ -1,0 +1,26 @@
+{
+  "version": "V38",
+  "approvedDesign": "../MultiplayerV37/review.html",
+  "latestUserDirection": "组装页直接复用单人组装 UI；不是仅复用装配逻辑。",
+  "implemented": [
+    "PC/横屏手机专属入口、大厅、观赛、结果与异常页面，统一纸色/深青/橙色主操作与图标+文字按钮",
+    "组装沿用同一 VisualTree、材料盘边界、分类父节点、滚动模式、工具栏、部件详情和主按钮位置",
+    "组装仅增加紧凑房间信息入口；原主按钮变为提交设计；信息入口展开水量/成员/规则",
+    "钱包显示本轮剩余比赛金币，房间信息展示已用预算；单人进度与金币隔离",
+    "提交后可在冻结前撤回；缺少喷口与超过预算时原主按钮禁用，原提示区解释原因",
+    "观赛显示真实当前高度，固定成员顺序；世界标签读取回放物体投影并避让固定 HUD",
+    "编号 01–04 由房主分配固定席位，新加入者与已有设备一致；名次另算",
+    "本轮/最终结果来自权威快照，不在 UI 发放积分或金币",
+    "PC/手机真实安全区坐标，背景遮罩延伸到完整视口；大字号、长文案和减弱动态效果",
+    "重连窗口、房间关闭、返回单人工坊与原 UI 恢复"
+  ],
+  "networkCompatibility": "LAN compatibility signature 增加 ui-seats-v1；新旧显示席位协议不混用。物理版本与三轮金币/积分规则未改。",
+  "localization": "沿用离线资源；新增常用按钮/状态含 12 语言词条。Google 翻译受 HTTP 429 限流，未补齐的长说明等采用英文回退；详见 localization.json，不宣称全部译文已母语审校。",
+  "validation": "在 Unity Play Mode 内使用真实 TLS 房主和多名客机、真实模拟/回放、隔离存档；程序调用已绑定的 UI 命令验证流程。原生点击另行记录，不把命令调用写成鼠标或触控实测。",
+  "hardware": "手机仅 Unity 横屏预览和模拟安全区，iPhone/Android 真机由用户执行。",
+  "playerBuild": false,
+  "cloudDeployment": false,
+  "gitCommit": false,
+  "complete": true,
+  "validationRecord": "acceptance.json"
+}

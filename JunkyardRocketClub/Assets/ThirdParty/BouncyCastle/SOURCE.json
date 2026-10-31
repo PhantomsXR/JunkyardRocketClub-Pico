@@ -1,0 +1,10 @@
+{
+  "name": "BouncyCastle.Cryptography",
+  "version": "2.7.0",
+  "source": "https://downloads.bouncycastle.org/csharp/2.7.0/net461/BouncyCastle.Cryptography.dll",
+  "dllTarget": "net461",
+  "dllSha256": "4f96977e9c67334742c683410b3a361258219f0d3084a5e0bc10fba96cf23a0d",
+  "usage": "Generate ephemeral LAN room certificate only; TLS uses platform SslStream.",
+  "packageSha256": "f091ffccab4d03993e660bace277659a79dee0972f54d7f1f4bd46d680966241",
+  "nugetVerified": true
+}

@@ -74,7 +74,7 @@ namespace JunkyardRocketClub
         public RocketPartDefinition tape;
         public bool IsPaused {get;private set;}
         public bool IsTransferring {get;private set;}
-        public bool CanEdit=>!Repeating && !IsPaused && !IsTransferring && phase==SessionPhase.Build && pressure<=.01f;
+        public bool CanEdit=>!Repeating && !IsPaused && !IsTransferring && phase==SessionPhase.Build && pressure<=.01f&&(!heightWorkshop||!heightWorkshop.Friends||!heightWorkshop.Friends.Active||heightWorkshop.Friends.Editing);
         public readonly Vector3 buildPosition=new Vector3(0,1.19f,.1f);
         Vector3 mountedLaunchPosition=new Vector3(0,1.1f,5.5f);
         public Vector3 launchPosition=>mountedLaunchPosition;
@@ -132,6 +132,7 @@ namespace JunkyardRocketClub
         {
             if(heightWorkshop&&(!heightWorkshop.CanAssemble||!progress.Owns(part.definition)||part.definition.kind==PartKind.Connector||part.definition.kind==PartKind.Utility))return false;
             if(!CanEdit || part.IsHeld && desktop)return false;
+            if(heightWorkshop&&heightWorkshop.Friends&&!part.attached&&!(part.definition.kind==PartKind.Bottle?heightWorkshop.Friends.CanInstallCore(part.definition,1):heightWorkshop.Friends.CanAddMaterial(part.definition)))return false;
             if(part.definition.kind==PartKind.Bottle)
             {
                 if(!desktop && Vector3.Distance(part.transform.position,buildPosition)>.28f)return false;

@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "playerBuild": false,
+  "cloudChanged": false,
+  "gitCommitted": false,
+  "checks": 400,
+  "scope": "One Editor process, real TLS clients, real authority PhysX, PC and phone landscape previews; no device or cross-Editor claim",
+  "reports": {
+    "PC": {
+      "passed": true,
+      "checks": 200,
+      "errors": 0
+    },
+    "Phone": {
+      "passed": true,
+      "checks": 200,
+      "errors": 0
+    }
+  },
+  "sources": {
+    "Runtime/Multiplayer/HeightMatchModes.cs": "48029e9ee6665060ccae924caeaf2262951095e900bce809e780a3fdae6b22b1",
+    "Runtime/Multiplayer/HeightMatchRoom.cs": "a41896c5d4807155f4b41a8352a0a0ac699d2ec86a005cc460fa5f5045a2e09c",
+    "Runtime/Multiplayer/HeightLanSession.cs": "20ec49bfc31f83410ce2e20e238bb32d4821e3590c76875e13b8fe7d32e8cd04",
+    "Runtime/Multiplayer/HeightFriendMatch.cs": "33e6073ee659da0d688dc14c9c663195d44f339c2926f9ec6bffdeb91d249e64",
+    "Runtime/HeightWorkshop/HeightWorkshopFriends.cs": "7ca2c9e18cc39e1e5e1925db3c155940d0de9662f74e54ce7304581d70fc649a",
+    "Runtime/HeightWorkshop/HeightWorkshopFriendViews.cs": "e5133775cbad2473be860ef8a56fb8c8e4175cc79cc1e061c064271a34c5b204",
+    "Editor/HeightMatchModesValidation.cs": "cebe5bc1bc5479109ada5ec17fe91e424fe185f08ca72087e9d02d0a96d02918"
+  }
+}

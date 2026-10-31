@@ -1,0 +1,13 @@
+{
+    "passed": false,
+    "host": false,
+    "phone": false,
+    "pid": 19133,
+    "frames": 0,
+    "scenario": "two-editor-manual",
+    "error": "System.InvalidOperationException: Connection refused\n  at JunkyardRocketClub.Multiplayer.HeightFriendMatch.Enter (System.Boolean host, System.String invite, System.String name) [0x0037c] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/Multiplayer/HeightFriendMatch.cs:36 \n  at JunkyardRocketClub.Editor.HeightCrossEditorCheck.Run () [0x0040c] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/HeightCrossEditorCheck.cs:55 ",
+    "diagnostics": "",
+    "checks": [],
+    "rounds": [],
+    "errors": []
+}

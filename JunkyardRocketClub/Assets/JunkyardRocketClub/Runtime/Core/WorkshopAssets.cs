@@ -19,6 +19,7 @@ namespace JunkyardRocketClub
         public UnityEngine.UIElements.StyleSheet mobileStyles;
         public UnityEngine.UIElements.PanelSettings mobilePanel;
         public UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset phonePipeline;
+        public JunkyardRocketClub.Verification.HeightVerificationWorld matchWorld;
         public static WorkshopAssets Active {get;set;}
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void Reset(){Active=null;}

@@ -1,0 +1,51 @@
+{
+    "passed": false,
+    "host": true,
+    "phone": false,
+    "pid": 14883,
+    "frames": 3426,
+    "scenario": "two-editor-manual",
+    "error": "",
+    "diagnostics": "0.63 Server welcome e57b Lobby\n0.64 Client welcomed\n29.03 Server welcome d707 Lobby\n40.08 Server peer closed d707 Attempted to read past the end of the stream.\n40.16 Server welcome d707 Results",
+    "checks": [
+        "Distinct authenticated identities over LAN address",
+        "Authority opens editor round 1",
+        "Both pure trajectories received 1",
+        "Exactly-once confirmed points 1",
+        "Authority opens editor round 2",
+        "Both pure trajectories received 2",
+        "Exactly-once confirmed points 2",
+        "Authority opens editor round 3",
+        "Both pure trajectories received 3",
+        "Exactly-once confirmed points 3",
+        "Solo gold/progression/blueprint restored exactly",
+        "Independent Editor actually advanced frames"
+    ],
+    "rounds": [
+        {
+            "round": 1,
+            "run": "936d87cf65fc428783a175d05b2b6e96",
+            "scoreHash": "c77abf00270b0d092af882b2e05828b906f59fa6fa15e625c8eb25a013e25259",
+            "replayHash": "57f5d69fd7c7242310f7a396fc1e7c37b55425e53413861226bfdc40e4c5b438",
+            "observedStartUtc": 1793430086.057
+        },
+        {
+            "round": 2,
+            "run": "382f3616c2524d6cab05d27e4314fb40",
+            "scoreHash": "8ea392a0c567abc43847540c1be20d1d6cda46c5099f0f690c212dea9f0d152d",
+            "replayHash": "9d6397d31601ea077fcfc9fc3f56a2dfeb712a33276b857e2e191431323e1233",
+            "observedStartUtc": 1793430096.905
+        },
+        {
+            "round": 3,
+            "run": "bf561a761f7248bfa35a15507c5c9ac4",
+            "scoreHash": "2e5280101be209cc8ae2b3e85a96c22011e0b3e16d1eaf2e22600a3188137d18",
+            "replayHash": "06305d96b4a5b5fac853825ef63e91d6b3a43ed65c6726fc09e0ba6034780419",
+            "observedStartUtc": 1793430107.655
+        }
+    ],
+    "errors": [
+        "Unknown Player with VP ID JRC-LANa766ffc6",
+        "NullReferenceException: Object reference not set to an instance of an object"
+    ]
+}

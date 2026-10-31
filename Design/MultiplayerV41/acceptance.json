@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "playerBuild": false,
+  "cloudChanged": false,
+  "gitCommitted": false,
+  "checks": 618,
+  "scope": "One Unity Editor process with four real TLS clients and actual authority PhysX flights, PC and phone-landscape safe-area previews; no real-device or cross-Editor claim",
+  "reports": {
+    "PC": {
+      "passed": true,
+      "checks": 309,
+      "errors": 0
+    },
+    "Phone": {
+      "passed": true,
+      "checks": 309,
+      "errors": 0
+    }
+  },
+  "sourceSha256": {
+    "Runtime/Multiplayer/HeightScrapDraft.cs": "57fbcb50285df1f4bf368ba774f07d5b1c6aeef81f4e5c4e3c8adc0863ce25ea",
+    "Runtime/Multiplayer/HeightMatchRoom.cs": "27bbe007dee2b08f648a40146ff40de23ddc54c28584d2226d1a1b4d602b5e6a",
+    "Runtime/Multiplayer/HeightMatchModes.cs": "07922455952201994c8d88fb69b9ce7978e24c553804c3398012f59f57177b0d",
+    "Runtime/Multiplayer/HeightFriendMatch.cs": "a912432ea220867c57d4ba5b94a0e4a4d7271db697107a0a229916c83cb6952a",
+    "Runtime/HeightWorkshop/HeightWorkshopDraft.cs": "54a650f90f15cabfd3fe928003a601fb2187eaa80fbdcf9a1416cec6c7905f55",
+    "Runtime/HeightWorkshop/HeightWorkshopSelection.cs": "ea57d49d383c81ff1f5fb49e3338d396361215c3a4fc425dd1be04f7ac3d9e49",
+    "Editor/HeightScrapDraftValidation.cs": "dd2ec06ba3009aa6576a3f6028fc54dcaf7ca57b62386d644ab3389ce8647dd4"
+  }
+}

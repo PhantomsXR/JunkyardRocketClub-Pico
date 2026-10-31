@@ -10,13 +10,13 @@ namespace JunkyardRocketClub
     public sealed class HeightWorkshopInput:MonoBehaviour
     {
         HeightWorkshop owner;Camera view;WorkshopPart fin;Vector2 start;
-        int pointer=int.MinValue;bool blocked,orbit,touchEnabled;float initialY,pointerY,span,yaw,pitch=9,distance=1,lastAspect;Vector3 lastSize;Rect lastArea;bool editingFin;Vector2 down;Vector2Int lastViewport;
+        int pointer=int.MinValue;bool blocked,orbit,touchEnabled;float initialY,pointerY,span,yaw,pitch=9,distance=1,lastAspect;Vector3 lastSize;Rect lastArea;bool editingFin,lastFriendFraming;Vector2 down;Vector2Int lastViewport;
         public void Setup(HeightWorkshop workshop)
         {
             owner=workshop;view=owner.session.rig.view;
             if(owner.session.rig.touch){EnhancedTouchSupport.Enable();touchEnabled=true;}
         }
-        bool CanNavigate=>owner&&owner.session.phase==SessionPhase.Build&&!owner.session.IsTransferring;
+        bool CanNavigate=>owner&&owner.session.phase==SessionPhase.Build&&!owner.session.IsTransferring&&(!owner.Friends||!owner.Friends.Active||owner.Friends.AssemblySurface);
         public bool PointerDown(int id,Vector2 position)
         {
             if(pointer!=int.MinValue||!CanNavigate)return false;
@@ -65,17 +65,25 @@ namespace JunkyardRocketClub
         void Reframe()
         {
             if(!view||!owner.UI)return;
-            var bounds=owner.session.bottle?WorkshopArt.VisibleModelBounds(owner.session.bottle.gameObject):new Bounds(owner.session.buildPosition,Vector3.one*.3f);var pivot=bounds.center;
+            var bounds=owner.session.bottle?WorkshopArt.VisibleModelBounds(owner.session.bottle.gameObject):new Bounds(owner.session.buildPosition,Vector3.one*.3f);
+            if(owner.Friends&&owner.Friends.Active&&owner.session.bottle)
+            {
+                var local=owner.Build.LocalBounds();var bottle=owner.session.bottle.transform;
+                bounds=new Bounds(bottle.TransformPoint(local.center),Vector3.zero);
+                for(int i=0;i<8;i++)bounds.Encapsulate(bottle.TransformPoint(local.center+Vector3.Scale(local.extents,new Vector3((i&1)==0?-1:1,(i&2)==0?-1:1,(i&4)==0?-1:1))));
+            }
+            var pivot=bounds.center;
             var area=owner.UI.BenchArea;view.fieldOfView=40;
             float tangent=Mathf.Tan(view.fieldOfView*.5f*Mathf.Deg2Rad);
-            float depth=Mathf.Max(.58f,Mathf.Max(bounds.size.y/(2*tangent*area.height),Mathf.Max(bounds.size.x,bounds.size.z)/(2*tangent*view.aspect*area.width))*(owner.session.rig.touch?1.24f:1.12f))*distance;
+            float depth=Mathf.Max(.58f,Mathf.Max(bounds.size.y/(2*tangent*area.height),Mathf.Max(bounds.size.x,bounds.size.z)/(2*tangent*view.aspect*area.width))*(owner.Friends&&owner.Friends.Active?1.30f:owner.session.rig.touch?1.24f:1.12f))*distance;
             var rotation=Quaternion.Euler(pitch,yaw,0);var position=pivot+rotation*Vector3.back*depth;
             position-=rotation*new Vector3((area.center.x-.5f)*2*depth*tangent*view.aspect,(area.center.y-.5f)*2*depth*tangent,0);
             view.transform.SetPositionAndRotation(position,rotation);lastArea=area;lastAspect=view.aspect;
         }
         void LateUpdate()
         {
-            if(!CanNavigate)return;var size=owner.Build.LocalBounds().size;
+            if(!CanNavigate)return;bool friend=owner.Friends&&owner.Friends.Active;var size=owner.Build.LocalBounds().size;
+            if(friend!=lastFriendFraming){lastFriendFraming=friend;Reframe();}
             if((size-lastSize).sqrMagnitude>.00001f||lastArea!=owner.UI.BenchArea||!Mathf.Approximately(lastAspect,view.aspect)){lastSize=size;Reframe();}
         }
         void Update()

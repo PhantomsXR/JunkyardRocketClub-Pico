@@ -1,0 +1,116 @@
+{
+  "passed": true,
+  "count": 27,
+  "checks": [
+    {
+      "name": "LAN pairing confirmation",
+      "passed": true
+    },
+    {
+      "name": "Join is guest, not host",
+      "passed": true
+    },
+    {
+      "name": "Room rules dialog",
+      "passed": true
+    },
+    {
+      "name": "Escape closes dialog",
+      "passed": true
+    },
+    {
+      "name": "Workshop visible",
+      "passed": true
+    },
+    {
+      "name": "Submitting locks liquid control",
+      "passed": true
+    },
+    {
+      "name": "Unready unlocks editing",
+      "passed": true
+    },
+    {
+      "name": "Return to build",
+      "passed": true
+    },
+    {
+      "name": "Four-player flight",
+      "passed": true
+    },
+    {
+      "name": "Round result primary",
+      "passed": true
+    },
+    {
+      "name": "Rematch returns to room",
+      "passed": true
+    },
+    {
+      "name": "2 player flight",
+      "passed": true
+    },
+    {
+      "name": "2 player result",
+      "passed": true
+    },
+    {
+      "name": "3 player flight",
+      "passed": true
+    },
+    {
+      "name": "3 player result",
+      "passed": true
+    },
+    {
+      "name": "lan denied visible action",
+      "passed": true
+    },
+    {
+      "name": "lan empty visible action",
+      "passed": true
+    },
+    {
+      "name": "lan full visible action",
+      "passed": true
+    },
+    {
+      "name": "lan version visible action",
+      "passed": true
+    },
+    {
+      "name": "lan service visible action",
+      "passed": true
+    },
+    {
+      "name": "online denied visible action",
+      "passed": true
+    },
+    {
+      "name": "online empty visible action",
+      "passed": true
+    },
+    {
+      "name": "online full visible action",
+      "passed": true
+    },
+    {
+      "name": "online version visible action",
+      "passed": true
+    },
+    {
+      "name": "online service visible action",
+      "passed": true
+    },
+    {
+      "name": "Online join-code field",
+      "passed": true
+    },
+    {
+      "name": "Review iframe loaded",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "scope": "Playwright interactions on HTML mock-up only; no Unity, discovery, permissions, network or physics validation."
+}

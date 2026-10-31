@@ -1,0 +1,299 @@
+{
+    "passed": true,
+    "phone": true,
+    "build": false,
+    "failure": "",
+    "checks": [
+        "Operable UI action: friends-open",
+        "Safe area, target size and layout: 01-entry ",
+        "Operable UI action: friends-manual",
+        "Malformed invite cannot be joined",
+        "Operable UI action: friends-entry-back",
+        "Operable UI action: friends-host",
+        "Host needs a second player",
+        "Safe area, target size and layout: 02-lobby-two ",
+        "Two real network members",
+        "Safe area, target size and layout: 03-lobby-four ",
+        "Four visible lobby seats",
+        "Existing player numbers remain stable after another player leaves",
+        "Late joiner sees the same authority-assigned player numbers",
+        "Safe area, target size and layout: 03b-lobby-replacement ",
+        "Operable UI action: friends-rules",
+        "Safe area, target size and layout: 04-rules ",
+        "Operable UI action: modal-close",
+        "Safe area, target size and layout: 04b-lobby-English ",
+        "Safe area, target size and layout: 04c-lobby-German ",
+        "Safe area, target size and layout: 05-lobby-large ",
+        "Operable UI action: friends-primary",
+        "Safe area, target size and layout: 06-building ",
+        "Entire assembled rocket fits the unobstructed camera workspace",
+        "Multiplayer reuses single-player material scrolling mode",
+        "Multiplayer keeps the single-player material tray bounds and category parent",
+        "Operable UI action: friends-build-info",
+        "Operable UI action: friends-power",
+        "Shared preparation modal changes the real blueprint water level",
+        "Safe area, target size and layout: 07-power ",
+        "Operable UI action: modal-close",
+        "Restore missing-nozzle fixture",
+        "Cannot submit a rocket without a nozzle",
+        "Safe area, target size and layout: 07c-missing-nozzle ",
+        "Restore over-budget assembly fixture",
+        "Cannot submit a design over the 100-coin budget",
+        "Safe area, target size and layout: 07d-over-budget ",
+        "Safe area, target size and layout: 07b-building-German ",
+        "Safe area, target size and layout: 08-building-large ",
+        "Operable UI action: primary",
+        "Safe area, target size and layout: 09-submitted ",
+        "Submitted design cannot still expose active installation controls",
+        "Operable UI action: friends-primary",
+        "Withdrawing restores actual assembly UI",
+        "Operable UI action: primary",
+        "Safe area, target size and layout: 10-countdown ",
+        "Safe area, target size and layout: 11-flight ",
+        "World tags follow actual spectator actors",
+        "Operable UI action: friends-view-self",
+        "Safe area, target size and layout: 12-follow-self ",
+        "Operable UI action: friends-view-wide",
+        "Safe area, target size and layout: 13-result-1 ",
+        "Result metric matches authority round 1",
+        "Operable UI action: friends-primary",
+        "Next-round ready waits for other players",
+        "Operable UI action: primary",
+        "Safe area, target size and layout: 13-result-2 ",
+        "Result metric matches authority round 2",
+        "Operable UI action: friends-primary",
+        "Next-round ready waits for other players",
+        "Operable UI action: primary",
+        "Safe area, target size and layout: 15-final ",
+        "Result metric matches authority round 3",
+        "Safe area, target size and layout: 16-final-large ",
+        "Operable UI action: friends-menu",
+        "Operable UI action: friends-match-data",
+        "Match data reads actual total height",
+        "Operable UI action: modal-close",
+        "Operable UI action: friends-primary",
+        "Safe area, target size and layout: 17-workshop-restored ",
+        "Safe area, target size and layout: 18-guest-small ",
+        "Operable UI action: friends-primary",
+        "Operable UI action: friends-primary",
+        "Safe area, target size and layout: 19-reconnecting ",
+        "Safe area, target size and layout: 20-closed ",
+        "Operable UI action: friends-primary",
+        "Friends entry remains inside the restored single-player safe HUD",
+        "Friend-specific styles removed after leaving",
+        "Single-player tools restored after leaving",
+        "Original player save and coins unchanged"
+    ],
+    "errors": [],
+    "warnings": [],
+    "layouts": [
+        {
+            "view": "01-entry",
+            "width": 821.7811889648438,
+            "height": 416.4885559082031,
+            "fixedHudFraction": 0.0,
+            "buttons": 4,
+            "issues": []
+        },
+        {
+            "view": "02-lobby-two",
+            "width": 821.7811889648438,
+            "height": 416.4885559082031,
+            "fixedHudFraction": 0.0,
+            "buttons": 4,
+            "issues": []
+        },
+        {
+            "view": "03-lobby-four",
+            "width": 821.7811889648438,
+            "height": 416.4885559082031,
+            "fixedHudFraction": 0.0,
+            "buttons": 4,
+            "issues": []
+        },
+        {
+            "view": "03b-lobby-replacement",
+            "width": 821.7811889648438,
+            "height": 416.4885559082031,
+            "fixedHudFraction": 0.0,
+            "buttons": 4,
+            "issues": []
+        },
+        {
+            "view": "04-rules",
+            "width": 821.7811889648438,
+            "height": 416.4885559082031,
+            "fixedHudFraction": 0.0,
+            "buttons": 1,
+            "issues": []
+        },
+        {
+            "view": "04b-lobby-English",
+            "width": 821.7811889648438,
+            "height": 416.4885559082031,
+            "fixedHudFraction": 0.0,
+            "buttons": 4,
+            "issues": []
+        },
+        {
+            "view": "04c-lobby-German",
+            "width": 821.7811889648438,
+            "height": 416.4885559082031,
+            "fixedHudFraction": 0.0,
+            "buttons": 4,
+            "issues": []
+        },
+        {
+            "view": "05-lobby-large",
+            "width": 821.7811889648438,
+            "height": 416.4885559082031,
+            "fixedHudFraction": 0.0,
+            "buttons": 4,
+            "issues": []
+        },
+        {
+            "view": "06-building",
+            "width": 821.7811889648438,
+            "height": 416.4885559082031,
+            "fixedHudFraction": 0.0,
+            "buttons": 2,
+            "issues": []
+        },
+        {
+            "view": "07-power",
+            "width": 821.7811889648438,
+            "height": 416.4885559082031,
+            "fixedHudFraction": 0.0,
+            "buttons": 1,
+            "issues": []
+        },
+        {
+            "view": "07c-missing-nozzle",
+            "width": 821.7811889648438,
+            "height": 416.4885559082031,
+            "fixedHudFraction": 0.0,
+            "buttons": 2,
+            "issues": []
+        },
+        {
+            "view": "07d-over-budget",
+            "width": 821.7811889648438,
+            "height": 416.4885559082031,
+            "fixedHudFraction": 0.0,
+            "buttons": 2,
+            "issues": []
+        },
+        {
+            "view": "07b-building-German",
+            "width": 821.7811889648438,
+            "height": 416.4885559082031,
+            "fixedHudFraction": 0.0,
+            "buttons": 2,
+            "issues": []
+        },
+        {
+            "view": "08-building-large",
+            "width": 547.8541259765625,
+            "height": 277.6590270996094,
+            "fixedHudFraction": 0.0,
+            "buttons": 2,
+            "issues": []
+        },
+        {
+            "view": "09-submitted",
+            "width": 821.7811889648438,
+            "height": 416.4885559082031,
+            "fixedHudFraction": 0.0,
+            "buttons": 3,
+            "issues": []
+        },
+        {
+            "view": "10-countdown",
+            "width": 821.7811889648438,
+            "height": 416.4885559082031,
+            "fixedHudFraction": 0.0,
+            "buttons": 0,
+            "issues": []
+        },
+        {
+            "view": "11-flight",
+            "width": 821.7811889648438,
+            "height": 416.4885559082031,
+            "fixedHudFraction": 0.14119678735733032,
+            "buttons": 0,
+            "issues": []
+        },
+        {
+            "view": "12-follow-self",
+            "width": 821.7811889648438,
+            "height": 416.4885559082031,
+            "fixedHudFraction": 0.14119678735733032,
+            "buttons": 0,
+            "issues": []
+        },
+        {
+            "view": "13-result-1",
+            "width": 821.7811889648438,
+            "height": 416.4885559082031,
+            "fixedHudFraction": 0.0,
+            "buttons": 2,
+            "issues": []
+        },
+        {
+            "view": "13-result-2",
+            "width": 821.7811889648438,
+            "height": 416.4885559082031,
+            "fixedHudFraction": 0.0,
+            "buttons": 2,
+            "issues": []
+        },
+        {
+            "view": "15-final",
+            "width": 821.7811889648438,
+            "height": 416.4885559082031,
+            "fixedHudFraction": 0.0,
+            "buttons": 2,
+            "issues": []
+        },
+        {
+            "view": "16-final-large",
+            "width": 821.7811889648438,
+            "height": 416.4885559082031,
+            "fixedHudFraction": 0.0,
+            "buttons": 2,
+            "issues": []
+        },
+        {
+            "view": "17-workshop-restored",
+            "width": 821.7811889648438,
+            "height": 416.4885559082031,
+            "fixedHudFraction": 0.0,
+            "buttons": 0,
+            "issues": []
+        },
+        {
+            "view": "18-guest-small",
+            "width": 747.0399780273438,
+            "height": 420.0,
+            "fixedHudFraction": 0.0,
+            "buttons": 4,
+            "issues": []
+        },
+        {
+            "view": "19-reconnecting",
+            "width": 747.0399780273438,
+            "height": 420.0,
+            "fixedHudFraction": 0.0,
+            "buttons": 2,
+            "issues": []
+        },
+        {
+            "view": "20-closed",
+            "width": 747.0399780273438,
+            "height": 420.0,
+            "fixedHudFraction": 0.0,
+            "buttons": 2,
+            "issues": []
+        }
+    ]
+}

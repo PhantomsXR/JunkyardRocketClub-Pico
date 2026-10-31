@@ -1,0 +1,23 @@
+{
+    "passed": false,
+    "phone": true,
+    "build": false,
+    "failure": "System.InvalidOperationException: Safe area, target size and layout: 01-entry button-text-clipped:friends-manual/103.0025/62.93638,button-text-clipped:friends-host/68.85497/62.93638\n  at JunkyardRocketClub.Editor.HeightFriendUIValidation.Check (System.Boolean test, System.String name) [0x0001a] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/HeightFriendUIValidation.cs:37 \n  at JunkyardRocketClub.Editor.HeightFriendUIValidation.LayoutCheck (System.String view) [0x003c6] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/HeightFriendUIValidation.cs:61 \n  at JunkyardRocketClub.Editor.HeightFriendUIValidation.Run () [0x005e5] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/HeightFriendUIValidation.cs:77 ",
+    "checks": [
+        "Operable UI action: friends-open"
+    ],
+    "errors": [],
+    "warnings": [],
+    "layouts": [
+        {
+            "view": "01-entry",
+            "width": 821.7811889648438,
+            "height": 416.4885559082031,
+            "buttons": 4,
+            "issues": [
+                "button-text-clipped:friends-manual/103.0025/62.93638",
+                "button-text-clipped:friends-host/68.85497/62.93638"
+            ]
+        }
+    ]
+}

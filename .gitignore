@@ -48,3 +48,6 @@ __pycache__/
 *.pyc
 .vscode/
 .idea/
+
+# Ephemeral bootstrap addresses for independent-Editor LAN validation.
+/Design/MultiplayerV34/**/invite.json

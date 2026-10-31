@@ -7,7 +7,7 @@ namespace JunkyardRocketClub
     {
         sealed class EntryMotion {public VisualElement element;public float time;public Translate resting;}
         readonly List<EntryMotion> entryMotion=new List<EntryMotion>();int countdownBeat=-1;
-        static readonly HashSet<string> MotionPanels=new HashSet<string>{"part-context","power-panel","modal-dialog","result-panel","flight-panel","toast"};
+        static readonly HashSet<string> MotionPanels=new HashSet<string>{"part-context","power-panel","modal-dialog","result-panel","flight-panel","toast","friends-panel","friends-inspector","friends-submitted","friends-launch-cue","friends-heights"};
         void EnterMotion(VisualElement element)
         {
             // Only the dialog moves; translating the full-screen mask exposes an edge during entry.
@@ -32,8 +32,9 @@ namespace JunkyardRocketClub
                 motion.element.style.opacity=ease;ApplyEntryOffset(motion,9*(1-ease));
                 if(t>=1){motion.element.style.translate=StyleKeyword.Null;entryMotion.RemoveAt(i);}
             }
-            if(S.phase==SessionPhase.Countdown)
-            {int beat=Mathf.CeilToInt(S.CountdownRemaining);var label=root.Q("countdown");if(beat!=countdownBeat){countdownBeat=beat;label.style.scale=new Scale(Vector3.one*(ReduceMotion?1:1.10f));}else label.style.scale=new Scale(Vector3.Lerp(label.resolvedStyle.scale.value,Vector3.one,1-Mathf.Exp(-Time.unscaledDeltaTime*18)));}
+            bool friendCountdown=friends!=null&&friends.Active&&friends.Network.State?.phase==Multiplayer.HeightMatchPhase.Countdown;
+            if(S.phase==SessionPhase.Countdown||friendCountdown)
+            {int beat=friendCountdown?Mathf.Max(1,Mathf.CeilToInt((float)(friends.Network.State.deadline-friends.Network.ServerNow))):Mathf.CeilToInt(S.CountdownRemaining);var label=root.Q("countdown");if(beat!=countdownBeat){countdownBeat=beat;label.style.scale=new Scale(Vector3.one*(ReduceMotion?1:1.10f));}else label.style.scale=new Scale(Vector3.Lerp(label.resolvedStyle.scale.value,Vector3.one,1-Mathf.Exp(-Time.unscaledDeltaTime*18)));}
             else countdownBeat=-1;
         }
     }

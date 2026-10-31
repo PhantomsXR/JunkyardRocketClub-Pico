@@ -1,0 +1,21 @@
+{
+  "status": "awaiting_rules_review",
+  "date": "2026-10-31",
+  "changes": [
+    "Budget Master only",
+    "3/2/2 minutes, three rounds",
+    "100 match gold, isolated from solo wallet",
+    "20-part shared catalog; water and air only",
+    "Shared next-round editing barrier",
+    "LAN first: two players, then four, online later"
+  ],
+  "currency": "金币",
+  "scoreUnit": "积分",
+  "costChecks": "static arithmetic only, no topology or flight validation",
+  "prototypeChecks": "13 navigation/layout checks passed; currency and round labels separately checked",
+  "unityOrBackendCodeChanged": false,
+  "packagesInstalled": false,
+  "gameBuild": false,
+  "serverBuild": false,
+  "cloudMutation": false
+}

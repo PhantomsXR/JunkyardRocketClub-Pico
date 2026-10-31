@@ -1,0 +1,407 @@
+{
+  "cases": 50,
+  "passed": true,
+  "rows": [
+    {
+      "device": "pc",
+      "view": "entry",
+      "root": true,
+      "overflow": false,
+      "fail": [],
+      "small": []
+    },
+    {
+      "device": "pc",
+      "view": "lobby",
+      "root": true,
+      "overflow": false,
+      "fail": [],
+      "small": []
+    },
+    {
+      "device": "pc",
+      "view": "build",
+      "root": true,
+      "overflow": false,
+      "fail": [],
+      "small": []
+    },
+    {
+      "device": "pc",
+      "view": "prepare",
+      "root": true,
+      "overflow": false,
+      "fail": [],
+      "small": []
+    },
+    {
+      "device": "pc",
+      "view": "loading",
+      "root": true,
+      "overflow": false,
+      "fail": [],
+      "small": []
+    },
+    {
+      "device": "pc",
+      "view": "countdown",
+      "root": true,
+      "overflow": false,
+      "fail": [],
+      "small": []
+    },
+    {
+      "device": "pc",
+      "view": "flight",
+      "root": true,
+      "overflow": false,
+      "fail": [],
+      "small": []
+    },
+    {
+      "device": "pc",
+      "view": "round",
+      "root": true,
+      "overflow": false,
+      "fail": [],
+      "small": []
+    },
+    {
+      "device": "pc",
+      "view": "final",
+      "root": true,
+      "overflow": false,
+      "fail": [],
+      "small": []
+    },
+    {
+      "device": "pc",
+      "view": "connection",
+      "root": true,
+      "overflow": false,
+      "fail": [],
+      "small": []
+    },
+    {
+      "device": "phone",
+      "view": "entry",
+      "root": true,
+      "overflow": false,
+      "fail": [],
+      "small": []
+    },
+    {
+      "device": "phone",
+      "view": "lobby",
+      "root": true,
+      "overflow": false,
+      "fail": [],
+      "small": []
+    },
+    {
+      "device": "phone",
+      "view": "build",
+      "root": true,
+      "overflow": false,
+      "fail": [],
+      "small": []
+    },
+    {
+      "device": "phone",
+      "view": "prepare",
+      "root": true,
+      "overflow": false,
+      "fail": [],
+      "small": []
+    },
+    {
+      "device": "phone",
+      "view": "loading",
+      "root": true,
+      "overflow": false,
+      "fail": [],
+      "small": []
+    },
+    {
+      "device": "phone",
+      "view": "countdown",
+      "root": true,
+      "overflow": false,
+      "fail": [],
+      "small": []
+    },
+    {
+      "device": "phone",
+      "view": "flight",
+      "root": true,
+      "overflow": false,
+      "fail": [],
+      "small": []
+    },
+    {
+      "device": "phone",
+      "view": "round",
+      "root": true,
+      "overflow": false,
+      "fail": [],
+      "small": []
+    },
+    {
+      "device": "phone",
+      "view": "final",
+      "root": true,
+      "overflow": false,
+      "fail": [],
+      "small": []
+    },
+    {
+      "device": "phone",
+      "view": "connection",
+      "root": true,
+      "overflow": false,
+      "fail": [],
+      "small": []
+    },
+    {
+      "device": "small",
+      "view": "entry",
+      "root": true,
+      "overflow": false,
+      "fail": [],
+      "small": []
+    },
+    {
+      "device": "small",
+      "view": "lobby",
+      "root": true,
+      "overflow": false,
+      "fail": [],
+      "small": []
+    },
+    {
+      "device": "small",
+      "view": "build",
+      "root": true,
+      "overflow": false,
+      "fail": [],
+      "small": []
+    },
+    {
+      "device": "small",
+      "view": "prepare",
+      "root": true,
+      "overflow": false,
+      "fail": [],
+      "small": []
+    },
+    {
+      "device": "small",
+      "view": "loading",
+      "root": true,
+      "overflow": false,
+      "fail": [],
+      "small": []
+    },
+    {
+      "device": "small",
+      "view": "countdown",
+      "root": true,
+      "overflow": false,
+      "fail": [],
+      "small": []
+    },
+    {
+      "device": "small",
+      "view": "flight",
+      "root": true,
+      "overflow": false,
+      "fail": [],
+      "small": []
+    },
+    {
+      "device": "small",
+      "view": "round",
+      "root": true,
+      "overflow": false,
+      "fail": [],
+      "small": []
+    },
+    {
+      "device": "small",
+      "view": "final",
+      "root": true,
+      "overflow": false,
+      "fail": [],
+      "small": []
+    },
+    {
+      "device": "small",
+      "view": "connection",
+      "root": true,
+      "overflow": false,
+      "fail": [],
+      "small": []
+    },
+    {
+      "device": "fold",
+      "view": "entry",
+      "root": true,
+      "overflow": false,
+      "fail": [],
+      "small": []
+    },
+    {
+      "device": "fold",
+      "view": "lobby",
+      "root": true,
+      "overflow": false,
+      "fail": [],
+      "small": []
+    },
+    {
+      "device": "fold",
+      "view": "build",
+      "root": true,
+      "overflow": false,
+      "fail": [],
+      "small": []
+    },
+    {
+      "device": "fold",
+      "view": "prepare",
+      "root": true,
+      "overflow": false,
+      "fail": [],
+      "small": []
+    },
+    {
+      "device": "fold",
+      "view": "loading",
+      "root": true,
+      "overflow": false,
+      "fail": [],
+      "small": []
+    },
+    {
+      "device": "fold",
+      "view": "countdown",
+      "root": true,
+      "overflow": false,
+      "fail": [],
+      "small": []
+    },
+    {
+      "device": "fold",
+      "view": "flight",
+      "root": true,
+      "overflow": false,
+      "fail": [],
+      "small": []
+    },
+    {
+      "device": "fold",
+      "view": "round",
+      "root": true,
+      "overflow": false,
+      "fail": [],
+      "small": []
+    },
+    {
+      "device": "fold",
+      "view": "final",
+      "root": true,
+      "overflow": false,
+      "fail": [],
+      "small": []
+    },
+    {
+      "device": "fold",
+      "view": "connection",
+      "root": true,
+      "overflow": false,
+      "fail": [],
+      "small": []
+    },
+    {
+      "device": "small-large",
+      "view": "entry",
+      "root": true,
+      "overflow": false,
+      "fail": [],
+      "small": []
+    },
+    {
+      "device": "small-large",
+      "view": "lobby",
+      "root": true,
+      "overflow": false,
+      "fail": [],
+      "small": []
+    },
+    {
+      "device": "small-large",
+      "view": "build",
+      "root": true,
+      "overflow": false,
+      "fail": [],
+      "small": []
+    },
+    {
+      "device": "small-large",
+      "view": "prepare",
+      "root": true,
+      "overflow": false,
+      "fail": [],
+      "small": []
+    },
+    {
+      "device": "small-large",
+      "view": "loading",
+      "root": true,
+      "overflow": false,
+      "fail": [],
+      "small": []
+    },
+    {
+      "device": "small-large",
+      "view": "countdown",
+      "root": true,
+      "overflow": false,
+      "fail": [],
+      "small": []
+    },
+    {
+      "device": "small-large",
+      "view": "flight",
+      "root": true,
+      "overflow": false,
+      "fail": [],
+      "small": []
+    },
+    {
+      "device": "small-large",
+      "view": "round",
+      "root": true,
+      "overflow": false,
+      "fail": [],
+      "small": []
+    },
+    {
+      "device": "small-large",
+      "view": "final",
+      "root": true,
+      "overflow": false,
+      "fail": [],
+      "small": []
+    },
+    {
+      "device": "small-large",
+      "view": "connection",
+      "root": true,
+      "overflow": false,
+      "fail": [],
+      "small": []
+    }
+  ],
+  "errors": []
+}

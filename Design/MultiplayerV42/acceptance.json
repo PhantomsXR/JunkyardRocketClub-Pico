@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "checks": 234,
+  "playerBuild": false,
+  "cloudChanged": false,
+  "gitCommitted": false,
+  "scope": "Unity Editor PC and phone-landscape safe-area previews; two real TLS clients and two actual PhysX matches per run; all six modes additionally use synthetic authority-state fixtures",
+  "reports": {
+    "PC": {
+      "passed": true,
+      "checks": 117,
+      "errors": 0
+    },
+    "Phone": {
+      "passed": true,
+      "checks": 117,
+      "errors": 0
+    }
+  },
+  "sourceSha256": {
+    "Runtime/Multiplayer/HeightMatchRoom.cs": "16b78437e0622152b9d56f34a3eef835ec95591c845a5494c5bc039fd3b0504b",
+    "Runtime/Multiplayer/HeightLanSession.cs": "ee9fb2bdf8b2d0727884311814bc24e507306686a30822d50087431f55144802",
+    "Runtime/Multiplayer/HeightFriendMatch.cs": "81b1fa9dd00cc1f88071b293b41d81a751464f4885117fa2afcb5bd62a4b6ae1",
+    "Runtime/HeightWorkshop/HeightWorkshopFriends.cs": "b6856beb79f579abf28cfed698452f701a0daed5a31c4b0dda0d37929fcf1aa0",
+    "Runtime/HeightWorkshop/HeightWorkshopFriendViews.cs": "520e58486ca9c7df774e44cc157d37cd006d1bc56c5fe0730a40722a61e786b0",
+    "Editor/HeightRoomReturnValidation.cs": "031e9d6d93488b0bf48dd2c2c844dd939d438883b1b332d39e448a29f8c898f9"
+  }
+}

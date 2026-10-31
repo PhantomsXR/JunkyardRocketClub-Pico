@@ -20,7 +20,7 @@ namespace JunkyardRocketClub
         string nodeKey,targetKey="root",lastReportId="";bool targetChosen,waterTab,confirmRisk,choosingReplacement;
         int count=3;float timer,toastUntil;string toastText="",lastNotice="";Action toastUndo;
         public bool CollectionOpen=>collection&&collection.IsOpen;
-        public bool ModalOpen=>modalOpen;
+        public bool ModalOpen=>modalOpen||(owner.Friends&&owner.Friends.Watching);
         public bool ContextOpen=>mode!=SelectionMode.None;
         public UIDocument Document=>document;
         public RocketPartDefinition Selected=>selected;
@@ -102,6 +102,7 @@ namespace JunkyardRocketClub
         void Primary()
         {
             if(modalOpen||CollectionOpen)return;
+            if(friends!=null&&friends.Active){if(friends.AssemblySurface)FriendPrimary();return;}
             if(owner.Step==HeightStep.Power&&!owner.AssemblyReady){owner.Back();ChooseCategory(S.bottle?PartKind.Nozzle:PartKind.Bottle);Toast("先修复高亮的连接问题，再试飞。");return;}
             if(owner.Step==HeightStep.Power&&owner.Mass>HeightCareerRules.Active.maximumMass){PreflightDetails();return;}
             if(owner.Step==HeightStep.Power&&owner.CanMount&&owner.PressureRisk.StartsWith("危险")&&!confirmRisk)
@@ -111,16 +112,16 @@ namespace JunkyardRocketClub
         public void Refresh()
         {
             if(root==null||S.progress==null)return;
-            bool assemble=owner.CanAssemble,power=owner.CanAddPower,countdown=S.phase==SessionPhase.Countdown,flying=S.phase==SessionPhase.Flying;
+            bool assemble=owner.CanAssemble||FriendAssemblySurface,power=owner.CanAddPower,countdown=S.phase==SessionPhase.Countdown,flying=S.phase==SessionPhase.Flying;
             bool landing=S.phase==SessionPhase.Result&&!owner.FlightCamera.ResultsReady,result=S.phase==SessionPhase.Result&&!landing,launch=owner.Step==HeightStep.Launch&&S.phase!=SessionPhase.Result;
-            if(!assemble&&mode!=SelectionMode.None)CancelSelection(false);
+            if(!owner.CanAssemble&&mode!=SelectionMode.None)CancelSelection(false);
             ApplySafeArea();ApplyPreferences();bool archive=CollectionOpen,watch=flying||landing;
             hud.EnableInClassList("placing",mode==SelectionMode.Place);hud.EnableInClassList("editing",mode==SelectionMode.Edit);hud.EnableInClassList("preparing",power||launch);hud.EnableInClassList("archive",archive);hud.EnableInClassList("results",result);
             Show("scene-shade",!watch);Show("top-bar",!countdown&&!watch&&!result);Show("brand",!Touch&&assemble&&!archive);Show("goal-mobile",Touch&&(assemble||power)&&!archive);Show("bench-back",archive||power||launch);Show("goal-note",!Touch&&assemble&&!archive);
-            Text("work-name",archive?"俱乐部档案":S.ActiveDesignName);Text("points",S.progress.data.coins.ToString());Text("object-name",S.ActiveDesignName);
+            Text("work-name",archive?"俱乐部档案":S.ActiveDesignName);Text("points",S.progress.data.coins.ToString());Show("autosave",Touch);
             RefreshExperimentGoal();
             Show("selection-panel",assemble&&!archive);Show("part-context",assemble&&mode!=SelectionMode.None&&(!Touch||mode==SelectionMode.Edit)&&!archive);Show("socket-layer",assemble&&mode==SelectionMode.Place&&!archive&&!modalOpen);
-            Show("placement-prompt",!Touch&&assemble&&mode==SelectionMode.Place&&S.progress.Owns(selected)&&!archive);Show("empty-bench",assemble&&!S.bottle&&!archive);Show("object-name",!Touch&&S.bottle&&assemble&&!archive);
+            Show("placement-prompt",!Touch&&assemble&&mode==SelectionMode.Place&&S.progress.Owns(selected)&&!archive);Show("empty-bench",assemble&&!S.bottle&&!archive);Show("object-name",false);
             Show("workshop-tools",(assemble||power)&&!archive);Show("clear",assemble&&S.CanReset);Show("assembly-summary",!Touch&&assemble&&S.bottle&&!archive&&mode==SelectionMode.None);Show("power-panel",power&&!archive);Show("preflight-checks",(power||launch)&&!archive&&!watch&&!countdown&&!(Touch&&hud.resolvedStyle.width<620));Show("bottom",!archive&&!watch&&!result&&!countdown&&mode==SelectionMode.None);
             Show("countdown-panel",countdown);Show("flight-panel",watch);Show("height-ruler",watch);Show("flight-lock",watch);Show("spectator-controls",flying);Show("result-panel",result&&!archive);
             Show("ranking-open",!archive&&!watch&&!countdown&&!result);Show("collection-open",!archive);Show("settings-open",!launch);Button("undo",null,S.CanUndo);Button("redo",null,S.CanRedo);Button("clear",null,assemble&&S.CanReset);
@@ -135,7 +136,7 @@ namespace JunkyardRocketClub
             if(power)RefreshPreparation();if(countdown)Text("countdown",Mathf.CeilToInt(S.CountdownRemaining).ToString());
             if(watch)RefreshFlight(landing);else Show("record-beat",false);
             if(result&&!archive)RefreshResult();
-            if(S.Notice!=null&&S.Notice!=lastNotice){lastNotice=S.Notice;Toast(S.Notice);}RefreshToast();RefreshLayout();RefreshMobileHud();RefreshPlacementBar();RefreshHelpNudge();RefreshRankingReceipt();RefreshRankingLayout();sceneShade?.SetFocus(BenchArea,!assemble&&!power);root.Query<HeightIcon>().ForEach(icon=>icon.RefreshColor());ClubLocaleView.ApplyTree(root);
+            if(S.Notice!=null&&S.Notice!=lastNotice){lastNotice=S.Notice;Toast(S.Notice);}RefreshToast();RefreshLayout();RefreshMobileHud();RefreshPlacementBar();RefreshHelpNudge();RefreshRankingReceipt();RefreshRankingLayout();RefreshFriends();sceneShade?.SetFocus(BenchArea,!assemble&&!power);root.Query<HeightIcon>().ForEach(icon=>icon.RefreshColor());ClubLocaleView.ApplyTree(root);FitFriendButtons();
         }
         void ApplySafeArea()
         {
@@ -162,7 +163,9 @@ namespace JunkyardRocketClub
         }
         void ApplyPreferences()
         {
-            settings.scale=Mathf.Clamp(S.progress.data.uiScale<=0?1:S.progress.data.uiScale,1,1.5f);hud.EnableInClassList("left-handed",LeftHanded);hud.EnableInClassList("high-contrast",S.progress.data.uiHighContrast);
+            bool friendSizing=friends!=null&&(friends.Active?!FriendAssemblySurface:modalOpen&&root.Q("modal-dialog").ClassListContains("friends-dialog"));
+            float preference=Mathf.Clamp(S.progress.data.uiScale<=0?1:S.progress.data.uiScale,1,1.5f);settings.scale=friendSizing?1:preference;
+            hud.EnableInClassList("friends-large",friendSizing&&preference>=1.25f);hud.EnableInClassList("left-handed",LeftHanded);hud.EnableInClassList("high-contrast",S.progress.data.uiHighContrast);
         }
         void RefreshLayout()
         {if(hud==null)return;hud.EnableInClassList("narrow",Touch&&hud.resolvedStyle.width<620);hud.EnableInClassList("compact",hud.resolvedStyle.width<(Touch?760:1400));hud.EnableInClassList("short",hud.resolvedStyle.height<(Touch?350:760));hud.EnableInClassList("window-narrow",NarrowWindow);hud.EnableInClassList("tiny-width",TinyWindow);root.Q("modal-dialog")?.EnableInClassList("settings-compact",hud.resolvedStyle.width<560);root.Q("modal-dialog")?.EnableInClassList("settings-short",Touch&&hud.resolvedStyle.height<330);collection?.Resize();}
@@ -212,8 +215,8 @@ namespace JunkyardRocketClub
         void Update(){timer+=Time.unscaledDeltaTime;if(timer>=.1f){timer=0;ApplySafeArea();Refresh();}PollShortcuts();}
         void LateUpdate(){if(root==null||!owner.FlightCamera)return;TickMaterialBrowser();UpdateMotion();TickHighlightSharing();root.Q("camera-fade").style.opacity=ReduceMotion?0:owner.FlightCamera.Fade;PositionSockets();HighlightSelection();}
         void OnApplicationFocus(bool focused){if(!focused)CancelMaterialGesture();}
-        void OnApplicationPause(bool paused){if(paused){CancelMaterialGesture();highlightCancel=true;StopHighlightPlayback();}}
+        void OnApplicationPause(bool paused){if(paused){StopFriendBrowse();CancelMaterialGesture();highlightCancel=true;StopHighlightPlayback();}else if(modalOpen&&root.Q("modal-dialog").ClassListContains("friends-dialog"))ResumeFriendBrowse();}
         void OnLocaleChanged(){if(root==null)return;Refresh();ClubLocaleView.ApplyTree(root);}
-        void OnDestroy(){ClubLocale.Changed-=OnLocaleChanged;CancelRankingIdentityFlow();ReleaseRankingSource();AbortHighlightExport();ReleaseHighlightView();if(materialBrowser!=null)EndBrowserGesture();ClearGhost();if(panelObject)Destroy(panelObject);if(settings)Destroy(settings);}
+        void OnDestroy(){StopFriendBrowse();ClubLocale.Changed-=OnLocaleChanged;CancelRankingIdentityFlow();ReleaseRankingSource();AbortHighlightExport();ReleaseHighlightView();if(materialBrowser!=null)EndBrowserGesture();ClearGhost();if(panelObject)Destroy(panelObject);if(settings)Destroy(settings);}
     }
 }

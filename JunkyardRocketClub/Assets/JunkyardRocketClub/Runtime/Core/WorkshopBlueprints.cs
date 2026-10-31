@@ -113,6 +113,7 @@ namespace JunkyardRocketClub
             if(!CanChangeMission||source==null||!source.saved)return false;
             var design=source.Copy();design.nodes??=new List<BuildNode>();
             if(heightWorkshop){foreach(var p in design.pieces)p.id=HeightPartCatalog.MigrateId(p.id);design.tape=HeightPartCatalog.MigrateId(design.tape);}
+            if(heightWorkshop&&heightWorkshop.Friends&&!heightWorkshop.Friends.CheckMaterials(design))return false;
             if(!CanRestoreDesign(design)){Notify("蓝图含缺失或未拥有的零件；当前设计已保留。");return false;}
             BeginDesignEdit();if(heightWorkshop)progress.data.heightDesignName=HeightBlueprintLibrary.CleanName(design.name);ClearAssembly();
             progress.data.buildNodes=BuildNode.CopyAll(design.nodes);progress.data.blueprint=SavedDesign.CopyParts(design.pieces);progress.data.water=design.fill;

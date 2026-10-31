@@ -1,0 +1,385 @@
+{
+  "code": "id",
+  "entries": [
+    {
+      "key": "modes_ce8e52d4d03f",
+      "source": "高度争霸赛",
+      "value": "Tantangan Ketinggian"
+    },
+    {
+      "key": "modes_65461dfd9fd8",
+      "source": "改装淘汰赛",
+      "value": "Eliminasi Modifikasi"
+    },
+    {
+      "key": "modes_1f0065b58cb6",
+      "source": "双人合作赛 · 2v2",
+      "value": "Kerja Sama · 2v2"
+    },
+    {
+      "key": "modes_d09227d271bb",
+      "source": "极限预算赛",
+      "value": "Efisiensi Anggaran"
+    },
+    {
+      "key": "modes_620542f0a266",
+      "source": "选择玩法",
+      "value": "Pilih mode"
+    },
+    {
+      "key": "modes_754c4a6e2146",
+      "source": "交给队友改装",
+      "value": "Serahkan edit ke rekan"
+    },
+    {
+      "key": "modes_b775a940faa3",
+      "source": "请求接手改装",
+      "value": "Minta giliran mengedit"
+    },
+    {
+      "key": "modes_9e90923b3c51",
+      "source": "确认队伍设计",
+      "value": "Setujui desain tim"
+    },
+    {
+      "key": "modes_9507465ceab1",
+      "source": "等待队友提交",
+      "value": "Menunggu rekan"
+    },
+    {
+      "key": "modes_938da2528e3a",
+      "source": "队友改装中",
+      "value": "Rekan sedang mengedit"
+    },
+    {
+      "key": "modes_de1e038eddf5",
+      "source": "你在改装",
+      "value": "Anda sedang mengedit"
+    },
+    {
+      "key": "modes_c9c6d4f8553c",
+      "source": "与我换队",
+      "value": "Tukar tim dengan saya"
+    },
+    {
+      "key": "modes_1053fbb75f9a",
+      "source": "队伍",
+      "value": "Tim"
+    },
+    {
+      "key": "modes_e22d80de59aa",
+      "source": "A 队",
+      "value": "Tim A"
+    },
+    {
+      "key": "modes_1b945f775f33",
+      "source": "B 队",
+      "value": "Tim B"
+    },
+    {
+      "key": "modes_2810c1ae78fd",
+      "source": "效率",
+      "value": "Efisiensi"
+    },
+    {
+      "key": "modes_338ef4e4a08a",
+      "source": "你的高度／金币效率",
+      "value": "Ketinggian per koin Anda"
+    },
+    {
+      "key": "modes_afb40ce843d1",
+      "source": "你们的最高高度",
+      "value": "Ketinggian maksimum tim"
+    },
+    {
+      "key": "modes_6cb1def5fd61",
+      "source": "本轮改装",
+      "value": "Bengkel ronde"
+    },
+    {
+      "key": "modes_04b0175e2e05",
+      "source": "取消确认",
+      "value": "Batalkan persetujuan"
+    },
+    {
+      "key": "modes_979a332955c8",
+      "source": "详情",
+      "value": "Detail"
+    },
+    {
+      "key": "modes_274bbb4abdb2",
+      "source": "已淘汰 · 观赛",
+      "value": "Tersingkir · Menonton"
+    },
+    {
+      "key": "modes_f568ae7b8af8",
+      "source": "m/金币",
+      "value": "m/koin"
+    },
+    {
+      "key": "modes_121e55fee4e2",
+      "source": "2–4 人 · PC × 手机 · 局域网",
+      "value": "2–4 players · PC × phone · LAN"
+    },
+    {
+      "key": "modes_0ea010885937",
+      "source": "四种玩法，一起改装。\n不扣单人工坊金币。",
+      "value": "Four ways to build together.\nYour solo coins stay safe."
+    },
+    {
+      "key": "modes_e17a312ef2b5",
+      "source": "3 分钟",
+      "value": "3 minutes"
+    },
+    {
+      "key": "modes_dd25f0724215",
+      "source": "4 人 · 5 分钟",
+      "value": "4 players · 5 minutes"
+    },
+    {
+      "key": "modes_1432bf6f585d",
+      "source": "每轮 +30 金币",
+      "value": "+30 coins each round"
+    },
+    {
+      "key": "modes_04d26c75a32e",
+      "source": "每人 100 金币，3 分钟 DIY。共同发射，以最高高度判胜；同高并列。",
+      "value": "100 coins each. Build for 3 minutes and launch together. Highest peak wins; equal heights share a place."
+    },
+    {
+      "key": "modes_371922b7421e",
+      "source": "首轮 100 金币，此后每轮追加 30。保留主瓶改装，拆件退还全价；末位淘汰并可观赛。同高先比较低花费，再比较历史最高，仍相同则本轮不淘汰；最多 5 轮。未提交视为末位。",
+      "value": "Start with 100 coins, then add 30 per round. Keep your main bottle; removed parts refund their full cost. Last place is eliminated and can spectate. Height ties favor lower cost, then previous best height. Exact last-place ties cause no elimination. Maximum 5 rounds. Missing submissions rank last."
+    },
+    {
+      "key": "modes_dd972de6a4db",
+      "source": "必须 4 人，A/B 两队各 2 人。每队共用 200 金币、5 分钟和一枚火箭。交接改装权，共享设计；改装者先提交，队友再确认同一版本。两队共同发射，以高度判胜。",
+      "value": "Exactly 4 players: 2 on Team A and 2 on Team B. Share 200 coins, 5 minutes and one rocket per team. Pass editing control and share your design. The editor submits first, then their partner approves the same version. Both teams launch together; highest peak wins."
+    },
+    {
+      "key": "modes_febb228635f5",
+      "source": "每人最多 100 金币，3 分钟。以最高高度 ÷ 实际装机金币排名（m/金币），拆下的部件不计费。同效率先比较高度，再比较低花费；仍相同并列。",
+      "value": "Up to 100 coins per player and 3 minutes to build. Rank by peak height divided by actual installed cost (m/coin). Removed parts cost nothing. Equal efficiency favors higher altitude, then lower cost; remaining ties share a place."
+    },
+    {
+      "key": "modes_9c3cdd203c5f",
+      "source": "每轮 100 金币，3 / 2 / 2 分钟，三轮累计积分。4 人 5/3/2/1；3 人 5/3/1；2 人 3/1。同高并列。总分相同依次比较总高度、单次最高。",
+      "value": "100 coins each round. Build for 3 / 2 / 2 minutes over three rounds. Points: 4 players 5/3/2/1; 3 players 5/3/1; 2 players 3/1. Equal heights tie. Final points ties use total height, then best flight."
+    },
+    {
+      "key": "modes_fb4ef303971f",
+      "source": "先由改装者提交，另一位队友确认同一版本。改装中缺少主瓶或喷口的临时设计，会在补齐后同步。",
+      "value": "The editor submits first; their partner approves that exact version. Temporary designs missing the main bottle or nozzle sync after those parts are restored."
+    },
+    {
+      "key": "modes_f68cd9b3d9cf",
+      "source": "共享设计 · 在详情中请求接手改装",
+      "value": "Shared design · Request editing in Details"
+    },
+    {
+      "key": "modes_9d98f49a5432",
+      "source": "取消队伍确认，继续改装",
+      "value": "Withdraw team approval and edit"
+    },
+    {
+      "key": "modes_0faeedce2f76",
+      "source": "其他玩家正在改装，你可以继续观看共同发射。",
+      "value": "Other players are editing. Stay to watch the next shared launch."
+    },
+    {
+      "key": "modes_fb85aee64701",
+      "source": "你已淘汰，可继续观看剩余比赛",
+      "value": "You are eliminated and can watch the remaining rounds."
+    },
+    {
+      "key": "modes_34991435945c",
+      "source": "保留原火箭继续改装",
+      "value": "Keep upgrading your original rocket"
+    },
+    {
+      "key": "modes_1a7f4d11304d",
+      "source": "队友请求接手改装",
+      "value": "Your teammate requested editing control"
+    },
+    {
+      "key": "modes_2912f68cea55",
+      "source": "统一 20 种材料，最多 3 瓶、24 件、六层。水＋空气，水量 10%–70%，自动安全充气。飞行、风和碰撞规则与单人工坊相同。高度精确到 0.1 m。",
+      "value": "20 shared materials, up to 3 bottles, 24 parts and 6 levels. Water and air; fill 10%–70%, automatic safe pressure. Flight, wind and collisions match solo play. Heights use 0.1 m precision."
+    },
+    {
+      "key": "modes_d837134e43ee",
+      "source": "仅好友赛，不影响正式排行榜、单人金币或生涯奖励。有效零高度参与排名；未提交没有有效成绩。",
+      "value": "Friends matches do not affect ranked leaderboards, solo coins or career rewards. A valid zero-height flight still ranks; missing submissions have no valid score."
+    },
+    {
+      "key": "modes_78199b6ba88b",
+      "source": "第 {0} 轮 · {1}",
+      "value": "Round {0} · {1}"
+    },
+    {
+      "key": "scrap_903ea9d0864b",
+      "source": "废品争夺赛",
+      "value": "Draft Barang Bekas"
+    },
+    {
+      "key": "scrap_cf38fbac8f1c",
+      "source": "我的材料",
+      "value": "Bahan saya"
+    },
+    {
+      "key": "scrap_f9d6f3d90494",
+      "source": "我的选材",
+      "value": "Pilihan saya"
+    },
+    {
+      "key": "scrap_7a0a572cef77",
+      "source": "开始选材",
+      "value": "Mulai draft"
+    },
+    {
+      "key": "scrap_d6c030fa3810",
+      "source": "轮到你选材",
+      "value": "Giliran Anda"
+    },
+    {
+      "key": "scrap_5438a4d955a1",
+      "source": "等待轮到你",
+      "value": "Menunggu giliran"
+    },
+    {
+      "key": "scrap_cfb5f2f0a306",
+      "source": "先选一份材料",
+      "value": "Pilih satu paket bahan"
+    },
+    {
+      "key": "scrap_96a0819a40f6",
+      "source": "共享有限材料",
+      "value": "Bahan bersama terbatas"
+    },
+    {
+      "key": "scrap_049a18b6581a",
+      "source": "剩余材料",
+      "value": "Sisa bahan"
+    },
+    {
+      "key": "scrap_1ce665fe42d0",
+      "source": "已选材料",
+      "value": "Bahan terpilih"
+    },
+    {
+      "key": "scrap_523c1808ab43",
+      "source": "已装 {0} / 已选 {1}",
+      "value": "Terpasang {0} / Terpilih {1}"
+    },
+    {
+      "key": "scrap_f33c920ed8a3",
+      "source": "{0} 件",
+      "value": "{0} komponen"
+    },
+    {
+      "key": "scrap_41e3a9e89d4c",
+      "source": "只可使用已选数量。\n拆下后可再次使用。",
+      "value": "Gunakan hanya jumlah yang dipilih.\nKomponen yang dilepas dapat dipakai lagi."
+    },
+    {
+      "key": "scrap_2899879b9c9c",
+      "source": "多种玩法，一起改装。\n不扣单人工坊金币。",
+      "value": "Many ways to build together.\nYour solo coins stay safe."
+    },
+    {
+      "key": "scrap_adc055608b5a",
+      "source": "共享有限材料，蛇形顺序轮流选取，共六轮。首轮选瓶身、第二轮选喷口，之后自由选材；尾翼一包三片。每手 15 秒，超时自动选择。选完后各自搭建 3 分钟，只能使用已选数量；拆下可再用，共同发射比最高高度。",
+      "value": "Draft from one limited shared pool in snake order for six rounds. Pick a bottle first, a nozzle second, then any available pack. Fin packs contain three pieces. Each turn lasts 15 seconds; a timeout picks automatically. Then build separately for 3 minutes using only your selected quantities. Removed parts can be reused. Launch together; highest peak wins."
+    },
+    {
+      "key": "scrap_726fa43a4700",
+      "source": "轮流抢选共享材料 · 选完后各自造火箭",
+      "value": "Take turns drafting shared materials, then build your own rocket"
+    },
+    {
+      "key": "scrap_9f6d1ac0265a",
+      "source": "6 轮选材 · 3 分钟搭建",
+      "value": "6 draft rounds · 3 minutes to build"
+    },
+    {
+      "key": "scrap_6740ae82d2e2",
+      "source": "每手 15 秒，超时自动选材。尾翼一份三片。",
+      "value": "15 seconds per turn. Automatic pick on timeout. Three fins per pack."
+    },
+    {
+      "key": "scrap_54dabebb2ef4",
+      "source": "轮到你时，从共享材料池选择一份材料。",
+      "value": "On your turn, select one pack from the shared pool."
+    },
+    {
+      "key": "scrap_abc11d0c0cc9",
+      "source": "只可安装已选数量，拆下后可再次使用。",
+      "value": "Use only the quantities you picked. Removed parts can be reused."
+    },
+    {
+      "key": "scrap_135b683702cd",
+      "source": "剩余可装材料 · 拆下后归还",
+      "value": "Unused picked parts · Detaching returns parts"
+    },
+    {
+      "key": "scrap_3643a10f7599",
+      "source": "按已选材料搭建",
+      "value": "Build with your picks"
+    },
+    {
+      "key": "scrap_f5da65586f5f",
+      "source": "共享材料 · 自己的造法",
+      "value": "Shared materials · Your own design"
+    },
+    {
+      "key": "scrap_5c64e05576e1",
+      "source": "已装{0}/{1}",
+      "value": "Pakai {0}/{1}"
+    },
+    {
+      "key": "room_f8498ebeacf2",
+      "source": "返回房间",
+      "value": "Kembali ke ruang"
+    },
+    {
+      "key": "room_5cab400c04cb",
+      "source": "已返回房间",
+      "value": "Sudah kembali ke ruang"
+    },
+    {
+      "key": "room_6b8afb07ad04",
+      "source": "查看比赛结果",
+      "value": "Melihat hasil"
+    },
+    {
+      "key": "room_1ec9cdb37bb6",
+      "source": "等待其他玩家返回",
+      "value": "Menunggu pemain lain"
+    },
+    {
+      "key": "room_785997affee4",
+      "source": "等待其他玩家返回房间",
+      "value": "Menunggu pemain kembali ke ruang"
+    },
+    {
+      "key": "room_06ed1f4e4d8b",
+      "source": "离开房间并返回工坊",
+      "value": "Keluar ke bengkel"
+    },
+    {
+      "key": "room_5f83fb81bc0f",
+      "source": "离开并返回工坊",
+      "value": "Keluar ke bengkel"
+    },
+    {
+      "key": "room_cc453b0d5af6",
+      "source": "返回房间后，可以与当前成员再来一局",
+      "value": "Kembali ke ruang untuk bermain lagi bersama grup ini."
+    },
+    {
+      "key": "room_0f17acfdbd0f",
+      "source": "本局已经结束，请使用最新房间状态",
+      "value": "Pertandingan telah berakhir. Gunakan status ruang terbaru."
+    }
+  ]
+}

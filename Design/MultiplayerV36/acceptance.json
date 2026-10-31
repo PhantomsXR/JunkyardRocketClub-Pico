@@ -1,0 +1,171 @@
+{
+  "date": "2026-10-31",
+  "passed": true,
+  "checks": 102,
+  "reports": [
+    {
+      "path": "Parity/PC/physics-parity.json",
+      "passed": true,
+      "checks": 31
+    },
+    {
+      "path": "Parity/Phone/physics-parity.json",
+      "passed": true,
+      "checks": 31
+    },
+    {
+      "path": "four-peer-network.json",
+      "passed": true,
+      "checks": 23
+    },
+    {
+      "path": "Phone/flight-presentation.json",
+      "passed": true,
+      "checks": 17
+    }
+  ],
+  "physicsParityCases": [
+    {
+      "preview": "PC",
+      "name": "single",
+      "soloPeak": 28.922998428344727,
+      "matchPeak": 28.922985076904297,
+      "repeatPeak": 28.922985076904297,
+      "soloContactTime": 5.569427490234375,
+      "matchContactTime": 5.569427490234375,
+      "maxAirbornePositionError": 0.020826466381549835,
+      "maxAirborneRotationError": 1.0520076751708984,
+      "soloDrift": 4.940377712249756,
+      "matchDrift": 4.94043493270874,
+      "soloDescentTilt": 177.7818603515625,
+      "matchDescentTilt": 176.7133026123047,
+      "landingPositionError": 0.0013686994789168239
+    },
+    {
+      "preview": "PC",
+      "name": "angled",
+      "soloPeak": 28.44938850402832,
+      "matchPeak": 28.449201583862305,
+      "repeatPeak": 28.449201583862305,
+      "soloContactTime": 5.59720516204834,
+      "matchContactTime": 5.59720516204834,
+      "maxAirbornePositionError": 0.02280515432357788,
+      "maxAirborneRotationError": 0.7773241400718689,
+      "soloDrift": 11.284205436706543,
+      "matchDrift": 11.287888526916504,
+      "soloDescentTilt": 179.1491241455078,
+      "matchDescentTilt": 178.5576171875,
+      "landingPositionError": 0.0018722492968663573
+    },
+    {
+      "preview": "PC",
+      "name": "series",
+      "soloPeak": 28.166778564453125,
+      "matchPeak": 28.166784286499023,
+      "repeatPeak": 28.166784286499023,
+      "soloContactTime": 5.54164981842041,
+      "matchContactTime": 5.54164981842041,
+      "maxAirbornePositionError": 0.026185685768723488,
+      "maxAirborneRotationError": 1.7390633821487427,
+      "soloDrift": 3.726968765258789,
+      "matchDrift": 3.6550612449645996,
+      "soloDescentTilt": 178.76171875,
+      "matchDescentTilt": 174.53176879882812,
+      "landingPositionError": 0.028891343623399734
+    },
+    {
+      "preview": "Phone",
+      "name": "single",
+      "soloPeak": 28.922998428344727,
+      "matchPeak": 28.922985076904297,
+      "repeatPeak": 28.922985076904297,
+      "soloContactTime": 5.569427490234375,
+      "matchContactTime": 5.569427490234375,
+      "maxAirbornePositionError": 0.020826466381549835,
+      "maxAirborneRotationError": 1.0572028160095215,
+      "soloDrift": 4.940396785736084,
+      "matchDrift": 4.94043493270874,
+      "soloDescentTilt": 177.7818603515625,
+      "matchDescentTilt": 176.7133026123047,
+      "landingPositionError": 0.0013686990132555366
+    },
+    {
+      "preview": "Phone",
+      "name": "angled",
+      "soloPeak": 28.44938850402832,
+      "matchPeak": 28.449201583862305,
+      "repeatPeak": 28.449201583862305,
+      "soloContactTime": 5.59720516204834,
+      "matchContactTime": 5.59720516204834,
+      "maxAirbornePositionError": 0.022432507947087288,
+      "maxAirborneRotationError": 0.7773241400718689,
+      "soloDrift": 11.283819198608398,
+      "matchDrift": 11.287888526916504,
+      "soloDescentTilt": 179.05001831054688,
+      "matchDescentTilt": 178.5576171875,
+      "landingPositionError": 0.0018722492968663573
+    },
+    {
+      "preview": "Phone",
+      "name": "series",
+      "soloPeak": 28.166778564453125,
+      "matchPeak": 28.166784286499023,
+      "repeatPeak": 28.166784286499023,
+      "soloContactTime": 5.54164981842041,
+      "matchContactTime": 5.54164981842041,
+      "maxAirbornePositionError": 0.026185685768723488,
+      "maxAirborneRotationError": 1.7390633821487427,
+      "soloDrift": 3.726968765258789,
+      "matchDrift": 3.6550612449645996,
+      "soloDescentTilt": 178.76171875,
+      "matchDescentTilt": 174.53176879882812,
+      "landingPositionError": 0.028891343623399734
+    }
+  ],
+  "replayVersion": "friends-budget-v3",
+  "changes": [
+    "Remove multiplayer still-air override; use the existing solo outdoor force and wind calculation",
+    "Use the existing canonical terrain collision mesh for both PC and mobile, independently of rendering LOD"
+  ],
+  "comparisonMaxima": {
+    "peakDifferenceMetres": 0.000186920166015625,
+    "airbornePositionDifferenceMetresIncludingReplayInterpolation": 0.026185685768723488,
+    "airborneRotationDifferenceDegreesIncludingReplayInterpolation": 1.7390633821487427,
+    "contactTimeDifferenceSeconds": 0.0,
+    "settledPositionDifferenceMetres": 0.028891343623399734
+  },
+  "physicsRuleEqualityIsNotBitwiseCrossDeviceDeterminism": true,
+  "sameModeScope": "Actual normal solo launch workflow versus isolated authority simulation, same blueprints/settings/environment; single, 8-degree angled and series bottle cases. Four real TLS peers run within one Editor using programmatic room actions.",
+  "sameEditorNetworkOnly": true,
+  "physicalMobileTested": false,
+  "nativeClickRegressionPassed": false,
+  "nativeClickLimitation": "Mouse and touch injection reached the UI hit target but did not deliver a native click to friends-open. Three attempts are preserved; no UI automation pass is claimed.",
+  "applicationBuild": false,
+  "cloudChanged": false,
+  "frozenWorldAssetChanged": false,
+  "globalPhysicsVersionChanged": false,
+  "gitCommitted": false,
+  "unityFinalState": "EditMode",
+  "historicalAttempts": [
+    "Attempts/before-common-terrain",
+    "Attempts/mesh-readability-probe",
+    "Attempts/input-focus",
+    "Attempts/input-focus-retry",
+    "Attempts/touch-input"
+  ],
+  "sourceHashes": {
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/Assembly/RocketPhysics.cs": "151ad5af31cbe3335c7fceab731794526631ef6102dc12998a025761f17d842c",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/Multiplayer/WorkshopMatchSimulation.cs": "8b81a6395df7a2caec81b1ccf47dc20f0e0d8e275efea0072b75d01e1171244f",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/Multiplayer/HeightMatchRules.cs": "d69452432ac065992018c49c423255e193130eafdec7e9bddb4b9bb3bfbf616d",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/Presentation/WorkshopWorldEnvironment.cs": "bd5f68b9fbe3913e3f63d5084c731b9b282930469706737e8954a3e4501518b8",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/HeightPhysicsParityValidation.cs": "7494357c104be62e99cf1da25e6f466ac63fdf4279125f8bcec56ff439a8e474",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/HeightPhysicsNetworkValidation.cs": "cc21456bee90bf27bb920fadbca0005beb4e4a950303d08f4c5ec1431e471d06",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/HeightMatchFlightValidation.cs": "08c0c7a80aa885522ddce243ff3473bbedca7d7feca0db5aaf5e823a4ca6c453",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/HeightLanDevelopment.cs": "1967cfe76cc5d516ff88aee24e1432e26a87ba6145d4f693e0bfe19d9fa7faa0"
+  },
+  "mobilePerformanceScope": "Rendering LOD remains reduced; canonical static collision precision raises mobile collision triangle count. Native load-time/performance not measured.",
+  "pending": [
+    "Mobile hardware appearance, frame time and physics behavior to be checked by user",
+    "Native mouse/touch interaction regression remains unverified this turn"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+    "passed": false,
+    "host": true,
+    "phone": false,
+    "pid": 14883,
+    "frames": 0,
+    "scenario": "two-editor-manual",
+    "error": "System.TimeoutException: Both confirmed phase=Lobby failure=\n  at JunkyardRocketClub.Editor.HeightCrossEditorCheck.Until (System.Func`1[TResult] done, System.String name, System.Double seconds) [0x00034] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/HeightCrossEditorCheck.cs:39 \n  at JunkyardRocketClub.Editor.HeightCrossEditorCheck.Run () [0x00672] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/HeightCrossEditorCheck.cs:57 ",
+    "diagnostics": "0.43 Server welcome 704d Lobby\n0.45 Client welcomed",
+    "checks": [],
+    "rounds": [],
+    "errors": []
+}

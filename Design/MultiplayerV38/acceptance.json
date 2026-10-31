@@ -1,0 +1,49 @@
+{
+  "version": "V38",
+  "passed": true,
+  "latestUserDirection": "Reuse the actual single-player assembly UI, not only its installation logic.",
+  "implementation": "implementation.json",
+  "platforms": {
+    "PC": {
+      "passed": true,
+      "checks": 83,
+      "layouts": 26,
+      "runtimeErrors": [],
+      "stylesheetWarnings": [],
+      "proof": "PC/ui-validation.json",
+      "assemblyScreenshot": "PC/06-building.png",
+      "flightScreenshot": "PC/11-flight.png",
+      "resultScreenshot": "PC/15-final.png"
+    },
+    "Phone": {
+      "passed": true,
+      "checks": 82,
+      "layouts": 26,
+      "runtimeErrors": [],
+      "stylesheetWarnings": [],
+      "proof": "Phone/ui-validation.json",
+      "assemblyScreenshot": "Phone/06-building.png",
+      "flightScreenshot": "Phone/11-flight.png",
+      "resultScreenshot": "Phone/15-final.png"
+    }
+  },
+  "sharedAssemblyEvidence": [
+    "Same visual tree and controls",
+    "Same measured material tray bounds, category parent and scroll mode",
+    "Original primary button submits; original hint explains missing nozzle and budget overflow",
+    "Single-player UI, wallet tooltip, coins and progression restore after leaving"
+  ],
+  "physicsRulesUnchanged": true,
+  "testMethod": "Unity Editor Play Mode with real TLS authority and multiple clients, real simulations and replays. Bound UI commands drive the flow; this is not a native pointer or mobile hardware test. A PC run was observed in the main Editor; final shared-code checks used the separate virtual Editor.",
+  "localization": "localization.json",
+  "limitations": [
+    "Phone tests use Editor landscape viewports and simulated safe areas; hardware tests remain with the user",
+    "Unfinished new foreign-language explanations fall back to English",
+    "No new full inter-process match regression; each run uses multiple TLS clients in one Editor",
+    "Native mouse/touch hardware not validated this turn"
+  ],
+  "networkCompatibility": "ui-seats-v1; both peers must have the same version",
+  "playerBuild": false,
+  "cloudChanged": false,
+  "gitCommit": false
+}

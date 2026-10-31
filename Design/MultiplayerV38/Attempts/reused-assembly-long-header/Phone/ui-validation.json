@@ -1,0 +1,154 @@
+{
+    "passed": false,
+    "phone": true,
+    "build": false,
+    "failure": "System.InvalidOperationException: Safe area, target size and layout: 07b-building-German button-text-clipped:friends-build-info/203.2061/176.0153\n  at JunkyardRocketClub.Editor.HeightFriendUIValidation.Check (System.Boolean test, System.String name) [0x0001a] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/HeightFriendUIValidation.cs:37 \n  at JunkyardRocketClub.Editor.HeightFriendUIValidation.LayoutCheck (System.String view) [0x00699] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/HeightFriendUIValidation.cs:72 \n  at JunkyardRocketClub.Editor.HeightFriendUIValidation.Run () [0x01e11] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/HeightFriendUIValidation.cs:119 ",
+    "checks": [
+        "Operable UI action: friends-open",
+        "Safe area, target size and layout: 01-entry ",
+        "Operable UI action: friends-manual",
+        "Malformed invite cannot be joined",
+        "Operable UI action: friends-entry-back",
+        "Operable UI action: friends-host",
+        "Host needs a second player",
+        "Safe area, target size and layout: 02-lobby-two ",
+        "Two real network members",
+        "Safe area, target size and layout: 03-lobby-four ",
+        "Four visible lobby seats",
+        "Existing player numbers remain stable after another player leaves",
+        "Late joiner sees the same authority-assigned player numbers",
+        "Safe area, target size and layout: 03b-lobby-replacement ",
+        "Operable UI action: friends-rules",
+        "Safe area, target size and layout: 04-rules ",
+        "Operable UI action: modal-close",
+        "Safe area, target size and layout: 04b-lobby-English ",
+        "Safe area, target size and layout: 04c-lobby-German ",
+        "Safe area, target size and layout: 05-lobby-large ",
+        "Operable UI action: friends-primary",
+        "Safe area, target size and layout: 06-building ",
+        "Entire assembled rocket fits the unobstructed camera workspace",
+        "Multiplayer reuses single-player material scrolling mode",
+        "Multiplayer keeps the single-player material tray bounds and category parent",
+        "Operable UI action: friends-build-info",
+        "Operable UI action: friends-power",
+        "Shared preparation modal changes the real blueprint water level",
+        "Safe area, target size and layout: 07-power ",
+        "Operable UI action: modal-close",
+        "Restore missing-nozzle fixture",
+        "Cannot submit a rocket without a nozzle",
+        "Safe area, target size and layout: 07c-missing-nozzle ",
+        "Restore over-budget assembly fixture",
+        "Cannot submit a design over the 100-coin budget",
+        "Safe area, target size and layout: 07d-over-budget "
+    ],
+    "errors": [],
+    "warnings": [],
+    "layouts": [
+        {
+            "view": "01-entry",
+            "width": 821.7811889648438,
+            "height": 416.4885559082031,
+            "fixedHudFraction": 0.0,
+            "buttons": 4,
+            "issues": []
+        },
+        {
+            "view": "02-lobby-two",
+            "width": 821.7811889648438,
+            "height": 416.4885559082031,
+            "fixedHudFraction": 0.0,
+            "buttons": 4,
+            "issues": []
+        },
+        {
+            "view": "03-lobby-four",
+            "width": 821.7811889648438,
+            "height": 416.4885559082031,
+            "fixedHudFraction": 0.0,
+            "buttons": 4,
+            "issues": []
+        },
+        {
+            "view": "03b-lobby-replacement",
+            "width": 821.7811889648438,
+            "height": 416.4885559082031,
+            "fixedHudFraction": 0.0,
+            "buttons": 4,
+            "issues": []
+        },
+        {
+            "view": "04-rules",
+            "width": 821.7811889648438,
+            "height": 416.4885559082031,
+            "fixedHudFraction": 0.0,
+            "buttons": 1,
+            "issues": []
+        },
+        {
+            "view": "04b-lobby-English",
+            "width": 821.7811889648438,
+            "height": 416.4885559082031,
+            "fixedHudFraction": 0.0,
+            "buttons": 4,
+            "issues": []
+        },
+        {
+            "view": "04c-lobby-German",
+            "width": 821.7811889648438,
+            "height": 416.4885559082031,
+            "fixedHudFraction": 0.0,
+            "buttons": 4,
+            "issues": []
+        },
+        {
+            "view": "05-lobby-large",
+            "width": 821.7811889648438,
+            "height": 416.4885559082031,
+            "fixedHudFraction": 0.0,
+            "buttons": 4,
+            "issues": []
+        },
+        {
+            "view": "06-building",
+            "width": 821.7811889648438,
+            "height": 416.4885559082031,
+            "fixedHudFraction": 0.0,
+            "buttons": 2,
+            "issues": []
+        },
+        {
+            "view": "07-power",
+            "width": 821.7811889648438,
+            "height": 416.4885559082031,
+            "fixedHudFraction": 0.0,
+            "buttons": 1,
+            "issues": []
+        },
+        {
+            "view": "07c-missing-nozzle",
+            "width": 821.7811889648438,
+            "height": 416.4885559082031,
+            "fixedHudFraction": 0.0,
+            "buttons": 2,
+            "issues": []
+        },
+        {
+            "view": "07d-over-budget",
+            "width": 821.7811889648438,
+            "height": 416.4885559082031,
+            "fixedHudFraction": 0.0,
+            "buttons": 2,
+            "issues": []
+        },
+        {
+            "view": "07b-building-German",
+            "width": 821.7811889648438,
+            "height": 416.4885559082031,
+            "fixedHudFraction": 0.0,
+            "buttons": 2,
+            "issues": [
+                "button-text-clipped:friends-build-info/203.2061/176.0153"
+            ]
+        }
+    ]
+}

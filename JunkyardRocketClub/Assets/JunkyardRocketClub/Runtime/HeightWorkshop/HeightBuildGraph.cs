@@ -116,6 +116,7 @@ namespace JunkyardRocketClub
             if(d.kind==PartKind.Fin&&nodes.Any(n=>n.parentId==parent&&Definition(n).kind==PartKind.Fin)){S.Notify("该瓶已有尾翼组，请选中已装尾翼进行更换或拆卸");return false;}
             for(int i=0;i<number;i++)next.Add(new BuildNode{instanceId=Guid.NewGuid().ToString("N"),definitionId=d.id,parentId=parent,socket=socket,autoSeparate=d.ability!=ModuleAbility.DelayValve,radialAngle=i*360f/number});
             if(!Validate(next,S.bottle.definition,S.shop.catalog,out var error)){S.Notify(error);return false;}
+            if(owner.Friends&&!owner.Friends.CheckNodes(next))return false;
             S.BeginDesignEdit();Restore(next);S.feedback.AssemblyAudio(d,S.buildPosition);S.SaveBlueprint();S.Notify("已连接 "+d.title+" · 父子结构已更新");return true;
         }
         public bool ReplaceNode(string id,RocketPartDefinition definition)
@@ -125,6 +126,7 @@ namespace JunkyardRocketClub
             if(Definition(node).kind!=definition.kind)return false;
             foreach(var member in EditGroup(node))next.First(n=>n.instanceId==member.instanceId).definitionId=definition.id;
             if(!Validate(next,S.bottle.definition,S.shop.catalog,out var error)){S.Notify(error);return false;}
+            if(owner.Friends&&!owner.Friends.CheckNodes(next))return false;
             S.BeginDesignEdit();Restore(next);S.feedback.AssemblyAudio(definition,S.buildPosition);S.SaveBlueprint();return true;
         }
         public bool Remove(string id)

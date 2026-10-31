@@ -20,6 +20,7 @@ namespace JunkyardRocketClub
         public bool ChemicalMode=>false;
         public bool CanAssemble=>Step==HeightStep.Assembly&&session.CanEdit;
         public bool CanAddPower=>Step==HeightStep.Power&&session.CanEdit;
+        public JunkyardRocketClub.Multiplayer.HeightFriendMatch Friends {get;private set;}
         public HeightTutorial Tutorial {get;private set;}
         public HeightBlueprintLibrary Library {get;private set;}
         public HeightBuildGraph Build {get;private set;}
@@ -47,6 +48,8 @@ namespace JunkyardRocketClub
         public bool PrimaryAvailable=>(session.phase!=SessionPhase.Result||!FlightCamera||FlightCamera.ResultsReady)&&session.progress!=null&&!session.IsTransferring&&!session.parts.Any(p=>p.IsHeld)&&
             (session.phase==SessionPhase.Result||session.phase==SessionPhase.Countdown||Step==HeightStep.Assembly&&AssemblyReady||Step==HeightStep.Power&&CanMount||Step==HeightStep.Launch&&(session.phase==SessionPhase.Mounted||session.phase==SessionPhase.Pumping));
         public HeightFlightCamera FlightCamera {get;private set;}
+        internal void SetupIsolatedMatch(WorkshopSession owner)
+        {session=owner;enabled=false;Build=gameObject.AddComponent<HeightBuildGraph>();Build.Setup(this);}
 #if UNITY_EDITOR || UNITY_SERVER
         internal void SetupVerification(WorkshopSession owner)
         {session=owner;enabled=false;Build=gameObject.AddComponent<HeightBuildGraph>();Build.Setup(this);}
@@ -67,6 +70,7 @@ namespace JunkyardRocketClub
             Highlights=gameObject.AddComponent<HeightHighlightCapture>();Highlights.Setup(session);
             UI=gameObject.AddComponent<HeightWorkshopUI>();UI.Setup(this);
             Rankings=gameObject.AddComponent<HeightOnlineRankingSession>();Rankings.Setup(this);
+            Friends=gameObject.AddComponent<JunkyardRocketClub.Multiplayer.HeightFriendMatch>();Friends.Setup(this);
             Tutorial=gameObject.AddComponent<HeightTutorial>();Tutorial.Setup(this,UI.Document.rootVisualElement);
             gameObject.AddComponent<HeightWorkshopInput>().Setup(this);
 
@@ -81,6 +85,7 @@ namespace JunkyardRocketClub
         }
         public void Advance(XRNode? hand=null)
         {
+            if(Friends&&Friends.Active)return;
             if(!PrimaryAvailable)return;
             if(session.phase==SessionPhase.Result){session.Retry(hand);return;}
             if(session.phase==SessionPhase.Countdown){session.Vent(hand);return;}
@@ -210,8 +215,9 @@ namespace JunkyardRocketClub
         }
         public bool Install(RocketPartDefinition definition,int count)
         {
-            if(!CanAssemble||(Rankings&& !Rankings.Allows(definition)))return false;
+            if(!CanAssemble||(Rankings&& !Rankings.Allows(definition))||(Friends&&!Friends.Allows(definition)))return false;
             if(definition.kind==PartKind.Connector||definition.kind==PartKind.Utility)return Build.Add(definition,"root");
+            if(Friends&&!Friends.CanInstallCore(definition,count))return false;
             if(!session.progress.Owns(definition)){session.Notify("先达到高度目标，用金币永久解锁，再安装");return false;}
             if(definition.kind==PartKind.Nose&&Build.Nodes.Any(n=>n.parentId=="root"&&n.socket=="top")){session.Notify("顶部已有连接结构，请把头锥安装到上层瓶体");return false;}
             if(definition.kind!=PartKind.Bottle&&!session.bottle){session.Notify("先安装饮料瓶");return false;}

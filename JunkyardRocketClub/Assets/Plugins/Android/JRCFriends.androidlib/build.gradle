@@ -1,0 +1,22 @@
+apply plugin: 'com.android.library'
+def jrcTargetSdk = getProperty('unity.targetSdkVersion') as int
+android {
+    namespace 'com.jrc.friends'
+    compileSdk getProperty('unity.compileSdkVersion') as int
+    buildToolsVersion getProperty('unity.buildToolsVersion')
+    compileOptions {
+        sourceCompatibility JavaVersion.valueOf(getProperty('unity.javaCompatabilityVersion'))
+        targetCompatibility JavaVersion.valueOf(getProperty('unity.javaCompatabilityVersion'))
+    }
+    sourceSets {
+        main {
+            manifest.srcFile (jrcTargetSdk >= 37 ? 'AndroidManifest37.xml' : 'AndroidManifest.xml')
+            java.srcDirs = ['src']
+        }
+    }
+    defaultConfig {
+        minSdk getProperty('unity.minSdkVersion') as int
+        targetSdk getProperty('unity.targetSdkVersion') as int
+        consumerProguardFiles 'consumer-rules.pro'
+    }
+}

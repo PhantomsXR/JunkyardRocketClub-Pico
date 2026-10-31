@@ -83,6 +83,17 @@ namespace JunkyardRocketClub
             var mesh=new Mesh{name=name};mesh.vertices=vertices;mesh.normals=normals;mesh.colors=colors;mesh.triangles=triangles;mesh.RecalculateBounds();meshes.Add(mesh);TerrainTriangles+=triangles.Length/3;
             var go=new GameObject(name);go.transform.SetParent(transform,false);go.AddComponent<MeshFilter>().sharedMesh=mesh;
             var renderer=go.AddComponent<MeshRenderer>();renderer.sharedMaterial=ground;renderer.shadowCastingMode=ShadowCastingMode.Off;
+            // Visual LOD must never select a different ground for solo/touch/authority physics.
+            // Reuse the authored collision snapshot already consumed by match and ranked workers.
+            var world=WorkshopAssets.Active?WorkshopAssets.Active.matchWorld:null;
+            var shape=world?world.shapes.FirstOrDefault(s=>s.name==name&&s.kind==3):null;
+            if(shape!=null)
+            {
+                var sharedCollision=new Mesh{name=name+" · common gameplay collision"};
+                if(shape.vertices.Length>65535)sharedCollision.indexFormat=IndexFormat.UInt32;
+                sharedCollision.vertices=shape.vertices;sharedCollision.triangles=shape.triangles;sharedCollision.RecalculateBounds();meshes.Add(sharedCollision);
+                var collider=go.AddComponent<MeshCollider>();collider.sharedMesh=sharedCollision;collider.contactOffset=shape.contactOffset;return;
+            }
             // Remote visual rings have kilometre-sized faces. Keep physics on the playable valley.
             var collision=mesh;
             if(collisionIndexCount>=0)

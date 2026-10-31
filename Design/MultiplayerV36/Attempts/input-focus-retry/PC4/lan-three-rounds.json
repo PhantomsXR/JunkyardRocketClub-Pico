@@ -1,0 +1,17 @@
+{
+    "players": 4,
+    "discoveryOnly": false,
+    "passed": false,
+    "phone": false,
+    "playerBuild": false,
+    "cloudChanged": false,
+    "failure": "System.InvalidOperationException: Native click delivered friends-open\n  at JunkyardRocketClub.Editor.HeightLanDevelopment.Check (System.Boolean okay, System.String text) [0x0001a] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/HeightLanDevelopment.cs:35 \n  at JunkyardRocketClub.Editor.HeightLanDevelopment.Tap (System.String id) [0x00460] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/HeightLanDevelopment.cs:48 \n  at JunkyardRocketClub.Editor.HeightLanDevelopment.Run () [0x0066a] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/HeightLanDevelopment.cs:67 ",
+    "hostDiagnostics": "",
+    "guestDiagnostics": "",
+    "scope": "One Unity Editor, actual TLS loopback host and guest; native UI input",
+    "checks": [
+        "Available friends-open",
+        "Native pointer reaches friends-open"
+    ],
+    "errors": []
+}

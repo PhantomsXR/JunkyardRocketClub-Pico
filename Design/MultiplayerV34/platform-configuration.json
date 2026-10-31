@@ -1,0 +1,40 @@
+{
+  "checked": "2026-10-31",
+  "editorObserved": {
+    "iosUsage": "preserved",
+    "bonjourEntries": [
+      "_existing._tcp",
+      "_jrcparty._tcp"
+    ],
+    "windowsInstanceSize": 72,
+    "windowsKeysOffset": 48,
+    "windowsQuerySize": 32,
+    "windowsRegisterSize": 48,
+    "playing": false,
+    "applicationBuild": false
+  },
+  "ios": {
+    "postProcessInvokedDirectlyTwice": true,
+    "existingUsageAndServicesPreserved": true,
+    "duplicateServiceAdded": false,
+    "nativeDeviceTested": false
+  },
+  "android": {
+    "javaSyntaxCompile": {
+      "sdk": 37,
+      "exitCode": 0,
+      "output": "Legacy NSD API deprecation note only",
+      "applicationBuild": false
+    },
+    "manifestVariantsXmlValidated": true,
+    "permission37": "ACCESS_LOCAL_NETWORK",
+    "permissionDeclaredOnlyWhenTargetAtLeast37": true,
+    "gradleBuildExecuted": false,
+    "nativeDeviceTested": false
+  },
+  "windows": {
+    "layoutOnly": true,
+    "nativeApiExecuted": false
+  },
+  "applicationBuild": false
+}

@@ -1,0 +1,106 @@
+{
+    "passed": false,
+    "phone": false,
+    "build": false,
+    "failure": "System.InvalidOperationException: Entire assembled rocket fits the unobstructed camera workspace\n  at JunkyardRocketClub.Editor.HeightFriendUIValidation.Check (System.Boolean test, System.String name) [0x0001a] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/HeightFriendUIValidation.cs:37 \n  at JunkyardRocketClub.Editor.HeightFriendUIValidation.Run () [0x017db] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/HeightFriendUIValidation.cs:110 ",
+    "checks": [
+        "Operable UI action: friends-open",
+        "Safe area, target size and layout: 01-entry ",
+        "Operable UI action: friends-manual",
+        "Malformed invite cannot be joined",
+        "Operable UI action: friends-entry-back",
+        "Operable UI action: friends-host",
+        "Host needs a second player",
+        "Safe area, target size and layout: 02-lobby-two ",
+        "Two real network members",
+        "Safe area, target size and layout: 03-lobby-four ",
+        "Four visible lobby seats",
+        "Existing player numbers remain stable after another player leaves",
+        "Late joiner sees the same authority-assigned player numbers",
+        "Safe area, target size and layout: 03b-lobby-replacement ",
+        "Operable UI action: friends-rules",
+        "Safe area, target size and layout: 04-rules ",
+        "Operable UI action: modal-close",
+        "Safe area, target size and layout: 04b-lobby-English ",
+        "Safe area, target size and layout: 04c-lobby-German ",
+        "Safe area, target size and layout: 05-lobby-large ",
+        "Operable UI action: friends-primary",
+        "Safe area, target size and layout: 06-building "
+    ],
+    "errors": [],
+    "warnings": [],
+    "layouts": [
+        {
+            "view": "01-entry",
+            "width": 1600.0,
+            "height": 900.0,
+            "fixedHudFraction": 0.0,
+            "buttons": 4,
+            "issues": []
+        },
+        {
+            "view": "02-lobby-two",
+            "width": 1600.0,
+            "height": 900.0,
+            "fixedHudFraction": 0.0,
+            "buttons": 4,
+            "issues": []
+        },
+        {
+            "view": "03-lobby-four",
+            "width": 1600.0,
+            "height": 900.0,
+            "fixedHudFraction": 0.0,
+            "buttons": 4,
+            "issues": []
+        },
+        {
+            "view": "03b-lobby-replacement",
+            "width": 1600.0,
+            "height": 900.0,
+            "fixedHudFraction": 0.0,
+            "buttons": 4,
+            "issues": []
+        },
+        {
+            "view": "04-rules",
+            "width": 1600.0,
+            "height": 900.0,
+            "fixedHudFraction": 0.0,
+            "buttons": 1,
+            "issues": []
+        },
+        {
+            "view": "04b-lobby-English",
+            "width": 1600.0,
+            "height": 900.0,
+            "fixedHudFraction": 0.0,
+            "buttons": 4,
+            "issues": []
+        },
+        {
+            "view": "04c-lobby-German",
+            "width": 1600.0,
+            "height": 900.0,
+            "fixedHudFraction": 0.0,
+            "buttons": 4,
+            "issues": []
+        },
+        {
+            "view": "05-lobby-large",
+            "width": 1600.0,
+            "height": 900.0,
+            "fixedHudFraction": 0.0,
+            "buttons": 4,
+            "issues": []
+        },
+        {
+            "view": "06-building",
+            "width": 1600.0,
+            "height": 900.0,
+            "fixedHudFraction": 0.0,
+            "buttons": 2,
+            "issues": []
+        }
+    ]
+}

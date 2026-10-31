@@ -1,0 +1,83 @@
+{
+  "source": "JunkyardRocketClub/Assets/JunkyardRocketClub/Resources/HeightParts.json",
+  "sha256": "c718adacdda63c02fc7a598d33601db9d5ad3a9306b22aab3972249a7e81664b",
+  "basis": "Current buildCost per installed instance, displayed as match gold; not permanent unlock price",
+  "allowedPool": [
+    "B01",
+    "B02",
+    "B03",
+    "B07",
+    "N01",
+    "N02",
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "P01",
+    "P02",
+    "P03",
+    "R01",
+    "R02",
+    "J01",
+    "J02",
+    "J03",
+    "U03",
+    "U04"
+  ],
+  "examples": [
+    {
+      "name": "基准单瓶",
+      "billOfMaterials": {
+        "B02": 1,
+        "N01": 1,
+        "F01": 3,
+        "P02": 1,
+        "R01": 1
+      },
+      "cost": 39,
+      "budgetRemaining": 61,
+      "instances": 7,
+      "bottleCount": 1,
+      "arithmeticOnly": true,
+      "assemblyAndFlightValidated": false
+    },
+    {
+      "name": "双瓶储压候选",
+      "billOfMaterials": {
+        "B02": 2,
+        "J01": 1,
+        "N02": 1,
+        "F01": 3,
+        "P02": 1,
+        "R01": 2
+      },
+      "cost": 69,
+      "budgetRemaining": 31,
+      "instances": 10,
+      "bottleCount": 2,
+      "arithmeticOnly": true,
+      "assemblyAndFlightValidated": false
+    },
+    {
+      "name": "三瓶并联候选",
+      "billOfMaterials": {
+        "B01": 3,
+        "J03": 1,
+        "N01": 1,
+        "F01": 3,
+        "P01": 3,
+        "R01": 3
+      },
+      "cost": 93,
+      "budgetRemaining": 7,
+      "instances": 14,
+      "bottleCount": 3,
+      "arithmeticOnly": true,
+      "assemblyAndFlightValidated": false
+    }
+  ],
+  "passedArithmeticAndCandidateCaps": true,
+  "limitations": "No topology, flight, balance or network verification; examples are static candidate bills of materials.",
+  "displayCurrency": "金币",
+  "wallet": "per-round match budget; isolated from permanent solo Coins"
+}

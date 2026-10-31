@@ -1,0 +1,67 @@
+{
+  "date": "2026-10-31",
+  "unity": "6000.6.5f1",
+  "scope": "LAN vertical slice: host authority, 2–4 clients in one Unity Editor, actual TLS sockets, actual isolated PhysX, PC mouse and landscape phone touch preview",
+  "passed": true,
+  "checks": 282,
+  "reports": [
+    {
+      "name": "rules-physics-tls",
+      "path": "phase0.json",
+      "passed": true,
+      "checks": 120,
+      "errors": 0,
+      "completedLocal": "2026-10-31T14:45:23.918963"
+    },
+    {
+      "name": "two-player-pc",
+      "path": "PC/lan-three-rounds.json",
+      "passed": true,
+      "checks": 50,
+      "errors": 0,
+      "completedLocal": "2026-10-31T14:33:02.981463"
+    },
+    {
+      "name": "two-player-phone-preview",
+      "path": "Phone/lan-three-rounds.json",
+      "passed": true,
+      "checks": 59,
+      "errors": 0,
+      "completedLocal": "2026-10-31T14:48:24.619051"
+    },
+    {
+      "name": "four-player-pc",
+      "path": "PC4/lan-three-rounds.json",
+      "passed": true,
+      "checks": 53,
+      "errors": 0,
+      "completedLocal": "2026-10-31T14:46:32.311370"
+    }
+  ],
+  "playerBuild": false,
+  "serverBuild": false,
+  "cloudChanged": false,
+  "gitCommitted": false,
+  "crossProcessEditorsTested": false,
+  "physicalMobileTested": false,
+  "joinMethod": "Pinned full LAN invite URI (private IPv4); automatic discovery not implemented",
+  "knownRemaining": [
+    "Two independent Editor / cross-device interoperability",
+    "iPhone/Android local-network permissions, hosting TLS and background recovery on hardware",
+    "Bonjour / Android NSD discovery",
+    "Online friend rooms and independent authority deployment",
+    "Multiplayer effects/audio and complete twelve-language copy"
+  ],
+  "sourceHashesAtReview": {
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/HeightWorkshop/HeightWorkshopFriends.cs": "50a9ca0a0705b10213832d52e7e9b8ae08a87b27fcb9176f62b3a4b04395c9a3",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/Multiplayer/HeightFriendMatch.cs": "472c2a08b5ad4ebb340ce114fe6ca83613b49aa30462051a5027aaa4c45b926b",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/Multiplayer/HeightLanSession.cs": "4ab615de9a2cc334b89139483972f5486b9238ae53eb4d23f4381c1d6cbdc54f",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/Multiplayer/HeightLanTransport.cs": "70a82268d6c527442adfc943e52f9aa9447a0c5d94a5336fe4ad5d27e442496e",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/Multiplayer/HeightMatchPresentation.cs": "c5e1eb2357109836b5a08ac352a7a18351f08fd61a1ae9a6f2547cfd3c0f9c24",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/Multiplayer/HeightMatchReplay.cs": "af777d9e66a429af1c4dbc5477731c118121d39ed5813c93195b9f805e135f9c",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/Multiplayer/HeightMatchRoom.cs": "dc9637674ad90f7259d4353eeb772229d3ebd81b375d682e934dc395d1210131",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/Multiplayer/HeightMatchRules.cs": "f501e553c0b3a0beaaf133ff9a7b1aaae423cac6c4f6350511549dcac3faa9d4",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/Multiplayer/HeightRoomCertificate.cs": "b2aabac326b155cbe964e263684b339f984730420fdb279b9196fe30ea80b650",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/Multiplayer/WorkshopMatchSimulation.cs": "8c47f11439b3f3b673a321491653b157edbe5f3b45e2814c5bd5414bfbcf1fa5"
+  }
+}

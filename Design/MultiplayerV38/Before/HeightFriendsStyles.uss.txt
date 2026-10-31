@@ -1,0 +1,85 @@
+.friends-layer { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+.friends-panel { position: absolute; left: 18%; right: 18%; top: 12%; bottom: 12%; padding: 26px; background-color: rgb(244,236,213); border-radius: 20px; border-width: 1px; border-color: rgb(222,224,197); }
+.friends-head { flex-direction: row; align-items: center; margin-bottom: 14px; flex-shrink: 0; }
+.friends-title { font-size: 28px; -unity-font-style: bold; flex-grow: 1; color: rgb(33,60,66); }
+.friends-status { font-size: 16px; color: rgb(78,109,94); white-space: normal; margin-bottom: 10px; }
+.friends-gold { color: rgb(33,60,66); font-size: 20px; -unity-font-style: bold; margin-bottom: 5px; }
+.friends-timer { font-size: 16px; color: rgb(78,109,94); margin-bottom: 12px; }
+.friends-players { flex-grow: 1; flex-shrink: 1; min-height: 45px; margin-bottom: 12px; }
+.friend-player { flex-direction: row; align-items: center; min-height: 56px; margin-bottom: 7px; border-width: 1px; border-color: rgb(200,211,185); border-radius: 12px; background-color: rgb(250,245,228); padding: 8px 14px; }
+.friend-number { width: 30px; -unity-font-style: bold; color: rgb(47,106,99); }
+.friend-name { flex-grow: 1; color: rgb(33,60,66); text-overflow: ellipsis; overflow: hidden; }
+.friend-score { color: rgb(47,106,99); -unity-font-style: bold; margin-left: 12px; }
+.friends-actions { flex-direction: row; justify-content: flex-end; flex-shrink: 0; margin-top: 10px; }
+.friends-actions Button { margin-left: 10px; min-height: 44px; padding-left: 20px; padding-right: 20px; }
+.friends-water { color: rgb(33,60,66); margin-bottom: 12px; min-height: 44px; }
+.friends-building .friends-panel { left: auto; right: 0; top: auto; bottom: 0; width: 340px; padding: 16px; }
+.friends-building .friends-title { font-size: 17px; }
+.friends-building .friends-status { font-size: 13px; }
+.friends-building .friends-gold { color: rgb(33,60,66); font-size: 18px; }
+.friends-building .friends-timer { font-size: 15px; }
+.friends-watching .friends-panel { left: 0; right: auto; top: 0; bottom: auto; width: 250px; padding: 14px; background-color: rgba(244,236,213,0.94); }
+.friends-watching .friends-title { font-size: 17px; }
+.friends-watching .friends-status { font-size: 12px; }
+.friends-watching .friend-player { min-height: 42px; padding: 5px; margin-bottom: 4px; }
+.friends-watching .friend-name { font-size: 13px; }
+.friends-watching .friend-score { font-size: 13px; }
+.friends-touch .friends-panel { left: 4%; right: 4%; top: 2%; bottom: 2%; padding: 14px 20px; }
+.friends-touch .friends-title { font-size: 21px; }
+.friends-touch .friends-head { margin-bottom: 6px; }
+.friends-touch .friends-status { font-size: 13px; margin-bottom: 4px; }
+.friends-touch .friends-gold { color: rgb(33,60,66); font-size: 15px; margin-bottom: 3px; }
+.friends-touch .friends-timer { font-size: 13px; margin-bottom: 5px; }
+.friends-touch .friend-player { min-height: 42px; padding: 6px 10px; margin-bottom: 4px; }
+.friends-touch .friends-actions { margin-top: 5px; }
+.friends-touch.friends-building .friends-panel { left: auto; right: 0; top: 0; bottom: auto; width: 240px; padding: 10px; }
+.friends-touch.friends-building .friends-water { color: rgb(33,60,66); margin-bottom: 5px; }
+.friends-touch.friends-watching .friends-panel { left: 0; right: auto; top: 0; bottom: auto; width: 220px; padding: 10px; }
+.friends-dialog TextField { margin-top: 12px; margin-bottom: 6px; min-height: 44px; }
+
+.friends-water Label { color: rgb(33,60,66); }
+.friends-watching .friends-head { flex-wrap: wrap; }
+.friends-watching .friends-title { min-width: 150px; }
+
+.friends-touch.friends-building .friends-title { font-size: 14px; flex-shrink: 1; white-space: normal; }
+.friends-touch.friends-building .friends-head { margin-bottom: 4px; }
+.friends-touch.friends-building .friends-status { display: none; }
+.friends-touch.friends-building.friends-error .friends-status { display: flex; }
+.friends-touch.friends-building .friends-gold { font-size: 14px; }
+.friends-touch.friends-building .friends-water { flex-direction: column; margin-top: 3px; }
+.friends-touch.friends-building .friends-water > Label { min-width: 0; font-size: 13px; }
+.friends-touch.friends-building .friends-actions Button { padding-left: 12px; padding-right: 12px; font-size: 14px; flex-shrink: 1; }
+.friends-touch.friends-building .friends-head Button { min-width: 40px; padding-left: 8px; padding-right: 8px; font-size: 12px; }
+
+.friends-watching .friends-title { font-size: 13px; min-width: 0; white-space: normal; }
+.friends-watching .friends-head { flex-wrap: nowrap; margin-bottom: 4px; }
+.friends-watching .friends-head Button { min-height: 36px; min-width: 44px; padding-left: 8px; padding-right: 8px; font-size: 12px; }
+.friends-watching .friends-gold { display: none; }
+.friends-watching .friends-status { display: none; }
+.friends-watching.friends-error .friends-status { display: flex; }
+.friends-watching .friends-timer { font-size: 12px; margin-bottom: 5px; }
+.friends-watching .friend-player { min-height: 30px; padding: 4px; margin-bottom: 3px; }
+.friends-watching .friend-name { font-size: 12px; }
+.friends-watching .friend-score { font-size: 12px; }
+.friends-watching .friends-players { margin-bottom: 3px; }
+.friends-watching .friends-actions { margin-top: 3px; }
+.friends-watching .friends-actions Button { min-height: 40px; font-size: 13px; }
+
+.friends-overbudget .friends-gold { color: rgb(169,64,37); }
+
+.friends-search-head { flex-direction: row; justify-content: space-between; align-items: center; margin-top: 12px; }
+.friends-room { margin-top: 8px; padding: 12px 16px; min-height: 64px; align-items: flex-start; background-color: rgb(234,237,218); border-color: rgb(159,183,159); border-radius: 12px; border-width: 1px; }
+.friends-room-name { color: rgb(33,60,66); -unity-font-style: bold; font-size: 18px; }
+.friends-room-caption { color: rgb(65,103,89); font-size: 13px; margin-top: 3px; }
+.friends-room:hover { background-color: rgb(222,232,211); }
+.friends-dialog #friends-manual { margin-top: 14px; }
+
+.friends-dialog Button.friends-room { height: auto; min-height: 70px; flex-shrink: 0; }
+.touch .modal-dialog.friends-dialog { width: 650px; max-width: 94%; padding: 14px 18px; max-height: 94%; }
+.touch .friends-dialog .modal-copy { font-size: 14px; margin-bottom: 6px; }
+.touch .friends-dialog .context-copy { font-size: 13px; margin-bottom: 5px; }
+.touch .friends-dialog TextField { margin-top: 6px; margin-bottom: 4px; }
+.touch .friends-dialog .friends-search-head { margin-top: 6px; }
+.friends-head #friends-rules { margin-right: 6px; }
+
+.friends-dialog .modal-actions Button.primary { background-color: rgb(43,92,81); color: rgb(249,241,218); border-color: rgb(43,92,81); }

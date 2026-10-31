@@ -1,0 +1,57 @@
+{
+    "passed": true,
+    "host": false,
+    "phone": false,
+    "pid": 20703,
+    "frames": 2126,
+    "scenario": "two-editor-discovery",
+    "error": "",
+    "diagnostics": "0.16 Client welcomed\n11.08 Client connection closed: \n11.22 Client welcomed",
+    "checks": [
+        "Room discovered through system DNS-SD without bootstrap invite file",
+        "UI control available friends-open",
+        "Native hit reaches friends-open",
+        "Native click delivered friends-open",
+        "UI control available friends-room-4ea05c3c364d478e9ee08be1e8f88493",
+        "Native hit reaches friends-room-4ea05c3c364d478e9ee08be1e8f88493",
+        "Native click delivered friends-room-4ea05c3c364d478e9ee08be1e8f88493",
+        "Distinct authenticated identities over LAN address",
+        "Authority opens editor round 1",
+        "Non-joinable room withdrawn from DNS-SD listing",
+        "Both pure trajectories received 1",
+        "Exactly-once confirmed points 1",
+        "Reconnection keeps original identity",
+        "Authority opens editor round 2",
+        "Both pure trajectories received 2",
+        "Exactly-once confirmed points 2",
+        "Authority opens editor round 3",
+        "Both pure trajectories received 3",
+        "Exactly-once confirmed points 3",
+        "Solo gold/progression/blueprint restored exactly",
+        "Independent Editor actually advanced frames"
+    ],
+    "rounds": [
+        {
+            "round": 1,
+            "run": "189ab53dfa3a426f8935da709f977889",
+            "scoreHash": "70dc8e92ea8c46d71080028588b4649de1c38991507451110c216f7cc169148c",
+            "replayHash": "20c1d1b7cb1a3bf19f273780b98c35a4c01e88a10e2365357fdbd357c20fb869",
+            "observedStartUtc": 1793431655.396
+        },
+        {
+            "round": 2,
+            "run": "e698f71dcdae4b03b46a8311ffe8faa0",
+            "scoreHash": "a45258aaaea7bb2113ca1386e93a04cc6f7e8883bd855397f6deaba413b743a6",
+            "replayHash": "8917fd7e7bb410708cca50b3fb994fbc604232715a4296ac55a16634abdea297",
+            "observedStartUtc": 1793431666.277
+        },
+        {
+            "round": 3,
+            "run": "2b3fcadb0bad4a93a5f8b43c25b23087",
+            "scoreHash": "d4cbd63ec31be7e5f2b53b84dfe982c0b5825993c2e2d2b9912313377a9492ba",
+            "replayHash": "06d5df02d46294be3b16972aa7fab1d512819995b55ae1c287710624540694ad",
+            "observedStartUtc": 1793431676.992
+        }
+    ],
+    "errors": []
+}

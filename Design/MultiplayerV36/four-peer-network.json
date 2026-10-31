@@ -1,0 +1,33 @@
+{
+    "passed": true,
+    "playerBuild": false,
+    "nativeClicksTested": false,
+    "scope": "One Editor, four actual TLS peers, programmatic room actions and live workshop presentation",
+    "failure": "",
+    "checks": [
+        "Four authenticated peers accept the common physics/rules signature",
+        "Round 1 transfers four full authority trajectories",
+        "Round 1 all peers agree on poses, wind response, liquid and score for 911460eeab5c458f9d02f19dfa24844e",
+        "Round 1 all peers agree on poses, wind response, liquid and score for ef9e9767e8a1424f8e169999d42b4160",
+        "Round 1 all peers agree on poses, wind response, liquid and score for 57dba2b7a6f24f4bb86c065953f33b54",
+        "Round 1 all peers agree on poses, wind response, liquid and score for a03a23e63ddd4f8797a98e8faeb1eaad",
+        "Round 1 uses the actual workshop replay presentation",
+        "Round 1 all confirmed totals agree",
+        "Round 2 transfers four full authority trajectories",
+        "Round 2 all peers agree on poses, wind response, liquid and score for 911460eeab5c458f9d02f19dfa24844e",
+        "Round 2 all peers agree on poses, wind response, liquid and score for ef9e9767e8a1424f8e169999d42b4160",
+        "Round 2 all peers agree on poses, wind response, liquid and score for 57dba2b7a6f24f4bb86c065953f33b54",
+        "Round 2 all peers agree on poses, wind response, liquid and score for a03a23e63ddd4f8797a98e8faeb1eaad",
+        "Round 2 uses the actual workshop replay presentation",
+        "Round 2 all confirmed totals agree",
+        "Round 3 transfers four full authority trajectories",
+        "Round 3 all peers agree on poses, wind response, liquid and score for 911460eeab5c458f9d02f19dfa24844e",
+        "Round 3 all peers agree on poses, wind response, liquid and score for ef9e9767e8a1424f8e169999d42b4160",
+        "Round 3 all peers agree on poses, wind response, liquid and score for 57dba2b7a6f24f4bb86c065953f33b54",
+        "Round 3 all peers agree on poses, wind response, liquid and score for a03a23e63ddd4f8797a98e8faeb1eaad",
+        "Round 3 uses the actual workshop replay presentation",
+        "Round 3 all confirmed totals agree",
+        "Leave restores solo editing and its untouched progress"
+    ],
+    "errors": []
+}

@@ -1,0 +1,895 @@
+{
+  "code": "ru",
+  "entries": [
+    {
+      "key": "friends_ff88444b66e0",
+      "source": "+{0} 积分",
+      "value": "+{0} очков"
+    },
+    {
+      "key": "friends_cb0ccc1cc409",
+      "source": "100 比赛金币 / 轮",
+      "value": "100 coins / round"
+    },
+    {
+      "key": "friends_23be3dd3beb7",
+      "source": "2–4 人 · PC × 手机 · 3 轮",
+      "value": "2–4 players · PC × phone · 3 rounds"
+    },
+    {
+      "key": "friends_1e8265603915",
+      "source": "3 / 2 / 2 分钟",
+      "value": "3 / 2 / 2 minutes"
+    },
+    {
+      "key": "friends_a4a0f1b1595c",
+      "source": "3 轮",
+      "value": "3 rounds"
+    },
+    {
+      "key": "friends_1d39a7b8f8f6",
+      "source": "{0} / {1} 已提交",
+      "value": "{0} / {1} отправлено"
+    },
+    {
+      "key": "friends_ec50596895e5",
+      "source": "{0} / {1} 已提交 · 冻结前仍可修改",
+      "value": "{0} / {1} submitted · Editing stays open until lock"
+    },
+    {
+      "key": "friends_1170bfe4b152",
+      "source": "{0} 积分",
+      "value": "{0} очков"
+    },
+    {
+      "key": "friends_29ccd1e1e64d",
+      "source": "一起上天",
+      "value": "Взлетаем вместе"
+    },
+    {
+      "key": "friends_9c7bd0a9f520",
+      "source": "三轮总高度 · {0} m",
+      "value": "Total height · {0} m"
+    },
+    {
+      "key": "friends_90ba7bb1c512",
+      "source": "三轮预算大师 · 已确认完成",
+      "value": "Budget Masters · Match complete"
+    },
+    {
+      "key": "friends_6f40615434db",
+      "source": "三轮，大家一起开始",
+      "value": "Three rounds, one shared start"
+    },
+    {
+      "key": "friends_476a33b60759",
+      "source": "下一轮准备",
+      "value": "Готов к раунду"
+    },
+    {
+      "key": "friends_ac766069e39a",
+      "source": "下一轮沿用设计 · {0} 秒后共同开始",
+      "value": "Проект сохранён · Старт через {0} с"
+    },
+    {
+      "key": "friends_f44f1c789cec",
+      "source": "两台设备连接同一 Wi-Fi 或可互通的局域网。手机需在系统设置中允许本游戏访问“本地网络”。电脑防火墙需允许本游戏的局域网连接。",
+      "value": "Connect both devices to the same Wi-Fi or local network. Allow Local Network access in the phone’s system settings. The computer’s firewall must also allow local connections for this game."
+    },
+    {
+      "key": "friends_243479f44bf2",
+      "source": "两台设备需要连接同一网络，并允许本地网络访问。",
+      "value": "Both devices need to be on the same network with local network access enabled."
+    },
+    {
+      "key": "friends_45d666ecb1d6",
+      "source": "仅好友赛，不影响正式排行榜。",
+      "value": "Friend matches do not affect official leaderboards."
+    },
+    {
+      "key": "friends_a0c7716669b5",
+      "source": "你",
+      "value": "You"
+    },
+    {
+      "key": "friends_c55512393daa",
+      "source": "你已准备 · 等待其他玩家",
+      "value": "You are ready · Waiting for others"
+    },
+    {
+      "key": "friends_ed98ee815ca9",
+      "source": "你已准备，等待房主开始",
+      "value": "You are ready · Waiting for the host"
+    },
+    {
+      "key": "friends_92895513cb36",
+      "source": "你是房主，离开会结束房间。已确认轮次保留，未完成轮次不授予冠军。",
+      "value": "You are the host. Leaving ends this room. Confirmed rounds remain; an unfinished match has no winner."
+    },
+    {
+      "key": "friends_bf144f7d9f12",
+      "source": "你的名字",
+      "value": "Your name"
+    },
+    {
+      "key": "friends_a193af3e6999",
+      "source": "你的总积分",
+      "value": "Ваши очки"
+    },
+    {
+      "key": "friends_e0063c139651",
+      "source": "你的本局数据",
+      "value": "Ваши данные матча"
+    },
+    {
+      "key": "friends_2dc23dee66a4",
+      "source": "你的本轮最高",
+      "value": "Ваша лучшая высота"
+    },
+    {
+      "key": "friends_0b2354e2adca",
+      "source": "你的火箭局",
+      "value": "Ваша комната"
+    },
+    {
+      "key": "friends_c3b7c84e949e",
+      "source": "你的设计已提交",
+      "value": "Ваш проект отправлен"
+    },
+    {
+      "key": "friends_565885b90d8b",
+      "source": "先填写一个有效的玩家名字",
+      "value": "Enter a valid player name first"
+    },
+    {
+      "key": "friends_58eab3c97b02",
+      "source": "先返回自由工坊",
+      "value": "Return to the free workshop first"
+    },
+    {
+      "key": "friends_757e3263ef19",
+      "source": "全员就绪 · 设计已锁定",
+      "value": "Everyone ready · Designs locked"
+    },
+    {
+      "key": "friends_946a53be4265",
+      "source": "冻结前仍可修改",
+      "value": "You can edit until designs lock"
+    },
+    {
+      "key": "friends_abe694e5fdab",
+      "source": "准备发射",
+      "value": "Готов к запуску"
+    },
+    {
+      "key": "friends_294e868dd0d7",
+      "source": "创建房间",
+      "value": "Создать комнату"
+    },
+    {
+      "key": "friends_aee887434131",
+      "source": "刷新",
+      "value": "Refresh"
+    },
+    {
+      "key": "friends_451755e3831f",
+      "source": "加入",
+      "value": "Join"
+    },
+    {
+      "key": "friends_9b8b1168fb32",
+      "source": "加入房间",
+      "value": "Join room"
+    },
+    {
+      "key": "friends_66fe5175e948",
+      "source": "动力设置",
+      "value": "Количество воды"
+    },
+    {
+      "key": "friends_fa71ba12a315",
+      "source": "单人工坊进度已保留",
+      "value": "Workshop progress preserved"
+    },
+    {
+      "key": "friends_c82ddaf9934a",
+      "source": "单人金币和蓝图已保留",
+      "value": "Single-player coins and blueprints preserved"
+    },
+    {
+      "key": "friends_2ec7634f2862",
+      "source": "单轮最高 · {0} m",
+      "value": "Best height · {0} m"
+    },
+    {
+      "key": "friends_cf98b1208cf1",
+      "source": "取消准备",
+      "value": "Не готов"
+    },
+    {
+      "key": "friends_c45b329a1e08",
+      "source": "同一局域网 · 2–4 人",
+      "value": "Same local network · 2–4 players"
+    },
+    {
+      "key": "friends_f131d556fb08",
+      "source": "同一网络，一起开工。",
+      "value": "Same network. Let’s build together."
+    },
+    {
+      "key": "friends_bb429d0227b7",
+      "source": "同步中",
+      "value": "Синхронизация"
+    },
+    {
+      "key": "friends_025395e63633",
+      "source": "增加水量也会增加重量，留出空气空间。",
+      "value": "More water also adds weight. Leave space for compressed air."
+    },
+    {
+      "key": "friends_93755123ebd4",
+      "source": "大家都准备好了",
+      "value": "Everyone is ready"
+    },
+    {
+      "key": "friends_b9b1480dd6ec",
+      "source": "好友",
+      "value": "Friend"
+    },
+    {
+      "key": "friends_b36ebfbadbf6",
+      "source": "好友房已关闭。",
+      "value": "The room is closed."
+    },
+    {
+      "key": "friends_7797b13a0ea3",
+      "source": "好友的火箭局",
+      "value": "Friend’s rocket room"
+    },
+    {
+      "key": "friends_10c66e50685a",
+      "source": "好友赛已结束",
+      "value": "Friend match ended"
+    },
+    {
+      "key": "friends_ccdb02366bee",
+      "source": "好友赛独立结算",
+      "value": "Friend matches have separate results"
+    },
+    {
+      "key": "friends_e1a283f6a054",
+      "source": "好点子，\n一起飞。",
+      "value": "Good ideas.\nFly together."
+    },
+    {
+      "key": "friends_c0b3fbff51cc",
+      "source": "完成",
+      "value": "Done"
+    },
+    {
+      "key": "friends_3830ce464cac",
+      "source": "局域网 · 三轮预算大师",
+      "value": "LAN · Three-round Budget Masters"
+    },
+    {
+      "key": "friends_64b8b9620048",
+      "source": "已冻结的设计继续按本轮规则结算；单人工坊蓝图和金币会恢复。",
+      "value": "Locked designs still count for this round. Your single-player blueprints and coins will be restored."
+    },
+    {
+      "key": "friends_8bef70b00989",
+      "source": "已准备",
+      "value": "Готов"
+    },
+    {
+      "key": "friends_6f73273ec54b",
+      "source": "已准备下一轮",
+      "value": "Ready for next round"
+    },
+    {
+      "key": "friends_c1a066956eef",
+      "source": "已复制邀请地址",
+      "value": "Invite address copied"
+    },
+    {
+      "key": "friends_bc37a6110a07",
+      "source": "已提交",
+      "value": "Отправлено"
+    },
+    {
+      "key": "friends_5ace036ab3ce",
+      "source": "已提交设计",
+      "value": "Design submitted"
+    },
+    {
+      "key": "friends_197260b11c9a",
+      "source": "已提交设计与已确认积分保留。",
+      "value": "Submitted designs and confirmed points are preserved."
+    },
+    {
+      "key": "friends_1d8008d2d112",
+      "source": "已用金币",
+      "value": "Потрачено монет"
+    },
+    {
+      "key": "friends_a28e54c01deb",
+      "source": "已确认轮次保留，未完成轮次不授予冠军。",
+      "value": "Confirmed rounds remain. An unfinished match has no winner."
+    },
+    {
+      "key": "friends_8c2bebcf017b",
+      "source": "开始搭建",
+      "value": "Начать сборку"
+    },
+    {
+      "key": "friends_e9a7c0d3b439",
+      "source": "当前高度 · 非名次",
+      "value": "Текущая высота"
+    },
+    {
+      "key": "friends_02199b336c4c",
+      "source": "快拆",
+      "value": "Снять"
+    },
+    {
+      "key": "friends_c0f8837378a1",
+      "source": "总分相同时比较总高度、单次最高；仍相同则并列。结果不进入正式排行榜，不发放单人生涯奖励。",
+      "value": "Ties are broken by total height, then best height. If still equal, players share the rank. Friend matches do not affect official leaderboards or single-player career rewards."
+    },
+    {
+      "key": "friends_26849e6fee0c",
+      "source": "总积分",
+      "value": "Всего очков"
+    },
+    {
+      "key": "friends_964138d08497",
+      "source": "总积分 · {0}",
+      "value": "Total points · {0}"
+    },
+    {
+      "key": "friends_46c354cffc81",
+      "source": "房主 · 已准备",
+      "value": "Host · Ready"
+    },
+    {
+      "key": "friends_8011443a8fe2",
+      "source": "找不到时，可以使用房主复制的完整邀请地址。",
+      "value": "Can’t find the room? Use the full invite address copied by the host."
+    },
+    {
+      "key": "friends_8559d5d4eea3",
+      "source": "找到 {0} 个好友房",
+      "value": "Found {0} rooms"
+    },
+    {
+      "key": "friends_04e770a8faaa",
+      "source": "按本轮最高高度计分",
+      "value": "Round points use peak height"
+    },
+    {
+      "key": "friends_06716814b789",
+      "source": "提交设计",
+      "value": "Отправить проект"
+    },
+    {
+      "key": "friends_069d2e27b35c",
+      "source": "搭建中",
+      "value": "Сборка"
+    },
+    {
+      "key": "friends_869d3082a3e8",
+      "source": "搭建时间依次为 3 / 2 / 2 分钟。全员提交或倒计时结束后冻结设计。",
+      "value": "Build for 3 / 2 / 2 minutes. Designs lock when everyone submits or time runs out."
+    },
+    {
+      "key": "friends_926a50b98ece",
+      "source": "撤销",
+      "value": "Отменить"
+    },
+    {
+      "key": "friends_38844b135cf7",
+      "source": "更多",
+      "value": "More"
+    },
+    {
+      "key": "friends_0d3aa21bda2e",
+      "source": "最终成绩",
+      "value": "Итоговые результаты"
+    },
+    {
+      "key": "friends_6b29d71a86c7",
+      "source": "最高高度",
+      "value": "Лучшая высота"
+    },
+    {
+      "key": "friends_8032af4a590f",
+      "source": "未提交",
+      "value": "Not submitted"
+    },
+    {
+      "key": "friends_d068301d0fd7",
+      "source": "未提交 · 不计分",
+      "value": "Not submitted · No points"
+    },
+    {
+      "key": "friends_dcff45008d9a",
+      "source": "未提交设计",
+      "value": "No design submitted"
+    },
+    {
+      "key": "friends_6054faebe12b",
+      "source": "本局数据",
+      "value": "Данные матча"
+    },
+    {
+      "key": "friends_1272b32b4675",
+      "source": "本局第 {0} 名",
+      "value": "Итоговое место {0}"
+    },
+    {
+      "key": "friends_924d2141762e",
+      "source": "本轮不计分",
+      "value": "No points this round"
+    },
+    {
+      "key": "friends_2bc8aaac1509",
+      "source": "本轮成绩",
+      "value": "Результаты раунда"
+    },
+    {
+      "key": "friends_b7f35c94e2ba",
+      "source": "本轮积分",
+      "value": "Очки раунда"
+    },
+    {
+      "key": "friends_2f2d65a62786",
+      "source": "本轮第 {0} 名",
+      "value": "Место в раунде {0}"
+    },
+    {
+      "key": "friends_a76d837c8aa5",
+      "source": "本轮高度",
+      "value": "Высота раунда"
+    },
+    {
+      "key": "friends_cb3207aee462",
+      "source": "查看全员",
+      "value": "Показать всех"
+    },
+    {
+      "key": "friends_5ddcb16ab6fc",
+      "source": "查看成员",
+      "value": "Players"
+    },
+    {
+      "key": "friends_db55e4afd695",
+      "source": "查看本轮成绩",
+      "value": "Viewing round results"
+    },
+    {
+      "key": "friends_4d9bb414b330",
+      "source": "查看连接方法",
+      "value": "Connection help"
+    },
+    {
+      "key": "friends_5e9705adddb5",
+      "source": "正在准备共同发射…",
+      "value": "Preparing a shared launch…"
+    },
+    {
+      "key": "friends_ad4243a575cf",
+      "source": "正在发现附近房间",
+      "value": "Discovering nearby rooms"
+    },
+    {
+      "key": "friends_954ec984cd4f",
+      "source": "正在同步…",
+      "value": "Синхронизация…"
+    },
+    {
+      "key": "friends_c37059a3d9df",
+      "source": "正在搜索…",
+      "value": "Searching…"
+    },
+    {
+      "key": "friends_a1b72d054482",
+      "source": "正在查找同一网络的好友房…",
+      "value": "Searching this network for friend rooms…"
+    },
+    {
+      "key": "friends_31754e313f6f",
+      "source": "正在连接房间…",
+      "value": "Connecting to room…"
+    },
+    {
+      "key": "friends_7a58d3d9d3e3",
+      "source": "正在重连",
+      "value": "Reconnecting"
+    },
+    {
+      "key": "friends_31b882790c08",
+      "source": "正在重连 · 还剩 {0} 秒",
+      "value": "Подключение · {0} с"
+    },
+    {
+      "key": "friends_1252ed1e1fac",
+      "source": "每轮 100 比赛金币",
+      "value": "100 match coins per round"
+    },
+    {
+      "key": "friends_e7388a6edbec",
+      "source": "每轮 100 比赛金币。\n材料相同，造法由你。",
+      "value": "100 match coins per round.\nSame parts. Your own ideas."
+    },
+    {
+      "key": "friends_bec03d40f093",
+      "source": "水量 10%–70%。飞行、风和碰撞规则与单人工坊相同。",
+      "value": "Water fill: 10%–70%. Flight, wind and collision rules match the single-player workshop."
+    },
+    {
+      "key": "friends_5d1bdd18557b",
+      "source": "水量 {0}%",
+      "value": "Вода {0}%"
+    },
+    {
+      "key": "friends_3f334ed3a6db",
+      "source": "水量 · {0}%",
+      "value": "Water · {0}%"
+    },
+    {
+      "key": "friends_1fe7062ef57a",
+      "source": "水＋空气 · 自动充气至 48 格",
+      "value": "Water + air · Auto pressure 48"
+    },
+    {
+      "key": "friends_6525f193073f",
+      "source": "水＋空气 · 自动充至 48 格",
+      "value": "Water + air · Auto pressure 48"
+    },
+    {
+      "key": "friends_c18ed246d1c0",
+      "source": "水＋空气，自动安全充气",
+      "value": "Water + air, automatic safe pressurization"
+    },
+    {
+      "key": "friends_e18cfdf94388",
+      "source": "游戏或材料版本不同",
+      "value": "Game or material version mismatch"
+    },
+    {
+      "key": "friends_da06ea418cf9",
+      "source": "火箭搭子",
+      "value": "Rocket buddy"
+    },
+    {
+      "key": "friends_6eeb2b04c6b0",
+      "source": "版本不同",
+      "value": "Version mismatch"
+    },
+    {
+      "key": "friends_991e63fe2920",
+      "source": "玩家",
+      "value": "Player"
+    },
+    {
+      "key": "friends_be81d68b05a5",
+      "source": "留在这里",
+      "value": "Stay here"
+    },
+    {
+      "key": "friends_318441880a6f",
+      "source": "的火箭局",
+      "value": "’s rocket room"
+    },
+    {
+      "key": "friends_de32e20193ad",
+      "source": "知道了",
+      "value": "Got it"
+    },
+    {
+      "key": "friends_de37806110a4",
+      "source": "确认离开",
+      "value": "Confirm leave"
+    },
+    {
+      "key": "friends_179553057b28",
+      "source": "确认规则后，即可准备开工",
+      "value": "Confirm the rules to get ready"
+    },
+    {
+      "key": "friends_36c254155923",
+      "source": "确认规则并准备",
+      "value": "Готов"
+    },
+    {
+      "key": "friends_7345ed45ce93",
+      "source": "离开",
+      "value": "Leave"
+    },
+    {
+      "key": "friends_732982c52a33",
+      "source": "离开房间",
+      "value": "Leave room"
+    },
+    {
+      "key": "friends_cd3fa7ae39c6",
+      "source": "离开这场比赛？",
+      "value": "Leave this match?"
+    },
+    {
+      "key": "friends_63e890c091f9",
+      "source": "第 {0} / 3 轮 · {1}",
+      "value": "Раунд {0} / 3 · {1}"
+    },
+    {
+      "key": "friends_f594ab91c439",
+      "source": "等待其他玩家确认规则",
+      "value": "Waiting for players to confirm the rules"
+    },
+    {
+      "key": "friends_e0ea3ce0e48f",
+      "source": "等待加入",
+      "value": "Waiting to join"
+    },
+    {
+      "key": "friends_226690ace194",
+      "source": "等待朋友加入",
+      "value": "Waiting for friends"
+    },
+    {
+      "key": "friends_a60a51f2fc6e",
+      "source": "等待确认规则",
+      "value": "Not ready yet"
+    },
+    {
+      "key": "friends_762343b3862d",
+      "source": "结束这个好友房？",
+      "value": "End this friend room?"
+    },
+    {
+      "key": "friends_9639325d2a6f",
+      "source": "统一 20 种材料，不扣单人金币。最多 3 瓶、24 件、六层。",
+      "value": "20 shared parts. No single-player coins are spent. Up to 3 bottles, 24 pieces and 6 levels."
+    },
+    {
+      "key": "friends_da61e553aea4",
+      "source": "继续修改",
+      "value": "Продолжить правки"
+    },
+    {
+      "key": "friends_4ce4cafdd056",
+      "source": "菜单",
+      "value": "Меню"
+    },
+    {
+      "key": "friends_f85ca33a7d89",
+      "source": "观赛",
+      "value": "Наблюдение"
+    },
+    {
+      "key": "friends_1123245d1bed",
+      "source": "规则",
+      "value": "Rules"
+    },
+    {
+      "key": "friends_469c9f7dab11",
+      "source": "设计已提交",
+      "value": "Проект отправлен"
+    },
+    {
+      "key": "friends_5890a950dc4d",
+      "source": "请粘贴房主复制的完整邀请地址。",
+      "value": "Paste the full invite address copied by the host."
+    },
+    {
+      "key": "friends_e0b8ed7f8e7b",
+      "source": "请退出标准挑战，再加入好友房。单人设计会保留。",
+      "value": "Leave the standard challenge before joining a friend room. Your single-player design will be preserved."
+    },
+    {
+      "key": "friends_194557e1222e",
+      "source": "调整水量",
+      "value": "Количество воды"
+    },
+    {
+      "key": "friends_a25480725bd8",
+      "source": "跟随自己",
+      "value": "Следить за собой"
+    },
+    {
+      "key": "friends_d420232cc245",
+      "source": "路由器的访客网络或设备隔离可能阻止好友互相连接。邀请地址同样需要网络权限。",
+      "value": "Guest Wi-Fi and router client isolation can block connections between devices. Invite addresses also require local network permission."
+    },
+    {
+      "key": "friends_572cf45ba436",
+      "source": "返回",
+      "value": "Назад"
+    },
+    {
+      "key": "friends_e9e75d3037fb",
+      "source": "返回工坊",
+      "value": "В мастерскую"
+    },
+    {
+      "key": "friends_1404f828084f",
+      "source": "返回房间列表",
+      "value": "Back to rooms"
+    },
+    {
+      "key": "friends_077a7cd806ac",
+      "source": "还没发现好友房 · 请让朋友创建房间",
+      "value": "No rooms found · Ask a friend to create one"
+    },
+    {
+      "key": "friends_124cd243cdb0",
+      "source": "这一局的火箭搭子",
+      "value": "Your rocket buddies"
+    },
+    {
+      "key": "friends_50008ef708c9",
+      "source": "这场比赛",
+      "value": "This match"
+    },
+    {
+      "key": "friends_c0f46191f5ba",
+      "source": "这场比赛已结束",
+      "value": "This match has ended"
+    },
+    {
+      "key": "friends_9d5198690333",
+      "source": "这局怎么比？",
+      "value": "How does this match work?"
+    },
+    {
+      "key": "friends_c306f7fafb4f",
+      "source": "连接中断",
+      "value": "Connection lost"
+    },
+    {
+      "key": "friends_b6025c1a2c8a",
+      "source": "连接同一网络",
+      "value": "Connect to the same network"
+    },
+    {
+      "key": "friends_3fdb5a9d7468",
+      "source": "连接未成功，请刷新后重试。",
+      "value": "Could not connect. Refresh and try again."
+    },
+    {
+      "key": "friends_dc0adce93039",
+      "source": "通过地址加入",
+      "value": "Войти по адресу"
+    },
+    {
+      "key": "friends_03eb3ee6110a",
+      "source": "通过邀请地址加入",
+      "value": "Join by invite address"
+    },
+    {
+      "key": "friends_1955b265d568",
+      "source": "邀请",
+      "value": "Пригласить"
+    },
+    {
+      "key": "friends_cc4ae7af3346",
+      "source": "附近的好友房",
+      "value": "Комнаты рядом"
+    },
+    {
+      "key": "friends_e0096a15673d",
+      "source": "需要本地网络权限",
+      "value": "Local network permission required"
+    },
+    {
+      "key": "friends_8f10da82ae46",
+      "source": "高度精确到 0.1 m。同高并列并跳位；有效零高度参与排名，未提交不计分。\n4 人 5 / 3 / 2 / 1；3 人 5 / 3 / 1；2 人 3 / 1。",
+      "value": "Heights are rounded to 0.1 m. Equal heights share a rank and skip the following rank. Valid zero-height flights count; missing designs do not.\n4 players: 5 / 3 / 2 / 1; 3 players: 5 / 3 / 1; 2 players: 3 / 1."
+    },
+    {
+      "key": "friends_a0835bfdf95e",
+      "source": "{0} 金币 / 件",
+      "value": "{0} монет / деталь"
+    },
+    {
+      "key": "friends_cdc5473bfc87",
+      "source": "已装 ×{0}",
+      "value": "Установлено ×{0}"
+    },
+    {
+      "key": "friends_21a6aa04b07f",
+      "source": "比赛准备",
+      "value": "Match preparation"
+    },
+    {
+      "key": "friends_03b1bbbd85e1",
+      "source": "本轮准备",
+      "value": "Round preparation"
+    },
+    {
+      "key": "friends_d7a6960ebb26",
+      "source": "提交后等待朋友一起发射，冻结前可以撤回修改。",
+      "value": "Submit when ready. You can edit again until designs lock for the shared launch."
+    },
+    {
+      "key": "friends_73f6d24b0a00",
+      "source": "返回组装",
+      "value": "Back to assembly"
+    },
+    {
+      "key": "friends_d349e78c09f3",
+      "source": "准备好后提交，等朋友一起发射",
+      "value": "Submit when ready for a shared launch"
+    },
+    {
+      "key": "friends_397737494394",
+      "source": "第 {0}/3 轮 · {1}\n金币 {2}/100 · {3}/{4} 已交",
+      "value": "Round {0}/3 · {1}\nCoins {2}/100 · {3}/{4} ✓"
+    },
+    {
+      "key": "friends_dab2ced9277b",
+      "source": "房间",
+      "value": "Комната"
+    },
+    {
+      "key": "friends_3fa3e854e719",
+      "source": "房间 · 成员与离开",
+      "value": "Комната · игроки и выход"
+    },
+    {
+      "key": "friends_704f24f56ecf",
+      "source": "创建好友房",
+      "value": "Создать комнату друзей"
+    },
+    {
+      "key": "friends_d71dec76464f",
+      "source": "房间密码",
+      "value": "Пароль"
+    },
+    {
+      "key": "friends_edd089b793c1",
+      "source": "可留空；设置后，朋友需要输入 4–32 个字符的密码。",
+      "value": "Необязательно. Если задан, друзьям понадобится пароль из 4–32 символов."
+    },
+    {
+      "key": "friends_59b13f0bff48",
+      "source": "输入房间密码",
+      "value": "Введите пароль комнаты"
+    },
+    {
+      "key": "friends_ba78a7561fdb",
+      "source": "无密码的房间留空。",
+      "value": "Для комнаты без пароля оставьте поле пустым."
+    },
+    {
+      "key": "friends_e290374d2a37",
+      "source": "需要密码 · 三轮预算大师",
+      "value": "Нужен пароль · Budget Masters"
+    },
+    {
+      "key": "friends_296f0432b828",
+      "source": "密码需为 4–32 个字符，也可以留空",
+      "value": "Введите 4–32 символа или оставьте поле пустым"
+    },
+    {
+      "key": "friends_346688eb3787",
+      "source": "密码最多 32 个字符",
+      "value": "Не более 32 символов"
+    },
+    {
+      "key": "friends_1dad63803c2c",
+      "source": "房间密码错误，请重试",
+      "value": "Неверный пароль. Попробуйте ещё раз."
+    },
+    {
+      "key": "friends_5886f66c6a63",
+      "source": "水量 {0}% · 空气 {1}%",
+      "value": "Вода {0}% · Воздух {1}%"
+    },
+    {
+      "key": "friends_559c888ff120",
+      "source": "水＋空气 · 自动安全充气",
+      "value": "Вода + воздух · автодавление"
+    }
+  ]
+}

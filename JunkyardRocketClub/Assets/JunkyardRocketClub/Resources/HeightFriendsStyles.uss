@@ -1,0 +1,339 @@
+/* V37 approved: warm paper / deep teal / one orange primary action. All sizes are panel units. */
+.friends-layer { position:absolute; left:0; right:0; top:0; bottom:0; color:rgb(33,59,62); }
+.friend-button { min-height:44px; height:auto; min-width:80px; margin:0; padding:10px 16px; border-width:1px; border-color:rgb(197,201,184); border-radius:10px; background-color:rgb(255,252,243); color:rgb(33,59,62); font-size:16px; -unity-font-style:bold; -unity-text-align:middle-center; white-space:nowrap; flex-shrink:0; transition-property:background-color,border-color; transition-duration:120ms; }
+.friend-button:hover { background-color:rgb(234,240,228); border-color:rgb(102,139,125); }
+.friend-button:active { background-color:rgb(216,229,211); }
+.friend-button:focus { border-color:rgb(23,103,120); border-width:2px; }
+.friend-icon-button { padding-left:42px; -unity-text-align:middle-left; }
+.friend-icon-button > .club-icon { position:absolute; left:12px; top:50%; translate:0 -50%; width:20px; height:20px; }
+.friend-primary { background-color:rgb(185,70,37); color:rgb(255,248,232); border-color:rgb(185,70,37); }
+.friend-primary:hover { background-color:rgb(169,60,30); border-color:rgb(169,60,30); }
+.friend-primary:active { background-color:rgb(139,49,26); }
+.friend-confirmed,.friend-selected { background-color:rgb(40,94,88); color:rgb(255,248,232); border-color:rgb(40,94,88); }
+.friend-confirmed:hover,.friend-selected:hover { background-color:rgb(32,78,73); }
+.friend-danger { color:rgb(163,52,34); background-color:rgb(255,248,239); border-color:rgb(191,130,108); }
+.friend-button:disabled { background-color:rgb(222,223,210); color:rgb(96,104,94); border-color:rgb(197,201,184); opacity:1; }
+.friend-paper { background-color:rgb(247,241,223); border-width:1px; border-color:rgb(255,249,235); border-radius:12px; }
+.friend-grow { flex-grow:1; flex-shrink:1; min-width:0; }
+.friend-copy { font-size:17px; color:rgb(86,101,95); white-space:normal; margin-bottom:12px; }
+.friend-caption { font-size:13px; color:rgb(86,101,95); white-space:normal; }
+.friend-section-title { color:rgb(33,59,62); font-size:18px; -unity-font-style:bold; white-space:normal; }
+.friend-eyebrow { font-size:12px; color:rgb(40,94,88); }
+.friend-chip { padding:5px 9px; border-radius:6px; background-color:rgb(231,237,225); color:rgb(40,94,88); font-size:13px; margin-right:8px; white-space:normal; }
+.friend-sheet { position:absolute; left:12%; right:12%; top:12%; bottom:12%; border-radius:20px; background-color:rgb(247,241,223); border-width:1px; border-color:rgb(255,249,235); overflow:hidden; }
+.friend-sheet-head { flex-direction:row; align-items:center; padding:24px 28px; border-bottom-width:1px; border-bottom-color:rgb(197,201,184); flex-shrink:0; }
+.friend-sheet-head > .friend-button { margin-left:12px; }
+.friend-title { font-size:34px; -unity-font-style:bold; color:rgb(33,59,62); white-space:nowrap; text-overflow:ellipsis; overflow:hidden; }
+.friend-sheet-body { flex-grow:1; flex-shrink:1; min-height:0; }
+.friend-sheet-content { padding:22px 28px; flex-grow:1; }
+.friend-sheet-foot { flex-direction:row; align-items:center; justify-content:space-between; padding:18px 28px; border-top-width:1px; border-top-color:rgb(197,201,184); flex-shrink:0; }
+.friend-sheet-foot .friend-primary { min-width:174px; margin-left:20px; }
+.friend-foot-reason { font-size:14px; color:rgb(86,101,95); white-space:normal; flex-grow:1; flex-shrink:1; }
+.friend-banner { font-size:14px; color:rgb(163,52,34); background-color:rgb(247,227,216); padding:8px 16px; flex-shrink:0; white-space:normal; }
+.friend-lobby-summary { flex-direction:row; align-items:center; margin-bottom:20px; flex-shrink:0; }
+.friend-rule-chips { flex-direction:row; flex-grow:1; flex-shrink:1; flex-wrap:wrap; }
+.friend-player-grid { flex-direction:row; flex-grow:1; min-height:0; }
+.friend-player-ticket { flex-grow:1; flex-shrink:1; flex-basis:0; min-width:0; min-height:275px; border-width:1px; border-color:rgb(197,201,184); border-radius:12px; padding:18px 16px; margin-right:10px; background-color:rgb(255,252,243); }
+.friend-player-ticket.friend-own { border-top-width:3px; border-top-color:rgb(40,95,107); }
+.friend-ticket-id { flex-direction:row; align-items:center; }
+.friend-identity { width:25px; min-width:25px; height:25px; border-radius:6px; color:rgb(255,248,232); font-size:12px; -unity-font-style:bold; -unity-text-align:middle-center; padding:0; }
+.friend-ticket-id .friend-identity { width:40px; height:40px; border-radius:20px; font-size:17px; }
+.friend-ticket-number { font-size:11px; color:rgb(86,101,95); margin-left:8px; }
+.friend-ticket-art { height:130px; flex-grow:1; min-height:40px; margin:12px; }
+.friend-player-name { font-size:18px; -unity-font-style:bold; color:rgb(33,59,62); white-space:nowrap; text-overflow:ellipsis; overflow:hidden; }
+.friend-player-ready { font-size:14px; color:rgb(40,94,88); margin-top:8px; white-space:normal; }
+.friend-player-waiting { font-size:14px; color:rgb(86,101,95); margin-top:8px; white-space:normal; }
+.friend-empty-seat { background-color:rgb(240,237,221); align-items:center; justify-content:center; }
+.friend-empty-seat > .club-icon { width:30px; height:30px; color:rgb(86,101,95); margin-bottom:10px; }
+.friend-hud-head { position:absolute; left:28px; right:28px; top:28px; flex-direction:row; align-items:flex-start; }
+.friend-phase { padding:14px 16px; font-size:16px; min-height:48px; -unity-font-style:bold; color:rgb(33,59,62); }
+.friend-hud-head #friends-menu { margin-left:auto; }
+.friend-hud-head #friends-members { margin-left:auto; margin-right:8px; }
+.friend-timer { position:absolute; left:43%; top:28px; padding:9px 18px; font-size:27px; -unity-font-style:bold; min-width:115px; -unity-text-align:middle-center; }
+.friend-inspector { position:absolute; right:28px; top:112px; width:258px; padding:20px; }
+.friend-gold { font-size:28px; -unity-font-style:bold; color:rgb(33,59,62); margin-top:4px; }
+.friend-overbudget { color:rgb(163,52,34); }
+.friend-budget-track { height:5px; border-radius:3px; background-color:rgb(217,223,208); margin-top:10px; margin-bottom:16px; }
+.friend-budget-fill { height:5px; border-radius:3px; background-color:rgb(40,94,88); }
+.friend-budget-fill.friend-overbudget { background-color:rgb(163,52,34); }
+.friend-inspector > .friend-primary { margin-top:12px; }
+.friend-error { color:rgb(163,52,34); background-color:rgb(247,227,216); font-size:14px; padding:10px; border-radius:8px; white-space:normal; margin-top:10px; }
+.friend-water { min-height:48px; margin-top:8px; margin-bottom:12px; color:rgb(33,59,62); flex-direction:column; }
+.friend-water > Label { color:rgb(33,59,62); font-size:16px; min-width:0; }
+.friend-phone-power { display:none; }
+.friend-build-tools { position:absolute; left:28px; top:100px; flex-direction:row; }
+.friend-build-tools > .friend-button { margin-right:8px; }
+.friend-submitted { position:absolute; bottom:28px; left:27%; right:27%; padding:16px 20px; flex-direction:row; align-items:center; }
+.friend-submitted > .club-icon { width:26px; height:26px; color:rgb(40,94,88); margin-right:14px; }
+.friend-submitted > .friend-button { margin-left:18px; }
+.friend-launch-cue { position:absolute; top:105px; left:36%; right:36%; align-items:center; padding:12px; }
+.friend-countdown { font-size:64px; -unity-font-style:bold; color:rgb(33,59,62); }
+.friend-sync-error { position:absolute; left:30%; right:30%; top:190px; font-size:14px; color:rgb(163,52,34); padding:12px; white-space:normal; }
+.friend-heights { position:absolute; left:28px; top:98px; width:212px; border-radius:12px; background-color:rgb(33,59,62); padding:14px; }
+.friend-height-heading { color:rgb(230,238,217); font-size:12px; margin-bottom:8px; }
+.friend-height-row { flex-direction:row; align-items:center; margin-top:5px; margin-bottom:5px; }
+.friend-height-name { color:rgb(255,248,232); font-size:14px; flex-grow:1; flex-shrink:1; margin-left:8px; white-space:nowrap; text-overflow:ellipsis; overflow:hidden; }
+.friend-height-value { color:rgb(255,248,232); font-size:17px; -unity-font-style:bold; margin-left:8px; }
+.friend-camera { position:absolute; bottom:28px; left:39%; flex-direction:row; padding:3px; }
+.friend-camera .friend-button { border-width:0; }
+.friend-world-labels { position:absolute; left:0; right:0; top:0; bottom:0; }
+.friend-world-tag { position:absolute; flex-direction:row; align-items:center; min-width:55px; min-height:40px; padding:8px; border-radius:8px; }
+.friend-tag-name { color:rgb(33,59,62); font-size:13px; margin-left:6px; max-width:100px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.friend-result-body { flex-direction:row; }
+.friend-result-hero { width:29%; padding:22px 20px; background-color:rgb(33,59,62); border-radius:12px; margin-right:24px; justify-content:center; }
+.friend-hero-caption { font-size:14px; color:rgb(230,238,217); }
+.friend-result-number { font-size:44px; -unity-font-style:bold; color:rgb(255,248,232); margin-top:12px; white-space:normal; }
+.friend-result-place { font-size:18px; -unity-font-style:bold; color:rgb(255,248,232); margin-top:14px; white-space:normal; }
+.friend-result-bonus { font-size:14px; color:rgb(230,238,217); margin-top:12px; }
+.friend-score-table { flex-grow:1; flex-shrink:1; min-width:0; }
+.friend-score-row { min-height:58px; flex-direction:row; align-items:center; border-bottom-width:1px; border-bottom-color:rgb(197,201,184); padding:8px 4px; }
+.friend-score-row.friend-own { background-color:rgb(231,237,225); border-radius:6px; }
+.friend-score-head { min-height:34px; }
+.friend-score-person { width:40%; flex-direction:row; align-items:center; }
+.friend-score-name { flex-grow:1; flex-shrink:1; min-width:0; margin-left:6px; font-size:16px; white-space:nowrap; text-overflow:ellipsis; overflow:hidden; }
+.friend-rank { width:16px; font-size:12px; color:rgb(86,101,95); }
+.friend-score-height { width:25%; font-size:21px; -unity-font-style:bold; -unity-text-align:middle-right; }
+.friend-score-points { width:21%; font-size:16px; -unity-text-align:middle-right; }
+.friend-score-total { width:14%; font-size:16px; -unity-text-align:middle-right; }
+.friend-score-head Label { font-size:12px; -unity-font-style:normal; color:rgb(86,101,95); }
+.friend-final .friend-score-person { width:45%; }.friend-final .friend-score-height { width:25%; }.friend-final .friend-score-points { width:30%; }
+.friend-connection { position:absolute; left:24%; right:24%; top:105px; padding:16px; flex-direction:row; align-items:center; }
+.friend-connection > .club-icon { width:24px; height:24px; margin-right:14px; }
+.friend-connection > .friend-button { margin-left:14px; }
+.friend-closed .friend-sheet-body .unity-scroll-view__content-container { align-items:center; justify-content:center; }
+.friend-closed .friend-sheet-content > .club-icon { width:48px; height:48px; margin-bottom:16px; }
+.friend-closed .friend-section-title { margin-bottom:16px; }
+/* Share the full-screen modal and focus trap; only its content takes the safe area. */
+.modal-dialog.friends-dialog { width:740px; max-width:95%; max-height:95%; padding:24px; background-color:rgb(247,241,223); color:rgb(33,59,62); border-radius:20px; }
+.friends-dialog .modal-title { color:rgb(33,59,62); font-size:28px; margin-bottom:20px; }
+.friends-dialog .modal-actions { margin-top:18px; justify-content:flex-end; }
+.friends-dialog .modal-actions .friend-button { margin-left:12px; }
+.friends-dialog TextField { min-height:48px; margin-top:10px; margin-bottom:12px; font-size:16px; color:rgb(33,59,62); }
+.friends-dialog TextField > .unity-text-field__input { background-color:rgb(255,252,243); color:rgb(33,59,62); border-width:1px; border-color:rgb(169,183,167); border-radius:10px; padding:10px 12px; }
+.friends-dialog .unity-base-field__label { color:rgb(33,59,62); min-width:90px; }
+.friends-dialog #modal-body > .unity-scroll-view__content-viewport > .unity-scroll-view__content-container > .friend-button { margin-bottom:10px; }
+.friend-rule-row,.friend-member-detail { flex-direction:row; align-items:flex-start; margin-bottom:22px; }
+.friend-rule-row > .club-icon { width:22px; height:22px; margin-top:2px; margin-right:16px; color:rgb(40,94,88); }
+.friend-rule-row .friend-section-title { margin-bottom:8px; }
+.friend-member-detail .friend-identity { margin-right:16px; }
+.modal-dialog.friends-entry-dialog { width:1104px; height:660px; padding:24px 28px; }
+.friends-entry-dialog #modal-body { flex-grow:1; flex-shrink:1; min-height:0; }
+.friends-entry-dialog #modal-body > .unity-scroll-view__content-viewport > .unity-scroll-view__content-container { flex-grow:1; height:100%; }
+.friend-entry-layout { flex-direction:row; flex-grow:1; min-height:0; }
+.friend-entry-intro { width:29%; border-radius:12px; background-color:rgb(33,59,62); padding:28px; margin-right:28px; }
+.friend-entry-intro .friend-eyebrow,.friend-entry-intro .friend-copy { color:rgb(230,238,217); }
+.friend-intro-title { font-size:32px; -unity-font-style:bold; color:rgb(255,248,232); margin-top:16px; }
+.friend-entry-intro > .club-icon { width:108px; height:108px; color:rgb(232,183,120); align-self:center; flex-grow:1; min-height:40px; }
+.friend-discovery { flex-grow:1; flex-shrink:1; min-width:0; }
+.friend-discovery-head { flex-direction:row; align-items:center; margin-bottom:10px; }
+.friend-discovery-head > .friend-section-title { flex-grow:1; }
+.friend-room-scroll { flex-grow:1; flex-shrink:1; min-height:65px; margin-top:10px; }
+.friend-room-card { flex-direction:row; align-items:center; padding:14px 16px; border-width:1px; border-color:rgb(197,201,184); border-radius:12px; background-color:rgb(255,252,243); min-height:84px; margin-bottom:10px; }
+.friend-room-card > .club-icon { width:28px; height:28px; color:rgb(40,94,88); margin-right:14px; }
+.friend-room-copy { flex-grow:1; flex-shrink:1; min-width:0; margin-right:12px; }
+.friend-room-name { font-size:18px; -unity-font-style:bold; color:rgb(33,59,62); white-space:nowrap; text-overflow:ellipsis; overflow:hidden; margin-bottom:5px; }
+.friend-empty { flex-grow:1; align-items:center; justify-content:center; padding:16px; }
+.friend-empty > .club-icon { width:40px; height:40px; color:rgb(40,94,88); margin-bottom:12px; }
+.friend-empty-title { font-size:19px; -unity-font-style:bold; color:rgb(33,59,62); margin-bottom:12px; }
+/* Phone: distinct arrangement, not a scaled-down desktop panel. Values account for 952×440 reference. */
+.friends-touch .friend-button,.touch .friends-dialog .friend-button { min-height:50px; font-size:16px; padding-top:9px; padding-bottom:9px; }
+.friends-touch .friend-primary,.touch .friends-dialog .friend-primary { min-height:54px; }
+.friends-touch .friend-sheet { left:18px; right:18px; top:8px; bottom:12px; border-radius:18px; }
+.friends-touch .friend-sheet-head { padding:10px 18px; }
+.friends-touch .friend-title { font-size:26px; }
+.friends-touch .friend-sheet-head .friend-caption { font-size:13px; }
+.friends-touch .friend-sheet-head > .friend-button { margin-left:8px; padding-right:10px; }
+.friends-touch .friend-sheet-content { padding:8px 18px; }
+.friends-touch .friend-sheet-foot { padding:8px 18px; }
+.friends-touch .friend-sheet-foot .friend-primary { min-width:150px; margin-left:12px; }
+.friends-touch .friend-foot-reason { font-size:14px; }
+.friends-touch .friend-lobby-summary { margin-bottom:8px; }
+.friends-touch .friend-chip { font-size:12px; padding:5px 8px; margin-right:6px; }
+.friends-touch .friend-player-grid { flex-wrap:wrap; }
+.friends-touch .friend-player-ticket { flex-direction:row; align-items:center; flex-basis:auto; flex-grow:1; width:48%; min-height:76px; padding:10px; margin-right:6px; margin-bottom:6px; }
+.friends-touch .friend-ticket-number,.friends-touch .friend-ticket-art { display:none; }
+.friends-touch .friend-ticket-id { margin-right:10px; }
+.friends-touch .friend-ticket-id .friend-identity { width:36px; height:36px; font-size:16px; }
+.friends-touch .friend-ticket-copy { flex-grow:1; flex-shrink:1; min-width:0; }
+.friends-touch .friend-player-name { font-size:16px; }
+.friends-touch .friend-player-ready,.friends-touch .friend-player-waiting { font-size:13px; margin-top:4px; }
+.friends-touch .friend-empty-seat { flex-direction:row; }
+.friends-touch .friend-empty-seat > .club-icon { width:20px; height:20px; margin-right:8px; margin-bottom:0; }
+.friends-touch .friend-hud-head { left:18px; right:18px; top:18px; }
+.friends-touch .friend-phase { font-size:14px; min-height:50px; padding:12px; }
+.friends-touch .friend-hud-head .friend-button { font-size:14px; }
+.friends-touch .friend-timer { top:18px; left:42%; min-width:100px; font-size:25px; padding:9px 12px; }
+.friends-touch .friend-inspector { right:18px; top:88px; width:184px; padding:12px; }
+.friends-touch .friend-inspector .friend-caption { font-size:12px; }
+.friends-touch .friend-gold { font-size:22px; margin-top:2px; }
+.friends-touch .friend-budget-track { margin-top:7px; margin-bottom:12px; height:4px; }
+.friends-touch .friend-budget-fill { height:4px; }
+.friends-touch .friend-desktop-power { display:none; }
+.friends-touch .friend-phone-power { display:flex; padding-left:36px; padding-right:6px; font-size:14px; }
+.friends-touch .friend-inspector > .friend-primary { font-size:15px; padding-left:34px; padding-right:4px; margin-top:10px; }
+.friends-touch .friend-error { font-size:13px; padding:8px; margin-top:8px; }
+.friends-touch .friend-build-tools { left:18px; top:84px; }
+.friends-touch .friend-build-tools .friend-button { min-width:0; font-size:13px; padding-right:8px; }
+.friends-touch .friend-submitted { left:22%; right:22%; bottom:18px; padding:12px 16px; }
+.friends-touch .friend-submitted .friend-section-title { font-size:17px; }
+.friends-touch .friend-submitted .friend-caption { font-size:13px; }
+.friends-touch .friend-submitted > .club-icon { width:22px; height:22px; margin-right:10px; }
+.friends-touch .friend-submitted > .friend-button { font-size:14px; margin-left:12px; }
+.friends-touch .friend-launch-cue { top:88px; left:35%; right:35%; padding:10px; }
+.friends-touch .friend-countdown { font-size:58px; }
+.friends-touch .friend-heights { top:86px; left:18px; width:148px; padding:10px; }
+.friends-touch .friend-height-heading { font-size:12px; margin-bottom:4px; }
+.friends-touch .friend-height-row { margin-top:2px; margin-bottom:2px; }
+.friends-touch .friend-height-name { font-size:12px; margin-left:5px; }
+.friends-touch .friend-height-value { font-size:16px; margin-left:4px; }
+.friends-touch .friend-height-row .friend-identity { width:21px; min-width:21px; height:21px; font-size:12px; border-radius:4px; }
+.friends-touch .friend-camera { left:35%; bottom:18px; padding:2px; }
+.friends-touch .friend-camera .friend-button { font-size:14px; padding-right:12px; }
+.friends-touch .friend-world-tag { min-height:50px; padding:6px; }
+.friends-touch .friend-tag-name { max-width:60px; font-size:13px; margin-left:4px; }
+.friends-touch .friend-world-tag .friend-identity { width:21px; min-width:21px; height:21px; font-size:12px; }
+.friends-touch .friend-result-hero { width:23%; padding:14px 12px; margin-right:16px; }
+.friends-touch .friend-hero-caption { font-size:13px; }
+.friends-touch .friend-result-number { font-size:34px; margin-top:8px; }
+.friends-touch .friend-result-place { font-size:15px; margin-top:10px; }
+.friends-touch .friend-result-bonus { font-size:13px; margin-top:8px; }
+.friends-touch .friend-score-row { min-height:42px; padding:7px 4px; }
+.friends-touch .friend-score-head { min-height:28px; }
+.friends-touch .friend-score-head Label { font-size:12px; }
+.friends-touch .friend-score-name { font-size:14px; margin-left:4px; }
+.friends-touch .friend-score-height { font-size:17px; }
+.friends-touch .friend-score-points,.friends-touch .friend-score-total { font-size:14px; }
+.friends-touch .friend-score-row .friend-identity { width:21px; min-width:21px; height:21px; font-size:12px; }
+.friends-touch .friend-rank { width:13px; font-size:12px; }
+.friends-touch .friend-connection { left:22%; right:22%; top:90px; padding:12px; }
+.friends-touch .friend-connection .friend-section-title { font-size:16px; }
+.friends-touch .friend-connection .friend-caption { font-size:13px; }
+.touch .modal-dialog.friends-dialog { width:650px; max-width:96%; max-height:96%; padding:18px 22px; border-radius:16px; }
+.touch .friends-dialog .modal-title { font-size:25px; margin-bottom:12px; }
+.touch .friends-dialog .friend-copy { font-size:16px; }
+.touch .friends-dialog .friend-section-title { font-size:18px; }
+.touch .friends-dialog .friend-caption { font-size:14px; }
+.touch .friends-dialog .modal-actions { margin-top:10px; }
+.touch .friends-dialog TextField { min-height:50px; margin-top:0; margin-bottom:8px; }
+.touch .modal-dialog.friends-entry-dialog { width:96%; height:96%; padding:14px 18px; }
+.touch .friend-entry-intro { display:none; }
+.touch .friend-entry-layout { flex-direction:column; }
+.touch .friend-discovery-head { margin-bottom:6px; }
+.touch .friend-room-scroll { margin-top:6px; }
+.touch .friend-room-card { min-height:78px; padding:10px 12px; margin-bottom:8px; }
+.touch .friend-room-card > .club-icon { width:24px; height:24px; margin-right:10px; }
+.touch .friend-room-name { font-size:17px; }
+.touch .friend-room-card .friend-caption { font-size:13px; }
+.touch .friends-dialog .friend-rule-row { margin-bottom:18px; }
+/* Large text grows type and content; the panel scale remains fixed while in friends UI. */
+.friends-large .friend-phase { font-size:21px; }
+.friends-large .friend-title,.friends-large .modal-title { font-size:38px; }
+.friends-large .friend-caption { font-size:19px; }
+.friends-large .friend-copy { font-size:23px; }
+.friends-large .friend-button { font-size:22px; }
+.friends-large .friend-section-title { font-size:25px; }
+.friends-large .friend-player-name { font-size:24px; }
+.friends-large .friend-player-ready,.friends-large .friend-player-waiting { font-size:19px; }
+.friends-large .friend-ticket-art { display:none; }
+.friends-large .friend-lobby-duration { display:none; }
+.friends-large .friend-sheet-head .friend-caption { display:none; }
+.friends-large .friend-player-ticket { min-height:85px; }
+.friends-large .friend-gold { font-size:28px; }
+.friends-large .friend-desktop-power .friend-caption { font-size:16px; }
+.friends-large .friend-height-name { font-size:17px; }
+.friends-large .friend-height-value { font-size:21px; }
+.friends-large .friend-heights { width:182px; }
+.friends-large .friend-height-heading { font-size:16px; }
+.friends-large .friend-tag-name { display:none; }
+.friends-large .friend-score-name { font-size:19px; }
+.friends-large .friend-score-head Label { font-size:16px; }
+.friends-large .friend-score-row { min-height:50px; }
+.friends-large .friend-score-height { font-size:23px; }
+.friends-large .friend-score-points,.friends-large .friend-score-total { font-size:18px; }
+.friends-large .friend-score-row .friend-identity { display:none; }
+.friends-large .friend-result-number { font-size:43px; }
+.friends-large .friend-result-place { font-size:20px; }
+.friends-large .friend-result-bonus { font-size:18px; }
+.friends-large .friend-hero-caption { font-size:17px; }
+.friends-large .friend-foot-reason { font-size:18px; }
+.friends-large .friend-intro-title { font-size:42px; }
+.friends-large .friend-entry-intro { display:none; }
+.friends-large .friend-room-name { font-size:23px; }
+.friends-large .friends-entry-dialog TextField { font-size:22px; }
+.touch.friend-match.friends-large .part-tile { width:150px; min-width:150px; }
+.touch.friend-match.friends-large .tile-name { font-size:19px; }
+.touch.friend-match.friends-large .tile-state { font-size:16px; }
+/* Override general disabled text fading; player identities always retain their own color. */
+.friends-dialog .friend-button:disabled,.friends-layer .friend-button:disabled { color:rgb(96,104,94); background-color:rgb(222,223,210); border-color:rgb(197,201,184); opacity:1; }
+
+
+
+.friend-match.reduced-motion .friend-button,.reduced-motion .friends-dialog .friend-button{transition-duration:0s}
+#friends-build-info { flex-direction:row; align-items:center; flex-shrink:0; margin-right:12px; }
+.friend-build-status-copy { min-width:140px; margin-right:16px; }
+.friend-build-round { font-size:13px; color:rgb(230,238,217); white-space:nowrap; }
+.friend-build-timing { flex-direction:row; align-items:center; }
+.friend-build-clock { font-size:29px; color:rgb(255,248,232); -unity-font-style:bold; white-space:nowrap; }
+.friend-build-progress { margin-left:12px; font-size:13px; color:rgb(209,221,205); white-space:nowrap; }
+.friend-time-low .friend-build-clock { color:rgb(245,196,83); }
+#friends-build-rules { align-self:center; }
+#friends-open { flex-shrink:0; margin-left:12px; }
+#friends-open.friend-entry-icon { padding-left:0; padding-right:0; }
+#friends-open.friend-entry-icon > .club-icon { left:15px; }
+.hud-top > .brand { flex-shrink:1; min-width:0; }
+.hud-top > .hud-button,.hud-top > .wallet { flex-shrink:0; }
+.friend-match .hud-spacer { display:flex; flex-grow:1; min-width:8px; }
+.friend-preparation { width:246px; padding:12px 16px 8px; margin-bottom:10px; background-color:rgb(33,59,62); border-radius:10px; }
+.friend-water-value { font-size:16px; color:rgb(255,248,232); -unity-font-style:bold; white-space:normal; }
+.friend-water-inline { min-height:44px; height:44px; margin:0; }
+.friend-water-caption { font-size:12px; color:rgb(209,221,205); white-space:normal; }
+.touch .friend-build-status-copy { min-width:100px; margin-right:8px; }
+.touch .friend-build-round { font-size:12px; }
+.touch .friend-build-clock { font-size:22px; }
+.touch .friend-build-progress { font-size:12px; margin-left:8px; }
+.touch #friends-build-info { margin-right:4px; }
+.touch #friends-build-rules { font-size:14px; padding-right:10px; min-height:54px; height:54px; }
+.touch #friends-open { margin-left:8px; }
+.touch .friend-preparation { width:178px; padding:8px 10px 4px; margin-bottom:6px; }
+.touch .friend-water-value { font-size:13px; }
+.touch .friend-water-inline { min-height:50px; height:50px; }
+.touch .friend-water-caption { display:none; }
+.touch.friend-header-compact .friend-build-progress { display:none; }
+.touch.friend-header-compact .friend-build-status-copy { min-width:80px; margin-right:4px; }
+.touch.friend-header-compact #top-bar #workshop-tools Button { width:44px; min-width:44px; margin-right:2px; }
+.touch.friend-header-compact #top-bar #workshop-tools .club-icon { left:12px; }
+.touch.friend-header-compact #points { min-width:56px; margin-left:4px; padding-left:20px; }
+
+.friend-world-tag.friend-selected .friend-tag-name{color:rgb(255,248,232)}
+
+/* Mode picker shares the existing paper buttons and mobile target sizes. */
+.friend-mode-choices { flex-direction:row; flex-wrap:wrap; margin-bottom:12px; }
+.friend-mode-choices > Button { width:48%; flex-grow:1; margin-right:6px; margin-bottom:6px; }
+.friend-mode-choices > Button:last-child { margin-right:0; }
+.friend-player-ticket .friend-button { margin-top:4px; min-height:44px; font-size:14px; }
+.friends-touch .friend-player-ticket .friend-button { min-height:50px; }
+
+.friends-dialog .friend-mode-choices > Button.friend-mode-selected { background-color:rgb(40,94,88); color:rgb(255,248,232); border-color:rgb(40,94,88); border-width:2px; }
+.friends-dialog .friend-mode-choices > Button.friend-mode-selected:hover { background-color:rgb(32,78,73); }
+.friends-dialog .friend-mode-choices > Button.friend-mode-selected:focus { border-color:rgb(206,158,66); }
+
+/* Shared scrap draft: same paper surface, deliberate pick + one main action. */
+.friend-draft-turn { padding:14px 16px; background-color:rgb(230,236,222); border-radius:10px; margin-bottom:12px; }
+.friend-draft-filters { flex-direction:row; flex-wrap:wrap; margin-bottom:10px; }
+.friend-draft-filters > Button { margin-right:8px; }
+.friend-draft-grid { flex-direction:row; flex-wrap:wrap; }
+.friend-draft-grid > .friend-draft-card { width:23.5%; min-width:180px; min-height:92px; flex-direction:row; align-items:center; margin:0 10px 10px 0; padding:10px; }
+.friend-draft-art { width:44px; height:50px; margin-right:10px; flex-shrink:0; }
+.friend-draft-name { font-size:16px; -unity-font-style:bold; white-space:normal; }
+.friend-draft-stock { font-size:12px; margin-top:4px; white-space:normal; }
+.friend-draft-grid > .friend-draft-card.friend-selected { background-color:rgb(40,94,88); color:rgb(255,248,232); border-color:rgb(40,94,88); border-width:2px; }
+.friends-touch .friend-draft-grid > .friend-draft-card { width:31.5%; min-width:140px; min-height:86px; margin-right:8px; padding:8px; }
+.friends-touch .friend-draft-name { font-size:14px; }
+.friends-touch .friend-draft-stock { font-size:12px; }
+.friends-touch .friend-draft-art { width:32px; height:40px; margin-right:6px; }
+.friends-touch .friend-draft-turn { padding:10px 12px; margin-bottom:8px; }
+.friends-large .friend-draft-grid > .friend-draft-card { min-width:200px; }
+
+.friend-draft-controls { padding:16px 28px 0; flex-shrink:0; }
+.friends-touch .friend-draft-controls { padding:8px 18px 0; }
+.friend-draft-controls .friend-draft-filters { margin-bottom:0; }

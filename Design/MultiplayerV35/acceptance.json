@@ -1,0 +1,100 @@
+{
+  "date": "2026-10-31",
+  "passed": true,
+  "checks": 160,
+  "reports": [
+    {
+      "path": "PC/flight-presentation.json",
+      "checks": 17,
+      "passed": true
+    },
+    {
+      "path": "Phone/flight-presentation.json",
+      "checks": 17,
+      "passed": true
+    },
+    {
+      "path": "UI/PC4/lan-three-rounds.json",
+      "checks": 60,
+      "passed": true
+    },
+    {
+      "path": "UI/Phone/lan-three-rounds.json",
+      "checks": 66,
+      "passed": true
+    }
+  ],
+  "before": {
+    "physicalPeak": 28.9559268951416,
+    "presentationMovementMultiplier": 0.055,
+    "visiblePeakDisplacement": 1.592575979232788,
+    "presentationOrigin": [
+      0,
+      6,
+      8
+    ]
+  },
+  "after": {
+    "PC": {
+      "physicsPeak": 28.9559268951416,
+      "renderedPeak": 28.951374053955078,
+      "maxAirborneTelemetryPoseDifference": 4.76837158203125e-07,
+      "maxWorldPoseError": 0.0,
+      "initialWorldHeight": 1.3330004215240479,
+      "landingWorldHeight": 0.40000849962234497
+    },
+    "Phone": {
+      "physicsPeak": 28.9559268951416,
+      "renderedPeak": 28.949424743652344,
+      "maxAirborneTelemetryPoseDifference": 4.76837158203125e-07,
+      "maxWorldPoseError": 0.0,
+      "initialWorldHeight": 1.3330004215240479,
+      "landingWorldHeight": 0.40000849962234497
+    }
+  },
+  "replayVersion": "friends-budget-v2",
+  "samePhysicalScoreAsBefore": true,
+  "shader": {
+    "editorPlatform": "macOS Metal",
+    "supported": true,
+    "hasError": false,
+    "messages": [],
+    "materialsExplicitlyReferencedViaResources": true,
+    "mobileNativeTested": false
+  },
+  "scope": "PC and landscape touch previews in Unity; actual isolated PhysX flight and real TLS sessions in one Editor, four-player PC and two-player Phone complete three rounds. This turn did not re-run two independent Editors.",
+  "playerBuild": false,
+  "cloudChanged": false,
+  "gitCommitted": false,
+  "physicalMobileTested": false,
+  "unityFinalState": "EditMode",
+  "captures": [
+    "PC/01-countdown-pad.png",
+    "PC/02-powered-liftoff.png",
+    "PC/03-apogee.png",
+    "PC/04-descending.png",
+    "PC/05-ground-contact.png",
+    "PC/06-settled.png",
+    "UI/PC4/flight-1.png",
+    "UI/Phone/flight-1.png"
+  ],
+  "historicalAttempts": "Attempts/initial-effect-material preserves the initial numeric pass with visually incorrect square particles; these images are superseded.",
+  "pending": [
+    "Phone native shader appearance, flight audio, countdown and complete descent/landing",
+    "Both participating devices must use replay version friends-budget-v2"
+  ],
+  "sourceHashes": {
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/Multiplayer/HeightMatchPresentation.cs": "c44ab6e986fd2c4e4eb93c19e2ce9c3b2e1cae451d279e57e64fac7268e53854",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/Multiplayer/HeightMatchFlightEffects.cs": "fbb70dfdb021b7af61b04af9dc7bf6e18907a362618a1306de0904ec90beadb0",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/Multiplayer/HeightMatchReplay.cs": "0cdc88f0789f66f4f07f77055a6c8077e964c582e87fccf10dfc2b5cca9fd247",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/Multiplayer/WorkshopMatchSimulation.cs": "898c4c26e4e38548cd70eafbffce2784744aaa0be53f0b09a9a685568c47143b",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/Multiplayer/HeightFriendMatch.cs": "44b2641ec79e8ee0268d18b4a45cdcb5e923616213e0b2c55f121117dac118d3",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/Multiplayer/HeightMatchRules.cs": "054fe902c36ba4d8949606d8e9ca481e20b9694ab1b308c09131cf4f05a0e840",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/Presentation/WorkshopBottleLiquid.cs": "de99f5cdb4091542705307367bbbcc4d1c9782e79218224c0486bbb6048135cf",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Shaders/ClubFriendSpray.shader": "8ca2ffc6e9eeeb0b7721b4886145ab912f29a286dabc9009f8ce5b508fd71ac8",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Resources/Polish/FriendFlightSpray.mat": "6532dc32df44dc8088302cbef9d07a18b7d861984a23024f280acfa1759219cb",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Resources/Polish/FriendFlightJet.mat": "ec215a4a686cc8aee838d9f1e6c2ee781760fab0fe3ee4a1cd07c20420b36684",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/HeightMatchFlightValidation.cs": "17f1bfa2062875b7fcbbf5994d1f7c3941530c49484b9030d5b84227923d4093",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/HeightLanDevelopment.cs": "75ce55e5cc23ecea409ca68fe7a0b6ebb32e7fe78cc16dccd8b124a542e51613"
+  }
+}

@@ -1,0 +1,48 @@
+{
+    "passed": true,
+    "host": true,
+    "phone": false,
+    "pid": 14883,
+    "frames": 1959,
+    "scenario": "two-editor-discovery",
+    "error": "",
+    "diagnostics": "0.45 Server welcome 607f Lobby\n0.46 Client welcomed\n2.51 Server welcome 4080 Lobby\n13.52 Server peer closed 4080 Attempted to read past the end of the stream.\n13.58 Server welcome 4080 Results",
+    "checks": [
+        "Distinct authenticated identities over LAN address",
+        "Authority opens editor round 1",
+        "Both pure trajectories received 1",
+        "Exactly-once confirmed points 1",
+        "Authority opens editor round 2",
+        "Both pure trajectories received 2",
+        "Exactly-once confirmed points 2",
+        "Authority opens editor round 3",
+        "Both pure trajectories received 3",
+        "Exactly-once confirmed points 3",
+        "Solo gold/progression/blueprint restored exactly",
+        "Independent Editor actually advanced frames"
+    ],
+    "rounds": [
+        {
+            "round": 1,
+            "run": "189ab53dfa3a426f8935da709f977889",
+            "scoreHash": "70dc8e92ea8c46d71080028588b4649de1c38991507451110c216f7cc169148c",
+            "replayHash": "20c1d1b7cb1a3bf19f273780b98c35a4c01e88a10e2365357fdbd357c20fb869",
+            "observedStartUtc": 1793431655.413
+        },
+        {
+            "round": 2,
+            "run": "e698f71dcdae4b03b46a8311ffe8faa0",
+            "scoreHash": "a45258aaaea7bb2113ca1386e93a04cc6f7e8883bd855397f6deaba413b743a6",
+            "replayHash": "8917fd7e7bb410708cca50b3fb994fbc604232715a4296ac55a16634abdea297",
+            "observedStartUtc": 1793431666.287
+        },
+        {
+            "round": 3,
+            "run": "2b3fcadb0bad4a93a5f8b43c25b23087",
+            "scoreHash": "d4cbd63ec31be7e5f2b53b84dfe982c0b5825993c2e2d2b9912313377a9492ba",
+            "replayHash": "06d5df02d46294be3b16972aa7fab1d512819995b55ae1c287710624540694ad",
+            "observedStartUtc": 1793431676.971
+        }
+    ],
+    "errors": []
+}

@@ -1,0 +1,313 @@
+{
+  "version": "V37",
+  "status": "approved_with_assembly_UI_reuse_amendment",
+  "scope": "2–4 人局域网好友赛；PC 与横屏手机；仅 UI/UX 设计提案",
+  "principles": [
+    "每阶段一个主要动作",
+    "画面中心留给火箭",
+    "玩家身份稳定，排名独立",
+    "金币是预算，积分是比赛结果",
+    "状态与原因就近显示"
+  ],
+  "visual": {
+    "direction": "湖畔俱乐部比赛记分牌，延续现有工坊的暖纸、深青与材料感",
+    "colors": {
+      "ink": "#213b3e",
+      "paper": "#f7f1df",
+      "surface": "#fffcf3",
+      "muted": "#56655f",
+      "primary": "#b94625",
+      "onPrimary": "#fff8e8",
+      "confirmed": "#285e58",
+      "error": "#a33422"
+    },
+    "spacing": [
+      4,
+      8,
+      12,
+      16,
+      24,
+      32
+    ],
+    "radius": {
+      "sheet": 20,
+      "card": 12,
+      "button": 10,
+      "badge": 6
+    },
+    "type": {
+      "pc": {
+        "title": 34,
+        "body": 17,
+        "control": 16
+      },
+      "phone": {
+        "title": 23,
+        "body": [
+          14,
+          16
+        ],
+        "support": 12,
+        "minimumMeaningful": 11
+      }
+    },
+    "targets": {
+      "pcMinimumPx": 44,
+      "phonePrimaryPt": 48,
+      "phoneMinimumPt": 44,
+      "visibleIconSize": [
+        18,
+        20
+      ]
+    },
+    "contrast": {
+      "importantNormalText": 4.5,
+      "largeText": 3,
+      "disabledText": 3
+    },
+    "motionMs": {
+      "feedback": [
+        80,
+        120
+      ],
+      "panel": [
+        160,
+        200
+      ],
+      "phaseTransitionMax": 220
+    },
+    "reducedMotion": "取消位移与弹性，保留即时状态反馈；此原型不含声音资产"
+  },
+  "responsive": {
+    "references": {
+      "pc": [
+        1440,
+        900
+      ],
+      "phoneLogicalPoints": [
+        852,
+        393
+      ],
+      "smallPhone": [
+        667,
+        375
+      ]
+    },
+    "phoneSafeAreaExampleOnly": {
+      "left": 59,
+      "right": 59,
+      "bottom": 21
+    },
+    "unityRequirement": "通过 Screen.safeArea 换算 UI Toolkit 面板坐标；背景/遮罩覆盖完整渲染区域，交互控件进入安全区。禁止写死演示安全区。",
+    "phoneLobby": "四席 2×2；固定头尾，必要内容可单轴滚动",
+    "phoneBuild": "右侧预算/动力/提交，与底部横向选件分列，防止重叠；水量在短模态中调整",
+    "flightHud": {
+      "defaultMaxSafeAreaRatio": 0.15,
+      "largeTextMaxSafeAreaRatio": 0.22,
+      "measurement": "固定面板外接矩形的并集面积；不含随火箭运动的世界标签",
+      "centerProtectedRelative": {
+        "pc": [
+          0.28,
+          0.22,
+          0.72,
+          0.76
+        ],
+        "phone": [
+          0.3,
+          0.23,
+          0.74,
+          0.71
+        ]
+      }
+    },
+    "textScalePrototype": [
+      1,
+      1.5
+    ],
+    "localization": "原型仅中文完整；EN/DE 为部分控件长度压力样例。Unity 12 种语言与 200% 文字需开发阶段完整回归。"
+  },
+  "screens": [
+    {
+      "id": "entry",
+      "task": "找到朋友的房间或创建",
+      "primary": "创建房间；房间卡内加入",
+      "secondary": [
+        "刷新",
+        "通过地址加入",
+        "返回工坊"
+      ],
+      "states": [
+        "搜索中",
+        "空列表",
+        "本地网络权限拒绝",
+        "版本不同",
+        "加入中",
+        "刚满员",
+        "连接失败"
+      ]
+    },
+    {
+      "id": "lobby",
+      "task": "识别成员与准备条件",
+      "primary": {
+        "host": "开始搭建",
+        "guest": "确认规则并准备"
+      },
+      "secondary": [
+        "取消准备",
+        "邀请",
+        "规则",
+        "离开"
+      ],
+      "states": [
+        "2/3/4 玩家",
+        "等待确认",
+        "全员准备",
+        "房主/客人"
+      ]
+    },
+    {
+      "id": "build",
+      "task": "预算内搭建并提交",
+      "primary": "提交设计",
+      "secondary": [
+        "动力设置",
+        "选件",
+        "撤销",
+        "查看成员",
+        "菜单"
+      ],
+      "states": [
+        "预算正常",
+        "超预算",
+        "缺少喷口"
+      ]
+    },
+    {
+      "id": "submitted",
+      "task": "确认提交并等待其他人",
+      "primary": "继续修改（冻结前）",
+      "states": [
+        "已提交",
+        "全员提交后进入同步"
+      ]
+    },
+    {
+      "id": "sync",
+      "task": "了解正在等待权威同步",
+      "primary": null,
+      "states": [
+        "不确定进度，不显示伪百分比"
+      ]
+    },
+    {
+      "id": "countdown",
+      "task": "设计锁定后准备观看",
+      "primary": null,
+      "states": [
+        "3/2/1"
+      ]
+    },
+    {
+      "id": "flight",
+      "task": "观看并识别自己的火箭",
+      "primary": "跟随自己/查看全员镜头选择",
+      "secondary": [
+        "火箭锚点标签",
+        "菜单"
+      ],
+      "states": [
+        "当前高度",
+        "到达最高点提示"
+      ]
+    },
+    {
+      "id": "round",
+      "task": "看本轮结果并准备下一轮",
+      "primary": "下一轮准备",
+      "secondary": [
+        "更多"
+      ],
+      "states": [
+        "本轮高度/名次/积分",
+        "已准备",
+        "共同开始倒计时"
+      ]
+    },
+    {
+      "id": "final",
+      "task": "看最终排名并结束好友赛",
+      "primary": "返回工坊",
+      "secondary": [
+        "更多中的本局数据"
+      ],
+      "states": [
+        "已确认完成",
+        "总分同分按权威名次展示"
+      ]
+    },
+    {
+      "id": "reconnect",
+      "task": "理解连接中断与恢复窗口",
+      "primary": null,
+      "secondary": [
+        "离开"
+      ],
+      "states": [
+        "暂停显示高度而非伪实时更新",
+        "剩余重连窗口"
+      ]
+    },
+    {
+      "id": "closed",
+      "task": "清楚地结束异常中断的房间",
+      "primary": "返回工坊",
+      "states": [
+        "保留已确认轮次，未完成不颁冠军"
+      ]
+    }
+  ],
+  "dataContracts": {
+    "playerIdentity": "由成员 ID 映射本局固定 01–04；不能随名次改变，编号+姓名+颜色共同呈现",
+    "discovery": "现有广播只可可靠展示房主/房间名称、地址、规则/版本；未加入时禁止伪造人数、设备类型和 ping",
+    "roster": "State.members confirmed/submitted/nextReady/connected/ack；UI 仅呈现权威状态",
+    "score": "goldUsed 是金币预算；roundScore/roundPoints,totalPoints,totalHeight,bestHeight 从权威结果读取，不在 UI 重新计算",
+    "flight": "高度与镜头关注依赖现有飞行呈现；开发需公开只读的显示锚点，用于世界标签",
+    "timers": "阶段截止时间来自房间状态；示例倒计时仅为设计数据，不是网络实现",
+    "return": "恢复原有单人工坊蓝图与成长状态"
+  },
+  "interactionRules": [
+    "所有关键按钮图标+文字，有按下/焦点/禁用态",
+    "禁用动作就近解释原因",
+    "弹窗打开时阻止穿透并管理焦点，Esc 返回上层",
+    "刷新/连接失败保留名字",
+    "规则与离开属于低频入口",
+    "高度列表按固定成员顺序，不按当前高度反复跳动",
+    "关键信息不靠颜色单独表达",
+    "准备、提交、同步由权威状态驱动，按钮不能承诺尚未完成的网络动作"
+  ],
+  "capabilityBoundaries": {
+    "included": "当前 LAN 房间能力的重新呈现",
+    "excluded": [
+      "在线匹配",
+      "二维码加入",
+      "发现阶段虚构在线人数/延迟",
+      "聊天",
+      "多人视频分享",
+      "原房间一键再玩（尚无 RPC）",
+      "改动物理、计分或金币规则"
+    ]
+  },
+  "implementationSequenceAfterApproval": [
+    "视觉组件与响应式根布局",
+    "入口/大厅绑定现有 LAN 状态",
+    "搭建/提交/同步阶段 UI",
+    "观赛身份标识与镜头",
+    "本轮/最终/异常状态",
+    "Unity 中 PC 与手机预览、双 Editor 联调；手机真机由用户执行"
+  ],
+  "approvalRequiredBeforeUnityChanges": true,
+  "buildRequested": false,
+  "implementation": "../MultiplayerV38/implementation.json",
+  "latestAssemblyDirection": "按用户最新确认，组装 UI 直接复用单人工坊，不单独设计材料盘、侧栏或工具栏。"
+}

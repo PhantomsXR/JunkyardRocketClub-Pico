@@ -55,6 +55,8 @@ namespace JunkyardRocketClub
                 foreach(var e in table.entries){if(string.IsNullOrEmpty(e.value))continue;values[e.source]=e.value;keys[e.key]=e.value;}
             }
             Read(english);Read(chosen);Read(Resources.Load<TextAsset>("Localization/Extra/en"));Read(Resources.Load<TextAsset>("Localization/Extra/"+code));
+            Read(Resources.Load<TextAsset>("Localization/Friends/en"));Read(Resources.Load<TextAsset>("Localization/Friends/"+code));
+            Read(Resources.Load<TextAsset>("Localization/FriendsModes/en"));Read(Resources.Load<TextAsset>("Localization/FriendsModes/"+code));
             foreach(var item in values)
             {
                 if(item.Key.Length==0)continue;

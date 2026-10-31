@@ -1,0 +1,54 @@
+{
+  "method": "WCAG relative luminance formula, solid sRGB colors",
+  "passed": true,
+  "results": [
+    {
+      "pair": "主文字/纸",
+      "foreground": "#213b3e",
+      "background": "#f7f1df",
+      "ratio": 10.571,
+      "target": 4.5,
+      "passed": true
+    },
+    {
+      "pair": "辅助文字/纸",
+      "foreground": "#56655f",
+      "background": "#f7f1df",
+      "ratio": 5.436,
+      "target": 4.5,
+      "passed": true
+    },
+    {
+      "pair": "主按钮",
+      "foreground": "#fff8e8",
+      "background": "#b94625",
+      "ratio": 5.004,
+      "target": 4.5,
+      "passed": true
+    },
+    {
+      "pair": "确认按钮",
+      "foreground": "#fff8e8",
+      "background": "#285e58",
+      "ratio": 7.007,
+      "target": 4.5,
+      "passed": true
+    },
+    {
+      "pair": "错误文字/纸",
+      "foreground": "#a33422",
+      "background": "#f7f1df",
+      "ratio": 6.056,
+      "target": 4.5,
+      "passed": true
+    },
+    {
+      "pair": "禁用文字/禁用底色",
+      "foreground": "#60685e",
+      "background": "#dedfd2",
+      "ratio": 4.284,
+      "target": 3,
+      "passed": true
+    }
+  ]
+}
