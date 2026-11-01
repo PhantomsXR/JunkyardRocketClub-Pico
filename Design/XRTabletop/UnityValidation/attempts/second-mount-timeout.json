@@ -1,0 +1,18 @@
+{
+    "passed": false,
+    "stage": "Finished",
+    "failure": "System.TimeoutException: Second physical mount\n  at JunkyardRocketClub.Editor.XRTabletopEditor.Until (System.Func`1[TResult] test, System.String text, System.Double seconds) [0x0002b] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/XRTabletopEditor.cs:53 \n  at JunkyardRocketClub.Editor.XRTabletopEditor.Run () [0x00ad0] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/XRTabletopEditor.cs:84 ",
+    "checks": [
+        "Display and source remain unscaled",
+        "Uniform metre-to-table mapping",
+        "High flight clips at exact boundary",
+        "Fully outside segment does not flatten onto boundary",
+        "Compact console runs actual assembly command",
+        "Real three-fin assembly installed",
+        "World panel rejects off-surface ray",
+        "Existing assembly-to-power state transition",
+        "Existing automatic pressure command",
+        "Countdown cancellation restores preparation"
+    ],
+    "errors": []
+}

@@ -210,8 +210,11 @@ namespace JunkyardRocketClub
         public Vector2 ButtonScreenPoint(string name)=>ElementScreenPoint(root.Q<Button>(name));
         public bool ButtonEnabled(string name)=>root.Q<Button>(name)?.enabledInHierarchy==true;
         public Vector3 ButtonWorldPoint(string name){var p=root.Q<Button>(name).worldBound.center;return panelObject.transform.TransformPoint(new Vector3((p.x-800)/500,(450-p.y)/500,0));}
+        // Reuse the same validated commands from the compact tabletop console.
+        public bool ActivateCommand(string name)
+        {var b=root?.Q<Button>(name);if(b==null||!b.enabledInHierarchy||!commands.TryGetValue(b,out var action))return false;action();return true;}
         public bool RayInput(Ray ray,bool pressed,out float distance)
-        {distance=0;if(S.rig.desktop||Touch||root?.panel==null)return false;var plane=new Plane(panelObject.transform.forward,panelObject.transform.position);if(!plane.Raycast(ray,out distance)||distance<0)return false;var p=panelObject.transform.InverseTransformPoint(ray.GetPoint(distance));var point=new Vector2(p.x*500+800,-p.y*500+450);if(pressed){var b=commands.Keys.FirstOrDefault(k=>Visible(k)&&k.enabledInHierarchy&&k.worldBound.Contains(point));if(b!=null)commands[b]();}return true;}
+        {distance=0;if((S.rig.desktop&&!S.Tabletop)||Touch||root?.panel==null||settings.renderMode!=PanelRenderMode.WorldSpace||root.resolvedStyle.visibility!=Visibility.Visible)return false;var plane=new Plane(panelObject.transform.forward,panelObject.transform.position);if(!plane.Raycast(ray,out distance)||distance<0)return false;var p=panelObject.transform.InverseTransformPoint(ray.GetPoint(distance));var point=new Vector2(p.x*500+800,-p.y*500+450);if(point.x<0||point.y<0||point.x>1600||point.y>900)return false;if(pressed){var b=commands.Keys.FirstOrDefault(k=>Visible(k)&&k.enabledInHierarchy&&WorkshopSpatialUI.ElementBounds(root,k).Contains(point));if(b!=null)commands[b]();}return true;}
         void Update(){timer+=Time.unscaledDeltaTime;if(timer>=.1f){timer=0;ApplySafeArea();Refresh();}PollShortcuts();}
         void LateUpdate(){if(root==null||!owner.FlightCamera)return;TickMaterialBrowser();UpdateMotion();TickHighlightSharing();root.Q("camera-fade").style.opacity=ReduceMotion?0:owner.FlightCamera.Fade;PositionSockets();HighlightSelection();}
         void OnApplicationFocus(bool focused){if(!focused)CancelMaterialGesture();}

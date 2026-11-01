@@ -32,6 +32,7 @@ namespace JunkyardRocketClub
         public void Setup(WorkshopSession owner){session=owner;view=owner.rig.view;}
         public void Begin()
         {
+            if(session.Tabletop)return;
             if(!(session.rig.desktop||session.rig.touch)||watching)return;
             lookDevelopment=FindAnyObjectByType<WorkshopLookDevelopment>();if(lookDevelopment)lookDevelopment.SetFlightFocus(true);
             savedLocalPosition=view.transform.localPosition;savedLocalRotation=view.transform.localRotation;

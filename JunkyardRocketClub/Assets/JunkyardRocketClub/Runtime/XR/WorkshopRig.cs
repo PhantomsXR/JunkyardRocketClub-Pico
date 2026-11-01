@@ -20,6 +20,26 @@ namespace JunkyardRocketClub
         float seatLift;
         Material fadeMaterial;
         bool teleporting;
+        public XROrigin NativeOrigin {get;private set;}
+        public Transform NativeLeft {get;private set;}
+        public Transform NativeRight {get;private set;}
+        public void SetupNative(XROrigin origin)
+        {
+            NativeOrigin=origin;view=origin.Camera;
+            gameObject.AddComponent<XRInteractionManager>();
+            origin.RequestedTrackingOriginMode=XROrigin.TrackingOriginMode.Floor;
+            NativeLeft=origin.transform.Find("Camera Offset/Left Controller");NativeRight=origin.transform.Find("Camera Offset/Right Controller");
+            // Tabletop keeps the tracking space stationary. Prefab interactors and actions stay intact.
+            var locomotion=origin.transform.Find("Locomotion");if(locomotion)locomotion.gameObject.SetActive(false);
+            var capsule=origin.GetComponent<CharacterController>();if(capsule)capsule.enabled=false;
+            touch=false;desktop=!WorkshopPlatform.WantsXR;
+            if(desktop)
+            {
+                var driver=view.GetComponent<TrackedPoseDriver>();if(driver)driver.enabled=false;
+                foreach(var renderer in origin.GetComponentsInChildren<Renderer>())renderer.enabled=false;
+                foreach(var interactor in origin.GetComponentsInChildren<XRBaseInteractor>())interactor.enabled=false;
+            }
+        }
         public void Setup()
         {
             gameObject.AddComponent<XRInteractionManager>();
@@ -141,6 +161,7 @@ namespace JunkyardRocketClub
         }
         public void Teleport(Vector3 destination)
         {
+            if(heightWorkshop&&heightWorkshop.session.Tabletop)return;
             if(teleporting)return;
             StartCoroutine(TeleportFade(destination));
         }

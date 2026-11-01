@@ -151,6 +151,7 @@ namespace JunkyardRocketClub.Multiplayer
             Mathf.Max(0,(float)(Network.ServerNow-(Network.State.deadline-Network.Replays.Values.Max(c=>c.duration)))):0;
         public bool TryGetScreenAnchor(string id,out Vector3 screen)
         {
+            if(S.Tabletop)return S.Tabletop.TryScreenAnchor(id,out screen);
             screen=default;if(presentation==null||!presentation.View||!presentation.TryAnchor(id,out var world))return false;
             screen=presentation.View.WorldToScreenPoint(world);return screen.z>presentation.View.nearClipPlane;
         }
@@ -163,7 +164,7 @@ namespace JunkyardRocketClub.Multiplayer
                 syncAt=Time.unscaledTime+.35f;var draft=Submission();
                 if(HeightMatchRules.Validate(draft,S.shop.catalog,out _,out _,Budget)&&HeightMatchRules.Hash(JsonUtility.ToJson(draft))!=lastSentDraft)SyncDraft(draft);
             }
-            if(Watching&&Network.Replays.Count>0&&Network.Replays.Count==HeightMatchModes.ReplayKeys(Network.State).Count())
+            if(!S.Tabletop&&Watching&&Network.Replays.Count>0&&Network.Replays.Count==HeightMatchModes.ReplayKeys(Network.State).Count())
             {
                 if(presentation==null){presentation=new HeightMatchPresentation(S,Network.Replays,OwnReplayKey);presentation.Follow(lookId);}
                 float time=Network.State.phase==HeightMatchPhase.Countdown?0:Mathf.Max(0,(float)(Network.ServerNow-(Network.State.deadline-Network.Replays.Values.Max(c=>c.duration))));

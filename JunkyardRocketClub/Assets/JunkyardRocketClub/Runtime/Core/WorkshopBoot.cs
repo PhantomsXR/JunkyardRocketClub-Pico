@@ -9,12 +9,15 @@ namespace JunkyardRocketClub
         public WorkshopSession session;
         public WorkshopAssets assets;
         public bool heightProgression;
+        public bool xrTabletop;
+        public GameObject tabletopRigPrefab,tabletopAvatarPrefab;
         public GameObject environmentInstance,benchInstance;
         Transform world;
         WorkshopFlow flow;Material runtimeSky;
         void Awake()
         {
             if(!assets){Debug.LogError("Workshop bootstrap requires its authored asset catalog.",this);enabled=false;return;}
+            if(xrTabletop&&!tabletopRigPrefab){Debug.LogError("Assign the native XRI tabletop origin prefab. Open the prototype through the XR Tabletop menu to prepare it.",this);enabled=false;return;}
             WorkshopAssets.Active=assets;
             Application.targetFrameRate=60;Time.fixedDeltaTime=heightProgression?HeightCareerRules.Active.fixedStep:1f/72f;
             world=new GameObject("Junkyard Rocket Club Workshop").transform;
@@ -22,7 +25,10 @@ namespace JunkyardRocketClub
             session=world.gameObject.AddComponent<WorkshopSession>();session.feedback=world.gameObject.AddComponent<FeedbackDirector>();
             if(heightProgression){session.heightWorkshop=world.gameObject.AddComponent<HeightWorkshop>();session.heightWorkshop.session=session;}
             var rigGo=new GameObject("XR Origin");rigGo.SetActive(false);rigGo.transform.position=new Vector3(0,0,-1.35f);
-            session.rig=rigGo.AddComponent<WorkshopRig>();session.rig.Setup();session.rig.heightWorkshop=session.heightWorkshop;rigGo.SetActive(true);
+            session.rig=rigGo.AddComponent<WorkshopRig>();
+            if(xrTabletop&&tabletopRigPrefab)session.rig.SetupNative(Instantiate(tabletopRigPrefab,rigGo.transform,false).GetComponent<Unity.XR.CoreUtils.XROrigin>());
+            else session.rig.Setup();
+            session.rig.heightWorkshop=session.heightWorkshop;rigGo.SetActive(true);
             var camera=session.rig.view;camera.clearFlags=CameraClearFlags.Skybox;camera.backgroundColor=new Color(.72f,.83f,.84f);camera.allowHDR=true;
             var sky=runtimeSky=Instantiate(assets.skyMaterial);sky.name="Lakeside daylight sky";RenderSettings.skybox=sky;
             RenderSettings.ambientMode=AmbientMode.Trilight;RenderSettings.ambientSkyColor=new Color(.48f,.65f,.78f);RenderSettings.ambientEquatorColor=new Color(.52f,.59f,.57f);RenderSettings.ambientGroundColor=new Color(.25f,.28f,.22f);
@@ -53,6 +59,7 @@ namespace JunkyardRocketClub
             if(!heightProgression)world.gameObject.AddComponent<WorkshopAssemblyInspection>().Setup(session);
             else session.heightWorkshop.Setup(flow);
             if(heightProgression)world.gameObject.AddComponent<WorkshopLookDevelopment>().Setup(session);
+            if(heightProgression&&xrTabletop)world.gameObject.AddComponent<XRTabletopWorkshop>().Setup(this);
             if(session.rig.desktop){var reflection=new GameObject("Workshop material reflections");reflection.transform.SetParent(world,false);reflection.transform.position=new Vector3(0,1.65f,.4f);reflection.AddComponent<WorkshopEnvironmentReflection>();}
         }
         void FixLaunchSurface()

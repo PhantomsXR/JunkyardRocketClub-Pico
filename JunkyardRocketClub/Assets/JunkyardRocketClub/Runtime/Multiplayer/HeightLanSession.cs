@@ -17,10 +17,11 @@ namespace JunkyardRocketClub.Multiplayer
     {
         public string type,version,id,token,ownerKey,name,error,action,runId,playerId,clip,password;
         public int sequence,round,matchIndex,expectedRevision=-1;public double clientTime;public SavedDesign design;public HeightMatchSnapshot state;
+        public XRTabletopPose pose;
     }
     // All Room/JsonUtility/Unity work is delivered on Unity's main thread by Update.
     // The socket layer only frames bytes, encrypts via TLS and queues bounded packets.
-    public sealed class HeightLanSession:MonoBehaviour,IDisposable
+    public sealed partial class HeightLanSession:MonoBehaviour,IDisposable
     {
         sealed class Peer {public HeightLanConnection socket;public string id,token,replayRun;public bool sending;public double opened;}
         readonly Stopwatch clock=Stopwatch.StartNew();
@@ -166,7 +167,8 @@ namespace JunkyardRocketClub.Multiplayer
                     Trace("Server welcome "+id.Substring(0,4)+" "+room.State.phase);peer.id=id;peer.token=token;credentials[id]=token;room.Heartbeat(id);
                     _ = Reply(peer,new HeightLanMessage{type="welcome",id=id,token=token,state=room.Snapshot(peer.id),clientTime=m.clientTime});return;
                 }
-                if(m.type=="heartbeat"){room.Heartbeat(peer.id);_ = Reply(peer,new HeightLanMessage{type="state",state=room.Snapshot(peer.id),clientTime=m.clientTime});}
+                if(m.type=="xr-tabletop-pose-v1"){RelayTabletopPose(peer,m.pose);}
+                else if(m.type=="heartbeat"){room.Heartbeat(peer.id);_ = Reply(peer,new HeightLanMessage{type="state",state=room.Snapshot(peer.id),clientTime=m.clientTime});}
                 else if(m.type=="command")
                 {
                     bool ok=room.Command(peer.id,m.sequence,m.action,m.round,m.design,out var error,m.expectedRevision,m.matchIndex);_ = Reply(peer,new HeightLanMessage{type=ok?"ack":"error",sequence=m.sequence,error=error,state=room.Snapshot(peer.id)});
@@ -229,7 +231,9 @@ namespace JunkyardRocketClub.Multiplayer
         {
             try
             {
-                lastServerPacket=clock.Elapsed.TotalSeconds;var m=JsonUtility.FromJson<HeightLanMessage>(text);if(m.type=="error"){if(m.sequence==0||m.sequence==pendingCommand?.sequence){CommandPending=false;pendingCommand=null;Failure=m.error;}ApplySnapshot(m.state);Changed?.Invoke();return;}
+                lastServerPacket=clock.Elapsed.TotalSeconds;var m=JsonUtility.FromJson<HeightLanMessage>(text);
+                if(m.type=="xr-tabletop-pose-v1"){ReceiveTabletopPose(m);return;}
+                if(m.type=="error"){if(m.sequence==0||m.sequence==pendingCommand?.sequence){CommandPending=false;pendingCommand=null;Failure=m.error;}ApplySnapshot(m.state);Changed?.Invoke();return;}
                 if(m.type=="ack"&&m.sequence==pendingCommand?.sequence){CommandPending=false;pendingCommand=null;Failure=null;}
                 if(m.type=="welcome"){Trace("Client welcomed");joiningPassword=null;ClientId=m.id;ResumeToken=m.token;hadWelcome=true;lastServerPacket=clock.Elapsed.TotalSeconds;Failure=null;disconnectedAt=-1;if(CommandPending&&pendingCommand!=null)_ = SafeSend(pendingCommand);}
                 if((m.type=="welcome"||m.type=="state"||m.type=="ack")&&m.state!=null&&!string.IsNullOrEmpty(m.state.roomId))
