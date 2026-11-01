@@ -53,7 +53,7 @@ namespace JunkyardRocketClub
                 foreach(var t in model.GetComponentsInChildren<Transform>(true))t.gameObject.layer=PreviewLayer;
                 foreach(var collider in model.GetComponentsInChildren<Collider>(true))collider.enabled=false;
                 foreach(var body in model.GetComponentsInChildren<Rigidbody>(true)){body.isKinematic=true;body.detectCollisions=false;}
-                if(!camera){camera=new GameObject("Blueprint thumbnail camera").AddComponent<Camera>();camera.transform.SetParent(transform,false);camera.enabled=false;camera.orthographic=true;camera.clearFlags=CameraClearFlags.SolidColor;camera.backgroundColor=Color.clear;camera.cullingMask=1<<PreviewLayer;camera.nearClipPlane=.01f;camera.farClipPlane=40;}
+                if(!camera){camera=new GameObject("Blueprint thumbnail camera").AddComponent<Camera>();camera.transform.SetParent(transform,false);camera.enabled=false;camera.stereoTargetEye=StereoTargetEyeMask.None;camera.gameObject.AddComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>().allowXRRendering=false;camera.orthographic=true;camera.clearFlags=CameraClearFlags.SolidColor;camera.backgroundColor=Color.clear;camera.cullingMask=1<<PreviewLayer;camera.nearClipPlane=.01f;camera.farClipPlane=40;}
                 var bounds=WorkshopArt.VisibleModelBounds(model);camera.transform.position=bounds.center+new Vector3(.55f,.22f,-2)*3;camera.transform.LookAt(bounds.center);camera.orthographicSize=Mathf.Max(bounds.size.y,bounds.size.x/.95f)*.6f;camera.aspect=1.5f;
                 var active=RenderTexture.active;var prior=camera.targetTexture;var target=RenderTexture.GetTemporary(384,256,24,RenderTextureFormat.ARGB32);
                 try

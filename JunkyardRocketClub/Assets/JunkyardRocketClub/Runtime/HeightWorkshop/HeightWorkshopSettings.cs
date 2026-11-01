@@ -66,8 +66,8 @@ namespace JunkyardRocketClub
             Label(copy,"实验室小课堂 · 约 15 秒","settings-kicker");Label(copy,"水火箭为什么能飞？","settings-hero-title");Label(copy,"看看空气怎样推水，再亲手试试水量的取舍。","settings-hero-description");
             Label(copy,"看原理动画  →","settings-hero-action");
             var links=new VisualElement();links.AddToClassList("settings-quick-links");page.Add(links);
-            ActionButton(links,"操作指南  ›",SettingsGuide,"settings-guide","settings-link");
-            ActionButton(links,"重看入门引导  ›",()=>{CloseModal();collection.Close();owner.Tutorial.Restart();},"tutorial-restart","settings-link");
+            ActionButton(links,"操作指南  ›",()=>{if(S.Tabletop)XRGuide();else SettingsGuide();},"settings-guide","settings-link");
+            ActionButton(links,"重看入门引导  ›",()=>{CloseModal();collection.Close();if(S.Tabletop)XRGuide();else owner.Tutorial.Restart();},"tutorial-restart","settings-link");
             Label(page,"从一个瓶子开始，每次改一点，再试飞一次。","settings-page-note");
         }
         void BuildDisplayPage(VisualElement page)
@@ -75,7 +75,7 @@ namespace JunkyardRocketClub
             var card=SettingsSection(page,null);
             BuildLanguageSetting(card);
             SettingsChoice(card,"界面缩放","文字与按钮一起调整。","settings-scale",new[]{"100%","125%","150%"},Mathf.Clamp(Mathf.RoundToInt((S.progress.data.uiScale-1)*4),0,2),i=>{S.progress.data.uiScale=1+i*.25f;ApplyPreferences();});
-            if(Touch)SettingsChoice(card,"操作侧","将常用操作放在顺手的一侧。","settings-hand",new[]{"右手","左手"},S.progress.data.uiLeftHanded?1:0,i=>{S.progress.data.uiLeftHanded=i==1;Refresh();});
+            if(Touch||S.Tabletop)SettingsChoice(card,"操作侧","将常用操作放在顺手的一侧。","settings-hand",new[]{"右手","左手"},S.progress.data.uiLeftHanded?1:0,i=>{S.progress.data.uiLeftHanded=i==1;Refresh();S.Tabletop?.Workspace.Recenter();});
             SettingsSwitch(card,"减少动态","简化界面过渡，原理动画改为手动播放。","settings-reduce-motion",S.progress.data.uiReduceMotion,v=>S.progress.data.uiReduceMotion=v);
             SettingsSwitch(card,"增强对比","加深文字和控件，提高辨识度。","settings-contrast",S.progress.data.uiHighContrast,v=>{S.progress.data.uiHighContrast=v;Refresh();});
         }

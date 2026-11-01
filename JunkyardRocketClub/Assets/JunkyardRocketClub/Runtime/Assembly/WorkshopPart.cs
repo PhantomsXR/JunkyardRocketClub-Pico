@@ -59,6 +59,7 @@ namespace JunkyardRocketClub
         }
         void OnGrab(SelectEnterEventArgs args)
         {
+            if(session.Tabletop&&attached){if(session.heightWorkshop.CanAssemble){if(!session.Tabletop.Spatial)session.Tabletop.OpenWorkspace();session.heightWorkshop.SelectPart(this);}grab.interactionManager.SelectExit(args.interactorObject,grab);return;}
             if(!session.CanEdit){session.Notify("VENT PRESSURE BEFORE EDITING");return;}
             if(attached&&session.inspection&&!session.inspection.IsOpen)
             {session.inspection.Open();grab.interactionManager.SelectExit(args.interactorObject,grab);return;}
@@ -71,13 +72,15 @@ namespace JunkyardRocketClub
         void OnRelease(SelectExitEventArgs args)
         {
             SetHighlight(grab.isHovered);
+            if(session.Tabletop&&attached)return;
             if(!session.CanEdit)return;
             if(session.heightWorkshop&&attached&&definition.kind==PartKind.Fin){session.heightWorkshop.ArrangeFins(transform.localPosition.y);session.SaveBlueprint();return;}
             if(attached&&definition.kind==PartKind.Bottle){session.TryInstall(this,true);return;}
             if(!session.TryInstall(this)) {body.isKinematic=false;body.useGravity=true;}
         }
         public static XRNode? Hand(Transform source)
-        {var hand=source.GetComponentInParent<WorkshopHand>();return hand?hand.node:(XRNode?)null;}
+        {var hand=source.GetComponentInParent<WorkshopHand>();if(hand)return hand.node;
+            var rig=source.GetComponentInParent<WorkshopRig>();if(rig){if(rig.NativeLeft&&source.IsChildOf(rig.NativeLeft))return XRNode.LeftHand;if(rig.NativeRight&&source.IsChildOf(rig.NativeRight))return XRNode.RightHand;}return null;}
         public void DesktopToggle()
         {
             if(session.heightWorkshop){if(session.heightWorkshop.CanAssemble)session.heightWorkshop.SelectPart(this);return;}

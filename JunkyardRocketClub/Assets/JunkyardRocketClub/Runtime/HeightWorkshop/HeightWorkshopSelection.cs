@@ -290,6 +290,7 @@ namespace JunkyardRocketClub
             if(root?.panel==null||mode!=SelectionMode.Place||!owner.CanAssemble||!selected)return;var host=root.Q("socket-layer");var used=new List<Vector2>();
             foreach(var choice in sockets)
             {
+                if(xrWorkspace)continue;
                 var local=LocalPosition(choice.key);choice.position=S.bottle?S.bottle.transform.TransformPoint(local):S.buildPosition;
                 var screen=S.rig.view.WorldToScreenPoint(choice.position);choice.button.style.visibility=screen.z>0?Visibility.Visible:Visibility.Hidden;if(screen.z<=0)continue;
                 var point=host.WorldToLocal(ScreenPoint(screen));float d=Touch?48:54;

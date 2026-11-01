@@ -10,7 +10,7 @@ namespace JunkyardRocketClub
         public WorkshopAssets assets;
         public bool heightProgression;
         public bool xrTabletop;
-        public GameObject tabletopRigPrefab,tabletopAvatarPrefab;
+        public GameObject tabletopRigPrefab,tabletopAvatarPrefab,tabletopKeyboardPrefab;
         public GameObject environmentInstance,benchInstance;
         Transform world;
         WorkshopFlow flow;Material runtimeSky;
@@ -26,7 +26,11 @@ namespace JunkyardRocketClub
             if(heightProgression){session.heightWorkshop=world.gameObject.AddComponent<HeightWorkshop>();session.heightWorkshop.session=session;}
             var rigGo=new GameObject("XR Origin");rigGo.SetActive(false);rigGo.transform.position=new Vector3(0,0,-1.35f);
             session.rig=rigGo.AddComponent<WorkshopRig>();
-            if(xrTabletop&&tabletopRigPrefab)session.rig.SetupNative(Instantiate(tabletopRigPrefab,rigGo.transform,false).GetComponent<Unity.XR.CoreUtils.XROrigin>());
+            bool simulateXR=false;
+#if UNITY_EDITOR
+            simulateXR=xrTabletop&&UnityEditor.SessionState.GetBool("JRC.XR.SimulateNext",false);UnityEditor.SessionState.SetBool("JRC.XR.SimulateNext",false);
+#endif
+            if(xrTabletop&&tabletopRigPrefab)session.rig.SetupNative(Instantiate(tabletopRigPrefab,rigGo.transform,false).GetComponent<Unity.XR.CoreUtils.XROrigin>(),simulateXR);
             else session.rig.Setup();
             session.rig.heightWorkshop=session.heightWorkshop;rigGo.SetActive(true);
             var camera=session.rig.view;camera.clearFlags=CameraClearFlags.Skybox;camera.backgroundColor=new Color(.72f,.83f,.84f);camera.allowHDR=true;
@@ -50,7 +54,7 @@ namespace JunkyardRocketClub
             Parts();
             var uiInput=new GameObject("World space UI input").AddComponent<UnityEngine.UIElements.PanelInputConfiguration>();
             uiInput.panelInputRedirection=UnityEngine.UIElements.PanelInputConfiguration.PanelInputRedirection.Never;
-            uiInput.processWorldSpaceInput=!session.rig.touch&&(!heightProgression||WorkshopPlatform.WantsXR);uiInput.maxInteractionDistance=12;
+            uiInput.processWorldSpaceInput=!session.rig.touch&&(!heightProgression||WorkshopPlatform.WantsXR||session.rig.Simulated);uiInput.maxInteractionDistance=12;
             world.gameObject.AddComponent<UnityEngine.XR.Interaction.Toolkit.UI.XRUIToolkitManager>();
             flow=world.gameObject.AddComponent<WorkshopFlow>();flow.session=session;
             Controls();Shop();Liquids();
@@ -60,8 +64,15 @@ namespace JunkyardRocketClub
             else session.heightWorkshop.Setup(flow);
             if(heightProgression)world.gameObject.AddComponent<WorkshopLookDevelopment>().Setup(session);
             if(heightProgression&&xrTabletop)world.gameObject.AddComponent<XRTabletopWorkshop>().Setup(this);
+#if UNITY_EDITOR
+            if(simulateXR){var simulator=UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Samples/XR Interaction Toolkit/3.6.1/XR Device Simulator/XR Device Simulator.prefab");if(simulator)StartCoroutine(ParkSimulatorHelp(Instantiate(simulator)));}
+#endif
             if(session.rig.desktop){var reflection=new GameObject("Workshop material reflections");reflection.transform.SetParent(world,false);reflection.transform.position=new Vector3(0,1.65f,.4f);reflection.AddComponent<WorkshopEnvironmentReflection>();}
         }
+#if UNITY_EDITOR
+        System.Collections.IEnumerator ParkSimulatorHelp(GameObject simulator)
+        {yield return null;if(simulator)simulator.BroadcastMessage("OnClickCloseSimulatorUIPanel",SendMessageOptions.DontRequireReceiver);}
+#endif
         void FixLaunchSurface()
         {
             // Old authored cylinder primitives retained a capsule that grew vertically with radius.

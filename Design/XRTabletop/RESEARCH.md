@@ -17,3 +17,18 @@
 资料没有规定水火箭必须 tabletop，也没有提供本作的桌径、缩尺、头像样式或社交玩法。推荐方案来自本作的三个目标：手边装配、清楚比较垂直高度、多人共同观察。设计文档中的具体选择须通过原型验证。
 
 当前代码事实核实范围：Unity 包依赖；六种现有多人模式及参数限制；独立物理模拟与轨迹编码；房间准备和统一时间观看；屏幕追随相机的设备分支。没有把既有设计文档当作本次方案依据。
+
+## 单人版实现补充 · 2026-11-01
+
+再次阅读上面的 Meta 手部 UI 与交互模型资料，并核对当前工程安装版本的 Unity 官方文档及包内源码：
+
+- [XRI 3.6 Near-Far Interactor](https://docs.unity.cn/Packages/com.unity.xr.interaction.toolkit@3.6/manual/near-far-interactor.html)：复用 Starter Assets 的近远交互、交互组与独立 Poke，不再写一套手柄驱动。
+- [XRI 3.6 Spatial Keyboard](https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.6/manual/samples-spatial-keyboard.html)：导入同版本官方样例，使用可抓取的 Spatial Keyboard prefab；通过公开文本事件适配现有 UI Toolkit 字段。它是非原生键盘，不提供完整中文输入法。
+- [Unity 6.6 World space UI](https://docs.unity.com/en-us/engine/6000.6/manual/uitoolkits/uielements/uie-support-for-runtime-ui/world-space-ui)：保留原 UI Toolkit 业务界面，用原生空间输入处理其按钮、滑条、开关、下拉框和滚动。UGUI 键盘另配 XRUIInputModule，PanelInputConfiguration 关闭事件重定向，避免两个 UI 系统争用。
+
+本作的具体尺寸与操作映射见 SINGLE_PLAYER.md，属于实现选择，并非官方认证。当前输入基线是 OpenXR 控制器；尚未安装 XR Hands，因此不能把 Poke 与 Near-Far 的存在等同于已支持裸手追踪。
+
+
+## 从平面适配纠正为空间操作
+
+主流程不再由平面工作面板组织。补充阅读 [Grab specs](https://developers.meta.com/vr/design/grab_specs/) 与 [Meta 官方沉浸式交互模式](https://github.com/meta-quest/agentic-tools/blob/main/skills/hz-immersive-designer/references/interaction-patterns.md) 后，按对象的可操作性、抓取／释放、有效放置、反馈和撤销组织核心循环。具体证据映射及实现见 [SPATIAL_INTERACTION.md](SPATIAL_INTERACTION.md)。

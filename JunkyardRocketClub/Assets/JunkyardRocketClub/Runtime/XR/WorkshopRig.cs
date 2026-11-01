@@ -23,16 +23,18 @@ namespace JunkyardRocketClub
         public XROrigin NativeOrigin {get;private set;}
         public Transform NativeLeft {get;private set;}
         public Transform NativeRight {get;private set;}
-        public void SetupNative(XROrigin origin)
+        public bool Simulated {get;private set;}
+        public void SetupNative(XROrigin origin,bool simulated=false)
         {
-            NativeOrigin=origin;view=origin.Camera;
+            Simulated=simulated;NativeOrigin=origin;view=origin.Camera;
             gameObject.AddComponent<XRInteractionManager>();
-            origin.RequestedTrackingOriginMode=XROrigin.TrackingOriginMode.Floor;
+            origin.RequestedTrackingOriginMode=simulated?XROrigin.TrackingOriginMode.Device:XROrigin.TrackingOriginMode.Floor;
+            if(simulated){origin.CameraYOffset=1.6f;origin.CameraFloorOffsetObject.transform.localPosition=Vector3.up*1.6f;}
             NativeLeft=origin.transform.Find("Camera Offset/Left Controller");NativeRight=origin.transform.Find("Camera Offset/Right Controller");
             // Tabletop keeps the tracking space stationary. Prefab interactors and actions stay intact.
             var locomotion=origin.transform.Find("Locomotion");if(locomotion)locomotion.gameObject.SetActive(false);
             var capsule=origin.GetComponent<CharacterController>();if(capsule)capsule.enabled=false;
-            touch=false;desktop=!WorkshopPlatform.WantsXR;
+            touch=false;desktop=!WorkshopPlatform.WantsXR&&!simulated;
             if(desktop)
             {
                 var driver=view.GetComponent<TrackedPoseDriver>();if(driver)driver.enabled=false;

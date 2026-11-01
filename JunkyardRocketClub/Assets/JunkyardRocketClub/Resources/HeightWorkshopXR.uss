@@ -1,0 +1,98 @@
+.xr-workspace { background-color: rgb(238, 235, 219); color: rgb(32, 44, 51); font-size: 26px; }
+.xr-workspace #height-hud { left: 0; right: 0; top: 0; bottom: 0; }
+.xr-workspace #xr-reading { flex-grow: 1; padding: 24px; }
+.xr-workspace #top-bar, .xr-workspace #selection-panel, .xr-workspace #part-context,
+.xr-workspace #power-panel, .xr-workspace #workshop-tools, .xr-workspace #assembly-summary,
+.xr-workspace #preflight-checks, .xr-workspace #bottom, .xr-workspace #countdown-panel,
+.xr-workspace #flight-panel, .xr-workspace #result-panel {
+    position: relative; left: auto; right: auto; top: auto; bottom: auto;
+    width: auto; min-width: 0; max-width: none; height: auto; max-height: none;
+    flex-shrink: 0; margin: 0 0 24px 0; padding: 18px;
+    translate: 0 0; scale: 1 1;
+}
+.xr-workspace #top-bar { flex-wrap: wrap; align-items: center; }
+.xr-workspace #brand { display: none; }
+.xr-workspace #goal-note { width: 520px; height: auto; }
+.xr-workspace #selection-panel { padding: 0; }
+.xr-workspace #part-browser { height: 370px; max-height: 370px; }
+.xr-workspace #category-scroll { height: 88px; flex-shrink: 0; }
+.xr-workspace #categories { flex-wrap: wrap; }
+.xr-workspace .category-button { min-width: 106px; font-size: 25px; margin-right: 10px; }
+.xr-workspace #part-context { width: auto; }
+.xr-workspace #context-scroll { max-height: 500px; }
+.xr-workspace #power-scroll { max-height: 520px; }
+.xr-workspace #placement-bar { display: none; }
+.xr-workspace #bottom { align-items: stretch; }
+.xr-workspace #hint { width: auto; max-width: none; font-size: 26px; white-space: normal; }
+.xr-workspace Button { min-height: 64px; min-width: 64px; font-size: 26px; margin: 6px; padding: 8px 14px; flex-shrink: 0; }
+.xr-workspace .primary { min-height: 80px; height: auto; }
+.xr-workspace .row { flex-wrap: wrap; }
+.xr-workspace Label { -unity-text-overflow-position: end; white-space: normal; }
+.xr-workspace .subtle, .xr-workspace .context-copy, .xr-workspace .modal-copy,
+.xr-workspace .small-tip, .xr-workspace .part-data, .xr-workspace .settings-copy { font-size: 26px; }
+.xr-workspace Slider { min-height: 76px; margin: 14px 4px; }
+.xr-workspace .unity-base-slider__tracker { height: 12px; }
+.xr-workspace .unity-base-slider__dragger { width: 44px; height: 44px; margin-top: -16px; }
+.xr-workspace Toggle { min-height: 64px; font-size: 26px; margin: 12px 4px; }
+.xr-workspace .unity-toggle__input { min-width: 56px; min-height: 56px; }
+.xr-workspace TextField, .xr-workspace DropdownField { min-height: 68px; font-size: 26px; margin: 14px 4px; flex-shrink: 0; }
+.xr-workspace .unity-base-field__input { min-height: 60px; font-size: 26px; }
+.xr-workspace .unity-scroller--vertical { width: 48px; }
+.xr-workspace #modal-layer { left: 0; right: 0; top: 0; bottom: 0; background-color: rgb(238, 235, 219); }
+.xr-workspace #modal-safe-area { left: 0; right: 0; top: 0; bottom: 0; padding: 18px; }
+.xr-workspace #modal-dialog { position: relative; width: 100%; min-width: 0; max-width: none; height: 100%; max-height: none; margin: 0; padding: 24px; }
+.xr-workspace #modal-title { font-size: 36px; margin-bottom: 18px; }
+.xr-workspace #modal-nav, .xr-workspace #modal-actions { flex-wrap: wrap; flex-shrink: 0; }
+.xr-workspace #modal-body { flex-grow: 1; min-height: 0; }
+.xr-workspace #collection-panel { left: 0; right: 0; top: 0; bottom: 0; padding: 18px; }
+.xr-workspace .archive-sidebar { width: 240px; }
+.xr-workspace .archive-card { font-size: 26px; }
+.xr-workspace #toast { left: 32px; right: 32px; bottom: 16px; width: auto; font-size: 26px; }
+.xr-workspace #result-panel { width: auto; }
+.xr-workspace #result-extra { height: auto; max-height: none; }
+.xr-workspace #result-reading { height: 420px; }
+.xr-workspace .result-summary-row { flex-wrap: wrap; }
+.xr-workspace .highlight-layout { flex-direction: column; }
+.xr-workspace .highlight-media, .xr-workspace #highlight-inspector { width: 100%; min-width: 0; }
+.xr-workspace #top-bar { padding: 0; background-color: transparent; }
+.xr-workspace #selection-panel { flex-direction: column; }
+.xr-workspace #category-scroll { width: 100%; min-width: 0; height: 170px; }
+.xr-workspace #categories { flex-direction: row; padding: 4px; flex-wrap: wrap; }
+.xr-workspace .category-art { width: 114px; min-width: 114px; height: 68px; font-size: 26px; padding: 8px; }
+.xr-workspace .material-content { padding: 20px; }
+.xr-workspace .tile-name { font-size: 27px; }
+.xr-workspace .tile-state { font-size: 24px; }
+.xr-workspace .part-tile { min-height: 192px; height: 192px; }
+.xr-workspace .material-footnote { font-size: 24px; }
+.xr-workspace #workshop-tools { flex-direction: row; flex-wrap: wrap; background-color: transparent; padding: 0; }
+.xr-workspace .icon-button, .xr-workspace .action-with-icon { padding: 10px 16px; -unity-text-align: middle-center; }
+.xr-workspace .goal-title { font-size: 32px; }
+.xr-workspace .goal-data, .xr-workspace .goal-note .eyebrow { font-size: 24px; height: auto; }
+.xr-workspace .wallet { min-height: 68px; height: auto; padding: 12px; margin: 6px; }
+.xr-workspace .hud-spacer { display: none; }
+.xr-workspace #result-panel { flex-direction: column; }
+.xr-workspace .result-hero { width: 100%; padding: 24px; }
+.xr-workspace .result-detail { width: 100%; padding: 24px; }
+.xr-workspace .result-summary-copy { min-width: 0; width: 100%; }
+.xr-workspace #part-context .part-name, .xr-workspace .power-heading { font-size: 32px; }
+.xr-workspace #height-hud { flex-direction: column; }
+.xr-workspace #xr-reading { flex-grow: 1; flex-shrink: 1; min-height: 0; }
+.xr-workspace #bottom { padding: 12px 24px; margin: 0; flex-shrink: 0; background-color: rgb(223, 224, 204); }
+.xr-workspace #hint { margin: 0 0 8px 0; }
+.xr-workspace #primary { width: 100%; margin: 0; }
+.xr-workspace #hint { color: rgb(39, 64, 63); -unity-text-align: middle-left; }
+.xr-workspace .settings-dialog .settings-tab, .xr-workspace .settings-dialog .settings-segment { font-size: 26px; height: 68px; min-height: 68px; min-width: 96px; }
+.xr-workspace .settings-option-title { font-size: 28px; }
+.xr-workspace .settings-option-description { font-size: 24px; }
+.xr-workspace .settings-dialog .settings-switch .unity-toggle__input { min-width: 64px; min-height: 64px; }
+.xr-workspace .settings-dialog .settings-switch .unity-toggle__checkmark { width: 56px; min-width: 56px; height: 36px; min-height: 36px; }
+.xr-workspace .result-summary-copy Label { font-size: 26px; }
+.xr-workspace .highlights-dialog .highlight-layout { flex-direction: row; height: 650px; min-height: 650px; }
+.xr-workspace .highlights-dialog .highlight-media { width: 54%; margin-right: 16px; min-width: 0; flex-shrink: 0; }
+.xr-workspace .highlights-dialog #highlight-inspector { width: 44%; height: 650px; min-height: 650px; flex-shrink: 0; }
+.xr-workspace .highlights-dialog .highlight-playback { height: auto; flex-wrap: wrap; flex-shrink: 0; }
+.xr-workspace .highlights-dialog .highlight-playback Button { min-width: 110px; height: 68px; }
+.xr-workspace .highlights-dialog .highlight-time { font-size: 24px; }
+.xr-workspace .highlights-dialog .studio-heading { font-size: 28px; }
+.xr-workspace .highlights-dialog .studio-note, .xr-workspace .highlights-dialog .studio-summary { font-size: 24px; }
+.xr-workspace .settings-switch { width: 80px; min-width: 80px; }

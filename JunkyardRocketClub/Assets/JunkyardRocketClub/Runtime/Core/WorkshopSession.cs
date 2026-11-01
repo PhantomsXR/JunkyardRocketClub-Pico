@@ -108,7 +108,7 @@ namespace JunkyardRocketClub
 
         void Start()
         {
-            progress=new ClubProgress(heightWorkshop?System.IO.Path.Combine(Application.persistentDataPath,Tabletop?"height-tabletop-save-v1.json":"height-club-save-v1.json"):null,heightWorkshop);bestHeight=progress.data.best;fill=progress.data.water;
+            progress=new ClubProgress(heightWorkshop?System.IO.Path.Combine(Application.persistentDataPath,"height-club-save-v1.json"):null,heightWorkshop);bestHeight=progress.data.best;fill=progress.data.water;
             if(heightWorkshop)HeightPartCatalog.Migrate(progress.data);
 
             nozzleMode=progress.data.nozzleMode;liquid=System.Array.Find(WorkshopAssets.Active.liquids,d=>d.id==progress.data.liquid)??WorkshopAssets.Active.liquids[0];launchPower=progress.data.launchPower;launchAngle=progress.data.launchAngle;

@@ -1,3 +1,5 @@
+> 当前主交互为立体物体操作，见 [SPATIAL_INTERACTION.md](SPATIAL_INTERACTION.md)。最终后台验收：完整回归 87 项、官方 XRI 模拟器 6 项均通过，见 UnityValidation/pipeline-acceptance.json。按用户要求不构建 APK；尚未做真机验收。以下保留上一版原型记录。
+
 # XR 桌面浏览器设计检查
 
 2026 年 11 月 1 日

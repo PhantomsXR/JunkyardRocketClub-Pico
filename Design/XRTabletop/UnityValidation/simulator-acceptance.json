@@ -1,0 +1,15 @@
+{
+    "passed": true,
+    "stage": "Finished",
+    "failure": "",
+    "layout": "",
+    "checks": [
+        "Official simulator drives the native rig rather than the desktop mouse bridge",
+        "Official XRI Device Simulator prefab instantiated",
+        "Native simulated HMD and two controller devices are active",
+        "Both native near-far controller interactors remain enabled",
+        "Simulated eye height is appropriate for the standing workbench",
+        "Simulator starts in the embodied scene without a flat gameplay panel"
+    ],
+    "errors": []
+}

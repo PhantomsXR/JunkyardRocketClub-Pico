@@ -1,0 +1,23 @@
+{
+  "method": "Unity Roslyn compiler with generated response files; outputs redirected to temporary directory",
+  "targets": [
+    {
+      "target": "runtime",
+      "exitCode": 0,
+      "compilerErrors": 0
+    },
+    {
+      "target": "editor",
+      "exitCode": 0,
+      "compilerErrors": 0
+    },
+    {
+      "target": "player",
+      "exitCode": 0,
+      "compilerErrors": 0
+    }
+  ],
+  "sceneExecution": false,
+  "note": "Compiler checks supplemented by actual Unity full-loop (87 checks) and native simulator (6 checks) acceptance. User requested no player build.",
+  "scope": "Historical compiler snapshot; final refinements were additionally compiled and executed by Unity during the 87-check scene acceptance."
+}

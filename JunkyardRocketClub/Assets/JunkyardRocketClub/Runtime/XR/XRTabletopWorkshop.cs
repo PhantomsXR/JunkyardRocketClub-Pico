@@ -15,6 +15,8 @@ namespace JunkyardRocketClub
         public WorkshopSession Session {get;private set;}
         public Transform Board {get;private set;}
         public XRTabletopConsole Console {get;private set;}
+        public XRSoloWorkspace Workspace {get;private set;}
+        public XRSpatialWorkbench Spatial {get;private set;}
         public float Range {get;private set;}=XRTabletopSpace.DefaultRange;
         public bool Reviewing {get;private set;}
         public bool Playing {get;private set;}
@@ -38,6 +40,9 @@ namespace JunkyardRocketClub
         public void Setup(WorkshopBoot boot)
         {
             Session=boot.session;Session.Tabletop=this;Application.targetFrameRate=72;
+#if UNITY_EDITOR
+            Application.runInBackground=true;
+#endif
             AvatarPrefab=boot.tabletopAvatarPrefab;
             Session.rig.transform.position=new Vector3(0,0,-.35f);
             if(Session.rig.desktop||Session.rig.touch)
@@ -51,16 +56,19 @@ namespace JunkyardRocketClub
             var look=GetComponent<WorkshopLookDevelopment>();if(look)look.enabled=false;
             var sourceFont=WorkshopAssets.Active.uiFont.sourceFontFile;
             if(sourceFont){textFont=TMP_FontAsset.CreateFontAsset(sourceFont);textFont.name="Tabletop runtime CJK";}
-            BuildTable();Console=gameObject.AddComponent<XRTabletopConsole>();Console.Setup(this);ready=true;
+            BuildTable();Workspace=gameObject.AddComponent<XRSoloWorkspace>();Workspace.Setup(this,boot.tabletopKeyboardPrefab);Console=gameObject.AddComponent<XRTabletopConsole>();Console.Setup(this);Spatial=gameObject.AddComponent<XRSpatialWorkbench>();Spatial.Setup(this);ready=true;
             gameObject.AddComponent<XRTabletopPresence>().Setup(this);
         }
+        public void Reveal(Transform source){foreach(var r in source.GetComponentsInChildren<Renderer>(true))if(hidden.Remove(r,out bool old))r.forceRenderingOff=old;}
         void Hide(Renderer r){if(!r)return;if(!hidden.ContainsKey(r))hidden.Add(r,r.forceRenderingOff);r.forceRenderingOff=true;}
         Material Mat(Color c){var m=WorkshopArt.Material(c);materials.Add(m);return m;}
         void BuildTable()
         {
             root=new GameObject("XR tabletop · presentation only");root.transform.SetParent(transform,false);
             var blue=Mat(new Color(.18f,.32f,.52f));var surface=Mat(new Color(.71f,.80f,.87f));var grey=Mat(new Color(.29f,.35f,.42f));
-            WorkshopArt.Shape("Open round trial table",PrimitiveType.Cylinder,root.transform,new Vector3(0,1.01f,.72f),new Vector3(1.24f,.035f,1.24f),surface);
+            var top=WorkshopArt.Shape("Open round trial table",PrimitiveType.Cylinder,root.transform,new Vector3(0,1.01f,.72f),new Vector3(1.24f,.035f,1.24f),surface);
+            var temporaryCollider=top.GetComponent<Collider>();if(temporaryCollider)temporaryCollider.enabled=false;
+            var topCollider=top.AddComponent<MeshCollider>();topCollider.sharedMesh=top.GetComponent<MeshFilter>().sharedMesh;
             WorkshopArt.Shape("Table column",PrimitiveType.Cylinder,root.transform,new Vector3(0,.50f,.72f),new Vector3(.13f,.49f,.13f),blue);
             WorkshopArt.Shape("Stable foot",PrimitiveType.Cylinder,root.transform,new Vector3(0,.025f,.72f),new Vector3(.60f,.025f,.60f),grey);
             WorkshopArt.Shape("Personal assembly jig",PrimitiveType.Cylinder,root.transform,new Vector3(0,1.03f,.10f),new Vector3(.25f,.025f,.25f),blue);
@@ -88,16 +96,19 @@ namespace JunkyardRocketClub
         {
             previousPhase=Session.phase;
             foreach(var r in Session.GetComponentsInChildren<Renderer>(true))
-                if(!r.transform.IsChildOf(root.transform)&&!r.GetComponentInParent<WorkshopPart>())Hide(r);
+                if(!r.transform.IsChildOf(root.transform)&&!r.GetComponentInParent<WorkshopPart>()&&!(Spatial&&Spatial.Owns(r.transform))&&!(Workspace?.Tablet&&r.transform.IsChildOf(Workspace.Tablet)))Hide(r);
             Session.rig.view.GetComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>().renderPostProcessing=false;
             Render(0,false);
+            if(Spatial)Console.Document.gameObject.SetActive(false);
         }
         public void ToggleTools()
         {
             if(ToolsOpen)Club.UI.ActivateCommand("modal-dismiss");
             ToolsOpen=!ToolsOpen;Club.UI.Document.rootVisualElement.style.visibility=ToolsOpen?Visibility.Visible:Visibility.Hidden;
+            if(!ToolsOpen)Workspace?.CloseKeyboard();
             Console.Refresh();
         }
+        public void OpenWorkspace(string command=null){if(!ToolsOpen)ToggleTools();if(!string.IsNullOrEmpty(command))Club.UI.ActivateCommand(command);}
         public void ShowRoomBrowser(){if(!ToolsOpen)ToggleTools();Club.UI.ActivateCommand("friends-open");}
         public bool RayInput(Ray ray,bool press,out float distance){distance=0;return Console!=null&&Console.RayInput(ray,press,out distance);}
         public bool TryScreenAnchor(string id,out Vector3 point)
@@ -108,6 +119,8 @@ namespace JunkyardRocketClub
         public void TogglePlayback(){if(!Reviewing)return;if(ReviewTime>=Duration)ReviewTime=0;Playing=!Playing;Console.Refresh();}
         public void ToggleDetail(){if(!Reviewing)return;detailed=!detailed;RefreshDetail();Console.Refresh();}
         public void RotateDetail(){detailAnchor.Rotate(Vector3.up,30,Space.World);}
+        public void SetDetailAngle(float degrees){if(Reviewing)detailAnchor.rotation=Quaternion.Euler(0,degrees,0);}
+        public float DetailAngle=>detailAnchor?detailAnchor.eulerAngles.y:0;
         void RefreshDetail()
         {
             var source=flights.FirstOrDefault(a=>a.Id==SelectedId);
@@ -159,14 +172,14 @@ namespace JunkyardRocketClub
             {
                 var ray=Session.rig.view.ScreenPointToRay(Mouse.current.position.ReadValue());bool press=Mouse.current.leftButton.wasPressedThisFrame;
                 if(!RayInput(ray,press,out _)&&!Club.UI.RayInput(ray,press,out _)&&press&&Session.CanEdit&&Physics.Raycast(ray,out var hit,8))
-                {var p=hit.collider.GetComponentInParent<WorkshopPart>();if(p&&p.attached){if(!ToolsOpen)ToggleTools();Club.SelectPart(p);}}
+                {var p=hit.collider.GetComponentInParent<WorkshopPart>();if(p&&p.attached){if(!Spatial&&!ToolsOpen)ToggleTools();Club.SelectPart(p);}}
                 if(Keyboard.current?.escapeKey.wasPressedThisFrame==true&&ToolsOpen)ToggleTools();
             }
         }
         void LateUpdate()
         {
             if(!ready||Session.progress==null)return;
-            bool friend=Club.Friends.Active;var net=Club.Friends.Network;var state=net?.State;
+            bool friend=Club.Friends.Active;if(Spatial)Console.Document.gameObject.SetActive(friend);var net=Club.Friends.Network;var state=net?.State;
             if(friend!=wasFriend){ClearFlights();recording=null;liveRun=null;epoch=-1;wasFriend=friend;}
             if(friend&&state!=null)
             {

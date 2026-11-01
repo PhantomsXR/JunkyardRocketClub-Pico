@@ -1,3 +1,5 @@
+> 当前主交互为立体物体操作，见 [SPATIAL_INTERACTION.md](SPATIAL_INTERACTION.md)。最终后台验收：完整回归 87 项、官方 XRI 模拟器 6 项均通过，见 UnityValidation/pipeline-acceptance.json。按用户要求不构建 APK；尚未做真机验收。以下保留上一版原型记录。
+
 # Unity 围桌立体赛场原型
 
 分支为 `codex/xr-tabletop-prototype`。使用 Unity 6000.6.5f1、现有 OpenXR 1.18.0 和 XRI 3.6.1，复用高度工坊的真实装配、物理模拟、蓝图、LAN 房间和权威回放。原型有独立场景和存档。

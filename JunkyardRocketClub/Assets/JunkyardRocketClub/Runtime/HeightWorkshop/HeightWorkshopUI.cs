@@ -101,7 +101,7 @@ namespace JunkyardRocketClub
         void Back(){if(CollectionOpen){collection.Close();return;}CancelSelection();owner.Back();}
         void Primary()
         {
-            if(modalOpen||CollectionOpen)return;
+            if(modalOpen||CollectionOpen||S.Tabletop&&S.Tabletop.Spatial?.Held?.Grab?.isSelected==true)return;
             if(friends!=null&&friends.Active){if(friends.AssemblySurface)FriendPrimary();return;}
             if(owner.Step==HeightStep.Power&&!owner.AssemblyReady){owner.Back();ChooseCategory(S.bottle?PartKind.Nozzle:PartKind.Bottle);Toast("先修复高亮的连接问题，再试飞。");return;}
             if(owner.Step==HeightStep.Power&&owner.Mass>HeightCareerRules.Active.maximumMass){PreflightDetails();return;}
@@ -136,7 +136,7 @@ namespace JunkyardRocketClub
             if(power)RefreshPreparation();if(countdown)Text("countdown",Mathf.CeilToInt(S.CountdownRemaining).ToString());
             if(watch)RefreshFlight(landing);else Show("record-beat",false);
             if(result&&!archive)RefreshResult();
-            if(S.Notice!=null&&S.Notice!=lastNotice){lastNotice=S.Notice;Toast(S.Notice);}RefreshToast();RefreshLayout();RefreshMobileHud();RefreshPlacementBar();RefreshHelpNudge();RefreshRankingReceipt();RefreshRankingLayout();RefreshFriends();sceneShade?.SetFocus(BenchArea,!assemble&&!power);root.Query<HeightIcon>().ForEach(icon=>icon.RefreshColor());ClubLocaleView.ApplyTree(root);FitFriendButtons();
+            if(S.Notice!=null&&S.Notice!=lastNotice){lastNotice=S.Notice;Toast(S.Notice);}RefreshToast();RefreshLayout();RefreshMobileHud();RefreshPlacementBar();RefreshHelpNudge();RefreshRankingReceipt();RefreshRankingLayout();RefreshFriends();sceneShade?.SetFocus(BenchArea,!assemble&&!power);root.Query<HeightIcon>().ForEach(icon=>icon.RefreshColor());ClubLocaleView.ApplyTree(root);FitFriendButtons();RefreshXRWorkspace();
         }
         void ApplySafeArea()
         {
@@ -164,7 +164,7 @@ namespace JunkyardRocketClub
         void ApplyPreferences()
         {
             bool friendSizing=friends!=null&&(friends.Active?!FriendAssemblySurface:modalOpen&&root.Q("modal-dialog").ClassListContains("friends-dialog"));
-            float preference=Mathf.Clamp(S.progress.data.uiScale<=0?1:S.progress.data.uiScale,1,1.5f);settings.scale=friendSizing?1:preference;
+            float preference=Mathf.Clamp(S.progress.data.uiScale<=0?1:S.progress.data.uiScale,1,1.5f);settings.scale=xrWorkspace?1:friendSizing?1:preference;
             hud.EnableInClassList("friends-large",friendSizing&&preference>=1.25f);hud.EnableInClassList("left-handed",LeftHanded);hud.EnableInClassList("high-contrast",S.progress.data.uiHighContrast);
         }
         void RefreshLayout()
@@ -214,7 +214,15 @@ namespace JunkyardRocketClub
         public bool ActivateCommand(string name)
         {var b=root?.Q<Button>(name);if(b==null||!b.enabledInHierarchy||!commands.TryGetValue(b,out var action))return false;action();return true;}
         public bool RayInput(Ray ray,bool pressed,out float distance)
-        {distance=0;if((S.rig.desktop&&!S.Tabletop)||Touch||root?.panel==null||settings.renderMode!=PanelRenderMode.WorldSpace||root.resolvedStyle.visibility!=Visibility.Visible)return false;var plane=new Plane(panelObject.transform.forward,panelObject.transform.position);if(!plane.Raycast(ray,out distance)||distance<0)return false;var p=panelObject.transform.InverseTransformPoint(ray.GetPoint(distance));var point=new Vector2(p.x*500+800,-p.y*500+450);if(point.x<0||point.y<0||point.x>1600||point.y>900)return false;if(pressed){var b=commands.Keys.FirstOrDefault(k=>Visible(k)&&k.enabledInHierarchy&&WorkshopSpatialUI.ElementBounds(root,k).Contains(point));if(b!=null)commands[b]();}return true;}
+        {
+            distance=0;if((S.rig.desktop&&!S.Tabletop)||Touch||root?.panel==null||settings.renderMode!=PanelRenderMode.WorldSpace||root.resolvedStyle.visibility!=Visibility.Visible)return false;
+            var plane=new Plane(panelObject.transform.forward,panelObject.transform.position);if(!plane.Raycast(ray,out distance)||distance<0)return false;
+            var p=panelObject.transform.InverseTransformPoint(ray.GetPoint(distance));var size=document.worldSpaceSize;var point=new Vector2(p.x*500+size.x/2,-p.y*500+size.y/2);
+            if(point.x<0||point.y<0||point.x>size.x||point.y>size.y)return false;
+            if(xrWorkspace)XRDesktopPointer(point,pressed);
+            else if(pressed){var b=commands.Keys.FirstOrDefault(k=>Visible(k)&&k.enabledInHierarchy&&WorkshopSpatialUI.ElementBounds(root,k).Contains(point));if(b!=null)commands[b]();}
+            return true;
+        }
         void Update(){timer+=Time.unscaledDeltaTime;if(timer>=.1f){timer=0;ApplySafeArea();Refresh();}PollShortcuts();}
         void LateUpdate(){if(root==null||!owner.FlightCamera)return;TickMaterialBrowser();UpdateMotion();TickHighlightSharing();root.Q("camera-fade").style.opacity=ReduceMotion?0:owner.FlightCamera.Fade;PositionSockets();HighlightSelection();}
         void OnApplicationFocus(bool focused){if(!focused)CancelMaterialGesture();}

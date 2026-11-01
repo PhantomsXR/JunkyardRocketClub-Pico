@@ -27,6 +27,7 @@ namespace JunkyardRocketClub
             grab.hoverEntered.AddListener(_=>Hover());grab.selectEntered.AddListener(_=>Hover());
             grab.selectExited.AddListener(_=>{if(poured){session.SaveBlueprint();poured=false;}});
         }
+        public void Relocate(Vector3 location){home=location;transform.position=location;var rb=GetComponent<Rigidbody>();if(rb){rb.position=location;if(!rb.isKinematic)rb.linearVelocity=Vector3.zero;}}
         public void Hover(){session.shop?.InspectLiquid(definition,transform);}
         public void DesktopPour()
         {
