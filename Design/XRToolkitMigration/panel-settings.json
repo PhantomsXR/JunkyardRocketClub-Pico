@@ -1,0 +1,75 @@
+{
+    "themeUss": {
+        "instanceID": 1099511663479
+    },
+    "m_DisableNoThemeWarning": false,
+    "m_TargetTexture": {
+        "instanceID": 0
+    },
+    "m_RenderMode": 1,
+    "m_ColliderUpdateMode": 1,
+    "m_ColliderIsTrigger": true,
+    "m_ScaleMode": 0,
+    "m_ReferenceSpritePixelsPerUnit": 100.0,
+    "m_PixelsPerUnit": 500.0,
+    "m_Scale": 1.0,
+    "m_ReferenceDpi": 217.0,
+    "m_FallbackDpi": 96.0,
+    "m_ReferenceResolution": {
+        "x": 1200,
+        "y": 800
+    },
+    "m_ScreenMatchMode": 0,
+    "m_Match": 0.0,
+    "m_SortingOrder": 0.0,
+    "m_TargetDisplay": 0,
+    "m_BindingLogLevel": 0,
+    "m_ClearDepthStencil": true,
+    "m_ClearColor": true,
+    "m_ColorClearValue": {
+        "r": 0.009999999776482582,
+        "g": 0.02500000037252903,
+        "b": 0.017999999225139618,
+        "a": 1.0
+    },
+    "m_VertexBudget": 0,
+    "m_ExtraVertexChannels": 0,
+    "m_TextureSlotCount": 8,
+    "m_DynamicAtlasSettings": {
+        "m_MinAtlasSize": 64,
+        "m_MaxAtlasSize": 4096,
+        "m_MaxSubTextureSize": 64,
+        "m_ActiveFilters": 31
+    },
+    "m_AtlasBlitShader": {
+        "instanceID": 1099511627890
+    },
+    "m_DefaultShader": {
+        "instanceID": 1099511627889
+    },
+    "m_RuntimeGaussianBlurShader": {
+        "instanceID": 1099511627978
+    },
+    "m_RuntimeColorEffectShader": {
+        "instanceID": 1099511627979
+    },
+    "m_RuntimeDropShadowComposite": {
+        "instanceID": 1099511627980
+    },
+    "m_SDFShader": {
+        "instanceID": 1099511627976
+    },
+    "m_BitmapShader": {
+        "instanceID": 1099511627884
+    },
+    "m_SpriteShader": {
+        "instanceID": 1099511627977
+    },
+    "m_ICUDataAsset": {
+        "instanceID": 1099511628436
+    },
+    "forceGammaRendering": false,
+    "textSettings": {
+        "instanceID": 0
+    }
+}

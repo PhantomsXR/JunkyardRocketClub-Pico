@@ -1,0 +1,92 @@
+{
+  "status": "integrated-and-verified-in-editor",
+  "mode": "MR tabletop",
+  "defaultPlayers": 1,
+  "supportedLayouts": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "vendorPackages": [
+    {
+      "name": "Point Grass Renderer",
+      "version": "1.1.0",
+      "path": "JunkyardRocketClub/Assets/Packages/Point-Grass-Renderer",
+      "used": "Original mesh distribution, point buffers and procedural draw component; project grass mesh/material and MR contact bridge."
+    },
+    {
+      "name": "Stylized Tree Pack",
+      "version": "3.0.0",
+      "path": "JunkyardRocketClub/Assets/Stylized Trees Pack",
+      "used": "Trees, bushes, original URP foliage/surface shaders, project material variants."
+    }
+  ],
+  "paidAssetsPurchased": false,
+  "meadowAssetImported": false,
+  "visualDirection": "Meadow-inspired unified ground, grass and foliage palette; no ANGRY MESH assets were purchased or copied.",
+  "editableStyle": "JunkyardRocketClub/Assets/JunkyardRocketClub/Resources/XRLaunchPark/MeadowVegetation/MeadowStyle.asset",
+  "editorMenu": "Junkyard Rocket Club / XR 场景 / Meadow 草木 / 编辑统一风格",
+  "integration": {
+    "grassBlades": 16000,
+    "bladeTriangles": 5,
+    "distribution": "Small mesh with clustered density/length weights and actual clubhouse bounds exclusion; no Terrain object.",
+    "grassShape": "Curved opaque blades, shorter near the feathered edge, no grass colliders.",
+    "contactInputs": "2 native local fingertips + held object + up to 6 fresh visible remote avatar hands. Remote input still uses the existing presence synchronization.",
+    "wind": "Shared direction; grass vertex gusts and vendor foliage/trunk noise; reduced-motion supported.",
+    "materials": "Project variants preserve vendor materials; ground/root/tip and foliage shadow/mid/light colours are edited through one ScriptableObject.",
+    "stereo": "Unity instance/stereo macros in forward and depth passes; procedural shader variant retained in a Resources collection. Hardware stereo not validated.",
+    "mrCamera": "XR device uses SolidColor / Color.clear. Editor preview retains the gradient. This does not install or enable a vendor video-passthrough service.",
+    "sceneScope": "No vendor demo camera, skybox, fog or postprocessing was applied to the authored game scene."
+  },
+  "compatibilityChanges": [
+    {
+      "file": "JunkyardRocketClub/Packages/manifest.json",
+      "change": "Enabled built-in Terrain and Wind modules required by the imported source. Existing URP 17.6.0 retained."
+    },
+    {
+      "file": "JunkyardRocketClub/Assets/Stylized Trees Pack/Shared/Shaders/Editor/GradientGUIDrawer.cs",
+      "change": "GetInstanceID replaced with stable Object.GetHashCode for the editor-only material cache, supporting Unity 6.6."
+    },
+    {
+      "file": "SourceArt/XRStylizedLaunchPark/build_shared_park.py",
+      "change": "Removed baked Kenney trees/bushes; preserved lake, clubhouse and all other authored scenery. Re-exported in background Blender."
+    }
+  ],
+  "validation": {
+    "status": "passed",
+    "headsetValidated": false,
+    "playerBuildRun": false,
+    "finalReport": "Design/XRAdaptiveTabletop/VegetationIntegration/acceptance.json",
+    "checks": 89,
+    "runtimeErrors": 0,
+    "savedSceneReloadVerified": true
+  },
+  "sources": [
+    "https://assetstore.unity.com/packages/3d/vegetation/point-grass-renderer-207854",
+    "https://assetstore.unity.com/packages/3d/vegetation/trees/stylized-tree-pack-261728",
+    "https://laplahce.com/docs/stylized-tree-pack",
+    "https://docs.google.com/document/d/1pIHQAX7tVU2oI7XWsm-ZZnjJfJ2167ma658vPEjoioE/edit",
+    "https://learn.microsoft.com/en-us/windows/mixed-reality/develop/unity/camera-in-unity",
+    "https://docs.unity3d.com/6000.0/Documentation/Manual/SinglePassInstancing.html"
+  ],
+  "grassStyle": {
+    "bladeCount": 16000,
+    "heightMetresBeforeLandscapeScale": [
+      0.008,
+      0.023
+    ],
+    "widthMetresBeforeLandscapeScale": 0.004,
+    "treeWindMetres": 0.008,
+    "foliageFadeDistance": "2 cm transition beyond the vendor near-camera safety gap",
+    "grassShaderVariants": "Procedural draw variant retained; XR stereo variants supplied by Unity."
+  },
+  "previews": [
+    "meadow-overview.png",
+    "meadow-detail.png",
+    "participants-1.png",
+    "participants-2.png",
+    "participants-3.png",
+    "participants-4.png"
+  ]
+}

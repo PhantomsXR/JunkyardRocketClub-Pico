@@ -58,6 +58,7 @@ Material:
     - _GlassSmoothness: 0.86
     - _QueueControl: 0
     - _QueueOffset: 0
+    - _XRMotionVectorsPass: 1
     m_Colors:
     - _GlassTint: {r: 0.6, g: 0.86, b: 0.81, a: 1}
     - _RimColor: {r: 0.07999996, g: 0.18999997, b: 0.21999997, a: 1}

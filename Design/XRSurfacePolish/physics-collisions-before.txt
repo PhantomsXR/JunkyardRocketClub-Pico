@@ -1,0 +1,28 @@
+anchor=(0.70, 0.79, 0.56) yaw=(0.00, 47.00, 0.00) tray=(0.95, 0.79, 0.21)
+part 0 local=(0.43, 0.09, -0.20) size=(0.07, 0.19, 0.07) angle=0 inside=True
+part 1 local=(0.35, 0.09, -0.20) size=(0.07, 0.19, 0.07) angle=0 inside=True
+overlap Desktop material · B01 / Kenney furniture/table parent=Workbench penetration=True depth=0.1014398 dir=(0.00, -1.00, 0.00)
+overlap Desktop material · B01 / Material surface · right parent=XR workshop · real materials and tools penetration=True depth=0.001999915 dir=(0.00, 1.00, 0.00)
+overlap Desktop material · B01 / Desktop material · B01 parent=Junkyard Rocket Club Workshop penetration=False depth=0 dir=(0.00, 0.00, 0.00)
+overlap Desktop material · B01 / Threaded neck collar parent=Visual 330ml 轻瓶 · rounded PET penetration=False depth=0 dir=(0.00, 0.00, 0.00)
+overlap Desktop material · B01 / Moulded thread 0 parent=Visual 330ml 轻瓶 · rounded PET penetration=False depth=0 dir=(0.00, 0.00, 0.00)
+overlap Desktop material · B01 / Moulded thread 1 parent=Visual 330ml 轻瓶 · rounded PET penetration=False depth=0 dir=(0.00, 0.00, 0.00)
+overlap Desktop material · B01 / Moulded thread 2 parent=Visual 330ml 轻瓶 · rounded PET penetration=False depth=0 dir=(0.00, 0.00, 0.00)
+overlap Desktop material · B01 / Moulded thread 0 parent=Visual 330ml 轻瓶 · rounded PET penetration=True depth=0.01801544 dir=(0.00, 1.00, 0.00)
+overlap Desktop material · B01 / Moulded thread 1 parent=Visual 330ml 轻瓶 · rounded PET penetration=True depth=0.02140844 dir=(0.00, 1.00, 0.00)
+overlap Desktop material · B01 / Moulded thread 2 parent=Visual 330ml 轻瓶 · rounded PET penetration=True depth=0.02480143 dir=(0.00, 1.00, 0.00)
+overlap Desktop material · B01 / Threaded neck collar parent=Visual 330ml 轻瓶 · rounded PET penetration=True depth=0.02179879 dir=(0.00, 1.00, 0.00)
+overlap Desktop material · B01 / Kenney furniture/table parent=Workbench penetration=True depth=0.1014398 dir=(0.00, -1.00, 0.00)
+overlap Desktop material · B01 / Material surface · right parent=XR workshop · real materials and tools penetration=True depth=0.001999915 dir=(0.00, 1.00, 0.00)
+overlap Desktop material · B01 / Desktop material · B01 parent=Junkyard Rocket Club Workshop penetration=False depth=0 dir=(0.00, 0.00, 0.00)
+overlap Desktop material · B01 / Threaded neck collar parent=Visual 330ml 轻瓶 · rounded PET penetration=True depth=0.02179879 dir=(0.00, 1.00, 0.00)
+overlap Desktop material · B01 / Moulded thread 0 parent=Visual 330ml 轻瓶 · rounded PET penetration=True depth=0.01801544 dir=(0.00, 1.00, 0.00)
+overlap Desktop material · B01 / Moulded thread 1 parent=Visual 330ml 轻瓶 · rounded PET penetration=True depth=0.02140844 dir=(0.00, 1.00, 0.00)
+overlap Desktop material · B01 / Moulded thread 2 parent=Visual 330ml 轻瓶 · rounded PET penetration=True depth=0.02480143 dir=(0.00, 1.00, 0.00)
+overlap Desktop material · B01 / Moulded thread 0 parent=Visual 330ml 轻瓶 · rounded PET penetration=False depth=0 dir=(0.00, 0.00, 0.00)
+overlap Desktop material · B01 / Moulded thread 1 parent=Visual 330ml 轻瓶 · rounded PET penetration=False depth=0 dir=(0.00, 0.00, 0.00)
+overlap Desktop material · B01 / Moulded thread 2 parent=Visual 330ml 轻瓶 · rounded PET penetration=False depth=0 dir=(0.00, 0.00, 0.00)
+overlap Desktop material · B01 / Threaded neck collar parent=Visual 330ml 轻瓶 · rounded PET penetration=False depth=0 dir=(0.00, 0.00, 0.00)
+after physics:
+pos=(0.82, 0.90, 0.18) local=(0.35, 0.11, -0.16) rot=(16.23, 49.95, 46.19) velocity=(-1.15, -0.28, 1.70) gravity=True kinematic=False inside=True
+pos=(0.77, 0.90, 0.24) local=(0.27, 0.11, -0.16) rot=(15.30, 50.07, 46.24) velocity=(-1.27, -0.29, 1.65) gravity=True kinematic=False inside=True

@@ -1,0 +1,61 @@
+{
+  "date": "2026-11-06",
+  "mode": "MR tabletop / native UI Toolkit",
+  "headsetValidated": false,
+  "installed": false,
+  "changes": {
+    "physicalSelection": "Preserve catalog category, page, expanded row and existing row instances during grab/detach. Physical selection still provides held definition/quantity to assembly sockets.",
+    "tooltips": "Object-linked and catalog item tags face the user every frame using world up; position remains anchored to the object/source; no head roll.",
+    "settlement": "Fixed world-space position at assemblyAnchor + world up 0.28 m; opening orientation faces the viewer, then stays fixed. Expanded production flight details and two actions retained.",
+    "recycling": "Passive rectangular region in front of the material stock, separated by 35 mm. Deliberate tracked release recycles the whole token/bundle, frees its logical slots, preserves permanent unlocks; tracking loss returns instead.",
+    "capacity": "Only the logical count may reject stock: 10 total, counting bundled fin/weight members. Packing tries 0/90/45/135 degree rotations and grows the square outward when needed, without resizing parts or repacking existing material.",
+    "gestures": "Preserve native pinch reader via XRI bypass; OR with wrist/proximal/tip whole-hand closure, index extension guard and 0.72/0.45 hysteresis; gesture handoff retains selection; tracked-hand/focus gating; controller bindings unchanged."
+  },
+  "validation": {
+    "focusedChecks": 44,
+    "focusedPassed": true,
+    "fullRegression": "passed",
+    "headsetValidated": false,
+    "jointGripSource": "Editor fixture injects closure strength; native casting, input reader, selection, tracking and release paths remain real. Physical joint thresholds still require Quest hand testing.",
+    "fullNativeUIChecks": 123,
+    "objectTooltipScaleChecks": 54,
+    "nativeCastAndToggleChecks": 16,
+    "runtimeErrors": 0,
+    "catalogBillboardAndSettlementAnchor": true,
+    "observations": [
+      {
+        "report": "old-tag-assertion.json",
+        "result": "Superseded fixed tag tilt/source-position assertion updated for the requested billboarding geometry."
+      },
+      {
+        "report": "pager-tap-regression.json",
+        "detail": "One full run missed native global pointer dispatch on the first material-next tap despite XRI contact. Retained trace in pager-tap-failure.txt. The unchanged paging path passed the following full run; native shallow-toggle tap trials all passed. Quest input reliability remains unverified."
+      }
+    ],
+    "nativeGroupSocketChecks": 12,
+    "allPassed": true,
+    "buildPassed": true
+  },
+  "evidence": [
+    "acceptance.json",
+    "group-grab-billboard.png",
+    "stock-and-recycle.png",
+    "full-ui-regression.json",
+    "assembly-anchored-results.png",
+    "linked-tooltip-regression.json",
+    "native-grip-toggle-regression.json",
+    "native-socket-regression.json"
+  ],
+  "build": {
+    "result": "Succeeded",
+    "errors": 0,
+    "mode": "Release",
+    "apk": "/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Build/Quest3S-UIFix.apk",
+    "sha256": "a2b7a9b23e2ab9548b9ad431beccd148fe309e2c5666c637f1ba7f7b455479ac",
+    "bytes": 138594986,
+    "revision": "MR native grip and pinch, category-preserving detachment, user-facing tooltips, assembly-anchored results, material recycling and count-only adaptive stock; 2026-11-06",
+    "duration": "Succeeded 0 errors 00:02:49.7762700",
+    "arm64Il2Cpp": true,
+    "zipIntegrity": "passed"
+  }
+}

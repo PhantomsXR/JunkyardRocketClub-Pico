@@ -1,0 +1,2238 @@
+{
+  "assumptions": [
+    "Measured outcomes are replayed as ledger scenarios; these are not 40 freshly simulated flights.",
+    "Same 24-coin commission every two qualifying flights; actual board selection and player behavior are not modeled.",
+    "Research gifts and higher-tier recovery rewards are excluded, so they do not inflate the equipment comparison.",
+    "Optional stress sequence deliberately repeats the measured B04 overpressure explosion every fifth attempt; it is not an estimated failure rate.",
+    "Starting stock is an explicit gifted physical asset. Retained items do not produce cash refunds."
+  ],
+  "unit_prices": {
+    "B09": 16,
+    "B10": 8,
+    "F07": 2,
+    "J06": 8,
+    "J07": 12,
+    "J08": 15,
+    "R03": 1,
+    "U05": 8,
+    "U06": 5,
+    "U07": 18
+  },
+  "policies": {
+    "bare": {
+      "completed": true,
+      "cash": 319,
+      "checks": 80,
+      "total_refill": 156,
+      "total_income": 480,
+      "ledger": [
+        {
+          "attempt": 1,
+          "template": "B02 / F01 / bare",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 0,
+          "cash": 34
+        },
+        {
+          "attempt": 2,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 24,
+          "cash": 53
+        },
+        {
+          "attempt": 3,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 0,
+          "cash": 48
+        },
+        {
+          "attempt": 4,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 24,
+          "cash": 67
+        },
+        {
+          "attempt": 5,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 0,
+          "cash": 62
+        },
+        {
+          "attempt": 6,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 24,
+          "cash": 81
+        },
+        {
+          "attempt": 7,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 0,
+          "cash": 76
+        },
+        {
+          "attempt": 8,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 24,
+          "cash": 95
+        },
+        {
+          "attempt": 9,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 0,
+          "cash": 90
+        },
+        {
+          "attempt": 10,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 24,
+          "cash": 109
+        },
+        {
+          "attempt": 11,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 0,
+          "cash": 104
+        },
+        {
+          "attempt": 12,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 24,
+          "cash": 123
+        },
+        {
+          "attempt": 13,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 0,
+          "cash": 118
+        },
+        {
+          "attempt": 14,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 24,
+          "cash": 137
+        },
+        {
+          "attempt": 15,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 0,
+          "cash": 132
+        },
+        {
+          "attempt": 16,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 24,
+          "cash": 151
+        },
+        {
+          "attempt": 17,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 0,
+          "cash": 146
+        },
+        {
+          "attempt": 18,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 24,
+          "cash": 165
+        },
+        {
+          "attempt": 19,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 0,
+          "cash": 160
+        },
+        {
+          "attempt": 20,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 24,
+          "cash": 179
+        },
+        {
+          "attempt": 21,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 0,
+          "cash": 174
+        },
+        {
+          "attempt": 22,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 24,
+          "cash": 193
+        },
+        {
+          "attempt": 23,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 0,
+          "cash": 188
+        },
+        {
+          "attempt": 24,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 24,
+          "cash": 207
+        },
+        {
+          "attempt": 25,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 0,
+          "cash": 202
+        },
+        {
+          "attempt": 26,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 24,
+          "cash": 221
+        },
+        {
+          "attempt": 27,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 0,
+          "cash": 216
+        },
+        {
+          "attempt": 28,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 24,
+          "cash": 235
+        },
+        {
+          "attempt": 29,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 0,
+          "cash": 230
+        },
+        {
+          "attempt": 30,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 24,
+          "cash": 249
+        },
+        {
+          "attempt": 31,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 0,
+          "cash": 244
+        },
+        {
+          "attempt": 32,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 24,
+          "cash": 263
+        },
+        {
+          "attempt": 33,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 0,
+          "cash": 258
+        },
+        {
+          "attempt": 34,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 24,
+          "cash": 277
+        },
+        {
+          "attempt": 35,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 0,
+          "cash": 272
+        },
+        {
+          "attempt": 36,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 24,
+          "cash": 291
+        },
+        {
+          "attempt": 37,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 0,
+          "cash": 286
+        },
+        {
+          "attempt": 38,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 24,
+          "cash": 305
+        },
+        {
+          "attempt": 39,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 0,
+          "cash": 300
+        },
+        {
+          "attempt": 40,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 24,
+          "cash": 319
+        }
+      ]
+    },
+    "streamer": {
+      "completed": true,
+      "cash": 470,
+      "checks": 80,
+      "total_refill": 0,
+      "total_income": 480,
+      "ledger": [
+        {
+          "attempt": 1,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 29
+        },
+        {
+          "attempt": 2,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 52
+        },
+        {
+          "attempt": 3,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 51
+        },
+        {
+          "attempt": 4,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 74
+        },
+        {
+          "attempt": 5,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 73
+        },
+        {
+          "attempt": 6,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 96
+        },
+        {
+          "attempt": 7,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 95
+        },
+        {
+          "attempt": 8,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 118
+        },
+        {
+          "attempt": 9,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 117
+        },
+        {
+          "attempt": 10,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 140
+        },
+        {
+          "attempt": 11,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 139
+        },
+        {
+          "attempt": 12,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 162
+        },
+        {
+          "attempt": 13,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 161
+        },
+        {
+          "attempt": 14,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 184
+        },
+        {
+          "attempt": 15,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 183
+        },
+        {
+          "attempt": 16,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 206
+        },
+        {
+          "attempt": 17,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 205
+        },
+        {
+          "attempt": 18,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 228
+        },
+        {
+          "attempt": 19,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 227
+        },
+        {
+          "attempt": 20,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 250
+        },
+        {
+          "attempt": 21,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 249
+        },
+        {
+          "attempt": 22,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 272
+        },
+        {
+          "attempt": 23,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 271
+        },
+        {
+          "attempt": 24,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 294
+        },
+        {
+          "attempt": 25,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 293
+        },
+        {
+          "attempt": 26,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 316
+        },
+        {
+          "attempt": 27,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 315
+        },
+        {
+          "attempt": 28,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 338
+        },
+        {
+          "attempt": 29,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 337
+        },
+        {
+          "attempt": 30,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 360
+        },
+        {
+          "attempt": 31,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 359
+        },
+        {
+          "attempt": 32,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 382
+        },
+        {
+          "attempt": 33,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 381
+        },
+        {
+          "attempt": 34,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 404
+        },
+        {
+          "attempt": 35,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 403
+        },
+        {
+          "attempt": 36,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 426
+        },
+        {
+          "attempt": 37,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 425
+        },
+        {
+          "attempt": 38,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 448
+        },
+        {
+          "attempt": 39,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 447
+        },
+        {
+          "attempt": 40,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 470
+        }
+      ]
+    },
+    "parachute": {
+      "completed": true,
+      "cash": 457,
+      "checks": 80,
+      "total_refill": 0,
+      "total_income": 480,
+      "ledger": [
+        {
+          "attempt": 1,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 16
+        },
+        {
+          "attempt": 2,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 39
+        },
+        {
+          "attempt": 3,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 38
+        },
+        {
+          "attempt": 4,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 61
+        },
+        {
+          "attempt": 5,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 60
+        },
+        {
+          "attempt": 6,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 83
+        },
+        {
+          "attempt": 7,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 82
+        },
+        {
+          "attempt": 8,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 105
+        },
+        {
+          "attempt": 9,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 104
+        },
+        {
+          "attempt": 10,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 127
+        },
+        {
+          "attempt": 11,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 126
+        },
+        {
+          "attempt": 12,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 149
+        },
+        {
+          "attempt": 13,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 148
+        },
+        {
+          "attempt": 14,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 171
+        },
+        {
+          "attempt": 15,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 170
+        },
+        {
+          "attempt": 16,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 193
+        },
+        {
+          "attempt": 17,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 192
+        },
+        {
+          "attempt": 18,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 215
+        },
+        {
+          "attempt": 19,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 214
+        },
+        {
+          "attempt": 20,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 237
+        },
+        {
+          "attempt": 21,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 236
+        },
+        {
+          "attempt": 22,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 259
+        },
+        {
+          "attempt": 23,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 258
+        },
+        {
+          "attempt": 24,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 281
+        },
+        {
+          "attempt": 25,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 280
+        },
+        {
+          "attempt": 26,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 303
+        },
+        {
+          "attempt": 27,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 302
+        },
+        {
+          "attempt": 28,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 325
+        },
+        {
+          "attempt": 29,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 324
+        },
+        {
+          "attempt": 30,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 347
+        },
+        {
+          "attempt": 31,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 346
+        },
+        {
+          "attempt": 32,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 369
+        },
+        {
+          "attempt": 33,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 368
+        },
+        {
+          "attempt": 34,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 391
+        },
+        {
+          "attempt": 35,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 390
+        },
+        {
+          "attempt": 36,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 413
+        },
+        {
+          "attempt": 37,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 412
+        },
+        {
+          "attempt": 38,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 435
+        },
+        {
+          "attempt": 39,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 434
+        },
+        {
+          "attempt": 40,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 457
+        }
+      ]
+    },
+    "bare_with_specified_bursts": {
+      "completed": true,
+      "cash": 173,
+      "checks": 80,
+      "total_refill": 206,
+      "total_income": 384,
+      "ledger": [
+        {
+          "attempt": 1,
+          "template": "B02 / F01 / bare",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 0,
+          "cash": 34
+        },
+        {
+          "attempt": 2,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 24,
+          "cash": 53
+        },
+        {
+          "attempt": 3,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 0,
+          "cash": 48
+        },
+        {
+          "attempt": 4,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 24,
+          "cash": 67
+        },
+        {
+          "attempt": 5,
+          "template": "B04 / F04 / bare",
+          "refill": 19,
+          "operating": 1,
+          "replacement_value_lost": 9,
+          "income": 0,
+          "cash": 47
+        },
+        {
+          "attempt": 6,
+          "template": "B02 / F01 / bare",
+          "refill": 3,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 0,
+          "cash": 43
+        },
+        {
+          "attempt": 7,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 24,
+          "cash": 62
+        },
+        {
+          "attempt": 8,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 0,
+          "cash": 57
+        },
+        {
+          "attempt": 9,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 24,
+          "cash": 76
+        },
+        {
+          "attempt": 10,
+          "template": "B04 / F04 / bare",
+          "refill": 10,
+          "operating": 1,
+          "replacement_value_lost": 9,
+          "income": 0,
+          "cash": 65
+        },
+        {
+          "attempt": 11,
+          "template": "B02 / F01 / bare",
+          "refill": 3,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 0,
+          "cash": 61
+        },
+        {
+          "attempt": 12,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 24,
+          "cash": 80
+        },
+        {
+          "attempt": 13,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 0,
+          "cash": 75
+        },
+        {
+          "attempt": 14,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 24,
+          "cash": 94
+        },
+        {
+          "attempt": 15,
+          "template": "B04 / F04 / bare",
+          "refill": 10,
+          "operating": 1,
+          "replacement_value_lost": 9,
+          "income": 0,
+          "cash": 83
+        },
+        {
+          "attempt": 16,
+          "template": "B02 / F01 / bare",
+          "refill": 3,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 0,
+          "cash": 79
+        },
+        {
+          "attempt": 17,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 24,
+          "cash": 98
+        },
+        {
+          "attempt": 18,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 0,
+          "cash": 93
+        },
+        {
+          "attempt": 19,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 24,
+          "cash": 112
+        },
+        {
+          "attempt": 20,
+          "template": "B04 / F04 / bare",
+          "refill": 10,
+          "operating": 1,
+          "replacement_value_lost": 9,
+          "income": 0,
+          "cash": 101
+        },
+        {
+          "attempt": 21,
+          "template": "B02 / F01 / bare",
+          "refill": 3,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 0,
+          "cash": 97
+        },
+        {
+          "attempt": 22,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 24,
+          "cash": 116
+        },
+        {
+          "attempt": 23,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 0,
+          "cash": 111
+        },
+        {
+          "attempt": 24,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 24,
+          "cash": 130
+        },
+        {
+          "attempt": 25,
+          "template": "B04 / F04 / bare",
+          "refill": 10,
+          "operating": 1,
+          "replacement_value_lost": 9,
+          "income": 0,
+          "cash": 119
+        },
+        {
+          "attempt": 26,
+          "template": "B02 / F01 / bare",
+          "refill": 3,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 0,
+          "cash": 115
+        },
+        {
+          "attempt": 27,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 24,
+          "cash": 134
+        },
+        {
+          "attempt": 28,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 0,
+          "cash": 129
+        },
+        {
+          "attempt": 29,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 24,
+          "cash": 148
+        },
+        {
+          "attempt": 30,
+          "template": "B04 / F04 / bare",
+          "refill": 10,
+          "operating": 1,
+          "replacement_value_lost": 9,
+          "income": 0,
+          "cash": 137
+        },
+        {
+          "attempt": 31,
+          "template": "B02 / F01 / bare",
+          "refill": 3,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 0,
+          "cash": 133
+        },
+        {
+          "attempt": 32,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 24,
+          "cash": 152
+        },
+        {
+          "attempt": 33,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 0,
+          "cash": 147
+        },
+        {
+          "attempt": 34,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 24,
+          "cash": 166
+        },
+        {
+          "attempt": 35,
+          "template": "B04 / F04 / bare",
+          "refill": 10,
+          "operating": 1,
+          "replacement_value_lost": 9,
+          "income": 0,
+          "cash": 155
+        },
+        {
+          "attempt": 36,
+          "template": "B02 / F01 / bare",
+          "refill": 3,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 0,
+          "cash": 151
+        },
+        {
+          "attempt": 37,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 24,
+          "cash": 170
+        },
+        {
+          "attempt": 38,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 0,
+          "cash": 165
+        },
+        {
+          "attempt": 39,
+          "template": "B02 / F01 / bare",
+          "refill": 4,
+          "operating": 1,
+          "replacement_value_lost": 4,
+          "income": 24,
+          "cash": 184
+        },
+        {
+          "attempt": 40,
+          "template": "B04 / F04 / bare",
+          "refill": 10,
+          "operating": 1,
+          "replacement_value_lost": 9,
+          "income": 0,
+          "cash": 173
+        }
+      ]
+    },
+    "streamer_with_specified_bursts": {
+      "completed": true,
+      "cash": 293,
+      "checks": 80,
+      "total_refill": 81,
+      "total_income": 384,
+      "ledger": [
+        {
+          "attempt": 1,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 29
+        },
+        {
+          "attempt": 2,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 52
+        },
+        {
+          "attempt": 3,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 51
+        },
+        {
+          "attempt": 4,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 74
+        },
+        {
+          "attempt": 5,
+          "template": "B04 / F04 / bare",
+          "refill": 18,
+          "operating": 1,
+          "replacement_value_lost": 9,
+          "income": 0,
+          "cash": 55
+        },
+        {
+          "attempt": 6,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 54
+        },
+        {
+          "attempt": 7,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 77
+        },
+        {
+          "attempt": 8,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 76
+        },
+        {
+          "attempt": 9,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 99
+        },
+        {
+          "attempt": 10,
+          "template": "B04 / F04 / bare",
+          "refill": 9,
+          "operating": 1,
+          "replacement_value_lost": 9,
+          "income": 0,
+          "cash": 89
+        },
+        {
+          "attempt": 11,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 88
+        },
+        {
+          "attempt": 12,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 111
+        },
+        {
+          "attempt": 13,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 110
+        },
+        {
+          "attempt": 14,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 133
+        },
+        {
+          "attempt": 15,
+          "template": "B04 / F04 / bare",
+          "refill": 9,
+          "operating": 1,
+          "replacement_value_lost": 9,
+          "income": 0,
+          "cash": 123
+        },
+        {
+          "attempt": 16,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 122
+        },
+        {
+          "attempt": 17,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 145
+        },
+        {
+          "attempt": 18,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 144
+        },
+        {
+          "attempt": 19,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 167
+        },
+        {
+          "attempt": 20,
+          "template": "B04 / F04 / bare",
+          "refill": 9,
+          "operating": 1,
+          "replacement_value_lost": 9,
+          "income": 0,
+          "cash": 157
+        },
+        {
+          "attempt": 21,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 156
+        },
+        {
+          "attempt": 22,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 179
+        },
+        {
+          "attempt": 23,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 178
+        },
+        {
+          "attempt": 24,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 201
+        },
+        {
+          "attempt": 25,
+          "template": "B04 / F04 / bare",
+          "refill": 9,
+          "operating": 1,
+          "replacement_value_lost": 9,
+          "income": 0,
+          "cash": 191
+        },
+        {
+          "attempt": 26,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 190
+        },
+        {
+          "attempt": 27,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 213
+        },
+        {
+          "attempt": 28,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 212
+        },
+        {
+          "attempt": 29,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 235
+        },
+        {
+          "attempt": 30,
+          "template": "B04 / F04 / bare",
+          "refill": 9,
+          "operating": 1,
+          "replacement_value_lost": 9,
+          "income": 0,
+          "cash": 225
+        },
+        {
+          "attempt": 31,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 224
+        },
+        {
+          "attempt": 32,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 247
+        },
+        {
+          "attempt": 33,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 246
+        },
+        {
+          "attempt": 34,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 269
+        },
+        {
+          "attempt": 35,
+          "template": "B04 / F04 / bare",
+          "refill": 9,
+          "operating": 1,
+          "replacement_value_lost": 9,
+          "income": 0,
+          "cash": 259
+        },
+        {
+          "attempt": 36,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 258
+        },
+        {
+          "attempt": 37,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 281
+        },
+        {
+          "attempt": 38,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 280
+        },
+        {
+          "attempt": 39,
+          "template": "B02 / F01 / U06",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 303
+        },
+        {
+          "attempt": 40,
+          "template": "B04 / F04 / bare",
+          "refill": 9,
+          "operating": 1,
+          "replacement_value_lost": 9,
+          "income": 0,
+          "cash": 293
+        }
+      ]
+    },
+    "parachute_with_specified_bursts": {
+      "completed": true,
+      "cash": 280,
+      "checks": 80,
+      "total_refill": 81,
+      "total_income": 384,
+      "ledger": [
+        {
+          "attempt": 1,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 16
+        },
+        {
+          "attempt": 2,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 39
+        },
+        {
+          "attempt": 3,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 38
+        },
+        {
+          "attempt": 4,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 61
+        },
+        {
+          "attempt": 5,
+          "template": "B04 / F04 / bare",
+          "refill": 18,
+          "operating": 1,
+          "replacement_value_lost": 9,
+          "income": 0,
+          "cash": 42
+        },
+        {
+          "attempt": 6,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 41
+        },
+        {
+          "attempt": 7,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 64
+        },
+        {
+          "attempt": 8,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 63
+        },
+        {
+          "attempt": 9,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 86
+        },
+        {
+          "attempt": 10,
+          "template": "B04 / F04 / bare",
+          "refill": 9,
+          "operating": 1,
+          "replacement_value_lost": 9,
+          "income": 0,
+          "cash": 76
+        },
+        {
+          "attempt": 11,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 75
+        },
+        {
+          "attempt": 12,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 98
+        },
+        {
+          "attempt": 13,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 97
+        },
+        {
+          "attempt": 14,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 120
+        },
+        {
+          "attempt": 15,
+          "template": "B04 / F04 / bare",
+          "refill": 9,
+          "operating": 1,
+          "replacement_value_lost": 9,
+          "income": 0,
+          "cash": 110
+        },
+        {
+          "attempt": 16,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 109
+        },
+        {
+          "attempt": 17,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 132
+        },
+        {
+          "attempt": 18,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 131
+        },
+        {
+          "attempt": 19,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 154
+        },
+        {
+          "attempt": 20,
+          "template": "B04 / F04 / bare",
+          "refill": 9,
+          "operating": 1,
+          "replacement_value_lost": 9,
+          "income": 0,
+          "cash": 144
+        },
+        {
+          "attempt": 21,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 143
+        },
+        {
+          "attempt": 22,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 166
+        },
+        {
+          "attempt": 23,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 165
+        },
+        {
+          "attempt": 24,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 188
+        },
+        {
+          "attempt": 25,
+          "template": "B04 / F04 / bare",
+          "refill": 9,
+          "operating": 1,
+          "replacement_value_lost": 9,
+          "income": 0,
+          "cash": 178
+        },
+        {
+          "attempt": 26,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 177
+        },
+        {
+          "attempt": 27,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 200
+        },
+        {
+          "attempt": 28,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 199
+        },
+        {
+          "attempt": 29,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 222
+        },
+        {
+          "attempt": 30,
+          "template": "B04 / F04 / bare",
+          "refill": 9,
+          "operating": 1,
+          "replacement_value_lost": 9,
+          "income": 0,
+          "cash": 212
+        },
+        {
+          "attempt": 31,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 211
+        },
+        {
+          "attempt": 32,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 234
+        },
+        {
+          "attempt": 33,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 233
+        },
+        {
+          "attempt": 34,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 256
+        },
+        {
+          "attempt": 35,
+          "template": "B04 / F04 / bare",
+          "refill": 9,
+          "operating": 1,
+          "replacement_value_lost": 9,
+          "income": 0,
+          "cash": 246
+        },
+        {
+          "attempt": 36,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 245
+        },
+        {
+          "attempt": 37,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 268
+        },
+        {
+          "attempt": 38,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 0,
+          "cash": 267
+        },
+        {
+          "attempt": 39,
+          "template": "B02 / F01 / U07",
+          "refill": 0,
+          "operating": 1,
+          "replacement_value_lost": 0,
+          "income": 24,
+          "cash": 290
+        },
+        {
+          "attempt": 40,
+          "template": "B04 / F04 / bare",
+          "refill": 9,
+          "operating": 1,
+          "replacement_value_lost": 9,
+          "income": 0,
+          "cash": 280
+        }
+      ]
+    }
+  },
+  "passed_checks": 482
+}

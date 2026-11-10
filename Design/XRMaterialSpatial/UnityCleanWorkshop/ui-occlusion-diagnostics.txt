@@ -1,0 +1,15 @@
+DOCUMENT Height club · workshop interface mode=WorldSpace order=20 visible=True
+DOCUMENT WorkshopDashboard(Clone) mode=ScreenSpaceOverlay order=0 visible=False
+category-menu pick= enabled=True colliders=Height club · workshop interface/BoxCollider@0.480,Kenney furniture/table/BoxCollider@0.619
+part-B01 pick= enabled=True colliders=Height club · workshop interface/BoxCollider@0.480,Kenney furniture/table/BoxCollider@0.619
+ranking-open pick= enabled=True colliders=Height club · workshop interface/BoxCollider@0.480,Kenney furniture/table/BoxCollider@0.619
+collection-open pick= enabled=True colliders=Height club · workshop interface/BoxCollider@0.480,Kenney furniture/table/BoxCollider@0.619
+friends-open pick= enabled=True colliders=Height club · workshop interface/BoxCollider@0.480,Kenney furniture/table/BoxCollider@0.619
+settings-open pick= enabled=True colliders=Height club · workshop interface/BoxCollider@0.480,Kenney furniture/table/BoxCollider@0.619
+primary pick= enabled=False colliders=Height club · workshop interface/BoxCollider@0.480,Kenney furniture/table/BoxCollider@0.619
+overlap entry focused=True armed=False pressed=False distance=0.003999938 native=1
+lifted focused=True armed=True pressed=False distance=0.02499996 native=0
+hover feedback=True hovered=Height club · workshop interface
+DOWN category-menu 23
+pressed focused=True armed=True pressed=True distance=0.003999938 native=1
+category opened=True

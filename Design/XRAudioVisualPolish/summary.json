@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "headsetValidated": false,
+  "realMicrophoneUsed": false,
+  "buildRun": false,
+  "reports": [
+    {
+      "name": "real-room-soundscape",
+      "passed": true,
+      "checks": 35,
+      "errors": 0
+    },
+    {
+      "name": "lighting",
+      "passed": true,
+      "checks": 33,
+      "errors": 0
+    },
+    {
+      "name": "original-animation",
+      "passed": true,
+      "checks": 24,
+      "errors": 0
+    },
+    {
+      "name": "network-flight",
+      "passed": true,
+      "checks": 17,
+      "errors": 0
+    },
+    {
+      "name": "audio-visual",
+      "passed": true,
+      "checks": 36,
+      "errors": 0
+    }
+  ]
+}

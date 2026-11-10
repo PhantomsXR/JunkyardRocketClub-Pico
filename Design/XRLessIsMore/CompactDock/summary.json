@@ -1,0 +1,49 @@
+{
+  "completed_at": "2026-11-04T04:40:38.402468+08:00",
+  "default_controls": [
+    "quick detach",
+    "assembly complete / launch",
+    "materials",
+    "menu"
+  ],
+  "placement": {
+    "relative_to": "assembly rocket anchor",
+    "row_z_m": -0.218,
+    "row_y_m": -0.007,
+    "spacing_m": 0.076,
+    "circle_diameter_m": 0.04608,
+    "orientation": "same fixed placed-frame plane",
+    "captions": "shared baseline outside each circle"
+  },
+  "disclosure": {
+    "materials_hidden_by_default": true,
+    "menu_hidden_by_default": true,
+    "mutually_exclusive_expansion": true,
+    "phase_transition_returns_to_compact_dock": true
+  },
+  "feedback": {
+    "idle": "white ring",
+    "hover": "solid white disc and dark icon",
+    "press": "10 percent visual shrink and return to wire outline",
+    "hit_geometry": "original circle stays fixed; empty bounding-box corners rejected",
+    "reduced_motion": "geometric shrink disabled; state feedback retained"
+  },
+  "quick_detach": "Explicit mode; native near pinch removes the selected part/group through shared assembly commands. Rotation-ring UI is disabled during detach mode to avoid group priority conflicts.",
+  "validation": {
+    "checks": 99,
+    "runtime_errors": 0,
+    "passed": true,
+    "includes": [
+      "native hover and press",
+      "panel disclosure",
+      "circular hit filter",
+      "native pinch quick detach",
+      "material assembly",
+      "launch",
+      "replay",
+      "blueprint keyboard and save"
+    ]
+  },
+  "build_run": false,
+  "headset_validated": false
+}

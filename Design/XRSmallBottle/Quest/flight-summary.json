@@ -1,0 +1,1096 @@
+{
+  "source": "Quest 3S read-only flight report snapshot",
+  "installedPackage": "club.junkyardrocket.workshop",
+  "installedVersion": "0.1.0 (1)",
+  "lastUpdateShanghai": "2026-11-10 15:07:32",
+  "readOnly": true,
+  "rawFilesInTemporaryDirectoryOnly": true,
+  "validPairsWithDifferentLiquidAndSameDisplayedPressureIgnoringOtherSettings": [],
+  "flights": [
+    {
+      "flight": "397e1039",
+      "timeShanghai": "2026-11-08T19:08:17+08:00",
+      "physicsVersion": 12,
+      "fillPercent": 34,
+      "pressure": 53.0,
+      "preparedPressure": 53.0,
+      "liquid": "cola",
+      "gas": "nitrogen",
+      "height": 31.683,
+      "completed": true,
+      "landed": true,
+      "failure": "",
+      "detached": 0,
+      "parts": [
+        "B01",
+        "P01"
+      ],
+      "research": [],
+      "materials": [
+        {
+          "part": "B01",
+          "state": 2,
+          "reason": "接地冲击",
+          "impactSpeed": 16.379
+        },
+        {
+          "part": "P01",
+          "state": 2,
+          "reason": "接地冲击",
+          "impactSpeed": 16.403
+        }
+      ]
+    },
+    {
+      "flight": "7af325a3",
+      "timeShanghai": "2026-11-09T16:46:02+08:00",
+      "physicsVersion": 12,
+      "fillPercent": 35,
+      "pressure": 61.0,
+      "preparedPressure": 61.0,
+      "liquid": "water",
+      "gas": "air",
+      "height": 38.93,
+      "completed": true,
+      "landed": true,
+      "failure": "",
+      "detached": 0,
+      "parts": [
+        "B01",
+        "F01",
+        "F01",
+        "F01",
+        "P01"
+      ],
+      "research": [],
+      "materials": [
+        {
+          "part": "B01",
+          "state": 1,
+          "reason": "陆地回收",
+          "impactSpeed": 11.273
+        },
+        {
+          "part": "F01",
+          "state": 2,
+          "reason": "接地冲击",
+          "impactSpeed": 11.277
+        },
+        {
+          "part": "F01",
+          "state": 2,
+          "reason": "接地冲击",
+          "impactSpeed": 11.269
+        },
+        {
+          "part": "F01",
+          "state": 2,
+          "reason": "接地冲击",
+          "impactSpeed": 11.279
+        },
+        {
+          "part": "P01",
+          "state": 1,
+          "reason": "陆地回收",
+          "impactSpeed": 11.313
+        }
+      ]
+    },
+    {
+      "flight": "dec8b330",
+      "timeShanghai": "2026-11-09T16:46:38+08:00",
+      "physicsVersion": 12,
+      "fillPercent": 35,
+      "pressure": 32.0,
+      "preparedPressure": 32.0,
+      "liquid": "water",
+      "gas": "air",
+      "height": 20.015,
+      "completed": true,
+      "landed": true,
+      "failure": "",
+      "detached": 0,
+      "parts": [
+        "B01",
+        "P01"
+      ],
+      "research": [],
+      "materials": [
+        {
+          "part": "B01",
+          "state": 2,
+          "reason": "接地冲击",
+          "impactSpeed": 15.237
+        },
+        {
+          "part": "P01",
+          "state": 2,
+          "reason": "接地冲击",
+          "impactSpeed": 15.251
+        }
+      ]
+    },
+    {
+      "flight": "b2077472",
+      "timeShanghai": "2026-11-09T16:49:02+08:00",
+      "physicsVersion": 12,
+      "fillPercent": 35,
+      "pressure": 34.0,
+      "preparedPressure": 34.0,
+      "liquid": "water",
+      "gas": "air",
+      "height": 21.335,
+      "completed": true,
+      "landed": true,
+      "failure": "",
+      "detached": 0,
+      "parts": [
+        "B01",
+        "P01"
+      ],
+      "research": [],
+      "materials": [
+        {
+          "part": "B01",
+          "state": 2,
+          "reason": "接地冲击",
+          "impactSpeed": 15.427
+        },
+        {
+          "part": "P01",
+          "state": 2,
+          "reason": "接地冲击",
+          "impactSpeed": 17.625
+        }
+      ]
+    },
+    {
+      "flight": "deb54ccb",
+      "timeShanghai": "2026-11-09T19:50:54+08:00",
+      "physicsVersion": 12,
+      "fillPercent": 16,
+      "pressure": 47.0,
+      "preparedPressure": 47.0,
+      "liquid": "water",
+      "gas": "air",
+      "height": 25.167,
+      "completed": true,
+      "landed": true,
+      "failure": "",
+      "detached": 0,
+      "parts": [
+        "B01",
+        "P01"
+      ],
+      "research": [],
+      "materials": [
+        {
+          "part": "B01",
+          "state": 2,
+          "reason": "接地冲击",
+          "impactSpeed": 17.905
+        },
+        {
+          "part": "P01",
+          "state": 2,
+          "reason": "接地冲击",
+          "impactSpeed": 17.977
+        }
+      ]
+    },
+    {
+      "flight": "83c462cf",
+      "timeShanghai": "2026-11-09T19:52:18+08:00",
+      "physicsVersion": 12,
+      "fillPercent": 16,
+      "pressure": 98.0,
+      "preparedPressure": 98.0,
+      "liquid": "water",
+      "gas": "air",
+      "height": 75.722,
+      "completed": true,
+      "landed": true,
+      "failure": "",
+      "detached": 1,
+      "parts": [
+        "B03",
+        "F01",
+        "F01",
+        "F01",
+        "N01",
+        "P01"
+      ],
+      "research": [],
+      "materials": [
+        {
+          "part": "P01",
+          "state": 2,
+          "reason": "接地冲击",
+          "impactSpeed": 31.946
+        },
+        {
+          "part": "B03",
+          "state": 2,
+          "reason": "接地冲击",
+          "impactSpeed": 31.946
+        },
+        {
+          "part": "F01",
+          "state": 2,
+          "reason": "接地冲击",
+          "impactSpeed": 9.935
+        },
+        {
+          "part": "F01",
+          "state": 2,
+          "reason": "接地冲击",
+          "impactSpeed": 31.946
+        },
+        {
+          "part": "F01",
+          "state": 2,
+          "reason": "接地冲击",
+          "impactSpeed": 31.946
+        },
+        {
+          "part": "N01",
+          "state": 2,
+          "reason": "接地冲击",
+          "impactSpeed": 31.946
+        }
+      ]
+    },
+    {
+      "flight": "6017e64e",
+      "timeShanghai": "2026-11-09T21:08:10+08:00",
+      "physicsVersion": 12,
+      "fillPercent": 16,
+      "pressure": 96.19999694824219,
+      "preparedPressure": 96.19999694824219,
+      "liquid": "water",
+      "gas": "air",
+      "height": 0.0,
+      "completed": true,
+      "landed": false,
+      "failure": "BOTTLE BURST",
+      "detached": 0,
+      "parts": [
+        "B02",
+        "P01"
+      ],
+      "research": [],
+      "materials": [
+        {
+          "part": "B02",
+          "state": 2,
+          "reason": "瓶体爆裂",
+          "impactSpeed": 0.0
+        },
+        {
+          "part": "P01",
+          "state": 1,
+          "reason": "陆地回收",
+          "impactSpeed": 0.0
+        }
+      ]
+    },
+    {
+      "flight": "98492194",
+      "timeShanghai": "2026-11-09T21:35:36+08:00",
+      "physicsVersion": 12,
+      "fillPercent": 16,
+      "pressure": 96.19999694824219,
+      "preparedPressure": 96.19999694824219,
+      "liquid": "water",
+      "gas": "air",
+      "height": 0.881,
+      "completed": true,
+      "landed": true,
+      "failure": "",
+      "detached": 1,
+      "parts": [
+        "B03",
+        "N03",
+        "F01",
+        "F01",
+        "F01",
+        "P01",
+        "U01",
+        "U07",
+        "U03"
+      ],
+      "research": [],
+      "materials": [
+        {
+          "part": "B03",
+          "state": 2,
+          "reason": "接地冲击",
+          "impactSpeed": 21.019
+        },
+        {
+          "part": "N03",
+          "state": 2,
+          "reason": "接地冲击",
+          "impactSpeed": 21.032
+        },
+        {
+          "part": "F01",
+          "state": 1,
+          "reason": "陆地回收",
+          "impactSpeed": 2.477
+        },
+        {
+          "part": "F01",
+          "state": 2,
+          "reason": "接地冲击",
+          "impactSpeed": 21.022
+        },
+        {
+          "part": "F01",
+          "state": 2,
+          "reason": "接地冲击",
+          "impactSpeed": 21.028
+        },
+        {
+          "part": "U01",
+          "state": 1,
+          "reason": "陆地回收",
+          "impactSpeed": 0.0
+        },
+        {
+          "part": "U03",
+          "state": 2,
+          "reason": "接地冲击",
+          "impactSpeed": 21.022
+        },
+        {
+          "part": "U07",
+          "state": 2,
+          "reason": "接地冲击",
+          "impactSpeed": 21.02
+        },
+        {
+          "part": "P01",
+          "state": 2,
+          "reason": "接地冲击",
+          "impactSpeed": 21.035
+        }
+      ]
+    },
+    {
+      "flight": "d321e908",
+      "timeShanghai": "2026-11-09T21:37:28+08:00",
+      "physicsVersion": 12,
+      "fillPercent": 16,
+      "pressure": 58.0,
+      "preparedPressure": 58.0,
+      "liquid": "water",
+      "gas": "air",
+      "height": 3.227,
+      "completed": true,
+      "landed": true,
+      "failure": "",
+      "detached": 0,
+      "parts": [
+        "B01",
+        "N01",
+        "F01",
+        "F01",
+        "F01",
+        "P01",
+        "U01",
+        "U07"
+      ],
+      "research": [],
+      "materials": [
+        {
+          "part": "F01",
+          "state": 1,
+          "reason": "陆地回收",
+          "impactSpeed": 2.378
+        },
+        {
+          "part": "F01",
+          "state": 1,
+          "reason": "陆地回收",
+          "impactSpeed": 2.371
+        },
+        {
+          "part": "F01",
+          "state": 1,
+          "reason": "陆地回收",
+          "impactSpeed": 2.38
+        },
+        {
+          "part": "U01",
+          "state": 1,
+          "reason": "陆地回收",
+          "impactSpeed": 0.0
+        },
+        {
+          "part": "U07",
+          "state": 1,
+          "reason": "陆地回收",
+          "impactSpeed": 2.366
+        },
+        {
+          "part": "P01",
+          "state": 1,
+          "reason": "陆地回收",
+          "impactSpeed": 2.422
+        },
+        {
+          "part": "B01",
+          "state": 1,
+          "reason": "陆地回收",
+          "impactSpeed": 2.369
+        },
+        {
+          "part": "N01",
+          "state": 1,
+          "reason": "陆地回收",
+          "impactSpeed": 2.452
+        }
+      ]
+    },
+    {
+      "flight": "4ef666e0",
+      "timeShanghai": "2026-11-09T21:38:15+08:00",
+      "physicsVersion": 12,
+      "fillPercent": 29,
+      "pressure": 60.0,
+      "preparedPressure": 60.0,
+      "liquid": "water",
+      "gas": "air",
+      "height": 1.515,
+      "completed": true,
+      "landed": true,
+      "failure": "",
+      "detached": 0,
+      "parts": [
+        "B01",
+        "F01",
+        "F01",
+        "F01",
+        "P01",
+        "N02",
+        "U01",
+        "U07"
+      ],
+      "research": [],
+      "materials": [
+        {
+          "part": "F01",
+          "state": 2,
+          "reason": "接地冲击",
+          "impactSpeed": 9.979
+        },
+        {
+          "part": "F01",
+          "state": 2,
+          "reason": "接地冲击",
+          "impactSpeed": 9.948
+        },
+        {
+          "part": "F01",
+          "state": 2,
+          "reason": "接地冲击",
+          "impactSpeed": 9.973
+        },
+        {
+          "part": "U01",
+          "state": 1,
+          "reason": "陆地回收",
+          "impactSpeed": 0.0
+        },
+        {
+          "part": "U07",
+          "state": 1,
+          "reason": "陆地回收",
+          "impactSpeed": 9.938
+        },
+        {
+          "part": "P01",
+          "state": 1,
+          "reason": "陆地回收",
+          "impactSpeed": 10.082
+        },
+        {
+          "part": "B01",
+          "state": 1,
+          "reason": "陆地回收",
+          "impactSpeed": 9.942
+        },
+        {
+          "part": "N02",
+          "state": 2,
+          "reason": "接地冲击",
+          "impactSpeed": 10.131
+        }
+      ]
+    },
+    {
+      "flight": "8efce1b6",
+      "timeShanghai": "2026-11-09T21:39:33+08:00",
+      "physicsVersion": 12,
+      "fillPercent": 29,
+      "pressure": 60.0,
+      "preparedPressure": 60.0,
+      "liquid": "water",
+      "gas": "air",
+      "height": 0.008,
+      "completed": true,
+      "landed": true,
+      "failure": "LOW THRUST",
+      "detached": 0,
+      "parts": [
+        "B01",
+        "P01",
+        "W01",
+        "F01",
+        "F01",
+        "F01",
+        "U01",
+        "U07"
+      ],
+      "research": [],
+      "materials": [
+        {
+          "part": "F01",
+          "state": 2,
+          "reason": "接地冲击",
+          "impactSpeed": 13.756
+        },
+        {
+          "part": "F01",
+          "state": 2,
+          "reason": "接地冲击",
+          "impactSpeed": 13.608
+        },
+        {
+          "part": "F01",
+          "state": 2,
+          "reason": "接地冲击",
+          "impactSpeed": 14.062
+        },
+        {
+          "part": "U01",
+          "state": 1,
+          "reason": "陆地回收",
+          "impactSpeed": 0.0
+        },
+        {
+          "part": "U07",
+          "state": 2,
+          "reason": "接地冲击",
+          "impactSpeed": 13.573
+        },
+        {
+          "part": "P01",
+          "state": 2,
+          "reason": "接地冲击",
+          "impactSpeed": 14.737
+        },
+        {
+          "part": "B01",
+          "state": 2,
+          "reason": "接地冲击",
+          "impactSpeed": 13.794
+        },
+        {
+          "part": "W01",
+          "state": 1,
+          "reason": "陆地回收",
+          "impactSpeed": 13.756
+        },
+        {
+          "part": "R03",
+          "state": 2,
+          "reason": "随主瓶",
+          "impactSpeed": 0.0
+        }
+      ]
+    },
+    {
+      "flight": "f2c21189",
+      "timeShanghai": "2026-11-09T21:42:45+08:00",
+      "physicsVersion": 12,
+      "fillPercent": 29,
+      "pressure": 60.0,
+      "preparedPressure": 60.0,
+      "liquid": "water",
+      "gas": "air",
+      "height": 9.873,
+      "completed": true,
+      "landed": true,
+      "failure": "",
+      "detached": 1,
+      "parts": [
+        "B01",
+        "W01",
+        "N01",
+        "F01",
+        "F01",
+        "F01",
+        "P01",
+        "U08",
+        "U01",
+        "U03"
+      ],
+      "research": [],
+      "materials": [
+        {
+          "part": "F01",
+          "state": 3,
+          "reason": "未找回",
+          "impactSpeed": 0.0
+        },
+        {
+          "part": "F01",
+          "state": 1,
+          "reason": "陆地回收",
+          "impactSpeed": 13.639
+        },
+        {
+          "part": "F01",
+          "state": 1,
+          "reason": "陆地回收",
+          "impactSpeed": 13.639
+        },
+        {
+          "part": "U01",
+          "state": 1,
+          "reason": "陆地回收",
+          "impactSpeed": 0.0
+        },
+        {
+          "part": "U03",
+          "state": 1,
+          "reason": "陆地回收",
+          "impactSpeed": 13.638
+        },
+        {
+          "part": "P01",
+          "state": 1,
+          "reason": "陆地回收",
+          "impactSpeed": 13.64
+        },
+        {
+          "part": "B01",
+          "state": 1,
+          "reason": "陆地回收",
+          "impactSpeed": 13.639
+        },
+        {
+          "part": "N01",
+          "state": 1,
+          "reason": "陆地回收",
+          "impactSpeed": 13.644
+        },
+        {
+          "part": "W01",
+          "state": 1,
+          "reason": "陆地回收",
+          "impactSpeed": 13.639
+        },
+        {
+          "part": "U08",
+          "state": 4,
+          "reason": "蜂窝压溃 · 吸收 9.29 J",
+          "impactSpeed": 13.638
+        }
+      ]
+    },
+    {
+      "flight": "845e5336",
+      "timeShanghai": "2026-11-09T21:44:54+08:00",
+      "physicsVersion": 12,
+      "fillPercent": 29,
+      "pressure": 57.0,
+      "preparedPressure": 57.0,
+      "liquid": "water",
+      "gas": "air",
+      "height": 0.006,
+      "completed": true,
+      "landed": true,
+      "failure": "LOW THRUST",
+      "detached": 0,
+      "parts": [
+        "B01",
+        "W01",
+        "N01",
+        "P01",
+        "F01",
+        "F01",
+        "F01",
+        "U01",
+        "U08",
+        "U03"
+      ],
+      "research": [],
+      "materials": [
+        {
+          "part": "F01",
+          "state": 1,
+          "reason": "陆地回收",
+          "impactSpeed": 0.265
+        },
+        {
+          "part": "F01",
+          "state": 1,
+          "reason": "陆地回收",
+          "impactSpeed": 0.282
+        },
+        {
+          "part": "F01",
+          "state": 1,
+          "reason": "陆地回收",
+          "impactSpeed": 0.23
+        },
+        {
+          "part": "U01",
+          "state": 1,
+          "reason": "陆地回收",
+          "impactSpeed": 0.0
+        },
+        {
+          "part": "U03",
+          "state": 1,
+          "reason": "陆地回收",
+          "impactSpeed": 0.225
+        },
+        {
+          "part": "P01",
+          "state": 1,
+          "reason": "陆地回收",
+          "impactSpeed": 0.305
+        },
+        {
+          "part": "B01",
+          "state": 1,
+          "reason": "陆地回收",
+          "impactSpeed": 0.268
+        },
+        {
+          "part": "N01",
+          "state": 1,
+          "reason": "陆地回收",
+          "impactSpeed": 0.49
+        },
+        {
+          "part": "W01",
+          "state": 1,
+          "reason": "陆地回收",
+          "impactSpeed": 0.247
+        },
+        {
+          "part": "U08",
+          "state": 1,
+          "reason": "陆地回收",
+          "impactSpeed": 0.405
+        }
+      ]
+    },
+    {
+      "flight": "f8353419",
+      "timeShanghai": "2026-11-10T14:41:53+08:00",
+      "physicsVersion": 12,
+      "fillPercent": 29,
+      "pressure": 140.0,
+      "preparedPressure": 140.0,
+      "liquid": "water",
+      "gas": "air",
+      "height": 106.249,
+      "completed": true,
+      "landed": true,
+      "failure": "",
+      "detached": 1,
+      "parts": [
+        "B08",
+        "N03",
+        "F02",
+        "F02",
+        "F02",
+        "P04",
+        "U07"
+      ],
+      "research": [],
+      "materials": [
+        {
+          "part": "B08",
+          "state": 1,
+          "reason": "陆地回收",
+          "impactSpeed": 3.664
+        },
+        {
+          "part": "N03",
+          "state": 1,
+          "reason": "陆地回收",
+          "impactSpeed": 3.665
+        },
+        {
+          "part": "F02",
+          "state": 2,
+          "reason": "接地冲击",
+          "impactSpeed": 10.042
+        },
+        {
+          "part": "F02",
+          "state": 1,
+          "reason": "陆地回收",
+          "impactSpeed": 3.664
+        },
+        {
+          "part": "F02",
+          "state": 1,
+          "reason": "陆地回收",
+          "impactSpeed": 3.664
+        },
+        {
+          "part": "P04",
+          "state": 1,
+          "reason": "陆地回收",
+          "impactSpeed": 3.665
+        },
+        {
+          "part": "U07",
+          "state": 1,
+          "reason": "陆地回收",
+          "impactSpeed": 3.664
+        }
+      ]
+    },
+    {
+      "flight": "77ee9b46",
+      "timeShanghai": "2026-11-10T14:43:31+08:00",
+      "physicsVersion": 12,
+      "fillPercent": 29,
+      "pressure": 140.0,
+      "preparedPressure": 140.0,
+      "liquid": "water",
+      "gas": "air",
+      "height": 100.128,
+      "completed": true,
+      "landed": true,
+      "failure": "",
+      "detached": 0,
+      "parts": [
+        "B08",
+        "N03",
+        "P04",
+        "U07"
+      ],
+      "research": [],
+      "materials": [
+        {
+          "part": "B08",
+          "state": 1,
+          "reason": "陆地回收",
+          "impactSpeed": 3.547
+        },
+        {
+          "part": "N03",
+          "state": 1,
+          "reason": "陆地回收",
+          "impactSpeed": 3.765
+        },
+        {
+          "part": "P04",
+          "state": 1,
+          "reason": "陆地回收",
+          "impactSpeed": 3.78
+        },
+        {
+          "part": "U07",
+          "state": 1,
+          "reason": "陆地回收",
+          "impactSpeed": 3.552
+        }
+      ]
+    },
+    {
+      "flight": "7f8751c2",
+      "timeShanghai": "2026-11-10T14:44:39+08:00",
+      "physicsVersion": 12,
+      "fillPercent": 29,
+      "pressure": 140.0,
+      "preparedPressure": 140.0,
+      "liquid": "water",
+      "gas": "air",
+      "height": 76.089,
+      "completed": true,
+      "landed": false,
+      "failure": "FLIGHT INTERRUPTED",
+      "detached": 0,
+      "parts": [
+        "B08",
+        "N03",
+        "P04",
+        "U07"
+      ],
+      "research": [],
+      "materials": [
+        {
+          "part": "B08",
+          "state": 3,
+          "reason": "未找回",
+          "impactSpeed": 0.0
+        },
+        {
+          "part": "N03",
+          "state": 3,
+          "reason": "未找回",
+          "impactSpeed": 0.0
+        },
+        {
+          "part": "P04",
+          "state": 3,
+          "reason": "未找回",
+          "impactSpeed": 0.0
+        },
+        {
+          "part": "U07",
+          "state": 3,
+          "reason": "未找回",
+          "impactSpeed": 0.0
+        }
+      ]
+    },
+    {
+      "flight": "9fb19866",
+      "timeShanghai": "2026-11-10T15:13:54+08:00",
+      "physicsVersion": 12,
+      "fillPercent": 29,
+      "pressure": 62.0,
+      "preparedPressure": 62.0,
+      "liquid": "water",
+      "gas": "air",
+      "height": 31.912,
+      "completed": true,
+      "landed": true,
+      "failure": "",
+      "detached": 0,
+      "parts": [
+        "B01",
+        "P01"
+      ],
+      "research": [],
+      "materials": [
+        {
+          "part": "B01",
+          "state": 2,
+          "reason": "接地冲击",
+          "impactSpeed": 17.088
+        },
+        {
+          "part": "P01",
+          "state": 2,
+          "reason": "接地冲击",
+          "impactSpeed": 17.093
+        }
+      ]
+    },
+    {
+      "flight": "eb915c81",
+      "timeShanghai": "2026-11-10T15:14:30+08:00",
+      "physicsVersion": 12,
+      "fillPercent": 20,
+      "pressure": 43.0,
+      "preparedPressure": 43.0,
+      "liquid": "water",
+      "gas": "air",
+      "height": 22.882,
+      "completed": true,
+      "landed": true,
+      "failure": "",
+      "detached": 0,
+      "parts": [
+        "B01",
+        "P01"
+      ],
+      "research": [],
+      "materials": [
+        {
+          "part": "B01",
+          "state": 2,
+          "reason": "接地冲击",
+          "impactSpeed": 15.513
+        },
+        {
+          "part": "P01",
+          "state": 2,
+          "reason": "接地冲击",
+          "impactSpeed": 15.524
+        }
+      ]
+    },
+    {
+      "flight": "b33bb915",
+      "timeShanghai": "2026-11-10T15:15:11+08:00",
+      "physicsVersion": 12,
+      "fillPercent": 24,
+      "pressure": 23.0,
+      "preparedPressure": 23.0,
+      "liquid": "water",
+      "gas": "air",
+      "height": 12.657,
+      "completed": true,
+      "landed": true,
+      "failure": "",
+      "detached": 0,
+      "parts": [
+        "B01",
+        "P01"
+      ],
+      "research": [],
+      "materials": [
+        {
+          "part": "B01",
+          "state": 2,
+          "reason": "接地冲击",
+          "impactSpeed": 12.432
+        },
+        {
+          "part": "P01",
+          "state": 1,
+          "reason": "陆地回收",
+          "impactSpeed": 12.453
+        }
+      ]
+    },
+    {
+      "flight": "c6f48a48",
+      "timeShanghai": "2026-11-10T15:15:49+08:00",
+      "physicsVersion": 12,
+      "fillPercent": 7,
+      "pressure": 30.0,
+      "preparedPressure": 30.0,
+      "liquid": "water",
+      "gas": "air",
+      "height": 8.59,
+      "completed": true,
+      "landed": true,
+      "failure": "",
+      "detached": 0,
+      "parts": [
+        "B01",
+        "P01"
+      ],
+      "research": [],
+      "materials": [
+        {
+          "part": "B01",
+          "state": 2,
+          "reason": "接地冲击",
+          "impactSpeed": 12.226
+        },
+        {
+          "part": "P01",
+          "state": 1,
+          "reason": "陆地回收",
+          "impactSpeed": 12.299
+        }
+      ]
+    }
+  ]
+}

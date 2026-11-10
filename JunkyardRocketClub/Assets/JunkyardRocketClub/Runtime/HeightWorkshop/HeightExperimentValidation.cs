@@ -94,7 +94,7 @@ namespace JunkyardRocketClub
         RocketPartDefinition D(string id)=>s.shop.catalog.First(d=>d.id==id);
         FlightReport Sample()
         {
-            var r=new FlightReport{flightId="sample",missionId="height-club",physicsVersion=FlightReport.CurrentPhysicsVersion,peak=30,launchMass=.2f,maximumAscentTilt=10,buildCost=30,design=new SavedDesign(),
+            var r=new FlightReport{flightId="sample",missionId="height-club",physicsVersion=FlightReport.CurrentPhysicsVersion,peak=30,launchMass=.2f,maximumAscentTilt=10,buildCost=30,completed=true,landed=true,duration=2,design=new SavedDesign{saved=true},
                 launchSpec=new RocketSpec{fill=.3f,pressure=42,units=new[]{new PropulsionUnitSpec{id="root"}}}};
             r.samples.Add(new FlightSample());r.samples.Add(new FlightSample{time=1,height=30});return r;
         }
@@ -115,10 +115,10 @@ namespace JunkyardRocketClub
             Check(b.ExperimentChangeText(a,s.shop.catalog).Contains("30% → 40%")&&b.ChangesFrom(a,s.shop.catalog).Count==1,"A controlled water edit includes concrete before/after values");
             b.launchSpec.fill=.3f;b.design=a.design.Copy();Check(b.ExperimentChangeText(a,s.shop.catalog).Contains("原样复测"),"Unchanged settings are identified as a repeat");
             b.physicsVersion--;Check(!b.ComparableExperiment(a)&&!b.ExperimentMeasurements(a).Contains("较上次"),"Different physics versions are not presented as controlled measurements");
-            var wallet=new ClubProgress(Path.Combine(Path.GetTempPath(),"height-goal-rule-"+Guid.NewGuid().ToString("N")+".json"),true);sample=Sample();wallet.SettleHeight(sample.flightId,sample.peak,true);
-            int earned=wallet.RewardHeightResearch(sample),coins=wallet.data.coins;
+            var wallet=new ClubProgress(Path.Combine(Path.GetTempPath(),"height-goal-rule-"+Guid.NewGuid().ToString("N")+".json"),true);sample=Sample();
+            int earned=wallet.SettleEconomy(sample,s.shop.catalog),coins=wallet.data.coins;
             Check(earned>=single.coins&&wallet.data.heightResearch.Contains("single"),"New research settles through the same rule used by its card");
-            Check(wallet.RewardHeightResearch(sample)==0&&wallet.data.coins==coins,"Completed orders cannot pay twice");
+            Check(wallet.SettleEconomy(sample,s.shop.catalog)==0&&wallet.data.coins==coins,"Completed orders cannot pay twice");
         }
         IEnumerator Fly(float fill)
         {

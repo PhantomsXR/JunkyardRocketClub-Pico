@@ -1,0 +1,25 @@
+{
+  "sources": [
+    {
+      "url": "https://developer.download.nvidia.com/SDK/10/direct3d/Source/Fur/doc/FurShellsAndFins.pdf",
+      "use": "Shell cross sections and silhouette fins; technique reference only."
+    },
+    {
+      "url": "https://tips.hecomi.com/entry/2021/06/27/185835",
+      "use": "Shell taper, root occlusion, per-strand normal and rim lighting."
+    },
+    {
+      "url": "https://github.com/jiaozi158/ShellFurURP/blob/main/Documentation/Multi-PassFur.md",
+      "use": "Non-geometry URP route and explicit depth / depth normals requirements."
+    },
+    {
+      "url": "https://github.com/Propagant/Unity-GrassAndFur",
+      "use": "Unity 6 example; VR and Vulkan unverified, not imported wholesale."
+    },
+    {
+      "url": "https://www.shaderwrangler.com/publications/hairsketch/",
+      "use": "Tangent-based fibre lighting rather than leaf surface lighting."
+    }
+  ],
+  "implementation": "Independent curved-hair volume slices with stored tangents, shells/fins and restrained Kajiya-Kay-style fibre lighting; no copied third-party code."
+}

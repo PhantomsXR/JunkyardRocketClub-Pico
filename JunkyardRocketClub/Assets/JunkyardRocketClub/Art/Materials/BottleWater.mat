@@ -61,6 +61,7 @@ Material:
     - _Refraction: 0.008
     - _WaterSmoothness: 0.82
     - _WaveStrength: 0.001
+    - _XRMotionVectorsPass: 1
     m_Colors:
     - _Slosh: {r: 0.03, g: 0, b: 0, a: 0}
     - _WaterTint: {r: 0.04, g: 0.54999995, b: 0.72, a: 1}

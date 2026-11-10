@@ -1,0 +1,28 @@
+{
+    "passed": true,
+    "buildRun": false,
+    "headsetValidated": false,
+    "failure": "",
+    "checks": [
+        "MR workshop renders native world-space UI Toolkit documents",
+        "Workshop creates no uGUI canvases, buttons, text or rendered texture bridge",
+        "Native XRI UI Toolkit input and panel input configuration are enabled",
+        "Controlled liquid experiment installs B02",
+        "Controlled liquid experiment installs P01",
+        "Controlled liquid experiment installs F01",
+        "Controlled liquid experiment installs U03",
+        "Controlled liquid experiment installs U07",
+        "Liquid comparison enters preparation",
+        "Prepare a real liquid trial at pressure 48",
+        "Actual liquid-comparison flight completes intact: 0.3",
+        "Liquid comparison enters preparation",
+        "Prepare a real liquid trial at pressure 49",
+        "Actual liquid-comparison flight completes intact: 0.4",
+        "Liquid comparison enters preparation",
+        "Prepare a real liquid trial at pressure 48",
+        "Actual liquid-comparison flight completes intact: 0.5",
+        "Three actual launches and all snapshot differences captured before changing task logic",
+        "No runtime errors during real liquid-comparison research flights"
+    ],
+    "errors": []
+}

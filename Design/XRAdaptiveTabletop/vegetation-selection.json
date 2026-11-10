@@ -1,0 +1,82 @@
+{
+  "reviewedOn": "2026-11-04",
+  "status": "Point Grass Renderer and Stylized Tree Pack integrated; saved-scene Editor validation passed 89 checks",
+  "project": {
+    "unity": "6000.6.5f1",
+    "urp": "17.6.0",
+    "mode": "MR tabletop",
+    "players": "1–4"
+  },
+  "linkClarification": "The first Markdown link points to Full Opaque Grass, but its displayed Google Docs URL opens ANGRY MESH Meadow Environment documentation V1.4. Both were reviewed.",
+  "candidates": [
+    {
+      "name": "Point Grass Renderer",
+      "assetId": 207854,
+      "priceUSDExcludingTax": 0,
+      "source": "https://assetstore.unity.com/packages/3d/vegetation/point-grass-renderer-207854",
+      "publisherDescription": "URP; triangle distribution, compute buffers, procedural instancing, density/length and terrain colour sampling, wind/displacement, Shader Graph.",
+      "decision": "First free grass integration candidate. Verify Unity 6 / URP 17, device graphics API, stereo indexing, bounds and interaction before replacement.",
+      "integrationStatus": "Imported from the user-downloaded Unity Asset Store package and used in XRAssemblyStage / XRAssemblyWorkshop."
+    },
+    {
+      "name": "Stylized Tree Pack",
+      "assetId": 261728,
+      "priceUSDExcludingTax": 0,
+      "source": "https://assetstore.unity.com/packages/3d/vegetation/trees/stylized-tree-pack-261728",
+      "documentation": "https://laplahce.com/docs/stylized-tree-pack",
+      "publisherDescription": "Unity 6 and URP supported; 9 trees, 25 bushes, 11 clouds; gradient colours, wind, stylized light, LOD and dither fading.",
+      "decision": "First free trees/bushes candidate. Recolour into one meadow palette. Test foliage overdraw, alpha edges and stereo dither; no published headset performance proof was found.",
+      "integrationStatus": "Imported from the user-downloaded Unity Asset Store package and used in XRAssemblyStage / XRAssemblyWorkshop."
+    },
+    {
+      "name": "Full Opaque Grass Physics & Wind",
+      "assetId": 313863,
+      "priceUSDExcludingTax": 7.99,
+      "source": "https://assetstore.unity.com/packages/vfx/shaders/full-opaque-grass-physics-wind-313863",
+      "publisherDescription": "Opaque grass, global wind manager, mesh painting; mobile/VR variants. Beta interaction supports one target; 2/5 points are trail samples, not simultaneous players.",
+      "decision": "Strong opaque rendering reference and paid alternative. Four-player hands require a different interaction input path. Not purchased."
+    },
+    {
+      "name": "Vegetation Stylized Kit",
+      "assetId": 298238,
+      "priceUSDExcludingTax": 0,
+      "source": "https://assetstore.unity.com/packages/3d/environments/landscapes/vegetation-stylized-kit-298238",
+      "publisherDescription": "10 trees, 8 bushes, 7 flowers, 6 herbs with LODs. Store marks Built-in supported and URP unsupported.",
+      "decision": "Useful secondary model/groundcover candidate; materials and wind require URP adaptation. Do not import its demo renderer settings."
+    },
+    {
+      "name": "Nature Starter Kit 1",
+      "assetId": 49962,
+      "priceUSDExcludingTax": 0,
+      "source": "https://assetstore.unity.com/packages/3d/environments/nature-starter-kit-1-49962",
+      "publisherDescription": "Grass texture, four rocks, one tree, legacy Tree Creator materials; original Unity 5.2.1, release 2016.",
+      "decision": "Composition reference and optional rocks. Lower priority than newer foliage for the Unity 6 URP project; not an interactive grass renderer."
+    },
+    {
+      "name": "Meadow Environment – Stylized Pack",
+      "assetId": 314902,
+      "priceUSDExcludingTax": 60,
+      "source": "https://assetstore.unity.com/packages/3d/environments/fantasy/meadow-environment-stylized-pack-314902",
+      "documentation": "https://docs.google.com/document/d/1pIHQAX7tVU2oI7XWsm-ZZnjJfJ2167ma658vPEjoioE/edit",
+      "publisherDescription": "Unified foliage ecosystem: one ASP Global Settings per scene; GPU wind, global/local tint, AO/SSS, summer/autumn/winter material variants. V1.4 docs specify URP 17.3 template for Unity 6000.3 and newer.",
+      "decision": "Primary visual direction and optional paid unified art source. Import selected assets and correct URP template, not the outdoor demo camera, skybox, postprocessing or 150m shadows. Not purchased; latest store package is V1.6, documentation reviewed is V1.4."
+    }
+  ],
+  "artDirection": {
+    "grass": "Coherent clustered meadow with low groundcover, medium grass and occasional taller edge tufts; broad density/colour patches rather than evenly scattered thin spikes.",
+    "trees": "Soft irregular canopy masses, readable trunks, restrained translucency and local leaf motion; preserve all four seat sightlines.",
+    "ground": "Blend root colour with terrain; reduce blade height and density towards the feathered tabletop apron. Leave lake, paths, pads and interaction areas clear.",
+    "palette": "One editable environment palette shared by ground, grass roots/tips, foliage shadow/light and wind settings; subdued meadow greens with limited warm flower accents.",
+    "motion": "One coherent wind direction, broad travelling gusts, smaller leaf flutter and root-pinned blades; respect reduced-motion preference."
+  },
+  "integrationConstraints": [
+    "Remain MR tabletop; vendor outdoor demo camera, sky, fog and postprocessing must not redefine the experience.",
+    "Use mesh placement for this small tabletop surface; do not introduce a large Terrain merely to scatter grass.",
+    "Decoration remains outside native hand/UI targeting, with no grab interactables or collision blanket.",
+    "Four people can imply eight tracked hands; current XRMeadowField only drives local fingertips and a held object. Do not label that as four-player vegetation interaction.",
+    "Shader opacity does not make black occlude the real environment on OST; evaluate bright foliage and legible separation on the actual headset.",
+    "Keep original vendor assets isolated; create project material/prefab variants and retain package licence/provenance.",
+    "Verify both eyes, alpha/overdraw, wind/contact deformation, 1–4 seat clearances, UI priority and GPU time on the target headset before declaring XR support."
+  ],
+  "nextAction": "Review the integrated tabletop scene; hardware stereo and GPU timings remain to be verified on the target headset."
+}

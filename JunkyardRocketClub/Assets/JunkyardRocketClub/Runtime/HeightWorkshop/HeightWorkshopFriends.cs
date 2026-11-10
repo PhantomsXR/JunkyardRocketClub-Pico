@@ -151,10 +151,16 @@ namespace JunkyardRocketClub
         }
         void OpenFriendCreate()
         {
-            RememberFriendName();var body=OpenModal("创建好友房");root.Q("modal-dialog").AddToClassList("friends-dialog");
-            FriendLabel(body,"选择玩法","friend-section-title");
-            var choices=FriendElement(body,"friends-mode-choices","friend-mode-choices");
-            var description=FriendLabel(body,HeightMatchModes.Description(friendCreateMode),"friend-copy","friends-mode-description");
+            RememberFriendName();var body=OpenModal("创建房间");var dialog=root.Q("modal-dialog");dialog.AddToClassList("friends-dialog");
+            VisualElement modes=body,details=body;
+            if(sharedWindowsOnly)
+            {
+                sharedTabletopModal=false;dialog.AddToClassList("mr-friends-create");
+                var columns=FriendElement(body,"friends-create-columns","friends-create-columns");
+                modes=FriendElement(columns,"friends-create-modes","friends-create-modes");details=FriendElement(columns,"friends-create-details","friends-create-details");
+            }
+            var choices=FriendElement(modes,"friends-mode-choices","friend-mode-choices");
+            var description=FriendLabel(details,HeightMatchModes.Description(friendCreateMode),"friend-copy","friends-mode-description");
             var modeButtons=new Dictionary<HeightMatchMode,Button>();
             foreach(var option in HeightMatchModes.Choices)
             {
@@ -162,8 +168,8 @@ namespace JunkyardRocketClub
                 {friendCreateMode=selectedMode;FriendText(description,HeightMatchModes.Description(selectedMode));foreach(var pair in modeButtons)pair.Value.EnableInClassList("friend-mode-selected",pair.Key==selectedMode);},"friends-mode-"+option);
                 button.EnableInClassList("friend-mode-selected",option==friendCreateMode);modeButtons.Add(option,button);
             }
-            var password=new TextField("房间密码"){name="friends-create-password",isPasswordField=true,maxLength=32};body.Add(password);
-            FriendLabel(body,"可留空；设置后，朋友需要输入 4–32 个字符的密码。","friend-copy");
+            var password=new TextField("房间密码"){name="friends-create-password",isPasswordField=true,maxLength=32};details.Add(password);
+            if(!sharedWindowsOnly)FriendLabel(body,"可留空；设置后，朋友需要输入 4–32 个字符的密码。","friend-copy");
             FriendButton(root.Q("modal-actions"),"返回","back",OpenFriends,"friends-entry-back");
             var create=FriendButton(root.Q("modal-actions"),"创建房间","plus",()=>EnterFriend(true,friendName,null,password.value,friendCreateMode),"friends-create-confirm","friend-primary");
             password.RegisterValueChangedCallback(e=>create.SetEnabled(HeightLanSession.ValidPassword(e.newValue)));
@@ -223,7 +229,7 @@ namespace JunkyardRocketClub
         }
         void ShowFriendMenu()
         {
-            if(!friends.Active)return;var body=OpenModal("这场比赛");root.Q("modal-dialog").AddToClassList("friends-dialog");
+            if(!friends.Active)return;var body=OpenModal("这场比赛");sharedTabletopModal=true;root.Q("modal-dialog").AddToClassList("friends-dialog");
             FriendButton(body,"查看成员","users",ShowFriendMembers,"friends-menu-members");FriendButton(body,"规则","help",ShowFriendRules,"friends-menu-rules");
             if(friends.Network.State?.phase==HeightMatchPhase.Complete)FriendButton(body,"本局数据","chart",ShowFriendMatchData,"friends-match-data");
             FriendButton(body,"离开房间并返回工坊","exit",LeaveFriends,"friends-menu-leave","friend-danger");FriendButton(root.Q("modal-actions"),"返回","back",CloseModal,"modal-close");
@@ -232,7 +238,8 @@ namespace JunkyardRocketClub
         {GUIUtility.systemCopyBuffer=friends.Network.Invite;friendCopiedUntil=Time.unscaledTime+2.5f;RefreshFriends();}
         void ShowFriendMembers()
         {
-            if(!friends.Active)return;var body=OpenModal("这一局的火箭搭子");root.Q("modal-dialog").AddToClassList("friends-dialog");
+            if(sharedWindowsOnly&&owner.XRUI?.Toolkit!=null){owner.XRUI.Toolkit.ShowRoomMembers();return;}
+            if(!friends.Active)return;var body=OpenModal("这一局的火箭搭子");sharedTabletopModal=true;root.Q("modal-dialog").AddToClassList("friends-dialog");
             foreach(var p in FriendMembers())
             {var row=FriendElement(body,null,"friend-member-detail");FriendIdentity(row,p.id);var copy=FriendElement(row,null,"friend-grow");FriendLabel(copy,ClubLocale.Raw(p.name)+(p.id==friends.Network.ClientId?" · 你":""),"friend-player-name");FriendLabel(copy,FriendMemberStatus(p),"friend-caption");}
             FriendButton(root.Q("modal-actions"),"返回","back",CloseModal,"modal-close");

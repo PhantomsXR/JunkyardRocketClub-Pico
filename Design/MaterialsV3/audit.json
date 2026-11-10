@@ -1,0 +1,43 @@
+{
+  "phase": "implemented-and-editor-validated",
+  "approvedCount": 10,
+  "firstEight": [
+    "B09",
+    "B10",
+    "F07",
+    "J06",
+    "J07",
+    "J08",
+    "R03",
+    "U05"
+  ],
+  "rules": [
+    "Implemented: coins buy physical part instances; blueprints and research remain permanent.",
+    "Implemented: intact recovered parts remain in inventory; no cash reward is minted merely for returning owned property.",
+    "Implemented: replace only lost or damaged instances, plus a small declared operating expense; never charge the full assembled craft a second time.",
+    "Implemented: separate engineering build-budget points from physical shop coin prices; old permanent-right prices are not consumable unit prices.",
+    "Implemented: height objectives can count a successful ascent despite later impact damage; safe-recovery objectives additionally require an intact return.",
+    "Implemented: no unconditional +2 flight income; commissions supply income, with low-yield fixed support work when starter equipment is unaffordable.",
+    "Implemented: lost stages, fragments, water landings and retained pieces must be assessed by actual return state, not a blanket failure label.",
+    "Implemented: one root recovery device in the initial ten-part scope; it waits until all delayed propulsion is complete."
+  ],
+  "corrections": [
+    "Foam fin must have lower connection strength and higher drag rather than free stability.",
+    "Heavy serial connector must increase actual connectionLoad, not decorative strength.",
+    "Light tape reduces both mass and reinforcement.",
+    "High-flow valve must be recognised by ability in ignition goals.",
+    "Recovery needs dynamic drag, landing feedback, dedicated objectives and replay parity before sale."
+  ],
+  "sources": [
+    "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/conditions-for-rocket-stability/",
+    "https://www.sciencebuddies.org/science-fair-projects/project-ideas/SpaceEx_p062/space-exploration/model-rocket-recovery",
+    "https://unity.com/how-to/design-balanced-in-game-economy-guide-part-3"
+  ],
+  "openFinding": null,
+  "additionalSources": [
+    "https://store.steampowered.com/news/posts/?appids=220200&enddate=1406238974&feed=steam_community_announcements",
+    "https://store.steampowered.com/app/220200/Kerbal_Space_Program/"
+  ],
+  "evaluation": "Design/MaterialsV3/reevaluate.json",
+  "acceptance": "Design/MaterialsV3/acceptance.json"
+}

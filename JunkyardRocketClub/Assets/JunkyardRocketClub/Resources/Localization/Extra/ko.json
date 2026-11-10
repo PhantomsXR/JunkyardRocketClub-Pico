@@ -90,6 +90,46 @@
       "key": "t_6deab79c1e28",
       "source": "位置已占用或不兼容。可点“更换”接口，或选中部件快拆。",
       "value": "사용 중이거나 호환되지 않는 위치입니다. 교체 위치를 선택하거나 부품을 선택해 분리하세요."
+    },
+    {
+      "key": "xr_notice_bottle_damaged",
+      "source": "瓶体损坏",
+      "value": "병 손상"
+    },
+    {
+      "key": "xr_notice_part_damaged",
+      "source": "部件损坏",
+      "value": "부품 손상"
+    },
+    {
+      "key": "xr_notice_blueprint_saved",
+      "source": "蓝图已保存",
+      "value": "설계도 저장됨"
+    },
+    {
+      "key": "xr_notice_join_failed",
+      "source": "加入房间失败",
+      "value": "방 참가 실패"
+    },
+    {
+      "key": "xr_notice_create_failed",
+      "source": "创建房间失败",
+      "value": "방 생성 실패"
+    },
+    {
+      "key": "xr_notice_materials_full",
+      "source": "材料已满",
+      "value": "재료 한도 도달"
+    },
+    {
+      "key": "xr_notice_liquid_complete",
+      "source": "液量对照完成",
+      "value": "액체량 비교 완료"
+    },
+    {
+      "key": "xr_notice_research_complete",
+      "source": "研究完成",
+      "value": "연구 완료"
     }
   ]
 }

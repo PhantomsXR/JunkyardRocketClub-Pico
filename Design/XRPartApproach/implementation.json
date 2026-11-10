@@ -1,0 +1,72 @@
+{
+  "date": "2026-11-06",
+  "mode": "MR tabletop / native UI Toolkit",
+  "headsetValidated": false,
+  "installed": false,
+  "constantAssemblyScale": {
+    "rootCause": "MeasureScale previously reduced the complete rocket by AssemblyFootprintRadius / current horizontal bounds radius. Wider fins, tape and side stages changed the scale.",
+    "change": "Use the authored assemblyDisplayScale throughout assembly. Remove all accessory-bounds fitting. Keep configured launch/flight scale and physics unchanged.",
+    "validated": [
+      "Eight bottle definitions",
+      "Large-fin quantities 1–4",
+      "Parallel connector plus two side bottles",
+      "Native grouped socket and fin/tape flight cases"
+    ]
+  },
+  "approachFeedback": {
+    "targets": [
+      "Physical material-area pickups",
+      "Mounted rocket parts"
+    ],
+    "entryDistanceMetres": 0.065,
+    "exitDistanceMetres": 0.09,
+    "switchHysteresisMetres": 0.012,
+    "tooltipDelaySeconds": 0.12,
+    "visuals": "Palette-bound mesh brightening and one passive halo; original material property blocks restored on exit.",
+    "text": "Part name and group quantity; grab/snap, complete-group detach or insufficient material-space instruction.",
+    "position": "Horizontal tabletop tooltip beside the workspace, clear of the rotation disk and material menu row.",
+    "input": "No buttons, pointer picking, active collider or interactable; never opens a modal or selects a part.",
+    "dismiss": [
+      "Hand withdrawal",
+      "Native grab",
+      "Tracking/focus loss",
+      "UI hover/capture",
+      "Open windows",
+      "Leave assembly stage"
+    ],
+    "performance": "One reusable tooltip/halo; no duplicated materials per hover or per-part windows. Mesh property data is prepared on the main thread."
+  },
+  "validation": {
+    "focusedChecks": 52,
+    "focusedPassed": true,
+    "nativeGroupSocketChecks": 12,
+    "nativeGroupSocketPassed": true,
+    "finTapeFlightChecks": 16,
+    "finTapeFlightPassed": true,
+    "fullNativeUIChecks": 121,
+    "fullNativeUIPassed": true,
+    "runtimeErrors": 0,
+    "reports": [
+      "focused-regression.json",
+      "bundle-regression.json",
+      "fin-tape-regression.json",
+      "native-ui-regression.json"
+    ]
+  },
+  "screenshots": [
+    "mounted-fin-approach.png",
+    "wide-build-fixed-scale.png"
+  ],
+  "build": {
+    "result": "Succeeded",
+    "errors": 0,
+    "mode": "Release",
+    "apk": "/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Build/Quest3S-UIFix.apk",
+    "sha256": "eacf2dc748f554781aba3c9718ac4c52ee13c45910551d5f1b6776f2b9d0a882",
+    "bytes": 138587018,
+    "revision": "Part proximity highlight and passive tooltip; fixed authored assembly scale; 2026-11-06",
+    "duration": "Succeeded 0 errors 00:02:51.7648800",
+    "arm64Il2Cpp": true,
+    "zipIntegrity": "passed"
+  }
+}

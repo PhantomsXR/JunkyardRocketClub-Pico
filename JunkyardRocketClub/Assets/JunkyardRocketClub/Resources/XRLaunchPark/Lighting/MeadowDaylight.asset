@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f81903cf36a4a4d8b9e2fe39f2081e02, type: 3}
+  m_Name: MeadowDaylight
+  m_EditorClassIdentifier: Assembly-CSharp::JunkyardRocketClub.XRTabletopLightingProfile
+  keyColor: {r: 1, g: 0.95, b: 0.86, a: 1}
+  keyIntensity: 1.35
+  keyEuler: {x: 45, y: -38, z: 0}
+  shadowStrength: 0.76
+  grassShadowInfluence: 0.58
+  propOcclusion: 0.82
+  treeBaseShade: 0.42
+  contactShade: {fileID: 2800000, guid: 0122e524bf1814e1d9dfa448709eb265, type: 3}
+  contactRect: {x: -0.8, y: -0.7, z: 1.6, w: 1.4}
+  contactStrength: 0.34
+  canopyShade: 0.18
+  sky: {r: 0.43, g: 0.52, b: 0.6, a: 1}
+  equator: {r: 0.31, g: 0.38, b: 0.37, a: 1}
+  ground: {r: 0.18, g: 0.2, b: 0.16, a: 1}
+  fillColor: {r: 0.8, g: 0.9, b: 1, a: 1}
+  fillIntensity: 0.14
+  assemblyReflection: {fileID: 8900000, guid: 44aaac78619ab40ada71acfc243189f6, type: 3}
+  parkReflection: {fileID: 8900000, guid: 7e8e41163d6b7472b94df91a45ab9674, type: 3}
+  assemblyIntensity: 0.78
+  parkIntensity: 0.65
+  pipeline: {fileID: 11400000, guid: 2c72eae1713594b76a51c5295eb392bf, type: 2}

@@ -1,0 +1,142 @@
+{
+  "entry": "单人菜单 → 模式 → 自由 MR",
+  "defaultMode": "tabletop",
+  "persistedPreference": "ClubSave.xrFreeRoom",
+  "singlePlayerOnly": true,
+  "landscapeVisible": false,
+  "placement": "whole-rocket native near grab/pinch, tracked release, world-locked launch transform",
+  "placementControls": [
+    "发射",
+    "重新放置",
+    "返回准备"
+  ],
+  "trackingLoss": "cancelled release returns to pickup pose without arming",
+  "flight": {
+    "modelScale": "same as assemblyDisplayScale",
+    "distanceScale": 0.08,
+    "teleportToTabletopPad": false,
+    "simulation": "normal water/gas forces and solver units; former landscape and cradle collisions suspended, isolated flat simulation floor",
+    "resultLocation": "near observing user; fixed after opening"
+  },
+  "roomUnderstanding": {
+    "automaticSurfaceDetection": false,
+    "realFurnitureCollision": false,
+    "roomMeshOcclusion": false,
+    "persistentSpatialAnchor": false
+  },
+  "validation": {
+    "checks": 38,
+    "errors": 0,
+    "nativeNearGrabSimulation": true,
+    "uiButtons": "programmatic action dispatch",
+    "nativeFingertipUi": "deferred by user",
+    "headsetValidated": false,
+    "agentBuiltApk": false
+  },
+  "references": [
+    "https://developers.meta.com/vr/documentation/unity/unity-mr-utility-kit-gs/",
+    "https://github.com/Unity-Technologies/UnityCsReference/blob/master/Modules/UIElements/Core/Clickable.cs"
+  ],
+  "files": [
+    {
+      "path": "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/XR/XRFreeRoomMode.cs",
+      "sha256": "260937812c22476f3f74f09b07fc8ac2973deb1c9ca95027fd2d6394b03a2f5c"
+    },
+    {
+      "path": "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/XR/XRToolkitFreeRoom.cs",
+      "sha256": "431d07bc5356c4934ebe76fbfa0ba48556e2f56a11429dddfb5c1893cf80be98"
+    },
+    {
+      "path": "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/XR/XRTabletopWorkshop.cs",
+      "sha256": "f374d138c6b6b5ce2d6e8a5ae01ea9a71227f2f97ddcb8f477daf7027ba1c27f"
+    },
+    {
+      "path": "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/XR/XRAssemblySceneLayout.cs",
+      "sha256": "0f04e2dc2c1414488a664d9f6172c711c2e4283ee2585ce16024f16678870fa2"
+    },
+    {
+      "path": "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/XR/XRAssemblyPresentation.cs",
+      "sha256": "1510218b8968a618922e953c31cf5a2c1779b848ce701d3786e15c9d6895a5dc"
+    },
+    {
+      "path": "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/XR/XRTabletopFlight.cs",
+      "sha256": "118b8a643b4d68942a1c3ed3b16907d8b678c670e86b556b2933ab1d2fc645b0"
+    },
+    {
+      "path": "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/XR/XRTeleportVisual.cs",
+      "sha256": "3263a22d36c972e8a4ecfe8565c22628ac43308710a4652938659fe65318813c"
+    },
+    {
+      "path": "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/XR/XRParkAtmosphere.cs",
+      "sha256": "919c708cfbde57646084d8a1e7aa2a1c3e8a3b5046b150318d29abcc9b3c2612"
+    },
+    {
+      "path": "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/XR/XRMeadowField.cs",
+      "sha256": "249e0c9bd6f24238f6474c1d1261ef3a29b337647a40354625c7a8453d56fe48"
+    },
+    {
+      "path": "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/XR/XRToolkitWorkshopUI.cs",
+      "sha256": "b599068bfaf1f38da3025259fc3388b8e1606fc7f17440ae5293f991b7f2352a"
+    },
+    {
+      "path": "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/XR/XRToolkitBench.cs",
+      "sha256": "70d3147eb13bc36812903d75b4a0d1c4c9d6d35002febf28583e169bb668ea61"
+    },
+    {
+      "path": "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/XR/XRToolkitWindows.cs",
+      "sha256": "360808292c061a9f3cd607645057062e549de378d9728797e5add77f3605de5c"
+    },
+    {
+      "path": "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/XR/XRToolkitAssemblyGoal.cs",
+      "sha256": "f27a74d81b0e446271b2c63283191738ecf667058f858c90962787ca02585017"
+    },
+    {
+      "path": "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/XR/XRToolkitPartApproach.cs",
+      "sha256": "596d93e820105067683ce873750a193bc102cba6b52fd970d7c01591f638ad0e"
+    },
+    {
+      "path": "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/XR/XRWorkshopController.cs",
+      "sha256": "f5453da4d419791d436cc3709ff4ed125c7a160aa2062de5ed293115596fcce0"
+    },
+    {
+      "path": "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/XR/XRFirstRunTutorial.cs",
+      "sha256": "785e9a64b9275879f234f42ea9b6745dcf52662920e435af623f9952e1f219db"
+    },
+    {
+      "path": "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/Core/ClubProgress.cs",
+      "sha256": "a878f8ce77a1c0b33ebdbd149ab8626122966713f5b1a8480b0cd6e8b3b22311"
+    },
+    {
+      "path": "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/Core/WorkshopBoot.cs",
+      "sha256": "7948571ca496b5e8a9366b71f4853d79ae0d2103426678373bca5feb4152d36e"
+    },
+    {
+      "path": "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/Core/WorkshopSession.cs",
+      "sha256": "c29e97fc022e79c5b4ca88f442b86adaa03cf3ae3482daea60b0f5aec9bdd64e"
+    },
+    {
+      "path": "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/Assembly/RocketPhysics.cs",
+      "sha256": "92163cf29be55526bb8e47fb799cc6e05f26aa73be2b99f3ef866ae306847bd5"
+    },
+    {
+      "path": "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/HeightWorkshop/HeightWorkshop.cs",
+      "sha256": "c491bb8170b9a4a32484d020e56bde5ce279dfac3a0a2b1c62407a731ba58b0c"
+    },
+    {
+      "path": "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/Multiplayer/HeightFriendMatch.cs",
+      "sha256": "ad1a471dff1e8a7fd138abafa48c41af7590ac6642d0e828555e716144c6b23a"
+    },
+    {
+      "path": "JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/XRFreeRoomValidation.cs",
+      "sha256": "34913c3918e3f2fcc590bb400901c890ae00ca1ecc41deacf0e023483c5c572b"
+    },
+    {
+      "path": "JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/XRHologramEditor.cs",
+      "sha256": "75dfe9b3d72a4b859b5e43c55e3168fe45e7ab42135d0fcc38c2569cedc041db"
+    },
+    {
+      "path": "JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/XRToolkitMigrationValidation.cs",
+      "sha256": "39d55ea920ed6787238de84dbe3d83d84d68de3a6523f7167f1296bb4a9dca5c"
+    }
+  ]
+}

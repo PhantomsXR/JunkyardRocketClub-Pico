@@ -1,0 +1,30 @@
+{
+    "passed": [
+        "Dispense native grip sample Nozzle",
+        "Dispense native grip sample Bottle",
+        "Dispense native grip sample Fin",
+        "A single shallow native tap toggles settings-reduce-motion exactly once, trial 0",
+        "A single shallow native tap toggles settings-reduce-motion exactly once, trial 1",
+        "A single shallow native tap toggles settings-reduce-motion exactly once, trial 2",
+        "A single shallow native tap toggles settings-reduce-motion exactly once, trial 3"
+    ],
+    "findings": [
+        "Native cast and pinch acquire the physical Nozzle without manual selection",
+        "Native cast and pinch acquire the physical Bottle without manual selection",
+        "Native cast and pinch acquire the physical Fin without manual selection",
+        "The assembly disk and stock area share the same tabletop height",
+        "A single shallow native tap toggles settings-contrast exactly once, trial 0"
+    ],
+    "gripDetails": [
+        "Nozzle hit=False valid=False canSelect=True pokeHover= hits= mask=1",
+        "Bottle hit=False valid=False canSelect=True pokeHover= hits= mask=1",
+        "Fin hit=False valid=False canSelect=True pokeHover= hits= mask=1"
+    ],
+    "toggleDetails": [
+        "settings-reduce-motion trial=0 target=settings-reduce-motion events=1 before=False after=True",
+        "settings-reduce-motion trial=1 target=settings-reduce-motion-copy events=1 before=True after=False",
+        "settings-reduce-motion trial=2 target=settings-reduce-motion events=1 before=False after=True",
+        "settings-reduce-motion trial=3 target=settings-reduce-motion-copy events=1 before=True after=False",
+        "settings-contrast trial=0 target=settings-contrast events=0 before=False after=False"
+    ]
+}

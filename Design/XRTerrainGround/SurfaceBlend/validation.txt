@@ -1,0 +1,18 @@
+PASS Native TerrainData uses a 129x129 heightfield and three paintable Terrain Layers
+PASS Authoring Terrain and tabletop proxy are never drawn on top of each other
+PASS The lake is a basin below the existing water level
+PASS Broad landforms rise above the former flat ground plane
+PASS One continuous tabletop ground mesh stays below 30,000 triangles: 24384
+PASS Baked ground vertices match the editable TerrainData heightfield
+PASS Continuous surface raycast follows tabletop pose (1.00, 0.00, 0.00) at (0.25, 0.70)
+PASS Continuous surface raycast follows tabletop pose (1.00, 0.00, 0.00) at (0.50, 0.50)
+PASS Continuous surface raycast follows tabletop pose (1.00, 0.00, 0.00) at (0.75, 0.30)
+PASS Continuous surface raycast follows tabletop pose (1.30, 57.00, 0.30) at (0.25, 0.70)
+PASS Continuous surface raycast follows tabletop pose (1.30, 57.00, 0.30) at (0.50, 0.50)
+PASS Continuous surface raycast follows tabletop pose (1.30, 57.00, 0.30) at (0.75, 0.30)
+PASS Continuous surface raycast follows tabletop pose (0.70, 134.00, -0.20) at (0.25, 0.70)
+PASS Continuous surface raycast follows tabletop pose (0.70, 134.00, -0.20) at (0.50, 0.50)
+PASS Continuous surface raycast follows tabletop pose (0.70, 134.00, -0.20) at (0.75, 0.30)
+PASS Rotation/translation/scale preserve surface alignment; max error 0.000062 m
+PASS Runtime preview introduces no interaction-blocking colliders
+PASS Production scene file and tabletop placement remain unchanged during graybox authoring

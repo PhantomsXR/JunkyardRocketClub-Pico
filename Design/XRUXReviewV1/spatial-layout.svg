@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1080" viewBox="0 0 1440 1080" role="img" aria-labelledby="title desc">
+<title id="title">围桌立体赛场空间布局低保真稿</title><desc id="desc">左侧俯视图将手边装配和后方观赛分区，右侧侧视图显示坐姿站姿可调桌高、微缩飞行体积与稳定视点。下方列出六个区域及按需展开的内容。</desc>
+<defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d9dfd2" stroke-width=".7"/></pattern><style>text{font-family:'PingFang SC','Noto Sans CJK SC',sans-serif;fill:#29362c;font-size:18px} .title{font-size:36px;font-weight:500}.section{font-size:22px;font-weight:500}.muted{fill:#5d6a60}.small{font-size:16px}.num{fill:#ad4a25;font-size:20px;font-weight:500}.rule{stroke:#8c9c89;stroke-width:2;fill:none}.soft{fill:#e6ebdd;stroke:#8c9c89;stroke-width:2}.active{fill:#d7e2c9;stroke:#71846b;stroke-width:2}.dash{stroke-dasharray:7 6}.warm{fill:#ad4a25}</style></defs>
+<rect width="1440" height="1080" fill="#f7f5ee"/>
+<text x="56" y="66" class="small muted">JUNKYARD ROCKET CLUB　/　XR UI UX　/　2026.11.02</text>
+<text x="56" y="122" class="title">同一张桌子，手边动手，桌上看飞行</text>
+<text x="56" y="159" class="muted">空间关系评审稿 · 全部尺寸为待测起点 · 不按图上像素折算物理尺寸</text>
+<text x="56" y="221" class="section">俯视分区</text><text x="824" y="221" class="section">侧视与尺度</text>
+<circle cx="398" cy="469" r="248" fill="url(#grid)" stroke="#8c9c89" stroke-width="2"/>
+<path d="M169 564Q398 417 627 564L627 593Q398 835 169 593Z" fill="#d7e2c9" opacity=".6"/>
+<ellipse cx="398" cy="367" rx="151" ry="87" fill="#dbe3d4" stroke="#8c9c89" stroke-width="2"/>
+<path d="M300 374Q365 282 465 342" stroke="#ad4a25" stroke-width="3" fill="none"/>
+<circle cx="422" cy="321" r="5" fill="#ad4a25"/>
+<path d="M292 396V320M285 320H299M285 358H299M285 396H299" class="rule"/>
+<text x="348" y="387">观赛体积</text><text x="353" y="414" class="small muted">只看，不必够到</text>
+<circle cx="398" cy="538" r="57" class="active"/>
+<rect x="381" y="500" width="34" height="69" rx="12" fill="#f7f5ee" stroke="#71846b" stroke-width="2"/>
+<path d="M386 502L398 484L410 502" fill="#ad4a25"/>
+<text x="370" y="606" class="small">装配夹具</text>
+<rect x="201" y="495" width="108" height="85" rx="12" class="soft"/>
+<rect x="218" y="511" width="17" height="44" rx="6" fill="#f7f5ee" stroke="#71846b"/><path d="M249 554V517L275 554Z" fill="#ad4a25"/><circle cx="290" cy="540" r="10" fill="#f7f5ee" stroke="#71846b"/>
+<text x="219" y="605" class="small">材料盘</text>
+<rect x="487" y="495" width="108" height="85" rx="12" class="soft"/>
+<circle cx="521" cy="540" r="17" fill="#f7f5ee" stroke="#71846b"/><path d="M559 558V515M546 515H572" class="rule" stroke-width="5"/>
+<path d="M506 520Q456 484 429 526" stroke="#39748b" stroke-width="3" fill="none"/>
+<text x="494" y="605" class="small">注液 / 打气</text>
+<path d="M294 658Q398 692 502 658" stroke="#71846b" stroke-width="8" fill="none"/>
+<circle cx="398" cy="674" r="13" fill="#ad4a25"/>
+<text x="326" y="713" class="small muted">主动作与取消保持居中</text>
+<path d="M640 475L705 457L718 550L655 568Z" class="soft"/>
+<path d="M650 490L695 477M654 506L699 493M658 522L703 509" class="rule"/>
+<circle cx="398" cy="792" r="27" fill="#b9c8b0" stroke="#71846b" stroke-width="2"/>
+<path d="M343 839Q398 796 453 839" fill="#b9c8b0" stroke="#71846b" stroke-width="2"/>
+<text x="472" y="807">玩家</text><text x="472" y="835" class="small muted">无需绕桌，左右可镜像</text>
+<path d="M150 735H646M150 726V744M646 726V744" class="rule"/>
+<text x="217" y="766" class="small muted">桌面约 1.2–1.4m · 前侧为操作区</text>
+<g fill="#f7f5ee" stroke="#ad4a25" stroke-width="2"><circle cx="450" cy="493" r="15"/><circle cx="191" cy="489" r="15"/><circle cx="603" cy="489" r="15"/><circle cx="535" cy="329" r="15"/><circle cx="507" cy="657" r="15"/><circle cx="712" cy="443" r="15"/></g>
+<g class="num" text-anchor="middle"><text x="450" y="500">1</text><text x="191" y="496">2</text><text x="603" y="496">3</text><text x="535" y="336">4</text><text x="507" y="664">5</text><text x="712" y="450">6</text></g>
+<path d="M813 709H1370" stroke="#bdc8b6" stroke-width="2"/>
+<rect x="943" y="494" width="370" height="18" rx="5" fill="#b9c8b0" stroke="#71846b" stroke-width="2"/>
+<path d="M969 512V706M1286 512V706" stroke="#8c9c89" stroke-width="12"/>
+<rect x="1174" y="304" width="117" height="184" fill="#e6ebdd" opacity=".8" stroke="#71846b" stroke-width="1.5" stroke-dasharray="6 5"/>
+<path d="M1188 485Q1204 278 1262 375" fill="none" stroke="#ad4a25" stroke-width="3"/>
+<text x="1160" y="276" class="small">约 60cm 飞行体积</text>
+<path d="M1316 304V488M1308 304H1324M1308 488H1324" class="rule"/>
+<rect x="1016" y="425" width="30" height="68" rx="10" fill="#e6ebdd" stroke="#71846b" stroke-width="2"/>
+<path d="M1021 426L1031 410L1041 426" fill="#ad4a25"/>
+<circle cx="872" cy="335" r="21" fill="#b9c8b0" stroke="#71846b" stroke-width="2"/>
+<path d="M858 359L865 444L920 470L960 451M865 444L865 575L846 706M865 575L886 706" fill="none" stroke="#8c9c89" stroke-width="10" stroke-linejoin="round"/>
+<path d="M894 339L1203 375M894 339L1031 447" stroke="#8c9c89" stroke-width="1.5" stroke-dasharray="6 6"/>
+<text x="824" y="301" class="small">视点不跟随火箭</text>
+<path d="M943 552H1313" stroke="#8c9c89" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="1003" y="587" class="small muted">坐姿约 0.75m / 站姿约 1.02m</text>
+<text x="1003" y="614" class="small muted">桌高与距离连续可调</text>
+<text x="824" y="758" class="section">显示尺度与真实成绩分离</text>
+<text x="824" y="797">装配：手边大模型，精细操作</text>
+<text x="824" y="829">飞行：等比微缩，稀疏米制刻度</text>
+<text x="824" y="861">超量程：保留真实高度，再统一收全</text>
+<text x="824" y="893">多人：同一回合锁定共享比例</text>
+<path d="M56 911H1384" stroke="#c9d0c3"/>
+<text x="56" y="954" class="num">1</text><text x="83" y="954">夹具 · 放手也能继续操作</text>
+<text x="56" y="993" class="num">2</text><text x="83" y="993">材料 · 焦点才展开说明与购买</text>
+<text x="510" y="954" class="num">3</text><text x="537" y="954">动力 · 注液口不被头锥遮挡</text>
+<text x="510" y="993" class="num">4</text><text x="537" y="993">观赛 · 远处射线，无需伸手</text>
+<text x="966" y="954" class="num">5</text><text x="993" y="954">桌缘 · 发射 / 取消 / 复盘</text>
+<text x="966" y="993" class="num">6</text><text x="993" y="993">册页 · 主动打开，一次一层</text>
+<text x="56" y="1045" class="small muted">设计初稿 · 控制器基线 · 单手可完成 · 最终触达、文字可读性和舒适度需在目标头显验证</text>
+</svg>

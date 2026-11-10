@@ -1,0 +1,77 @@
+{
+  "style": "White circular outlines; near index poke only",
+  "layout": {
+    "dock": {
+      "radius_m": 0.205,
+      "span_degrees": 72,
+      "diameter_mm": 35.84
+    },
+    "materials": {
+      "radius_m": 0.295,
+      "span_degrees": 84,
+      "diameter_mm": 35.84,
+      "max_visible_materials": 5
+    },
+    "menu": {
+      "radius_m": {
+        "material_layer_hidden": 0.295,
+        "material_layer_visible": 0.385
+      },
+      "span_degrees": 60,
+      "diameter_mm": 35.84
+    },
+    "minimum_touch_target_mm": 22,
+    "minimum_gap_mm": 12,
+    "layer_pitch_mm": 90,
+    "orientation": "All radial button faces are parallel to placement surface, local X rotation 90 degrees",
+    "layer_policy": "Materials and menu expand independently. Menu occupies first available layer; moving materials in/out smoothly shifts the visible menu by one layer."
+  },
+  "entrance": {
+    "travel_ms": 260,
+    "stagger_ms": 65,
+    "phrase_gap_ms": 45,
+    "phrase_size": 3,
+    "easing": [
+      0.4,
+      0,
+      0.2,
+      1
+    ],
+    "arc_degrees": 7,
+    "starting_radius_fraction": 0.975,
+    "last_item_settled_ms": 740,
+    "hit_targets": "Disabled during entrance; stationary before interaction",
+    "reduced_motion": "Same stagger; fade only",
+    "reflow_ms": 200
+  },
+  "sources": [
+    {
+      "url": "https://developers.meta.com/horizon/design/touch_bp/",
+      "applied": "Index-first touch, minimum 22 mm target and 12 mm spacing"
+    },
+    {
+      "url": "https://m1.material.io/motion/choreography.html",
+      "applied": "Directional stagger and overlapping arrivals; timing adapted to user request for distinct phrases"
+    },
+    {
+      "url": "https://m1.material.io/motion/duration-easing.html",
+      "applied": "Smooth acceleration and deceleration, shorter movement for smaller distance"
+    }
+  ],
+  "material_content_transition": "First category entry stays fixed during paging and category changes; material options and paging controls retain staggered entrance. Entire layer still animates when shown or hidden.",
+  "exit": {
+    "travel_ms": 140,
+    "reverse_stagger_ms": 28,
+    "arc_degrees": 5,
+    "pointer_interaction": "disabled immediately; root deactivated after the fade finishes"
+  },
+  "paging": {
+    "shape": "upper and lower semicircle",
+    "directions": "up / down",
+    "target_mm": [
+      46.08,
+      23.04
+    ],
+    "gap_mm": 12.8
+  }
+}

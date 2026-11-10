@@ -1,0 +1,82 @@
+{
+  "version": "XR UI R08",
+  "buildRun": false,
+  "headsetValidated": false,
+  "passed": true,
+  "editorChecks": 164,
+  "runtimeErrors": 0,
+  "files": [
+    {
+      "path": "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/XR/XRDesktopMaterials.cs",
+      "sha256": "6b2e0d21b7e56fca5a333e51b68882aed6b1dece961e106773f76ebd587da7f5"
+    },
+    {
+      "path": "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/XR/XRSpatialPartToken.cs",
+      "sha256": "0db0e356927587e73c96ee7970caebc15cb2c12fbba6e68056de5b72b38ca9ba"
+    },
+    {
+      "path": "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/XR/XRToolkitWorkshopUI.cs",
+      "sha256": "2753182a84f3dce5eba90d8d7e58d2a8f4a99e48f804d03475ed9e359e247394"
+    },
+    {
+      "path": "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/XR/XRToolkitModes.cs",
+      "sha256": "f9cd616be2ba3ba54771dda3088c0801e79fcf3881adb9e3da05355429734746"
+    },
+    {
+      "path": "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/XR/XRToolkitBench.cs",
+      "sha256": "bc00277187e467605a0e9c45b9c27462c194033c7a709151e7f3c3c7348c795f"
+    },
+    {
+      "path": "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/XR/XRToolkitRecycling.cs",
+      "sha256": "2c80019c075ae5bd421d3daa17636a71f9f6bf01095d10e4a2e42666e6683850"
+    },
+    {
+      "path": "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/XR/XRToolkitPartApproach.cs",
+      "sha256": "da9cb361dad55f27044ed26c00a1c799fd444c61cc3e5558e29a55407a881083"
+    },
+    {
+      "path": "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/XR/XRToolkitMobileWindows.cs",
+      "sha256": "3cf9dbcbf878a038cf73ff06235075bd3eac07649450e3ce2216155d32bc83fb"
+    },
+    {
+      "path": "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/XR/XRToolkitRoomVoice.cs",
+      "sha256": "9682cecc5b768773a4c3b76c59e7c125890d2a2fb2d0cb14c09da99b9b0ba02f"
+    },
+    {
+      "path": "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/XR/XRWorkshopController.cs",
+      "sha256": "0e7d4ea98412be11083999b834c97fe099424a72ad7afe36e3db645476f89b3b"
+    },
+    {
+      "path": "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/XR/XRSpatialWorkbench.cs",
+      "sha256": "1102f1d810f7d2cccf6f7bf4ff29da89de6dbcad447f1bcf8b555dc310d59a8c"
+    },
+    {
+      "path": "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/HeightWorkshop/HeightWorkshopSharedWindows.cs",
+      "sha256": "e3cd01be6ed1ba4675b7325af4807965064efbaf9cf3039a2a09ffad1f1ba236"
+    },
+    {
+      "path": "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/HeightWorkshop/HeightWorkshopDialogs.cs",
+      "sha256": "16e7ea190392a60bfb3716f04dcffec3e8ad2cb9e751cdd41dd94b372f5ce92b"
+    },
+    {
+      "path": "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/HeightWorkshop/HeightWorkshopFriends.cs",
+      "sha256": "3f68fb2ef91d974fad4d9927ab2b9736c322a679a1386ecd99eb08a19098d364"
+    },
+    {
+      "path": "JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/XRHologramEditor.cs",
+      "sha256": "71833bb7c39b195fbeb9276841619e4b4ac2133c3153e6c729a80a4475051f17"
+    },
+    {
+      "path": "JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/XRToolkitMigrationValidation.cs",
+      "sha256": "8cdeefb9a3bd88e55c8461436a141b7aec2d3a7806fa1b46ce3f0a06a588001b"
+    },
+    {
+      "path": "JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/XRRoomVoiceValidation.cs",
+      "sha256": "64c452b40daa1aedaca49e458457a49ee6c75315871d30f5fb6c47a644019383"
+    },
+    {
+      "path": "JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/XRUIR08Validation.cs",
+      "sha256": "18d2fe49240db1db65ac5be248977f09d2ef90279cdecc8d1ef4b8d3c09e2a4c"
+    }
+  ]
+}

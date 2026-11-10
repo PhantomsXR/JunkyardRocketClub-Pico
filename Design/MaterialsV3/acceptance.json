@@ -1,0 +1,198 @@
+{
+  "status": "passed-editor-validation",
+  "economyVersion": 3,
+  "physicsVersion": 11,
+  "partCount": 45,
+  "newParts": {
+    "B09": {
+      "title": "厚壁汽水瓶",
+      "unitCoins": 16,
+      "buildBudgetPoints": 36
+    },
+    "B10": {
+      "title": "超轻饮料瓶",
+      "unitCoins": 8,
+      "buildBudgetPoints": 19
+    },
+    "F07": {
+      "title": "泡沫宽尾翼",
+      "unitCoins": 2,
+      "buildBudgetPoints": 5
+    },
+    "J06": {
+      "title": "轻量并联架",
+      "unitCoins": 8,
+      "buildBudgetPoints": 11
+    },
+    "J07": {
+      "title": "重载串联接头",
+      "unitCoins": 12,
+      "buildBudgetPoints": 15
+    },
+    "J08": {
+      "title": "大流量延时阀",
+      "unitCoins": 15,
+      "buildBudgetPoints": 19
+    },
+    "R03": {
+      "title": "轻量缠绕带",
+      "unitCoins": 1,
+      "buildBudgetPoints": 3
+    },
+    "U05": {
+      "title": "加长尾翼座",
+      "unitCoins": 8,
+      "buildBudgetPoints": 15
+    },
+    "U06": {
+      "title": "彩带回收器",
+      "unitCoins": 5,
+      "buildBudgetPoints": 9
+    },
+    "U07": {
+      "title": "小型降落伞",
+      "unitCoins": 18,
+      "buildBudgetPoints": 18
+    }
+  },
+  "rules": {
+    "operatingCoins": 1,
+    "ordinaryFlightGrant": 0,
+    "supportCoins": 4,
+    "commissionRewards": {
+      "repeat": 24,
+      "water": 28,
+      "budget": 24,
+      "stable": 28,
+      "single": 24,
+      "gas": 28,
+      "double": 32,
+      "delay": 36,
+      "recovery": 36,
+      "soft-landing": 44,
+      "heavy-recovery": 52
+    },
+    "supportTarget": "Missing B02 + P01 + N01 + 3 F01 + U06 material prices, plus two operating fees",
+    "emptyInventorySupportTarget": 18,
+    "repeatCommissionRewards": {
+      "repeat": 12,
+      "water": 16,
+      "budget": 12,
+      "stable": 14,
+      "single": 12,
+      "gas": 14,
+      "double": 16,
+      "delay": 20,
+      "recovery": 16,
+      "soft-landing": 20,
+      "heavy-recovery": 24
+    },
+    "friendRoundCoins": 8,
+    "friendMinimumScoreDecimetres": 50
+  },
+  "validation": {
+    "inventory": {
+      "passed": true,
+      "checks": 59,
+      "evidence": "Design/EconomyAudit20261108/inventory-validation.json"
+    },
+    "actualPhysics": {
+      "passed": true,
+      "checks": 196,
+      "evidence": "Design/EconomyAudit20261108/flight-validation.json"
+    },
+    "PC": {
+      "passed": true,
+      "checks": 39,
+      "evidence": "Design/EconomyAudit20261108/PC/validation.json"
+    },
+    "Phone": {
+      "passed": true,
+      "checks": 39,
+      "evidence": "Design/EconomyAudit20261108/Phone/validation.json"
+    },
+    "MR": {
+      "passed": true,
+      "checks": 55,
+      "evidence": "Design/EconomyAudit20261108/MR/validation.json"
+    }
+  },
+  "unityChecks": 388,
+  "actualPhysicsFlights": 32,
+  "additionalNativeCareerFlights": 2,
+  "measurements": [
+    {
+      "peak": 31.209644317626953,
+      "duration": 6.9027557373046875,
+      "landingSpeed": 10.065300941467285,
+      "launchMass": 0.23301860690116882,
+      "device": null,
+      "lostPieces": 4
+    },
+    {
+      "peak": 31.209644317626953,
+      "duration": 6.9027557373046875,
+      "landingSpeed": 10.06533432006836,
+      "launchMass": 0.23301860690116882,
+      "device": null,
+      "lostPieces": 4
+    },
+    {
+      "peak": 27.340412139892578,
+      "duration": 9.611133575439453,
+      "landingSpeed": 4.496894359588623,
+      "launchMass": 0.24201861023902893,
+      "device": "U06",
+      "lostPieces": 0
+    },
+    {
+      "peak": 22.906097412109375,
+      "duration": 12.805675506591797,
+      "landingSpeed": 2.651063919067383,
+      "launchMass": 0.2550186216831207,
+      "device": "U07",
+      "lostPieces": 0
+    }
+  ],
+  "ledgerScenarioChecks": 912,
+  "configHashes": {
+    "HeightParts.json": "be5ec018241469b5c1069538b79aa2065248711f0507bc57c6b272876672bf8b",
+    "HeightCareerRules.json": "f7be4367a5a9c86c0ab3507ed22382ee2660cc5fb26e7a4fc08681a071a91f53",
+    "ClubEconomyRules.json": "58d8fec848761876037c70e19f9daeb9059c44492dbe5ebda500df81e01f35ad"
+  },
+  "taskDiffCheck": "passed",
+  "sourceMetadata": "present",
+  "limits": [
+    "PC and phone use real Editor mouse/touch events; MR uses native XRI fingertip simulation, not physical devices.",
+    "Inventory and per-part impact damage are game rules; visual effects reuse existing and procedural art.",
+    "Ledger scenarios replay measured outcomes with explicit assumptions; they are not player-behavior or long-term retention measurements.",
+    "Physics versions and catalog hashes changed; matching clients and verification workers are required for publication."
+  ],
+  "buildProduced": false,
+  "deployed": false,
+  "committed": false,
+  "restoredPreview": {
+    "playing": true,
+    "freePlay": true,
+    "simulator": true,
+    "placed": true,
+    "ready": true,
+    "pointAndClick": false,
+    "validationArmed": false,
+    "scene": "Assets/JunkyardRocketClub/Scenes/XRAssemblyWorkshop.unity",
+    "deviceMode": "Controller",
+    "mainCamera": "Main Camera",
+    "simulatorCount": 1,
+    "farInteractors": 0,
+    "pokeInteractors": 2,
+    "uiSurfaces": 10,
+    "headPosition": {
+      "x": 0.0,
+      "y": 1.3614399433135986,
+      "z": -0.3499999940395355
+    }
+  },
+  "balanceAudit": "Design/EconomyAudit20261108/audit.md",
+  "historicalLedgerScenarioChecks": 482,
+  "ledgerEvidence": "Design/EconomyAudit20261108/balance-after.json"
+}

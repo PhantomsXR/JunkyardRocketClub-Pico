@@ -1,0 +1,28 @@
+{
+  "completed_at": "2026-11-04T01:32:53.299245+08:00",
+  "reference": "User attachment codex-clipboard-5489ebbc-b3a6-47c4-b8ee-cf836e0913c1.png",
+  "appearance": {
+    "core_pixels": 1.05,
+    "core_opacity": 0.94,
+    "halo_pixels": 2.6,
+    "halo_opacity": 0.16,
+    "palm": "transparent",
+    "wrist": "tracked wrist-to-palm smooth fade",
+    "bloom_required": false
+  },
+  "geometry": "One baked Loop subdivision step on visual meshes only; original XRI prefabs, bones, interaction colliders and native hand tracking preserved. No runtime mesh baking.",
+  "quest_vertices_per_hand": 5406,
+  "android_xr_vertices_per_hand": 17242,
+  "editor_validation": {
+    "passed": true,
+    "checks": 29,
+    "runtime_errors": 0
+  },
+  "build_run": false,
+  "headset_validated": false,
+  "captures": {
+    "previous": "01-before.png",
+    "dark": "02-after-dark.png",
+    "cyan": "03-after-cyan.png"
+  }
+}

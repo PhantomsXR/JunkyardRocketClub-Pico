@@ -5,7 +5,7 @@ using UnityEngine;
 namespace JunkyardRocketClub
 {
     public enum PartKind { Bottle, Nose, Fin, Nozzle, Tape, Weight, Connector, Utility }
-    public enum ModuleAbility { None, Serial, Parallel, Separation, Spring, Balloon, FinExtension, Fairing, DelayValve }
+    public enum ModuleAbility { None, Serial, Parallel, Separation, Spring, Balloon, FinExtension, Fairing, DelayValve, Recovery, ImpactProtection }
     public enum SessionPhase { Build, Mounted, Pumping, Countdown, Flying, Result }
 
     [CreateAssetMenu(menuName = "Junkyard Rocket Club/Part")]
@@ -16,6 +16,8 @@ namespace JunkyardRocketClub
         public ModuleAbility ability;
         public float impulse,auxiliaryThrust,auxiliaryDuration,connectionLoad=10000;
         public float finExtension,dragMultiplier=1,flowMultiplier=1;
+        public float recoveryCdArea,recoveryInflation=1;
+        public bool consumable;public float impactAbsorption;
         public string description;
         public PartKind kind;
         public string model;
@@ -40,6 +42,7 @@ namespace JunkyardRocketClub
     public struct RocketSpec
     {
         public string gasId;
+        public RocketWeatherSnapshot weather;public FlightWeatherPart[] weatherParts;
         public float dryMass, capacityLitres, fill, pressure, drag, stability, strength, nozzleArea,finStrength;
         public float liquidDensity,flowEfficiency;
         public float motorThrust,motorDuration,motorFuelMass;
@@ -49,6 +52,7 @@ namespace JunkyardRocketClub
         public Vector3 dryMoment;
         public float launchImpulse,auxiliaryThrust,auxiliaryDuration,baseDrag;
         public FlightPartMass[] flightParts;
+        public RecoveryDeviceSpec recovery;
     }
 
     /// <summary>Water/air force model shared by live PhysX flight and deterministic design checks.</summary>
@@ -81,18 +85,19 @@ namespace JunkyardRocketClub
             LaunchPressure=snapshot.pressure;
             asymmetry = Mathf.Max(0f, .7f - snapshot.stability);
             if (!snapshot.hasNozzle) { failure = "MISSING NOZZLE"; finished = true; }
-            InitializeUnits(snapshot);
+            InitializeUnits(snapshot);InitializeWeather();
             if (snapshot.pressure > snapshot.strength * 1.23f)
             { failure = "BOTTLE BURST"; finished = true; }
         }
 
         public float RemainingPressure=>HasUnits?UnitPressure:reservoir.GaugePressure;
-        public float CurrentMass=>HasUnits?UnitMass:Mathf.Max(.04f,spec.dryMass+water*density+reservoir.GasMass+spec.motorFuelMass*Mathf.Clamp01(1-elapsed/Mathf.Max(.01f,spec.motorDuration)));
+        public float CurrentMass=>WeatherMass+(HasUnits?UnitMass:Mathf.Max(.04f,spec.dryMass+water*density+reservoir.GasMass+spec.motorFuelMass*Mathf.Clamp01(1-elapsed/Mathf.Max(.01f,spec.motorDuration))));
         // Shared water/air model supplies Newtons to PhysX at FixedUpdate.
         public Vector3 PropulsionForces(float dt,Vector3 currentVelocity,Vector3? orientation=null)
         {
             if(finished||dt<=0)return Vector3.zero;
-            if(HasUnits)return UnitForces(dt,currentVelocity,orientation??Vector3.up);
+            UpdateWeatherLoad();WeatherHeat(dt);
+            if(HasUnits)return UnitForces(dt,currentVelocity,orientation??Vector3.up)+RecoveryForces(dt,currentVelocity);
             elapsed += dt;
             float thrust=0;WaterThrust=GasThrust=0;
             if(!propulsionStopped)
@@ -109,12 +114,12 @@ namespace JunkyardRocketClub
             tilt = asymmetry * Mathf.Clamp(elapsed * .35f, 0f, 1f);
             var direction = new Vector3(Mathf.Sin(elapsed * 3f) * tilt, 1f - tilt * .5f, tilt * .3f).normalized;
             var speed = currentVelocity.magnitude;
-                var dragForce = speed > .001f ? -currentVelocity.normalized * (.00045f * spec.drag * speed * speed * (1f + tilt * 3f)) : Vector3.zero;
+                var dragForce = speed > .001f ? -currentVelocity.normalized * (.00045f * (WeatherDensity/1.225f) * spec.drag * speed * speed * (1f + tilt * 3f)) : Vector3.zero;
             HasThrust=thrust>.001f;
-            return (orientation??direction)*thrust+dragForce;
+            return (orientation??direction)*thrust+dragForce+RecoveryForces(dt,currentVelocity);
         }
         public void UpdateAssembly(RocketSpec value)
-        {if(HasUnits){spec.stability=value.stability;spec.finCount=value.finCount;spec.drag=value.drag;spec.baseDrag=value.baseDrag;}else spec=value;asymmetry=Mathf.Max(0,.7f-spec.stability);}
+        {if(HasUnits){spec.stability=value.stability;spec.finCount=value.finCount;spec.drag=value.drag;spec.baseDrag=value.baseDrag;}else {value.weather=spec.weather;value.weatherParts=spec.weatherParts;spec=value;}asymmetry=Mathf.Max(0,.7f-spec.stability);}
         public void StopThrustAtContact(){propulsionStopped=true;HasThrust=false;WaterThrust=GasThrust=0;}
         public void CompleteFlight(string reason)
         {StopThrustAtContact();finished=true;failure=reason;}
@@ -122,7 +127,7 @@ namespace JunkyardRocketClub
         public void Step(float dt)
         {
             if(finished||dt<=0)return;
-            float massBefore=CurrentMass;var forces=PropulsionForces(dt,velocity);
+            float massBefore=CurrentMass;var forces=PropulsionForces(dt,HasWeather?velocity-WeatherWind(position,elapsed):velocity);
             velocity+=(forces/massBefore+Vector3.down*9.81f)*dt;
             position+=velocity*dt;
             peak = Mathf.Max(peak, position.y);

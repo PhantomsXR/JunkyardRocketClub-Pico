@@ -1,0 +1,13 @@
+{
+    "passed": true,
+    "buildRun": false,
+    "headsetValidated": false,
+    "failure": "",
+    "checks": [
+        "MR workshop renders native world-space UI Toolkit documents",
+        "Workshop creates no uGUI canvases, buttons, text or rendered texture bridge",
+        "Native XRI UI Toolkit input and panel input configuration are enabled",
+        "Native recovery review: 16 checks passed; 0 findings"
+    ],
+    "errors": []
+}

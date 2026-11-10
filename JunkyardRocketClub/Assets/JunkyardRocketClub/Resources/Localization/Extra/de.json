@@ -90,6 +90,46 @@
       "key": "t_6deab79c1e28",
       "source": "位置已占用或不兼容。可点“更换”接口，或选中部件快拆。",
       "value": "Position belegt oder nicht kompatibel. Wähle einen Ersatzanschluss oder nimm ein Teil ab."
+    },
+    {
+      "key": "xr_notice_bottle_damaged",
+      "source": "瓶体损坏",
+      "value": "Flasche beschädigt"
+    },
+    {
+      "key": "xr_notice_part_damaged",
+      "source": "部件损坏",
+      "value": "Bauteil beschädigt"
+    },
+    {
+      "key": "xr_notice_blueprint_saved",
+      "source": "蓝图已保存",
+      "value": "Bauplan gespeichert"
+    },
+    {
+      "key": "xr_notice_join_failed",
+      "source": "加入房间失败",
+      "value": "Beitritt fehlgeschlagen"
+    },
+    {
+      "key": "xr_notice_create_failed",
+      "source": "创建房间失败",
+      "value": "Raum nicht erstellt"
+    },
+    {
+      "key": "xr_notice_materials_full",
+      "source": "材料已满",
+      "value": "Materiallimit erreicht"
+    },
+    {
+      "key": "xr_notice_liquid_complete",
+      "source": "液量对照完成",
+      "value": "Vergleich abgeschlossen"
+    },
+    {
+      "key": "xr_notice_research_complete",
+      "source": "研究完成",
+      "value": "Forschung abgeschlossen"
     }
   ]
 }

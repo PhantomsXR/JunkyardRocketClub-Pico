@@ -22,20 +22,22 @@ namespace JunkyardRocketClub
             }
             foreach(var definition in RocketGasDefinition.All)
             {
-                var gas=definition;var card=ActionButton(grid,"",()=>Choose(gas.id),"gas-"+gas.id,"gas-card");card.SetEnabled(owner.CanAddPower);
+                var gas=definition;var card=ActionButton(grid,"",()=>Choose(gas.id),"gas-"+gas.id,"gas-card");card.SetEnabled(owner.CanAddPower&&(!S.progress.SupportActive||gas.id=="air"));
                 Label(card,gas.id=="air"?"AIR":gas.id=="nitrogen"?"N2":"He","gas-symbol").pickingMode=PickingMode.Ignore;
                 Label(card,gas.title,"gas-name").pickingMode=PickingMode.Ignore;
                 Label(card,gas.id=="air"?"标准基线":gas.id=="nitrogen"?"接近空气":"更轻，排气更快","gas-role").pickingMode=PickingMode.Ignore;
                 Label(card,(RocketGasReservoir.StoredGasMass(spec.capacityLitres,S.fill,owner.PreparedPressure,gas.id)*1000).ToString("F2")+" g","gas-mass").pickingMode=PickingMode.Ignore;
                 Label(card,"瓶内气体 · 整箭约 "+((spec.dryMass+spec.capacityLitres*S.fill*spec.liquidDensity+RocketGasReservoir.StoredGasMass(spec.capacityLitres,S.fill,owner.PreparedPressure,gas.id))*1000).ToString("F0")+" g","gas-caption").pickingMode=PickingMode.Ignore;
                 Label(card,gas.id=="air"?"先建立一份飞行基准。":gas.id=="nitrogen"?"质量差异小，适合精细对照。":"高度是否更好，要用试飞验证。","gas-note").pickingMode=PickingMode.Ignore;
+                var manifest=S.CaptureMaterialManifest();manifest.gasId=gas.id;var quote=S.progress.QuoteMaterials(manifest);
+                Label(card,"当前充装：推进剂 "+quote.propellant+" 金币 · 起飞时支付","gas-caption","gas-price-"+gas.id).pickingMode=PickingMode.Ignore;
                 Label(card,"","gas-state","gas-state-"+gas.id).pickingMode=PickingMode.Ignore;
             }
             ModalAction("返回",CloseModal,"modal-close");apply=ModalAction("保持当前气体",()=>
             {
                 if(!owner.CanAddPower)return;
                 if(pending==original){CloseModal();return;}
-                S.BeginDesignEdit();owner.SetPressure(0,false);S.gasId=pending;S.SaveBlueprint();CloseModal();RefreshPreparation();Toast("已切换"+RocketGasDefinition.Get(pending).title+" · 重新充气后试飞");
+                if(!owner.SelectGas(pending))return;CloseModal();RefreshPreparation();Toast("已切换"+RocketGasDefinition.Get(pending).title+" · 重新充气后试飞");
             },"gas-apply",true);apply.SetEnabled(owner.CanAddPower);Choose(original);
         }
     }

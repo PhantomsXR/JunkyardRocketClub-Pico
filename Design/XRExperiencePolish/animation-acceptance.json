@@ -1,0 +1,32 @@
+{
+    "passed": true,
+    "buildRun": false,
+    "headsetValidated": false,
+    "failure": "",
+    "checks": [
+        "MR workshop renders native world-space UI Toolkit documents",
+        "Workshop creates no uGUI canvases, buttons, text or rendered texture bridge",
+        "Native XRI UI Toolkit input and panel input configuration are enabled",
+        "Original row entrance begins seven degrees along the arc, rather than the shortened two-degree motion",
+        "Row entrance retains the original 65 ms stagger instead of appearing almost simultaneously",
+        "The original entrance settles each item at its authored interactive position",
+        "Material category and paging controls keep their original authored positions",
+        "Paging animates material items only",
+        "Category and paging controls do not leave or move when changing page",
+        "Original paging starts incoming items 45 mm away in the authored tabletop coordinates",
+        "Paging retains the original overlapping outgoing and incoming motion at 100 ms",
+        "A shorter last page cannot trigger row compaction or change the original animation endpoints",
+        "The unwanted all-stow button and its plane are removed",
+        "Original exit runs from the last item backward and finishes before the next row is built",
+        "The unwanted return-to-materials entry is removed",
+        "Category selection replaces the material row rather than adding another row",
+        "Choosing a category returns directly to materials with the original row transition",
+        "Window entrance restores its original six-pixel starting offset",
+        "Window entrance completes at its original 200 ms duration",
+        "Window exit reaches half opacity at the original 70 ms midpoint",
+        "Closing a window replays the original dock entrance instead of displaying buttons instantly",
+        "Repeated dock entrance retains the same original stagger as first display",
+        "No runtime errors during material UI restoration"
+    ],
+    "errors": []
+}

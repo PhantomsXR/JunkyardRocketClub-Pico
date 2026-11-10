@@ -1,0 +1,30 @@
+{
+    "passed": true,
+    "buildRun": false,
+    "headsetValidated": false,
+    "failure": "",
+    "checks": [
+        "MR workshop renders native world-space UI Toolkit documents",
+        "Workshop creates no uGUI canvases, buttons, text or rendered texture bridge",
+        "Native XRI UI Toolkit input and panel input configuration are enabled",
+        "Asymmetric left/right projections and eye separation constrain every window corner to both eyes",
+        "Narrow FOV reduces the viewport while keeping action buttons at least 20 mm high",
+        "Unavailable or invalid projection data cannot be mistaken for a real headset FOV",
+        "An off-gaze world anchor is preserved instead of moving or endlessly shrinking its window",
+        "Wide FOV keeps the authored window size and explicitly identifies simulated data",
+        "A real shared help window automatically fits the simulated narrow FOV when opened",
+        "FOV adaptation retains the existing 42 cm window distance",
+        "Head motion never makes an open window follow, resize, or zoom",
+        "Explicit accessibility enlargement is fitted again at the fixed anchor without making buttons too small",
+        "The existing settings scroll region retains a usable viewport and exposes overflow",
+        "Picking still reaches the original button after FOV fitting and scrolling",
+        "The world collider and hit coordinates match the fitted document",
+        "The original settings action still executes after automatic FOV adaptation",
+        "Native confirmations use the same fitting path and complete their original entrance animation",
+        "Contextual material tooltips are excluded from window fitting",
+        "Tabletop buttons, row offsets and rotation controls retain their authored geometry",
+        "Automatic fitting never writes the camera projection",
+        "No runtime errors during automatic FOV window adaptation"
+    ],
+    "errors": []
+}

@@ -1,0 +1,37 @@
+{
+  "status": "complete",
+  "hardRule": "所有的小字不要乱加：产品仅保留必要名称、参数和操作/风险状态，不增加装饰性说明或脚注。",
+  "scope": [
+    "single/multiplayer navigation and command isolation",
+    "source-following passive and catalog tooltips",
+    "microphone, listening and member mute Switch controls",
+    "palette-backed wallet capsule",
+    "local tabletop avatar editor and inventory suspension",
+    "incremental part replacement with opaque reveal shader",
+    "local, debounced UI sound cues"
+  ],
+  "compatibility": [
+    "existing room authority, permissions and transactions",
+    "mobile full-content pages",
+    "remote head, hand and finger pose stream",
+    "saved avatar recipes and purchase requirements",
+    "MR tabletop, world anchors and existing palette library"
+  ],
+  "validation": {
+    "editor": true,
+    "headset": false,
+    "realMicrophoneRecorded": false,
+    "buildRun": false,
+    "checks": 106,
+    "errors": 0,
+    "acceptanceReport": "acceptance.json"
+  },
+  "notes": [
+    "Avatar previews have no active collider and are never transmitted as tracked local bodies.",
+    "Room material controls follow phase and editing permission. Personal wallet, career, blueprint and avatar entry points are blocked in room mode.",
+    "Inventory instances are suspended, not cleared, while editing the avatar.",
+    "Part reveal uses material property blocks and the same clipping in color, shadow and depth passes.",
+    "The existing final room match-data page remains accessible from the room menu after completion.",
+    "Opening and closing the wallet preserves the local unsaved avatar draft."
+  ]
+}

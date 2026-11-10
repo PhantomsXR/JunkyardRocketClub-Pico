@@ -1,0 +1,58 @@
+{
+  "reportedEnvironment": "Quest and Unity Editor on the same Wi-Fi",
+  "conclusion": "Confirmed application-side frame loss and playout-buffer defects; actual Wi-Fi contribution is unmeasured without the headset.",
+  "confirmedCauses": [
+    {
+      "layer": "microphone send",
+      "old": "SendVoiceFrame returned immediately when voiceSending was true. Multiple 20 ms frames collected during one slow render frame lost all but the first. These drops occurred before sequence numbers were assigned.",
+      "new": "Copy/encode immediately into a bounded per-source FIFO. One background drain serializes TLS writes without waiting for a Unity frame between writes."
+    },
+    {
+      "layer": "host forwarding",
+      "old": "A busy destination kept only latest[sourceId]. Incoming speech frames replaced one another as if they were disposable pose updates.",
+      "new": "Keep up to eight unsent frames per source, preserving chronological order and bounded latency."
+    },
+    {
+      "layer": "playout",
+      "old": "Exceeding eight frames cleared the entire sample queue and forced another 60 ms priming wait. Missing sequence numbers had no concealment.",
+      "new": "Trim only obsolete samples, retain the recent tail, adapt priming between 60 and 120 ms from measured delivery jitter, conceal at most three short missing frames, and reset stale utterances/epochs."
+    }
+  ],
+  "otherChanges": [
+    "Voice-only TLS header and payload use one write while retaining the shared transport write semaphore.",
+    "Mute/focus loss discards pending microphone frames.",
+    "Existing voice keepalive now returns a timestamp for authenticated service round-trip measurements."
+  ],
+  "diagnostics": {
+    "HeightLanSession": "VoiceSendDrops, VoiceRelayDrops, VoiceSequenceGaps, VoiceReceiveQueueDrops, VoiceRoundTripMilliseconds, VoiceRoundTripSamples",
+    "XRRoomVoice": "CaptureFrames, CaptureStaleFramesDropped",
+    "XRVoiceSpeaker": "ConcealedFrames, PlayoutUnderruns, TrimmedSamples, ReceiveJitterMilliseconds",
+    "interpretation": "RTT and receive jitter include application/frame scheduling; they are not pure router RTT or raw Wi-Fi packet-loss measurements. Playout underruns can also occur at an ordinary speech pause. Intentional mute cancellation is not counted as congestion loss."
+  },
+  "unchanged": [
+    "16 kHz mono, independently decodable 20 ms IMA ADPCM frames",
+    "Pinned TLS and room-token authentication, server-bound speaker identity and epochs",
+    "Separate gameplay and voice connections",
+    "Existing member buttons, tooltip, layout and UI animations"
+  ],
+  "validation": {
+    "realMicrophoneUsed": false,
+    "headsetValidated": false,
+    "buildRun": false,
+    "details": "metrics.json and continuity-acceptance.json contain synthetic codec/jitter results and real authenticated loopback TLS results. member-voice-and-avatar-acceptance.json covers the existing four-player room presentation and controls."
+  },
+  "references": [
+    {
+      "title": "Unity 6000.6 OnAudioFilterRead runs on the audio thread",
+      "url": "https://docs.unity.com/en-us/engine/6000.6/script-reference/unityengine/monobehaviour/onaudiofilterread"
+    },
+    {
+      "title": "SslStream does not support simultaneous writes",
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/system.net.security.sslstream.writeasync"
+    },
+    {
+      "title": "RFC 3550 section 6.4.1 interarrival-jitter estimator (used as a timing-estimator reference, not an RTP transport implementation)",
+      "url": "https://datatracker.ietf.org/doc/rfc3550/"
+    }
+  ]
+}

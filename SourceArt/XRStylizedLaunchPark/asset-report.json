@@ -1,0 +1,132 @@
+{
+  "name": "Lakeside Launch Park",
+  "launchAnchor": [
+    0,
+    0.081,
+    -0.355
+  ],
+  "launchPads": [
+    [
+      0,
+      0.081,
+      -0.355
+    ],
+    [
+      0.435,
+      0.081,
+      0
+    ],
+    [
+      0,
+      0.081,
+      0.355
+    ],
+    [
+      -0.435,
+      0.081,
+      0
+    ]
+  ],
+  "triangles": 14229,
+  "solidMeshes": 12,
+  "waterTriangles": 128,
+  "palette": {
+    "Meadow": [
+      0.43,
+      0.59,
+      0.39
+    ],
+    "MeadowLight": [
+      0.6,
+      0.71,
+      0.47
+    ],
+    "MeadowShade": [
+      0.34,
+      0.53,
+      0.35
+    ],
+    "Mint": [
+      0.32,
+      0.56,
+      0.46
+    ],
+    "Forest": [
+      0.2,
+      0.4,
+      0.35
+    ],
+    "Butter": [
+      0.85,
+      0.76,
+      0.38
+    ],
+    "Sand": [
+      0.84,
+      0.75,
+      0.56
+    ],
+    "Clay": [
+      0.62,
+      0.43,
+      0.29
+    ],
+    "Soil": [
+      0.41,
+      0.34,
+      0.28
+    ],
+    "Stone": [
+      0.7,
+      0.74,
+      0.66
+    ],
+    "Bark": [
+      0.43,
+      0.29,
+      0.2
+    ],
+    "Cedar": [
+      0.73,
+      0.47,
+      0.29
+    ],
+    "Cream": [
+      0.94,
+      0.88,
+      0.73
+    ],
+    "Teal": [
+      0.13,
+      0.4,
+      0.4
+    ],
+    "Coral": [
+      0.94,
+      0.39,
+      0.22
+    ],
+    "Glass": [
+      0.96,
+      0.69,
+      0.32
+    ],
+    "Ink": [
+      0.13,
+      0.24,
+      0.26
+    ]
+  },
+  "sources": [
+    {
+      "file": "JunkyardRocketClub/Assets/JunkyardRocketClub/ThirdParty/Kenney/nature/flower_yellowA.fbx",
+      "sha256": "ae47d1d93a42e736622d62c71fa0b333e03667cfff624b98bb89bc5d4a3aca0c",
+      "source": "https://kenney.nl/assets/nature-kit",
+      "license": "CC0-1.0"
+    }
+  ],
+  "padModule": "PadModule.fbx",
+  "rosterDriven": true,
+  "grass": "Unity prebuilt blade mesh plus Interactive Meadow vertex shader",
+  "edge": "Unity-generated sloped alpha-feather apron; no extruded soil walls"
+}

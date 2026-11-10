@@ -1,0 +1,89 @@
+{
+  "status": "方案修订：本轮未实现天气代码、未改变飞行数值。",
+  "currentImplementation": {
+    "wind": "RocketPhysics.WindAt already supplies weak repeatable outdoor airflow, approximately 0.33 m/s mean.",
+    "forces": "Relative air velocity drives drag; crossflow acts through the actual pressure centroid, so wind already couples to body/fin stability.",
+    "presentation": "Existing windsock oscillation, grass wind and environmental audio are currently not one shared weather source."
+  },
+  "firstRelease": {
+    "profiles": [
+      {
+        "id": "clear",
+        "name": "晴天",
+        "presentation": "沿用明亮 Meadow 的草木、水面和环境声。",
+        "rocketMechanics": "现有标准空气环境与轻微基准风，作为改装和成绩比较的基准。"
+      },
+      {
+        "id": "rain",
+        "name": "雨天",
+        "presentation": "桌面范围内的斜向雨丝、水面涟漪、少量地面水花与克制的湿润反光。",
+        "rocketMechanics": "建议加入按材质区分的受潮状态：纸质尾翼和胶带接缝可逐渐增重、降低刚度或连接强度；PET、金属等沿用较低的吸水响应。风雨共同改变稳定性、阻力和落点。",
+        "classification": "受潮参数属于待校准的游戏材质模型，不宣称为已验证的真实材料常数。"
+      },
+      {
+        "id": "snow",
+        "name": "雪天",
+        "presentation": "慢速飘雪和有限的草地、屋顶积雪，保留原有色彩与层次。",
+        "rocketMechanics": "低温空气密度与有上限的积雪负载影响阻力、质量和重心。瓶内温度与压力若参与，需要使用一致的温度、气体质量、绝对压力和换热模型；首版不做瞬间冻结或直接扣高度。",
+        "classification": "积雪与热交换的时间尺度、强度需要独立标定。"
+      },
+      {
+        "id": "typhoon",
+        "name": "台风天",
+        "presentation": "强侧向风雨、更明显的风向袋与草木摆动、较大水面扰动和有层次的风声。",
+        "rocketMechanics": "可复现的强风、阵风和风向变化，按相对空气速度与受风面积产生侧向力、偏航、降落漂移；结构损坏只能来自实际载荷或碰撞规则。",
+        "classification": "定位为高难度天气挑战；数值需按水火箭的质量、尾翼和场地表现标定，不直接照搬真实台风风速到当前游戏。"
+      }
+    ],
+    "configuration": "版本化 WeatherProfile ScriptableObject：类型、降水量、风场与阵风参数、环境温度/气压、密度、材质响应曲线、积雪上限、表现与音效预算。",
+    "physics": "WeatherSnapshot 在固定物理步长驱动空气相对速度、阻力、侧向压力、材质受潮/积雪状态。物理使用真实米/秒；MR 展示比例仅用于呈现。",
+    "fairness": "所有人使用相同的天气快照、种子、起始暴露状态和飞行时间。组装耗时不应令某位玩家额外受潮或冷却；比赛前共同冻结初始状态。",
+    "mr": "天气表现仅覆盖虚拟桌面场景，雨雪粒子不参与碰撞或手部交互，保留透视与 Meadow 的清晰度。自由 MR 的天气反馈集中于火箭及局部发射范围。",
+    "ui": "沿用既有规则和 tooltip；暂不新增天气按钮、面板布局或说明小字。",
+    "audio": "雨、雪、台风均复用环境声控制与现有语音让位，风雨加剧时仍保留人声和关键操作声。",
+    "loading": "天气资源预先异步准备，粒子固定预算；不在收到房间欢迎包时同步加载整套天气效果。"
+  },
+  "multiplayer": {
+    "authority": "房主在共同组装/选材开始前确定天气类型和全部物理参数，冻结统一初始状态。",
+    "time": "Weather time is elapsed physical simulation time for each rocket; equivalent submissions face the same wind history regardless of submission or launch order.",
+    "coordinates": "Evaluate wind in shared physical course coordinates. Rotate the presentation into each seat; no seat receives a different force because it faces another direction.",
+    "reconnect": "Reconnect and replay retain the original frozen weather snapshot and hash.",
+    "fairness": "天气类型/强度分组记录成绩；现有排位先保留标准环境。新天气需进入物理版本、兼容性哈希、回放和校验元数据。"
+  },
+  "configuration": "A versioned WeatherProfile ScriptableObject library with editable deterministic presets, no scattering of wind constants across shaders and physics.",
+  "acceptance": [
+    "Same design and seed produce repeatable weather and comparable flight results.",
+    "Host, guests, spectators and reconnects receive the same profile.",
+    "Drag, stability, parachute drift and landing remain finite across the permitted wind range.",
+    "Windsock, foliage, water and wind audio follow the same wind snapshot, while speech ducking remains effective.",
+    "Quest 3S is profiled before increasing particle, shader or dynamic-light budgets.",
+    "雨天、雪天、台风天在视觉与实际火箭行为上均可明确区分。",
+    "受潮、积雪、温度与结构响应没有未受控的数值跳变，同等设计及天气可以复现。"
+  ],
+  "sources": [
+    {
+      "title": "NASA Rocket Stability",
+      "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/rocket-stability/"
+    },
+    {
+      "title": "NASA Drag Equation",
+      "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/drag-equation/"
+    },
+    {
+      "title": "NASA Equation of State",
+      "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/equation-of-state/"
+    },
+    {
+      "title": "NOAA Hurricanes",
+      "url": "https://www.noaa.gov/education/resource-collections/weather-atmosphere/hurricanes"
+    }
+  ],
+  "revision": 2,
+  "correction": "上一版仅划分风况。新版以晴天、雨天、雪天、台风天作为天气类型，风是天气的一项参数。",
+  "implementationOrder": [
+    "先建立统一天气快照、材质响应与可复现风场。",
+    "完整落地雨天的视觉、声音与受潮机制。",
+    "加入雪天的密度/积雪模型，并单独校准温度联动。",
+    "加入台风挑战，验证强风下的姿态、结构载荷、降落和 MR 展示范围。"
+  ]
+}

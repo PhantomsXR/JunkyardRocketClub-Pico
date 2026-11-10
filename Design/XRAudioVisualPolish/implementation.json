@@ -1,0 +1,61 @@
+{
+  "order": [
+    "actual MR music and ambience voice ducking",
+    "XR Foley, score and environmental beds",
+    "two offline reflection captures",
+    "bounded VFX refinement"
+  ],
+  "audio": {
+    "actualSources": [
+      "Music",
+      "Water",
+      "Wind",
+      "Birds"
+    ],
+    "speechDucking": "Real local/remote voice activity drives music and both continuous ambient beds; sparse bird phrases wait during speech/countdown/flight.",
+    "startupFix": "Loop playback begins when the placement root becomes active; pause/resume preserves the playhead.",
+    "scoreSeconds": 147.6923,
+    "scoreSections": 3,
+    "musicLoading": "stereo Vorbis streaming; background loading; no full-clip preload",
+    "windAndWater": "separate 24-second loops",
+    "birdVariants": 3,
+    "xrFoleyClips": 49,
+    "tapeCue": "three adhesive variants",
+    "mobileAudioAssets": "unchanged",
+    "preview": "30-second offline asset audition, not headset capture"
+  },
+  "reflections": {
+    "resolution": 128,
+    "runtimeCapture": false,
+    "cause": "Movable tabletop geometry was omitted from both baked captures.",
+    "fix": "Temporarily include scene geometry and reflection cards for offline capture, then restore all static flags and visibility.",
+    "newAssets": "Two distinct scene captures with mipmaps; pixel metrics in reflection-bake.json.",
+    "lightProfile": "MeadowDaylight.asset byte-identical to pre-task baseline"
+  },
+  "vfx": {
+    "poolCapacity": 16,
+    "perSystemMaxParticles": 96,
+    "burst": "12 thin PET sprites, 40 short droplets and one pressure ring; reduced motion uses 6/10/1",
+    "peak": "14 restrained sparkles; record uses 64 narrow pastel confetti sprites, reduced motion uses 10",
+    "contact": "ripple lies on the tabletop",
+    "bounds": "Particle simulation is retained; 16 reusable sprite meshes explicitly generate physical-size quads from current particle size/color. Fragment, droplet and confetti geometry has a 2% viewport-height cap; pressure rings have an 18% cap. No stretched or native mesh-particle geometry is used for these pooled events.",
+    "shader": "Scalar billboards with shader-clipped PET/confetti/droplet silhouettes; float fragment arithmetic avoids a Metal min-precision compiler error. Existing stereo macros are retained.",
+    "buffers": "Fixed CPU arrays and reusable sprite mesh objects, created with the original 16-slot pool. Actual vertex bounds and pool reuse are checked in Editor."
+  },
+  "preserved": [
+    "MR tabletop",
+    "Meadow style",
+    "existing UI layout",
+    "existing UI appear/disappear/page animations",
+    "existing avatar transitions",
+    "windsock/pad halo/launch mist phase animations",
+    "rocket physics and event timings"
+  ],
+  "buttonsAdded": false,
+  "explanatorySmallTextAdded": false,
+  "buildRun": false,
+  "validationLimits": [
+    "Editor fixtures only; see summary.json for five regression groups.",
+    "Quest 3S listening, stereo rendering and device GPU/frame-time measurements still require on-device validation."
+  ]
+}

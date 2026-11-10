@@ -1,0 +1,15 @@
+{
+    "passed": false,
+    "error": "System.Exception: At least two bottle choices physically reach 100 m with intact materials\n  at JunkyardRocketClub.Editor.MaterialEconomyValidation+<>c__DisplayClass5_0.<ValidateCareerJourney>g__C|0 (System.Boolean yes, System.String message) [0x0001b] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/HeightCareerJourneyAudit.cs:84 \n  at JunkyardRocketClub.Editor.MaterialEconomyValidation.ValidateCareerJourney (System.Collections.Generic.List`1[T] measured, JunkyardRocketClub.RocketPartDefinition[] catalog, System.Action`2[T1,T2] check) [0x000d6] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/HeightCareerJourneyAudit.cs:117 ",
+    "method": "Current production PhysX reports replayed through production offers, inventory and settlement. Journey wallets begin with 35 coins and starter stock, without injected funds. Ledger replays are not new physics flights or player telemetry.",
+    "checks": [
+        "All measured routes use current production physics",
+        "At least two bottle choices physically reach 10 m with intact materials",
+        "At least two bottle choices physically reach 25 m with intact materials",
+        "At least two bottle choices physically reach 50 m with intact materials",
+        "At least two bottle choices physically reach 65 m with intact materials",
+        "At least two bottle choices physically reach 80 m with intact materials"
+    ],
+    "journeys": [],
+    "recurring": []
+}

@@ -1,0 +1,474 @@
+{
+  "date": "2026-11-06",
+  "editorChecks": 125,
+  "editorPassed": true,
+  "errors": 0,
+  "headsetValidated": false,
+  "changes": [
+    "Host the complete production mobile pages in a persistent native world-space UIDocument",
+    "Keep MR tabletop, radial layout, source-linked material tags, page animations and centered world-anchored utility windows",
+    "Preserve blueprint cards, thumbnails, secondary actions, import/export, comparison and reports",
+    "Preserve full settings, lessons, progression, research, achievements, ranking/account and six-mode friend workflows",
+    "Qualify native scroll-region taps using physical fingertip contact and measure scrolling from that contact",
+    "Retain smooth scrolling and gesture ownership across native press pulses",
+    "Quarantine a replaced modal until finger lift and a fresh approach",
+    "Use one circular pager outline, analytic semicircle hit regions and matching hover fills",
+    "Apply editable MR palette roles to the mobile page hierarchy and charts; compact archive actions and use a thin visible scroll thumb"
+  ],
+  "scrollVerification": {
+    "gesture": "80 mm native fingertip vertical swipe in the flight details",
+    "offsetPixels": 197.3687,
+    "viewportPixels": 197,
+    "settingsSwipeOverButton": {
+      "offsetPixels": 42,
+      "rangePixels": 42,
+      "buttonActionInvoked": false
+    },
+    "deliberateTapAfterSwipe": true
+  },
+  "artifacts": [
+    "full-mobile-pages-regression.json",
+    "../XRToolkitMigration/02-toolkit-help.png",
+    "../XRToolkitMigration/05-mobile-blueprints.png",
+    "../XRToolkitMigration/06-mobile-achievements.png",
+    "../XRToolkitMigration/07-mobile-friend-create.png",
+    "../XRToolkitMigration/03-toolkit-results.png"
+  ],
+  "build": {
+    "result": "Succeeded",
+    "errors": 0,
+    "mode": "Release",
+    "apk": "/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Build/Quest3S-UIFix.apk",
+    "sha256": "a2b7a9b23e2ab9548b9ad431beccd148fe309e2c5666c637f1ba7f7b455479ac",
+    "bytes": 138594986,
+    "revision": "MR native grip and pinch, category-preserving detachment, user-facing tooltips, assembly-anchored results, material recycling and count-only adaptive stock; 2026-11-06",
+    "duration": "Succeeded 0 errors 00:02:49.7762700",
+    "arm64Il2Cpp": true,
+    "zipIntegrity": "passed"
+  },
+  "deviceRun": {
+    "package": "club.junkyardrocket.workshop",
+    "installed": false,
+    "headsetValidated": false,
+    "status": "New Release APK prepared; headset installation and verification pending",
+    "diagnosticLogsEnabled": false
+  },
+  "handsetFeedbackBeforeScrollRevision": {
+    "canScroll": true,
+    "smooth": false,
+    "buttonsTriggeredDuringScroll": true
+  },
+  "scrollRevision": {
+    "fullRegressionChecks": 78,
+    "settlingRegressionChecks": 33,
+    "passed": true,
+    "nativePressPulseSimulation": "Swipe repeatedly alternates between 4 mm behind and 12 mm in front of the panel; no crossed button is activated",
+    "ownership": "Retain the tracked hand until it leaves the panel by 25 mm, including XRI pointer-up/reset pulses",
+    "smoothFollowSeconds": 0.035,
+    "smoothSettleSeconds": 0.055,
+    "inertiaDecayPerSecond": 9,
+    "buttonTap": "Defer scroll-region taps until a physical lift or brief stable hover; movement cancels the queued action",
+    "headsetValidated": false,
+    "installed": true,
+    "standardLauncherStartSucceeded": true,
+    "observedFps": "72–73 / 72",
+    "startupNotes": "Unity logs a missing optional Google Play AssetPackManager class during startup; it continues into normal Quest rendering. No claim that this startup warning was repaired.",
+    "normalTapRevision": {
+      "checks": 83,
+      "passed": true,
+      "status": "Awaiting headset recheck",
+      "changes": [
+        "Store tap intent at the native pointer-down before capture changes",
+        "Commit via the Clickable callback after stable native release; discard on scroll intent",
+        "Allow a shallow 10 mm button withdrawal and release scroll ownership when the gesture rests"
+      ],
+      "smallWithdrawalTapPassed": true,
+      "idleOwnershipReleasePassed": true
+    },
+    "slowSwipeGuard": {
+      "tapSlopPixels": 14,
+      "dragThresholdPixels": 22,
+      "cancelTapBeforeTransientRelease": true,
+      "editorNormalTapPassed": true,
+      "editorSwipePassed": true,
+      "headsetValidated": false
+    }
+  },
+  "materialPaging": {
+    "reference": "XRRadialReveal.SlidePage and XRWorkshopUIRadial.ChangeMaterialPage",
+    "outgoingSeconds": 0.18,
+    "incomingDelaySeconds": 0.055,
+    "incomingSeconds": 0.22,
+    "travelMetres": 0.045,
+    "stationaryControls": "Category and shared up/down page tile retain object identity, world pose and opacity",
+    "direction": "Local table forward/back, reversed on previous page",
+    "overlapRegressionPassed": true,
+    "headsetValidated": false
+  },
+  "fullMobilePages": {
+    "date": "2026-11-05",
+    "editorChecks": 121,
+    "editorPassed": true,
+    "runtimeErrors": 0,
+    "headsetValidated": false,
+    "installed": false,
+    "buildStatus": "Succeeded",
+    "regression": "Design/Quest3SUI/full-mobile-pages-regression.json",
+    "implementation": "Use HeightWorkshopUI production page builders in a persistent native world-space UIDocument; remove the simplified MR archive, club, settings and friends builders.",
+    "preserved": [
+      "MR tabletop radial layout, source-linked material tags and animations",
+      "Centered, world-anchored utility and confirmation windows",
+      "Expanded settlement and its two fixed actions",
+      "Original blueprint thumbnails, favorite, duplicate, rename, recoverable deletion, export, import, comparison and reports",
+      "Original help lesson, settings pages, language selector, switches, experiment orders",
+      "Original progression, research routes, equipped titles and representative works",
+      "Original ranking periods, filters, identity, receipt and standard challenges",
+      "Original LAN discovery, six game modes, password validation and room/match views"
+    ],
+    "inputChanges": [
+      "Require actual fingertip contact before accepting a queued tap; do not treat a stale XRI press above the plane as a click",
+      "Measure swipe movement from physical contact; allow horizontal poke jitter",
+      "Retain drag ownership through native press/release pulses",
+      "After modal replacement, require a lift followed by a fresh approach before a new page can receive a press"
+    ],
+    "pagingShape": "One circular outline with a divider; analytic semicircle hit areas and matching hover fill",
+    "visualChanges": [
+      "Retain original content hierarchy and card geometry; adapt colors to the editable MR palette",
+      "Use compact world frames, fine strokes, matched button hover silhouettes and a thin visible scrollbar inside a wider hit area",
+      "Wrap archive heading actions to keep labels and buttons separated"
+    ],
+    "platformAdaptation": "XR quality adjusts eye resolution and preserves the XR refresh rate; phone quality never changes the headset swapchain.",
+    "pending": [
+      "Connect Quest 3S for installation preserving saves",
+      "Real-device confirmation of taps, scrolling and full page layouts",
+      "Multiplayer network sessions were not revalidated with multiple physical devices"
+    ],
+    "build": {
+      "result": "Succeeded",
+      "errors": 0,
+      "mode": "Release",
+      "apk": "/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Build/Quest3S-UIFix.apk",
+      "sha256": "d65bb38a10c08de1ca505ed13eea7ae0d72fbff5edaa32f2cca57d7e246092e7",
+      "bytes": 138570418,
+      "revision": "MR mobile window parity, slow-swipe tap guard and recorded attachment geometry; 2026-11-06",
+      "duration": "Succeeded 0 errors 00:02:28.4534670",
+      "arm64Il2Cpp": true,
+      "zipIntegrity": "passed"
+    }
+  },
+  "previousRelease": {
+    "build": {
+      "result": "Succeeded",
+      "errors": 0,
+      "mode": "Release (development diagnostics disabled)",
+      "apk": "/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Build/Quest3S-UIFix.apk",
+      "sha256": "29e85daaa7fb228a258278eac92424c297786c912e0165032c2e68c04928069a",
+      "bytes": 138537452,
+      "revision": "Normal tap intent and original material paging; 2026-11-05 20:44"
+    },
+    "deviceRun": {
+      "package": "club.junkyardrocket.workshop",
+      "installed": true,
+      "runningAfterStandardMainLauncherIntent": true,
+      "diagnosticLogsEnabled": false,
+      "unityExceptionsFound": 0,
+      "samples": [
+        {
+          "time": "19:45:08.001",
+          "fps": 73,
+          "target": 72
+        },
+        {
+          "time": "19:45:09.001",
+          "fps": 72,
+          "target": 72
+        },
+        {
+          "time": "19:45:10.001",
+          "fps": 73,
+          "target": 72
+        },
+        {
+          "time": "19:45:11.036",
+          "fps": 72,
+          "target": 72
+        },
+        {
+          "time": "19:45:12.002",
+          "fps": 73,
+          "target": 72
+        },
+        {
+          "time": "19:45:13.002",
+          "fps": 72,
+          "target": 72
+        },
+        {
+          "time": "19:45:14.002",
+          "fps": 73,
+          "target": 72
+        },
+        {
+          "time": "19:45:15.002",
+          "fps": 72,
+          "target": 72
+        },
+        {
+          "time": "19:45:16.002",
+          "fps": 73,
+          "target": 72
+        },
+        {
+          "time": "19:45:17.002",
+          "fps": 73,
+          "target": 72
+        },
+        {
+          "time": "19:45:18.002",
+          "fps": 72,
+          "target": 72
+        },
+        {
+          "time": "19:45:19.002",
+          "fps": 72,
+          "target": 72
+        },
+        {
+          "time": "19:45:20.002",
+          "fps": 72,
+          "target": 72
+        },
+        {
+          "time": "19:45:21.002",
+          "fps": 73,
+          "target": 72
+        },
+        {
+          "time": "19:45:22.002",
+          "fps": 72,
+          "target": 72
+        },
+        {
+          "time": "19:45:23.002",
+          "fps": 72,
+          "target": 72
+        },
+        {
+          "time": "19:45:24.002",
+          "fps": 73,
+          "target": 72
+        },
+        {
+          "time": "19:45:25.003",
+          "fps": 72,
+          "target": 72
+        },
+        {
+          "time": "19:45:26.003",
+          "fps": 73,
+          "target": 72
+        },
+        {
+          "time": "19:45:27.003",
+          "fps": 73,
+          "target": 72
+        }
+      ],
+      "launchNote": "The initial bare component am-start attempt hit a system focus ANR; a subsequent MAIN/LAUNCHER start is running. Startup ANR root cause is not claimed fixed."
+    },
+    "editorChecks": 83
+  },
+  "currentWorkbenchRevision": {
+    "report": "../XRWorkbenchCorrections/implementation.json",
+    "checks": 771,
+    "passed": true,
+    "windowStates": 68,
+    "layoutFindings": 0,
+    "materialAreaTransparencyPercent": 98,
+    "installed": false,
+    "headsetValidated": false,
+    "minimumTrayGapMetres": 0.035,
+    "assemblyAreaTransparencyPercent": 98,
+    "rotationOutline": "dashed",
+    "trayOutline": "solid white",
+    "socketCases": 700,
+    "materialAreaSideMetres": 0.36,
+    "materialAreaLocation": "right, replacing liquid bottle dock",
+    "groupedDetachment": true,
+    "selectedQuantityVisible": true,
+    "countdownBackground": false,
+    "tooltipFollowsItemVisibility": true,
+    "mountedPokeGuardChecks": 12,
+    "mountedPokeCannotOpenPopup": true
+  },
+  "editorValidationScope": "Current release: 123 native UI checks, 44 focused grab/recycle checks, 54 object-tooltip/scale checks, 16 native cast/toggle checks and 12 native group/socket checks. Whole-hand closure strength injected in Editor; Quest hand joint thresholds and input reliability still need a headset run.",
+  "finTapeVisibilityFix": {
+    "report": "../XRWorkbenchCorrections/fin-tape-visibility-fix.json",
+    "focusedChecks": 16,
+    "passed": true,
+    "headsetValidated": false
+  },
+  "windowParityReview": {
+    "report": "../XRParityReview/implementation.json",
+    "nativeInteractionChecks": 121,
+    "focusedParityChecks": 37,
+    "windowStates": 68,
+    "layoutFindings": 0,
+    "questBranchFinTapeChecks": 16,
+    "passed": true,
+    "installed": false,
+    "headsetValidated": false,
+    "build": {
+      "result": "Succeeded",
+      "errors": 0,
+      "mode": "Release",
+      "apk": "/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Build/Quest3S-UIFix.apk",
+      "sha256": "d65bb38a10c08de1ca505ed13eea7ae0d72fbff5edaa32f2cca57d7e246092e7",
+      "bytes": 138570418,
+      "revision": "MR mobile window parity, slow-swipe tap guard and recorded attachment geometry; 2026-11-06",
+      "duration": "Succeeded 0 errors 00:02:28.4534670",
+      "arm64Il2Cpp": true,
+      "zipIntegrity": "passed"
+    }
+  },
+  "surfacePolish": {
+    "report": "../XRSurfacePolish/implementation.json",
+    "materialAreaOpacity": 0.02,
+    "assemblyDiskOpacity": 0.02,
+    "capsuleControls": true,
+    "windowRollDegrees": 0,
+    "placementYawReference": "headset at confirmation",
+    "scrollbarTrackPixels": 2,
+    "scrollbarThumbPixels": 4,
+    "nativeInteractionChecks": 121,
+    "focusedChecks": 32,
+    "groupSocketChecks": 12,
+    "palmPlacementChecks": 25,
+    "windowStates": 68,
+    "layoutFindings": 0,
+    "runtimeErrors": 0,
+    "headsetValidated": false,
+    "installed": false,
+    "build": {
+      "result": "Succeeded",
+      "errors": 0,
+      "mode": "Release",
+      "apk": "/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Build/Quest3S-UIFix.apk",
+      "sha256": "2e5517e5601865e65b3b3045ad6f2f5188cffb4d098919c03eb496fbebde01b4",
+      "bytes": 138575666,
+      "revision": "2 percent surfaces, native drop physics and collision isolation, headset yaw placement, roll-free capsule UI and palette-bound thin scrollbars; 2026-11-06",
+      "duration": "Succeeded 0 errors 00:02:25.5536880",
+      "arm64Il2Cpp": true,
+      "zipIntegrity": "passed"
+    }
+  },
+  "partApproachAndFixedScale": {
+    "report": "../XRPartApproach/implementation.json",
+    "focusedChecks": 52,
+    "groupSocketChecks": 12,
+    "finTapeChecks": 16,
+    "nativeUIChecks": 121,
+    "passed": true,
+    "runtimeErrors": 0,
+    "installed": false,
+    "headsetValidated": false
+  },
+  "nativeRecovery": {
+    "report": "../XRNativeRecovery/implementation.json",
+    "nativeCastAndToggleChecks": 16,
+    "linkedTooltipChecks": 54,
+    "nativeGroupSocketChecks": 12,
+    "fullNativeUIChecks": 121,
+    "runtimeErrors": 0,
+    "passed": true,
+    "headsetValidated": false,
+    "installed": false,
+    "build": {
+      "result": "Succeeded",
+      "errors": 0,
+      "mode": "Release",
+      "apk": "/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Build/Quest3S-UIFix.apk",
+      "sha256": "e3448eb819122f092b9ef807463ebdb19ed70231826bc769d9d5cffe3c358544",
+      "bytes": 138588258,
+      "revision": "Native material cast and hover cleanup, moving item-style tether, common tabletop plane, reliable scroll-list taps; 2026-11-06",
+      "duration": "Succeeded 0 errors 00:02:37.2508890",
+      "arm64Il2Cpp": true,
+      "zipIntegrity": "passed"
+    }
+  },
+  "grabRecycle": {
+    "report": "../XRGrabRecycle/implementation.json",
+    "focusedChecks": 44,
+    "fullNativeUIChecks": 123,
+    "linkedTooltipChecks": 54,
+    "nativeCastToggleChecks": 16,
+    "nativeSocketChecks": 12,
+    "runtimeErrors": 0,
+    "passed": true,
+    "installed": false,
+    "headsetValidated": false,
+    "build": {
+      "result": "Succeeded",
+      "errors": 0,
+      "mode": "Release",
+      "apk": "/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Build/Quest3S-UIFix.apk",
+      "sha256": "a2b7a9b23e2ab9548b9ad431beccd148fe309e2c5666c637f1ba7f7b455479ac",
+      "bytes": 138594986,
+      "revision": "MR native grip and pinch, category-preserving detachment, user-facing tooltips, assembly-anchored results, material recycling and count-only adaptive stock; 2026-11-06",
+      "duration": "Succeeded 0 errors 00:02:49.7762700",
+      "arm64Il2Cpp": true,
+      "zipIntegrity": "passed"
+    }
+  },
+  "replacementCueAlignment": {
+    "report": "../XRReplacementCues/implementation.json",
+    "focusedChecks": 69,
+    "nativeSocketChecks": 12,
+    "runtimeErrors": 0,
+    "passed": true,
+    "buildRun": false,
+    "headsetValidated": false
+  },
+  "latestEditorRevision": "Default MR tabletop avatars: head, hands and articulated fingers; table-relative v2 poses, legacy receive, authenticated relay and reconnect recovery; 2026-11-07",
+  "currentLightingReport": "../XRLighting/implementation.json",
+  "currentSourceBuildRun": false,
+  "currentLightingContrastReport": "../XRLightingContrast/implementation.json",
+  "assemblyGoalRevision": {
+    "date": "2026-11-07",
+    "report": "../XRAssemblyGoals/implementation.json",
+    "focusedChecks": 57,
+    "fullNativeUIChecks": 123,
+    "passed": true,
+    "buildRun": false,
+    "headsetValidated": false
+  },
+  "tooltipAppearanceRevision": {
+    "date": "2026-11-07",
+    "report": "../XRAssemblyGoals/tooltip-polish.json",
+    "editorChecks": 57,
+    "passed": true,
+    "buildRun": false,
+    "headsetValidated": false
+  },
+  "unifiedTooltipRevision": {
+    "date": "2026-11-07",
+    "scope": "Shared goal, catalog-material and part-proximity tooltip style",
+    "report": "../XRTooltipStyle/implementation.json",
+    "fullNativeUIChecks": 125,
+    "partApproachChecks": 56,
+    "gripPinchChecks": 44,
+    "passed": true,
+    "buildRun": false,
+    "headsetValidated": false
+  },
+  "xrAvatarRevision": {
+    "date": "2026-11-07",
+    "report": "../XRMultiplayerAvatars/implementation.json",
+    "avatarChecks": 53,
+    "fullNativeUIChecks": 125,
+    "editorTLSClients": 4,
+    "passed": true,
+    "buildRun": false,
+    "headsetValidated": false
+  }
+}

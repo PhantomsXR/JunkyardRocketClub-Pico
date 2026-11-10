@@ -44,7 +44,7 @@ namespace JunkyardRocketClub.Editor
         IEnumerator Run(HeightVerificationJob job)
         {
             Require(s.CanEdit&&!club.Rankings.Participating,"Verifier requires an idle free workshop");
-            Require(job.physicsVersion==FlightReport.CurrentPhysicsVersion&&job.catalogHash==Hash(Resources.Load<TextAsset>("HeightParts").text)&&job.rulesHash==Hash(Resources.Load<TextAsset>("HeightCareerRules").text)&&job.environmentHash=="HeightWorkshop-6000.6.5f1-p10-fixed72-v1"&&Application.unityVersion=="6000.6.5f1","Verifier version mismatch");
+            Require(job.physicsVersion==FlightReport.CurrentPhysicsVersion&&job.catalogHash==Hash(Resources.Load<TextAsset>("HeightParts").text)&&job.rulesHash==Hash(Resources.Load<TextAsset>("HeightCareerRules").text)&&job.environmentHash=="HeightWorkshop-6000.6.5f1-p12-fixed72-v1"&&Application.unityVersion=="6000.6.5f1","Verifier version mismatch");
             Require(job.inputHash==Hash(job.inputJson),"Frozen input hash mismatch");
             var input=JsonUtility.FromJson<SavedDesign>(job.inputJson);
             var path=Path.Combine(Application.temporaryCachePath,"jrc-trusted-"+Guid.NewGuid().ToString("N"),"save.json");Directory.CreateDirectory(Path.GetDirectoryName(path));

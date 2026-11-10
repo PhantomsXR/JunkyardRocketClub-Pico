@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-07",
+  "mode": "MR tabletop / native UI Toolkit",
+  "changes": {
+    "quickDetach": "Removed the dock button; direct grip and pinch detachment remains. Return to assembly is available in the power row.",
+    "taskOrder": "Unfinished goals precede completed goals across all branches and within every filter; completed goals remain visible and disabled.",
+    "assemblyGoal": "Passive viewer-facing tag on the left, tethered to the visible assembly disk rim. Uses the selected production goal title and conditions; hides behind dialogs and outside assembly/power phases.",
+    "hints": "Concise real launch blockers and next actions, with live takeoff mass including liquid and gas. Research mass targets warn without blocking otherwise legal launches. Palette roles preserved."
+  },
+  "validation": {
+    "focusedChecks": 57,
+    "focusedPassed": true,
+    "fullNativeUIChecks": 123,
+    "fullNativeUIPassed": true,
+    "runtimeErrors": 0,
+    "headsetValidated": false,
+    "buildRun": false
+  },
+  "artifacts": [
+    "acceptance.json",
+    "full-ui-regression.json",
+    "assembly-goal-and-status.png",
+    "power-mass-warning.png"
+  ],
+  "tooltipAppearance": {
+    "report": "tooltip-polish.json",
+    "focusedChecks": 57,
+    "passed": true,
+    "buildRun": false
+  },
+  "sharedTooltipFamily": {
+    "date": "2026-11-07",
+    "scope": "Shared goal, catalog-material and part-proximity tooltip style",
+    "report": "../XRTooltipStyle/implementation.json",
+    "fullNativeUIChecks": 125,
+    "partApproachChecks": 56,
+    "gripPinchChecks": 44,
+    "passed": true,
+    "buildRun": false,
+    "headsetValidated": false
+  },
+  "goalVisibilityDuringPartInspection": "Goal and disk tether hide while inspecting a material or installed part, then restore."
+}

@@ -1,0 +1,39 @@
+{
+  "completed_at": "2026-11-03T22:04:26.559330+08:00",
+  "branch": "codex/xr-tabletop-prototype",
+  "architecture": {
+    "presentation": "Independent XR world-space uGUI; mobile HeightWorkshopUI and UIDocument are not created in tabletop mode",
+    "input": "Native XRI XRPokeInteractor + XRUIInputModule + TrackedDeviceGraphicRaycaster; native NearFarInteractor near grab only; far casting disabled",
+    "layout": "Materials centered, utilities below left, primary below right; anchored local popovers with independent canvases",
+    "reuse": "Catalog artwork, economy, unlocks, graph assembly, rocket simulation, reports, blueprint persistence, shared online services",
+    "official_reference": "https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.6/manual/poke-interactions-with-ugui-objects.html"
+  },
+  "validation": {
+    "xr_ui": {
+      "passed": true,
+      "checks": 66,
+      "runtime_errors": 0
+    },
+    "palm_entrance": {
+      "passed": true,
+      "checks": 24,
+      "runtime_errors": 0
+    },
+    "camera": {
+      "passed": true,
+      "checks": 12,
+      "runtime_errors": 0
+    }
+  },
+  "build_run": false,
+  "headset_validated": false,
+  "limits": [
+    "Editor tests inject native XRI hand poses; Quest standalone behavior of this new source has not been verified.",
+    "Online multiplayer and ranking network paths were not exercised by these local tests."
+  ],
+  "screenshots": [
+    "../UnityCleanWorkshop/dedicated-xr-01-home.png",
+    "../UnityCleanWorkshop/dedicated-xr-03-material-popover.png",
+    "../UnityCleanWorkshop/dedicated-xr-02-restored.png"
+  ]
+}

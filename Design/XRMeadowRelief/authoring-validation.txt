@@ -1,0 +1,8 @@
+PASS All existing XZ positions, rotations, scales, functional areas and UI layout transforms are preserved
+PASS Only decorative vegetation foundations follow the hills; every other object transform is unchanged
+PASS All four launch anchors remain on their original flat ground
+PASS The inner shoreline stays below the water, with no ridge introduced by tessellation
+PASS The landscape remains collider-free and cannot intercept hands or change flight physics
+PASS Supported relief shader without compile errors: JRC/XR/Meadow Surface
+PASS Supported relief shader without compile errors: JRC/XR/Sparse Ground Grass
+PASS Decorative relief maximum in artwork metres: 0.02803

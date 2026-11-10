@@ -1,0 +1,19 @@
+{
+  "configuration": "The actual tabletop customization stage and its existing offscreen portrait use forward T posing with authored wrist/finger rotations. Tracked hand/palm IK and finger retargeting do not run on preview instances. Live multiplayer avatar behavior is unchanged.",
+  "sceneTransition": {
+    "introSeconds": 0.32,
+    "exitSeconds": 0.22,
+    "scope": "Decorative diorama vertical scale only. Root location, horizontal footprint, personal UI and assembly/flight model scales remain unchanged.",
+    "interruption": "Transitions can reverse from current progress. Hidden roots deactivate after the exit.",
+    "reducedMotion": "Immediate show/hide without unfolding.",
+    "materials": "No shader, material, reflection or lighting changes."
+  },
+  "validation": {
+    "groups": 4,
+    "checks": 133,
+    "errors": 0,
+    "headsetValidated": false,
+    "buildRun": false
+  },
+  "weather": "Revised proposal only: clear, rain, snow and typhoon; see ../XRWeatherProposal/proposal.json. No weather physics or gameplay values were changed."
+}

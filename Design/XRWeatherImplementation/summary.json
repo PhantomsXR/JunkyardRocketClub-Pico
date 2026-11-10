@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "headsetValidated": false,
+  "buildRun": false,
+  "checks": 182,
+  "reports": [
+    {
+      "name": "weighted-shared-weather",
+      "passed": true,
+      "checks": 62,
+      "errors": []
+    },
+    {
+      "name": "solo-free-mr-flight",
+      "passed": true,
+      "checks": 41,
+      "errors": []
+    },
+    {
+      "name": "five-multiplayer-modes",
+      "passed": true,
+      "checks": 55,
+      "errors": []
+    },
+    {
+      "name": "existing-material-ui-animations",
+      "passed": true,
+      "checks": 24,
+      "errors": []
+    }
+  ],
+  "freeMRWeatherEnabled": false,
+  "editorStopped": true,
+  "weights": {
+    "clear": 60,
+    "rain": 25,
+    "snow": 10,
+    "typhoon": 5
+  }
+}

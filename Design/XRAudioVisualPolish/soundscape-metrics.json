@@ -1,0 +1,57 @@
+{
+  "originalComposition": true,
+  "bpm": 78,
+  "sections": 3,
+  "sampleRate": 24000,
+  "license": "Project-original synthesis; no third-party samples",
+  "files": [
+    {
+      "name": "clubhouse-afternoon",
+      "seconds": 147.69229166666668,
+      "channels": 2,
+      "peak": 0.36,
+      "rms": 0.06747932169462309,
+      "seam": 0.0
+    },
+    {
+      "name": "pond-water-bed",
+      "seconds": 24.0,
+      "channels": 1,
+      "peak": 0.16056626485064832,
+      "rms": 0.028869852759880747,
+      "seam": 0.0
+    },
+    {
+      "name": "meadow-wind-bed",
+      "seconds": 24.0,
+      "channels": 2,
+      "peak": 0.06370404394813514,
+      "rms": 0.011374226167037534,
+      "seam": 0.0
+    },
+    {
+      "name": "forest-bird-phrase",
+      "seconds": 3.0,
+      "channels": 1,
+      "peak": 0.08995587796159484,
+      "rms": 0.018824850597016697,
+      "seam": null
+    },
+    {
+      "name": "forest-bird-phrase-1",
+      "seconds": 3.0,
+      "channels": 1,
+      "peak": 0.08998229316466197,
+      "rms": 0.014581666571417715,
+      "seam": null
+    },
+    {
+      "name": "forest-bird-phrase-2",
+      "seconds": 3.0,
+      "channels": 1,
+      "peak": 0.08997028946153234,
+      "rms": 0.016837458240482737,
+      "seam": null
+    }
+  ]
+}

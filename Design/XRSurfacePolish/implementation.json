@@ -1,0 +1,92 @@
+{
+  "date": "2026-11-06",
+  "mode": "MR tabletop / native UI Toolkit",
+  "headsetValidated": false,
+  "installed": false,
+  "surfaces": {
+    "materialAreaOpacity": 0.02,
+    "assemblyDiskOpacity": 0.02,
+    "paletteCandidatesUpdated": 6,
+    "highContrastAlsoUpdated": true,
+    "materialOutline": "Existing solid white palette outline retained"
+  },
+  "physics": {
+    "change": "After XRI detach completes, restore dynamic rigidbody, gravity and collision detection for loose tokens; preserve selected and socket-capture states. Reserved material-area return remains enabled.",
+    "nativeDropAndStaleStateChecks": "focused-regression.json",
+    "groupAndSocketChecks": "bundle-regression.json",
+    "additionalFix": "Strip decorative mesh colliders, register only the fitted pickup collider with XRI, and exclude Default-layer simulation furniture through the dedicated XR Materials layer. Keep collisions with other pickups and placed tabletop supports.",
+    "beforeEvidence": "physics-collisions-before.txt",
+    "afterEvidence": "placed-materials.txt",
+    "placedStability": "Two upright bottle pickups remain within their non-overlapping stock footprints after settling at a 47-degree scene yaw."
+  },
+  "placement": {
+    "yaw": "Use the headset horizontal forward vector at palm confirmation, independent of lateral palm offset.",
+    "afterPlacement": "Scene stays anchored in the placed tabletop frame.",
+    "trackedRigMoved": false
+  },
+  "windows": {
+    "rotation": "Keep opening pitch and yaw, remove Euler Z roll.",
+    "headFollow": false,
+    "distanceAndPosition": "Existing placement distances retained."
+  },
+  "controls": {
+    "shape": "Capsule: corner radius computed as half the smaller actual dimension, updated on geometry change.",
+    "scope": "Native and shared mobile buttons, input paint, value entries, field menus and feedback sheen.",
+    "materialPager": "Two independent capsule buttons; analytic capsule hit shape."
+  },
+  "palette": {
+    "source": "Existing XRUI/PaletteLibrary and six candidate assets",
+    "additionalBindings": [
+      "Scrollbar track and thumb",
+      "Text cursor and selection",
+      "Numeric value input cursor and selection",
+      "Switch knobs and slider grip",
+      "Input fills and rules"
+    ]
+  },
+  "scrollbars": {
+    "trackPixels": 2,
+    "thumbPixels": 4,
+    "touchLanePixels": 28,
+    "touchLaneBackgroundOpacity": 0,
+    "axes": [
+      "vertical",
+      "horizontal"
+    ]
+  },
+  "validation": {
+    "status": "passed",
+    "nativeInteractionChecks": 121,
+    "nativeInteractionPassed": true,
+    "focusedChecks": 32,
+    "focusedPassed": true,
+    "groupSocketChecks": 12,
+    "groupSocketPassed": true,
+    "palmPlacementChecks": 25,
+    "palmPlacementPassed": true,
+    "windowStates": 68,
+    "layoutFindings": 0,
+    "capsuleRadiiMeasured": true,
+    "thinScrollbarsMeasured": true,
+    "runtimeErrors": 0,
+    "reports": [
+      "native-ui-regression.json",
+      "focused-regression.json",
+      "bundle-regression.json",
+      "palm-regression.json",
+      "layout-audit.json"
+    ]
+  },
+  "build": {
+    "result": "Succeeded",
+    "errors": 0,
+    "mode": "Release",
+    "apk": "/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Build/Quest3S-UIFix.apk",
+    "sha256": "2e5517e5601865e65b3b3045ad6f2f5188cffb4d098919c03eb496fbebde01b4",
+    "bytes": 138575666,
+    "revision": "2 percent surfaces, native drop physics and collision isolation, headset yaw placement, roll-free capsule UI and palette-bound thin scrollbars; 2026-11-06",
+    "duration": "Succeeded 0 errors 00:02:25.5536880",
+    "arm64Il2Cpp": true,
+    "zipIntegrity": "passed"
+  }
+}

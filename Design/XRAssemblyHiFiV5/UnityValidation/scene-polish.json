@@ -1,0 +1,37 @@
+{
+  "scene": "Assets/JunkyardRocketClub/Scenes/XRAssemblyWorkshop.unity",
+  "source": "confirmed single-aperture assembly board",
+  "models": {
+    "RefinedWorktable": {
+      "triangles": 2632,
+      "materialMeshes": 4
+    },
+    "RefinedLakeside": {
+      "triangles": 61749,
+      "materialMeshes": 14
+    },
+    "RefinedWorkshopRoom": {
+      "triangles": 11536,
+      "materialMeshes": 5
+    }
+  },
+  "projector": {
+    "Projector": {
+      "triangles": 12000,
+      "vertices": 6002,
+      "continuousSurface": true
+    },
+    "ProjectorLOD1": {
+      "triangles": 4800,
+      "vertices": 2402,
+      "continuousSurface": true
+    }
+  },
+  "textures": {
+    "warm_oak_basecolor": 1024,
+    "projector_basecolor_and_metallic_smoothness": 2048
+  },
+  "interaction": "native XRI Hands; existing transactions, sockets, flight and replay",
+  "buildRun": false,
+  "headsetValidated": false
+}

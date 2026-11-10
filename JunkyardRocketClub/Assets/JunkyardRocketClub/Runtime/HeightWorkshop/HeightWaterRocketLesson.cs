@@ -7,6 +7,7 @@ namespace JunkyardRocketClub
     // A self-contained illustration: neither its water control nor its clock touches a RocketSpec.
     public sealed class HeightWaterRocketLesson:VisualElement
     {
+        sealed class LessonButton:Button{public LessonButton(System.Action action){clickable=new XRNearClickable(action);}}
         readonly HeightWaterRocketDiagram diagram;
         readonly Label heading,explanation,amount,tradeoff,key;
         readonly Button[] stages=new Button[3];
@@ -25,15 +26,15 @@ namespace JunkyardRocketClub
             name="water-rocket-lesson";AddToClassList("principles-lesson");
             fill=initialFill;reducedMotion=reduceMotion;playing=!reduceMotion;
             var tabs=new VisualElement();tabs.AddToClassList("row");tabs.AddToClassList("principles-tabs");Add(tabs);
-            animationTab=new Button(()=>SwitchExperiment(false)){text="原理动画",name="principles-animation-tab"};tabs.Add(animationTab);
-            experimentTab=new Button(()=>SwitchExperiment(true)){text="水量取舍",name="principles-experiment-tab"};tabs.Add(experimentTab);
+            animationTab=new LessonButton(()=>SwitchExperiment(false)){text="原理动画",name="principles-animation-tab"};tabs.Add(animationTab);
+            experimentTab=new LessonButton(()=>SwitchExperiment(true)){text="水量取舍",name="principles-experiment-tab"};tabs.Add(experimentTab);
             controls=new VisualElement();controls.AddToClassList("row");controls.AddToClassList("principles-stages");Add(controls);
-            string[] names={"1 · 储能","2 · 喷射","3 · 惯性"};
+            var names=HeightWaterRocketLessonContent.Stages;
             for(int i=0;i<3;i++)
             {
-                int value=i;stages[i]=new Button(()=>{playing=false;elapsed=value*5;SetStage(value);}){text=names[i],name="principles-stage-"+i};controls.Add(stages[i]);
+                int value=i;stages[i]=new LessonButton(()=>{playing=false;elapsed=value*5;SetStage(value);}){text=names[i],name="principles-stage-"+i};controls.Add(stages[i]);
             }
-            playback=new Button(()=>
+            playback=new LessonButton(()=>
             {
                 if(reducedMotion){playing=false;elapsed=((stage+1)%3)*5;SetStage((stage+1)%3);return;}
                 if(elapsed>=15)elapsed=0;playing=!playing;lastTick=Time.unscaledTime;UpdatePresentation();
@@ -73,20 +74,16 @@ namespace JunkyardRocketClub
         void SetStage(int value){stage=value;UpdatePresentation();}
         void UpdatePresentation()
         {
-            string[] titles={"空气储能，水提供喷射质量","水向下喷，火箭向上飞","喷射结束，还能继续上升"};
-            string[] descriptions={
-                "打气使瓶内空气压缩。水不靠燃烧提供能量；释放时，空气膨胀，把水从喷嘴推出。",
-                "水排出时，空气空间增大，压力逐渐降低；火箭也因为排出水而变轻。",
-                "水排尽后，余气还能提供短暂推力。压力平衡后，火箭依靠惯性爬升，再受重力与阻力影响回落。"};
+            var titles=HeightWaterRocketLessonContent.Titles;var descriptions=HeightWaterRocketLessonContent.Descriptions;
             ClubLocaleView.Set(heading,titles[stage]);ClubLocaleView.Set(explanation,descriptions[stage]);
-            ClubLocaleView.Set(key,stage==0?"空气储能 · 水是推进介质":stage==1?"喷流向下 ↓    火箭受推向上 ↑":"惯性向上 ↑    重力向下 ↓");
+            ClubLocaleView.Set(key,HeightWaterRocketLessonContent.Keys[stage]);
             controls.style.display=experimentOpen?DisplayStyle.None:DisplayStyle.Flex;
             experiment.style.display=experimentOpen?DisplayStyle.Flex:DisplayStyle.None;
             animationTab.EnableInClassList("selected",!experimentOpen);experimentTab.EnableInClassList("selected",experimentOpen);
             for(int i=0;i<3;i++)stages[i].EnableInClassList("selected",stage==i);
             ClubLocaleView.Set(playback,reducedMotion?"下一步":playing?"暂停":elapsed>=15?"重播":"播放");
             ClubLocaleView.Set(amount,"水 "+(fill*100).ToString("F0")+"% · 空气 "+((1-fill)*100).ToString("F0")+"%");
-            ClubLocaleView.Set(tradeoff,fill<.2f?"水较少：可喷出的水少，整体也更轻。":fill>.6f?"水较多：更重，留给压缩空气的空间更小。":"水与空气需要取舍，通过试飞寻找合适的水量。");
+            ClubLocaleView.Set(tradeoff,HeightWaterRocketLessonContent.Tradeoff(fill));
             if(experimentOpen)
             {
                 ClubLocaleView.Set(heading,"水与空气，需要取舍");ClubLocaleView.Set(explanation,tradeoff.text);

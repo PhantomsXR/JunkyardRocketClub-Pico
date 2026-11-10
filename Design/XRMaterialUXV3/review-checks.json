@@ -1,0 +1,16 @@
+{
+  "scope": "Design review and geometric projection only",
+  "reference_fov_degrees": [43, 29],
+  "fov_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11493412/",
+  "perpendicular_plane_at_65cm_cm": [51.21, 33.62],
+  "near_task_envelope_cm": [36, 24],
+  "near_task_angle_degrees": [30.96, 20.92],
+  "perpendicular_plane_at_55cm_cm": [43.33, 28.45],
+  "rendered_svg_text_outside_sheet": 0,
+  "headset_tracking_tested": false,
+  "headset_comfort_tested": false,
+  "unity_modified": false,
+  "build_run": false,
+  "image_mode": "built-in image_gen, generation with scene reference followed by one targeted edit",
+  "image_prompts": ["image-prompt.txt", "image-edit-prompt.txt"]
+}

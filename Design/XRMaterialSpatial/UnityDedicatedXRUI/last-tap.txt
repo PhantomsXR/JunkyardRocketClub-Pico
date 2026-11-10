@@ -1,0 +1,24 @@
+confirm clicks=1 focus=True pokeState=0 hover=True
+enter 3 (591.00, 275.10)
+step 0 distance=0.06 strength=0 normal=(0.00, 0.62, -0.79) velocity=(0.00, -0.02, 0.03) selecting=False
+step 1 distance=0.05605553 strength=0.4394447 normal=(0.00, 0.62, -0.79) velocity=(0.00, -0.04, 0.05) selecting=False
+step 2 distance=0.05211107 strength=0.4788893 normal=(0.00, 0.62, -0.79) velocity=(0.00, -0.05, 0.07) selecting=False
+step 3 distance=0.04816668 strength=0.5183332 normal=(0.00, 0.62, -0.79) velocity=(0.00, -0.07, 0.09) selecting=False
+step 4 distance=0.04422222 strength=0.5577778 normal=(0.00, 0.62, -0.79) velocity=(0.00, -0.08, 0.10) selecting=False
+step 5 distance=0.04027776 strength=0.5972224 normal=(0.00, 0.62, -0.79) velocity=(0.00, -0.09, 0.11) selecting=False
+step 6 distance=0.03633329 strength=0.6366671 normal=(0.00, 0.62, -0.79) velocity=(0.00, -0.09, 0.11) selecting=False
+step 7 distance=0.0323889 strength=0.676111 normal=(0.00, 0.62, -0.79) velocity=(0.00, -0.08, 0.11) selecting=False
+step 8 distance=0.02844444 strength=0.7155557 normal=(0.00, 0.62, -0.79) velocity=(0.00, -0.08, 0.10) selecting=False
+step 9 distance=0.02449998 strength=0.7550002 normal=(0.00, 0.62, -0.79) velocity=(0.00, -0.07, 0.09) selecting=False
+step 10 distance=0.02055558 strength=0.7944441 normal=(0.00, 0.62, -0.79) velocity=(0.00, -0.07, 0.09) selecting=False
+step 11 distance=0.01661112 strength=0.8338888 normal=(0.00, 0.62, -0.79) velocity=(0.00, -0.07, 0.09) selecting=False
+step 12 distance=0.01266666 strength=0.8733335 normal=(0.00, 0.62, -0.79) velocity=(0.00, -0.07, 0.09) selecting=False
+step 13 distance=0.008722194 strength=0.9127781 normal=(0.00, 0.62, -0.79) velocity=(0.00, -0.07, 0.09) selecting=False
+step 14 distance=0.004777804 strength=0.952222 normal=(0.00, 0.62, -0.79) velocity=(0.00, -0.07, 0.10) selecting=False
+down 3 (591.00, 275.10)
+step 15 distance=0.0008333405 strength=0.9916666 normal=(0.00, 0.62, -0.79) velocity=(0.00, -0.08, 0.10) selecting=True
+step 16 distance=-0.003111123 strength=1 normal=(0.00, 0.62, -0.79) velocity=(0.00, -0.08, 0.10) selecting=True
+step 17 distance=-0.007055587 strength=1 normal=(0.00, 0.62, -0.79) velocity=(0.00, -0.07, 0.09) selecting=True
+step 18 distance=-0.01099998 strength=1 normal=(0.00, 0.62, -0.79) velocity=(0.00, -0.07, 0.09) selecting=True
+up 3 (591.00, 275.10)
+click 3 (591.00, 275.10)

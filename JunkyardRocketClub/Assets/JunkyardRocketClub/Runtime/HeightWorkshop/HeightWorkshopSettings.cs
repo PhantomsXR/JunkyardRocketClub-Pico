@@ -67,7 +67,7 @@ namespace JunkyardRocketClub
             Label(copy,"看原理动画  →","settings-hero-action");
             var links=new VisualElement();links.AddToClassList("settings-quick-links");page.Add(links);
             ActionButton(links,"操作指南  ›",()=>{if(S.Tabletop)XRGuide();else SettingsGuide();},"settings-guide","settings-link");
-            ActionButton(links,"重看入门引导  ›",()=>{CloseModal();collection.Close();if(S.Tabletop)XRGuide();else owner.Tutorial.Restart();},"tutorial-restart","settings-link");
+            ActionButton(links,"重看入门引导  ›",()=>{CloseModal();collection.Close();if(S.Tabletop){if(!S.Tabletop.Tutorial.Offer(true))Information("暂时无法开始练习","请先返回单人组装台并放下手中的部件。");}else owner.Tutorial.Restart();},"tutorial-restart","settings-link");
             Label(page,"从一个瓶子开始，每次改一点，再试飞一次。","settings-page-note");
         }
         void BuildDisplayPage(VisualElement page)
@@ -76,6 +76,8 @@ namespace JunkyardRocketClub
             BuildLanguageSetting(card);
             SettingsChoice(card,"界面缩放","文字与按钮一起调整。","settings-scale",new[]{"100%","125%","150%"},Mathf.Clamp(Mathf.RoundToInt((S.progress.data.uiScale-1)*4),0,2),i=>{S.progress.data.uiScale=1+i*.25f;ApplyPreferences();});
             if(Touch||S.Tabletop)SettingsChoice(card,"操作侧","将常用操作放在顺手的一侧。","settings-hand",new[]{"右手","左手"},S.progress.data.uiLeftHanded?1:0,i=>{S.progress.data.uiLeftHanded=i==1;Refresh();S.Tabletop?.Workspace.Recenter();});
+            if(S.Tabletop&&S.Tabletop.Relocation)
+                ActionButton(card,"重新定位",()=>S.Tabletop.Relocation.Begin(),"settings-reposition","settings-link").SetEnabled(S.Tabletop.Relocation.CanBegin);
             SettingsSwitch(card,"减少动态","简化界面过渡，原理动画改为手动播放。","settings-reduce-motion",S.progress.data.uiReduceMotion,v=>S.progress.data.uiReduceMotion=v);
             SettingsSwitch(card,"增强对比","加深文字和控件，提高辨识度。","settings-contrast",S.progress.data.uiHighContrast,v=>{S.progress.data.uiHighContrast=v;Refresh();});
         }
@@ -97,7 +99,8 @@ namespace JunkyardRocketClub
         {
             var card=SettingsSection(page,"声音与画质");
             SettingsSwitch(card,"游戏声音","实验音效、操作提示与环境声。","settings-muted",!S.progress.data.muted,v=>{if(S.progress.data.muted==v)S.ToggleSound();});
-            if(Touch)SettingsChoice(card,"画质模式","按设备状态选择流畅体验或节省电量。","settings-quality",new[]{"流畅 · 60 帧","省电 · 30 帧"},WorkshopMobileQuality.High?0:1,i=>WorkshopMobileQuality.Set(i==0));
+            if(sharedWindowsOnly)BuildSharedQualitySetting(card);
+            else if(Touch)SettingsChoice(card,"画质模式","按设备状态选择流畅体验或节省电量。","settings-quality",new[]{"流畅 · 60 帧","省电 · 30 帧"},WorkshopMobileQuality.High?0:1,i=>WorkshopMobileQuality.Set(i==0));
             else Label(page,"画面质量随当前 PC 配置运行。","settings-page-note");
         }
         void BuildExperimentPage(VisualElement page)
@@ -115,9 +118,10 @@ namespace JunkyardRocketClub
             duplicate=ActionButton(actions,"复制到另一槽",()=>{owner.DuplicateDesign();Text("settings-status","✓ 已复制到另一快速槽");RefreshTools();},"design-copy","settings-tool");
             slot=ActionButton(actions,"切换 A / B",()=>{S.SelectDesign();Text("settings-status","当前快速槽："+S.DesignLabel);RefreshTools();},"design-slot","settings-tool");RefreshTools();
             ActionButton(page,"选择下一次实验目标  ›",ExperimentGoals,"experiment-goals","settings-link");
+            ActionButton(page,"金币、委托与收藏商店  ›",()=>OpenEconomy(),"economy-open","settings-link");
             var orders=new VisualElement();orders.AddToClassList("settings-orders");orders.style.display=DisplayStyle.None;
             Button research=null;research=ActionButton(page,"查看研究订单  +",()=>{bool open=orders.style.display.value==DisplayStyle.None;orders.style.display=open?DisplayStyle.Flex:DisplayStyle.None;ClubLocaleView.Set(research,open?"收起研究订单  −":"查看研究订单  +");},"settings-research-open","settings-link");page.Add(orders);
-            foreach(var order in HeightCareerRules.Active.research)Label(orders,(S.progress.data.heightResearch.Contains(order.id)?"✓ ":"○ ")+order.title+" · +"+order.coins,"settings-order");
+            foreach(var order in HeightCareerRules.Active.research)Label(orders,(S.progress.data.heightResearch.Contains(order.id)?"✓ ":"○ ")+order.title+" · "+S.progress.ResearchReward(order,S.shop.catalog),"settings-order");
             if(owner.CanAssemble)ActionButton(page,"清空当前作品…",ConfirmClear,"clear-settings","settings-destructive");
         }
         void SettingsGuide()

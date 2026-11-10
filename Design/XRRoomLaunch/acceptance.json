@@ -1,0 +1,20 @@
+{
+    "passed": true,
+    "buildRun": false,
+    "headsetValidated": false,
+    "failure": "",
+    "checks": [
+        "MR workshop renders native world-space UI Toolkit documents",
+        "Workshop creates no uGUI canvases, buttons, text or rendered texture bridge",
+        "Native XRI UI Toolkit input and panel input configuration are enabled",
+        "The persisted match environment checksum matches its current physics revision",
+        "Two real LAN peers start Height Challenge in the MR workshop",
+        "The MR submission passes authority validation: ",
+        "Submission visits simulation, buffering, countdown and flight before final results",
+        "Both rocket actors exist during MR countdown and actual flight",
+        "Both accepted submissions produce nonempty physical flights",
+        "Height Challenge awards measured flight scores rather than closing the room",
+        "No runtime errors during multiplayer submission and flight"
+    ],
+    "errors": []
+}

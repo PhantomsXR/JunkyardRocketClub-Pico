@@ -136,7 +136,7 @@ namespace JunkyardRocketClub
             bool replacing=sockets.Count==1&&(sockets[0].key.StartsWith("replace:")||sockets[0].label.Contains("更换"));
             bool error=mobileStatusImportant&&Time.unscaledTime<mobileStatusUntil&&mobileStatusSelection==(selected?selected.id:"")+"|"+nodeKey;
             root.Q("placement-bar").EnableInClassList("placement-error",error);Button("placement-info",error?"原因":"详情",true);
-            Text("placement-caption",error?(mobileStatusRaw.Length<=14?mobileStatusRaw:"无法安装 · 点原因查看"):!own?"永久解锁后可重复安装":sockets.Count==0?"当前没有兼容的空位置":replacing?"点高亮位置更换":"点高亮位置安装");
+            Text("placement-caption",error?(mobileStatusRaw.Length<=14?mobileStatusRaw:"无法安装 · 点原因查看"):!own?"按件购买，完整回收后可继续使用":sockets.Count==0?"当前没有兼容的空位置":replacing?"点高亮位置更换":"点高亮位置安装");
         }
     }
 }

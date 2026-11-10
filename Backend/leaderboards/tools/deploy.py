@@ -3,6 +3,7 @@ import argparse
 from datetime import datetime, timedelta, timezone
 import hashlib
 import json
+import re
 from pathlib import Path
 from ugs_api import PROJECT, admin, save_admin, request
 ROOT=Path(__file__).resolve().parents[3]
@@ -20,7 +21,10 @@ def configuration(environment='development', now=None):
     reference=json.loads((ROOT/'Design/LeaderboardV24/Validation/inputs.json').read_text())[0]
     reference['name']='小瓶，向上';reference['gasId']='air';reference['preparedPressure']=48
     sha=lambda path:hashlib.sha256(path.read_bytes()).hexdigest()
-    revision='HeightWorkshop-6000.6.5f1-p10-fixed72-v1'
+    source=(ROOT/'JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/Core/FlightReport.cs').read_text()
+    physics=int(re.search(r'CurrentPhysicsVersion\s*=\s*(\d+)',source).group(1))
+    unity=next(line.split(': ',1)[1] for line in (ROOT/'JunkyardRocketClub/ProjectSettings/ProjectVersion.txt').read_text().splitlines() if line.startswith('m_EditorVersion: '))
+    revision=f'HeightWorkshop-{unity}-p{physics}-fixed72-v1'
     world_hash=None
     if environment=='production':
         world_file=ROOT/'Design/LeaderboardV27/world.json'
@@ -28,9 +32,9 @@ def configuration(environment='development', now=None):
         revision+=':world:'+(world_hash or 'NOT_EXPORTED')
     version='v2' if environment=='production' else 'v1'
     def challenge(weekly):
-        identity='jrc-height-p10-'+version+'-'+(monday.strftime('%Y%m%d') if weekly else 'all')
-        return dict(id=identity,leaderboardId=identity,title='小瓶，大野心' if weekly else '一直，向上',summary='相同材料，相同预算。\n你的设计能再高一点吗？',materialPool='标准单瓶材料池',materials='330 / 500ml 瓶、纸杯头、纸板尾翼、细 / 标准喷嘴、普通胶带',budget=60,maximumPressure=48,gasDescription='空气 / 氮气',liquidDescription='水',rulesVersion='p10-standard-'+version,allowedParts=pool,endsUtc=ends.isoformat() if weekly else '2099-01-01T00:00:00Z',referenceDesign=reference)
-    return dict(environmentId=ENVIRONMENTS[environment],publicEnabled=environment=='development',verificationEnabled=environment=='development',physicsVersion=10,budget=60,maximumPressure=48,parts=parts,catalogHash=sha(DATA/'HeightParts.json'),rulesHash=sha(DATA/'HeightCareerRules.json'),environmentHash=revision,worldHash=world_hash,weekly=challenge(True),allTime=challenge(False))
+        identity=f'jrc-height-p{physics}-'+version+'-'+(monday.strftime('%Y%m%d') if weekly else 'all')
+        return dict(id=identity,leaderboardId=identity,title='小瓶，大野心' if weekly else '一直，向上',summary='相同材料，相同预算。\n你的设计能再高一点吗？',materialPool='标准单瓶材料池',materials='330 / 500ml 瓶、纸杯头、纸板尾翼、细 / 标准喷嘴、普通胶带',budget=60,maximumPressure=48,gasDescription='空气 / 氮气',liquidDescription='水',rulesVersion=f'p{physics}-standard-'+version,allowedParts=pool,endsUtc=ends.isoformat() if weekly else '2099-01-01T00:00:00Z',referenceDesign=reference)
+    return dict(environmentId=ENVIRONMENTS[environment],publicEnabled=environment=='development',verificationEnabled=environment=='development',physicsVersion=physics,budget=60,maximumPressure=48,parts=parts,catalogHash=sha(DATA/'HeightParts.json'),rulesHash=sha(DATA/'HeightCareerRules.json'),environmentHash=revision,worldHash=world_hash,weekly=challenge(True),allTime=challenge(False))
 
 def policy():
     return {'statements':[

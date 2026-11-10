@@ -36,17 +36,17 @@ namespace JunkyardRocketClub
             {
                 int count=Array.IndexOf(HeightCareerRules.Active.milestones,milestone)+1;
                 var parts=S.shop.catalog.Where(p=>!S.progress.Owns(p)&&!S.progress.HasPartAccess(p)&&ClubProgress.RequiredMilestones(p)==count).Select(p=>p.title).ToArray();
-                Label(page,milestone.height.ToString("F0")+" m · +"+milestone.coins+" 金币"+(parts.Length>0?"\n开放购买："+string.Join("、",parts):""),"club-unlock-row");
+                Label(page,milestone.height.ToString("F0")+" m · 高度成就","club-unlock-row");
             }
         }
         void BuildClubResearch(VisualElement page)
         {
             ClubHero(page,true);var current=HeightExperimentGoals.Current(S.progress);
-            var filters=new VisualElement();filters.AddToClassList("club-branch-filters");page.Add(filters);var content=new VisualElement();page.Add(content);
+            var filters=new VisualElement();filters.AddToClassList("club-branch-filters");page.Add(filters);var content=new VisualElement{name="experiment-goal-list"};page.Add(content);
             var auto=ActionButton(filters,"自动推荐",()=>PickExperimentGoal(null),"goal-pick-auto","club-filter");auto.tooltip="符合条件的研究自动完成；切换目标不会改变火箭。";
             void Card(HeightExperimentGoal goal,bool completed,string selection)
             {
-                var card=ActionButton(content,"",()=>PickExperimentGoal(selection),"goal-pick-"+selection,"experiment-goal-card");card.EnableInClassList("selected",!completed&&current.id==goal.id);card.SetEnabled(!completed);
+                var card=ActionButton(content,"",()=>PickExperimentGoal(selection),"goal-pick-"+selection,"experiment-goal-card");card.EnableInClassList("selected",!completed&&current.id==goal.id);card.SetEnabled(!completed);card.EnableInClassList("goal-completed",completed);
                 Label(card,(completed?"已完成 · ":current.id==goal.id?"当前 · ":"")+goal.title,"experiment-goal-name").pickingMode=PickingMode.Ignore;
                 Label(card,goal.research==null?goal.conditions.Split('·')[0].Trim():goal.conditions,"experiment-goal-condition").pickingMode=PickingMode.Ignore;
                 Label(card,completed?"奖励已领取":goal.research!=null?S.progress.ResearchReward(goal.research,S.shop.catalog):goal.coins>0?"首次 +"+goal.coins+" 金币":"继续刷新纪录","experiment-goal-reward").pickingMode=PickingMode.Ignore;
@@ -55,11 +55,19 @@ namespace JunkyardRocketClub
             {
                 Clear(content);foreach(var child in filters.Children())child.EnableInClassList("selected",child.name!="goal-pick-auto"&&(string)child.userData==branch);
                 if(branch==null)Card(HeightExperimentGoals.Milestone(S.progress),false,"height");
-                foreach(var route in HeightCareerRules.Active.branches.Where(b=>branch==null||b.id==branch))
+                // Completion takes precedence over branch grouping in both the full
+                // list and individual filters. Keep every original goal and reward.
+                foreach(bool completed in new[]{false,true})
                 {
-                    Label(content,route.title+" · "+S.progress.BranchCount(route.id)+" / "+HeightCareerRules.Active.research.Count(r=>r.branch==route.id),"settings-section-title");
-                    Label(content,"完成 "+route.badgeCount+" 项，获得「"+route.badge+"」称号。","settings-section-caption");
-                    foreach(var order in HeightCareerRules.Active.research.Where(r=>r.branch==route.id))Card(HeightExperimentGoals.Research(order),S.progress.data.heightResearch.Contains(order.id),order.id);
+                    bool heading=false;
+                    foreach(var route in HeightCareerRules.Active.branches.Where(b=>branch==null||b.id==branch))
+                    {
+                        var orders=HeightCareerRules.Active.research.Where(r=>r.branch==route.id&&S.progress.data.heightResearch.Contains(r.id)==completed).ToArray();if(orders.Length==0)continue;
+                        if(completed&&!heading){Label(content,"已完成","settings-section-title");heading=true;}
+                        Label(content,route.title+" · "+S.progress.BranchCount(route.id)+" / "+HeightCareerRules.Active.research.Count(r=>r.branch==route.id),"settings-section-title");
+                        if(!completed)Label(content,"完成 "+route.badgeCount+" 项，获得「"+route.badge+"」称号。","settings-section-caption");
+                        foreach(var order in orders)Card(HeightExperimentGoals.Research(order),completed,order.id);
+                    }
                 }
             }
             ActionButton(filters,"全部",()=>Draw(null),"club-filter-all","club-filter").userData=null;
@@ -83,12 +91,10 @@ namespace JunkyardRocketClub
                 var image=new Image{image=thumbnails.Get(work.design),scaleMode=ScaleMode.ScaleToFit};image.AddToClassList("club-work-image");card.Add(image);var copy=new VisualElement();copy.AddToClassList("club-work-copy");card.Add(copy);Label(copy,name+" · "+work.design.name,"club-stage-title");Label(copy,work.height.ToString("F1")+" m · "+(id=="steady"?"上升倾角 "+work.tilt.ToString("F0")+"°":work.bottles+" 个瓶体")+" · 模型 v"+work.physicsVersion,"settings-section-caption");
             }
         }
-        void RefreshClubSettlement(FlightReport report)
+        void RefreshClubSettlement(HeightSettlementContent content)
         {
             var label=root.Q<Label>("result-growth");if(label==null){label=new Label{name="result-growth"};label.AddToClassList("club-result-reward");root.Q<ScrollView>("result-reading").Insert(0,label);}
-            string[] parts=(report.designRewards??new System.Collections.Generic.List<string>()).Select(id=>Array.Find(S.shop.catalog,p=>p.id==id)?.title).Where(t=>t!=null).ToArray();
-            int count=report.researchCompleted?.Count??0;bool advanced=ClubProgress.StageAt(report.previousBestHeight)!=S.progress.ClubStage;
-            ClubLocaleView.Set(label,(advanced?"社团晋级 · "+S.progress.ClubStage.title:"")+(count>0?(advanced?"\n":"")+"完成 "+count+" 项研究":"")+(parts.Length>0?" · 获得 "+string.Join("、",parts)+"设计权":""));label.style.display=advanced||count>0?DisplayStyle.Flex:DisplayStyle.None;
+            ClubLocaleView.Set(label,content.Growth);label.style.display=content.ShowGrowth?DisplayStyle.Flex:DisplayStyle.None;
         }
     }
 }

@@ -1,0 +1,24 @@
+{
+    "passed": true,
+    "buildRun": false,
+    "headsetValidated": false,
+    "failure": "",
+    "checks": [
+        "Normal XR startup leaves the spatial keyboard closed",
+        "Opening an XR popover does not auto-focus its first text field or open the keyboard",
+        "Programmatic focus alone cannot summon the spatial keyboard",
+        "Hovering over a text field does not start editing",
+        "Explicit UI Toolkit pointer activation focuses the field and opens the native XRI keyboard",
+        "Native spatial keyboard keys still write into the explicitly selected field",
+        "Closing the keyboard releases the field's text focus",
+        "Closing the popover closes the keyboard and leaves no stale text focus",
+        "Reopening or refreshing a form does not resume the previous text edit",
+        "Read-only text does not open an editing keyboard",
+        "Disabled fields cannot request the keyboard",
+        "An explicitly selected source field can be edited before a nested popover opens",
+        "Opening another popover releases the previous edit immediately",
+        "Closing a nested popover does not restore focus to an old text input",
+        "No runtime errors during explicit editing, keyboard close and popover focus transitions"
+    ],
+    "errors": []
+}

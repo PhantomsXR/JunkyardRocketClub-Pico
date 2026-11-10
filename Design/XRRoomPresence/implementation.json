@@ -1,0 +1,51 @@
+{
+  "implemented": [
+    "Remote join/reconnect arrival reveal with pooled tabletop particles; ordinary cosmetic swaps preserve arrival state",
+    "Own network avatar remains excluded; local native hands remain visible",
+    "Tracked head caption with authenticated nickname, eight-character room ID and speaking indicator; billboard without roll",
+    "Room-scoped positional voice using a dedicated pinned-TLS connection, independently decodable 16kHz/20ms ADPCM frames, bounded realtime receive queues, jitter buffer and DSP resampling",
+    "Microphone mute, pause listening, per-player mute, permission retry and voice-only reconnect"
+  ],
+  "uiEntry": "桌面菜单 → 语音",
+  "android": "VOICE_COMMUNICATION AudioRecord, runtime microphone permission, optional platform AEC and noise suppressor; both Android manifests and ProGuard keep rules updated",
+  "identity": "Short displayed room member ID; full ID remains bound to the authenticated session. This does not introduce account/UGS identity mapping.",
+  "scope": "Existing LAN friends room (2–4 players); no external voice service, SDK account or cloud room added",
+  "validation": {
+    "editorPassed": true,
+    "checks": 189,
+    "errors": 0,
+    "fourClients": true,
+    "actualAudioDspOutput": true,
+    "androidJavaCompiled": true,
+    "androidCaptureBranchCompiled": true,
+    "androidCompileScope": "Isolated C# platform-branch check against installed Unity references; not an IL2CPP/player build",
+    "headsetValidated": false,
+    "realMicrophoneUsed": false,
+    "buildRun": false,
+    "metrics": {
+      "snr": 27.12940225375389,
+      "frameBytes": 164,
+      "sent": 169,
+      "received": 359,
+      "realMicrophoneUsed": false,
+      "headsetValidated": false,
+      "buildRun": false
+    },
+    "visibleChineseHeadLabel": true,
+    "voiceLateJoin": true,
+    "leaveClearsMicrophoneAndSpeakers": true
+  },
+  "deviceFollowup": "Quest-to-Quest microphone permission, pickup, latency, spatial direction and acoustic echo need physical two-headset verification.",
+  "references": [
+    "https://docs.unity.com/en-us/engine/6000.0/manual/platform-specific/android/developing/device-features-and-permissions/requesting-permissions",
+    "https://developer.android.com/reference/android/media/audiofx/AcousticEchoCanceler",
+    "https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/microphone/start"
+  ],
+  "screenshots": [
+    "room-voice.png",
+    "arrival-15.png",
+    "arrival-50.png",
+    "arrival-100.png",
+    "head-label.png"
+  ]
+}

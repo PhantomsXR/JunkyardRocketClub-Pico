@@ -44,7 +44,7 @@ namespace JunkyardRocketClub.Editor
             if(EditorApplication.isPlaying)return;
             if(!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())return;
             PreparePrefabs();EditorSceneManager.OpenScene(Scene);EditorPrefs.SetBool(WorkshopPlatform.PreviewKey,false);
-            var boot=UnityEngine.Object.FindAnyObjectByType<WorkshopBoot>();boot.tabletopKeyboardPrefab=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Samples/XR Interaction Toolkit/3.6.1/Spatial Keyboard/Prefabs/XRI Spatial Keyboard.prefab");boot.tabletopRigPrefab=AssetDatabase.LoadAssetAtPath<GameObject>(Prefabs+"/XRTabletopOrigin.prefab");boot.tabletopAvatarPrefab=AssetDatabase.LoadAssetAtPath<GameObject>(Prefabs+"/XRTabletopAvatar.prefab");EditorSceneManager.SaveScene(EditorSceneManager.GetActiveScene());
+            var boot=UnityEngine.Object.FindAnyObjectByType<WorkshopBoot>();boot.tabletopKeyboardPrefab=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Samples/XR Interaction Toolkit/3.6.1/Spatial Keyboard/Prefabs/XRI Spatial Keyboard.prefab");boot.tabletopRigPrefab=AssetDatabase.LoadAssetAtPath<GameObject>(Prefabs+"/XRHologramOrigin.prefab")??AssetDatabase.LoadAssetAtPath<GameObject>(Prefabs+"/XRTabletopOrigin.prefab");boot.tabletopAvatarPrefab=AssetDatabase.LoadAssetAtPath<GameObject>(Prefabs+"/XRTabletopAvatar.prefab");EditorSceneManager.SaveScene(EditorSceneManager.GetActiveScene());
         }
         static void PreparePrefabs()
         {

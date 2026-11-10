@@ -1,0 +1,94 @@
+{
+    "cases": [
+        {
+            "name": "core-Nozzle",
+            "oldDefinition": "Assembly display · P02",
+            "newDefinition": "P01",
+            "members": 1,
+            "meshes": 3,
+            "maximumMeshError": 5.972094641037984e-8,
+            "markerError": 1.862645149230957e-9
+        },
+        {
+            "name": "core-Nose",
+            "oldDefinition": "Assembly display · N01",
+            "newDefinition": "N02",
+            "members": 1,
+            "meshes": 3,
+            "maximumMeshError": 1.1944189282075968e-7,
+            "markerError": 0.0
+        },
+        {
+            "name": "core-Fin",
+            "oldDefinition": "Assembly display · F01",
+            "newDefinition": "F02",
+            "members": 3,
+            "meshes": 3,
+            "maximumMeshError": 3.725290298461914e-8,
+            "markerError": 0.0
+        },
+        {
+            "name": "core-Bottle",
+            "oldDefinition": "Assembly display · B02",
+            "newDefinition": "B01",
+            "members": 1,
+            "meshes": 12,
+            "maximumMeshError": 5.960464477539063e-8,
+            "markerError": 0.0
+        },
+        {
+            "name": "core-Weight",
+            "oldDefinition": "Assembly display · W01",
+            "newDefinition": "W02",
+            "members": 2,
+            "meshes": 2,
+            "maximumMeshError": 5.960464477539063e-8,
+            "markerError": 0.0
+        },
+        {
+            "name": "core-Tape",
+            "oldDefinition": "Reinforced seam",
+            "newDefinition": "R02",
+            "members": 1,
+            "meshes": 1,
+            "maximumMeshError": 1.1926748300084e-7,
+            "markerError": 0.0
+        },
+        {
+            "name": "child-Bottle",
+            "oldDefinition": "Assembly display · B02",
+            "newDefinition": "B01",
+            "members": 1,
+            "meshes": 11,
+            "maximumMeshError": 6.143906006172983e-8,
+            "markerError": 0.0
+        },
+        {
+            "name": "child-Nozzle",
+            "oldDefinition": "Assembly display · P01",
+            "newDefinition": "P02",
+            "members": 1,
+            "meshes": 3,
+            "maximumMeshError": 1.4901161193847656e-8,
+            "markerError": 1.4901161193847656e-8
+        },
+        {
+            "name": "child-Nose",
+            "oldDefinition": "Assembly display · N01",
+            "newDefinition": "N02",
+            "members": 1,
+            "meshes": 3,
+            "maximumMeshError": 1.3348812899494078e-7,
+            "markerError": 1.4901161193847656e-8
+        },
+        {
+            "name": "child-Fin",
+            "oldDefinition": "Assembly display · F01",
+            "newDefinition": "F02",
+            "members": 3,
+            "meshes": 3,
+            "maximumMeshError": 5.960464477539063e-8,
+            "markerError": 3.725290298461914e-9
+        }
+    ]
+}

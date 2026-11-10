@@ -1,0 +1,20 @@
+{
+    "synchronousCertificateMilliseconds": 556.6938,
+    "join": {
+        "synchronousCallMilliseconds": 3.0322,
+        "totalMilliseconds": 103.6336,
+        "maxEditorFrameGapMilliseconds": 29.274500000000003,
+        "frames": 6,
+        "loadingVisible": true
+    },
+    "create": {
+        "synchronousCallMilliseconds": 1.8074000000000001,
+        "totalMilliseconds": 1062.9626,
+        "maxEditorFrameGapMilliseconds": 27.302700000000073,
+        "frames": 75,
+        "loadingVisible": true
+    },
+    "passed": true,
+    "headsetValidated": false,
+    "buildRun": false
+}

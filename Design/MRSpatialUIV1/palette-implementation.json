@@ -1,0 +1,79 @@
+{
+  "date": "2026-11-04",
+  "status": "已接入并通过编辑器回归",
+  "library": "JunkyardRocketClub/Assets/JunkyardRocketClub/Resources/XRUI/PaletteLibrary.asset",
+  "candidates": [
+    "OST-Amber.asset",
+    "OST-CoolWhite.asset",
+    "OST-Cyan.asset",
+    "VST-Pearl.asset",
+    "VST-SeaGreen.asset",
+    "VST-SmokedGlass.asset"
+  ],
+  "default": "VST-SmokedGlass.asset，保留已确认的视觉基线",
+  "menu": "Junkyard Rocket Club / XR Hologram / UI palettes / Open palette library",
+  "workflow": [
+    "在配色库 Inspector 的当前候选下拉框选择方案。",
+    "点击编辑当前配色，分别编辑 normal 和 highContrast 的用途颜色。",
+    "Play 过程中编辑资产可即时更新，包括已打开的详情、图标、输入框、选中状态、滑条和图表；不会重建界面或改变交互位置。",
+    "点击复制为新候选会复制独立资产、加入候选列表并启用；也可通过 Create / Junkyard Rocket Club / XR UI / Color Palette 新建。",
+    "修改的是配色资产，退出 Play 后仍保留；使用 Cmd+S 保存到磁盘，Inspector 编辑支持 Undo。"
+  ],
+  "editable_roles": [
+    "容器",
+    "普通控件",
+    "工具栏",
+    "正文",
+    "次要文字",
+    "图标",
+    "主操作与文字",
+    "选中背景与文字",
+    "滑轨",
+    "圆柄",
+    "进度",
+    "输入框",
+    "光标",
+    "文字选区",
+    "复盘事件",
+    "图表网格与两条曲线",
+    "接近高光",
+    "接触光",
+    "边缘颜色",
+    "柔光",
+    "反馈强度及禁用透明度"
+  ],
+  "implementation": [
+    "使用 ScriptableObject 资产和统一语义颜色角色；颜色常量集中于默认配置，界面和 Shader 从资产取值。",
+    "配色与配色库的 OnValidate 修订号驱动运行时更新，不轮询 JSON 或重建 Canvas。",
+    "每个界面保留一个共享玻璃材质，所有候选均使用同一输入及布局实现。",
+    "高对比模式读取独立颜色组；减少透明度和 solidSurfaces 只覆盖合成 Alpha。",
+    "空配色库或无有效候选时使用运行时安全默认色。",
+    "生成器首次创建六个候选；已有库和艺术家修改的资产不会被重新生成覆盖。"
+  ],
+  "ost_scope": "OST 三个方案为起测候选，不代表真机可读性通过。避免深色选中文字并关闭按压变暗；Alpha=1 不提供真实背景遮挡。默认方案没有自动切换到 OST。",
+  "validation": {
+    "report": "PaletteValidation/acceptance.json",
+    "passed": true,
+    "checks": 114,
+    "runtime_errors": 0,
+    "menu": "Junkyard Rocket Club / XR Hologram / UI palettes / Validate palette switching (no build)",
+    "scope": "六候选切换、Inspector 风格字段编辑、弹窗与交互平面保持、语义文本和选中文字、图标与 Shader 高光、独立高对比、透明度覆盖、空库回退，以及原生近触、抓取、试飞、复盘和蓝图完整流程。",
+    "headset_validated": false,
+    "build_run": false
+  },
+  "files": [
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/XR/XRUIColorPalette.cs",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/XR/XRUIColorPaletteLibrary.cs",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/XR/XRWorkshopUISkin.cs",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/XR/XRWorkshopUI.cs",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/XR/XRWorkshopUIPanels.cs",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/XR/XRSpatialUISurface.cs",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/XR/XRFlightPlotGraphic.cs",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Resources/XRSpatialGlass.shader",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/XRUIColorPaletteEditor.cs",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/XRUIColorPaletteValidation.cs",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/XRHologramEditor.cs",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/XRSpatialUIValidation.cs",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/XRDedicatedUIValidation.cs"
+  ]
+}

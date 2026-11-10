@@ -1,0 +1,161 @@
+{
+  "status": "passed-editor-validation",
+  "economyVersion": 3,
+  "supplyRevision": 2,
+  "physicsVersion": 12,
+  "partCount": 47,
+  "original45DefinitionsUnchanged": true,
+  "validation": {
+    "supplies": {
+      "passed": true,
+      "checks": 38,
+      "evidence": "Design/SuppliesV1/supply-rules.json"
+    },
+    "inventory": {
+      "passed": true,
+      "checks": 59,
+      "evidence": "Design/SuppliesV1/inventory-validation.json"
+    },
+    "actualPhysics": {
+      "passed": true,
+      "checks": 330,
+      "evidence": "Design/SuppliesV1/flight-validation.json"
+    },
+    "padStress": {
+      "passed": true,
+      "checks": 23,
+      "evidence": "Design/SuppliesV1/pad-stress.json"
+    },
+    "balance": {
+      "passed": true,
+      "checks": 2523,
+      "evidence": "Design/SuppliesV1/balance-after.json"
+    },
+    "PC": {
+      "passed": true,
+      "checks": 60,
+      "evidence": "Design/SuppliesV1/PC/validation.json"
+    },
+    "Phone": {
+      "passed": true,
+      "checks": 60,
+      "evidence": "Design/SuppliesV1/Phone/validation.json"
+    },
+    "MR": {
+      "passed": true,
+      "checks": 74,
+      "evidence": "Design/SuppliesV1/MR/validation.json"
+    }
+  },
+  "totalChecks": 3167,
+  "ledgerReplayFlights": 2400,
+  "actualPhysicsFlights": 56,
+  "additionalNativeCareerFlights": 2,
+  "prices": {
+    "operating": 1,
+    "gasReferenceNitrogen": 1,
+    "gasReferenceHelium": 1,
+    "includedChargeVolumeLitres": 0.35,
+    "includedChargePressure": 64,
+    "extraChargeReference": 16.8,
+    "R04": 2,
+    "U08": 2,
+    "padAbsorptionJoules": 24,
+    "quickReturnFirst": 28,
+    "quickReturnRepeat": 16
+  },
+  "newbieRecovery": {
+    "initialCoins": 0,
+    "initialStock": 0,
+    "supportSuccesses": 5,
+    "supportExitCoins": 20,
+    "coinsAfterTwoPersonalFlights": 26,
+    "baseRecoveryThreshold": 18
+  },
+  "lateCases": [
+    {
+      "strategy": "B02 / F01 / U08",
+      "allCollectionsOwned": true,
+      "startCoins": 200,
+      "flights": 200,
+      "income": 1600,
+      "expenses": 600,
+      "coins": 1200,
+      "propellantSpent": 0,
+      "consumablesUsed": 200,
+      "boardRefreshes": 300
+    },
+    {
+      "strategy": "Fibre wrap / pressure 11",
+      "allCollectionsOwned": true,
+      "startCoins": 200,
+      "flights": 200,
+      "income": 1970,
+      "expenses": 827,
+      "coins": 1343,
+      "propellantSpent": 200,
+      "consumablesUsed": 200,
+      "boardRefreshes": 363
+    },
+    {
+      "strategy": "Paid specialist / helium",
+      "allCollectionsOwned": true,
+      "startCoins": 200,
+      "flights": 200,
+      "income": 2400,
+      "expenses": 1836,
+      "coins": 764,
+      "propellantSpent": 1200,
+      "consumablesUsed": 200,
+      "boardRefreshes": 331
+    },
+    {
+      "strategy": "Gas audit / helium / 0.1",
+      "allCollectionsOwned": true,
+      "startCoins": 200,
+      "flights": 200,
+      "income": 1600,
+      "expenses": 605,
+      "coins": 1195,
+      "propellantSpent": 400,
+      "consumablesUsed": 0,
+      "boardRefreshes": 270
+    }
+  ],
+  "configHashes": {
+    "HeightParts.json": "96432601b3256618baaf52fe90927b661e0f2a8f4a9a7de7abdd4de6deeddb25",
+    "HeightCareerRules.json": "f7be4367a5a9c86c0ab3507ed22382ee2660cc5fb26e7a4fc08681a071a91f53",
+    "ClubEconomyRules.json": "8728fb242075af8523d37d6ead0156f23099af135779738e92f132f04b405b89"
+  },
+  "limits": [
+    "Editor PhysX, mouse/touch and native XRI simulated fingertips; no physical phone/headset acceptance.",
+    "Ledger replays reuse measured trajectories with budget-aware task choice and refresh, not player telemetry.",
+    "Prices are game balance parameters; gas and cushion behavior are not real engineering certifications.",
+    "Updated clients and verification workers require matching p12 and catalog hashes."
+  ],
+  "buildProduced": false,
+  "deployed": false,
+  "committed": false,
+  "sourceMetadataAndAddedWhitespaceCheck": "passed",
+  "restoredPreview": {
+    "playing": true,
+    "freePlay": true,
+    "simulator": true,
+    "placed": true,
+    "ready": true,
+    "pointAndClick": false,
+    "validationArmed": false,
+    "scene": "Assets/JunkyardRocketClub/Scenes/XRAssemblyWorkshop.unity",
+    "deviceMode": "Controller",
+    "mainCamera": "Main Camera",
+    "simulatorCount": 1,
+    "farInteractors": 0,
+    "pokeInteractors": 2,
+    "uiSurfaces": 10,
+    "headPosition": {
+      "x": 0.0,
+      "y": 1.3614399433135986,
+      "z": -0.3499999940395355
+    }
+  }
+}

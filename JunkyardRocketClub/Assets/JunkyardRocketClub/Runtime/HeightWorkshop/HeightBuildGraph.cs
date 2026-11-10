@@ -70,6 +70,12 @@ namespace JunkyardRocketClub
                 string key=n.parentId+"/"+n.socket+(n.socket=="body"?"/"+n.definitionId+(d.kind==PartKind.Fin?"/"+n.radialAngle.ToString("F2",System.Globalization.CultureInfo.InvariantCulture):""):"");
                 if(!occupied.Add(key)){error="接口已被占用："+parent.title;return false;}
                 if((d.ability==ModuleAbility.FinExtension||d.ability==ModuleAbility.Fairing)&&items.Count(x=>x.parentId==n.parentId&&Array.Find(catalog,p=>p.id==x.definitionId).ability==d.ability)>1){error="同一瓶体只需一个"+d.title;return false;}
+                if(d.ability==ModuleAbility.Recovery&&(n.parentId!="root"||items.Count(x=>Array.Find(catalog,p=>p.id==x.definitionId).ability==ModuleAbility.Recovery)>1))
+                {error="主瓶最多安装一个回收器，彩带与降落伞不能叠装";return false;}
+                if(d.ability==ModuleAbility.ImpactProtection&&(n.parentId!="root"||items.Count(x=>Array.Find(catalog,p=>p.id==x.definitionId).ability==ModuleAbility.ImpactProtection)>1))
+                {error="主瓶最多安装一件缓冲垫";return false;}
+                if(d.kind==PartKind.Tape&&d.consumable&&items.Count(x=>x.parentId==n.parentId&&Array.Find(catalog,p=>p.id==x.definitionId).kind==PartKind.Tape)>1)
+                {error="同一瓶体只能使用一种加固带";return false;}
                 if(d.kind==PartKind.Fin&&items.Count(x=>x.parentId==n.parentId&&Array.Find(catalog,p=>p.id==x.definitionId).kind==PartKind.Fin)>4){error="每个瓶体最多四片尾翼";return false;}
                 var seen=new HashSet<string>{n.instanceId};string cursor=n.parentId;int depth=0;
                 while(cursor!="root")
@@ -135,6 +141,20 @@ namespace JunkyardRocketClub
             S.BeginDesignEdit();var removed=RemovalNodes(id).Select(n=>n.instanceId).ToHashSet();var next=Capture().Where(n=>!removed.Contains(n.instanceId)).ToList();
             Restore(next);S.feedback.Play("unsnap",S.buildPosition);S.SaveBlueprint();S.Notify("已拆下子结构 · 所有材料可再次使用");return true;
         }
+        public bool RestoreDetachedNode(BuildNode node)=>node!=null&&RestoreDetachedNodes(new[]{node});
+        public bool RestoreDetachedNodes(IEnumerable<BuildNode> restored)
+        {
+            var copy=BuildNode.CopyAll(restored);if(!owner.CanAssemble||copy.Count==0||copy.Any(node=>nodes.Any(n=>n.instanceId==node.instanceId)))return false;
+            var next=Capture();next.AddRange(copy);if(!Validate(next,S.bottle.definition,S.shop.catalog,out var error)){S.Notify(error);return false;}
+            if(owner.Friends&&!owner.Friends.CheckNodes(next))return false;
+            S.BeginDesignEdit();Restore(next);S.SaveBlueprint();S.feedback.Play("snap",S.buildPosition);return true;
+        }
+        public bool RemoveSingleSubtree(string id)
+        {
+            if(!owner.CanAssemble||!nodes.Any(n=>n.instanceId==id))return false;
+            var removed=Descendants(id).Select(n=>n.instanceId).ToHashSet();var next=Capture().Where(n=>!removed.Contains(n.instanceId)).ToList();
+            S.BeginDesignEdit();Restore(next);S.feedback.Play("unsnap",S.buildPosition);S.SaveBlueprint();return true;
+        }
         public bool MoveNode(string id,Vector3 delta)
         {
             if(!owner.CanAssemble||!float.IsFinite(delta.sqrMagnitude))return false;var node=nodes.FirstOrDefault(n=>n.instanceId==id);if(node==null)return false;
@@ -171,6 +191,7 @@ namespace JunkyardRocketClub
             if(child.ability==ModuleAbility.Fairing)return Vector3.zero;
             if(child.kind==PartKind.Weight)return new Vector3(0,parent.height*.15f,-WorkshopPolishedArt.BottleRadius(parent)-.015f);
             if(child.ability==ModuleAbility.Spring)return Vector3.down*(parent.height*.5f+.07f);
+            if(child.ability==ModuleAbility.ImpactProtection)return Vector3.down*(parent.height*.5f+.095f);
             if(child.ability==ModuleAbility.Balloon)return Vector3.up*(parent.height*.5f+.18f);
             return Vector3.down*.04f;
         }
@@ -186,7 +207,7 @@ namespace JunkyardRocketClub
             foreach(var n in nodes)
             {
                 var d=Definition(n);var part=S.parts.FirstOrDefault(p=>!p.attached&&!p.IsHeld&&p.definition==d)??WorkshopPart.Spawn(d,S,S.buildPosition);
-                var parent=n.parentId=="root"?S.bottle.definition:Definition(nodes.First(x=>x.instanceId==n.parentId));part.FitBottleAttachment(parent);
+                var parent=n.parentId=="root"?S.bottle.definition:Definition(nodes.First(x=>x.instanceId==n.parentId));part.FitBottleAttachment(parent,(Position(n)-(n.parentId=="root"?Vector3.zero:Position(nodes.First(x=>x.instanceId==n.parentId)))).y);
                 visuals.Add(n.instanceId,part);part.ResetPresentation();part.attached=true;part.flightDetached=false;part.pointerParked=false;part.body.detectCollisions=true;part.transform.SetParent(S.bottle.transform,false);part.assemblyPosition=Position(n);part.assemblyRotation=SocketRotation(n,d);
                 part.transform.SetLocalPositionAndRotation(part.MountPosition,part.assemblyRotation);part.body.isKinematic=true;part.body.useGravity=false;part.body.position=part.transform.position;part.body.rotation=part.transform.rotation;
             }
@@ -219,6 +240,7 @@ namespace JunkyardRocketClub
                 var pos=NodeMountPosition(n);
                 if(d.ability==ModuleAbility.Spring){spec.launchImpulse+=d.impulse;continue;}
                 spec.dryMass+=d.mass;spec.dryMoment+=pos*d.mass;
+                if(d.ability==ModuleAbility.Recovery)spec.recovery=new RecoveryDeviceSpec{partId=n.instanceId,definitionId=d.id,cdArea=d.recoveryCdArea,inflationSeconds=d.recoveryInflation};
                 spec.drag+=d.kind==PartKind.Nose?0:d.drag;
                 if(d.kind==PartKind.Bottle)
                 {
@@ -270,7 +292,7 @@ namespace JunkyardRocketClub
         public void BeginFlight()
         {
             foreach(var n in nodes.Where(n=>Definition(n).ability==ModuleAbility.Spring))if(visuals.TryGetValue(n.instanceId,out var p))
-            {p.flightDetached=true;p.transform.SetParent(S.transform,true);p.body.position=p.transform.position;}
+            {p.flightDetached=true;p.transform.SetParent(S.transform,true);p.body.position=p.transform.position;S.MaterialContact(new[]{p},0,p.transform.position,false,0);}
         }
         public WorkshopPart[] DetachVisuals(string id)
         {

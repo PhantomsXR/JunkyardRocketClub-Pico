@@ -1,0 +1,30 @@
+RefinedWorktable rotation=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+Brass Center: (0.00, 0.53, -0.43), Extents: (0.63, 0.52, 0.61) finishes=Brass
+Ivory Center: (0.28, 1.05, 0.15), Extents: (0.14, 0.00, 0.02) finishes=Ivory
+Oak Center: (0.00, 1.01, -0.45), Extents: (0.64, 0.03, 0.60) finishes=Oak
+TealEnamel Center: (0.00, 0.51, -0.45), Extents: (0.61, 0.49, 0.57) finishes=TealEnamel
+RefinedLakeside rotation=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+Brass Center: (0.00, 0.10, 0.00), Extents: (0.58, 0.09, 0.34) finishes=Brass
+Cedar Center: (-0.01, 0.08, 0.01), Extents: (0.54, 0.07, 0.29) finishes=Cedar
+EdgeWood Center: (0.00, 0.02, 0.00), Extents: (0.59, 0.04, 0.35) finishes=EdgeWood
+Ink Center: (0.33, 0.09, 0.20), Extents: (0.02, 0.03, 0.00) finishes=Ink
+Ivory Center: (0.03, 0.11, -0.02), Extents: (0.43, 0.06, 0.23) finishes=Ivory
+Moss Center: (0.01, 0.03, 0.00), Extents: (0.56, 0.04, 0.31) finishes=Moss
+Oak Center: (0.30, 0.09, 0.19), Extents: (0.17, 0.05, 0.07) finishes=Oak
+PineDark Center: (-0.02, 0.13, 0.01), Extents: (0.57, 0.07, 0.32) finishes=PineDark,PineLight
+PineLight Center: (0.01, 0.06, 0.00), Extents: (0.56, 0.01, 0.30) finishes=PineLight
+Roof Center: (0.37, 0.16, 0.14), Extents: (0.11, 0.03, 0.08) finishes=Roof
+Sand Center: (0.00, 0.04, 0.01), Extents: (0.59, 0.02, 0.33) finishes=Sand,Moss
+Stone Center: (0.00, 0.04, 0.01), Extents: (0.50, 0.04, 0.29) finishes=Stone
+TealEnamel Center: (-0.01, 0.09, -0.02), Extents: (0.35, 0.03, 0.22) finishes=TealEnamel
+WarmGlass Center: (0.36, 0.12, 0.21), Extents: (0.07, 0.01, 0.00) finishes=WarmGlass
+RefinedWorkshopRoom rotation=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+Cedar Center: (0.01, 1.39, -3.03), Extents: (4.05, 1.39, 4.58) finishes=Cedar
+Moss Center: (0.00, -0.08, -7.00), Extents: (9.00, 0.06, 6.00) finishes=Moss
+Oak Center: (0.04, 0.50, -0.35), Extents: (2.28, 0.57, 2.30) finishes=Oak
+Panel Center: (0.00, 1.35, -0.39), Extents: (2.25, 1.35, 1.94) finishes=Panel
+PineDark Center: (0.08, 1.69, -7.15), Extents: (4.51, 1.29, 1.07) finishes=PineDark,PineLight
+SCENE Oak Center: (-0.30, 1.14, 0.47), Extents: (0.17, 0.05, 0.07) Oak/RGBA(0.940, 0.870, 0.740, 1.000)
+SCENE Sand Center: (0.00, 1.10, 0.65), Extents: (0.59, 0.02, 0.33) Sand/RGBA(0.540, 0.440, 0.280, 1.000),Moss/RGBA(0.250, 0.340, 0.120, 1.000)
+SCENE Oak Center: (0.00, 1.01, 0.45), Extents: (0.64, 0.03, 0.60) Oak/RGBA(0.940, 0.870, 0.740, 1.000)
+SCENE Oak Center: (-0.04, 0.50, 0.35), Extents: (2.28, 0.57, 2.30) Oak/RGBA(0.940, 0.870, 0.740, 1.000)

@@ -30,7 +30,7 @@ namespace JunkyardRocketClub
         }
         public void SelectFromPalette(RocketPartDefinition definition)
         {
-            if(!owner.CanAssemble||!definition)return;
+            if(!owner.CanAssemble||!definition||S.Tabletop?.Spatial?.Held&&S.Tabletop.Spatial.Held.Definition!=definition)return;
             if(!choosingReplacement)nodeKey=null;
             Select(definition);
         }
@@ -63,6 +63,7 @@ namespace JunkyardRocketClub
         public void Select(RocketPartDefinition definition)
         {
             if(!definition||!owner.CanAssemble)return;
+            if(xrWorkspace){xrMaterialPopover=true;xrPopoverRevealUntil=Time.frameCount+4;}
             ClearMobileWarning();
             CloseMobileCategories();
             bool keep=nodeKey!=null&&choosingReplacement&&selected&&selected.kind==definition.kind;
@@ -72,6 +73,7 @@ namespace JunkyardRocketClub
         }
         public void SelectInstance(WorkshopPart part)
         {
+            if(xrWorkspace)xrMaterialPopover=false;
             if(!part||!part.attached||!owner.CanAssemble||ModalOpen||CollectionOpen)return;
             ClearMobileWarning();
             CloseMobileCategories();
@@ -80,9 +82,9 @@ namespace JunkyardRocketClub
             BuildMaterials();BuildSockets();RefreshTiming();ClearGhost();Refresh();
         }
         public void ChooseCategory(PartKind kind)
-        {ClearMobileWarning();CloseMobileCategories();selectionDetails=false;choosingReplacement=false;category=kind;selected=S.shop.catalog.FirstOrDefault(d=>d.kind==kind);mode=SelectionMode.None;nodeKey=null;targetChosen=false;BuildMaterials();ClearGhost();Refresh();}
+        {if(S.Tabletop?.Spatial?.Held)return;ClearMobileWarning();CloseMobileCategories();selectionDetails=false;choosingReplacement=false;category=kind;selected=S.shop.catalog.FirstOrDefault(d=>d.kind==kind);mode=SelectionMode.None;nodeKey=null;targetChosen=false;BuildMaterials();ClearGhost();Refresh();}
         public void CancelSelection()=>CancelSelection(true);
-        void CancelSelection(bool refresh){ClearMobileWarning();selectionDetails=false;choosingReplacement=false;mode=SelectionMode.None;nodeKey=null;targetChosen=false;socketSignature="";ClearGhost();if(refresh)Refresh();}
+        void CancelSelection(bool refresh){xrMaterialPopover=false;ClearMobileWarning();selectionDetails=false;choosingReplacement=false;mode=SelectionMode.None;nodeKey=null;targetChosen=false;socketSignature="";ClearGhost();if(refresh)Refresh();}
         void BuildMaterials()
         {
             if(builtCategory==category&&tiles.Count>0){RefreshMaterials();return;}
@@ -101,7 +103,7 @@ namespace JunkyardRocketClub
         }
         void RevealCategory()=>root.schedule.Execute(()=>{var button=root.Q<Button>("category-"+category);if(button!=null)root.Q<ScrollView>("category-scroll").ScrollTo(button);});
         static string ShortName(RocketPartDefinition d)
-        {if(d.kind==PartKind.Bottle)return d.id=="B07"?"细长瓶":d.id=="B08"?"宽胖瓶":(d.capacity*1000).ToString("F0")+"ml 瓶";return d.title.Replace("小塑料尾翼","小塑料翼").Replace("大塑料尾翼","大塑料翼").Replace("小纸板尾翼","小纸板翼").Replace("大纸板尾翼","大纸板翼");}
+        {if(d.kind==PartKind.Bottle)return d.id=="B09"?"厚壁 1L":d.id=="B10"?"超轻 500":d.id=="B07"?"细长瓶":d.id=="B08"?"宽胖瓶":(d.capacity*1000).ToString("F0")+"ml 瓶";return d.title.Replace("小塑料尾翼","小塑料翼").Replace("大塑料尾翼","大塑料翼").Replace("小纸板尾翼","小纸板翼").Replace("大纸板尾翼","大纸板翼");}
         void RefreshMaterials()
         {
             if(S.progress==null)return;
@@ -113,7 +115,8 @@ namespace JunkyardRocketClub
                 var d=(RocketPartDefinition)pair.Value.userData;bool own=S.progress.Owns(d),locked=!S.progress.HasPartAccess(d);
                 pair.Value.EnableInClassList("selected",selected==d&&mode!=SelectionMode.None);pair.Value.EnableInClassList("locked",!own&&locked);
                 int installed=InstalledCount(d);pair.Value.EnableInClassList("installed",installed>0);
-                string status=installed>0?"已安装 ×"+installed:own?"可安装":locked?"待解锁 "+UnlockHeight(d).ToString("F0")+" m":S.progress.UnlockPrice(d)+" 币 · 永久";
+                string status=installed>0?"已安装 ×"+installed:own?"可安装":locked?"待解锁 "+UnlockHeight(d).ToString("F0")+" m":S.progress.UnlockPrice(d)+" 币 / 件";
+                if(S.progress.HasPermanentWallet)status="库 "+S.progress.StockCount(d.id)+" · 装 "+installed+" · "+d.price+" 币";
                 if(owner.Friends&&owner.Friends.Active)status=installed>0?ClubLocale.Get("已装 ×{0}",installed):ClubLocale.Get("{0} 金币 / 件",d.buildCost);
                 if(owner.Friends&&owner.Friends.LimitedMaterials)status=ClubLocale.Get("已装{0}/{1}",installed,owner.Friends.MaterialOwned(d));
                 pair.Value.Q<Label>("status-"+d.id).text=status;pair.Value.tooltip=d.title+" · "+status+(owner.Friends&&owner.Friends.Active&&!owner.Friends.LimitedMaterials?" · "+ClubLocale.Get("{0} 金币 / 件",d.buildCost):"");pair.Value.SetEnabled(owner.CanAssemble);
@@ -126,26 +129,26 @@ namespace JunkyardRocketClub
             bool place=mode==SelectionMode.Place,own=S.progress.Owns(selected),locked=!S.progress.HasPartAccess(selected);
             RefreshInstalledLocations();Show("add-another",!place&&selectionDetails&&selected.kind!=PartKind.Bottle);
             hud.EnableInClassList("details-open",selectionDetails&&!place);
-            Show("part-tradeoff",selectionDetails||!Touch&&place);Show("edit-controls",!place&&selectionDetails);
+            Show("part-tradeoff",selectionDetails||(!Touch||xrWorkspace)&&place);Show("edit-controls",!place&&selectionDetails);
             Show("selection-adjust",!place);Button("selection-adjust",selectionDetails?"收起调整":"调整",true);
             Show("replace-part",!place);Show("part-actions",!place);Button("replace-part","更换",true);
-            Text("context-mode",place?(own?"准备安装":locked?"成长解锁":"永久材料设计权"):"编辑已装部件");Text("part-name",selected.title);
+            Text("context-mode",place?(own?"准备安装":locked?"成长解锁":"购买材料实物"):"编辑已装部件");Text("part-name",selected.title);
             Text("part-tradeoff",selected.description);Text("part-data",(selected.ability==ModuleAbility.Spring?"留在发射架上":"单件质量 "+(selected.mass*1000).ToString("F0")+" g")+(!Touch||owner.Friends&&owner.Friends.Active?owner.Friends&&owner.Friends.LimitedMaterials?" · 已选 "+owner.Friends.MaterialOwned(selected)+" 件":" · 成本 "+selected.buildCost:""));
             Show("quantity-row",place&&nodeKey==null&&(category==PartKind.Fin||category==PartKind.Weight&&targetKey=="root"));
             foreach(var b in root.Q("quantities").Children().OfType<Button>()){int n=(int)b.userData;b.EnableInClassList("selected",n==count);ClubLocaleView.Set(b,n+(category==PartKind.Weight?" 件":" 片"));}
-            Show("install",place&&!own);Show("attachment-label",place);Show("socket-list",place&&own);
+            Show("install",place&&(!own||xrWorkspace&&xrMaterialPopover));Show("attachment-label",place);Show("socket-list",place&&own);
             if(place)
             {
                 // The removal actions are fixed footers, outside edit-controls.
                 Show("remove-core",false);Show("remove-module",false);
                 string signature=selected.id+"|"+nodeKey+"|"+(S.bottle?S.bottle.definition.id:"")+"|"+string.Join(";",owner.Build.Nodes.Select(n=>n.instanceId+":"+n.definitionId))+"|"+S.parts.Count(p=>p.attached&&!owner.Build.OwnsPart(p)&&p.definition.kind==PartKind.Nose);
                 if(signature!=socketSignature)BuildSockets();
-                string attachment=own?(sockets.Count==0?OccupiedHint():targetChosen?sockets.FirstOrDefault(s=>s.key==targetKey)?.label:"先点作品上的高亮接口"):locked?S.progress.PartAccessText(selected):"购买设计权，之后安装免费";
+                string attachment=own?(sockets.Count==0?OccupiedHint():targetChosen?sockets.FirstOrDefault(s=>s.key==targetKey)?.label:"先点作品上的高亮接口"):locked?S.progress.PartAccessText(selected):"购买材料；完整回收后继续使用";
                 if(own&&category==PartKind.Nozzle)attachment+="\n串联储压瓶共用主喷口；并联 / 分离 / 延时瓶独立安装。";
                 Text("attachment-label",attachment);
-                string caption=own?(targetChosen?"装到高亮接口":"先选择一个接口"):locked?"查看解锁条件":S.progress.data.coins<S.progress.UnlockPrice(selected)?"还差 "+(S.progress.UnlockPrice(selected)-S.progress.data.coins)+" 金币":"购买设计权 · "+S.progress.UnlockPrice(selected)+" 币";
-                Button("install",caption,owner.CanAssemble&&(!own||targetChosen));
-                Text("context-hint",category==PartKind.Nozzle?"串联储压瓶共用主瓶喷口；并联、分离、延时瓶体可安装独立喷嘴。":own?"Esc / 取消不会改变作品。安装后可撤销。":"失败不消耗材料；已拥有的零件仍能免费实验。");
+                string caption=own?(targetChosen?"装到高亮接口":"先选择一个接口"):locked?"查看解锁条件":S.progress.data.coins<S.progress.UnlockPrice(selected)?"还差 "+(S.progress.UnlockPrice(selected)-S.progress.data.coins)+" 金币":"购买材料 · "+S.progress.UnlockPrice(selected)+" 币";
+                if(!xrWorkspace||!xrMaterialPopover)Button("install",caption,owner.CanAssemble&&(!own||targetChosen));
+                Text("context-hint",category==PartKind.Nozzle?"串联储压瓶共用主瓶喷口；并联、分离、延时瓶体可安装独立喷嘴。":own?"Esc / 取消不会改变作品。安装后可撤销。":"发射收取运营费；损坏或丢失的材料需补购。");
             }
             else
             {
@@ -165,7 +168,7 @@ namespace JunkyardRocketClub
             if(!owner.CanAssemble)return;
             var node=owner.Build.Nodes.FirstOrDefault(n=>n.instanceId==nodeKey);
             void Remove(){if(node!=null)owner.Build.Remove(node.instanceId);else owner.RemoveCore(category);CancelSelection();}
-            if(node!=null&&category!=PartKind.Fin&&owner.Build.RemovalNodes(node.instanceId).Count()>3)Confirm("拆下这条分支？","会连带拆下 "+owner.Build.RemovalNodes(node.instanceId).Count()+" 件材料。全部可再次使用，也可以撤销。","拆下分支",Remove);else Remove();
+            if(node!=null&&category!=PartKind.Fin&&owner.Build.RemovalNodes(node.instanceId).Count()>3)Confirm("拆下这条分支？","会连带拆下 "+owner.Build.RemovalNodes(node.instanceId).Count()+(xrWorkspace?" 件材料。全部可再次使用。":" 件材料。全部可再次使用，也可以撤销。"),"拆下分支",Remove);else Remove();
         }
         public bool QuickDetachSelected()
         {
@@ -183,6 +186,7 @@ namespace JunkyardRocketClub
         void Install()
         {
             if(!owner.CanAssemble||!selected)return;
+            if(xrWorkspace&&xrMaterialPopover){XRChooseDesktopMaterial();return;}
             if(!S.progress.Owns(selected)){BuySelected();return;}
             if(!targetChosen||!sockets.Any(s=>s.key==targetKey)){Toast("先选择一个兼容接口。");return;}
             bool ok=targetKey.StartsWith("replace:")?owner.Build.ReplaceNode(targetKey.Substring(8),selected):targetKey=="root"&&selected.kind!=PartKind.Connector&&selected.kind!=PartKind.Utility?owner.Install(selected,count):owner.Build.Add(selected,targetKey,count);
@@ -200,8 +204,8 @@ namespace JunkyardRocketClub
         {
             var d=selected;int cost=S.progress.UnlockPrice(d);
             if(!S.progress.HasPartAccess(d)){Information("解锁 "+d.title,S.progress.PartAccessText(d)+"。\n当前纪录 "+S.progress.data.best.ToString("F1")+" m。已拥有的材料仍能继续实验。");return;}
-            if(S.progress.data.coins<cost){Information("还差 "+(cost-S.progress.data.coins)+" 金币","购买的是永久使用权，不是单次消耗。可以先用已拥有的材料继续免费试飞，突破纪录或完成研究订单获取金币。");return;}
-            Confirm("永久解锁 "+d.title,"花费 "+cost+" 金币购买设计权。之后安装与重试均免费。\n钱包 "+S.progress.data.coins+" → "+(S.progress.data.coins-cost),"确认解锁",()=>{if(S.progress.Buy(d)){S.feedback.Play("record",S.buildPosition);Toast("已永久解锁 "+d.title);BuildSockets();}});
+            if(S.progress.data.coins<cost){Information("还差 "+(cost-S.progress.data.coins)+" 金币","完整回收的材料可继续使用，缺料需补购。完成实验委托获取金币。");return;}
+            Confirm("购买材料 "+d.title,"花费 "+cost+" 金币购买一件材料。完整回收后可继续使用。\n钱包 "+S.progress.data.coins+" → "+(S.progress.data.coins-cost),"确认解锁",()=>{if(S.progress.Buy(d)){S.feedback.Play("record",S.buildPosition);Toast("已购买材料 "+d.title);BuildSockets();}});
         }
         List<SocketChoice> Choices()
         {
@@ -304,7 +308,9 @@ namespace JunkyardRocketClub
                 var local=LocalPosition(targetKey);
                 if(category==PartKind.Fin&&targetKey!="root")
                 {var n=targetKey.StartsWith("replace:")?owner.Build.Nodes.First(x=>x.instanceId==targetKey.Substring(8)):null;float a=(n?.radialAngle??0)*Mathf.Deg2Rad;local-=new Vector3(Mathf.Cos(a),0,Mathf.Sin(a))*(WorkshopPolishedArt.BottleRadius(PreviewParent())+.004f);}
-                ghost.transform.position=S.bottle?S.bottle.transform.TransformPoint(local):S.buildPosition;ghost.transform.rotation=S.bottle?S.bottle.transform.rotation:Quaternion.identity;
+                var point=S.bottle?S.bottle.transform.TransformPoint(local):S.buildPosition;
+                var display=S.Tabletop?S.Tabletop.Assembly:null;
+                ghost.transform.position=display?display.Map(point):point;ghost.transform.localScale=Vector3.one*(display&&display.Active?display.Scale:1);ghost.transform.rotation=S.bottle?S.bottle.transform.rotation:Quaternion.identity;
             }
         }
         RocketPartDefinition PreviewParent()
@@ -316,6 +322,8 @@ namespace JunkyardRocketClub
         }
         void UpdateGhost()
         {
+            // XR now dispenses an opaque physical part only after explicit selection.
+            if(xrWorkspace){ClearGhost();return;}
             if(mode!=SelectionMode.Place||!selected||!S.progress.Owns(selected)||!targetChosen||!sockets.Any(s=>s.key==targetKey)||CollectionOpen||ModalOpen){ClearGhost();return;}
             string id=selected.id+"|"+count+"|"+targetKey;if(ghost&&id==ghostId)return;ClearGhost();ghostId=id;ghost=new GameObject("Placement preview · no gameplay components");
             int number=category==PartKind.Fin?targetKey.StartsWith("replace:")?owner.Build.EditGroup(owner.Build.Nodes.First(n=>n.instanceId==targetKey.Substring(8))).Count():count:1;
@@ -324,7 +332,8 @@ namespace JunkyardRocketClub
                 var visual=category==PartKind.Tape?WorkshopPolishedArt.Reinforcement(PreviewParent(),ghost.transform):WorkshopArt.PartVisual(selected,ghost.transform);
                 if(category==PartKind.Fin){float a=i*360f/number,r=targetKey=="root"?.067f:WorkshopPolishedArt.BottleRadius(PreviewParent())+.004f;visual.transform.localPosition=new Vector3(Mathf.Cos(a*Mathf.Deg2Rad)*r,0,Mathf.Sin(a*Mathf.Deg2Rad)*r);visual.transform.localRotation=Quaternion.Euler(0,-a,0);}
                 foreach(var collider in visual.GetComponentsInChildren<Collider>(true))collider.enabled=false;
-                foreach(var renderer in visual.GetComponentsInChildren<Renderer>(true))renderer.sharedMaterials=Enumerable.Repeat(WorkshopAssets.Get<Material>("Materials/Ghost"),renderer.sharedMaterials.Length).ToArray();
+                var finish=S.Tabletop&&S.Tabletop.Spatial?S.Tabletop.Spatial.Palette.LockedProjection:WorkshopAssets.Get<Material>("Materials/Ghost");
+                foreach(var renderer in visual.GetComponentsInChildren<Renderer>(true))renderer.sharedMaterials=Enumerable.Repeat(finish,renderer.sharedMaterials.Length).ToArray();
             }
             PositionSockets();
         }

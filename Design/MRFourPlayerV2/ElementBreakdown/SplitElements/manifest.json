@@ -1,0 +1,982 @@
+{
+  "background" : "Original background preserved; no upscaling or background removal.",
+  "config" : "\/Volumes\/UnityProjects\/UnityProjects\/JunkyardRocketClub\/Tools\/split_scene_elements.json",
+  "cropOrigin" : "top-left; right and bottom edges exclusive",
+  "groupCount" : 12,
+  "imageCount" : 60,
+  "images" : [
+    {
+      "file" : "01_地形湖面\/front.png",
+      "group" : "01",
+      "name" : "地形湖面",
+      "size" : [
+        169,
+        197
+      ],
+      "sourceBox" : [
+        8,
+        45,
+        177,
+        242
+      ],
+      "view" : "front"
+    },
+    {
+      "file" : "01_地形湖面\/back.png",
+      "group" : "01",
+      "name" : "地形湖面",
+      "size" : [
+        149,
+        197
+      ],
+      "sourceBox" : [
+        177,
+        45,
+        326,
+        242
+      ],
+      "view" : "back"
+    },
+    {
+      "file" : "01_地形湖面\/left.png",
+      "group" : "01",
+      "name" : "地形湖面",
+      "size" : [
+        128,
+        197
+      ],
+      "sourceBox" : [
+        326,
+        45,
+        454,
+        242
+      ],
+      "view" : "left"
+    },
+    {
+      "file" : "01_地形湖面\/right.png",
+      "group" : "01",
+      "name" : "地形湖面",
+      "size" : [
+        124,
+        197
+      ],
+      "sourceBox" : [
+        454,
+        45,
+        578,
+        242
+      ],
+      "view" : "right"
+    },
+    {
+      "file" : "01_地形湖面\/top.png",
+      "group" : "01",
+      "name" : "地形湖面",
+      "size" : [
+        192,
+        197
+      ],
+      "sourceBox" : [
+        578,
+        45,
+        770,
+        242
+      ],
+      "view" : "top"
+    },
+    {
+      "file" : "02_俱乐部小屋\/front.png",
+      "group" : "02",
+      "name" : "俱乐部小屋",
+      "size" : [
+        170,
+        159
+      ],
+      "sourceBox" : [
+        8,
+        260,
+        178,
+        419
+      ],
+      "view" : "front"
+    },
+    {
+      "file" : "02_俱乐部小屋\/back.png",
+      "group" : "02",
+      "name" : "俱乐部小屋",
+      "size" : [
+        149,
+        159
+      ],
+      "sourceBox" : [
+        178,
+        260,
+        327,
+        419
+      ],
+      "view" : "back"
+    },
+    {
+      "file" : "02_俱乐部小屋\/left.png",
+      "group" : "02",
+      "name" : "俱乐部小屋",
+      "size" : [
+        143,
+        159
+      ],
+      "sourceBox" : [
+        327,
+        260,
+        470,
+        419
+      ],
+      "view" : "left"
+    },
+    {
+      "file" : "02_俱乐部小屋\/right.png",
+      "group" : "02",
+      "name" : "俱乐部小屋",
+      "size" : [
+        136,
+        159
+      ],
+      "sourceBox" : [
+        470,
+        260,
+        606,
+        419
+      ],
+      "view" : "right"
+    },
+    {
+      "file" : "02_俱乐部小屋\/top.png",
+      "group" : "02",
+      "name" : "俱乐部小屋",
+      "size" : [
+        164,
+        159
+      ],
+      "sourceBox" : [
+        606,
+        260,
+        770,
+        419
+      ],
+      "view" : "top"
+    },
+    {
+      "file" : "03_木码头\/front.png",
+      "group" : "03",
+      "name" : "木码头",
+      "size" : [
+        172,
+        135
+      ],
+      "sourceBox" : [
+        8,
+        435,
+        180,
+        570
+      ],
+      "view" : "front"
+    },
+    {
+      "file" : "03_木码头\/back.png",
+      "group" : "03",
+      "name" : "木码头",
+      "size" : [
+        161,
+        135
+      ],
+      "sourceBox" : [
+        180,
+        435,
+        341,
+        570
+      ],
+      "view" : "back"
+    },
+    {
+      "file" : "03_木码头\/left.png",
+      "group" : "03",
+      "name" : "木码头",
+      "size" : [
+        124,
+        135
+      ],
+      "sourceBox" : [
+        345,
+        435,
+        469,
+        570
+      ],
+      "view" : "left"
+    },
+    {
+      "file" : "03_木码头\/right.png",
+      "group" : "03",
+      "name" : "木码头",
+      "size" : [
+        126,
+        135
+      ],
+      "sourceBox" : [
+        476,
+        435,
+        602,
+        570
+      ],
+      "view" : "right"
+    },
+    {
+      "file" : "03_木码头\/top.png",
+      "group" : "03",
+      "name" : "木码头",
+      "size" : [
+        164,
+        135
+      ],
+      "sourceBox" : [
+        606,
+        435,
+        770,
+        570
+      ],
+      "view" : "top"
+    },
+    {
+      "file" : "04_空发射平台\/front.png",
+      "group" : "04",
+      "name" : "空发射平台",
+      "size" : [
+        170,
+        156
+      ],
+      "sourceBox" : [
+        8,
+        576,
+        178,
+        732
+      ],
+      "view" : "front"
+    },
+    {
+      "file" : "04_空发射平台\/back.png",
+      "group" : "04",
+      "name" : "空发射平台",
+      "size" : [
+        147,
+        156
+      ],
+      "sourceBox" : [
+        178,
+        576,
+        325,
+        732
+      ],
+      "view" : "back"
+    },
+    {
+      "file" : "04_空发射平台\/left.png",
+      "group" : "04",
+      "name" : "空发射平台",
+      "size" : [
+        143,
+        156
+      ],
+      "sourceBox" : [
+        325,
+        576,
+        468,
+        732
+      ],
+      "view" : "left"
+    },
+    {
+      "file" : "04_空发射平台\/right.png",
+      "group" : "04",
+      "name" : "空发射平台",
+      "size" : [
+        136,
+        156
+      ],
+      "sourceBox" : [
+        468,
+        576,
+        604,
+        732
+      ],
+      "view" : "right"
+    },
+    {
+      "file" : "04_空发射平台\/top.png",
+      "group" : "04",
+      "name" : "空发射平台",
+      "size" : [
+        166,
+        156
+      ],
+      "sourceBox" : [
+        604,
+        576,
+        770,
+        732
+      ],
+      "view" : "top"
+    },
+    {
+      "file" : "05_独木舟\/front.png",
+      "group" : "05",
+      "name" : "独木舟",
+      "size" : [
+        136,
+        98
+      ],
+      "sourceBox" : [
+        30,
+        753,
+        166,
+        851
+      ],
+      "view" : "front"
+    },
+    {
+      "file" : "05_独木舟\/back.png",
+      "group" : "05",
+      "name" : "独木舟",
+      "size" : [
+        118,
+        98
+      ],
+      "sourceBox" : [
+        167,
+        753,
+        285,
+        851
+      ],
+      "view" : "back"
+    },
+    {
+      "file" : "05_独木舟\/left.png",
+      "group" : "05",
+      "name" : "独木舟",
+      "size" : [
+        154,
+        98
+      ],
+      "sourceBox" : [
+        286,
+        753,
+        440,
+        851
+      ],
+      "view" : "left"
+    },
+    {
+      "file" : "05_独木舟\/right.png",
+      "group" : "05",
+      "name" : "独木舟",
+      "size" : [
+        151,
+        98
+      ],
+      "sourceBox" : [
+        440,
+        753,
+        591,
+        851
+      ],
+      "view" : "right"
+    },
+    {
+      "file" : "05_独木舟\/top.png",
+      "group" : "05",
+      "name" : "独木舟",
+      "size" : [
+        179,
+        98
+      ],
+      "sourceBox" : [
+        591,
+        753,
+        770,
+        851
+      ],
+      "view" : "top"
+    },
+    {
+      "file" : "06_绳索围栏\/front.png",
+      "group" : "06",
+      "name" : "绳索围栏",
+      "size" : [
+        173,
+        92
+      ],
+      "sourceBox" : [
+        12,
+        897,
+        185,
+        989
+      ],
+      "view" : "front"
+    },
+    {
+      "file" : "06_绳索围栏\/back.png",
+      "group" : "06",
+      "name" : "绳索围栏",
+      "size" : [
+        185,
+        92
+      ],
+      "sourceBox" : [
+        185,
+        897,
+        370,
+        989
+      ],
+      "view" : "back"
+    },
+    {
+      "file" : "06_绳索围栏\/left.png",
+      "group" : "06",
+      "name" : "绳索围栏",
+      "size" : [
+        82,
+        92
+      ],
+      "sourceBox" : [
+        380,
+        897,
+        462,
+        989
+      ],
+      "view" : "left"
+    },
+    {
+      "file" : "06_绳索围栏\/right.png",
+      "group" : "06",
+      "name" : "绳索围栏",
+      "size" : [
+        85,
+        92
+      ],
+      "sourceBox" : [
+        473,
+        897,
+        558,
+        989
+      ],
+      "view" : "right"
+    },
+    {
+      "file" : "06_绳索围栏\/top.png",
+      "group" : "06",
+      "name" : "绳索围栏",
+      "size" : [
+        174,
+        92
+      ],
+      "sourceBox" : [
+        578,
+        897,
+        752,
+        989
+      ],
+      "view" : "top"
+    },
+    {
+      "file" : "07_针叶树\/front.png",
+      "group" : "07",
+      "name" : "针叶树",
+      "size" : [
+        162,
+        205
+      ],
+      "sourceBox" : [
+        814,
+        35,
+        976,
+        240
+      ],
+      "view" : "front"
+    },
+    {
+      "file" : "07_针叶树\/back.png",
+      "group" : "07",
+      "name" : "针叶树",
+      "size" : [
+        144,
+        205
+      ],
+      "sourceBox" : [
+        980,
+        35,
+        1124,
+        240
+      ],
+      "view" : "back"
+    },
+    {
+      "file" : "07_针叶树\/left.png",
+      "group" : "07",
+      "name" : "针叶树",
+      "size" : [
+        113,
+        205
+      ],
+      "sourceBox" : [
+        1138,
+        35,
+        1251,
+        240
+      ],
+      "view" : "left"
+    },
+    {
+      "file" : "07_针叶树\/right.png",
+      "group" : "07",
+      "name" : "针叶树",
+      "size" : [
+        115,
+        205
+      ],
+      "sourceBox" : [
+        1267,
+        35,
+        1382,
+        240
+      ],
+      "view" : "right"
+    },
+    {
+      "file" : "07_针叶树\/top.png",
+      "group" : "07",
+      "name" : "针叶树",
+      "size" : [
+        139,
+        205
+      ],
+      "sourceBox" : [
+        1391,
+        35,
+        1530,
+        240
+      ],
+      "view" : "top"
+    },
+    {
+      "file" : "08_阔叶树\/front.png",
+      "group" : "08",
+      "name" : "阔叶树",
+      "size" : [
+        161,
+        161
+      ],
+      "sourceBox" : [
+        812,
+        252,
+        973,
+        413
+      ],
+      "view" : "front"
+    },
+    {
+      "file" : "08_阔叶树\/back.png",
+      "group" : "08",
+      "name" : "阔叶树",
+      "size" : [
+        152,
+        161
+      ],
+      "sourceBox" : [
+        973,
+        252,
+        1125,
+        413
+      ],
+      "view" : "back"
+    },
+    {
+      "file" : "08_阔叶树\/left.png",
+      "group" : "08",
+      "name" : "阔叶树",
+      "size" : [
+        130,
+        161
+      ],
+      "sourceBox" : [
+        1127,
+        252,
+        1257,
+        413
+      ],
+      "view" : "left"
+    },
+    {
+      "file" : "08_阔叶树\/right.png",
+      "group" : "08",
+      "name" : "阔叶树",
+      "size" : [
+        134,
+        161
+      ],
+      "sourceBox" : [
+        1259,
+        252,
+        1393,
+        413
+      ],
+      "view" : "right"
+    },
+    {
+      "file" : "08_阔叶树\/top.png",
+      "group" : "08",
+      "name" : "阔叶树",
+      "size" : [
+        137,
+        161
+      ],
+      "sourceBox" : [
+        1393,
+        252,
+        1530,
+        413
+      ],
+      "view" : "top"
+    },
+    {
+      "file" : "09_岸边岩石\/front.png",
+      "group" : "09",
+      "name" : "岸边岩石",
+      "size" : [
+        159,
+        133
+      ],
+      "sourceBox" : [
+        810,
+        431,
+        969,
+        564
+      ],
+      "view" : "front"
+    },
+    {
+      "file" : "09_岸边岩石\/back.png",
+      "group" : "09",
+      "name" : "岸边岩石",
+      "size" : [
+        157,
+        133
+      ],
+      "sourceBox" : [
+        970,
+        431,
+        1127,
+        564
+      ],
+      "view" : "back"
+    },
+    {
+      "file" : "09_岸边岩石\/left.png",
+      "group" : "09",
+      "name" : "岸边岩石",
+      "size" : [
+        129,
+        133
+      ],
+      "sourceBox" : [
+        1128,
+        431,
+        1257,
+        564
+      ],
+      "view" : "left"
+    },
+    {
+      "file" : "09_岸边岩石\/right.png",
+      "group" : "09",
+      "name" : "岸边岩石",
+      "size" : [
+        129,
+        133
+      ],
+      "sourceBox" : [
+        1258,
+        431,
+        1387,
+        564
+      ],
+      "view" : "right"
+    },
+    {
+      "file" : "09_岸边岩石\/top.png",
+      "group" : "09",
+      "name" : "岸边岩石",
+      "size" : [
+        142,
+        133
+      ],
+      "sourceBox" : [
+        1388,
+        431,
+        1530,
+        564
+      ],
+      "view" : "top"
+    },
+    {
+      "file" : "10_花草簇\/front.png",
+      "group" : "10",
+      "name" : "花草簇",
+      "size" : [
+        165,
+        136
+      ],
+      "sourceBox" : [
+        809,
+        583,
+        974,
+        719
+      ],
+      "view" : "front"
+    },
+    {
+      "file" : "10_花草簇\/back.png",
+      "group" : "10",
+      "name" : "花草簇",
+      "size" : [
+        150,
+        136
+      ],
+      "sourceBox" : [
+        975,
+        583,
+        1125,
+        719
+      ],
+      "view" : "back"
+    },
+    {
+      "file" : "10_花草簇\/left.png",
+      "group" : "10",
+      "name" : "花草簇",
+      "size" : [
+        132,
+        136
+      ],
+      "sourceBox" : [
+        1126,
+        583,
+        1258,
+        719
+      ],
+      "view" : "left"
+    },
+    {
+      "file" : "10_花草簇\/right.png",
+      "group" : "10",
+      "name" : "花草簇",
+      "size" : [
+        128,
+        136
+      ],
+      "sourceBox" : [
+        1259,
+        583,
+        1387,
+        719
+      ],
+      "view" : "right"
+    },
+    {
+      "file" : "10_花草簇\/top.png",
+      "group" : "10",
+      "name" : "花草簇",
+      "size" : [
+        142,
+        136
+      ],
+      "sourceBox" : [
+        1388,
+        583,
+        1530,
+        719
+      ],
+      "view" : "top"
+    },
+    {
+      "file" : "11_小路灯\/front.png",
+      "group" : "11",
+      "name" : "小路灯",
+      "size" : [
+        97,
+        117
+      ],
+      "sourceBox" : [
+        848,
+        736,
+        945,
+        853
+      ],
+      "view" : "front"
+    },
+    {
+      "file" : "11_小路灯\/back.png",
+      "group" : "11",
+      "name" : "小路灯",
+      "size" : [
+        94,
+        117
+      ],
+      "sourceBox" : [
+        1007,
+        736,
+        1101,
+        853
+      ],
+      "view" : "back"
+    },
+    {
+      "file" : "11_小路灯\/left.png",
+      "group" : "11",
+      "name" : "小路灯",
+      "size" : [
+        71,
+        117
+      ],
+      "sourceBox" : [
+        1151,
+        736,
+        1222,
+        853
+      ],
+      "view" : "left"
+    },
+    {
+      "file" : "11_小路灯\/right.png",
+      "group" : "11",
+      "name" : "小路灯",
+      "size" : [
+        74,
+        117
+      ],
+      "sourceBox" : [
+        1271,
+        736,
+        1345,
+        853
+      ],
+      "view" : "right"
+    },
+    {
+      "file" : "11_小路灯\/top.png",
+      "group" : "11",
+      "name" : "小路灯",
+      "size" : [
+        92,
+        117
+      ],
+      "sourceBox" : [
+        1400,
+        736,
+        1492,
+        853
+      ],
+      "view" : "top"
+    },
+    {
+      "file" : "12_回收金属围板\/front.png",
+      "group" : "12",
+      "name" : "回收金属围板",
+      "size" : [
+        164,
+        110
+      ],
+      "sourceBox" : [
+        805,
+        884,
+        969,
+        994
+      ],
+      "view" : "front"
+    },
+    {
+      "file" : "12_回收金属围板\/back.png",
+      "group" : "12",
+      "name" : "回收金属围板",
+      "size" : [
+        164,
+        110
+      ],
+      "sourceBox" : [
+        972,
+        884,
+        1136,
+        994
+      ],
+      "view" : "back"
+    },
+    {
+      "file" : "12_回收金属围板\/left.png",
+      "group" : "12",
+      "name" : "回收金属围板",
+      "size" : [
+        76,
+        110
+      ],
+      "sourceBox" : [
+        1150,
+        884,
+        1226,
+        994
+      ],
+      "view" : "left"
+    },
+    {
+      "file" : "12_回收金属围板\/right.png",
+      "group" : "12",
+      "name" : "回收金属围板",
+      "size" : [
+        79,
+        110
+      ],
+      "sourceBox" : [
+        1266,
+        884,
+        1345,
+        994
+      ],
+      "view" : "right"
+    },
+    {
+      "file" : "12_回收金属围板\/top.png",
+      "group" : "12",
+      "name" : "回收金属围板",
+      "size" : [
+        172,
+        110
+      ],
+      "sourceBox" : [
+        1360,
+        884,
+        1532,
+        994
+      ],
+      "view" : "top"
+    }
+  ],
+  "note" : "Direction names follow the source sheet; this script does not reconstruct or correct 3D geometry.",
+  "source" : "\/Volumes\/UnityProjects\/UnityProjects\/JunkyardRocketClub\/Design\/MRFourPlayerV2\/ElementBreakdown\/elements-five-view-sheet.png",
+  "sourceSize" : [
+    1536,
+    1024
+  ],
+  "views" : [
+    "front",
+    "back",
+    "left",
+    "right",
+    "top"
+  ]
+}

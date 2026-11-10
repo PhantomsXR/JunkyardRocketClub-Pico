@@ -1,0 +1,30 @@
+{
+  "status": "integrated",
+  "mode": "MR tabletop",
+  "defaultPlayers": 1,
+  "supportedLayouts": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "ghibli": [
+    "Tree_01",
+    "Tree_02",
+    "Tree_03",
+    "Shrubs_01",
+    "Shrubs_02",
+    "Shrubs_03",
+    "Flower_01_1"
+  ],
+  "coverSource": "Stylized Tree Pack Bush 001–003, native foliage alpha",
+  "coverClumps": 900,
+  "coverTriangles": 72000,
+  "pointGrassAccentCount": 2400,
+  "water": "Existing mobile Lakeside Water shader and Lake material texture",
+  "editorChecks": 100,
+  "editorPassed": true,
+  "runtimeErrors": [],
+  "headsetVerified": false,
+  "buildRun": false
+}

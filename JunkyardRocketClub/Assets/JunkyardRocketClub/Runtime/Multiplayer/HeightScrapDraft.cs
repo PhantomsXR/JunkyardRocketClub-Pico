@@ -60,7 +60,7 @@ namespace JunkyardRocketClub.Multiplayer
     }
     public sealed partial class HeightMatchRoom
     {
-        void StartDraft(){HeightScrapDraft.Populate(State);State.phase=HeightMatchPhase.Drafting;State.deadline=clock()+HeightScrapDraft.TurnSeconds;State.reason=null;}
+        void StartDraft(){FreezeWeather();HeightScrapDraft.Populate(State);State.phase=HeightMatchPhase.Drafting;State.deadline=clock()+HeightScrapDraft.TurnSeconds;State.reason=null;}
         bool PickMaterial(HeightMatchMember member,string id,out string error)
         {
             error="";if(member.id!=State.DraftTurn){error="还没轮到你选材";return false;}

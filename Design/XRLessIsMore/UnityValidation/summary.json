@@ -1,0 +1,37 @@
+{
+  "completed_at": "2026-11-04T02:14:12.452911+08:00",
+  "style": "Less is more; monochrome rounded outlines and native line icons. Outer utility borders appear only on near hover.",
+  "layout": {
+    "center": "real-scale assembled rocket",
+    "turntable": "annular native uGUI control beneath the rocket; open raycast centre",
+    "material_arc_radius_m": 0.33,
+    "utility_arc_radius_m": 0.45,
+    "visible_materials_per_page": 5,
+    "minimum_material_target_m": 0.064,
+    "popover": "local above hovered icon; 0.28 s hover delay; 1.05 s travel grace after leaving"
+  },
+  "interaction": {
+    "rotation": "native index press and drag; local Y view yaw; no inertia",
+    "material_details": "hover does not buy or dispense; explicit selection spawns a physical pickup",
+    "catalog": "category picker and bounded icon pagination; verified with over 100 materials",
+    "tracking_loss": "cancels drag; requires a new press to resume",
+    "far_ray_enabled": false,
+    "simulation_camera_and_build_data_changed_by_rotation": false
+  },
+  "validation": {
+    "passed": true,
+    "checks": 86,
+    "runtime_errors": 0,
+    "method": "Native XRI prefab poke and near-grab input in the open Unity Editor; complete assembly, launch, review, blueprint flow"
+  },
+  "build_run": false,
+  "headset_validated": false,
+  "references": [
+    "https://developers.meta.com/horizon/design/touch_bp/",
+    "https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.6/manual/poke-interactions-with-ugui-objects.html"
+  ],
+  "screenshots": [
+    "02-assembled-rocket.png",
+    "03-material-hover.png"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+    "passed": true,
+    "buildRun": false,
+    "headsetValidated": false,
+    "stage": "Finished",
+    "failure": "",
+    "checks": [
+        "Official XRI Hands prefab contains both native hand interaction roots",
+        "Miniature world and display share one fixed launch reference",
+        "Primary material loop starts with both legacy 2D panels closed",
+        "A catalogue of more than 120 materials jumps directly to a distant group while retaining at most three samples",
+        "Browsing the last catalogue group remains bounded",
+        "At most three real production materials are projected as native grabbable samples",
+        "Inspecting an unowned projection never charges or materializes an installable part",
+        "Native fingertip poke opens an explicit local confirmation without charging",
+        "Explicit native confirmation executes the existing permanent material unlock transaction",
+        "Repeated confirmation cannot buy an already unlocked material twice",
+        "Taking an unlocked hologram restores the actual material appearance",
+        "Target lock prevents nearby sockets stealing a held part",
+        "Native grab and socket release install a real three-fin production assembly",
+        "Undo restores the assembly while preserving permanent ownership",
+        "Releasing a sample away from sockets cancels without changing the design",
+        "Unlock, install, undo and cancel do not open a flat work screen",
+        "Production assembly progresses to power preparation",
+        "Miniature replay uses exact production poses and height results",
+        "The complete assembled rocket has readable display size independent of metre mapping",
+        "Display scaling and replay seeking never change the measured score",
+        "The original progress file remains unchanged during isolated validation"
+    ],
+    "errors": []
+}

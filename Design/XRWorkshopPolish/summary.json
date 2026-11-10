@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "checks": 130,
+  "reports": [
+    {
+      "name": "avatar-menu-and-environment",
+      "passed": true,
+      "checks": 29,
+      "errors": []
+    },
+    {
+      "name": "complete-flight-and-return",
+      "passed": true,
+      "checks": 44,
+      "errors": []
+    },
+    {
+      "name": "original-material-animations",
+      "passed": true,
+      "checks": 24,
+      "errors": []
+    },
+    {
+      "name": "original-avatar-and-scene-animations",
+      "passed": true,
+      "checks": 33,
+      "errors": []
+    }
+  ],
+  "headsetValidated": false,
+  "buildRun": false,
+  "editorStopped": true
+}

@@ -1,0 +1,1053 @@
+{
+    "baseline": false,
+    "cases": [
+        {
+            "name": "B02-48-pad-True",
+            "bottle": "B02",
+            "surface": "Garden lawn",
+            "failure": "LOW THRUST",
+            "pendingAfterSupport": "",
+            "pressure": 48.0,
+            "peak": 8.344650268554688e-7,
+            "duration": 2.277773380279541,
+            "firstSupport": 0.6111113429069519,
+            "settlementDelay": 1.8055510520935059,
+            "groundEvent": 0.47222238779067993,
+            "waterEvent": -1.0,
+            "landed": true,
+            "settled": true,
+            "inventoryCharged": true,
+            "padConsumed": true,
+            "materials": {
+                "flightId": "72e31bf612e74a21b9f584ac85e52dbc",
+                "operating": 1,
+                "purchasedCost": 29,
+                "support": false,
+                "gasId": "air",
+                "fill": 0.3499999940395355,
+                "pressure": 48.0,
+                "ambientGasLitres": 1.5566802024841309,
+                "propellant": 0,
+                "compression": 0,
+                "specialGas": 0,
+                "items": [
+                    {
+                        "id": "root",
+                        "definitionId": "B02",
+                        "parentId": "",
+                        "reason": "陆地回收",
+                        "state": 1,
+                        "impactSpeed": 12.706732749938965,
+                        "time": 0.47222238779067993
+                    },
+                    {
+                        "id": "core-2",
+                        "definitionId": "P01",
+                        "parentId": "root",
+                        "reason": "陆地回收",
+                        "state": 1,
+                        "impactSpeed": 12.746930122375488,
+                        "time": 0.47222238779067993
+                    },
+                    {
+                        "id": "core-3",
+                        "definitionId": "F01",
+                        "parentId": "root",
+                        "reason": "陆地回收",
+                        "state": 1,
+                        "impactSpeed": 12.706218719482422,
+                        "time": 0.47222238779067993
+                    },
+                    {
+                        "id": "core-4",
+                        "definitionId": "F01",
+                        "parentId": "root",
+                        "reason": "陆地回收",
+                        "state": 1,
+                        "impactSpeed": 12.700154304504395,
+                        "time": 0.47222238779067993
+                    },
+                    {
+                        "id": "core-5",
+                        "definitionId": "F01",
+                        "parentId": "root",
+                        "reason": "陆地回收",
+                        "state": 1,
+                        "impactSpeed": 12.699854850769043,
+                        "time": 0.47222238779067993
+                    },
+                    {
+                        "id": "core-6",
+                        "definitionId": "W01",
+                        "parentId": "root",
+                        "reason": "陆地回收",
+                        "state": 1,
+                        "impactSpeed": 12.697123527526855,
+                        "time": 0.47222238779067993
+                    },
+                    {
+                        "id": "eaf883f776e84685a679d9480b6df970",
+                        "definitionId": "U01",
+                        "parentId": "root",
+                        "reason": "陆地回收",
+                        "state": 1,
+                        "impactSpeed": 0.0,
+                        "time": 0.0
+                    },
+                    {
+                        "id": "9413d086c85241518e3326a9f4a557ec",
+                        "definitionId": "U03",
+                        "parentId": "root",
+                        "reason": "陆地回收",
+                        "state": 1,
+                        "impactSpeed": 12.68476676940918,
+                        "time": 0.47222238779067993
+                    },
+                    {
+                        "id": "227bb93c01754c80b32d630adb11e7fb",
+                        "definitionId": "U07",
+                        "parentId": "root",
+                        "reason": "陆地回收",
+                        "state": 1,
+                        "impactSpeed": 12.68970775604248,
+                        "time": 0.47222238779067993
+                    },
+                    {
+                        "id": "296500ba60e844f4b17e18d6d2734cbb",
+                        "definitionId": "U08",
+                        "parentId": "root",
+                        "reason": "蜂窝压溃 · 吸收 10.74 J",
+                        "state": 4,
+                        "impactSpeed": 12.684054374694824,
+                        "time": 0.47222238779067993
+                    }
+                ]
+            },
+            "events": [
+                {
+                    "kind": "GAS_DISCHARGE_STARTED",
+                    "partId": "root",
+                    "time": 0.41666680574417114,
+                    "height": -0.6885485649108887,
+                    "distance": 0.0,
+                    "massBefore": 0.0,
+                    "massAfter": 0.0,
+                    "stabilityBefore": 0.0,
+                    "stabilityAfter": 0.0,
+                    "liquidDiscarded": 0.0
+                },
+                {
+                    "kind": "MATERIAL_CONSUMED",
+                    "partId": "296500ba60e844f4b17e18d6d2734cbb",
+                    "time": 0.47222238779067993,
+                    "height": -1.3599998950958252,
+                    "distance": 0.0,
+                    "massBefore": 0.0,
+                    "massAfter": 0.0,
+                    "stabilityBefore": 0.0,
+                    "stabilityAfter": 0.0,
+                    "liquidDiscarded": 0.0
+                },
+                {
+                    "kind": "GROUND_CONTACT",
+                    "partId": "",
+                    "time": 0.47222238779067993,
+                    "height": -1.140441656112671,
+                    "distance": 0.0,
+                    "massBefore": 0.0,
+                    "massAfter": 0.0,
+                    "stabilityBefore": 0.0,
+                    "stabilityAfter": 0.0,
+                    "liquidDiscarded": 0.0
+                },
+                {
+                    "kind": "LANDED",
+                    "partId": "",
+                    "time": 2.277773380279541,
+                    "height": -1.2665895223617554,
+                    "distance": 0.0,
+                    "massBefore": 0.0,
+                    "massAfter": 0.0,
+                    "stabilityBefore": 0.0,
+                    "stabilityAfter": 0.0,
+                    "liquidDiscarded": 0.0
+                }
+            ]
+        },
+        {
+            "name": "B01-75-pad-True",
+            "bottle": "B01",
+            "surface": "弹簧起飞架",
+            "failure": "LOW THRUST",
+            "pendingAfterSupport": "",
+            "pressure": 75.0,
+            "peak": 0.0010057687759399414,
+            "duration": 1.0000003576278687,
+            "firstSupport": 0.5000001788139343,
+            "settlementDelay": 0.5000001788139343,
+            "groundEvent": 0.6527780294418335,
+            "waterEvent": -1.0,
+            "landed": true,
+            "settled": true,
+            "inventoryCharged": true,
+            "padConsumed": false,
+            "materials": {
+                "flightId": "7dad87b6b5254e5e970e6097dba26e0e",
+                "operating": 1,
+                "purchasedCost": 2,
+                "support": false,
+                "gasId": "air",
+                "fill": 0.3499999940395355,
+                "pressure": 75.0,
+                "ambientGasLitres": 1.4846702814102173,
+                "propellant": 0,
+                "compression": 0,
+                "specialGas": 0,
+                "items": [
+                    {
+                        "id": "core-2",
+                        "definitionId": "P01",
+                        "parentId": "root",
+                        "reason": "陆地回收",
+                        "state": 1,
+                        "impactSpeed": 0.05280021205544472,
+                        "time": 0.6527780294418335
+                    },
+                    {
+                        "id": "core-3",
+                        "definitionId": "F01",
+                        "parentId": "root",
+                        "reason": "陆地回收",
+                        "state": 1,
+                        "impactSpeed": 0.2709328830242157,
+                        "time": 0.0
+                    },
+                    {
+                        "id": "core-4",
+                        "definitionId": "F01",
+                        "parentId": "root",
+                        "reason": "陆地回收",
+                        "state": 1,
+                        "impactSpeed": 0.06016841158270836,
+                        "time": 0.6527780294418335
+                    },
+                    {
+                        "id": "core-5",
+                        "definitionId": "F01",
+                        "parentId": "root",
+                        "reason": "陆地回收",
+                        "state": 1,
+                        "impactSpeed": 0.05909648910164833,
+                        "time": 0.6527780294418335
+                    },
+                    {
+                        "id": "core-6",
+                        "definitionId": "W01",
+                        "parentId": "root",
+                        "reason": "陆地回收",
+                        "state": 1,
+                        "impactSpeed": 0.05249166861176491,
+                        "time": 0.6527780294418335
+                    },
+                    {
+                        "id": "d5976c6e41b44c0ab4d5cdb3a5a9fb8b",
+                        "definitionId": "U01",
+                        "parentId": "root",
+                        "reason": "陆地回收",
+                        "state": 1,
+                        "impactSpeed": 0.0,
+                        "time": 0.0
+                    },
+                    {
+                        "id": "7abb1466e9b74b91beffdf677220570b",
+                        "definitionId": "U03",
+                        "parentId": "root",
+                        "reason": "陆地回收",
+                        "state": 1,
+                        "impactSpeed": 0.044846270233392715,
+                        "time": 0.6527780294418335
+                    },
+                    {
+                        "id": "f677f552ff974c1d88618196d3c8a633",
+                        "definitionId": "U07",
+                        "parentId": "root",
+                        "reason": "陆地回收",
+                        "state": 1,
+                        "impactSpeed": 0.045215681195259094,
+                        "time": 0.6527780294418335
+                    },
+                    {
+                        "id": "3120975457cf4e46afeaab59b71ab632",
+                        "definitionId": "U08",
+                        "parentId": "root",
+                        "reason": "陆地回收",
+                        "state": 1,
+                        "impactSpeed": 0.06304001063108444,
+                        "time": 0.6527780294418335
+                    },
+                    {
+                        "id": "root",
+                        "definitionId": "B01",
+                        "parentId": "",
+                        "reason": "陆地回收",
+                        "state": 1,
+                        "impactSpeed": 0.047646280378103256,
+                        "time": 0.6527780294418335
+                    }
+                ]
+            },
+            "events": [
+                {
+                    "kind": "PART_DETACHED",
+                    "partId": "F01",
+                    "time": 0.0694444477558136,
+                    "height": -0.02524876594543457,
+                    "distance": 0.0,
+                    "massBefore": 0.19155605137348175,
+                    "massAfter": 0.1855560541152954,
+                    "stabilityBefore": 0.738846480846405,
+                    "stabilityAfter": 0.26446402072906494,
+                    "liquidDiscarded": 0.0
+                },
+                {
+                    "kind": "GAS_DISCHARGE_STARTED",
+                    "partId": "root",
+                    "time": 0.22222226858139038,
+                    "height": -0.024391531944274902,
+                    "distance": 0.0,
+                    "massBefore": 0.0,
+                    "massAfter": 0.0,
+                    "stabilityBefore": 0.0,
+                    "stabilityAfter": 0.0,
+                    "liquidDiscarded": 0.0
+                },
+                {
+                    "kind": "PROPULSION_ENDED",
+                    "partId": "",
+                    "time": 0.34722232818603516,
+                    "height": -0.025278925895690918,
+                    "distance": 0.0,
+                    "massBefore": 0.0,
+                    "massAfter": 0.0,
+                    "stabilityBefore": 0.0,
+                    "stabilityAfter": 0.0,
+                    "liquidDiscarded": 0.0
+                },
+                {
+                    "kind": "GROUND_CONTACT",
+                    "partId": "",
+                    "time": 0.6527780294418335,
+                    "height": -0.024666905403137207,
+                    "distance": 0.0,
+                    "massBefore": 0.0,
+                    "massAfter": 0.0,
+                    "stabilityBefore": 0.0,
+                    "stabilityAfter": 0.0,
+                    "liquidDiscarded": 0.0
+                },
+                {
+                    "kind": "LANDED",
+                    "partId": "",
+                    "time": 1.0000003576278687,
+                    "height": -0.02493107318878174,
+                    "distance": 0.0,
+                    "massBefore": 0.0,
+                    "massAfter": 0.0,
+                    "stabilityBefore": 0.0,
+                    "stabilityAfter": 0.0,
+                    "liquidDiscarded": 0.0
+                }
+            ]
+        },
+        {
+            "name": "B02-80-pad-True",
+            "bottle": "B02",
+            "surface": "Garden lawn",
+            "failure": "",
+            "pendingAfterSupport": "",
+            "pressure": 80.0,
+            "peak": 1.7408685684204102,
+            "duration": 2.9583263397216797,
+            "firstSupport": 1.736108660697937,
+            "settlementDelay": 1.2222176790237427,
+            "groundEvent": 1.736108660697937,
+            "waterEvent": -1.0,
+            "landed": true,
+            "settled": true,
+            "inventoryCharged": true,
+            "padConsumed": true,
+            "materials": {
+                "flightId": "c418e075416847dc82a83ad61eec3d6b",
+                "operating": 1,
+                "purchasedCost": 0,
+                "support": false,
+                "gasId": "air",
+                "fill": 0.3499999940395355,
+                "pressure": 80.0,
+                "ambientGasLitres": 2.377800226211548,
+                "propellant": 1,
+                "compression": 1,
+                "specialGas": 0,
+                "items": [
+                    {
+                        "id": "root",
+                        "definitionId": "B02",
+                        "parentId": "",
+                        "reason": "陆地回收",
+                        "state": 1,
+                        "impactSpeed": 7.283833026885986,
+                        "time": 1.736108660697937
+                    },
+                    {
+                        "id": "core-2",
+                        "definitionId": "P01",
+                        "parentId": "root",
+                        "reason": "陆地回收",
+                        "state": 1,
+                        "impactSpeed": 7.291291236877441,
+                        "time": 1.736108660697937
+                    },
+                    {
+                        "id": "core-3",
+                        "definitionId": "F01",
+                        "parentId": "root",
+                        "reason": "陆地回收",
+                        "state": 1,
+                        "impactSpeed": 0.6780105233192444,
+                        "time": 0.1388888955116272
+                    },
+                    {
+                        "id": "core-4",
+                        "definitionId": "F01",
+                        "parentId": "root",
+                        "reason": "陆地回收",
+                        "state": 1,
+                        "impactSpeed": 7.523406028747559,
+                        "time": 1.736108660697937
+                    },
+                    {
+                        "id": "core-5",
+                        "definitionId": "F01",
+                        "parentId": "root",
+                        "reason": "陆地回收",
+                        "state": 1,
+                        "impactSpeed": 7.495395660400391,
+                        "time": 1.736108660697937
+                    },
+                    {
+                        "id": "core-6",
+                        "definitionId": "W01",
+                        "parentId": "root",
+                        "reason": "陆地回收",
+                        "state": 1,
+                        "impactSpeed": 7.449714660644531,
+                        "time": 1.736108660697937
+                    },
+                    {
+                        "id": "2a8a269d78d04d679a83eeb27147ec67",
+                        "definitionId": "U01",
+                        "parentId": "root",
+                        "reason": "陆地回收",
+                        "state": 1,
+                        "impactSpeed": 0.0,
+                        "time": 0.0
+                    },
+                    {
+                        "id": "a2d550eff2444da5b3481d7775be7ac4",
+                        "definitionId": "U03",
+                        "parentId": "root",
+                        "reason": "陆地回收",
+                        "state": 1,
+                        "impactSpeed": 7.284584045410156,
+                        "time": 1.736108660697937
+                    },
+                    {
+                        "id": "3862ab68f3874ba9b24b69ed4d8ff65c",
+                        "definitionId": "U07",
+                        "parentId": "root",
+                        "reason": "陆地回收",
+                        "state": 1,
+                        "impactSpeed": 7.2837138175964355,
+                        "time": 1.736108660697937
+                    },
+                    {
+                        "id": "79b2fa2d53e84124a50937d2ed4f41bb",
+                        "definitionId": "U08",
+                        "parentId": "root",
+                        "reason": "蜂窝压溃 · 吸收 3.57 J",
+                        "state": 4,
+                        "impactSpeed": 7.282952785491943,
+                        "time": 1.736108660697937
+                    }
+                ]
+            },
+            "events": [
+                {
+                    "kind": "PART_DETACHED",
+                    "partId": "F01",
+                    "time": 0.0694444477558136,
+                    "height": -0.003667473793029785,
+                    "distance": 0.0,
+                    "massBefore": 0.2637915313243866,
+                    "massAfter": 0.25779151916503906,
+                    "stabilityBefore": 0.7201212048530579,
+                    "stabilityAfter": 0.25822222232818604,
+                    "liquidDiscarded": 0.0
+                },
+                {
+                    "kind": "GAS_DISCHARGE_STARTED",
+                    "partId": "root",
+                    "time": 0.31944453716278076,
+                    "height": 0.07720541954040527,
+                    "distance": 0.0,
+                    "massBefore": 0.0,
+                    "massAfter": 0.0,
+                    "stabilityBefore": 0.0,
+                    "stabilityAfter": 0.0,
+                    "liquidDiscarded": 0.0
+                },
+                {
+                    "kind": "TARGET_HEIGHT",
+                    "partId": "",
+                    "time": 0.41666680574417114,
+                    "height": 0.5451213121414185,
+                    "distance": 0.0,
+                    "massBefore": 0.0,
+                    "massAfter": 0.0,
+                    "stabilityBefore": 0.0,
+                    "stabilityAfter": 0.0,
+                    "liquidDiscarded": 0.0
+                },
+                {
+                    "kind": "PROPULSION_ENDED",
+                    "partId": "",
+                    "time": 0.5138890743255615,
+                    "height": 0.9254550933837891,
+                    "distance": 0.0,
+                    "massBefore": 0.0,
+                    "massAfter": 0.0,
+                    "stabilityBefore": 0.0,
+                    "stabilityAfter": 0.0,
+                    "liquidDiscarded": 0.0
+                },
+                {
+                    "kind": "APOGEE",
+                    "partId": "",
+                    "time": 0.9444448351860046,
+                    "height": 1.7329938411712646,
+                    "distance": 0.0,
+                    "massBefore": 0.0,
+                    "massAfter": 0.0,
+                    "stabilityBefore": 0.0,
+                    "stabilityAfter": 0.0,
+                    "liquidDiscarded": 0.0
+                },
+                {
+                    "kind": "MATERIAL_CONSUMED",
+                    "partId": "79b2fa2d53e84124a50937d2ed4f41bb",
+                    "time": 1.736108660697937,
+                    "height": -1.3599998950958252,
+                    "distance": 0.0,
+                    "massBefore": 0.0,
+                    "massAfter": 0.0,
+                    "stabilityBefore": 0.0,
+                    "stabilityAfter": 0.0,
+                    "liquidDiscarded": 0.0
+                },
+                {
+                    "kind": "GROUND_CONTACT",
+                    "partId": "",
+                    "time": 1.736108660697937,
+                    "height": -1.2212293148040771,
+                    "distance": 0.0,
+                    "massBefore": 0.0,
+                    "massAfter": 0.0,
+                    "stabilityBefore": 0.0,
+                    "stabilityAfter": 0.0,
+                    "liquidDiscarded": 0.0
+                },
+                {
+                    "kind": "LANDED",
+                    "partId": "",
+                    "time": 2.9583263397216797,
+                    "height": -1.2665901184082031,
+                    "distance": 0.0,
+                    "massBefore": 0.0,
+                    "massAfter": 0.0,
+                    "stabilityBefore": 0.0,
+                    "stabilityAfter": 0.0,
+                    "liquidDiscarded": 0.0
+                }
+            ]
+        },
+        {
+            "name": "B03-105-pad-True",
+            "bottle": "B03",
+            "surface": "Garden lawn",
+            "failure": "",
+            "pendingAfterSupport": "",
+            "pressure": 105.0,
+            "peak": 31.48488998413086,
+            "duration": 14.027935028076172,
+            "firstSupport": 13.444583892822266,
+            "settlementDelay": 0.5833511352539063,
+            "groundEvent": 13.444583892822266,
+            "waterEvent": -1.0,
+            "landed": true,
+            "settled": true,
+            "inventoryCharged": true,
+            "padConsumed": true,
+            "materials": {
+                "flightId": "cc69f878588748c2851247ef57b3516c",
+                "operating": 1,
+                "purchasedCost": 9,
+                "support": false,
+                "gasId": "air",
+                "fill": 0.3499999940395355,
+                "pressure": 105.0,
+                "ambientGasLitres": 4.5289506912231445,
+                "propellant": 2,
+                "compression": 2,
+                "specialGas": 0,
+                "items": [
+                    {
+                        "id": "core-2",
+                        "definitionId": "P01",
+                        "parentId": "root",
+                        "reason": "陆地回收",
+                        "state": 1,
+                        "impactSpeed": 3.0719995498657227,
+                        "time": 13.444583892822266
+                    },
+                    {
+                        "id": "core-3",
+                        "definitionId": "F01",
+                        "parentId": "root",
+                        "reason": "陆地回收",
+                        "state": 1,
+                        "impactSpeed": 0.1311960220336914,
+                        "time": 0.0833333358168602
+                    },
+                    {
+                        "id": "core-4",
+                        "definitionId": "F01",
+                        "parentId": "root",
+                        "reason": "陆地回收",
+                        "state": 1,
+                        "impactSpeed": 3.0947682857513428,
+                        "time": 13.444583892822266
+                    },
+                    {
+                        "id": "core-5",
+                        "definitionId": "F01",
+                        "parentId": "root",
+                        "reason": "陆地回收",
+                        "state": 1,
+                        "impactSpeed": 3.066894769668579,
+                        "time": 13.444583892822266
+                    },
+                    {
+                        "id": "core-6",
+                        "definitionId": "W01",
+                        "parentId": "root",
+                        "reason": "陆地回收",
+                        "state": 1,
+                        "impactSpeed": 3.085859537124634,
+                        "time": 13.444583892822266
+                    },
+                    {
+                        "id": "217ab6f8625c40b6993002a332ead4e5",
+                        "definitionId": "U01",
+                        "parentId": "root",
+                        "reason": "陆地回收",
+                        "state": 1,
+                        "impactSpeed": 0.0,
+                        "time": 0.0
+                    },
+                    {
+                        "id": "731c411c619d48f3aac2229e3f77c132",
+                        "definitionId": "U03",
+                        "parentId": "root",
+                        "reason": "陆地回收",
+                        "state": 1,
+                        "impactSpeed": 3.0544002056121826,
+                        "time": 13.444583892822266
+                    },
+                    {
+                        "id": "ac4b295944344b2db120419a98cff602",
+                        "definitionId": "U07",
+                        "parentId": "root",
+                        "reason": "陆地回收",
+                        "state": 1,
+                        "impactSpeed": 3.0553481578826904,
+                        "time": 13.444583892822266
+                    },
+                    {
+                        "id": "f8d16479583149b0b775e84f24fbf0f7",
+                        "definitionId": "U08",
+                        "parentId": "root",
+                        "reason": "蜂窝压溃 · 吸收 0.70 J",
+                        "state": 4,
+                        "impactSpeed": 3.054008722305298,
+                        "time": 13.444583892822266
+                    },
+                    {
+                        "id": "root",
+                        "definitionId": "B03",
+                        "parentId": "",
+                        "reason": "陆地回收",
+                        "state": 1,
+                        "impactSpeed": 3.0591676235198975,
+                        "time": 13.444583892822266
+                    }
+                ]
+            },
+            "events": [
+                {
+                    "kind": "PART_DETACHED",
+                    "partId": "F01",
+                    "time": 0.0694444477558136,
+                    "height": -0.027826905250549316,
+                    "distance": 0.0,
+                    "massBefore": 0.36669138073921204,
+                    "massAfter": 0.3606913685798645,
+                    "stabilityBefore": 0.712363600730896,
+                    "stabilityAfter": 0.2556363642215729,
+                    "liquidDiscarded": 0.0
+                },
+                {
+                    "kind": "TARGET_HEIGHT",
+                    "partId": "",
+                    "time": 0.2500000596046448,
+                    "height": 0.5720411539077759,
+                    "distance": 0.0,
+                    "massBefore": 0.0,
+                    "massAfter": 0.0,
+                    "stabilityBefore": 0.0,
+                    "stabilityAfter": 0.0,
+                    "liquidDiscarded": 0.0
+                },
+                {
+                    "kind": "GAS_DISCHARGE_STARTED",
+                    "partId": "root",
+                    "time": 0.40277791023254395,
+                    "height": 2.562246322631836,
+                    "distance": 0.0,
+                    "massBefore": 0.0,
+                    "massAfter": 0.0,
+                    "stabilityBefore": 0.0,
+                    "stabilityAfter": 0.0,
+                    "liquidDiscarded": 0.0
+                },
+                {
+                    "kind": "PROPULSION_ENDED",
+                    "partId": "",
+                    "time": 0.7500002980232239,
+                    "height": 11.03708267211914,
+                    "distance": 0.0,
+                    "massBefore": 0.0,
+                    "massAfter": 0.0,
+                    "stabilityBefore": 0.0,
+                    "stabilityAfter": 0.0,
+                    "liquidDiscarded": 0.0
+                },
+                {
+                    "kind": "APOGEE",
+                    "partId": "",
+                    "time": 2.763882637023926,
+                    "height": 31.483112335205078,
+                    "distance": 0.0,
+                    "massBefore": 0.0,
+                    "massAfter": 0.0,
+                    "stabilityBefore": 0.0,
+                    "stabilityAfter": 0.0,
+                    "liquidDiscarded": 0.0
+                },
+                {
+                    "kind": "RECOVERY_DEPLOYED",
+                    "partId": "ac4b295944344b2db120419a98cff602",
+                    "time": 2.805549144744873,
+                    "height": 31.474239349365234,
+                    "distance": 0.0,
+                    "massBefore": 0.0,
+                    "massAfter": 0.0,
+                    "stabilityBefore": 0.0,
+                    "stabilityAfter": 0.0,
+                    "liquidDiscarded": 0.0
+                },
+                {
+                    "kind": "MATERIAL_CONSUMED",
+                    "partId": "f8d16479583149b0b775e84f24fbf0f7",
+                    "time": 13.444583892822266,
+                    "height": -1.3799999952316284,
+                    "distance": 0.0,
+                    "massBefore": 0.0,
+                    "massAfter": 0.0,
+                    "stabilityBefore": 0.0,
+                    "stabilityAfter": 0.0,
+                    "liquidDiscarded": 0.0
+                },
+                {
+                    "kind": "GROUND_CONTACT",
+                    "partId": "",
+                    "time": 13.444583892822266,
+                    "height": -1.1339032649993896,
+                    "distance": 0.0,
+                    "massBefore": 0.0,
+                    "massAfter": 0.0,
+                    "stabilityBefore": 0.0,
+                    "stabilityAfter": 0.0,
+                    "liquidDiscarded": 0.0
+                },
+                {
+                    "kind": "LANDED",
+                    "partId": "",
+                    "time": 14.027935028076172,
+                    "height": -1.2813096046447754,
+                    "distance": 0.0,
+                    "massBefore": 0.0,
+                    "massAfter": 0.0,
+                    "stabilityBefore": 0.0,
+                    "stabilityAfter": 0.0,
+                    "liquidDiscarded": 0.0
+                }
+            ]
+        },
+        {
+            "name": "B02-80-pad-False",
+            "bottle": "B02",
+            "surface": "Garden lawn",
+            "failure": "LOW THRUST",
+            "pendingAfterSupport": "",
+            "pressure": 80.0,
+            "peak": 0.015332579612731934,
+            "duration": 2.1666626930236816,
+            "firstSupport": 0.5138890743255615,
+            "settlementDelay": 1.805551528930664,
+            "groundEvent": 0.36111122369766235,
+            "waterEvent": -1.0,
+            "landed": true,
+            "settled": true,
+            "inventoryCharged": true,
+            "padConsumed": false,
+            "materials": {
+                "flightId": "10b0cbc3863a48729512d0f2d400174d",
+                "operating": 1,
+                "purchasedCost": 0,
+                "support": false,
+                "gasId": "air",
+                "fill": 0.3499999940395355,
+                "pressure": 80.0,
+                "ambientGasLitres": 2.377800226211548,
+                "propellant": 1,
+                "compression": 1,
+                "specialGas": 0,
+                "items": [
+                    {
+                        "id": "root",
+                        "definitionId": "B02",
+                        "parentId": "",
+                        "reason": "接地冲击",
+                        "state": 2,
+                        "impactSpeed": 19.23421859741211,
+                        "time": 0.36111122369766235
+                    },
+                    {
+                        "id": "core-2",
+                        "definitionId": "P01",
+                        "parentId": "root",
+                        "reason": "接地冲击",
+                        "state": 2,
+                        "impactSpeed": 19.23747444152832,
+                        "time": 0.36111122369766235
+                    },
+                    {
+                        "id": "core-3",
+                        "definitionId": "F01",
+                        "parentId": "root",
+                        "reason": "陆地回收",
+                        "state": 1,
+                        "impactSpeed": 2.6172680854797363,
+                        "time": 0.29166674613952637
+                    },
+                    {
+                        "id": "core-4",
+                        "definitionId": "F01",
+                        "parentId": "root",
+                        "reason": "接地冲击",
+                        "state": 2,
+                        "impactSpeed": 19.235736846923828,
+                        "time": 0.36111122369766235
+                    },
+                    {
+                        "id": "core-5",
+                        "definitionId": "F01",
+                        "parentId": "root",
+                        "reason": "接地冲击",
+                        "state": 2,
+                        "impactSpeed": 19.233983993530273,
+                        "time": 0.36111122369766235
+                    },
+                    {
+                        "id": "core-6",
+                        "definitionId": "W01",
+                        "parentId": "root",
+                        "reason": "陆地回收",
+                        "state": 1,
+                        "impactSpeed": 19.234615325927734,
+                        "time": 0.36111122369766235
+                    },
+                    {
+                        "id": "1d4355a8b65b45c9a3080afe266c95de",
+                        "definitionId": "U01",
+                        "parentId": "root",
+                        "reason": "陆地回收",
+                        "state": 1,
+                        "impactSpeed": 0.0,
+                        "time": 0.0
+                    },
+                    {
+                        "id": "17318b3f44f54801aafa1f67c31f1d6d",
+                        "definitionId": "U03",
+                        "parentId": "root",
+                        "reason": "接地冲击",
+                        "state": 2,
+                        "impactSpeed": 19.233858108520508,
+                        "time": 0.36111122369766235
+                    },
+                    {
+                        "id": "cb4a4747615f4ec88be66fe8ba9c96e6",
+                        "definitionId": "U07",
+                        "parentId": "root",
+                        "reason": "接地冲击",
+                        "state": 2,
+                        "impactSpeed": 19.233732223510742,
+                        "time": 0.36111122369766235
+                    }
+                ]
+            },
+            "events": [
+                {
+                    "kind": "PART_DETACHED",
+                    "partId": "F01",
+                    "time": 0.0694444477558136,
+                    "height": -0.03052365779876709,
+                    "distance": 0.0,
+                    "massBefore": 0.2517915368080139,
+                    "massAfter": 0.24579152464866638,
+                    "stabilityBefore": 0.7201212048530579,
+                    "stabilityAfter": 0.25822222232818604,
+                    "liquidDiscarded": 0.0
+                },
+                {
+                    "kind": "GAS_DISCHARGE_STARTED",
+                    "partId": "root",
+                    "time": 0.31944453716278076,
+                    "height": -0.7865511775016785,
+                    "distance": 0.0,
+                    "massBefore": 0.0,
+                    "massAfter": 0.0,
+                    "stabilityBefore": 0.0,
+                    "stabilityAfter": 0.0,
+                    "liquidDiscarded": 0.0
+                },
+                {
+                    "kind": "MATERIAL_DAMAGED",
+                    "partId": "root",
+                    "time": 0.36111122369766235,
+                    "height": -1.2075093984603882,
+                    "distance": 0.0,
+                    "massBefore": 0.0,
+                    "massAfter": 0.0,
+                    "stabilityBefore": 0.0,
+                    "stabilityAfter": 0.0,
+                    "liquidDiscarded": 0.0
+                },
+                {
+                    "kind": "MATERIAL_DAMAGED",
+                    "partId": "core-2",
+                    "time": 0.36111122369766235,
+                    "height": -1.0880169868469238,
+                    "distance": 0.0,
+                    "massBefore": 0.0,
+                    "massAfter": 0.0,
+                    "stabilityBefore": 0.0,
+                    "stabilityAfter": 0.0,
+                    "liquidDiscarded": 0.0
+                },
+                {
+                    "kind": "MATERIAL_DAMAGED",
+                    "partId": "core-4",
+                    "time": 0.36111122369766235,
+                    "height": -1.1603326797485352,
+                    "distance": 0.0,
+                    "massBefore": 0.0,
+                    "massAfter": 0.0,
+                    "stabilityBefore": 0.0,
+                    "stabilityAfter": 0.0,
+                    "liquidDiscarded": 0.0
+                },
+                {
+                    "kind": "MATERIAL_DAMAGED",
+                    "partId": "core-5",
+                    "time": 0.36111122369766235,
+                    "height": -1.161832332611084,
+                    "distance": 0.0,
+                    "massBefore": 0.0,
+                    "massAfter": 0.0,
+                    "stabilityBefore": 0.0,
+                    "stabilityAfter": 0.0,
+                    "liquidDiscarded": 0.0
+                },
+                {
+                    "kind": "MATERIAL_DAMAGED",
+                    "partId": "17318b3f44f54801aafa1f67c31f1d6d",
+                    "time": 0.36111122369766235,
+                    "height": -1.156298279762268,
+                    "distance": 0.0,
+                    "massBefore": 0.0,
+                    "massAfter": 0.0,
+                    "stabilityBefore": 0.0,
+                    "stabilityAfter": 0.0,
+                    "liquidDiscarded": 0.0
+                },
+                {
+                    "kind": "MATERIAL_DAMAGED",
+                    "partId": "cb4a4747615f4ec88be66fe8ba9c96e6",
+                    "time": 0.36111122369766235,
+                    "height": -1.184748888015747,
+                    "distance": 0.0,
+                    "massBefore": 0.0,
+                    "massAfter": 0.0,
+                    "stabilityBefore": 0.0,
+                    "stabilityAfter": 0.0,
+                    "liquidDiscarded": 0.0
+                },
+                {
+                    "kind": "GROUND_CONTACT",
+                    "partId": "",
+                    "time": 0.36111122369766235,
+                    "height": -1.173293113708496,
+                    "distance": 0.0,
+                    "massBefore": 0.0,
+                    "massAfter": 0.0,
+                    "stabilityBefore": 0.0,
+                    "stabilityAfter": 0.0,
+                    "liquidDiscarded": 0.0
+                },
+                {
+                    "kind": "LANDED",
+                    "partId": "",
+                    "time": 2.1666626930236816,
+                    "height": -1.1461349725723267,
+                    "distance": 0.0,
+                    "massBefore": 0.0,
+                    "massAfter": 0.0,
+                    "stabilityBefore": 0.0,
+                    "stabilityAfter": 0.0,
+                    "liquidDiscarded": 0.0
+                }
+            ]
+        }
+    ]
+}

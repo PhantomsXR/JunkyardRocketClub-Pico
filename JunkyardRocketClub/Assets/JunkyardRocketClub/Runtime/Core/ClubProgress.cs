@@ -11,6 +11,7 @@ namespace JunkyardRocketClub
         public string gasId="air";
         public int version=1,coins,goals,recordBands,activeMission;
         public bool heightCatalogMigrated,tutorialSkipped,waterRocketHelpIntroduced;
+        public bool xrTutorialCompleted,xrTutorialSkipped,xrFreeRoom;
         public int tutorialStep;
         public string tutorialFirstFlightId;public bool tutorialCompletionSeen;
         public List<BuildNode> buildNodes=new List<BuildNode>();
@@ -22,8 +23,9 @@ namespace JunkyardRocketClub
         public float launchAngle;
         public List<string> completedMissions=new List<string>();
         public float best,water=.3f,seatLift;
-        public bool muted;
-        public float uiScale=1;public bool uiLeftHanded,uiReduceMotion,uiHighContrast;public string heightDesignName;
+        public float[] weatherBest=new float[4];
+        public bool muted,xrMusicMuted,xrAmbienceMuted;
+        public float uiScale=1;public bool uiLeftHanded,uiReduceMotion,uiHighContrast,uiReduceTransparency;public string heightDesignName;
         public List<string> owned=new List<string>(),settled=new List<string>();
         public List<BlueprintPart> blueprint=new List<BlueprintPart>();
         public string tape;
@@ -39,6 +41,21 @@ namespace JunkyardRocketClub
         public float preparedPressure;
         public int padLevel=1;
         public bool chemicalUnlocked;
+        public int economyVersion,contractSequence;
+        public string activeContract,sceneTheme="daylight";
+        public List<string> storeOwned=new List<string>();
+        public List<ClubPurchase> purchases=new List<ClubPurchase>();
+        public List<ClubContract> contracts=new List<ClubContract>();
+        public List<string> recentContracts=new List<string>();
+        public List<string> completedContractKinds=new List<string>();
+        public string wishedItem;
+        public int inventoryVersion;
+        public List<ClubMaterialStock> stock=new List<ClubMaterialStock>();
+        public List<string> materialGrants=new List<string>();
+        public ClubMaterialFlight pendingMaterials;
+        public string inventoryNotice;
+        public bool supportActive;
+        public SavedDesign supportReturnDesign;
     }
     public sealed partial class ClubProgress
     {
@@ -69,7 +86,7 @@ namespace JunkyardRocketClub
             data.selectedDesign=Mathf.Clamp(data.selectedDesign,0,1);
             data.nozzleMode=Mathf.Clamp(data.nozzleMode,0,2);
             data.padLevel=Mathf.Clamp(data.padLevel,1,4);
-            if(HeightEconomy)InitializeHeightCareer();
+            if(HeightEconomy){HeightPartCatalog.Migrate(data);InitializeHeightCareer();}
             data.preparedPressure=float.IsFinite(data.preparedPressure)?Mathf.Clamp(data.preparedPressure,0,HeightCareerRules.Active.maximumPressure):0;
             data.water=Mathf.Clamp(data.water,0,.85f);data.seatLift=Mathf.Clamp(data.seatLift,0,.5f);
         }
@@ -83,13 +100,17 @@ namespace JunkyardRocketClub
         public bool CampaignCompleted=>Array.TrueForAll(WorkshopMission.All,m=>data.completedMissions.Contains(m.id));
         public void AdvanceCampaign(){data.activeMission=NextMissionIndex;Save();}
         public bool Owns(RocketPartDefinition part)=>part.starter||data.owned.Contains(part.id);
-        public int UnlockPrice(RocketPartDefinition part)=>Mathf.Max(20,part.price);
+        public int UnlockPrice(RocketPartDefinition part)=>Mathf.Max(HeightEconomy?1:20,part.price);
         public bool Buy(RocketPartDefinition part)
         {
+            if(HeightEconomy)return BuyMaterial(part.id,1);
             if(Owns(part))return true;
+            if(HeightEconomy&&TemporaryEconomy)return false;
             int price=HeightEconomy?UnlockPrice(part):part.price;
             if((HeightEconomy?!HasPartAccess(part):data.goals<part.unlockGoal)||data.coins<price)return false;
-            data.coins-=price;data.owned.Add(part.id);Save();return true;
+            data.coins-=price;data.owned.Add(part.id);
+            if(HeightEconomy)data.purchases.Add(new ClubPurchase{id="material:"+part.id,paid=price});
+            Save();return true;
         }
         public int Settle(string flightId,float height,bool burst)
         {
@@ -108,14 +129,14 @@ namespace JunkyardRocketClub
                 !Array.Exists(WorkshopMission.All,m=>m.id==missionId))return 0;
             data.completedMissions.Add(missionId);data.coins+=45;Save();return 45;
         }
-        public void Save()
+        public bool Save()
         {
             try
             {
                 Directory.CreateDirectory(Path.GetDirectoryName(path));File.WriteAllText(path+".tmp",JsonUtility.ToJson(data,true));
-                if(File.Exists(path))File.Replace(path+".tmp",path,path+".bak");else File.Move(path+".tmp",path);
+                if(File.Exists(path))File.Replace(path+".tmp",path,path+".bak");else File.Move(path+".tmp",path);return true;
             }
-            catch(Exception e) when(e is IOException||e is UnauthorizedAccessException){Debug.LogWarning("Club save could not be written: "+e.Message);}
+            catch(Exception e) when(e is IOException||e is UnauthorizedAccessException){Debug.LogWarning("Club save could not be written: "+e.Message);return false;}
         }
     }
 }

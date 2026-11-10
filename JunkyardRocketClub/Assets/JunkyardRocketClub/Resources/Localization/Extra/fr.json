@@ -90,6 +90,46 @@
       "key": "t_6deab79c1e28",
       "source": "位置已占用或不兼容。可点“更换”接口，或选中部件快拆。",
       "value": "Position occupée ou incompatible. Choisissez un raccord Remplacer, ou démontez une pièce."
+    },
+    {
+      "key": "xr_notice_bottle_damaged",
+      "source": "瓶体损坏",
+      "value": "Bouteille endommagée"
+    },
+    {
+      "key": "xr_notice_part_damaged",
+      "source": "部件损坏",
+      "value": "Pièce endommagée"
+    },
+    {
+      "key": "xr_notice_blueprint_saved",
+      "source": "蓝图已保存",
+      "value": "Plan enregistré"
+    },
+    {
+      "key": "xr_notice_join_failed",
+      "source": "加入房间失败",
+      "value": "Connexion au salon échouée"
+    },
+    {
+      "key": "xr_notice_create_failed",
+      "source": "创建房间失败",
+      "value": "Création du salon échouée"
+    },
+    {
+      "key": "xr_notice_materials_full",
+      "source": "材料已满",
+      "value": "Limite de matériaux atteinte"
+    },
+    {
+      "key": "xr_notice_liquid_complete",
+      "source": "液量对照完成",
+      "value": "Comparaison terminée"
+    },
+    {
+      "key": "xr_notice_research_complete",
+      "source": "研究完成",
+      "value": "Recherche terminée"
     }
   ]
 }

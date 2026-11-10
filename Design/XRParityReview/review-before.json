@@ -1,0 +1,32 @@
+{
+    "passed": [
+        "Save uses the complete mobile name field and action footer",
+        "Production mobile window opens: settings-open",
+        "Production mobile window opens: goal-open",
+        "Production mobile window opens: collection-open",
+        "Production mobile window opens: friends-open",
+        "Production mobile window opens: ranking-open",
+        "Root bottle can be replaced while keeping its child graph",
+        "Existing child refits after root replacement: J01",
+        "Existing child refits after root replacement: B08",
+        "Existing child refits after root replacement: R01",
+        "Existing child refits after root replacement: U03",
+        "Existing child refits after root replacement: F01",
+        "Existing child refits after root replacement: F01",
+        "Existing child refits after root replacement: F01",
+        "Remote mounted accessory uses its recorded parent geometry: U03",
+        "Replay rejects invalid parent geometry metadata"
+    ],
+    "findings": [
+        "Shared windows load the mobile control skin",
+        "Shared windows apply the same saved preference classes as mobile",
+        "Mobile save primary action retains its accent role",
+        "Outlined selected blueprint cards keep readable normal text",
+        "Blueprint selection keeps the mobile accent outline",
+        "Information uses the mobile dialog and explicit return action",
+        "Confirmation uses the mobile two-action footer",
+        "Wallet opens the existing mobile journey and rewards page",
+        "Remote replay shows the authoritative root reinforcement",
+        "Remote mounted accessory uses its recorded parent geometry: R01"
+    ]
+}

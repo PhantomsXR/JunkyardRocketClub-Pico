@@ -1,0 +1,43 @@
+{
+    "ready": true,
+    "sharedFont": true,
+    "hiddenCatalogCards": 0,
+    "totalInitializationCpuMs": 302.41700000000003,
+    "largestStageMs": 180.091,
+    "averageFrameMs": 14.879830360412598,
+    "maxFrameMs": 33.23925018310547,
+    "stages": [
+        {
+            "name": "core-and-lighting",
+            "milliseconds": 14.561200000000001
+        },
+        {
+            "name": "physics-world",
+            "milliseconds": 4.0252
+        },
+        {
+            "name": "legacy-controls",
+            "milliseconds": 30.4115
+        },
+        {
+            "name": "catalog-and-supplies",
+            "milliseconds": 15.7497
+        },
+        {
+            "name": "workshop-services",
+            "milliseconds": 2.3251
+        },
+        {
+            "name": "native-tabletop-ui",
+            "milliseconds": 52.4339
+        },
+        {
+            "name": "native-keyboard",
+            "milliseconds": 180.091
+        },
+        {
+            "name": "scene-reveal",
+            "milliseconds": 2.8194000000000004
+        }
+    ]
+}

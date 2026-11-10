@@ -1,0 +1,110 @@
+{
+  "status": "passed-editor-validation",
+  "date": "2026-11-08",
+  "economyVersion": 3,
+  "physicsVersion": 11,
+  "rules": {
+    "operatingCoins": 1,
+    "supportCoins": 4,
+    "supportTarget": "Missing B02 + P01 + N01 + 3 F01 + U06 material prices, plus two operating fees",
+    "emptyInventoryTarget": 18,
+    "firstCommissionRewards": {
+      "repeat": 24,
+      "water": 28,
+      "budget": 24,
+      "stable": 28,
+      "single": 24,
+      "gas": 28,
+      "double": 32,
+      "delay": 36,
+      "recovery": 36,
+      "soft-landing": 44,
+      "heavy-recovery": 52
+    },
+    "repeatCommissionRewards": {
+      "repeat": 12,
+      "water": 16,
+      "budget": 12,
+      "stable": 14,
+      "single": 12,
+      "gas": 14,
+      "double": 16,
+      "delay": 20,
+      "recovery": 16,
+      "soft-landing": 20,
+      "heavy-recovery": 24
+    },
+    "friendRoundCoins": 8,
+    "friendWinnerBonus": 4,
+    "minimumFriendScoreDecimetres": 50
+  },
+  "validation": {
+    "balance": {
+      "passed": true,
+      "checks": 912,
+      "evidence": "../Design/EconomyAudit20261108/balance-after.json"
+    },
+    "inventory": {
+      "passed": true,
+      "checks": 59,
+      "evidence": "../Design/EconomyAudit20261108/inventory-validation.json"
+    },
+    "actualPhysics": {
+      "passed": true,
+      "checks": 196,
+      "evidence": "../Design/EconomyAudit20261108/flight-validation.json"
+    },
+    "PC": {
+      "passed": true,
+      "checks": 39,
+      "evidence": "../Design/EconomyAudit20261108/PC/validation.json"
+    },
+    "Phone": {
+      "passed": true,
+      "checks": 39,
+      "evidence": "../Design/EconomyAudit20261108/Phone/validation.json"
+    },
+    "MR": {
+      "passed": true,
+      "checks": 55,
+      "evidence": "../Design/EconomyAudit20261108/MR/validation.json"
+    }
+  },
+  "ledgerReplayFlights": 800,
+  "actualPhysicsFlights": 32,
+  "additionalNativeCareerFlights": 2,
+  "materialPricesAndPhysicsChanged": false,
+  "buildProduced": false,
+  "deployed": false,
+  "committed": false,
+  "limitations": [
+    "Editor PhysX and native XRI simulated fingertip input, not physical phone/headset testing.",
+    "Ledger replays reuse measured trajectories and are not player telemetry.",
+    "Finite optional collections can be exhausted; positive recurring income can then accumulate."
+  ],
+  "nativeAttempts": {
+    "initialFailure": "Two runs failed at the post-flight wallet touch. Saved touch diagnostics show an unfocused Editor with poke hover but no button events.",
+    "finalRun": "Foreground Editor run passes all 55 checks with native pointer hit diagnostics retained."
+  },
+  "restoredPreview": {
+    "playing": true,
+    "freePlay": true,
+    "simulator": true,
+    "placed": true,
+    "ready": true,
+    "pointAndClick": false,
+    "validationArmed": false,
+    "scene": "Assets/JunkyardRocketClub/Scenes/XRAssemblyWorkshop.unity",
+    "deviceMode": "Controller",
+    "mainCamera": "Main Camera",
+    "simulatorCount": 1,
+    "farInteractors": 0,
+    "pokeInteractors": 2,
+    "uiSurfaces": 10,
+    "headPosition": {
+      "x": 0.0,
+      "y": 1.3614399433135986,
+      "z": -0.3499999940395355
+    }
+  }
+}

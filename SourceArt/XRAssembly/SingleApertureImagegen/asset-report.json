@@ -1,0 +1,19 @@
+{
+  "source": "Hunyuan 3.1 image-to-3D, three imagegen references",
+  "apertures": 1,
+  "input_triangles": 500000,
+  "lod0_triangles": 12000,
+  "lod1_triangles": 4800,
+  "dimensions_metres": [
+    0.32000842690467834,
+    0.19112402200698853,
+    0.050668779760599136
+  ],
+  "atlas_size": 1024,
+  "maps": [
+    "BaseColor sRGB",
+    "Tangent Normal linear",
+    "Mask R metallic A smoothness linear"
+  ],
+  "normal_bake": "source high geometry and material normal to reduced mesh"
+}

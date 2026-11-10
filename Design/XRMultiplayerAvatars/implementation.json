@@ -1,0 +1,94 @@
+{
+  "date": "2026-11-07",
+  "mode": "MR tabletop / default multiplayer avatars",
+  "defaultAppearance": {
+    "description": "Lightweight Meadow flight-club upper body: soft helmet, coloured jacket, inferred arms and articulated gloves.",
+    "identity": "Seat colour and plain-text nameplate; the local player retains native XRI hand rendering.",
+    "prefab": "JunkyardRocketClub/Assets/JunkyardRocketClub/Prefabs/Tabletop/XRTabletopAvatar.prefab",
+    "materials": [
+      "Avatar.mat",
+      "AvatarShell.mat",
+      "AvatarVisor.mat"
+    ],
+    "metaAvatarsIntegrated": false,
+    "fullBodyTracking": false,
+    "bodyAndElbows": "Inferred from head and wrist poses, not claimed as tracked body data."
+  },
+  "capture": {
+    "source": "XRNativeAvatarPoseSource / installed XR Hands 1.10.0 and native XRI origin",
+    "reference": "Assembly workstation position and placed scene yaw, in metres; the tracked rig is never relocated. Camera Offset transforms XR Hands data into world space before conversion.",
+    "hands": "26 wrist-local joints per hand with a validity mask; 156 encoded bytes / 208 Base64 characters per hand. Partial invalid joints are omitted.",
+    "controllerFallback": true,
+    "poseRateHz": 10,
+    "headsetVerified": false
+  },
+  "presentation": {
+    "players": [
+      2,
+      3,
+      4
+    ],
+    "remoteAvatarsMaximum": 3,
+    "humanScale": true,
+    "headAndWristInterpolationSeconds": 0.1,
+    "stalePoseHideSeconds": 1,
+    "separateHandTrackingLoss": true,
+    "rosterChanges": "Use live workstation and seat orientation; remove departed avatars and clear all on room exit.",
+    "pendingAndNonXRPeers": "Docked nameplate; no invented tracked body.",
+    "localSelfAvatar": false,
+    "physicsColliders": 0,
+    "xriInteractables": 0,
+    "fingerRendering": "One dynamic finger mesh per hand; shared prefab materials, no shadow casting or runtime reflection capture."
+  },
+  "transport": {
+    "service": "Existing authenticated and pinned LAN TLS room, no external avatar service or SDK.",
+    "wire": [
+      "xr-tabletop-pose-v2: workstation-relative pose and optional packed fingers",
+      "xr-tabletop-pose-v1: legacy floor-relative pose remains accepted"
+    ],
+    "compatibility": "Older XR clients ignore v2 pose messages instead of treating table coordinates as floor coordinates; update XR peers together to display the new avatars. The match protocol and mobile room workflow are unchanged.",
+    "senderIdentity": "Authenticated peer ID; client-supplied player IDs and pose epochs do not control another avatar.",
+    "validation": "Reject malformed joints, non-finite positions, invalid rotations and out-of-order samples. Server-assigned connection epochs allow pose sequence restart after resume.",
+    "queue": "One local pose send in flight and at most one pending pose per source/recipient; avatar traffic is skipped during replay publication rather than growing a pose backlog."
+  },
+  "validation": {
+    "avatarChecks": 53,
+    "avatarPassed": true,
+    "realTLSClientsInEditor": 4,
+    "fullNativeUIChecks": 125,
+    "fullNativeUIPassed": true,
+    "runtimeErrors": 0,
+    "avatarReport": "acceptance.json",
+    "uiReport": "full-native-ui-acceptance.json",
+    "hardwareHeadsetsTested": 0,
+    "buildRun": false,
+    "headsetValidated": false
+  },
+  "previews": [
+    "default-avatar.png",
+    "room-2-players.png",
+    "room-3-players.png",
+    "room-4-players.png",
+    "finger-gesture.png"
+  ],
+  "sources": {
+    "runtime": [
+      "XRTabletopPresence.cs",
+      "XRTabletopAvatar.cs",
+      "XRAvatarTracking.cs",
+      "XRAvatarHand.cs",
+      "HeightLanTabletopPose.cs",
+      "HeightLanSession.cs"
+    ],
+    "editor": [
+      "XRAvatarPrefabEditor.cs",
+      "XRAvatarValidation.cs"
+    ]
+  },
+  "references": [
+    "https://docs.unity.cn/Packages/com.unity.xr.hands%401.2/manual/hand-data/xr-hand-data-model.html",
+    "https://docs.unity.cn/Packages/com.unity.xr.core-utils%402.3/manual/xr-origin-reference.html"
+  ],
+  "supersededBy": "../XRAvatarSystem/implementation.json",
+  "historicalNote": "Historical earlier avatar implementation. The current default and remote avatars use the selectable six-character catalogue; wardrobes keep their character colours and seat colours appear on docked nameplates."
+}

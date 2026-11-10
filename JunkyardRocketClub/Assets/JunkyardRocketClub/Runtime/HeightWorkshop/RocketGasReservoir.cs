@@ -25,6 +25,8 @@ namespace JunkyardRocketClub
         {SelectGas(gasId);fill=Mathf.Clamp(fill,0,.95f);SetState(capacity,capacity*fill,StoredGasMass(capacity,fill,pressure,gasId),InitialTemperature);}
         public void SetState(float capacity,float water,float mass,float temperature)
         {CapacityLitres=Mathf.Max(.001f,capacity);WaterLitres=Mathf.Clamp(water,0,CapacityLitres-.001f);GasMass=Mathf.Max(0,mass);Temperature=Mathf.Max(1,temperature);}
+        public void ExchangeHeat(float ambientKelvin,float seconds,float thermalSeconds)
+        {if(seconds>0)Temperature=Mathf.Lerp(Temperature,ambientKelvin,1-Mathf.Exp(-seconds/thermalSeconds));}
         public float Advance(float seconds,float nozzleArea,float liquidDensity,float flowEfficiency=1)
         {
             WaterForce=GasForce=0;if(seconds<=0||nozzleArea<=0)return 0;

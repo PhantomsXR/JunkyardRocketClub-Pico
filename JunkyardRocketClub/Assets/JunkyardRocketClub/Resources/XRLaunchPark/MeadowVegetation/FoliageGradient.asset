@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!28 &2800000
+Texture2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: FoliageGradient
+  m_ImageContentsHash:
+    serializedVersion: 2
+    Hash: 00000000000000000000000000000000
+  m_IsAlphaChannelOptional: 0
+  serializedVersion: 4
+  m_Width: 128
+  m_Height: 1
+  m_CompleteImageSize: 512
+  m_MipsStripped: 0
+  m_TextureFormat: 4
+  m_MipCount: 1
+  m_IsReadable: 1
+  m_IsPreProcessed: 0
+  m_IgnoreMipmapLimit: 1
+  m_MipmapLimitGroupName: 
+  m_StreamingMipmaps: 0
+  m_StreamingMipmapsPriority: 0
+  m_VTOnly: 0
+  m_AlphaIsTransparency: 0
+  m_ImageCount: 1
+  m_TextureDimension: 2
+  m_TextureSettings:
+    serializedVersion: 2
+    m_FilterMode: 1
+    m_Aniso: 1
+    m_MipBias: 0
+    m_WrapU: 1
+    m_WrapV: 1
+    m_WrapW: 1
+  m_LightmapFormat: 0
+  m_ColorSpace: 1
+  m_PlatformBlob: 
+  image data: 512
+  _typelessdata: 2e573bff2f573bff2f583bff30593cff305a3cff315a3cff325b3cff325c3dff335d3dff345d3dff345e3eff355f3eff36603eff36603fff37613fff37623fff38623fff396340ff396440ff3a6540ff3b6541ff3b6641ff3c6741ff3d6842ff3d6842ff3e6942ff3e6a42ff3f6b43ff406b43ff406c43ff416d44ff426e44ff426e44ff436f45ff447045ff447045ff457145ff457246ff467346ff477346ff477447ff487547ff497647ff497648ff4a7748ff4b7848ff4b7949ff4c7949ff4c7a49ff4d7b49ff4e7c4aff4e7c4aff4f7d4aff507e4bff507e4bff517f4bff52804cff52814cff53814cff53824cff54834dff55844dff55844dff56854eff57864eff57874eff58874fff59884fff59894fff5a894fff5a8a50ff5b8b50ff5c8c50ff5c8c51ff5d8d51ff5e8e51ff5e8f52ff5f9052ff619153ff629153ff649254ff659355ff679455ff689556ff699657ff6b9757ff6c9858ff6e9959ff6f9a59ff709b5aff729c5bff739d5bff759e5cff769f5dff77a05dff79a15eff7aa25fff7ca35fff7da460ff7ea560ff80a561ff81a662ff83a762ff84a863ff85a964ff87aa64ff88ab65ff8aac66ff8bad66ff8cae67ff8eaf68ff8fb068ff91b169ff92b26aff93b36aff95b46bff96b56cff98b66cff99b76dff9bb86eff9cb96eff9dba6fff9fba6fffa0bb70ffa2bc71ffa3bd71ffa4be72ffa6bf73ff
+  m_StreamData:
+    serializedVersion: 2
+    offset: 0
+    size: 0
+    path: 

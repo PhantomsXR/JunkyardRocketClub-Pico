@@ -1,0 +1,867 @@
+{
+  "scope": "Archived pre-V2 HeightEconomy baseline; superseded by ClubEconomyRules.json",
+  "limitations": [
+    "Static source/config audit plus deterministic ledger calculations.",
+    "No current Unity playthrough, user telemetry, or measured session timing.",
+    "Python double precision; integer examples avoid Unity float boundary ambiguity.",
+    "Full-content totals assume completing all research and eventual eligibility."
+  ],
+  "inputs": {
+    "Design/EconomyAudit20261107/baseline/HeightCareerRules.json": "8cf8f53df0bb773726f4c1e6fda3edec41d98c38de6138ce7737e853cbecad01",
+    "Design/EconomyAudit20261107/baseline/HeightParts.json": "c718adacdda63c02fc7a598d33601db9d5ad3a9306b22aab3972249a7e81664b",
+    "Design/GrowthV22/PC/validation.json": "1cca8a2402726c7e936627dca3d6c818659d5c1df1ee69093af90fc256e9a96c"
+  },
+  "totals": {
+    "parts": 35,
+    "starter": 8,
+    "paid": 27,
+    "paid_list_price": 1525,
+    "research_gift_count": 9,
+    "research_gift_list_price": 485,
+    "remaining_shop_cost": 1040,
+    "initial_coins": 35,
+    "lifetime_launch_grants": 18,
+    "milestone_income": 1400,
+    "research_income": 490,
+    "illustrative_direct_record_income_at_final_height": 91,
+    "full_content_income_excluding_records": 1943,
+    "full_content_income_direct_record_path": 2034,
+    "full_content_surplus_gifts_before_purchases": 994,
+    "last_three_milestone_income": 800
+  },
+  "gifts": [
+    {
+      "id": "B03",
+      "title": "750ml 饮料瓶",
+      "list_price": 35
+    },
+    {
+      "id": "B07",
+      "title": "细长瓶",
+      "list_price": 65
+    },
+    {
+      "id": "N02",
+      "title": "泡沫尖头",
+      "list_price": 25
+    },
+    {
+      "id": "F05",
+      "title": "长窄尾翼",
+      "list_price": 55
+    },
+    {
+      "id": "J04",
+      "title": "快拆结构",
+      "list_price": 100
+    },
+    {
+      "id": "P03",
+      "title": "大喷嘴",
+      "list_price": 30
+    },
+    {
+      "id": "U03",
+      "title": "尾翼延长座",
+      "list_price": 40
+    },
+    {
+      "id": "U04",
+      "title": "瓶身整流套",
+      "list_price": 60
+    },
+    {
+      "id": "J05",
+      "title": "独立延时阀",
+      "list_price": 75
+    }
+  ],
+  "gates": [
+    {
+      "height": 10,
+      "reward": 40,
+      "newly_purchasable": [
+        "B03",
+        "N02",
+        "F03",
+        "W01",
+        "U03"
+      ],
+      "cumulative_list_price": 155
+    },
+    {
+      "height": 25,
+      "reward": 60,
+      "newly_purchasable": [
+        "B04",
+        "B07",
+        "F05",
+        "P03",
+        "R02",
+        "U01",
+        "U04"
+      ],
+      "cumulative_list_price": 520
+    },
+    {
+      "height": 50,
+      "reward": 80,
+      "newly_purchasable": [
+        "B05",
+        "N03",
+        "F04",
+        "J01",
+        "W02"
+      ],
+      "cumulative_list_price": 780
+    },
+    {
+      "height": 65,
+      "reward": 100,
+      "newly_purchasable": [
+        "B08",
+        "F06",
+        "J02",
+        "J05"
+      ],
+      "cumulative_list_price": 1055
+    },
+    {
+      "height": 80,
+      "reward": 140,
+      "newly_purchasable": [
+        "N04",
+        "J03",
+        "P04"
+      ],
+      "cumulative_list_price": 1260
+    },
+    {
+      "height": 100,
+      "reward": 180,
+      "newly_purchasable": [
+        "J04"
+      ],
+      "cumulative_list_price": 1360
+    },
+    {
+      "height": 110,
+      "reward": 220,
+      "newly_purchasable": [
+        "B06"
+      ],
+      "cumulative_list_price": 1460
+    },
+    {
+      "height": 120,
+      "reward": 260,
+      "newly_purchasable": [
+        "U02"
+      ],
+      "cumulative_list_price": 1525
+    },
+    {
+      "height": 130,
+      "reward": 320,
+      "newly_purchasable": [],
+      "cumulative_list_price": 1525
+    }
+  ],
+  "record_path_comparison": [
+    {
+      "final_height": 100,
+      "steps": 1,
+      "delta_per_step": 100,
+      "record_coins": 80
+    },
+    {
+      "final_height": 100,
+      "steps": 10,
+      "delta_per_step": 10,
+      "record_coins": 250
+    },
+    {
+      "final_height": 100,
+      "steps": 100,
+      "delta_per_step": 1,
+      "record_coins": 800
+    }
+  ],
+  "plateau_9m": {
+    "rows": [
+      {
+        "flight": 1,
+        "best": 9,
+        "grant": 3,
+        "record": 24,
+        "milestones": 0,
+        "earned": 27,
+        "balance": 62
+      },
+      {
+        "flight": 2,
+        "best": 9,
+        "grant": 3,
+        "record": 0,
+        "milestones": 0,
+        "earned": 3,
+        "balance": 65
+      },
+      {
+        "flight": 3,
+        "best": 9,
+        "grant": 3,
+        "record": 0,
+        "milestones": 0,
+        "earned": 3,
+        "balance": 68
+      },
+      {
+        "flight": 4,
+        "best": 9,
+        "grant": 3,
+        "record": 0,
+        "milestones": 0,
+        "earned": 3,
+        "balance": 71
+      },
+      {
+        "flight": 5,
+        "best": 9,
+        "grant": 3,
+        "record": 0,
+        "milestones": 0,
+        "earned": 3,
+        "balance": 74
+      },
+      {
+        "flight": 6,
+        "best": 9,
+        "grant": 3,
+        "record": 0,
+        "milestones": 0,
+        "earned": 3,
+        "balance": 77
+      },
+      {
+        "flight": 7,
+        "best": 9,
+        "grant": 0,
+        "record": 0,
+        "milestones": 0,
+        "earned": 0,
+        "balance": 77
+      },
+      {
+        "flight": 8,
+        "best": 9,
+        "grant": 0,
+        "record": 0,
+        "milestones": 0,
+        "earned": 0,
+        "balance": 77
+      },
+      {
+        "flight": 9,
+        "best": 9,
+        "grant": 0,
+        "record": 0,
+        "milestones": 0,
+        "earned": 0,
+        "balance": 77
+      },
+      {
+        "flight": 10,
+        "best": 9,
+        "grant": 0,
+        "record": 0,
+        "milestones": 0,
+        "earned": 0,
+        "balance": 77
+      },
+      {
+        "flight": 11,
+        "best": 9,
+        "grant": 0,
+        "record": 0,
+        "milestones": 0,
+        "earned": 0,
+        "balance": 77
+      },
+      {
+        "flight": 12,
+        "best": 9,
+        "grant": 0,
+        "record": 0,
+        "milestones": 0,
+        "earned": 0,
+        "balance": 77
+      },
+      {
+        "flight": 13,
+        "best": 9,
+        "grant": 0,
+        "record": 0,
+        "milestones": 0,
+        "earned": 0,
+        "balance": 77
+      },
+      {
+        "flight": 14,
+        "best": 9,
+        "grant": 0,
+        "record": 0,
+        "milestones": 0,
+        "earned": 0,
+        "balance": 77
+      },
+      {
+        "flight": 15,
+        "best": 9,
+        "grant": 0,
+        "record": 0,
+        "milestones": 0,
+        "earned": 0,
+        "balance": 77
+      },
+      {
+        "flight": 16,
+        "best": 9,
+        "grant": 0,
+        "record": 0,
+        "milestones": 0,
+        "earned": 0,
+        "balance": 77
+      },
+      {
+        "flight": 17,
+        "best": 9,
+        "grant": 0,
+        "record": 0,
+        "milestones": 0,
+        "earned": 0,
+        "balance": 77
+      },
+      {
+        "flight": 18,
+        "best": 9,
+        "grant": 0,
+        "record": 0,
+        "milestones": 0,
+        "earned": 0,
+        "balance": 77
+      },
+      {
+        "flight": 19,
+        "best": 9,
+        "grant": 0,
+        "record": 0,
+        "milestones": 0,
+        "earned": 0,
+        "balance": 77
+      },
+      {
+        "flight": 20,
+        "best": 9,
+        "grant": 0,
+        "record": 0,
+        "milestones": 0,
+        "earned": 0,
+        "balance": 77
+      },
+      {
+        "flight": 21,
+        "best": 9,
+        "grant": 0,
+        "record": 0,
+        "milestones": 0,
+        "earned": 0,
+        "balance": 77
+      },
+      {
+        "flight": 22,
+        "best": 9,
+        "grant": 0,
+        "record": 0,
+        "milestones": 0,
+        "earned": 0,
+        "balance": 77
+      },
+      {
+        "flight": 23,
+        "best": 9,
+        "grant": 0,
+        "record": 0,
+        "milestones": 0,
+        "earned": 0,
+        "balance": 77
+      },
+      {
+        "flight": 24,
+        "best": 9,
+        "grant": 0,
+        "record": 0,
+        "milestones": 0,
+        "earned": 0,
+        "balance": 77
+      },
+      {
+        "flight": 25,
+        "best": 9,
+        "grant": 0,
+        "record": 0,
+        "milestones": 0,
+        "earned": 0,
+        "balance": 77
+      },
+      {
+        "flight": 26,
+        "best": 9,
+        "grant": 0,
+        "record": 0,
+        "milestones": 0,
+        "earned": 0,
+        "balance": 77
+      },
+      {
+        "flight": 27,
+        "best": 9,
+        "grant": 0,
+        "record": 0,
+        "milestones": 0,
+        "earned": 0,
+        "balance": 77
+      },
+      {
+        "flight": 28,
+        "best": 9,
+        "grant": 0,
+        "record": 0,
+        "milestones": 0,
+        "earned": 0,
+        "balance": 77
+      },
+      {
+        "flight": 29,
+        "best": 9,
+        "grant": 0,
+        "record": 0,
+        "milestones": 0,
+        "earned": 0,
+        "balance": 77
+      },
+      {
+        "flight": 30,
+        "best": 9,
+        "grant": 0,
+        "record": 0,
+        "milestones": 0,
+        "earned": 0,
+        "balance": 77
+      }
+    ],
+    "research_possible": false,
+    "nonstarter_purchases_possible": false
+  },
+  "repeated_invalid_launches": [
+    {
+      "flight": 1,
+      "best": 0,
+      "grant": 3,
+      "record": 0,
+      "milestones": 0,
+      "earned": 3,
+      "balance": 38
+    },
+    {
+      "flight": 2,
+      "best": 0,
+      "grant": 3,
+      "record": 0,
+      "milestones": 0,
+      "earned": 3,
+      "balance": 41
+    },
+    {
+      "flight": 3,
+      "best": 0,
+      "grant": 3,
+      "record": 0,
+      "milestones": 0,
+      "earned": 3,
+      "balance": 44
+    },
+    {
+      "flight": 4,
+      "best": 0,
+      "grant": 3,
+      "record": 0,
+      "milestones": 0,
+      "earned": 3,
+      "balance": 47
+    },
+    {
+      "flight": 5,
+      "best": 0,
+      "grant": 3,
+      "record": 0,
+      "milestones": 0,
+      "earned": 3,
+      "balance": 50
+    },
+    {
+      "flight": 6,
+      "best": 0,
+      "grant": 3,
+      "record": 0,
+      "milestones": 0,
+      "earned": 3,
+      "balance": 53
+    },
+    {
+      "flight": 7,
+      "best": 0,
+      "grant": 0,
+      "record": 0,
+      "milestones": 0,
+      "earned": 0,
+      "balance": 53
+    },
+    {
+      "flight": 8,
+      "best": 0,
+      "grant": 0,
+      "record": 0,
+      "milestones": 0,
+      "earned": 0,
+      "balance": 53
+    },
+    {
+      "flight": 9,
+      "best": 0,
+      "grant": 0,
+      "record": 0,
+      "milestones": 0,
+      "earned": 0,
+      "balance": 53
+    },
+    {
+      "flight": 10,
+      "best": 0,
+      "grant": 0,
+      "record": 0,
+      "milestones": 0,
+      "earned": 0,
+      "balance": 53
+    },
+    {
+      "flight": 11,
+      "best": 0,
+      "grant": 0,
+      "record": 0,
+      "milestones": 0,
+      "earned": 0,
+      "balance": 53
+    },
+    {
+      "flight": 12,
+      "best": 0,
+      "grant": 0,
+      "record": 0,
+      "milestones": 0,
+      "earned": 0,
+      "balance": 53
+    },
+    {
+      "flight": 13,
+      "best": 0,
+      "grant": 0,
+      "record": 0,
+      "milestones": 0,
+      "earned": 0,
+      "balance": 53
+    },
+    {
+      "flight": 14,
+      "best": 0,
+      "grant": 0,
+      "record": 0,
+      "milestones": 0,
+      "earned": 0,
+      "balance": 53
+    },
+    {
+      "flight": 15,
+      "best": 0,
+      "grant": 0,
+      "record": 0,
+      "milestones": 0,
+      "earned": 0,
+      "balance": 53
+    },
+    {
+      "flight": 16,
+      "best": 0,
+      "grant": 0,
+      "record": 0,
+      "milestones": 0,
+      "earned": 0,
+      "balance": 53
+    },
+    {
+      "flight": 17,
+      "best": 0,
+      "grant": 0,
+      "record": 0,
+      "milestones": 0,
+      "earned": 0,
+      "balance": 53
+    },
+    {
+      "flight": 18,
+      "best": 0,
+      "grant": 0,
+      "record": 0,
+      "milestones": 0,
+      "earned": 0,
+      "balance": 53
+    },
+    {
+      "flight": 19,
+      "best": 0,
+      "grant": 0,
+      "record": 0,
+      "milestones": 0,
+      "earned": 0,
+      "balance": 53
+    },
+    {
+      "flight": 20,
+      "best": 0,
+      "grant": 0,
+      "record": 0,
+      "milestones": 0,
+      "earned": 0,
+      "balance": 53
+    },
+    {
+      "flight": 21,
+      "best": 0,
+      "grant": 0,
+      "record": 0,
+      "milestones": 0,
+      "earned": 0,
+      "balance": 53
+    },
+    {
+      "flight": 22,
+      "best": 0,
+      "grant": 0,
+      "record": 0,
+      "milestones": 0,
+      "earned": 0,
+      "balance": 53
+    },
+    {
+      "flight": 23,
+      "best": 0,
+      "grant": 0,
+      "record": 0,
+      "milestones": 0,
+      "earned": 0,
+      "balance": 53
+    },
+    {
+      "flight": 24,
+      "best": 0,
+      "grant": 0,
+      "record": 0,
+      "milestones": 0,
+      "earned": 0,
+      "balance": 53
+    },
+    {
+      "flight": 25,
+      "best": 0,
+      "grant": 0,
+      "record": 0,
+      "milestones": 0,
+      "earned": 0,
+      "balance": 53
+    },
+    {
+      "flight": 26,
+      "best": 0,
+      "grant": 0,
+      "record": 0,
+      "milestones": 0,
+      "earned": 0,
+      "balance": 53
+    },
+    {
+      "flight": 27,
+      "best": 0,
+      "grant": 0,
+      "record": 0,
+      "milestones": 0,
+      "earned": 0,
+      "balance": 53
+    },
+    {
+      "flight": 28,
+      "best": 0,
+      "grant": 0,
+      "record": 0,
+      "milestones": 0,
+      "earned": 0,
+      "balance": 53
+    },
+    {
+      "flight": 29,
+      "best": 0,
+      "grant": 0,
+      "record": 0,
+      "milestones": 0,
+      "earned": 0,
+      "balance": 53
+    },
+    {
+      "flight": 30,
+      "best": 0,
+      "grant": 0,
+      "record": 0,
+      "milestones": 0,
+      "earned": 0,
+      "balance": 53
+    }
+  ],
+  "research_gate_semantics": "unlockGoals affects automatic recommendations, but not HeightResearch.Meets or RewardHeightResearch; do not count it as a hard reward prerequisite.",
+  "historical_evidence": {
+    "warning": "Historical archived results; Unity was not rerun during this audit.",
+    "archived_passed": true,
+    "starter_observed_heights": [
+      33.85275650024414,
+      33.85275650024414,
+      33.761512756347656
+    ],
+    "career": [
+      {
+        "target": 10.0,
+        "actual": 18.51334571838379,
+        "coins": 157,
+        "bottle": "B01",
+        "nozzle": "P01",
+        "fin": "F01",
+        "nose": "N01",
+        "tape": ""
+      },
+      {
+        "target": 25.0,
+        "actual": 29.069732666015625,
+        "coins": 340,
+        "bottle": "B01",
+        "nozzle": "P01",
+        "fin": "F01",
+        "nose": "N01",
+        "tape": ""
+      },
+      {
+        "target": 50.0,
+        "actual": 57.75891876220703,
+        "coins": 480,
+        "bottle": "B02",
+        "nozzle": "P01",
+        "fin": "F03",
+        "nose": "N01",
+        "tape": ""
+      },
+      {
+        "target": 65.0,
+        "actual": 78.50379943847656,
+        "coins": 619,
+        "bottle": "B03",
+        "nozzle": "P01",
+        "fin": "F03",
+        "nose": "N01",
+        "tape": ""
+      },
+      {
+        "target": 80.0,
+        "actual": 92.73341369628906,
+        "coins": 792,
+        "bottle": "B03",
+        "nozzle": "P01",
+        "fin": "F03",
+        "nose": "N01",
+        "tape": ""
+      },
+      {
+        "target": 100.0,
+        "actual": 114.47714233398438,
+        "coins": 1177,
+        "bottle": "B04",
+        "nozzle": "P01",
+        "fin": "F03",
+        "nose": "N01",
+        "tape": ""
+      },
+      {
+        "target": 110.0,
+        "actual": 121.13053131103516,
+        "coins": 1457,
+        "bottle": "B04",
+        "nozzle": "P01",
+        "fin": "F03",
+        "nose": "N02",
+        "tape": ""
+      },
+      {
+        "target": 120.0,
+        "actual": 135.1829071044922,
+        "coins": 1751,
+        "bottle": "B04",
+        "nozzle": "P01",
+        "fin": "F05",
+        "nose": "N01",
+        "tape": ""
+      },
+      {
+        "target": 130.0,
+        "actual": 143.40582275390625,
+        "coins": 1773,
+        "bottle": "B04",
+        "nozzle": "P01",
+        "fin": "F05",
+        "nose": "N02",
+        "tape": ""
+      }
+    ],
+    "all_career_designs_single_bottle": true,
+    "all_career_designs_single_bottle_basis": "HeightGrowthValidation.ProveCareer installs only bottle/nozzle/fin/nose/tape; it never installs a connector or any graph nodes."
+  },
+  "candidate_budget": {
+    "status": "Hypothesis only; requires branch-by-branch progression and human playtests",
+    "milestone_rewards": [
+      20,
+      30,
+      40,
+      50,
+      70,
+      90,
+      110,
+      130,
+      160
+    ],
+    "milestone_total": 700,
+    "research_total": 490,
+    "record_formula": "F(newBest)-F(oldBest), F(h)=2*floor(max(0,h)/5)",
+    "record_total_at_130m": 52,
+    "gift_policy": "Existing 9 research gifts plus J01 for an accessible experiment path",
+    "onboarding_total": 18,
+    "onboarding_policy": "Pay for distinct introductory observations, not failed launch count",
+    "permanent_shop_cost": 995,
+    "complete_content_income": 1295,
+    "complete_content_surplus": 300,
+    "migration_compensation_included": false
+  }
+}

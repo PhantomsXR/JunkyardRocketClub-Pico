@@ -1,0 +1,20 @@
+{
+  "source": "https://github.com/SyntyStudios/SidekicksToolRelease/releases/latest/download/Sidekicks.unitypackage",
+  "packageSHA256": "83ddf2666ee53d4dd7f8ccc5f2407230463f03f0402f3e0cc55b999b5ad49208",
+  "imported": [
+    "Assets/Synty/SidekickCharacters/Resources/Textures/Masks/Mask_Dark.png",
+    "Assets/Synty/SidekickCharacters/Resources/Textures/T_ColorMap.png",
+    "Assets/Synty/SidekickCharacters/Resources/Textures/Masks/Mask_Cuts.png",
+    "Assets/Synty/SidekickCharacters/Resources/Textures/Masks/T_SkinMask_Map.png",
+    "Assets/Synty/SidekickCharacters/Resources/Textures/T_MetallicMap.png",
+    "Assets/Synty/SidekickCharacters/Resources/Textures/T_EmissionMap.png",
+    "Assets/Synty/SidekickCharacters/Resources/Textures/T_OpacityMap.png",
+    "Assets/Synty/SidekickCharacters/Resources/Textures/Masks/T_EyeEdgeMask.png",
+    "Assets/Synty/SidekickCharacters/Resources/Textures/T_SmoothnessMap.png",
+    "Assets/Synty/SidekickCharacters/Resources/Textures/T_ReflectionMap.png",
+    "Assets/Synty/SidekickCharacters/Resources/Textures/Masks/Mask_Dirt.png"
+  ],
+  "scope": "Only shared vendor texture art and original metadata; no editor tool or runtime scripts imported.",
+  "restoredOriginalShader": "Assets/Synty/SidekickCharacters/Resources/Shaders/Sidekick_ShaderGraph.shadergraph",
+  "reason": "Restore the exact vendor shader GUID referenced by the imported original materials; the MR avatars use the project-specific rewrite."
+}

@@ -18,7 +18,7 @@ namespace JunkyardRocketClub.Verification
             public float radius,height,contactOffset,dynamicFriction,staticFriction,bounciness;
             public Vector3[] vertices=Array.Empty<Vector3>();public int[] triangles=Array.Empty<int>();
         }
-        public string revision="HeightWorkshop-6000.6.5f1-p10-fixed72-v1",contentHash;
+        public string revision="HeightWorkshop-6000.6.5f1-p12-fixed72-v1",contentHash;
         public Vector3 gravity;public float bounceThreshold,defaultContactOffset;
         public int[] layerCollisionMasks=new int[32];
         public bool hasLake;public List<Shape> shapes=new List<Shape>();

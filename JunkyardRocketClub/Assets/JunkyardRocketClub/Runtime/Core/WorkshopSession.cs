@@ -16,6 +16,7 @@ namespace JunkyardRocketClub
         public WorkshopShop shop;
         public HeightWorkshop heightWorkshop;
         public XRTabletopWorkshop Tabletop {get;internal set;}
+        public bool DedicatedTabletop {get;internal set;}
         public WorkshopAssemblyInspection inspection;
         public const int MaxAccessoryCount=12;
         public TMP_Text statusText,statsText,resultText,pressureText,heightText,waterText,liquidInfoText;
@@ -58,7 +59,10 @@ namespace JunkyardRocketClub
         {
             ShowingComparison=false;
             CurrentReport=new FlightReport{physicsVersion=FlightReport.CurrentPhysicsVersion,design=CaptureDesign(),designLabel=DesignLabel,flightId=flightId,missionId=Mission.id,missionTitle=Mission.title,
-                targetHeight=heightWorkshop?(progress.NextHeightMilestone?.height??0):Mission.minimumHeight,previousBestHeight=bestHeight,liquidId=liquid?liquid.id:"water",buildCost=BuildCost,initialPayload=PayloadMass,retainedPayload=PayloadMass};
+                targetHeight=heightWorkshop?(progress.NextHeightMilestone?.height??0):Mission.minimumHeight,previousBestHeight=bestHeight,liquidId=liquid?liquid.id:"water",buildCost=BuildCost,initialPayload=PayloadMass,retainedPayload=PayloadMass,
+                economyContractId=heightWorkshop?progress.SelectedContract?.id:null,approvedMaterialCost=ApprovedMaterialCost,
+                approvedPropellantCost=ApprovedPropellantCost,approvedConsumableValue=ApprovedConsumableValue,approvedPropellantKey=ApprovedPropellantKey,
+                materials=heightWorkshop?CaptureMaterialManifest():null};
             if(heightWorkshop)
             {
                 var goal=HeightExperimentGoals.Current(progress);
@@ -75,6 +79,8 @@ namespace JunkyardRocketClub
         public RocketPartDefinition tape;
         public bool IsPaused {get;private set;}
         public bool IsTransferring {get;private set;}
+        public float TransferProgress {get;private set;}=1;
+        public bool TransferToLaunch {get;private set;}
         public bool CanEdit=>!Repeating && !IsPaused && !IsTransferring && phase==SessionPhase.Build && pressure<=.01f&&(!heightWorkshop||!heightWorkshop.Friends||!heightWorkshop.Friends.Active||heightWorkshop.Friends.Editing);
         public readonly Vector3 buildPosition=new Vector3(0,1.19f,.1f);
         Vector3 mountedLaunchPosition=new Vector3(0,1.1f,5.5f);
@@ -149,7 +155,7 @@ namespace JunkyardRocketClub
                 if(!desktop && Vector3.Distance(part.transform.position,bottle.transform.position)>.25f)return false;
                 if(reinforced){Notify("SEAM ALREADY REINFORCED");return false;}
                 BeginDesignEdit();reinforced=true;tape=part.definition;
-                WorkshopArt.Shape("Reinforced seam",PrimitiveType.Cylinder,bottle.transform,new Vector3(0,-.08f,0),new Vector3(.152f,.018f,.152f),WorkshopArt.OrangeMat);
+                WorkshopPolishedArt.AppliedReinforcement(bottle.definition,bottle.transform);
                 part.ReturnHome();feedback.Play("snap",bottle.transform.position);Notify("SEAM REINFORCED • A LITTLE STRONGER, A LITTLE HEAVIER");RefreshUI();SaveBlueprint();return true;
             }
             var slot=FindSlot(part,desktop,out var localPosition,out var rotation);
@@ -171,6 +177,15 @@ namespace JunkyardRocketClub
             part.assemblyPosition=part.transform.localPosition;part.assemblyRotation=rotation;part.body.interpolation=RigidbodyInterpolation.None;
             part.body.position=part.transform.position;part.body.rotation=part.transform.rotation;
         }
+        public Pose DesktopMountPose(RocketPartDefinition definition,int index=0,int quantity=1)
+        {
+            float height=bottle.definition.height;
+            if(definition.kind==PartKind.Nose)return new Pose(Vector3.up*height*.5f,Quaternion.identity);
+            if(definition.kind==PartKind.Nozzle)return new Pose(Vector3.down*(height*.5f+.03f),Quaternion.identity);
+            if(definition.kind==PartKind.Tape)return new Pose(Vector3.down*.08f,Quaternion.identity);
+            float angle=definition.kind==PartKind.Fin?index*360f/Mathf.Max(1,quantity):finOrder[index%6]*30+(index/6)*30;
+            return new Pose(new Vector3(Mathf.Cos(angle*Mathf.Deg2Rad)*.067f,-height*.25f+(index/6)*.08f,Mathf.Sin(angle*Mathf.Deg2Rad)*.067f),Quaternion.Euler(0,-angle,0));
+        }
         int FindSlot(WorkshopPart part,bool desktop,out Vector3 position,out Quaternion rotation)
         {
             rotation=Quaternion.identity;position=Vector3.zero;
@@ -189,8 +204,9 @@ namespace JunkyardRocketClub
             // Continuous circumferential/vertical placement; only the bottle surface is constrained.
             float height=desktop?-bottle.definition.height*.25f+(count/6)*.08f:Mathf.Clamp(local.y,-bottle.definition.height*.40f,bottle.definition.height*.26f);
             position=new Vector3(Mathf.Cos(angle*Mathf.Deg2Rad)*.067f,height,Mathf.Sin(angle*Mathf.Deg2Rad)*.067f);
+            if(desktop&&kind!=PartKind.Fin){var pose=DesktopMountPose(part.definition,count,count+1);position=pose.position;rotation=pose.rotation;}
             foreach(var p in installed)if(p.definition.kind==kind&&Vector3.Distance(p.assemblyPosition,position)<.045f)return -1;
-            rotation=desktop?Quaternion.Euler(0,-angle,0):Quaternion.Inverse(bottle.transform.rotation)*part.transform.rotation;return token;
+            if(!desktop)rotation=Quaternion.Inverse(bottle.transform.rotation)*part.transform.rotation;else if(kind==PartKind.Fin)rotation=Quaternion.Euler(0,-angle,0);return token;
         }
 
         public void Preview(WorkshopPart part)
@@ -269,6 +285,7 @@ namespace JunkyardRocketClub
         }
         public void SelectLiquid(RocketLiquidDefinition value,XRNode? hand=null)
         {
+            if(heightWorkshop&&progress.SupportActive&&value.id!="water")return;
             if(heightWorkshop&&!heightWorkshop.CanAddPower)return;
             if(!CanEdit)return;BeginDesignEdit();liquid=value;if(heightWorkshop)heightWorkshop.ResetAirCharge();RefreshUI();SaveBlueprint();feedback.Play("tap",buildPosition,hand);
             Notify(heightWorkshop?value.title+" · 密度 "+value.density.ToString("F2")+" kg/L · 流量效率 "+(value.flowEfficiency*100).ToString("F0")+"%":value.title+" · "+value.description);
@@ -279,7 +296,7 @@ namespace JunkyardRocketClub
             if(!CanEdit||!bottle)return;
             heightWorkshop?.ResetAirCharge();
             if(liquid!=value){liquid=value;fill=0;}
-            fill=Mathf.Min(.85f,fill+amount);RefreshUI();
+            fill=Mathf.Min(.85f,fill+amount);if(heightWorkshop?.XRUI){heightWorkshop.XRUI.RefreshNow();}else if(heightWorkshop?.UI?.XRWorkspaceEnabled==true)heightWorkshop.UI.RefreshXRPreparationNow();else RefreshUI();
         }
         public void CyclePower(XRNode? hand=null)
         {if(!CanEdit)return;BeginDesignEdit();launchPower=launchPower<.6f?.65f:launchPower<.75f?.8f:.5f;SaveBlueprint();RefreshUI();feedback.Play("tap",buildPosition,hand);}
@@ -307,7 +324,7 @@ namespace JunkyardRocketClub
             foreach(var part in parts)if(part.attached&&part.IsHeld){Notify("RELEASE ALL PARTS BEFORE LOADING THE PAD");return;}
             if(heightWorkshop)
             {
-                var stand=GetComponent<WorkshopLaunchStand>();if(stand&&stand.Surfaces.Length>0)
+                var stand=GetComponent<WorkshopLaunchStand>();if(stand&&stand.Surfaces.Length>0&&!(Tabletop&&Tabletop.FreeRoom&&Tabletop.FreeRoom.Active))
                 {
                     var bounds=heightWorkshop.Build.LocalBounds();float lowest=float.PositiveInfinity;
                     for(int i=0;i<8;i++)
@@ -345,6 +362,7 @@ namespace JunkyardRocketClub
         public void Vent(XRNode? hand=null)
         {
             if(IsPaused || phase==SessionPhase.Flying || phase==SessionPhase.Result)return;
+            ClearMaterialApproval();
             autoPreparing=false;
             if(heightWorkshop)heightWorkshop.OnVented();
             pressure=0;phase=SessionPhase.Build;countdown=0;pump?.CancelStroke();
@@ -360,14 +378,19 @@ namespace JunkyardRocketClub
             {Notify("LOAD THE PAD AND PUMP FIRST");return;}
             if(bottle.IsHeld){Notify("RELEASE THE ROCKET FIRST");return;}
             phase=SessionPhase.Countdown;countdown=3f;countdownBeat=4;result=null;recordHeight=bestHeight;RefreshUI();
-            if(CurrentReport!=null)heightWorkshop?.Highlights?.Begin(CurrentReport);
+            if(CurrentReport!=null&&!(Tabletop&&Tabletop.Tutorial&&Tabletop.Tutorial.Practicing))heightWorkshop?.Highlights?.Begin(CurrentReport);
         }
         void Liftoff()
         {
+            var snapshot=WithWeather(Evaluate());
+            if(heightWorkshop&&CurrentReport?.materials!=null){CurrentReport.materials.gasId=snapshot.gasId;CurrentReport.materials.fill=snapshot.fill;CurrentReport.materials.pressure=snapshot.pressure;}
+            if(heightWorkshop&&!progress.BeginMaterialFlight(CurrentReport,out string inventoryError))
+            {Vent();Notify(inventoryError);heightWorkshop.UI?.OpenEconomy();return;}
+            ClearMaterialApproval();
             heightWorkshop?.Highlights?.Liftoff();
-            phase=SessionPhase.Flying;var snapshot=Evaluate();flight=new RocketFlight(snapshot);plotCount=0;rocketScale=bottle.transform.localScale;
+            phase=SessionPhase.Flying;flight=new RocketFlight(snapshot);plotCount=0;rocketScale=bottle.transform.localScale;
             CurrentReport.launchSpec=snapshot;CurrentReport.launchMass=flight.CurrentMass;
-            if(flight.finished){if(flight.failure=="BOTTLE BURST")BurstBottle();Finish(0,flight.failure,null);return;}
+            if(flight.finished){if(flight.failure=="BOTTLE BURST")BurstBottle();MaterialStationaryFailure(flight.failure);Finish(0,flight.failure,null);return;}
             physicsFlight=bottle.GetComponent<RocketPhysics>();if(!physicsFlight)physicsFlight=bottle.gameObject.AddComponent<RocketPhysics>();
             heightWorkshop?.Build.BeginFlight();physicsFlight.Launch(this,flight,snapshot);
             // Spray follows actual liquid propulsion, not the rocket's whole trajectory.
@@ -428,21 +451,26 @@ namespace JunkyardRocketClub
             if(phase==SessionPhase.Result)return;
             lastHeight=Mathf.Max(0,height);pressure=0;phase=SessionPhase.Result;
 
-            bool record=lastHeight>bestHeight+.05f;
-            int earned=heightWorkshop?progress.SettleHeight(flightId,lastHeight,CurrentReport!=null&&CurrentReport.HasFlight):
+            float weatherBest=progress.BestForWeather(CurrentReport?.launchSpec.weather);
+            bool record=!progress.SupportActive&&lastHeight>weatherBest+.05f;
+            int earned=heightWorkshop?0:
                 progress.Settle(flightId,lastHeight,failure=="BOTTLE BURST");bestHeight=progress.data.best;
             LastFailure=failure;LastEarned=earned;LastWasRecord=record;
             CurrentReport??=new FlightReport{flightId=flightId,missionId=Mission.id,missionTitle=Mission.title,buildCost=BuildCost};
             CurrentReport.peak=lastHeight;CurrentReport.failure=failure;CurrentReport.retainedPayload=PayloadMass;
-            CurrentReport.wasRecord=record;CurrentReport.earnedCoins=earned;CurrentReport.completed=true;CurrentReport.completedUtc=System.DateTime.UtcNow.ToString("o");
-            if(heightWorkshop)CurrentReport.CaptureClubComparison(LastReport,shop.catalog);
+            CurrentReport.previousBestHeight=weatherBest;CurrentReport.wasRecord=record;CurrentReport.earnedCoins=earned;CurrentReport.completed=true;CurrentReport.completedUtc=System.DateTime.UtcNow.ToString("o");
+            if(heightWorkshop)
+            {
+                CurrentReport.CaptureClubComparison(LastReport,shop.catalog);
+                if(!progress.data.heightResearch.Contains("water-control"))CurrentReport.CaptureLiquidComparison(PriorExperimentReports,shop.catalog);
+            }
+            if(heightWorkshop){earned=progress.SettleEconomy(CurrentReport,shop.catalog);bestHeight=progress.data.best;}
             CurrentReport.missionSucceeded=heightWorkshop?HeightExperimentGoals.ForReport(CurrentReport).Meets(CurrentReport):Mission.Succeeded(CurrentReport);
-            if(heightWorkshop)earned+=progress.RewardHeightResearch(CurrentReport);
-            else earned+=progress.RewardMission(flightId,CurrentReport.missionId,CurrentReport.missionSucceeded);LastEarned=earned;
+            if(!heightWorkshop)earned+=progress.RewardMission(flightId,CurrentReport.missionId,CurrentReport.missionSucceeded);LastEarned=earned;
             if(LastReport!=null&&LastReport.HasFlight&&LastReport.landed)PreviousReport=LastReport;LastReport=CurrentReport;
             if(heightWorkshop){LastReport.earnedCoins=earned;heightWorkshop.Library.Record(LastReport);}
             FlightReportArchive.Append(progress.SavePath,LastReport);
-            PreserveExhibit(LastReport);RefreshRepeatSummary(FlightReportArchive.Read(progress.SavePath).flights);
+            PreserveExhibit(LastReport);var reports=FlightReportArchive.Read(progress.SavePath).flights;RememberExperimentReports(reports);RefreshRepeatSummary(reports);
             result=Mission.ResultText(LastReport)+"\n"+lastHeight.ToString("F1")+" m  +"+earned+" 金币\n"+
                 LastReport.ObservationText+"\n"+LastReport.Advice(Mission);
             shop?.Refresh();
@@ -465,10 +493,11 @@ namespace JunkyardRocketClub
              part.body.collisionDetectionMode=CollisionDetectionMode.ContinuousSpeculative;
              Place(part,bottle.transform,part.assemblyPosition,part.assemblyRotation,true);}
             CurrentReport=null;ResetRocketAtBench();
+            foreach(var part in parts)if(part)HeightMaterialDamageVisual.Reset(part.Visual);
             if(heightWorkshop)heightWorkshop.OnRetry();
-            if(rocketScale!=Vector3.zero)bottle.transform.localScale=rocketScale;
+            if(bottle&&rocketScale!=Vector3.zero)bottle.transform.localScale=rocketScale;
             foreach(var part in parts)if(part.attached){part.body.detectCollisions=true;part.ResetPresentation();}
-            pump?.CancelStroke();feedback.Play("snap",buildPosition,hand);Notify(heightWorkshop?"已按蓝图重新备好 · 改一个变量再试试":"YOUR DESIGN IS BACK • CHANGE ONE THING AND TRY AGAIN");RefreshUI();
+            pump?.CancelStroke();feedback.Play("snap",buildPosition,hand);Notify(heightWorkshop?(LastReport?.MaterialDamageNotice??"已返回组装"):"YOUR DESIGN IS BACK • CHANGE ONE THING AND TRY AGAIN");RefreshUI();
         }
         void ResetRocketAtBench()
         {
@@ -489,24 +518,36 @@ namespace JunkyardRocketClub
         {
             if(transfer!=null)StopCoroutine(transfer);
             if(physicsFlight)physicsFlight.Stop();
-            IsTransferring=true;transfer=StartCoroutine(Transfer(destination));
+            TransferToLaunch=destination==launchPosition;
+            if(Tabletop&&Tabletop.FreeRoom&&Tabletop.FreeRoom.Active)
+            {
+                var rotation=TransferToLaunch?LaunchRotation:Quaternion.identity;bottle.body.isKinematic=true;bottle.body.useGravity=false;bottle.body.position=destination;bottle.body.rotation=rotation;bottle.transform.SetPositionAndRotation(destination,rotation);
+                foreach(var part in parts)if(part.attached)part.SyncAssemblyPose();TransferProgress=1;IsTransferring=false;transfer=null;return;
+            }
+            TransferProgress=0;IsTransferring=true;transfer=StartCoroutine(Transfer(destination));
         }
         System.Collections.IEnumerator Transfer(Vector3 destination)
         {
             var from=bottle.body.position;var rotation=bottle.body.rotation;var destinationRotation=destination==launchPosition?LaunchRotation:Quaternion.identity;
             bottle.body.isKinematic=true;bottle.body.useGravity=false;
-            float elapsed=0;float duration=heightWorkshop?.85f:.65f;
+            float elapsed=0;float duration=Tabletop?.72f:heightWorkshop?.85f:.65f;
             while(elapsed<duration)
             {
                 elapsed+=Time.fixedDeltaTime;float t=Mathf.Clamp01(elapsed/duration);float ease=t*t*(3-2*t);
-                bottle.body.MovePosition(Vector3.Lerp(from,destination,ease)+Vector3.up*Mathf.Sin(t*Mathf.PI)*.22f);
-                bottle.body.MoveRotation(Quaternion.Slerp(rotation,destinationRotation,ease));
+                TransferProgress=ease;
+                if(Tabletop)
+                {
+                    var at=t>=.5f?destination:from;var facing=t>=.5f?destinationRotation:rotation;
+                    bottle.body.position=at;bottle.body.rotation=facing;bottle.transform.SetPositionAndRotation(at,facing);
+                    foreach(var part in parts)if(part.attached)part.SyncAssemblyPose();
+                }
+                else{bottle.body.MovePosition(Vector3.Lerp(from,destination,ease)+Vector3.up*Mathf.Sin(t*Mathf.PI)*.22f);bottle.body.MoveRotation(Quaternion.Slerp(rotation,destinationRotation,ease));}
                 yield return new WaitForFixedUpdate();
             }
             bottle.body.position=destination;bottle.body.rotation=destinationRotation;
             bottle.transform.SetPositionAndRotation(destination,destinationRotation);
             foreach(var part in parts)if(part.attached)part.SyncAssemblyPose();
-            IsTransferring=false;transfer=null;RefreshUI();
+            TransferProgress=1;IsTransferring=false;transfer=null;RefreshUI();
         }
         public void ClearAssembly()
         {
@@ -522,7 +563,8 @@ namespace JunkyardRocketClub
         }
         public void Recall(XRNode? hand=null)
         {if(!CanEdit)return;foreach(var p in parts)if(!p.attached)p.ReturnHome();Notify("LOOSE PARTS RETURNED TO THE RACK");}
-        public void Notify(string message){notification=message;notifyUntil=Time.time+3f;}
+        public event System.Action<string> NotificationPosted;
+        public void Notify(string message){notification=message;notifyUntil=Time.time+3f;NotificationPosted?.Invoke(message);}
         public void SaveBlueprint()
         {
             if(progress==null||restoring||EditingAssemblyPose)return;

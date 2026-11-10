@@ -1,0 +1,30 @@
+{
+    "passed": true,
+    "error": "",
+    "checks": [
+        "Production flat workshop initialized",
+        "The requested PC/phone input mode is active",
+        "Reachable flat UI action: points",
+        "Mouse/touch wallet opens the production commission and shop interface",
+        "Reachable flat UI action: economy-tab-1",
+        "Reachable flat UI action: economy-material-B03",
+        "Reachable flat UI action: economy-buy",
+        "Reachable flat UI action: modal-confirm",
+        "Flat native confirmation purchases a material below its former height gate",
+        "Reachable flat UI action: economy-tab-2",
+        "Reachable flat UI action: economy-item-palette:gold",
+        "PC/phone item detail renders the actual modular avatar preview",
+        "Insufficient funds never exposes a misleading purchase action",
+        "Reachable flat UI action: economy-wish-add",
+        "A cosmetic wishlist does not spend the material budget",
+        "Reachable flat UI action: economy-tab-3",
+        "Reachable flat UI action: economy-item-scene:dusk",
+        "Reachable flat UI action: economy-buy",
+        "Reachable flat UI action: modal-confirm",
+        "PC/phone scene purchase equips the correct theme and saves its cost",
+        "Cross-category purchases persist in the same career wallet",
+        "Reachable flat UI action: modal-close",
+        "Closing the shop restores the workshop",
+        "No runtime errors during flat economy flows"
+    ]
+}

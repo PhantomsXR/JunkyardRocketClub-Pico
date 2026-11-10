@@ -1,0 +1,27 @@
+{
+    "passed": true,
+    "buildRun": false,
+    "headsetValidated": false,
+    "failure": "",
+    "checks": [
+        "MR workshop renders native world-space UI Toolkit documents",
+        "Workshop creates no uGUI canvases, buttons, text or rendered texture bridge",
+        "Native XRI UI Toolkit input and panel input configuration are enabled",
+        "The baseline reproduces synchronous room certificate initialization on the caller thread",
+        "Both game and voice endpoints initialize off Unity's main thread before welcome",
+        "The real XR join path authenticates into the password-protected room",
+        "Joining renders the existing tabletop loading status while asynchronous setup progresses",
+        "Avatar catalog and modular assets finish asynchronous preparation before room entry completes",
+        "Room entry and voice tests never open a real microphone",
+        "The joined player sees one remote avatar with its original arrival, and no local avatar",
+        "The actual XR create path uses two worker-initialized TLS endpoints",
+        "Creating renders the existing tabletop loading status before certificate work begins",
+        "Click-to-async handoff returns before the old synchronous certificate cost",
+        "Async initialization preserves password rejection and room membership",
+        "The transport still rejects the wrong full certificate pin without affecting the room",
+        "Duplicate and cancelled asynchronous room creation cannot publish a late server",
+        "Leaving during three in-flight TLS handshakes closes the pending sockets without publishing late peers",
+        "No runtime errors during asynchronous room entry and cancellation"
+    ],
+    "errors": []
+}

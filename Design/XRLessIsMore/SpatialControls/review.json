@@ -1,0 +1,29 @@
+{
+  "scene": "Assets/JunkyardRocketClub/Scenes/XRAssemblyWorkshop.unity",
+  "mode": "Native XRI near-hand; no far casting; no build or installation",
+  "features": {
+    "materialTag": "Explicit click; originating-item tether with 9 mm sag and 0.7 mm line; 177 mm compact tag; extended text behind info; quantity and permanent purchase retained",
+    "pageTransition": "Next moves old items up and incoming items from below; previous reverses; 45 mm travel, 180 ms exit, 55 ms handoff, 220 ms entry; category entry fixed; reduced motion fades",
+    "powerArcs": "Horizontal left water/right pressure arcs; 224 mm radius, 60 degree sweep; 28 mm native hit band; values outside tracks; drag saves on release; pressure risk and gas experiments retained",
+    "visibility": "Functional/result popovers hide desktop controls and restore them when closed; countdown/flight hide buttons and preparation arcs with exit animations",
+    "countdown": "Existing assembly ring center; horizontal digits; invisible native cancel target, no separate visible cancel button",
+    "fov": "Editor-only independent observer window, numeric horizontal/vertical 10–160 degrees; never writes tracked camera pose or projection"
+  },
+  "evidence": {
+    "fullFlow": "full-flow-acceptance.json",
+    "fullFlowChecks": 82,
+    "afterFinalRefinement": "detail-acceptance.json",
+    "focusedChecks": 42,
+    "errors": 0,
+    "headsetValidated": false,
+    "buildRun": false
+  },
+  "references": [
+    "https://developers.meta.com/vr/design/tooltips/",
+    "https://developers.meta.com/vr/design/sliders/",
+    "https://developers.meta.com/vr/design/touch_usage/",
+    "https://developers.meta.com/vr/design/touch_bp/",
+    "https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.6/manual/samples-starter-assets.html"
+  ],
+  "referenceNote": "Uses public tooltip, slider and direct-touch guidance; the rope callout is a custom implementation of the requested appearance, not a claim of reproducing a specific Quest SDK component."
+}

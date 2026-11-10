@@ -1,0 +1,16 @@
+{
+    "passed": true,
+    "buildRun": false,
+    "headsetValidated": false,
+    "failure": "",
+    "checks": [
+        "MR workshop renders native world-space UI Toolkit documents",
+        "Workshop creates no uGUI canvases, buttons, text or rendered texture bridge",
+        "Native XRI UI Toolkit input and panel input configuration are enabled",
+        "Real native fingertip activates UI Toolkit dock-menu exactly once",
+        "A non-UI scene collider cannot steal the native UI Toolkit fingertip ray",
+        "Exactly one active panel input configuration owns native world-space input",
+        "All three formerly missing dock glyphs generate vector geometry"
+    ],
+    "errors": []
+}

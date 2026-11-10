@@ -6,6 +6,8 @@ namespace JunkyardRocketClub
         public static GameObject Create(RocketPartDefinition d,Transform parent,RocketPartDefinition bottle=null)
         {
             var root=new GameObject("Visual "+d.title);root.transform.SetParent(parent,false);var t=root.transform;
+            if(d.ability==ModuleAbility.Recovery){RecoveryVisual(d,root);return root;}
+            if(d.ability==ModuleAbility.ImpactProtection){HeightImpactPadVisual.Build(root);return root;}
             if(d.ability==ModuleAbility.FinExtension||d.ability==ModuleAbility.Fairing){FunctionalVisual(d,root,bottle);return root;}
             if(d.ability==ModuleAbility.Balloon)
             {

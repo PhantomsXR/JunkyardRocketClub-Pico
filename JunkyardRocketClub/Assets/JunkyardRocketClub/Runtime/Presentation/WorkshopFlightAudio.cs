@@ -15,6 +15,7 @@ namespace JunkyardRocketClub
         }
         void PlayFlightAudio(string kind,string key,Vector3 position,float gain)
         {
+            if(session.Tabletop)position=session.Tabletop.PresentationPoint(position);
             if(key=="coast")lastCoastFrame=Time.frameCount;
             var source=sources[key];source.Stop();source.clip=session.feedback.AudioVariation(key);source.transform.position=position;
             source.pitch=1;gains[key]=gain;source.volume=gain*session.feedback.soundVolume;source.Play();
@@ -39,6 +40,7 @@ namespace JunkyardRocketClub
             float total=session.WaterThrust+session.GasThrust;float water=active&&total>.001f?Mathf.Clamp01(session.WaterThrust/total):0;
             float speed=flying&&!session.IsSettling?session.LiveVelocity.magnitude:0;
             thrust.transform.position=gas.transform.position=air.transform.position=session.bottle?session.bottle.transform.position:session.launchPosition;
+            if(session.Tabletop)thrust.transform.position=gas.transform.position=air.transform.position=session.Tabletop.PresentationPoint(session.bottle?session.bottle.transform.position:session.launchPosition);
             float level=session.feedback.soundVolume,energy=Mathf.Sqrt(pressure);
             FollowLoop(thrust,level*.48f*energy*water,Mathf.Lerp(.88f,1.08f,pressure),2.4f);
             FollowLoop(gas,level*.36f*energy*(1-water),Mathf.Lerp(.82f,1.03f,pressure),2.4f);

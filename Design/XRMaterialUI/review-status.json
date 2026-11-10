@@ -1,0 +1,8 @@
+{
+  "status": "rejected_by_user",
+  "reason": "Two-dimensional card browser does not demonstrate XR spatial placement, reach, depth, occlusion or hand manipulation.",
+  "useAsXRDesignBaseline": false,
+  "unityImplementationApproved": false,
+  "nextRequiredDeliverable": "A spatial material interaction mockup with actual 3D parts, human hand scale, player eye view, side view, and browse/grab/return states. Information cards may remain flat, but must be positioned and evaluated in the 3D interaction space.",
+  "implementationConstraint": "No changes to Unity scenes and no builds before design review."
+}

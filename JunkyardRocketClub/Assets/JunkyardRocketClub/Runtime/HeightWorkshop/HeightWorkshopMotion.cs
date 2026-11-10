@@ -14,8 +14,8 @@ namespace JunkyardRocketClub
             if(element.name=="modal-layer")element=root.Q("modal-dialog");
             if(ReduceMotion||!MotionPanels.Contains(element.name))return;
             entryMotion.RemoveAll(m=>m.element==element);var motion=new EntryMotion{element=element,resting=element.resolvedStyle.translate};entryMotion.Add(motion);
-            if(element.name=="result-panel")motion.resting=new Translate(Length.Percent(-50),new Length(0),0);
-            element.style.opacity=0;ApplyEntryOffset(motion,9);
+            if(element.name=="result-panel"&&!xrWorkspace)motion.resting=new Translate(Length.Percent(-50),new Length(0),0);
+            element.style.opacity=0;if(!xrWorkspace)ApplyEntryOffset(motion,9);
         }
         static void ApplyEntryOffset(EntryMotion motion,float offset)
         {
@@ -29,8 +29,8 @@ namespace JunkyardRocketClub
             for(int i=entryMotion.Count-1;i>=0;i--)
             {
                 var motion=entryMotion[i];motion.time+=Time.unscaledDeltaTime;float t=ReduceMotion?1:Mathf.Clamp01(motion.time/.18f),ease=1-Mathf.Pow(1-t,3);
-                motion.element.style.opacity=ease;ApplyEntryOffset(motion,9*(1-ease));
-                if(t>=1){motion.element.style.translate=StyleKeyword.Null;entryMotion.RemoveAt(i);}
+                motion.element.style.opacity=ease;if(!xrWorkspace)ApplyEntryOffset(motion,9*(1-ease));
+                if(t>=1){if(!xrWorkspace)motion.element.style.translate=StyleKeyword.Null;entryMotion.RemoveAt(i);}
             }
             bool friendCountdown=friends!=null&&friends.Active&&friends.Network.State?.phase==Multiplayer.HeightMatchPhase.Countdown;
             if(S.phase==SessionPhase.Countdown||friendCountdown)

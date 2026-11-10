@@ -1,0 +1,65 @@
+
+small removed
+1 B02 attached=True pos=(0.00, 1.19, 0.10) local=(0.00, 1.19, 0.10) parent=Junkyard Rocket Club Workshop visual=Visual 500ml 可乐瓶 · rounded PET render=PET shell:True/True,Recycled paper label:True/True,Threaded neck collar:True/True,Moulded thread 0:True/True,Moulded thread 1:True/True,Moulded thread 2:True/True,Printed club mark:True/True,Liquid absorption volume:True/True,Liquid meniscus and foam:True/True,Liquid colour transmission:True/True,Surface colour transmission:True/True
+2 N01 attached=True pos=(0.00, 1.37, 0.10) local=(0.00, 0.18, 0.00) parent=500ml 可乐瓶 visual=Visual 纸杯头 render=rocket_topA(Clone):True/True,Cone seating sleeve:True/True,Brass cone collar:True/True
+3 P02 attached=True pos=(0.00, 0.98, 0.10) local=(0.00, -0.21, 0.00) parent=500ml 可乐瓶 visual=Visual 标准喷嘴 · turned nozzle render=Brushed aluminium nozzle:True/True,Grip collar:True/True,Outlet shadow:True/True
+4 F01 attached=False pos=(-1.80, 1.20, 0.00) local=(0.07, -0.09, 0.00) parent=Junkyard Rocket Club Workshop visual=Visual 小纸板尾翼 render=SeparatedFin(Clone):False/True
+5 F01 attached=False pos=(-1.80, 1.20, 0.00) local=(-0.03, -0.09, -0.06) parent=Junkyard Rocket Club Workshop visual=Visual 小纸板尾翼 render=SeparatedFin(Clone):False/False
+6 F01 attached=False pos=(-1.80, 1.20, 0.00) local=(-0.03, -0.09, 0.06) parent=Junkyard Rocket Club Workshop visual=Visual 小纸板尾翼 render=SeparatedFin(Clone):False/False
+7 R01 attached=False pos=(-1.80, 1.20, 0.00) local=(0.00, 0.00, 0.00) parent=Junkyard Rocket Club Workshop visual=Visual 普通胶带 render=Tape(Clone):False/False
+copies=B02:True,N01:True,P02:True
+
+large fins installed
+1 B02 attached=True pos=(0.00, 1.19, 0.10) local=(0.00, 1.19, 0.10) parent=Junkyard Rocket Club Workshop visual=Visual 500ml 可乐瓶 · rounded PET render=PET shell:True/True,Recycled paper label:True/True,Threaded neck collar:True/True,Moulded thread 0:True/True,Moulded thread 1:True/True,Moulded thread 2:True/True,Printed club mark:True/True,Liquid absorption volume:True/True,Liquid meniscus and foam:True/True,Liquid colour transmission:True/True,Surface colour transmission:True/True
+2 N01 attached=True pos=(0.00, 1.37, 0.10) local=(0.00, 0.18, 0.00) parent=500ml 可乐瓶 visual=Visual 纸杯头 render=rocket_topA(Clone):True/True,Cone seating sleeve:True/True,Brass cone collar:True/True
+3 P02 attached=True pos=(0.00, 0.98, 0.10) local=(0.00, -0.21, 0.00) parent=500ml 可乐瓶 visual=Visual 标准喷嘴 · turned nozzle render=Brushed aluminium nozzle:True/True,Grip collar:True/True,Outlet shadow:True/True
+4 F01 attached=False pos=(-1.80, 1.20, 0.00) local=(0.07, -0.09, 0.00) parent=Junkyard Rocket Club Workshop visual=Visual 小纸板尾翼 render=SeparatedFin(Clone):False/True
+5 F01 attached=False pos=(-1.80, 1.20, 0.00) local=(-0.03, -0.09, -0.06) parent=Junkyard Rocket Club Workshop visual=Visual 小纸板尾翼 render=SeparatedFin(Clone):False/False
+6 F01 attached=False pos=(-1.80, 1.20, 0.00) local=(-0.03, -0.09, 0.06) parent=Junkyard Rocket Club Workshop visual=Visual 小纸板尾翼 render=SeparatedFin(Clone):False/False
+7 R01 attached=False pos=(-1.80, 1.20, 0.00) local=(0.00, 0.00, 0.00) parent=Junkyard Rocket Club Workshop visual=Visual 普通胶带 render=Tape(Clone):False/False
+8 F02 attached=True pos=(0.07, 1.10, 0.10) local=(0.07, -0.09, 0.00) parent=500ml 可乐瓶 visual=Visual 大纸板尾翼 render=SeparatedFin(Clone):True/True
+9 F02 attached=True pos=(-0.03, 1.10, 0.16) local=(-0.03, -0.09, 0.06) parent=500ml 可乐瓶 visual=Visual 大纸板尾翼 render=SeparatedFin(Clone):True/True
+10 F02 attached=True pos=(-0.03, 1.10, 0.04) local=(-0.03, -0.09, -0.06) parent=500ml 可乐瓶 visual=Visual 大纸板尾翼 render=SeparatedFin(Clone):True/True
+copies=B02:True,N01:True,P02:True,F02:True,F02:True,F02:True
+
+tape installed
+1 B02 attached=True pos=(0.00, 1.19, 0.10) local=(0.00, 1.19, 0.10) parent=Junkyard Rocket Club Workshop visual=Visual 500ml 可乐瓶 · rounded PET render=PET shell:True/True,Recycled paper label:True/True,Threaded neck collar:True/True,Moulded thread 0:True/True,Moulded thread 1:True/True,Moulded thread 2:True/True,Printed club mark:True/True,Liquid absorption volume:True/True,Liquid meniscus and foam:True/True,Liquid colour transmission:True/True,Surface colour transmission:True/True
+2 N01 attached=True pos=(0.00, 1.37, 0.10) local=(0.00, 0.18, 0.00) parent=500ml 可乐瓶 visual=Visual 纸杯头 render=rocket_topA(Clone):True/True,Cone seating sleeve:True/True,Brass cone collar:True/True
+3 P02 attached=True pos=(0.00, 0.98, 0.10) local=(0.00, -0.21, 0.00) parent=500ml 可乐瓶 visual=Visual 标准喷嘴 · turned nozzle render=Brushed aluminium nozzle:True/True,Grip collar:True/True,Outlet shadow:True/True
+4 F01 attached=False pos=(-1.80, 1.20, 0.00) local=(0.07, -0.09, 0.00) parent=Junkyard Rocket Club Workshop visual=Visual 小纸板尾翼 render=SeparatedFin(Clone):False/True
+5 F01 attached=False pos=(-1.80, 1.20, 0.00) local=(-0.03, -0.09, -0.06) parent=Junkyard Rocket Club Workshop visual=Visual 小纸板尾翼 render=SeparatedFin(Clone):False/False
+6 F01 attached=False pos=(-1.80, 1.20, 0.00) local=(-0.03, -0.09, 0.06) parent=Junkyard Rocket Club Workshop visual=Visual 小纸板尾翼 render=SeparatedFin(Clone):False/False
+7 R01 attached=False pos=(-1.80, 1.20, 0.00) local=(0.00, 0.00, 0.00) parent=Junkyard Rocket Club Workshop visual=Visual 普通胶带 render=Tape(Clone):False/False
+8 F02 attached=True pos=(0.07, 1.10, 0.10) local=(0.07, -0.09, 0.00) parent=500ml 可乐瓶 visual=Visual 大纸板尾翼 render=SeparatedFin(Clone):True/True
+9 F02 attached=True pos=(-0.03, 1.10, 0.16) local=(-0.03, -0.09, 0.06) parent=500ml 可乐瓶 visual=Visual 大纸板尾翼 render=SeparatedFin(Clone):True/True
+10 F02 attached=True pos=(-0.03, 1.10, 0.04) local=(-0.03, -0.09, -0.06) parent=500ml 可乐瓶 visual=Visual 大纸板尾翼 render=SeparatedFin(Clone):True/True
+copies=B02:True,N01:True,P02:True,F02:True,F02:True,F02:True
+band=(0.00, -0.08, 0.00) expected=(0.00, -0.08, 0.00)
+
+countdown
+1 B02 attached=True pos=(0.00, 1.28, 5.50) local=(0.00, 1.19, 0.10) parent=Junkyard Rocket Club Workshop visual=Visual 500ml 可乐瓶 · rounded PET render=PET shell:True/True,Recycled paper label:True/True,Threaded neck collar:True/True,Moulded thread 0:True/True,Moulded thread 1:True/True,Moulded thread 2:True/True,Printed club mark:True/True,Liquid absorption volume:True/True,Liquid meniscus and foam:True/True,Liquid colour transmission:True/True,Surface colour transmission:True/True
+2 N01 attached=True pos=(0.00, 1.46, 5.50) local=(0.00, 0.18, 0.00) parent=500ml 可乐瓶 visual=Visual 纸杯头 render=rocket_topA(Clone):True/True,Cone seating sleeve:True/True,Brass cone collar:True/True
+3 P02 attached=True pos=(0.00, 1.07, 5.50) local=(0.00, -0.21, 0.00) parent=500ml 可乐瓶 visual=Visual 标准喷嘴 · turned nozzle render=Brushed aluminium nozzle:True/True,Grip collar:True/True,Outlet shadow:True/True
+4 F01 attached=False pos=(-1.80, 1.20, 0.00) local=(0.07, -0.09, 0.00) parent=Junkyard Rocket Club Workshop visual=Visual 小纸板尾翼 render=SeparatedFin(Clone):False/False
+5 F01 attached=False pos=(-1.80, 1.20, 0.00) local=(-0.03, -0.09, -0.06) parent=Junkyard Rocket Club Workshop visual=Visual 小纸板尾翼 render=SeparatedFin(Clone):False/False
+6 F01 attached=False pos=(-1.80, 1.20, 0.00) local=(-0.03, -0.09, 0.06) parent=Junkyard Rocket Club Workshop visual=Visual 小纸板尾翼 render=SeparatedFin(Clone):False/False
+7 R01 attached=False pos=(-1.80, 1.20, 0.00) local=(0.00, 0.00, 0.00) parent=Junkyard Rocket Club Workshop visual=Visual 普通胶带 render=Tape(Clone):False/False
+8 F02 attached=True pos=(0.07, 1.19, 5.50) local=(0.07, -0.09, 0.00) parent=500ml 可乐瓶 visual=Visual 大纸板尾翼 render=SeparatedFin(Clone):True/True
+9 F02 attached=True pos=(-0.03, 1.19, 5.56) local=(-0.03, -0.09, 0.06) parent=500ml 可乐瓶 visual=Visual 大纸板尾翼 render=SeparatedFin(Clone):True/True
+10 F02 attached=True pos=(-0.03, 1.19, 5.44) local=(-0.03, -0.09, -0.06) parent=500ml 可乐瓶 visual=Visual 大纸板尾翼 render=SeparatedFin(Clone):True/True
+copies=B02:True,N01:True,P02:True,F02:True,F02:True,F02:True
+tracks=root:B02:core-1,part-1:N01:core-2,part-2:P02:core-3,part-3:F02:core-8,part-4:F02:core-9,part-5:F02:core-10
+flightObjects=Tabletop recorded flight · 我的火箭,Recorded part root,Visual 500ml 可乐瓶 · rounded PET,PET shell,Recycled paper label,Threaded neck collar,Moulded thread 0,Moulded thread 1,Moulded thread 2,Printed club mark,Reinforced seam,Tape wrapped around bottle,Recorded water,Liquid absorption volume,Liquid meniscus and foam,Liquid colour transmission,Surface colour transmission,Recorded part part-1,Visual 纸杯头,Kenney space/rocket_topA,rocket_topA(Clone),Cone seating sleeve,Brass cone collar,Recorded part part-2,Visual 标准喷嘴 · turned nozzle,Brushed aluminium nozzle,Grip collar,Outlet shadow,Recorded part part-3,Visual 大纸板尾翼,Kenney space/SeparatedFin,SeparatedFin(Clone),Recorded part part-4,Visual 大纸板尾翼,Kenney space/SeparatedFin,SeparatedFin(Clone),Recorded part part-5,Visual 大纸板尾翼,Kenney space/SeparatedFin,SeparatedFin(Clone),Tabletop propulsion · water and gas
+
+after liftoff
+1 B02 attached=True pos=(0.00, 2.24, 5.50) local=(0.00, 1.19, 0.10) parent=Junkyard Rocket Club Workshop visual=Visual 500ml 可乐瓶 · rounded PET render=PET shell:True/True,Recycled paper label:True/True,Threaded neck collar:True/True,Moulded thread 0:True/True,Moulded thread 1:True/True,Moulded thread 2:True/True,Printed club mark:True/True,Liquid absorption volume:True/True,Liquid meniscus and foam:True/True,Liquid colour transmission:True/True,Surface colour transmission:True/True
+2 N01 attached=True pos=(0.00, 2.14, 5.50) local=(0.00, 0.18, 0.00) parent=500ml 可乐瓶 visual=Visual 纸杯头 render=rocket_topA(Clone):True/True,Cone seating sleeve:True/True,Brass cone collar:True/True
+3 P02 attached=True pos=(0.00, 1.75, 5.50) local=(0.00, -0.21, 0.00) parent=500ml 可乐瓶 visual=Visual 标准喷嘴 · turned nozzle render=Brushed aluminium nozzle:True/True,Grip collar:True/True,Outlet shadow:True/True
+4 F01 attached=False pos=(-1.80, 1.20, 0.00) local=(0.07, -0.09, 0.00) parent=Junkyard Rocket Club Workshop visual=Visual 小纸板尾翼 render=SeparatedFin(Clone):False/False
+5 F01 attached=False pos=(-1.80, 1.20, 0.00) local=(-0.03, -0.09, -0.06) parent=Junkyard Rocket Club Workshop visual=Visual 小纸板尾翼 render=SeparatedFin(Clone):False/False
+6 F01 attached=False pos=(-1.80, 1.20, 0.00) local=(-0.03, -0.09, 0.06) parent=Junkyard Rocket Club Workshop visual=Visual 小纸板尾翼 render=SeparatedFin(Clone):False/False
+7 R01 attached=False pos=(-1.80, 1.20, 0.00) local=(0.00, 0.00, 0.00) parent=Junkyard Rocket Club Workshop visual=Visual 普通胶带 render=Tape(Clone):False/False
+8 F02 attached=True pos=(0.07, 1.87, 5.50) local=(0.07, -0.09, 0.00) parent=500ml 可乐瓶 visual=Visual 大纸板尾翼 render=SeparatedFin(Clone):True/True
+9 F02 attached=True pos=(-0.03, 1.87, 5.56) local=(-0.03, -0.09, 0.06) parent=500ml 可乐瓶 visual=Visual 大纸板尾翼 render=SeparatedFin(Clone):True/True
+10 F02 attached=True pos=(-0.03, 1.87, 5.44) local=(-0.03, -0.09, -0.06) parent=500ml 可乐瓶 visual=Visual 大纸板尾翼 render=SeparatedFin(Clone):True/True
+copies=B02:True,N01:True,P02:True,F02:True,F02:True,F02:True

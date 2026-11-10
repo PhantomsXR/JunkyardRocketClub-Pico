@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "headsetValidated": false,
+  "buildRun": false,
+  "reports": {
+    "feedback": {
+      "passed": true,
+      "checks": 22,
+      "errors": 0
+    },
+    "assembly": {
+      "passed": true,
+      "checks": 33,
+      "errors": 0
+    },
+    "flight": {
+      "passed": true,
+      "checks": 15,
+      "errors": 0
+    },
+    "animation": {
+      "passed": true,
+      "checks": 23,
+      "errors": 0
+    },
+    "fov": {
+      "passed": true,
+      "checks": 28,
+      "errors": 0
+    }
+  }
+}

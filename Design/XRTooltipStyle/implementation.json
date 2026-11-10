@@ -1,0 +1,52 @@
+{
+  "date": "2026-11-07",
+  "mode": "MR tabletop / native UI Toolkit",
+  "scope": [
+    "Catalog material inspection and details",
+    "Loose material proximity and held-part labels",
+    "Installed component proximity labels",
+    "Shared visual chrome with the current objective tag"
+  ],
+  "appearance": {
+    "shell": "One shared palette-derived rounded translucent shell, thin outline and tether endpoint. Existing high-contrast, reduced-transparency, solid and OST surface treatment retained.",
+    "content": "Consistent prominent titles, quieter captions and capsule information areas. Grip and detachment instructions break at semantic boundaries.",
+    "catalogControls": "Original information, quantity and dispense actions and button bounds retained."
+  },
+  "tracking": {
+    "catalog": "Tooltip follows the source item and billboards toward the viewer; its tether updates after assembly presentation.",
+    "parts": "Tooltip follows the held object and remains viewer-facing without roll. Installed-part labels sit outside the complete assembly silhouette.",
+    "tether": "Installed part endpoint uses the right side of its label; loose and catalog materials retain the left endpoint. Lines remain attached to their real source.",
+    "context": "Current goal and disk tether temporarily hide while a part is being inspected, then return. Source disappearance and tracking loss clear the relevant labels and lines."
+  },
+  "interaction": {
+    "partTips": "Passive labels, no enabled collider or interactable, no clickable controls, ignored picking.",
+    "chrome": "Painter and decoration add no input targets. Original native button, grip, pinch, scroll and grouped-detachment behavior retained."
+  },
+  "validation": {
+    "fullNativeUI": {
+      "checks": 125,
+      "passed": true,
+      "report": "full-native-ui-acceptance.json"
+    },
+    "partApproach": {
+      "checks": 56,
+      "passed": true,
+      "report": "part-approach-acceptance.json"
+    },
+    "nativeGripPinchRecycle": {
+      "checks": 44,
+      "passed": true,
+      "report": "grab-recycle-acceptance.json"
+    },
+    "runtimeErrors": 0,
+    "headsetValidated": false,
+    "buildRun": false
+  },
+  "images": [
+    "catalog-material-tooltip.png",
+    "catalog-material-details.png",
+    "mounted-part-tooltip.png",
+    "held-material-tooltip.png",
+    "mounted-part-overview.png"
+  ]
+}

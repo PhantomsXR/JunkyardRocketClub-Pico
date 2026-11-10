@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "headsetValidated": false,
+  "buildRun": false,
+  "reports": [
+    {
+      "name": "free-mr",
+      "passed": true,
+      "checks": 40,
+      "errors": []
+    },
+    {
+      "name": "four-member-voice-avatar",
+      "passed": true,
+      "checks": 36,
+      "errors": []
+    },
+    {
+      "name": "original-ui-animations",
+      "passed": true,
+      "checks": 24,
+      "errors": []
+    },
+    {
+      "name": "pose-and-scene",
+      "passed": true,
+      "checks": 33,
+      "errors": []
+    }
+  ]
+}

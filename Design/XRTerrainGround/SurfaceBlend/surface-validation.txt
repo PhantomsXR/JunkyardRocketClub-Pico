@@ -1,0 +1,5 @@
+PASS Painting preserves every existing Terrain height sample
+PASS Painting preserves the continuous mesh geometry and road layout
+PASS Terrain weights are normalized and contain a continuous mixed sand/grass band; mixed texels 11415
+PASS Tabletop atlas has mipmaps and trilinear filtering
+PASS Runtime uses one baked albedo atlas without procedural noise or alpha clipping

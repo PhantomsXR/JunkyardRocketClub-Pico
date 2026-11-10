@@ -1,0 +1,67 @@
+{
+  "date": "2026-11-06",
+  "mode": "MR tabletop / native UI Toolkit",
+  "headsetValidated": false,
+  "installed": false,
+  "grabbing": {
+    "reproducedBefore": "Native near caster mask was 1 (Default); material collider layer was 6, so all three native cast/pinch samples missed.",
+    "fix": "Configure cold and active native hand SphereInteractionCasters to query the dedicated physical-part layer, and use that layer for mounted handles too. Exclude finger pokes from loose-part hover/select so pinch owns object grabbing.",
+    "validation": "Actual cast targets and queued native pinch input; no manual SelectEnter for these pickup tests.",
+    "additionalFix": "UI priority filters reject destroyed Unity interactables before looking up their components, allowing native hover cleanup after an installed part transfers to a loose token."
+  },
+  "tooltip": {
+    "style": "Existing item price-tag painter with eyelet, palette colours and a soft object tether.",
+    "anchor": "Visible renderer centre to the tag eyelet; follows object translation in all three axes.",
+    "whileHeld": "Keep the passive label and show the current socket-alignment instruction. Restore mesh colour during grab.",
+    "input": "No active collider, buttons or pointer picking."
+  },
+  "height": {
+    "reference": "XRAssemblySceneLayout.materialAnchor.position.y",
+    "scope": "Assembly disk and all tabletop UI surfaces. Keep broad-phase depth biases for native world-document picking; preserve rocket and socket geometry."
+  },
+  "listControls": {
+    "fix": [
+      "Retain the same original tap target during capture changes.",
+      "Wait for real fingertip contact and a shallow physical withdrawal, including missing or pulsing XRI release events.",
+      "Allow horizontal hand jitter within the original row and viewport.",
+      "Latch vertical scroll intent before the full drag threshold, retaining the hand across shallow lift pulses and rejecting crossed-button clicks."
+    ],
+    "testedTapSamples": 8,
+    "jitterMetres": [
+      0.002,
+      0.01
+    ]
+  },
+  "validation": {
+    "status": "passed",
+    "nativeGripAndToggleChecks": 16,
+    "linkedTooltipAndScaleChecks": 54,
+    "nativeSocketChecks": 12,
+    "fullNativeUIChecks": 121,
+    "runtimeErrors": 0,
+    "rawNativePinchUsed": true,
+    "mountedNativePinchUsed": true,
+    "allPassed": true
+  },
+  "build": {
+    "result": "Succeeded",
+    "errors": 0,
+    "mode": "Release",
+    "apk": "/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Build/Quest3S-UIFix.apk",
+    "sha256": "e3448eb819122f092b9ef807463ebdb19ed70231826bc769d9d5cffe3c358544",
+    "bytes": 138588258,
+    "revision": "Native material cast and hover cleanup, moving item-style tether, common tabletop plane, reliable scroll-list taps; 2026-11-06",
+    "duration": "Succeeded 0 errors 00:02:37.2508890",
+    "arm64Il2Cpp": true,
+    "zipIntegrity": "passed"
+  },
+  "evidence": [
+    "recovery-before.json",
+    "recovery-after.json",
+    "native-grip-toggle-regression.json",
+    "native-socket-regression.json",
+    "linked-tooltip-regression.json",
+    "full-ui-regression.json",
+    "held-item-tag.png"
+  ]
+}

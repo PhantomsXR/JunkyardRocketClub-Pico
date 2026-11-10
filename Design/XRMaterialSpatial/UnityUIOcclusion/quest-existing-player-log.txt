@@ -1,0 +1,400 @@
+--------- beginning of main
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ] OpenXRSession::HandleSessionStateChangedEvent: state XR_SESSION_STATE_VISIBLE->XR_SESSION_STATE_FOCUSED session=3 time=4808372222548
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ] 
+11-03 20:19:04.548 25681 25710 I Unity   : 
+11-03 20:19:04.548 25681 25710 I Unity   : ==== Start Unity OpenXR Diagnostic Report ====
+11-03 20:19:04.548 25681 25710 I Unity   : 
+11-03 20:19:04.548 25681 25710 I Unity   : 
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ] ==== Report Reason: System Startup Completed ====
+11-03 20:19:04.548 25681 25710 I Unity   : 
+11-03 20:19:04.548 25681 25710 I Unity   : 
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ] ==== OpenXR Settings ====
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ] 
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ] Symmetric Projection: True
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ] Stereo Rendering Mode: SinglePassInstanced
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ] Latency Optimization: PrioritizeInputPolling
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ] Color Submission Modes: kRenderTextureFormatGroup8888
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ] Depth Submission Mode: None
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ] Space Warp Motion Vector Texture Format: RGBA16f
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ] Optimize Buffer Discards: True
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ] Multiview Render Regions Optimization Mode: None
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ] Use OpenXR Predicted Time: True
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ] Foveated Rendering API: SRPFoveation
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ] 
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ] ==== OpenXR Provider Info ====
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ] 
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ] Provider Version: ecb5f4e-dirty
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ] App: Junkyard Rocket Club #1521753221
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ] Engine: 6000.6.5f1 #90199041
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ] 
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ] ==== Vulkan ====
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ] 
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ] Depth Support Available: Yes
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ] 
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ] Enable: XR_KHR_vulkan_enable2
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ] 
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ] ==== OpenXR Runtime Info ====
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ] 
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ] Available Runtime Extensions: (75)
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_KHR_android_create_instance: Version=3
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_KHR_android_surface_swapchain: Version=4
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_KHR_android_thread_settings: Version=6
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_FB_android_surface_swapchain_create: Version=1
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_KHR_opengl_es_enable: Version=10
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_KHR_vulkan_enable: Version=10
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_KHR_vulkan_enable2: Version=4
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_KHR_composition_layer_cube: Version=8
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_KHR_composition_layer_cylinder: Version=4
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_KHR_composition_layer_equirect: Version=3
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_KHR_composition_layer_equirect2: Version=1
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_KHR_composition_layer_color_scale_bias: Version=5
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_KHR_composition_layer_depth: Version=6
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_FB_color_space: Version=3
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_EXT_performance_settings: Version=4
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_EXT_hand_tracking: Version=4
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_EXT_debug_utils: Version=5
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_FB_display_refresh_rate: Version=1
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_FB_swapchain_update_state: Version=3
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_FB_swapchain_update_state_opengl_es: Version=1
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_FB_swapchain_update_state_vulkan: Version=1
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_FB_swapchain_update_state_android_surface: Version=1
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_OCULUS_common_reference_spaces: Version=1
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_FB_composition_layer_image_layout: Version=1
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_FB_composition_layer_alpha_blend: Version=3
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_EXT_composition_layer_inverted_alpha: Version=1
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_FB_common_events: Version=2
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_FB_hand_tracking_mesh: Version=3
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_FB_hand_tracking_aim: Version=2
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_FB_hand_tracking_capsules: Version=3
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_META_hand_tracking_microgestures: Version=1
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_FB_foveation: Version=1
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_FB_foveation_configuration: Version=1
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_FB_foveation_vulkan: Version=1
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_FB_composition_layer_secure_content: Version=1
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_KHR_convert_timespec_time: Version=1
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_META_passthrough_preferences: Version=1
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_FB_touch_controller_proximity: Version=1
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_FB_touch_controller_pro: Version=1
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_META_touch_controller_plus: Version=1
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_FB_haptic_amplitude_envelope: Version=1
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_FB_haptic_pcm: Version=1
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_FB_spatial_entity_user: Version=1
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_FB_space_warp: Version=2
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_META_vulkan_swapchain_create_info: Version=1
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_FB_composition_layer_settings: Version=1
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_META_feature_fidelity: Version=1
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_FB_composition_layer_depth_test: Version=1
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_EXT_hand_joints_motion_range: Version=1
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_EXT_hand_tracking_data_source: Version=1
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_META_hand_tracking_frequency_hint: Version=1
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_META_hand_tracking_unextrapolated_poses: Version=1
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_META_performance_metrics: Version=2
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_META_virtual_keyboard: Version=1
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_META_detached_controllers: Version=1
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_MSFT_hand_interaction: Version=1
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_META_headset_id: Version=2
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_META_recommended_layer_resolution: Version=1
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_EXT_active_action_set_priority: Version=1
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_META_automatic_layer_filter: Version=1
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_EXT_palm_pose: Version=3
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_META_simultaneous_hands_and_controllers: Version=1
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_EXT_local_floor: Version=1
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_EXT_hand_interaction: Version=2
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_EXT_user_presence: Version=1
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_META_temporal_pixel_synthesis: Version=1
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_KHR_visibility_mask: Version=2
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_LOGITECH_mx_ink_stylus_interaction: Version=1
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_EXT_future: Version=2
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_EXT_frame_synthesis: Version=1
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_EXT_stationary_reference_space: Version=1
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_EXT_haptic_parametric: Version=1
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_META_tile_properties_hint: Version=1
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_EXT_spatial_container: Version=1
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_KHR_maintenance1: Version=1
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ] 
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ] Available Layers: (0)
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ] 
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ] Runtime Name: Oculus
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ] Runtime Version: 209.165.0
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ] 
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ] Form factor: XR_FORM_FACTOR_HEAD_MOUNTED_DISPLAY
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ] 
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ] Runtime extensions enabled: (17)
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_EXT_hand_tracking: Version=4
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_EXT_local_floor: Version=1
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_EXT_user_presence: Version=1
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_FB_hand_tracking_aim: Version=2
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_FB_touch_controller_pro: Version=1
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_KHR_android_create_instance: Version=3
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_KHR_composition_layer_depth: Version=6
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_KHR_visibility_mask: Version=2
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_KHR_vulkan_enable2: Version=4
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_META_touch_controller_plus: Version=1
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_FB_composition_layer_secure_content: Version=1
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_META_performance_metrics: Version=2
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_FB_foveation: Version=1
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_FB_foveation_configuration: Version=1
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_FB_swapchain_update_state: Version=3
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_KHR_android_thread_settings: Version=6
+11-03 20:19:04.548 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ]   XR_META_tile_properties_hint: Version=1
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.548][Info   ] 
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] Available Reference Spaces: (4)
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]   XR_REFERENCE_SPACE_TYPE_LOCAL
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]   XR_REFERENCE_SPACE_TYPE_LOCAL_FLOOR
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]   XR_REFERENCE_SPACE_TYPE_VIEW
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]   XR_REFERENCE_SPACE_TYPE_STAGE
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] 
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] Instance Id  : 0x2
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] System Id    : 0xcccc0001
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] Session Id   : 0x3
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] 
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] Available View Configuration Types: (1)
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]   XR_VIEW_CONFIGURATION_TYPE_PRIMARY_STEREO (Selected): FovMutable=True
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]     [0]: Recommended: Width=1680, Height=1760, SampleCount=1
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]     [0]:     Maximum: Width=8192, Height=8192, SampleCount=1
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]     [1]: Recommended: Width=1680, Height=1760, SampleCount=1
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]     [1]:     Maximum: Width=8192, Height=8192, SampleCount=1
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] 
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] Skip Present To Main Screen: Yes
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] 
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] Available Environment Blend Modes: (1)
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]   XR_ENVIRONMENT_BLEND_MODE_OPAQUE (Selected)
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] 
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] Features requested to be enabled: (6)
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]   Meta Hand Tracking Aim: Version=0.0.1, Company="Unity", Extensions="XR_FB_hand_tracking_aim"
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]   Meta Quest Support: Version=1.0.0, Company="Unity", Extensions="XR_OCULUS_android_initialize_loader"
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]   Meta Quest Touch Plus Controller Profile: Version=0.0.1, Company="Unity", Extensions="XR_META_touch_controller_plus"
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]   Meta Quest Touch Pro Controller Profile: Version=0.0.1, Company="Unity", Extensions="XR_FB_touch_controller_pro"
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]   Oculus Touch Controller Profile: Version=0.0.1, Company="Unity"
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]   Hand Tracking Subsystem: Version=0.0.1, Company="Unity", Extensions="XR_EXT_hand_tracking"
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] 
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] Requested feature extensions not supported by runtime: (1)
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]   XR_OCULUS_android_initialize_loader: Feature="Meta Quest Support": Version=1.0.0, Company="Unity"
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] 
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] 
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] 
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] Available View Configuration Types: (1)
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]   XR_VIEW_CONFIGURATION_TYPE_PRIMARY_STEREO (Selected): FovMutable=True
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]     [0]: Recommended: Width=1680, Height=1760, SampleCount=1
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]     [0]:     Maximum: Width=8192, Height=8192, SampleCount=1
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]     [1]: Recommended: Width=1680, Height=1760, SampleCount=1
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]     [1]:     Maximum: Width=8192, Height=8192, SampleCount=1
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] 
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] Skip Present To Main Screen: Yes
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] 
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] Available Environment Blend Modes: (1)
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]   XR_ENVIRONMENT_BLEND_MODE_OPAQUE (Selected)
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] 
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] Features requested to be enabled: (6)
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]   Meta Hand Tracking Aim: Version=0.0.1, Company="Unity", Extensions="XR_FB_hand_tracking_aim"
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]   Meta Quest Support: Version=1.0.0, Company="Unity", Extensions="XR_OCULUS_android_initialize_loader"
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]   Meta Quest Touch Plus Controller Profile: Version=0.0.1, Company="Unity", Extensions="XR_META_touch_controller_plus"
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]   Meta Quest Touch Pro Controller Profile: Version=0.0.1, Company="Unity", Extensions="XR_FB_touch_controller_pro"
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]   Oculus Touch Controller Profile: Version=0.0.1, Company="Unity"
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]   Hand Tracking Subsystem: Version=0.0.1, Company="Unity", Extensions="XR_EXT_hand_tracking"
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] 
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] Requested feature extensions not supported by runtime: (1)
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]   XR_OCULUS_android_initialize_loader: Feature="Meta Quest Support": Version=1.0.0, Company="Unity"
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] 
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] System Properties: Name="Meta Quest 3S", VendorId=10291
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] System Graphics Properties: MaxWidth=8192, MaxHeight=8192, MaxLayers=32
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] System Tracking Properties: OrientationTracking=True, PositionTracking=True
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] 
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] ==== OpenXR API Spec Version ====
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] 
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] XrInstance Created with OpenXR API Version: 1.1.54
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] 
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] ==== OpenXR Input ====
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] 
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] Action Sets (3): 
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]   questtouchpluscontroller: ActionCount=22
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]   questprotouchcontroller: ActionCount=25
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]   oculustouchcontroller: ActionCount=17
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] 
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] 
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] ==== OpenXR Swapchain Details ====
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] 
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] Render Mode: Single Pass Instanced
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] Latency Optimization: Prioritize Input Polling
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] Color Submission Mode: RGBA, 8 bits per channel (LDR)
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] Depth Submission Mode: None
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] 
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] Swapchain Format Preferences: 
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    kRenderTextureFormatGroup8888
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] Swapchain Formats: 
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_R8G8_SRGB
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] [c:VK_FORMAT_R8G8B8A8_SRGB]
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_R8_UNORM
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_R8G8_UNORM
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_R8G8B8A8_UNORM
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_R8_SNORM
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_R8G8_SNORM
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_R8G8B8A8_SNORM
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_R8_SRGB
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_R16_UNORM
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_R16G16_UNORM
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_R16G16B16A16_UNORM
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_R16_SNORM
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_R16G16_SNORM
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_R16G16B16A16_SNORM
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_R16_UINT
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_R16G16_UINT
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_R16G16B16A16_UINT
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_R16_SINT
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_R16G16_SINT
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_R16G16B16A16_SINT
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_R16_SFLOAT
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_R16G16_SFLOAT
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_R16G16B16A16_SFLOAT
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_R32_SFLOAT
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_R4G4B4A4_UNORM_PACK16
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_A1R5G5B5_UNORM_PACK16
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_B10G11R11_UFLOAT_PACK32
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_ETC2_R8G8B8_UNORM_BLOCK
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_ETC2_R8G8B8A1_UNORM_BLOCK
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_ETC2_R8G8B8A8_UNORM_BLOCK
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_ETC2_R8G8B8_SRGB_BLOCK
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_ETC2_R8G8B8A1_SRGB_BLOCK
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_ETC2_R8G8B8A8_SRGB_BLOCK
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_EAC_R11_UNORM_BLOCK
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_EAC_R11G11_UNORM_BLOCK
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_EAC_R11_SNORM_BLOCK
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_EAC_R11G11_SNORM_BLOCK
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_ASTC_4x4_UNORM_BLOCK
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_ASTC_5x4_UNORM_BLOCK
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_ASTC_5x5_UNORM_BLOCK
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_ASTC_6x5_UNORM_BLOCK
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_ASTC_6x6_UNORM_BLOCK
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_ASTC_8x5_UNORM_BLOCK
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_ASTC_8x6_UNORM_BLOCK
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_ASTC_8x8_UNORM_BLOCK
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_ASTC_10x5_UNORM_BLOCK
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_ASTC_10x6_UNORM_BLOCK
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_ASTC_10x8_UNORM_BLOCK
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_ASTC_10x10_UNORM_BLOCK
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_ASTC_12x10_UNORM_BLOCK
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_ASTC_12x12_UNORM_BLOCK
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_ASTC_4x4_SRGB_BLOCK
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_ASTC_5x4_SRGB_BLOCK
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_ASTC_5x5_SRGB_BLOCK
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_ASTC_6x5_SRGB_BLOCK
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_ASTC_6x6_SRGB_BLOCK
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_ASTC_8x5_SRGB_BLOCK
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_ASTC_8x6_SRGB_BLOCK
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_ASTC_8x8_SRGB_BLOCK
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_ASTC_10x5_SRGB_BLOCK
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_ASTC_10x6_SRGB_BLOCK
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_ASTC_10x8_SRGB_BLOCK
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_ASTC_10x10_SRGB_BLOCK
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_ASTC_12x10_SRGB_BLOCK
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_ASTC_12x12_SRGB_BLOCK
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_D16_UNORM
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_X8_D24_UNORM_PACK32
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_D32_SFLOAT
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    VK_FORMAT_D24_UNORM_S8_UINT
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] Swapchain Views: (2)
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]   [0]: Width=1680, Height=1760, SampleCount=1
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] 
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] Render Mode: Single Pass Instanced
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] Latency Optimization: Prioritize Input Polling
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] Color Submission Mode: RGBA, 8 bits per channel (LDR)
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] Depth Submission Mode: None
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] 
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ] Swapchain Format Preferences: 
+11-03 20:19:04.549 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.549][Info   ]    kRenderTextureFormatGroup8888
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ] Swapchain Formats: 
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_R8G8_SRGB
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ] [c:VK_FORMAT_R8G8B8A8_SRGB]
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_R8_UNORM
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_R8G8_UNORM
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_R8G8B8A8_UNORM
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_R8_SNORM
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_R8G8_SNORM
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_R8G8B8A8_SNORM
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_R8_SRGB
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_R16_UNORM
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_R16G16_UNORM
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_R16G16B16A16_UNORM
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_R16_SNORM
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_R16G16_SNORM
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_R16G16B16A16_SNORM
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_R16_UINT
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_R16G16_UINT
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_R16G16B16A16_UINT
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_R16_SINT
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_R16G16_SINT
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_R16G16B16A16_SINT
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_R16_SFLOAT
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_R16G16_SFLOAT
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_R16G16B16A16_SFLOAT
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_R32_SFLOAT
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_R4G4B4A4_UNORM_PACK16
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_A1R5G5B5_UNORM_PACK16
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_B10G11R11_UFLOAT_PACK32
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_ETC2_R8G8B8_UNORM_BLOCK
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_ETC2_R8G8B8A1_UNORM_BLOCK
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_ETC2_R8G8B8A8_UNORM_BLOCK
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_ETC2_R8G8B8_SRGB_BLOCK
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_ETC2_R8G8B8A1_SRGB_BLOCK
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_ETC2_R8G8B8A8_SRGB_BLOCK
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_EAC_R11_UNORM_BLOCK
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_EAC_R11G11_UNORM_BLOCK
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_EAC_R11_SNORM_BLOCK
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_EAC_R11G11_SNORM_BLOCK
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_ASTC_4x4_UNORM_BLOCK
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_ASTC_5x4_UNORM_BLOCK
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_ASTC_5x5_UNORM_BLOCK
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_ASTC_6x5_UNORM_BLOCK
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_ASTC_6x6_UNORM_BLOCK
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_ASTC_8x5_UNORM_BLOCK
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_ASTC_8x6_UNORM_BLOCK
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_ASTC_8x8_UNORM_BLOCK
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_ASTC_10x5_UNORM_BLOCK
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_ASTC_10x6_UNORM_BLOCK
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_ASTC_10x8_UNORM_BLOCK
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_ASTC_10x10_UNORM_BLOCK
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_ASTC_12x10_UNORM_BLOCK
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_ASTC_12x12_UNORM_BLOCK
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_ASTC_4x4_SRGB_BLOCK
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_ASTC_5x4_SRGB_BLOCK
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_ASTC_5x5_SRGB_BLOCK
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_ASTC_6x5_SRGB_BLOCK
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_ASTC_6x6_SRGB_BLOCK
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_ASTC_8x5_SRGB_BLOCK
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_ASTC_8x6_SRGB_BLOCK
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_ASTC_8x8_SRGB_BLOCK
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_ASTC_10x5_SRGB_BLOCK
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_ASTC_10x6_SRGB_BLOCK
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_ASTC_10x8_SRGB_BLOCK
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_ASTC_10x10_SRGB_BLOCK
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_ASTC_12x10_SRGB_BLOCK
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_ASTC_12x12_SRGB_BLOCK
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_D16_UNORM
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_X8_D24_UNORM_PACK32
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_D32_SFLOAT
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]    VK_FORMAT_D24_UNORM_S8_UINT
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ] Swapchain Views: (2)
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ]   [0]: Width=1680, Height=1760, SampleCount=1
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ] 
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ] ==== Last 20 Events ====
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ] XrEventDataSessionStateChanged: XR_SESSION_STATE_UNKNOWN->XR_SESSION_STATE_IDLE
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ] XrEventDataSessionStateChanged: XR_SESSION_STATE_IDLE->XR_SESSION_STATE_READY
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ] XrEventDataSessionStateChanged: XR_SESSION_STATE_READY->XR_SESSION_STATE_SYNCHRONIZED
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ] XrEventDataSessionStateChanged: XR_SESSION_STATE_SYNCHRONIZED->XR_SESSION_STATE_VISIBLE
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ] XrEventDataSessionStateChanged: XR_SESSION_STATE_VISIBLE->XR_SESSION_STATE_FOCUSED
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ] XrEventDataSessionStateChanged: XR_SESSION_STATE_FOCUSED->XR_SESSION_STATE_VISIBLE
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ] XrEventDataSessionStateChanged: XR_SESSION_STATE_VISIBLE->XR_SESSION_STATE_SYNCHRONIZED
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ] XrEventDataSessionStateChanged: XR_SESSION_STATE_SYNCHRONIZED->XR_SESSION_STATE_STOPPING
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ] XrEventDataSessionStateChanged: XR_SESSION_STATE_STOPPING->XR_SESSION_STATE_IDLE
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ] XrEventDataSessionStateChanged: XR_SESSION_STATE_IDLE->XR_SESSION_STATE_READY
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ] XrEventDataSessionStateChanged: XR_SESSION_STATE_READY->XR_SESSION_STATE_SYNCHRONIZED
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ] XrEventDataSessionStateChanged: XR_SESSION_STATE_SYNCHRONIZED->XR_SESSION_STATE_VISIBLE
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ] XrEventDataSessionStateChanged: XR_SESSION_STATE_VISIBLE->XR_SESSION_STATE_FOCUSED
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ] XrEventDataSessionStateChanged: XR_SESSION_STATE_FOCUSED->XR_SESSION_STATE_VISIBLE
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ] XrEventDataSessionStateChanged: XR_SESSION_STATE_VISIBLE->XR_SESSION_STATE_FOCUSED
+11-03 20:19:04.550 25681 25710 I Unity   : [XR] [499322591728] [20:19:04.550][Info   ] 
+11-03 20:19:04.550 25681 25710 I Unity   : 
+11-03 20:19:04.550 25681 25710 I Unity   : ==== End Unity OpenXR Diagnostic Report ====
+11-03 20:19:04.550 25681 25710 I Unity   : 
+11-03 20:19:04.550 25681 25710 I Unity   : 
+11-03 20:19:04.553 25681 25710 I Unity   : Handle cmd APP_CMD_GAINED_FOCUS(7)

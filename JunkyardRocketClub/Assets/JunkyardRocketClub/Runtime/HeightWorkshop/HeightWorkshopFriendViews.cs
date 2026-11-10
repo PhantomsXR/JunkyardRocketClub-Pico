@@ -167,7 +167,7 @@ namespace JunkyardRocketClub
             bool awaiting=active&&friends.Network?.State?.phase==HeightMatchPhase.Building&&friends.Member?.submitted==false&&friends.Network.Connected&&friends.Network.CommandPending;
             hud.EnableInClassList("friend-match",active);
             root.Q("points").Q<HeightIcon>()?.SetSymbol(active&&friends.LimitedMaterials?"Connector":"coin");
-            ClubLocaleView.Set(root.Q<Label>(className:"material-footnote"),active&&friends.LimitedMaterials?"只可使用已选数量。\n拆下后可再次使用。":"已拥有的材料可重复使用。\n失败也不会消耗材料。");
+            ClubLocaleView.Set(root.Q<Label>(className:"material-footnote"),active&&friends.LimitedMaterials?"只可使用已选数量。\n拆下后可再次使用。":"完整回收后可继续使用。\n损坏与丢失的部件需要补购。");
             if(active&&!friendWasActive)friendWalletTooltip=root.Q("points").tooltip;
             if(active&&!friendWasActive)foreach(var child in hud.Children())if(child!=friendLayer&&child.name!="modal-layer")friendDisplays[child]=child.style.display;
             if(active&&!editing)
@@ -198,7 +198,7 @@ namespace JunkyardRocketClub
         {
             RefreshFriendBrowser();if(friends==null||friendLayer==null)return;
             bool active=friends.Active;var state=friends.Network?.State;bool editing=active&&friends.AssemblySurface;
-            SetFriendWorkshopLayout(active,editing);friendLayer.style.display=active?DisplayStyle.Flex:DisplayStyle.None;
+            SetFriendWorkshopLayout(active,editing);friendLayer.style.display=active&&(!sharedWindowsOnly||SharedFriendLayerVisible)?DisplayStyle.Flex:DisplayStyle.None;
             if(!active)
             {
                 if(friendWasActive){friendWasActive=false;friendView=null;friendRoomId=null;friendNumbers.Clear();Refresh();}return;

@@ -4,7 +4,7 @@ namespace JunkyardRocketClub
 {
     public sealed class FlightComparisonPlot:VisualElement
     {
-        FlightReport previous,current;
+        FlightReport previous,current;Color? paletteAxis,paletteCurrent,palettePrevious;
         Label heightLabel,timeLabel;
         readonly Label[] momentLabels=new Label[3];
         public bool ShowMoments {get;set;}
@@ -25,8 +25,13 @@ namespace JunkyardRocketClub
         public void Set(FlightReport before,FlightReport after)
         {
             if(previous==before&&current==after)return;previous=before;current=after;
-            TimeLimit=Mathf.Max(1,before?.duration??0,after?.duration??0);
-            HeightLimit=Mathf.Max(5,before?.peak??0,after?.peak??0)*1.1f;ClubLocaleView.Set(heightLabel,HeightLimit.ToString("F0")+" m");ClubLocaleView.Set(timeLabel,"0 → "+TimeLimit.ToString("F1")+" s");heightLabel.style.color=timeLabel.style.color=PaperTheme?new Color(.25f,.33f,.29f):new Color(.8f,.86f,.75f);PositionMoments();MarkDirtyRepaint();
+            TimeLimit=HeightSettlementContent.PlotTimeLimit(before,after);
+            HeightLimit=HeightSettlementContent.PlotHeightLimit(before,after);ClubLocaleView.Set(heightLabel,HeightLimit.ToString("F0")+" m");ClubLocaleView.Set(timeLabel,"0 → "+TimeLimit.ToString("F1")+" s");heightLabel.style.color=timeLabel.style.color=PaperTheme?new Color(.25f,.33f,.29f):new Color(.8f,.86f,.75f);PositionMoments();MarkDirtyRepaint();
+        }
+        public void ApplyPalette(XRUIColorPalette palette,bool contrast,bool reduceTransparency)
+        {
+            paletteAxis=palette.Resolve(XRUIColorRole.ChartGrid,contrast,reduceTransparency);paletteCurrent=palette.Resolve(XRUIColorRole.ChartCurrent,contrast,reduceTransparency);palettePrevious=palette.Resolve(XRUIColorRole.ChartPrevious,contrast,reduceTransparency);
+            foreach(var label in this.Query<Label>().ToList()){label.style.color=palette.Resolve(XRUIColorRole.WindowText,contrast,reduceTransparency);if(System.Array.IndexOf(momentLabels,label)>=0)label.style.backgroundColor=palette.Resolve(XRUIColorRole.WindowSurface,contrast,reduceTransparency);}MarkDirtyRepaint();
         }
         void PositionMoments()
         {
@@ -42,10 +47,10 @@ namespace JunkyardRocketClub
         void Draw(MeshGenerationContext ctx)
         {
             var pen=ctx.painter2D;float width=contentRect.width,height=contentRect.height;if(width<1||height<1)return;
-            pen.strokeColor=PaperTheme?new Color(.38f,.43f,.40f):new Color(.36f,.4f,.25f);pen.lineWidth=1;
+            pen.strokeColor=paletteAxis??(PaperTheme?new Color(.38f,.43f,.40f):new Color(.36f,.4f,.25f));pen.lineWidth=1;
             pen.BeginPath();pen.MoveTo(new Vector2(1,1));pen.LineTo(new Vector2(1,height-1));pen.LineTo(new Vector2(width-1,height-1));pen.Stroke();
-            Plot(pen,previous,PaperTheme?new Color(.16f,.40f,.38f):new Color(.34f,.8f,.77f),true,width,height);
-            Plot(pen,current,PaperTheme?new Color(.78f,.25f,.10f):new Color(1,.79f,.3f),false,width,height);
+            Plot(pen,previous,palettePrevious??(PaperTheme?new Color(.16f,.40f,.38f):new Color(.34f,.8f,.77f)),true,width,height);
+            Plot(pen,current,paletteCurrent??(PaperTheme?new Color(.78f,.25f,.10f):new Color(1,.79f,.3f)),false,width,height);
         }
         void Plot(Painter2D pen,FlightReport report,Color color,bool dashed,float width,float height)
         {

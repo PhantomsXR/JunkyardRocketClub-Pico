@@ -56,7 +56,7 @@ namespace JunkyardRocketClub
                     bottle=state.bottle;bottle.ChangeDefinition(state.bottleDefinition);bottle.attached=true;Place(bottle,transform,buildPosition,Quaternion.identity,false);
                     foreach(var pose in state.pieces)
                     {if(!pose.part)continue;pose.part.ChangeDefinition(pose.definition);pose.part.attached=true;pose.part.slot=pose.slot;installed.Add(pose.part);Place(pose.part,bottle.transform,pose.position,pose.rotation,true);}
-                    if(state.tape){reinforced=true;tape=state.tape;WorkshopArt.Shape("Reinforced seam",PrimitiveType.Cylinder,bottle.transform,new Vector3(0,-.08f,0),new Vector3(.152f,.018f,.152f),WorkshopArt.OrangeMat);}
+                    if(state.tape){reinforced=true;tape=state.tape;WorkshopPolishedArt.AppliedReinforcement(bottle.definition,bottle.transform);}
                 }
                 if(heightWorkshop){heightWorkshop.Build.Restore(state.nodes);heightWorkshop.RestorePreparation(state.preparedPressure);}
                 foreach(var pose in state.loose)

@@ -44,6 +44,8 @@ namespace JunkyardRocketClub
             var selected=new List<FlightEvent>();
             void Take(FlightEvent e){if(e!=null&&!selected.Contains(e))selected.Add(e);}
             Take(events.Find(e=>e.kind=="PROPULSION_ENDED"));Take(events.Find(e=>e.kind=="APOGEE"));
+            Take(events.Find(e=>e.kind=="RECOVERY_DEPLOYED"));Take(events.Find(e=>e.kind=="MATERIAL_DAMAGED"));
+            Take(events.Find(e=>e.kind=="MATERIAL_CONSUMED"));
             var failure=events.Find(e=>e.kind=="PART_DETACHED"||e.kind=="CONNECTION_FAILED"||e.kind=="TANK_BURST"||e.kind=="BOTTLE_BURST");
             Take(failure??events.Find(e=>e.kind=="AUTO_SEPARATED")??events.Find(e=>e.kind=="STAGE_STARTED")??events.Find(e=>e.kind=="GAS_DISCHARGE_STARTED")??events.Find(e=>e.kind=="WATER_CONTACT"));
             var moments=new List<FlightMoment>();
@@ -56,7 +58,7 @@ namespace JunkyardRocketClub
                     part=definition?definition.title:null;
                 }
                 string title=e.kind=="PROPULSION_ENDED"?"推进结束":e.kind=="APOGEE"?"到达最高点":e.kind=="AUTO_SEPARATED"?"自动分离":e.kind=="STAGE_STARTED"?"副瓶启动":e.kind=="WATER_CONTACT"?"接触湖水":e.kind=="GAS_DISCHARGE_STARTED"?RocketGasDefinition.Get(launchSpec.gasId).title+"开始排出":
-                    e.kind=="PART_DETACHED"?(part??"尾翼")+"脱落":e.kind=="CONNECTION_FAILED"?(part??"连接件")+"失效":(part??"瓶体")+"爆裂";
+                    e.kind=="RECOVERY_DEPLOYED"?"回收器展开":e.kind=="MATERIAL_CONSUMED"?"一次性材料已使用":e.kind=="MATERIAL_DAMAGED"?"接地冲击损坏":e.kind=="PART_DETACHED"?(part??"尾翼")+"脱落":e.kind=="CONNECTION_FAILED"?(part??"连接件")+"失效":(part??"瓶体")+"爆裂";
                 moments.Add(new FlightMoment{measurement=e,title=title,number=moments.Count+1});
             }
             return moments;

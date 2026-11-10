@@ -1,0 +1,39 @@
+{
+  "status": "passed",
+  "rulesVersion": 2,
+  "validation": {
+    "rules": {
+      "passed": true,
+      "checks": 65,
+      "evidence": "Design/EconomyV2/validation.json"
+    },
+    "PC": {
+      "passed": true,
+      "checks": 24,
+      "evidence": "Design/EconomyV2/PC/validation.json"
+    },
+    "Phone": {
+      "passed": true,
+      "checks": 24,
+      "evidence": "Design/EconomyV2/Phone/validation.json"
+    },
+    "MR": {
+      "passed": true,
+      "checks": 44,
+      "evidence": "Design/EconomyV2/MR/validation.json"
+    }
+  },
+  "totalChecks": 157,
+  "physicsPartDataUnchanged": true,
+  "configHashes": {
+    "ClubEconomyRules.json": "aa6a2e10f53ec7d809f9f79420079977d8b1813104de0f3bf20e0550afe95c6c",
+    "HeightCareerRules.json": "716287735724ccc2b3f97fbf896d16556104de48b61e05498610e4c03b3040df"
+  },
+  "limitations": [
+    "PC and phone use Editor mouse/touch input; XR uses native XRI fingertip simulation in Editor, not physical devices.",
+    "First scene products are two lighting themes for the existing launch park.",
+    "Collection model is a deterministic ledger; earning-time pacing still needs player playtests."
+  ],
+  "buildProduced": false,
+  "deployed": false
+}

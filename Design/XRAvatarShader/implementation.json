@@ -1,0 +1,64 @@
+{
+  "date": "2026-11-07",
+  "reference": {
+    "product": "https://syntystore.com/products/sidekick-modular-characters-starter-pack",
+    "galleryImage": "https://syntystore.com/cdn/shop/files/SCREENSHOT_02_8d8853de-30fe-4aee-a882-d04de7359708.png?v=1772588953",
+    "observed": "Official three-character gallery: soft directional light, bright painted armour, darker creases, readable skin, cool reflective edges and cyan accents. Browser gallery inspected directly."
+  },
+  "diagnosis": [
+    "The original vendor material shader GUID had no matching imported shader asset.",
+    "The project replacement used flat ambient and Lambert colour without PBR reflection or shadow/depth passes.",
+    "Shared palette masks were omitted, and full-body recolouring washed out armour, hands and trim.",
+    "The portrait key illuminated the back of the characters."
+  ],
+  "shader": "JunkyardRocketClub/Assets/JunkyardRocketClub/Shaders/SidekickAvatar.shader",
+  "changes": {
+    "lighting": "URP PBR main/additional lighting, shadow response, reflection probes, restrained rim and a small MR readability fill.",
+    "materialResponse": "Matte skin, softly reflective painted armour, palette smoothness and emissive accents.",
+    "colour": "Preserve skin, ivory armour and trim; apply character colour to saturated fabric regions. Fox uses the original wardrobe palette.",
+    "passes": [
+      "MeadowAvatar / UniversalForwardOnly",
+      "ShadowCaster",
+      "DepthOnly",
+      "DepthNormalsOnly"
+    ],
+    "textures": "Original colour atlas plus one 32x32 linear packed mask (detail, non-skin region, smoothness, emission). Point sampling, no mipmaps or compression.",
+    "sourceDependencies": "Restored the exact official Shader Graph GUID and eleven small shared texture assets from the vendor tool release, without importing its editor or runtime scripts.",
+    "previews": "Updated all six portraits and six face thumbnails using the same live materials and a front-facing soft key.",
+    "preserved": "Avatar catalogue IDs, mesh assets, tracking bones, head/wrist/finger retargeting, multiplayer transport and menu behaviour."
+  },
+  "materialControls": [
+    "Metallic",
+    "Smoothness",
+    "AmbientStrength",
+    "FillStrength",
+    "FillColor",
+    "RimStrength",
+    "RimPower",
+    "RimColor",
+    "EmissionStrength",
+    "ReadabilityFloor",
+    "Exposure",
+    "StyleMix",
+    "ClothingColor"
+  ],
+  "renderingBudget": "One main-light shadow caster each for head, torso and two arms per avatar. Gloves receive shadows but do not cast them. No new outline, bloom feature, runtime portrait camera, realtime reflection capture or pipeline quality change.",
+  "validation": {
+    "shaderAudit": "shader-audit.json",
+    "shaderSupported": true,
+    "shaderErrors": 0,
+    "originalShaderRestored": true,
+    "uiReport": "ui-acceptance.json",
+    "uiChecks": 125,
+    "uiPassed": true,
+    "avatarRegression": "passed",
+    "buildRun": false,
+    "headsetValidated": false,
+    "avatarChecks": 111,
+    "avatarRuntimeErrors": 0,
+    "avatarReport": "avatar-acceptance.json"
+  },
+  "comparison": "material-comparison.png",
+  "comparisonConditions": "The before baseline uses the same corrected frontal key direction. The final version also enables soft self-shadow response and restores the original fox fabric colour; this compares the material adaptation as a whole, not an isolated single-uniform change.",
+  "latestSoftShading": "../XRAvatarSoftShading/implementation.json"
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "title": "Meta · Hands Interaction Types",
+    "url": "https://developers.meta.com/vr/design/hands-interaction-types/",
+    "read": "2026-11-02",
+    "used_for": [
+      "近距食指触碰、远距射线捏合、直接抓取分别建模",
+      "明确深度及成功反馈",
+      "官方公开建议触碰至少22×22mm、间距12mm；本方案采用更宽松目标"
+    ]
+  },
+  {
+    "title": "Meta · Hands Best Practices",
+    "url": "https://developers.meta.com/vr/design/hands-best-practices/",
+    "read": "2026-11-02",
+    "used_for": [
+      "减少手势种类、单手顺序操作",
+      "减少过伸和长时间抬手",
+      "真实世界可理解的实体操作"
+    ]
+  },
+  {
+    "title": "Meta · Ray Casting Best Practices",
+    "url": "https://developers.meta.com/vr/design/raycasting_bp/",
+    "read": "2026-11-02",
+    "used_for": [
+      "持续浏览支持间接交互",
+      "目标消歧与一致捏合",
+      "视觉和声音反馈"
+    ]
+  },
+  {
+    "title": "Microsoft · Typography",
+    "url": "https://learn.microsoft.com/en-us/windows/mixed-reality/design/typography",
+    "read": "2026-11-02",
+    "used_for": [
+      "名称、数值、单位、状态的字号层级",
+      "深色稳定文字衬底",
+      "按角尺寸检验，而非桌面像素"
+    ]
+  },
+  {
+    "title": "Microsoft · Button",
+    "url": "https://learn.microsoft.com/en-us/windows/mixed-reality/design/button",
+    "read": "2026-11-02",
+    "used_for": [
+      "共用背板分组以降低噪声",
+      "接近、聚焦、按压、触发的不同反馈",
+      "避免透明触碰面造成深度歧义"
+    ]
+  },
+  {
+    "title": "Microsoft · Comfort",
+    "url": "https://learn.microsoft.com/en-us/windows/mixed-reality/design/comfort",
+    "read": "2026-11-02",
+    "used_for": [
+      "避免频繁近远跳焦",
+      "固定深度的短时近距操作",
+      "头显设备差异，不能把HoloLens光学参数当作Quest参数"
+    ]
+  },
+  {
+    "title": "Unity XRI · Poke Interactions with 3D Objects",
+    "url": "https://docs.unity.cn/Packages/com.unity.xr.interaction.toolkit@3.6/manual/poke-interactables-guide-3d-objects.html",
+    "read": "2026-11-02",
+    "used_for": [
+      "XR Simple Interactable与Poke Filter",
+      "可视按压件和碰撞面分离",
+      "官方Starter Assets中的Poke Follow Affordance"
+    ]
+  }
+]

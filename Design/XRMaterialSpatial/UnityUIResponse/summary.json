@@ -1,0 +1,45 @@
+{
+  "date": "2026-11-03",
+  "mode": "Unity Editor, native XRI pose/input fixtures",
+  "built": false,
+  "installed": false,
+  "headsetValidated": false,
+  "sources": [
+    "https://developers.meta.com/vr/design/touch_bp/",
+    "https://developers.meta.com/vr/design/buttons_specs/",
+    "https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.6/manual/xr-poke-filter.html",
+    "https://docs.unity.com/en-us/engine/6000.6/manual/best-practice-guides/bpg-uiad-index/optimizing-performance"
+  ],
+  "changes": [
+    "Per-hand native poke surface with 2 mm press tolerance and 6 mm release hysteresis",
+    "Index poke only for UI; native near grab for objects; far casting remains disabled",
+    "Stable raised popover transforms; opacity-only entry; immediate non-moving hover/press feedback",
+    "Native UI surface binds after initial layout independently of sparse full refresh",
+    "Thin idle UI collider expands only for a raised popover or an active press",
+    "Change-driven critical UI, per-frame sliders/replay, lightweight live readouts; full polling fallback every 0.5 seconds while idle",
+    "Cache frequently used UI nodes and unchanged localization; stop refreshing hidden legacy console",
+    "Preserve original refresh for non-XR pour paths"
+  ],
+  "performance": {
+    "samplesPerRun": 80,
+    "fullRefreshMeanMsBefore": 2.3274425,
+    "fullRefreshMeanMsAfter": 0.9948137499999999,
+    "idleFullRefreshesInTwoSecondsBefore": 17,
+    "idleFullRefreshesInTwoSecondsAfter": 3,
+    "scope": "Editor main-thread method cost and refresh frequency, not headset FPS or end-to-end hand latency",
+    "allocationCounter": "Not used: runtime reported zero for both samples"
+  },
+  "verification": {
+    "nativeInput": {
+      "passed": true,
+      "checks": 25,
+      "errors": []
+    },
+    "completeGameLoop": {
+      "passed": true,
+      "checks": 220,
+      "errors": []
+    },
+    "optimizedProfilePassed": true
+  }
+}

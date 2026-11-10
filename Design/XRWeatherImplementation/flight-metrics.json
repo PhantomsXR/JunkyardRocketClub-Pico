@@ -1,0 +1,44 @@
+{
+    "flights": [
+        {
+            "weather": "Rain",
+            "hash": "163dc12e4e0d9cd1aa7356b2d316cf3dd606100daad72dcb4baeced4e427ac06",
+            "peak": 28.0365047454834,
+            "duration": 7.31942081451416,
+            "initialMass": 0.27850303053855896,
+            "initialPressure": 47.86762619018555,
+            "temperature": 285.1499938964844,
+            "lateralDistance": 7.8442463874816895
+        },
+        {
+            "weather": "Snow",
+            "hash": "420de386448128808b8bc27005127cec059874178db3caf4f7f21ba2c066194d",
+            "peak": 28.05991554260254,
+            "duration": 6.3749799728393555,
+            "initialMass": 0.27751919627189636,
+            "initialPressure": 47.4559326171875,
+            "temperature": 268.1499938964844,
+            "lateralDistance": 5.411839962005615
+        },
+        {
+            "weather": "Typhoon",
+            "hash": "e509e1fca90cdf16273c8c8fafa2cde9ebd6a006ca065356f4fe05f513a7dfc5",
+            "peak": 24.891515731811523,
+            "duration": 7.111088275909424,
+            "initialMass": 0.2805008888244629,
+            "initialPressure": 47.933807373046875,
+            "temperature": 289.1499938964844,
+            "lateralDistance": 30.96630096435547
+        },
+        {
+            "weather": "Clear",
+            "hash": "3256716ce431cd0d5035ed936b9b44642ec086b909d34eeb4373b94aaabcef5c",
+            "peak": 28.922985076904297,
+            "duration": 6.9027557373046875,
+            "initialMass": 0.2768744230270386,
+            "initialPressure": 48.0,
+            "temperature": 293.1499938964844,
+            "lateralDistance": 4.504866600036621
+        }
+    ]
+}

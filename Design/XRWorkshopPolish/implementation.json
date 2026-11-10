@@ -1,0 +1,57 @@
+{
+  "changes": {
+    "flightReturn": "During countdown/flight/settlement waiting, retain the existing disk and goal tooltip as passive status. Returning to assembly opens materials; missing bottle/nozzle selects the corresponding category. No damaged part is recreated for free.",
+    "avatarDock": "Hide the redundant parts dock control, retain the existing apply/back actions and gap-centering behavior.",
+    "paging": "One shared pager builder uses the existing material capsule buttons, hit geometry, stylesheet, positions and caption. Main menu and avatar category pages contain at most four choices. All menu entries remain reachable. Single-page material/avatar lists do not create a pager; multi-page lists keep backward navigation on the last page.",
+    "avatarPurchases": "Click an item to open the existing material tag shell and following tether. The tag shows the current store price and explicit confirm purchase. Charge the existing transaction once before previewing a paid replacement; owned/free choices use without payment. Apply does not charge for an already purchased choice. Store-preview entry uses the same confirmation path.",
+    "questPassthrough": "Official Unity OpenXR Meta 2.7.0, AR Foundation 6.6.0, composition layers 2.4.0. Android camera/session/composition features enabled. Existing tracked camera gets an ARCameraManager only on a supporting runtime; Free MR enables the compositor layer and clears with alpha zero. Pre-placement can use passthrough. Raw camera-image support stays disabled.",
+    "tabletopBackground": "Tabletop renders the existing stereo Meadow gradient sky with opaque output on device and Editor; returning from Free MR stops passthrough and restores that sky."
+  },
+  "preserved": [
+    "Material item count and authored category/item/pager positions",
+    "Original row entrance/exit and page-motion implementation",
+    "Original window animation, avatar replacement effects, T pose and scene transitions",
+    "Existing prices and inventory/purchase transactions",
+    "Free MR weather exclusion"
+  ],
+  "validation": {
+    "passed": true,
+    "checks": 130,
+    "reports": [
+      {
+        "name": "avatar-menu-and-environment",
+        "passed": true,
+        "checks": 29,
+        "errors": []
+      },
+      {
+        "name": "complete-flight-and-return",
+        "passed": true,
+        "checks": 44,
+        "errors": []
+      },
+      {
+        "name": "original-material-animations",
+        "passed": true,
+        "checks": 24,
+        "errors": []
+      },
+      {
+        "name": "original-avatar-and-scene-animations",
+        "passed": true,
+        "checks": 33,
+        "errors": []
+      }
+    ],
+    "headsetValidated": false,
+    "buildRun": false,
+    "editorStopped": true
+  },
+  "limits": "Quest compositor output needs a later on-device validation; no APK or player build was produced.",
+  "references": [
+    {
+      "title": "Official Meta passthrough setup and camera-manager control",
+      "url": "https://docs.unity.cn/Packages/com.unity.xr.meta-openxr@2.4/manual/features/camera.html"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "updated_at": "2026-11-04T03:52:16.795909+08:00",
+  "changes": [
+    "Shared seven-slot -54 to +54 degree grid for both arcs around the rocket",
+    "All tile canvases retain the same placed-frame orientation instead of individual yaw twists",
+    "Uniform 100 x 100 tile dimensions, including primary and paging controls",
+    "Visible line icon bounds are centered and normalized inside a common 36 x 36 box",
+    "All tile captions and pagination share a -32 unit font baseline and one-line layout",
+    "Partial pages are arranged symmetrically around the rocket axis",
+    "Popover headings retain a common orientation while their position remains local to the item"
+  ],
+  "visual_review": [
+    "5 materials",
+    "4 materials",
+    "2 materials",
+    "local material popover"
+  ],
+  "regression": {
+    "passed": true,
+    "checks": 86,
+    "runtime_errors": 0
+  },
+  "build_run": false,
+  "headset_validated": false
+}

@@ -1,0 +1,154 @@
+[
+  {
+    "file": "Assets/JunkyardRocketClub/Runtime/Core/ClubLaunchSupplies.cs",
+    "sha256": "6c5174afa1c342a290c2b31414c807b0004d96684c2e009abe7572374b39722e",
+    "new": true
+  },
+  {
+    "file": "Assets/JunkyardRocketClub/Runtime/Core/WorkshopShop.cs",
+    "sha256": "39b41a8e2ca8ebc3ddc2e464ab6cda70d4e30da8b5a12fd195edf9605ff20d88",
+    "new": false
+  },
+  {
+    "file": "Assets/JunkyardRocketClub/Runtime/Core/ClubMaterialInventory.cs",
+    "sha256": "4c7cd2c6b3c87ecbab42fce0106d14a44eea3ced1bce9e3579d4f99bdd53c671",
+    "new": false
+  },
+  {
+    "file": "Assets/JunkyardRocketClub/Runtime/Core/ClubEconomy.cs",
+    "sha256": "1610fc9f0b494d377a3e74e7ce518752da9ec68a7e3bcb2eda95798909ebefbf",
+    "new": false
+  },
+  {
+    "file": "Assets/JunkyardRocketClub/Runtime/Core/RocketPartDefinition.cs",
+    "sha256": "cbc8851c089c255b9ab2ba4993d906486062c235fdd2ca29ae33acf0c171fb5c",
+    "new": false
+  },
+  {
+    "file": "Assets/JunkyardRocketClub/Runtime/Core/FlightReport.cs",
+    "sha256": "1a41164858bf1925b4dd60aac7dc5d6f9026997bd93fe250dedc0114ff50232e",
+    "new": false
+  },
+  {
+    "file": "Assets/JunkyardRocketClub/Runtime/Core/WorkshopSession.cs",
+    "sha256": "10cd17fd588c211f1e3759759fd4b8c28623ed6958a2738af2e033452b824715",
+    "new": false
+  },
+  {
+    "file": "Assets/JunkyardRocketClub/Runtime/Assembly/WorkshopMaterialRecovery.cs",
+    "sha256": "f7931c1fd73fcafd34084ea207fa12645e137c83677aa1cf1d9f064c48e8fa6b",
+    "new": false
+  },
+  {
+    "file": "Assets/JunkyardRocketClub/Runtime/XR/XRToolkitBench.cs",
+    "sha256": "92d2c4b96f6541e89a2d36794223059be763c91d87c21f8dfce5e3ebe92e99ba",
+    "new": false
+  },
+  {
+    "file": "Assets/JunkyardRocketClub/Runtime/Verification/HeightVerificationWorld.cs",
+    "sha256": "7559fc5459750f2cd6ced5e433a51a21d3c39a72b3df2c6e62c2d0469af54aee",
+    "new": false
+  },
+  {
+    "file": "Assets/JunkyardRocketClub/Runtime/HeightWorkshop/HeightTrustedSimulation.cs",
+    "sha256": "b6bcbed40eec60cbfdc6741de560ae852eabdd4ab0dba635d2a714b75bf4b8a9",
+    "new": false
+  },
+  {
+    "file": "Assets/JunkyardRocketClub/Runtime/HeightWorkshop/HeightMaterialFlow.cs",
+    "sha256": "5b9c231bcb2032146fbf6bb283d012fb708cbf6b73b5bfd73f2f8a787d2c3bdf",
+    "new": false
+  },
+  {
+    "file": "Assets/JunkyardRocketClub/Runtime/HeightWorkshop/HeightModuleArt.cs",
+    "sha256": "67f518240e06e66a922a1c72cee3fba7aa78ab6f3d085e0a3d22ecdb43ea3752",
+    "new": false
+  },
+  {
+    "file": "Assets/JunkyardRocketClub/Runtime/HeightWorkshop/HeightImpactPadVisual.cs",
+    "sha256": "f4b405b79e05d2dc6d97ca18e7ee08b727d6c5eb5ec6515ff8b907949e177c1a",
+    "new": true
+  },
+  {
+    "file": "Assets/JunkyardRocketClub/Runtime/HeightWorkshop/HeightBuildGraph.cs",
+    "sha256": "9244a166c0de965f02906a5ea51c7506bd06916f437d440f752ca80dcfb61683",
+    "new": false
+  },
+  {
+    "file": "Assets/JunkyardRocketClub/Runtime/HeightWorkshop/HeightSettlementContent.cs",
+    "sha256": "10e27d0ec99555e66b4d3d2efc7012f2a3be66dd10232fc0e9b105d3fab4ac37",
+    "new": false
+  },
+  {
+    "file": "Assets/JunkyardRocketClub/Runtime/HeightWorkshop/HeightGasExperiments.cs",
+    "sha256": "df47120bc69b3f47288058440f96363255f981813ea09d3ac004fdc44152a99c",
+    "new": false
+  },
+  {
+    "file": "Assets/JunkyardRocketClub/Runtime/HeightWorkshop/HeightPartCatalog.cs",
+    "sha256": "ee0c6a7aa3fe5ca4842b625aa93d231126f577809c313700f24000849a56b72f",
+    "new": false
+  },
+  {
+    "file": "Assets/JunkyardRocketClub/Runtime/HeightWorkshop/HeightExperimentFeedback.cs",
+    "sha256": "ce510f129c9005acc5e1ca92f063dae8bc94ec9099f0a8b570a265cce0de25c4",
+    "new": false
+  },
+  {
+    "file": "Assets/JunkyardRocketClub/Runtime/HeightWorkshop/HeightEconomyUI.cs",
+    "sha256": "7d6ab76387d2e5d0c53afbc9bd39714a3a16aab9cdea4ec264b9e6475f2035f3",
+    "new": false
+  },
+  {
+    "file": "Assets/JunkyardRocketClub/Editor/ClubEconomyFlatValidation.cs",
+    "sha256": "f56bd02486156d1410ac7ddbc6fef1dc6b159212a03b04024bbcdb28388bb9a6",
+    "new": false
+  },
+  {
+    "file": "Assets/JunkyardRocketClub/Editor/XREconomyValidation.cs",
+    "sha256": "0397e7ce68298a2909e68491b4f454d03ccfe43932c7b3adffb3cd45da084eed",
+    "new": false
+  },
+  {
+    "file": "Assets/JunkyardRocketClub/Editor/MaterialEconomyBalanceAudit.cs",
+    "sha256": "0cb7287a0df7fd14c8b5c96ee6fff99b2c8eaafd333e7effc88f5de691bc96bb",
+    "new": false
+  },
+  {
+    "file": "Assets/JunkyardRocketClub/Editor/LaunchSuppliesValidation.cs",
+    "sha256": "48e2ee10dcf22e89ec3672c84eb308d99875ba0c0bfcd9945f4741d2ee3048f9",
+    "new": true
+  },
+  {
+    "file": "Assets/JunkyardRocketClub/Editor/MaterialEconomyValidation.cs",
+    "sha256": "a84ccd9cb90c3b5485ce0f2c02b4ca3baee26cba405d2f9b65519130e36ecb95",
+    "new": false
+  },
+  {
+    "file": "Assets/JunkyardRocketClub/Editor/MaterialEconomyFlightValidation.cs",
+    "sha256": "68a6196aa61aef868d84444bac61a45984a4d2c8a78c4251cba245adcd669aae",
+    "new": false
+  },
+  {
+    "file": "Assets/JunkyardRocketClub/Resources/ClubEconomyRules.json",
+    "sha256": "8728fb242075af8523d37d6ead0156f23099af135779738e92f132f04b405b89",
+    "new": false
+  },
+  {
+    "file": "Assets/JunkyardRocketClub/Resources/HeightParts.json",
+    "sha256": "96432601b3256618baaf52fe90927b661e0f2a8f4a9a7de7abdd4de6deeddb25",
+    "new": false
+  },
+  {
+    "file": "Assets/Docs/Junkyard_Rocket_Club_GDD_v1.0.md",
+    "sha256": "75b62ea7afb3615a5fa0b8e6ac19966b76c839c3efe64eccc3c1441659cc9f44"
+  },
+  {
+    "file": "Assets/Docs/PC_Mobile_GDD_Implementation.md",
+    "sha256": "c52d846b2901519401b70bff1fd617e6467bcd48f74b27f6616fc7df2282d4b1"
+  },
+  {
+    "file": "Assets/JunkyardRocketClub/Verification/HeightVerificationWorld.asset",
+    "sha256": "22fa5186ab21557faeccee80e0c55375ed3685ccf64fd8e77c32c069ecf28785"
+  }
+]

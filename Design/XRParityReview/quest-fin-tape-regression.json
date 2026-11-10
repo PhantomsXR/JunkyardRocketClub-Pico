@@ -1,0 +1,25 @@
+{
+    "passed": true,
+    "buildRun": false,
+    "headsetValidated": false,
+    "failure": "",
+    "checks": [
+        "MR workshop renders native world-space UI Toolkit documents",
+        "Workshop creates no uGUI canvases, buttons, text or rendered texture bridge",
+        "Native XRI UI Toolkit input and panel input configuration are enabled",
+        "The single red small fin detaches into stock",
+        "The detached simulation mesh hides in the same frame",
+        "Dispense F02 ×3",
+        "Install F02 ×3",
+        "Dispense R01 ×1",
+        "Install R01 ×1",
+        "The detached small fin remains visible as the real material-area pickup",
+        "Parked simulation parts and the unused tape roll stay hidden during MR assembly",
+        "Tape stays on the bottle after a single small-fin to three large-fin swap",
+        "Flight recording contains only the three installed large fins",
+        "The detached simulation fin cannot reappear beside the flying rocket",
+        "The flight presenter does not recreate the removed small fin",
+        "Loose simulation fins and tape remain hidden after liftoff in headset mode"
+    ],
+    "errors": []
+}

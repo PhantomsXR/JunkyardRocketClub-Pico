@@ -1,0 +1,61 @@
+Park · Bark cast=On receive=True materials=Bark shader=Universal Render Pipeline/Lit shadowPass=1
+Park · Butter cast=On receive=True materials=Butter shader=Universal Render Pipeline/Lit shadowPass=1
+Park · Cedar cast=On receive=True materials=Cedar shader=Universal Render Pipeline/Lit shadowPass=1
+Park · Coral cast=On receive=True materials=Coral shader=Universal Render Pipeline/Lit shadowPass=1
+Park · Cream cast=On receive=True materials=Cream shader=Universal Render Pipeline/Lit shadowPass=1
+Park · Forest cast=On receive=True materials=Forest shader=Universal Render Pipeline/Lit shadowPass=1
+Park · Glass cast=On receive=True materials=Glass shader=Universal Render Pipeline/Lit shadowPass=1
+Park · Meadow cast=On receive=True materials=Meadow shader=JRC/XR/Meadow Surface shadowPass=-1
+Park · Mint cast=On receive=True materials=Mint shader=Universal Render Pipeline/Lit shadowPass=1
+Park · Sand cast=On receive=True materials=Sand shader=Universal Render Pipeline/Lit shadowPass=1
+Park · Stone cast=On receive=True materials=Stone shader=Universal Render Pipeline/Lit shadowPass=1
+Park · Teal cast=On receive=True materials=Teal shader=Universal Render Pipeline/Lit shadowPass=1
+Turquoise pond · shoreline shader cast=Off receive=True materials=Pond shader=JunkyardRocketClub/Lakeside Water shadowPass=-1
+Pad · Coral cast=On receive=True materials=Coral shader=Universal Render Pipeline/Lit shadowPass=1
+Pad · Cream cast=On receive=True materials=Cream shader=Universal Render Pipeline/Lit shadowPass=1
+Pad · Ink cast=On receive=True materials=Ink shader=Universal Render Pipeline/Lit shadowPass=1
+Pad · MeadowLight cast=On receive=True materials=MeadowLight shader=Universal Render Pipeline/Lit shadowPass=1
+Pad · Stone cast=On receive=True materials=Stone shader=Universal Render Pipeline/Lit shadowPass=1
+Participant number cast=Off receive=False materials=LiberationSans SDF Material shader=TextMeshPro/Mobile/Distance Field shadowPass=-1
+Pad · Coral cast=On receive=True materials=Coral shader=Universal Render Pipeline/Lit shadowPass=1
+Pad · Cream cast=On receive=True materials=Cream shader=Universal Render Pipeline/Lit shadowPass=1
+Pad · Ink cast=On receive=True materials=Ink shader=Universal Render Pipeline/Lit shadowPass=1
+Pad · MeadowLight cast=On receive=True materials=MeadowLight shader=Universal Render Pipeline/Lit shadowPass=1
+Pad · Stone cast=On receive=True materials=Stone shader=Universal Render Pipeline/Lit shadowPass=1
+Participant number cast=Off receive=False materials=LiberationSans SDF Material shader=TextMeshPro/Mobile/Distance Field shadowPass=-1
+Pad · Coral cast=On receive=True materials=Coral shader=Universal Render Pipeline/Lit shadowPass=1
+Pad · Cream cast=On receive=True materials=Cream shader=Universal Render Pipeline/Lit shadowPass=1
+Pad · Ink cast=On receive=True materials=Ink shader=Universal Render Pipeline/Lit shadowPass=1
+Pad · MeadowLight cast=On receive=True materials=MeadowLight shader=Universal Render Pipeline/Lit shadowPass=1
+Pad · Stone cast=On receive=True materials=Stone shader=Universal Render Pipeline/Lit shadowPass=1
+Participant number cast=Off receive=False materials=LiberationSans SDF Material shader=TextMeshPro/Mobile/Distance Field shadowPass=-1
+Pad · Coral cast=On receive=True materials=Coral shader=Universal Render Pipeline/Lit shadowPass=1
+Pad · Cream cast=On receive=True materials=Cream shader=Universal Render Pipeline/Lit shadowPass=1
+Pad · Ink cast=On receive=True materials=Ink shader=Universal Render Pipeline/Lit shadowPass=1
+Pad · MeadowLight cast=On receive=True materials=MeadowLight shader=Universal Render Pipeline/Lit shadowPass=1
+Pad · Stone cast=On receive=True materials=Stone shader=Universal Render Pipeline/Lit shadowPass=1
+Participant number cast=Off receive=False materials=LiberationSans SDF Material shader=TextMeshPro/Mobile/Distance Field shadowPass=-1
+Rooted grass · GPU wind and contact cast=Off receive=True materials=InteractiveMeadow shader=JRC/XR/Interactive Meadow shadowPass=-1
+Meadow apron · feather into real tabletop cast=Off receive=True materials=MeadowFeather shader=JRC/XR/Meadow Surface shadowPass=-1
+Tree_001_low cast=On receive=True materials=Tree_01 shader=Shader Graphs/Layered shadowPass=2,Tree_leaves_01 shader=Shader Graphs/Leaves shadowPass=2
+Tree_002_low cast=On receive=True materials=Tree_02 shader=Shader Graphs/Layered shadowPass=2,Tree_leaves_02 shader=Shader Graphs/Leaves shadowPass=2
+Tree_003_low cast=On receive=True materials=Tree_03 shader=Shader Graphs/Layered shadowPass=2,Tree_leaves_03 shader=Shader Graphs/Leaves shadowPass=2
+Tree_002_low cast=On receive=True materials=Tree_02 shader=Shader Graphs/Layered shadowPass=2,Tree_leaves_02 shader=Shader Graphs/Leaves shadowPass=2
+Tree_001_low cast=On receive=True materials=Tree_01 shader=Shader Graphs/Layered shadowPass=2,Tree_leaves_01 shader=Shader Graphs/Leaves shadowPass=2
+Tree_003_low cast=On receive=True materials=Tree_03 shader=Shader Graphs/Layered shadowPass=2,Tree_leaves_03 shader=Shader Graphs/Leaves shadowPass=2
+Meadow · Shrubs_02 cast=On receive=True materials=Shrub_02 shader=Shader Graphs/Leaves shadowPass=2
+Meadow · Shrubs_01 cast=On receive=True materials=Shrub_01 shader=Shader Graphs/Leaves shadowPass=2
+Meadow · Shrubs_03 cast=On receive=True materials=Shrub_03 shader=Shader Graphs/Leaves shadowPass=2
+Meadow · Shrubs_03 cast=On receive=True materials=Shrub_03 shader=Shader Graphs/Leaves shadowPass=2
+Meadow · Shrubs_01 cast=On receive=True materials=Shrub_01 shader=Shader Graphs/Leaves shadowPass=2
+Meadow · Shrubs_02 cast=On receive=True materials=Shrub_02 shader=Shader Graphs/Leaves shadowPass=2
+Meadow · Shrubs_03 cast=On receive=True materials=Shrub_03 shader=Shader Graphs/Leaves shadowPass=2
+Meadow · Shrubs_03 cast=On receive=True materials=Shrub_03 shader=Shader Graphs/Leaves shadowPass=2
+Meadow · Shrubs_02 cast=On receive=True materials=Shrub_02 shader=Shader Graphs/Leaves shadowPass=2
+Meadow · Shrubs_01 cast=On receive=True materials=Shrub_01 shader=Shader Graphs/Leaves shadowPass=2
+Meadow · Shrubs_02 cast=On receive=True materials=Shrub_02 shader=Shader Graphs/Leaves shadowPass=2
+Meadow · Shrubs_01 cast=On receive=True materials=Shrub_01 shader=Shader Graphs/Leaves shadowPass=2
+Meadow · Flower_01_1 cast=On receive=True materials=Flowers shader=Shader Graphs/Flower shadowPass=-1
+Meadow · fluffy groundcover cast=Off receive=True materials=FluffyGroundcover shader=JRC/XR/Fluffy Groundcover shadowPass=1
+WindSock_0 cast=Off receive=True materials=WindCoral shader=Universal Render Pipeline/Lit shadowPass=1,WindCream shader=Universal Render Pipeline/Lit shadowPass=1
+WindSock_1 cast=Off receive=True materials=WindCoral shader=Universal Render Pipeline/Lit shadowPass=1,WindCream shader=Universal Render Pipeline/Lit shadowPass=1

@@ -1,0 +1,37 @@
+{
+  "units": "metres",
+  "index": {
+    "width": 0.38,
+    "depth": 0.19,
+    "touchTarget": 0.066,
+    "gap": 0.014,
+    "visibleItems": 4
+  },
+  "sample": {
+    "height": 0.155,
+    "position": [
+      -0.19,
+      0.65,
+      1.135
+    ]
+  },
+  "eye": [
+    0,
+    -0.12,
+    1.48
+  ],
+  "context": "miniature rocket only; no virtual desk",
+  "assets": "existing BottleSmall.fbx and official XR Hands RightHand.fbx",
+  "limitations": [
+    "static hand reach pose, not validated grab pose",
+    "neutral studio, not passthrough capture",
+    "inspectable spatial layout, not running XR input",
+    "unlock confirmation shown as a separate intentional action"
+  ],
+  "renders": [
+    "browse-eye.png",
+    "browse-side.png",
+    "unlock-eye.png",
+    "pickup-eye.png"
+  ]
+}

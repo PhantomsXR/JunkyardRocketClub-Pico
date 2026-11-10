@@ -1,0 +1,61 @@
+{
+  "device": "Quest 3S",
+  "researchSaved": true,
+  "awardedInNewFlight": true,
+  "userConfirmedCompletion": true,
+  "readOnlyVerification": true,
+  "newDamagePromptsInstalled": false,
+  "builtOrInstalledThisTurn": false,
+  "flights": [
+    {
+      "flight": "bb3a4a0a",
+      "fillPercent": 7,
+      "pressure": 30.0,
+      "height": 8.59,
+      "completed": true,
+      "landed": true,
+      "failure": "",
+      "comparison": "repeat",
+      "baseline": "",
+      "research": [],
+      "materials": [
+        {
+          "part": "B01",
+          "state": 2,
+          "reason": "接地冲击"
+        },
+        {
+          "part": "P01",
+          "state": 1,
+          "reason": "陆地回收"
+        }
+      ]
+    },
+    {
+      "flight": "1970ceaf",
+      "fillPercent": 19,
+      "pressure": 30.0,
+      "height": 17.33,
+      "completed": true,
+      "landed": true,
+      "failure": "",
+      "comparison": "液量",
+      "baseline": "bb3a4a0a",
+      "research": [
+        "water-control"
+      ],
+      "materials": [
+        {
+          "part": "B01",
+          "state": 2,
+          "reason": "接地冲击"
+        },
+        {
+          "part": "P01",
+          "state": 2,
+          "reason": "接地冲击"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,468 @@
+{
+  "assumptions": [
+    "Planning ledger only, not measured player behavior or physics.",
+    "Two qualifying flights per commission; failed attempts and their time are not modeled.",
+    "Basic research gifts are assumed eventually earned; the totals describe collection costs, not a fresh-save progression simulation.",
+    "Unique wardrobe pieces count once. Preset bundles are excluded to avoid double counting.",
+    "Research and experiment-variety conditions must be met separately; prices do not bypass them."
+  ],
+  "totals": {
+    "materials_after_research": 780,
+    "avatar_parts": 1000,
+    "scenes": 1050,
+    "complete_collection": 2830
+  },
+  "policies": {
+    "materials_first": {
+      "completed": true,
+      "purchases": [
+        {
+          "item": "F03",
+          "commission": 1,
+          "qualifying_flights": 2,
+          "balance": 33
+        },
+        {
+          "item": "N03",
+          "commission": 2,
+          "qualifying_flights": 4,
+          "balance": 25
+        },
+        {
+          "item": "W02",
+          "commission": 3,
+          "qualifying_flights": 6,
+          "balance": 8
+        },
+        {
+          "item": "B04",
+          "commission": 5,
+          "qualifying_flights": 10,
+          "balance": 13
+        },
+        {
+          "item": "F04",
+          "commission": 7,
+          "qualifying_flights": 14,
+          "balance": 26
+        },
+        {
+          "item": "J02",
+          "commission": 8,
+          "qualifying_flights": 16,
+          "balance": 11
+        },
+        {
+          "item": "R02",
+          "commission": 10,
+          "qualifying_flights": 20,
+          "balance": 16
+        },
+        {
+          "item": "N04",
+          "commission": 12,
+          "qualifying_flights": 24,
+          "balance": 16
+        },
+        {
+          "item": "F06",
+          "commission": 14,
+          "qualifying_flights": 28,
+          "balance": 11
+        },
+        {
+          "item": "P04",
+          "commission": 16,
+          "qualifying_flights": 32,
+          "balance": 22
+        },
+        {
+          "item": "B05",
+          "commission": 18,
+          "qualifying_flights": 36,
+          "balance": 7
+        },
+        {
+          "item": "B08",
+          "commission": 21,
+          "qualifying_flights": 42,
+          "balance": 15
+        },
+        {
+          "item": "B06",
+          "commission": 24,
+          "qualifying_flights": 48,
+          "balance": 23
+        },
+        {
+          "item": "outfit:knight",
+          "commission": 28,
+          "qualifying_flights": 56,
+          "balance": 23
+        },
+        {
+          "item": "gloves:knight",
+          "commission": 30,
+          "qualifying_flights": 60,
+          "balance": 23
+        },
+        {
+          "item": "accessory:fox",
+          "commission": 35,
+          "qualifying_flights": 70,
+          "balance": 27
+        },
+        {
+          "item": "accessory:helmet",
+          "commission": 39,
+          "qualifying_flights": 78,
+          "balance": 35
+        },
+        {
+          "item": "accessory:hood",
+          "commission": 41,
+          "qualifying_flights": 82,
+          "balance": 13
+        },
+        {
+          "item": "palette:gold",
+          "commission": 45,
+          "qualifying_flights": 90,
+          "balance": 13
+        },
+        {
+          "item": "palette:midnight",
+          "commission": 50,
+          "qualifying_flights": 100,
+          "balance": 31
+        },
+        {
+          "item": "palette:sunrise",
+          "commission": 55,
+          "qualifying_flights": 110,
+          "balance": 7
+        },
+        {
+          "item": "scene:dusk",
+          "commission": 69,
+          "qualifying_flights": 138,
+          "balance": 1
+        },
+        {
+          "item": "scene:cool",
+          "commission": 88,
+          "qualifying_flights": 176,
+          "balance": 21
+        }
+      ],
+      "balance": 21
+    },
+    "fashion_first": {
+      "completed": true,
+      "purchases": [
+        {
+          "item": "outfit:knight",
+          "commission": 3,
+          "qualifying_flights": 6,
+          "balance": 3
+        },
+        {
+          "item": "gloves:knight",
+          "commission": 5,
+          "qualifying_flights": 10,
+          "balance": 3
+        },
+        {
+          "item": "accessory:fox",
+          "commission": 10,
+          "qualifying_flights": 20,
+          "balance": 11
+        },
+        {
+          "item": "accessory:helmet",
+          "commission": 14,
+          "qualifying_flights": 28,
+          "balance": 11
+        },
+        {
+          "item": "accessory:hood",
+          "commission": 17,
+          "qualifying_flights": 34,
+          "balance": 25
+        },
+        {
+          "item": "palette:gold",
+          "commission": 21,
+          "qualifying_flights": 42,
+          "balance": 25
+        },
+        {
+          "item": "palette:midnight",
+          "commission": 25,
+          "qualifying_flights": 50,
+          "balance": 11
+        },
+        {
+          "item": "palette:sunrise",
+          "commission": 31,
+          "qualifying_flights": 62,
+          "balance": 19
+        },
+        {
+          "item": "F03",
+          "commission": 32,
+          "qualifying_flights": 64,
+          "balance": 29
+        },
+        {
+          "item": "N03",
+          "commission": 33,
+          "qualifying_flights": 66,
+          "balance": 17
+        },
+        {
+          "item": "W02",
+          "commission": 34,
+          "qualifying_flights": 68,
+          "balance": 4
+        },
+        {
+          "item": "B04",
+          "commission": 36,
+          "qualifying_flights": 72,
+          "balance": 9
+        },
+        {
+          "item": "F04",
+          "commission": 38,
+          "qualifying_flights": 76,
+          "balance": 14
+        },
+        {
+          "item": "J02",
+          "commission": 40,
+          "qualifying_flights": 80,
+          "balance": 35
+        },
+        {
+          "item": "R02",
+          "commission": 41,
+          "qualifying_flights": 82,
+          "balance": 8
+        },
+        {
+          "item": "N04",
+          "commission": 43,
+          "qualifying_flights": 86,
+          "balance": 8
+        },
+        {
+          "item": "F06",
+          "commission": 45,
+          "qualifying_flights": 90,
+          "balance": 3
+        },
+        {
+          "item": "P04",
+          "commission": 47,
+          "qualifying_flights": 94,
+          "balance": 6
+        },
+        {
+          "item": "B05",
+          "commission": 50,
+          "qualifying_flights": 100,
+          "balance": 31
+        },
+        {
+          "item": "B08",
+          "commission": 52,
+          "qualifying_flights": 104,
+          "balance": 11
+        },
+        {
+          "item": "B06",
+          "commission": 55,
+          "qualifying_flights": 110,
+          "balance": 7
+        },
+        {
+          "item": "scene:dusk",
+          "commission": 69,
+          "qualifying_flights": 138,
+          "balance": 1
+        },
+        {
+          "item": "scene:cool",
+          "commission": 88,
+          "qualifying_flights": 176,
+          "balance": 21
+        }
+      ],
+      "balance": 21
+    },
+    "scenes_first": {
+      "completed": true,
+      "purchases": [
+        {
+          "item": "scene:dusk",
+          "commission": 14,
+          "qualifying_flights": 28,
+          "balance": 21
+        },
+        {
+          "item": "scene:cool",
+          "commission": 32,
+          "qualifying_flights": 64,
+          "balance": 9
+        },
+        {
+          "item": "F03",
+          "commission": 33,
+          "qualifying_flights": 66,
+          "balance": 7
+        },
+        {
+          "item": "N03",
+          "commission": 35,
+          "qualifying_flights": 70,
+          "balance": 27
+        },
+        {
+          "item": "W02",
+          "commission": 36,
+          "qualifying_flights": 72,
+          "balance": 14
+        },
+        {
+          "item": "B04",
+          "commission": 38,
+          "qualifying_flights": 76,
+          "balance": 19
+        },
+        {
+          "item": "F04",
+          "commission": 39,
+          "qualifying_flights": 78,
+          "balance": 0
+        },
+        {
+          "item": "J02",
+          "commission": 41,
+          "qualifying_flights": 82,
+          "balance": 13
+        },
+        {
+          "item": "R02",
+          "commission": 43,
+          "qualifying_flights": 86,
+          "balance": 18
+        },
+        {
+          "item": "N04",
+          "commission": 45,
+          "qualifying_flights": 90,
+          "balance": 18
+        },
+        {
+          "item": "F06",
+          "commission": 47,
+          "qualifying_flights": 94,
+          "balance": 21
+        },
+        {
+          "item": "P04",
+          "commission": 49,
+          "qualifying_flights": 98,
+          "balance": 24
+        },
+        {
+          "item": "B05",
+          "commission": 51,
+          "qualifying_flights": 102,
+          "balance": 9
+        },
+        {
+          "item": "B08",
+          "commission": 54,
+          "qualifying_flights": 108,
+          "balance": 21
+        },
+        {
+          "item": "B06",
+          "commission": 57,
+          "qualifying_flights": 114,
+          "balance": 25
+        },
+        {
+          "item": "outfit:knight",
+          "commission": 61,
+          "qualifying_flights": 122,
+          "balance": 25
+        },
+        {
+          "item": "gloves:knight",
+          "commission": 63,
+          "qualifying_flights": 126,
+          "balance": 33
+        },
+        {
+          "item": "accessory:fox",
+          "commission": 67,
+          "qualifying_flights": 134,
+          "balance": 1
+        },
+        {
+          "item": "accessory:helmet",
+          "commission": 71,
+          "qualifying_flights": 142,
+          "balance": 9
+        },
+        {
+          "item": "accessory:hood",
+          "commission": 74,
+          "qualifying_flights": 148,
+          "balance": 19
+        },
+        {
+          "item": "palette:gold",
+          "commission": 78,
+          "qualifying_flights": 156,
+          "balance": 19
+        },
+        {
+          "item": "palette:midnight",
+          "commission": 82,
+          "qualifying_flights": 164,
+          "balance": 5
+        },
+        {
+          "item": "palette:sunrise",
+          "commission": 88,
+          "qualifying_flights": 176,
+          "balance": 21
+        }
+      ],
+      "balance": 21
+    }
+  },
+  "multiplayer": {
+    "participation_per_submitted_round": 20,
+    "first_place_bonus": 4,
+    "repeated_snapshot_reward": 0
+  },
+  "sources": [
+    {
+      "url": "https://www.deeprockgalactic.com/season01-faq",
+      "lesson": "Protect basic gameplay progression from cosmetic spending; include play-based collection goals."
+    },
+    {
+      "url": "https://www.factorio.com/blog/post/fff-376",
+      "lesson": "Experiments can trigger access to related basic tools."
+    },
+    {
+      "url": "https://unity.com/how-to/design-balanced-in-game-economy-guide-part-3",
+      "lesson": "Check acquisition paths for different player motivations."
+    }
+  ]
+}

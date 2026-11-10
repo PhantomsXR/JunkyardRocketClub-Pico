@@ -1,0 +1,13 @@
+Embedded Unity XR Interaction Toolkit 3.6.1.
+
+XRPokeInteractor: dispatch native UI Toolkit input once after RegisterValidTargets instead of for every broad-phase collider. Rejected documents otherwise reset a valid press, producing repeated down/up events in a multi-document tabletop UI. Native XRI picking, poke thresholds and UI Toolkit event/capture handling remain in use.
+
+Retain this patch when updating the package, or remove it after verifying an upstream equivalent.
+
+XRUIToolkitHandler.Unregister: release/reset the tracked pointer before freeing its index, including manager-first teardown, so captures cannot survive scene restart.
+
+XRUIToolkitHandler.HandlePointerUpdate: finish capture at the last valid world ray before the offscreen reset move, preventing captured controls from jumping on release.
+
+XRUIToolkitManager: expose read-only native pointer counters and last hit for low-frequency Quest development diagnostics, so device hand tracking, native dispatch and document event delivery can be distinguished.
+
+XRUIToolkitManager.IsPointer: read-only mapping from tracked pointer ID to its native interactor, avoiding nearest-hand guesses during captured scroll gestures.

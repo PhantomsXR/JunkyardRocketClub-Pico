@@ -1,0 +1,22 @@
+{
+    "passed": false,
+    "buildRun": false,
+    "headsetValidated": false,
+    "failure": "System.InvalidOperationException: Primary action uses the active palette action color\n  at JunkyardRocketClub.Editor.XRHologramEditor+<>c__DisplayClass51_0.<RunDedicatedUIValidation>g__Check|1 (System.Boolean ok, System.String text) [0x00021] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/XRDedicatedUIValidation.cs:37 \n  at JunkyardRocketClub.Editor.XRHologramEditor.CheckSpatialSkin (JunkyardRocketClub.WorkshopSession session, System.Action`2[T1,T2] check) [0x000dc] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/XRSpatialUIValidation.cs:53 \n  at JunkyardRocketClub.Editor.XRHologramEditor.RunDedicatedUIValidation () [0x00a17] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/XRDedicatedUIValidation.cs:57 ",
+    "checks": [
+        "MR startup yields across measured stages before revealing the completed tabletop",
+        "MR startup skips hidden legacy catalogue cards and reuses the existing CJK font atlas",
+        "Staged initialization restores docked liquid visuals while the legacy environment remains hidden",
+        "Native XR boot never creates the mobile UI component or its UXML document",
+        "No active UI Toolkit document remains to intercept XR input",
+        "Independent world-space uGUI uses the native tracked-device graphic raycaster",
+        "The independent UI needs neither document colliders nor the previous custom poke filter",
+        "The active EventSystem uses Unity's native XR UI input module",
+        "UI follows the three-second palm placement anchor without moving the camera",
+        "Spatial surfaces use the supported shared glass shader",
+        "Glass controls share one material; no camera blur or per-button material instances",
+        "The old outlined gold control treatment is absent",
+        "Native Canvas includes glass interaction vertex data"
+    ],
+    "errors": []
+}

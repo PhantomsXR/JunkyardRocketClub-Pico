@@ -32,7 +32,7 @@ namespace JunkyardRocketClub
         public void Setup(WorkshopSession owner){session=owner;view=owner.rig.view;}
         public void Begin()
         {
-            if(session.Tabletop)return;
+            if(session.Tabletop||session.rig.NativeOrigin)return;
             if(!(session.rig.desktop||session.rig.touch)||watching)return;
             lookDevelopment=FindAnyObjectByType<WorkshopLookDevelopment>();if(lookDevelopment)lookDevelopment.SetFlightFocus(true);
             savedLocalPosition=view.transform.localPosition;savedLocalRotation=view.transform.localRotation;
@@ -45,7 +45,7 @@ namespace JunkyardRocketClub
         public void ReturnToBench(bool immediate=false)
         {
             if(!watching)return;
-            if(immediate||session.heightWorkshop.UI.ReduceMotion){RestorePose();Finish();return;}
+            if(immediate||session.progress.data.uiReduceMotion){RestorePose();Finish();return;}
             if(returning)return;returning=true;returnTime=0;poseReturned=false;
         }
         void RestorePose()
@@ -77,7 +77,7 @@ namespace JunkyardRocketClub
             if(session.phase==SessionPhase.Build){ReturnToBench();return;}
             if(session.phase!=SessionPhase.Flying)
             {
-                approach+=dt;float t=session.heightWorkshop.UI.ReduceMotion?1:Mathf.SmoothStep(0,1,Mathf.Clamp01(approach/.6f));
+                approach+=dt;float t=session.progress.data.uiReduceMotion?1:Mathf.SmoothStep(0,1,Mathf.Clamp01(approach/.6f));
                 view.transform.position=Vector3.Lerp(savedWorldPosition,session.launchPosition+Offset,t)+Vector3.up*Mathf.Sin(t*Mathf.PI)*.5f;
                 var look=Quaternion.LookRotation(session.launchPosition+Vector3.up*.07f-view.transform.position,Vector3.up);
                 view.transform.rotation=Quaternion.Slerp(savedWorldRotation,look,t);view.fieldOfView=Mathf.Lerp(savedFov,48,t);return;
@@ -86,15 +86,15 @@ namespace JunkyardRocketClub
             // Bound the positional lag so even a fast motor cannot outrun the framing.
             var bounds=session.heightWorkshop.Build.LocalBounds();var point=session.bottle.transform.TransformPoint(bounds.center);float gameDt=Mathf.Max(.001f,Time.deltaTime);
             float fit=Mathf.Max(.9f,Mathf.Max(bounds.size.y,bounds.size.x/view.aspect)/(2*Mathf.Tan(24*Mathf.Deg2Rad)*.36f));
-            focus=session.heightWorkshop.UI.ReduceMotion?point:Vector3.SmoothDamp(focus,point,ref focusVelocity,.10f,Mathf.Infinity,gameDt);
+            focus=session.progress.data.uiReduceMotion?point:Vector3.SmoothDamp(focus,point,ref focusVelocity,.10f,Mathf.Infinity,gameDt);
             focus=point+Vector3.ClampMagnitude(focus-point,Mathf.Min(.65f,fit*.12f));
-            wideBlend=session.heightWorkshop.UI.ReduceMotion?(Wide?2.5f:1):Mathf.Lerp(wideBlend,Wide?2.5f:1,1-Mathf.Exp(-dt*10));
-            flightTime+=dt;float framing=session.heightWorkshop.UI.ReduceMotion?1:Mathf.SmoothStep(0,1,Mathf.Clamp01(flightTime/.7f));var offset=Vector3.Lerp(Offset,FlightOffset,framing);
+            wideBlend=session.progress.data.uiReduceMotion?(Wide?2.5f:1):Mathf.Lerp(wideBlend,Wide?2.5f:1,1-Mathf.Exp(-dt*10));
+            flightTime+=dt;float framing=session.progress.data.uiReduceMotion?1:Mathf.SmoothStep(0,1,Mathf.Clamp01(flightTime/.7f));var offset=Vector3.Lerp(Offset,FlightOffset,framing);
             // Frame the actual design at a readable screen size; the wide view remains 2.5x farther.
             var cameraPosition=focus+offset.normalized*Mathf.Lerp(Offset.magnitude,fit,framing)*wideBlend;
             cameraPosition.y=Mathf.Max(cameraPosition.y,.65f);view.transform.position=cameraPosition;
             var rotation=Quaternion.LookRotation(point+Vector3.up*.06f-view.transform.position,Vector3.up);
-            view.transform.rotation=session.heightWorkshop.UI.ReduceMotion?rotation:Quaternion.Slerp(view.transform.rotation,rotation,1-Mathf.Exp(-22*gameDt));view.fieldOfView=48;
+            view.transform.rotation=session.progress.data.uiReduceMotion?rotation:Quaternion.Slerp(view.transform.rotation,rotation,1-Mathf.Exp(-22*gameDt));view.fieldOfView=48;
         }
         void OnDisable(){ReturnToBench(true);}
         void OnDestroy(){ReturnToBench(true);}

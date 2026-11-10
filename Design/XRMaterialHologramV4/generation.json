@@ -1,0 +1,19 @@
+{
+  "mode": "built-in image_gen",
+  "canvas": "hologram-material-canvas.png",
+  "prompt": "image-prompt.txt",
+  "reference": "../XRMaterialUXV3/material-stage-canvas.png",
+  "scope": "Single-player material interaction visual proposal",
+  "states": 6,
+  "reviewed": [
+    "Natural tracked hands with no controllers",
+    "Volumetric material projections above compact emitter",
+    "Three candidates or aggregate nodes",
+    "Permanent unlock semantics and explicit confirmation",
+    "Projected preview becomes a held virtual part",
+    "Original assembled rocket identity retained"
+  ],
+  "headset_validated": false,
+  "unity_implemented": false,
+  "build_run": false
+}

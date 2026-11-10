@@ -1,0 +1,297 @@
+{
+  "title": "装配 · 空间界面 V6",
+  "status": "UI/UX design review; Unity implementation pending review",
+  "scope": "仅评审单人装配阶段 UI/UX，不修改当前 Unity 场景或游戏规则",
+  "game_rules": "永久解锁、实际参数、兼容检查、原生安装事务、撤销重做均沿用现有规则",
+  "audit": [
+    {
+      "problem": "命令控件散落在桌沿，按钮边框和装饰同等抢眼",
+      "change": "动作围绕材料台与装配夹具分组；只强调一个阶段主操作，次级历史与调节按上下文出现"
+    },
+    {
+      "problem": "卡片名称、参数、拥有状态堆在同一小字号上",
+      "change": "名称作为标题；数值采用双列主读数，单位和字段名降级；拥有状态独立收尾"
+    },
+    {
+      "problem": "全透明区域把小屋和树木带入卡片，样品像平面贴片",
+      "change": "稳定的深色信息底衬，低透光学区；真实三维样品前凸，不与文字区共用抓取面"
+    },
+    {
+      "problem": "默认、聚焦、花钱解锁、拿取、预览和已安装缺少独立呈现",
+      "change": "定义完整状态语言；花钱集中确认，拿取后撤下其他候选并停止导航"
+    },
+    {
+      "problem": "对称数量用四个平铺按钮堆在主视野",
+      "change": "夹具上的单一大直径分档旋钮；预览中显示整组效果；低精度操作可主动展开四个大目标"
+    },
+    {
+      "problem": "装配检查表现为与对象分离的黑色清单窗",
+      "change": "紧邻夹具的紧凑实体状态条；确认通过后仅突出完成装配主拨片"
+    },
+    {
+      "problem": "金属描边、青色光效没有主次，整体像样式叠加",
+      "change": "限制高亮面积；象牙白承载主操作，青色标记可交互光学状态，琥珀只用于待确认成本与目标预览"
+    }
+  ],
+  "visual_system": {
+    "palette": {
+      "canvas": "#F2EBDD",
+      "ink": "#173B39",
+      "petrol": "#173C3B",
+      "glass": "#234F4D",
+      "ivory": "#F5EFDF",
+      "mint": "#B8EDE0",
+      "amber": "#D5A154",
+      "muted": "#8EA6A0"
+    },
+    "shape": "统一圆角与边缘厚度；单口投影底座、卡片、共用控件托座有亲缘性",
+    "lighting": "光效用于状态与深度，不覆盖正文；无常驻闪烁或扫描条",
+    "typography": "统一中文字体家族，名称/数值/单位/状态四级，主数字更大、字段次级；禁止信息靠粗描边补可读性"
+  },
+  "components": {
+    "material_card": {
+      "width_m": 0.122,
+      "height_m": 0.218,
+      "gap_m": 0.022,
+      "max_candidates": 3,
+      "layout": "浅弧排列，当前候选轻微前置；固定世界空间，无跟头飘动",
+      "near_view_design_distance_m": [
+        0.65,
+        0.9
+      ],
+      "type_height_m": {
+        "name": 0.012,
+        "value": 0.018,
+        "unit": 0.0075,
+        "state": 0.0085
+      },
+      "grab_proxy_min_m": 0.065,
+      "focus_surface": "下部信息卡体，食指点按或手射线捏合",
+      "sample": "已解锁样品可显示实际材质；未解锁为光学预览。两者都有明确文字状态；样品在卡面前方独立抓取，不自转。",
+      "narrow_fov": "主动切为一张完整尺寸卡，不缩小整组字和命中区"
+    },
+    "primary_action": {
+      "size_m": [
+        0.16,
+        0.064
+      ],
+      "appearance": "独立象牙白/搪瓷拨片，深色标题，唯一主要命令",
+      "feedback": [
+        "接近照明",
+        "聚焦边缘",
+        "可视帽件按压位移",
+        "触发短脉冲和短音"
+      ]
+    },
+    "secondary_action": {
+      "target_min_m": [
+        0.04,
+        0.04
+      ],
+      "target_gap_min_m": 0.016,
+      "appearance": "沉入共用托座，平静无描金框"
+    },
+    "symmetry": {
+      "grip_diameter_m": 0.07,
+      "values": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "default": 3,
+      "presentation": "夹具侧的大握持分档旋钮，当前数值清晰可读",
+      "alternative": "按需展开四个40mm以上目标，保留至少16mm净间距"
+    },
+    "readiness": "紧邻夹具的状态条，实际预检决定是否可进入动力准备；不冒充未验证的结构成功状态"
+  },
+  "states": [
+    {
+      "id": "browse",
+      "title": "选材",
+      "visible": [
+        "三张材料卡",
+        "类别与组序号",
+        "单个换组握柄",
+        "目录入口"
+      ],
+      "action": "点卡聚焦，捏取样品查看；浏览不扣款"
+    },
+    {
+      "id": "focus",
+      "title": "聚焦",
+      "visible": [
+        "当前材料的主要读数",
+        "拥有状态或解锁价格"
+      ],
+      "action": "有权使用则直接拿取；未解锁显现查看解锁动作"
+    },
+    {
+      "id": "unlock",
+      "title": "明确解锁",
+      "visible": [
+        "单张材料",
+        "永久解锁价格",
+        "扣前/扣后余额",
+        "可重复安装说明",
+        "确认解锁",
+        "返回"
+      ],
+      "action": "只在确认时调用原购买事务；其他候选撤下；保持稳定阅读深度"
+    },
+    {
+      "id": "grab",
+      "title": "拿取",
+      "visible": [
+        "手中实体材质样品",
+        "已锁定接口的琥珀预览"
+      ],
+      "action": "暂停导航；拿取不买入、不安装；失去追踪取消待提交状态"
+    },
+    {
+      "id": "preview",
+      "title": "安装预览",
+      "visible": [
+        "唯一接口标签",
+        "完整对称组预览",
+        "松手安装提示",
+        "适用时的对称旋钮"
+      ],
+      "action": "主动松手提交；远离目标松手取消；保留明确安装替代路线"
+    },
+    {
+      "id": "installed",
+      "title": "已安装",
+      "visible": [
+        "真实已安装部件",
+        "短时局部完成反馈",
+        "次级撤销入口"
+      ],
+      "action": "可继续选件、调节、拆下、撤销；所有权不变"
+    },
+    {
+      "id": "ready",
+      "title": "装配检查",
+      "visible": [
+        "与夹具结合的实际预检摘要",
+        "完成装配主拨片"
+      ],
+      "action": "进入原动力准备；此处不发射"
+    }
+  ],
+  "review_data": {
+    "note": "材料数值来自HeightParts.json；余额与组序号为评审排版示例，运行时必须从进度及目录计算。",
+    "materials": [
+      {
+        "id": "F01",
+        "title": "小纸板尾翼",
+        "mass_g": 6,
+        "area_cm2": 80
+      },
+      {
+        "id": "F03",
+        "title": "小塑料尾翼",
+        "mass_g": 9,
+        "area_cm2": 100,
+        "unlock_coins": 30
+      },
+      {
+        "id": "F02",
+        "title": "大纸板尾翼",
+        "mass_g": 11,
+        "area_cm2": 150
+      }
+    ],
+    "coin_example": [
+      120,
+      90
+    ],
+    "group_index_example": [
+      1,
+      12
+    ]
+  },
+  "validation_plan": [
+    "原生手部近触、远距捏合和抓取分别验证",
+    "固定眼位截图与43°×29°窄FOV压力检查；不把整张评审画布当头显一帧",
+    "字形高度与视角、卡片遮挡和手遮挡检查",
+    "单手与低精度替代路线",
+    "追踪中断不购买、不安装",
+    "原购买、装配、撤销、真实飞行与复盘回归"
+  ],
+  "buildRun": false,
+  "headsetValidated": false,
+  "sources": [
+    {
+      "title": "Meta · Hands Interaction Types",
+      "url": "https://developers.meta.com/vr/design/hands-interaction-types/",
+      "read": "2026-11-02",
+      "used_for": [
+        "近距食指触碰、远距射线捏合、直接抓取分别建模",
+        "明确深度及成功反馈",
+        "官方公开建议触碰至少22×22mm、间距12mm；本方案采用更宽松目标"
+      ]
+    },
+    {
+      "title": "Meta · Hands Best Practices",
+      "url": "https://developers.meta.com/vr/design/hands-best-practices/",
+      "read": "2026-11-02",
+      "used_for": [
+        "减少手势种类、单手顺序操作",
+        "减少过伸和长时间抬手",
+        "真实世界可理解的实体操作"
+      ]
+    },
+    {
+      "title": "Meta · Ray Casting Best Practices",
+      "url": "https://developers.meta.com/vr/design/raycasting_bp/",
+      "read": "2026-11-02",
+      "used_for": [
+        "持续浏览支持间接交互",
+        "目标消歧与一致捏合",
+        "视觉和声音反馈"
+      ]
+    },
+    {
+      "title": "Microsoft · Typography",
+      "url": "https://learn.microsoft.com/en-us/windows/mixed-reality/design/typography",
+      "read": "2026-11-02",
+      "used_for": [
+        "名称、数值、单位、状态的字号层级",
+        "深色稳定文字衬底",
+        "按角尺寸检验，而非桌面像素"
+      ]
+    },
+    {
+      "title": "Microsoft · Button",
+      "url": "https://learn.microsoft.com/en-us/windows/mixed-reality/design/button",
+      "read": "2026-11-02",
+      "used_for": [
+        "共用背板分组以降低噪声",
+        "接近、聚焦、按压、触发的不同反馈",
+        "避免透明触碰面造成深度歧义"
+      ]
+    },
+    {
+      "title": "Microsoft · Comfort",
+      "url": "https://learn.microsoft.com/en-us/windows/mixed-reality/design/comfort",
+      "read": "2026-11-02",
+      "used_for": [
+        "避免频繁近远跳焦",
+        "固定深度的短时近距操作",
+        "头显设备差异，不能把HoloLens光学参数当作Quest参数"
+      ]
+    },
+    {
+      "title": "Unity XRI · Poke Interactions with 3D Objects",
+      "url": "https://docs.unity.cn/Packages/com.unity.xr.interaction.toolkit@3.6/manual/poke-interactables-guide-3d-objects.html",
+      "read": "2026-11-02",
+      "used_for": [
+        "XR Simple Interactable与Poke Filter",
+        "可视按压件和碰撞面分离",
+        "官方Starter Assets中的Poke Follow Affordance"
+      ]
+    }
+  ],
+  "review_annotation": "画布的01–04阶段标题是评审标注，不作为运行时大横栏或常驻HUD。"
+}

@@ -1,0 +1,161 @@
+{
+    "name": "试验号",
+    "liquid": "water",
+    "tape": "",
+    "gasId": "air",
+    "favorite": false,
+    "libraryId": "",
+    "bestHeight": 0.0,
+    "nodes": [
+        {
+            "instanceId": "1d4355a8b65b45c9a3080afe266c95de",
+            "definitionId": "U01",
+            "parentId": "root",
+            "socket": "body",
+            "offset": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "radialAngle": 0.0,
+            "delay": 0.800000011920929,
+            "separation": 2.4000000953674316,
+            "autoSeparate": true
+        },
+        {
+            "instanceId": "17318b3f44f54801aafa1f67c31f1d6d",
+            "definitionId": "U03",
+            "parentId": "root",
+            "socket": "body",
+            "offset": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "radialAngle": 0.0,
+            "delay": 0.800000011920929,
+            "separation": 2.4000000953674316,
+            "autoSeparate": true
+        },
+        {
+            "instanceId": "cb4a4747615f4ec88be66fe8ba9c96e6",
+            "definitionId": "U07",
+            "parentId": "root",
+            "socket": "body",
+            "offset": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "radialAngle": 0.0,
+            "delay": 0.800000011920929,
+            "separation": 2.4000000953674316,
+            "autoSeparate": true
+        }
+    ],
+    "nozzleMode": 1,
+    "version": 1,
+    "preparedPressure": 0.0,
+    "saved": true,
+    "fill": 0.0,
+    "power": 0.6499999761581421,
+    "launchAngle": 0.0,
+    "pieces": [
+        {
+            "id": "B02",
+            "slot": -1,
+            "freePose": false,
+            "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 0.0
+            }
+        },
+        {
+            "id": "P01",
+            "slot": 101,
+            "freePose": true,
+            "position": {
+                "x": 0.0,
+                "y": -0.21000000834465027,
+                "z": 0.0
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+            }
+        },
+        {
+            "id": "F01",
+            "slot": 0,
+            "freePose": true,
+            "position": {
+                "x": 0.06700000166893005,
+                "y": -0.09000000357627869,
+                "z": 0.0
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+            }
+        },
+        {
+            "id": "F01",
+            "slot": 1,
+            "freePose": true,
+            "position": {
+                "x": -0.033500004559755325,
+                "y": -0.09000000357627869,
+                "z": 0.05802370235323906
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": -0.866025447845459,
+                "z": 0.0,
+                "w": 0.4999999701976776
+            }
+        },
+        {
+            "id": "F01",
+            "slot": 2,
+            "freePose": true,
+            "position": {
+                "x": -0.03349999338388443,
+                "y": -0.09000000357627869,
+                "z": -0.05802370607852936
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": -0.8660253882408142,
+                "z": 0.0,
+                "w": -0.5000000596046448
+            }
+        },
+        {
+            "id": "W01",
+            "slot": 3,
+            "freePose": true,
+            "position": {
+                "x": 0.06700000166893005,
+                "y": -0.09000000357627869,
+                "z": 0.0
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+            }
+        }
+    ]
+}

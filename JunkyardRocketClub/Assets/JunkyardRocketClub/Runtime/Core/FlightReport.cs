@@ -18,14 +18,20 @@ namespace JunkyardRocketClub
     [Serializable] public sealed partial class FlightReport
     {
         public string flightId, missionId, missionTitle, liquidId, completedUtc, failure;
-        public const int CurrentPhysicsVersion=10;
+        public const int CurrentPhysicsVersion=12;
         public int buildCost,physicsVersion,earnedCoins;
+        public HeightReward economyReward;
+        public string economyContractId;
         public float previousBestHeight,targetHeight;
         public bool wasRecord;
         public SavedDesign design;
         public string designLabel;
         public string focusGoalId,focusGoalTitle;
         public string comparisonType;
+        // Research may compare two valid trials with other launches between.
+        // Keep its evidence separate from the result's adjacent-flight comparison.
+        public string liquidComparisonBaselineId;
+        public string liquidComparisonReason;
         public List<string> researchCompleted=new List<string>(),designRewards=new List<string>();
         public RocketSpec launchSpec;
         public float launchMass, initialPayload, retainedPayload, peak, duration, poweredDuration,
@@ -65,6 +71,7 @@ namespace JunkyardRocketClub
             if(events.Exists(e=>e.kind=="CONNECTION_FAILED"))return "连接件承载超限：换更强连接架，或减小喷口爆发力。";
             if(!landed)return "本次飞行提前结束；重试以取得完整报告。";
             if(DetachedCount>0)return "实际尾翼脱落：降低压力，或换更强的尾翼。";
+            if(!string.IsNullOrEmpty(BottleImpactStatus))return BottleImpactStatus+"，返回改配后需补充瓶体。";
             if(mission.kind==MissionKind.TargetRing&&!missionSucceeded)return "观察穿环偏差；先只改一档发射角，再做原样复测。";
             if(events.Exists(e=>e.kind=="AUTO_SEPARATED"&&e.liquidDiscarded>.005f))return "分离时仍有推进液被抛弃：尝试延后分离，再比较高度。";
             if(maximumAscentTilt>30&&launchSpec.units?.Length>1)return "存在明显偏心力矩：检查左右喷口对称性，或调整配重。";
@@ -83,10 +90,10 @@ namespace JunkyardRocketClub
             var changes=new List<string>();if(previous==null)return changes;
             if(RocketGasDefinition.Normalize(launchSpec.gasId)!=RocketGasDefinition.Normalize(previous.launchSpec.gasId))changes.Add("气体");
             if(liquidId!=previous.liquidId)changes.Add("液体");
-            if(Mathf.Abs(launchSpec.fill-previous.launchSpec.fill)>.005f)changes.Add("液量");
+            if(Mathf.RoundToInt(launchSpec.fill*100)!=Mathf.RoundToInt(previous.launchSpec.fill*100))changes.Add("液量");
             if(automaticPressure&&previous.automaticPressure&&design!=null&&previous.design!=null)
             {if(Mathf.Abs(design.power-previous.design.power)>.001f)changes.Add("气压档位");}
-            else if(automaticPressure!=previous.automaticPressure||Mathf.Abs(launchSpec.pressure-previous.launchSpec.pressure)>.01f)changes.Add("气压调校");
+            else if(automaticPressure!=previous.automaticPressure||Mathf.RoundToInt(launchSpec.pressure)!=Mathf.RoundToInt(previous.launchSpec.pressure))changes.Add("气压调校");
             if(design!=null&&previous.design!=null)
             {
                 foreach(var kind in new[]{PartKind.Bottle,PartKind.Nose,PartKind.Fin,PartKind.Nozzle,PartKind.Weight,PartKind.Connector,PartKind.Utility})

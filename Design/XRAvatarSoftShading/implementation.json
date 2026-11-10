@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-07",
+  "goal": "Restore the softer stylized character appearance requested by the user, reducing the faceted appearance of the previous material pass.",
+  "findings": {
+    "meshReduction": false,
+    "authoredNormalsPreserved": true,
+    "normalReview": "normal-review.json",
+    "sourceFullBodyFlatTriangleFraction": 0.0322,
+    "sourceHumanFlatTriangleFraction": 0.0462,
+    "shadowlessControl": [
+      "shadowless-crew.png",
+      "shadowless-fox.png"
+    ],
+    "interpretation": "Removing the portrait shadow alone did not remove the harsh look; palette crease contrast and the lighting response also exaggerated the face and armour planes."
+  },
+  "changes": {
+    "meshOrBoneEdits": false,
+    "diffuse": "Continuous wrapped diffuse response, retaining URP lights and no discrete toon bands.",
+    "skin": "Higher soft ambient fill, lower crease contrast, lower highlight and reflection weights.",
+    "armour": "Broader weaker highlights, retained shape and palette details without the same hard dark transitions.",
+    "shadows": "Material-level shadow weights retain lighter shadow transitions while the existing depth, normal and shadow passes remain available.",
+    "parameters": [
+      "DiffuseWrap",
+      "ShadowStrength",
+      "HighlightStrength",
+      "ReflectionStrength",
+      "DetailStrength"
+    ],
+    "previews": "All six full portraits and six face thumbnails updated; geometry, animation and tracking references are untouched."
+  },
+  "validation": {
+    "avatarChecks": 111,
+    "avatarPassed": true,
+    "runtimeErrors": 0,
+    "shaderAudit": "../XRAvatarShader/shader-audit.json",
+    "headsetValidated": false,
+    "buildRun": false
+  },
+  "comparison": "soft-shading-comparison.png"
+}

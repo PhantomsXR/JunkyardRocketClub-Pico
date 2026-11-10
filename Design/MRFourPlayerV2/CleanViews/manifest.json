@@ -1,0 +1,69 @@
+{
+  "title": "中央湖畔场景 · 无文字六视图",
+  "date": "2026-11-04",
+  "mode": "built-in image_gen",
+  "scope": "纯中央环境；不含人物、真实房间、真实桌面、UI、火箭、个人工位、组装及动力设备。",
+  "keep": [
+    "湖面",
+    "低矮湖岸与步道",
+    "东北侧俱乐部小屋",
+    "朝湖面的码头",
+    "四个无标记空平台",
+    "树木、岩石和少量岸边细节",
+    "薄地形底层"
+  ],
+  "remove": [
+    "所有文字、数字、标志、图标与水印",
+    "平台席位编号",
+    "屋顶火箭标志",
+    "个人 UI 与组装器材"
+  ],
+  "background": "transparent",
+  "projection": "概念多视图：上、底接近正交；侧面保留轻微俯角以展示场景内容，并非同一3D模型严格正投影。",
+  "orientation": {
+    "front": "南侧向北看",
+    "left": "西侧向东看",
+    "right": "东侧向西看",
+    "top": "上方向下，北在画面上方",
+    "back": "北侧向南看",
+    "bottom": "下方向上看，北在画面上方，左右与顶视相反"
+  },
+  "views": [
+    {
+      "file": "01-front.png",
+      "view": "前"
+    },
+    {
+      "file": "02-left.png",
+      "view": "左"
+    },
+    {
+      "file": "03-right.png",
+      "view": "右"
+    },
+    {
+      "file": "04-top.png",
+      "view": "上"
+    },
+    {
+      "file": "05-back.png",
+      "view": "后"
+    },
+    {
+      "file": "06-bottom.png",
+      "view": "底"
+    }
+  ],
+  "limitation": "由同一参考图分别生成的六视图概念稿；不是同一三维网格的严格正交渲染，局部纹理和结构仍需建模时统一。",
+  "prompts": {},
+  "status": "六视图概念稿已完成",
+  "generation_prompts": "generation-prompts.json",
+  "source_files": {
+    "01-front.png": "/Users/nswells/.codex/generated_images/01a1a217-12a1-75e0-b6c9-031272b7e92b/exec-8703d394-bf88-4e4b-abab-6ba442a94df2.png",
+    "02-left.png": "/Users/nswells/.codex/generated_images/01a1a217-12a1-75e0-b6c9-031272b7e92b/exec-bdd4235a-1688-436c-8693-5b3740523461.png",
+    "03-right.png": "/Users/nswells/.codex/generated_images/01a1a217-12a1-75e0-b6c9-031272b7e92b/exec-42a39ced-c191-4e70-8b84-06efe2748b30.png",
+    "04-top.png": "/Users/nswells/.codex/generated_images/01a1a217-12a1-75e0-b6c9-031272b7e92b/exec-872ee64f-d3a7-43ef-9f60-ddea30473af2.png",
+    "05-back.png": "/Users/nswells/.codex/generated_images/01a1a217-12a1-75e0-b6c9-031272b7e92b/exec-48a3dbc7-64c0-4dac-a619-717e37edaa41.png",
+    "06-bottom.png": "/Users/nswells/.codex/generated_images/01a1a217-12a1-75e0-b6c9-031272b7e92b/exec-640cbd59-4006-4a3b-89ca-1ab2b81ad45c.png"
+  }
+}

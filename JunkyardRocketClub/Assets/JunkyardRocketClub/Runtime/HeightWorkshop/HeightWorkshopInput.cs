@@ -16,7 +16,7 @@ namespace JunkyardRocketClub
             owner=workshop;view=owner.session.rig.view;
             if(owner.session.rig.touch){EnhancedTouchSupport.Enable();touchEnabled=true;}
         }
-        bool CanNavigate=>owner&&owner.session.phase==SessionPhase.Build&&!owner.session.IsTransferring&&(!owner.Friends||!owner.Friends.Active||owner.Friends.AssemblySurface);
+        bool CanNavigate=>owner&&!owner.session.rig.NativeOrigin&&owner.session.phase==SessionPhase.Build&&!owner.session.IsTransferring&&(!owner.Friends||!owner.Friends.Active||owner.Friends.AssemblySurface);
         public bool PointerDown(int id,Vector2 position)
         {
             if(pointer!=int.MinValue||!CanNavigate)return false;
@@ -64,7 +64,7 @@ namespace JunkyardRocketClub
         public void ResetView(){yaw=0;pitch=9;distance=1;Reframe();}
         void Reframe()
         {
-            if(!view||!owner.UI)return;
+            if(!view||!owner.UI||owner.session.rig.NativeOrigin)return;
             var bounds=owner.session.bottle?WorkshopArt.VisibleModelBounds(owner.session.bottle.gameObject):new Bounds(owner.session.buildPosition,Vector3.one*.3f);
             if(owner.Friends&&owner.Friends.Active&&owner.session.bottle)
             {

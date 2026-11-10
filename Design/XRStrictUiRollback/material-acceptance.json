@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "buildRun": false,
+  "headsetValidated": false,
+  "failure": "",
+  "checks": [
+    "MR workshop renders native world-space UI Toolkit documents",
+    "Workshop creates no uGUI canvases, buttons, text or rendered texture bridge",
+    "Native XRI UI Toolkit input and panel input configuration are enabled",
+    "Material category and paging controls keep their original authored positions",
+    "Paging animates material items only",
+    "Category and paging controls do not leave or move when changing page",
+    "A shorter last page cannot trigger row compaction or change the original animation endpoints",
+    "The unwanted all-stow button and its plane are removed",
+    "The unwanted return-to-materials entry is removed",
+    "Category selection replaces the material row rather than adding another row",
+    "Choosing a category returns directly to materials with the original row transition",
+    "No runtime errors during material UI restoration"
+  ],
+  "errors": []
+}

@@ -28,7 +28,7 @@ namespace JunkyardRocketClub
             bool show=Time.unscaledTime<helpNudgeUntil&&owner.CanAssemble&&!ContextOpen&&!ModalOpen&&!CollectionOpen;
             root.Q("settings-open").EnableInClassList("help-new",show);
             if(show&&Time.unscaledTime>=mobileStatusUntil)Text("autosave","第一次？点右上角 ? 看原理");
-            else if(helpNudgeVisible&&!Touch)Text("autosave","改动自动保存 · 材料永久可用");
+            else if(helpNudgeVisible&&!Touch)Text("autosave","蓝图自动保存 · 材料按库存结算");
             helpNudgeVisible=show;
         }
         void AcknowledgeHelpNudge(){helpNudgeUntil=0;}

@@ -15,22 +15,23 @@ namespace JunkyardRocketClub.Multiplayer
 {
     [Serializable] public sealed class HeightLanMessage
     {
-        public string type,version,id,token,ownerKey,name,error,action,runId,playerId,clip,password;
-        public int sequence,round,matchIndex,expectedRevision=-1;public double clientTime;public SavedDesign design;public HeightMatchSnapshot state;
+        public string type,version,id,token,ownerKey,name,error,action,runId,playerId,clip,password,voiceInvite;
+        public int sequence,round,matchIndex,poseEpoch,expectedRevision=-1;public double clientTime;public SavedDesign design;public HeightMatchSnapshot state;
         public XRTabletopPose pose;
     }
     // All Room/JsonUtility/Unity work is delivered on Unity's main thread by Update.
     // The socket layer only frames bytes, encrypts via TLS and queues bounded packets.
     public sealed partial class HeightLanSession:MonoBehaviour,IDisposable
     {
-        sealed class Peer {public HeightLanConnection socket;public string id,token,replayRun;public bool sending;public double opened;}
+        sealed class Peer {public HeightLanConnection socket;public string id,token,replayRun;public bool sending;public double opened;public int poseEpoch;public readonly HashSet<string> poseSenders=new();}
         readonly Stopwatch clock=Stopwatch.StartNew();
         readonly List<Peer> peers=new List<Peer>();readonly Dictionary<string,string> credentials=new Dictionary<string,string>();
         readonly Dictionary<string,HeightMatchReplay> clips=new Dictionary<string,HeightMatchReplay>();
         readonly Dictionary<string,string> encoded=new Dictionary<string,string>();
         HeightLanServer server;HeightLanConnection connection;HeightMatchRoom room;HeightLanDiscovery advertisement;bool advertising,suspended;
         RocketPartDefinition[] catalog;HeightVerificationWorld world;CancellationTokenSource lifetime,computation;
-        string signature,ownerKey,ownerId,connectingAddress,displayName,processingRun,encodedRun,passwordHash,joiningPassword;
+        string signature,ownerKey,ownerId,connectingAddress,displayName,processingRun,encodedRun,passwordHash,joiningPassword,advertisedAddress;
+        bool startingHost;public bool TransportInitializedOffThread {get;private set;}public double HostSetupMilliseconds {get;private set;}
         double publishAt,heartbeatAt,retryAt,clockOffset,disconnectedAt=-1,lastServerPacket;int sentSequence,publishedRevision=-1;bool connecting,hadWelcome,stopped;
         public string ClientId {get;private set;}public string ResumeToken {get;private set;}
         public string Invite {get;private set;}public string Failure {get;private set;}
@@ -45,26 +46,45 @@ namespace JunkyardRocketClub.Multiplayer
         void Trace(string value){if(diagnostic.Count>=64)diagnostic.Dequeue();diagnostic.Enqueue(clock.Elapsed.TotalSeconds.ToString("F2")+" "+value);}
         public string Diagnostics=>string.Join("\n",diagnostic);
         string Json(HeightLanMessage m)=>JsonUtility.ToJson(m);
-        public void Configure(RocketPartDefinition[] parts,HeightVerificationWorld environment)
+        RocketWeatherLibrary weatherLibrary;
+        public void Configure(RocketPartDefinition[] parts,HeightVerificationWorld environment,RocketWeatherLibrary weather=null)
         {
-            if(lifetime!=null)throw new InvalidOperationException("Session already configured");catalog=parts;world=environment;lifetime=new CancellationTokenSource();
+            if(lifetime!=null)throw new InvalidOperationException("Session already configured");catalog=parts;world=environment;weatherLibrary=weather;lifetime=new CancellationTokenSource();
             signature=CompatibilitySignature(environment);
         }
-        public static string CompatibilitySignature(JunkyardRocketClub.Verification.HeightVerificationWorld environment)=>HeightMatchRules.Hash(HeightMatchRules.Version+"/ui-seats-v1/room-password-v1/"+Application.unityVersion+"/"+FlightReport.CurrentPhysicsVersion+"/"+HeightMatchRules.Hash(Resources.Load<TextAsset>("HeightParts").text)+"/"+environment.contentHash);
+        public static string CompatibilitySignature(JunkyardRocketClub.Verification.HeightVerificationWorld environment)=>HeightMatchRules.Hash(HeightMatchRules.Version+"/ui-seats-v1/room-password-v1/scene-themes-v1/weather-model-1/"+RocketWeatherLibraryCompatibility()+"/"+Application.unityVersion+"/"+FlightReport.CurrentPhysicsVersion+"/"+HeightMatchRules.Hash(Resources.Load<TextAsset>("HeightParts").text)+"/"+environment.contentHash);
+        static string RocketWeatherLibraryCompatibility(){var library=Resources.Load<RocketWeatherLibrary>(RocketWeatherLibrary.Resource);return library?library.Signature:"standard";}
         public string DiscoveryError=>advertisement?.Error;
         static string Secret(){var data=new byte[32];using(var r=RandomNumberGenerator.Create())r.GetBytes(data);return Convert.ToBase64String(data);}
         public static bool ValidPassword(string password)=>string.IsNullOrEmpty(password)||password.Length>=4&&password.Length<=32&&!password.Any(char.IsControl)&&!string.IsNullOrWhiteSpace(password);
         public async Task Host(string name,string password=null,HeightMatchMode mode=HeightMatchMode.ClassicBudget)
         {
-            if(server!=null||connection!=null)throw new InvalidOperationException("Already in a room");
+            if(startingHost||server!=null||connection!=null)throw new InvalidOperationException("Already in a room");
             if(!ValidPassword(password))throw new ArgumentException("密码需为 4–32 个字符，也可以留空");
-            displayName=name;ownerId=Guid.NewGuid().ToString("N");ownerKey=Secret();room=new HeightMatchRoom(catalog,()=>clock.Elapsed.TotalSeconds,mode);if(!room.Join(ownerId,name,out var nameError))throw new ArgumentException(nameError);
+            displayName=name;ownerId=Guid.NewGuid().ToString("N");ownerKey=Secret();room=new HeightMatchRoom(catalog,()=>clock.Elapsed.TotalSeconds,mode,weatherLibrary);if(!room.Join(ownerId,name,out var nameError))throw new ArgumentException(nameError);
             passwordHash=string.IsNullOrEmpty(password)?null:HeightMatchRules.Hash(room.State.roomId+"/"+password);
-            server=new HeightLanServer();Invite=MakeInvite(LocalAddress(),server.Port,server.Fingerprint);connectingAddress=MakeInvite("127.0.0.1",server.Port,server.Fingerprint);
-            await ConnectInternal();
+            startingHost=true;var timer=Stopwatch.StartNew();int mainThread=Thread.CurrentThread.ManagedThreadId;
+            var control=HeightLanServer.StartAsync(lifetime.Token);var voice=HeightLanServer.StartAsync(lifetime.Token);var address=Task.Run(LocalAddress,lifetime.Token);
+            try
+            {
+                // Both endpoints are ready before the first welcome; joining a peer
+                // never generates another certificate or enumerates NICs in Update.
+                await Task.WhenAll(control,voice,address);lifetime.Token.ThrowIfCancellationRequested();
+                if(stopped)throw new OperationCanceledException();
+                server=control.Result;voiceServer=voice.Result;advertisedAddress=address.Result;
+                TransportInitializedOffThread=server.CreationThreadId!=mainThread&&voiceServer.CreationThreadId!=mainThread;
+                Invite=MakeInvite(advertisedAddress,server.Port,server.Fingerprint);connectingAddress=MakeInvite("127.0.0.1",server.Port,server.Fingerprint);
+                await ConnectInternal();
+            }
+            finally
+            {
+                if(control.Status==TaskStatus.RanToCompletion&&!ReferenceEquals(server,control.Result))control.Result.Dispose();
+                if(voice.Status==TaskStatus.RanToCompletion&&!ReferenceEquals(voiceServer,voice.Result))voice.Result.Dispose();
+                HostSetupMilliseconds=timer.Elapsed.TotalMilliseconds;startingHost=false;
+            }
         }
         public async Task Join(string invite,string name,string password=null)
-        {if(server!=null||connection!=null)throw new InvalidOperationException("Already in a room");if(password!=null&&password.Length>32)throw new ArgumentException("密码最多 32 个字符");joiningPassword=password;displayName=name;connectingAddress=invite.Trim();Invite=invite.Trim();await ConnectInternal();}
+        {if(startingHost||server!=null||connection!=null)throw new InvalidOperationException("Already in a room");if(password!=null&&password.Length>32)throw new ArgumentException("密码最多 32 个字符");joiningPassword=password;displayName=name;connectingAddress=invite.Trim();Invite=invite.Trim();await ConnectInternal();}
         public static string MakeInvite(string host,int port,string pin)=>"jrc://"+host+":"+port+"/"+pin;
         static bool PrivateV4(IPAddress address)
         {
@@ -90,11 +110,13 @@ namespace JunkyardRocketClub.Multiplayer
         }
         async Task ConnectInternal()
         {
-            if(connecting||stopped)return;connecting=true;hadWelcome=false;
+            if(connecting||stopped)return;connecting=true;hadWelcome=false;Failure=null;
             try
             {
                 ParseInvite(connectingAddress,out var host,out var port,out var pin);connection=await HeightLanConnection.Connect(host,port,pin,lifetime.Token);
-                await connection.Send(Json(new HeightLanMessage{type="hello",version=signature,name=displayName,id=ClientId,token=ResumeToken,ownerKey=server!=null?ownerKey:null,password=joiningPassword,clientTime=clock.Elapsed.TotalSeconds}));Failure=null;
+                // A fast authority can reject hello before this await resumes.
+                // Never erase an error already delivered by HandleClient.
+                await connection.Send(Json(new HeightLanMessage{type="hello",version=signature,name=displayName,id=ClientId,token=ResumeToken,ownerKey=server!=null?ownerKey:null,password=joiningPassword,clientTime=clock.Elapsed.TotalSeconds}));
             }
             catch(Exception e) when(e is IOException||e is SocketException||e is System.Security.Authentication.AuthenticationException||e is ArgumentException||e is TimeoutException||e is OperationCanceledException){Failure=e is System.Security.Authentication.AuthenticationException?"房间验证失败，请重新复制房主邀请地址":e.Message;connection?.Dispose();connection=null;}
             finally{connecting=false;retryAt=clock.Elapsed.TotalSeconds+2;Changed?.Invoke();}
@@ -106,6 +128,7 @@ namespace JunkyardRocketClub.Multiplayer
             pendingCommand=new HeightLanMessage{type="command",sequence=++sentSequence,action=action,expectedRevision=expectedRevision,matchIndex=State?.matchIndex??1,round=State?.round??0,design=design,clientTime=clock.Elapsed.TotalSeconds};CommandPending=true;
             try{await connection.Send(Json(pendingCommand));}catch{CommandPending=false;throw;}
         }
+        public bool SetSceneTheme(string id)=>room!=null&&room.SetSceneTheme(ownerId,id);
         void Update()
         {
             if(stopped||lifetime==null)return;double now=clock.Elapsed.TotalSeconds;
@@ -138,8 +161,10 @@ namespace JunkyardRocketClub.Multiplayer
             {
                 if(Connected&&!CommandPending&&State?.phase==HeightMatchPhase.Buffering&&clips.Count==HeightMatchModes.ReplayKeys(State).Count()&&sentAckRun!=State.runId){sentAckRun=State.runId;_ = SendCommand("replay-ready");}
                 int n=0;while(n++<12&&connection.TryReceive(out var text))HandleClient(text);
+                if(connection.Closed&&!hadWelcome&&Failure==null){Failure="房间连接已关闭，请检查邀请地址后重试";Changed?.Invoke();}
                 if(hadWelcome&&now>=heartbeatAt&&!connection.Closed){heartbeatAt=now+2;_ = SafeSend(new HeightLanMessage{type="heartbeat",clientTime=now});}
             }
+            TickVoice(now);
             if((connection==null||connection.Closed)&&ClientId!=null&&State!=null&&State.phase!=HeightMatchPhase.Closed)
             {
                 if(disconnectedAt<0){disconnectedAt=now;Trace("Client connection closed: "+connection?.Error);}
@@ -164,10 +189,10 @@ namespace JunkyardRocketClub.Multiplayer
                         id=Guid.NewGuid().ToString("N");if(!room.Join(id,m.name,out var joinError)){_ = Reply(peer,new HeightLanMessage{type="error",error=joinError});return;}token=Secret();
                     }
                     foreach(var old in peers.Where(p=>p.id==id&&p!=peer).ToArray()){old.id=null;old.socket.Dispose();}
-                    Trace("Server welcome "+id.Substring(0,4)+" "+room.State.phase);peer.id=id;peer.token=token;credentials[id]=token;room.Heartbeat(id);
-                    _ = Reply(peer,new HeightLanMessage{type="welcome",id=id,token=token,state=room.Snapshot(peer.id),clientTime=m.clientTime});return;
+                    Trace("Server welcome "+id.Substring(0,4)+" "+room.State.phase);peer.id=id;peer.token=token;credentials[id]=token;room.Heartbeat(id);ResetPeerPose(peer);
+                    _ = Reply(peer,new HeightLanMessage{type="welcome",id=id,token=token,state=room.Snapshot(peer.id),clientTime=m.clientTime,voiceInvite=VoiceEndpoint()});return;
                 }
-                if(m.type=="xr-tabletop-pose-v1"){RelayTabletopPose(peer,m.pose);}
+                if(m.type=="xr-tabletop-pose-v1"||m.type=="xr-tabletop-pose-v2"){RelayTabletopPose(peer,m.pose);}
                 else if(m.type=="heartbeat"){room.Heartbeat(peer.id);_ = Reply(peer,new HeightLanMessage{type="state",state=room.Snapshot(peer.id),clientTime=m.clientTime});}
                 else if(m.type=="command")
                 {
@@ -212,17 +237,19 @@ namespace JunkyardRocketClub.Multiplayer
             computation?.Dispose();computation=CancellationTokenSource.CreateLinkedTokenSource(lifetime.Token);var ct=computation.Token;
             try
             {
-                int budget=room.State.Budget;var result=new Dictionary<string,HeightMatchReplay>();foreach(var entry in room.Frozen)result.Add(entry.Key,await HeightMatchSimulation.Run(entry.Value,catalog,world,run+"-"+entry.Key,ct,budget));
+                int budget=room.State.Budget;var result=new Dictionary<string,HeightMatchReplay>();foreach(var entry in room.Frozen)result.Add(entry.Key,await HeightMatchSimulation.Run(entry.Value,catalog,world,run+"-"+entry.Key,ct,budget,room.State.weather));
                 var payload=result.ToDictionary(k=>k.Key,v=>Convert.ToBase64String(HeightMatchReplayCodec.Encode(v.Value)));
                 if(room.SupplyReplays(run,result)){encodedRun=run;encoded.Clear();foreach(var item in payload)encoded.Add(item.Key,item.Value);}
             }
-            catch(OperationCanceledException){}catch(Exception){room.Abort("发射准备失败，本轮作废；请保留设计重试");}
+            catch(OperationCanceledException){}catch(Exception error){Trace("Match simulation failed: "+error);room.Abort("发射准备失败，本轮作废；请保留设计重试");}
         }
         bool ApplySnapshot(HeightMatchSnapshot incoming,double clientTime=0)
         {
             if(incoming==null||string.IsNullOrEmpty(incoming.roomId))return false;
+            if(!double.IsFinite(incoming.weatherAt)||incoming.weatherAt<0||!RocketWeatherSnapshot.Matches(incoming.weather,incoming.weatherHash))throw new InvalidDataException("Invalid room weather");
             if(State!=null&&incoming.roomId==State.roomId&&incoming.revision<State.revision)return false;
             bool newRun=State?.runId!=incoming.runId||State?.matchIndex!=incoming.matchIndex;State=incoming;
+            PruneTabletopPoses();
             if(newRun){clips.Clear();sentAckRun=null;}
             if(clientTime>0)clockOffset=State.serverTime-(clientTime+clock.Elapsed.TotalSeconds)*.5;
             return true;
@@ -232,10 +259,10 @@ namespace JunkyardRocketClub.Multiplayer
             try
             {
                 lastServerPacket=clock.Elapsed.TotalSeconds;var m=JsonUtility.FromJson<HeightLanMessage>(text);
-                if(m.type=="xr-tabletop-pose-v1"){ReceiveTabletopPose(m);return;}
+                if(m.type=="xr-tabletop-pose-v1"||m.type=="xr-tabletop-pose-v2"){ReceiveTabletopPose(m);return;}
                 if(m.type=="error"){if(m.sequence==0||m.sequence==pendingCommand?.sequence){CommandPending=false;pendingCommand=null;Failure=m.error;}ApplySnapshot(m.state);Changed?.Invoke();return;}
                 if(m.type=="ack"&&m.sequence==pendingCommand?.sequence){CommandPending=false;pendingCommand=null;Failure=null;}
-                if(m.type=="welcome"){Trace("Client welcomed");joiningPassword=null;ClientId=m.id;ResumeToken=m.token;hadWelcome=true;lastServerPacket=clock.Elapsed.TotalSeconds;Failure=null;disconnectedAt=-1;if(CommandPending&&pendingCommand!=null)_ = SafeSend(pendingCommand);}
+                if(m.type=="welcome"){VoiceWelcome(m.voiceInvite);Trace("Client welcomed");joiningPassword=null;ClientId=m.id;ResumeToken=m.token;hadWelcome=true;lastServerPacket=clock.Elapsed.TotalSeconds;Failure=null;disconnectedAt=-1;if(CommandPending&&pendingCommand!=null)_ = SafeSend(pendingCommand);}
                 if((m.type=="welcome"||m.type=="state"||m.type=="ack")&&m.state!=null&&!string.IsNullOrEmpty(m.state.roomId))
                 {
                     if(!ApplySnapshot(m.state,m.clientTime))return;
@@ -243,7 +270,7 @@ namespace JunkyardRocketClub.Multiplayer
                 if(m.type=="replay"&&State!=null&&!string.IsNullOrEmpty(m.runId)&&m.runId==State.runId&&m.round==State.round)
                 {
                     if(m.playerId==null||!HeightMatchModes.ReplayKeys(State).Contains(m.playerId))throw new InvalidDataException();
-                    var clip=HeightMatchReplayCodec.Decode(Convert.FromBase64String(m.clip));if(clip.runId!=m.runId+"-"+m.playerId)throw new InvalidDataException();clips[m.playerId]=clip;
+                    var clip=HeightMatchReplayCodec.Decode(Convert.FromBase64String(m.clip));if(clip.runId!=m.runId+"-"+m.playerId||clip.weatherHash!=State.weatherHash)throw new InvalidDataException();clips[m.playerId]=clip;
                     if(!CommandPending&&State.phase==HeightMatchPhase.Buffering&&clips.Count==HeightMatchModes.ReplayKeys(State).Count()&&sentAckRun!=State.runId){sentAckRun=State.runId;_ = SendCommand("replay-ready");}
                 }
                 Changed?.Invoke();
@@ -258,7 +285,8 @@ namespace JunkyardRocketClub.Multiplayer
         {try{if(Connected)await SafeSend(new HeightLanMessage{type="leave"});}finally{Dispose();}}
         public void Dispose()
         {
-            if(stopped)return;stopped=true;joiningPassword=passwordHash=null;advertisement?.Dispose();advertisement=null;lifetime?.Cancel();computation?.Cancel();connection?.Dispose();server?.Dispose();foreach(var p in peers)p.socket.Dispose();peers.Clear();
+            if(stopped)return;stopped=true;DisposeVoice();joiningPassword=passwordHash=null;advertisement?.Dispose();advertisement=null;lifetime?.Cancel();computation?.Cancel();connection?.Dispose();server?.Dispose();foreach(var p in peers)p.socket.Dispose();peers.Clear();
+            tabletopPoses.Clear();receivedPoseAt.Clear();receivedPoseEpochs.Clear();poseAt.Clear();poseSequences.Clear();poseEpochs.Clear();
             // Async simulation owns its cancellation cleanup; do not dispose its token source early.
         }
         void OnDestroy(){Dispose();}

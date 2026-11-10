@@ -1,0 +1,46 @@
+{
+  "status": "superseded_by_user_clarification",
+  "date": "2026-11-02",
+  "unity_implementation": "stopped; do not resume before revised design review",
+  "constraints": [
+    "Tabletop is a miniature-scene play mode. Do not require or build furniture tables, table legs or a workshop room.",
+    "No undo/redo interface or history workflow. Design quick detach using the existing removal rules.",
+    "Natural hand first; native Unity XRI remains the implementation constraint.",
+    "Study comparable released Meta Quest games before proposing the next design.",
+    "The proposed mobile-interface port is paused, not approved for implementation.",
+    "No player builds."
+  ],
+  "references": [
+    {
+      "game": "Cubism",
+      "source": "https://www.cubism-vr.com/",
+      "study": "direct object manipulation, concise visual hierarchy"
+    },
+    {
+      "game": "Puzzling Places",
+      "source": "https://www.realities.io/puzzlingplaces",
+      "study": "miniature object as play space, parts organization"
+    },
+    {
+      "game": "LEGO Bricktales",
+      "source": "https://www.meta.com/experiences/lego-bricktales/6521909757843713/",
+      "study": "diorama presentation and construction flow; Quest store lists controllers, not a hands reference"
+    },
+    {
+      "game": "Demeo",
+      "source": "https://www.resolutiongames.com/demeo",
+      "study": "shared miniature world, legible state attached to objects"
+    },
+    {
+      "game": "Track Craft",
+      "source": "https://www.trackcraft.cz/",
+      "study": "building and playing in a miniature scene"
+    },
+    {
+      "game": "Table Troopers",
+      "source": "https://developers.meta.com/vr/discover/success-stories/table-troopers/",
+      "study": "hands-first minimal input vocabulary; do not copy its physical-table dependency"
+    }
+  ],
+  "evidence": "Official pages and update notes read. Official public imagery viewed for Cubism, Puzzling Places and Demeo. No headset gameplay performed."
+}

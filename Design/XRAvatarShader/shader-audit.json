@@ -1,0 +1,19 @@
+{
+    "passed": true,
+    "shaderSupported": true,
+    "originalShaderRestored": true,
+    "materials": 12,
+    "characters": 6,
+    "shader": "JunkyardRocketClub/XR/SidekickAvatar",
+    "originalShader": "Shader Graphs/Sidekick_ShaderGraph",
+    "errors": [],
+    "checks": [
+        "All six character prefabs retain the custom shader and source colour atlas",
+        "Forward, shadow, depth and depth-normal passes are present",
+        "Skin and wardrobe use separate material response",
+        "Portraits and thumbnails use the same updated material assets as live avatars",
+        "No avatar mesh or tracked bone references were regenerated"
+    ],
+    "buildRun": false,
+    "headsetValidated": false
+}

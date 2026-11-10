@@ -1,0 +1,8 @@
+PASS All existing landscape objects and transforms are preserved
+PASS All existing meshes are preserved; no geometry or grass was added
+PASS Terrain authoring scene and all Terrain assets are unchanged
+PASS Blend mask is mipmapped, trilinear and has no CPU copy
+PASS Road and grass sample the same local mask, colors and illumination across their mesh seam
+PASS Only the raised sand surface is grounded by the vertex shader; source meshes stay intact
+PASS Blended ground shader compiles on Metal
+PASS Production stage prefab retains the same blended road material

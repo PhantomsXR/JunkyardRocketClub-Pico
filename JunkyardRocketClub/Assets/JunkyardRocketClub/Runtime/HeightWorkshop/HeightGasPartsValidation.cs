@@ -165,7 +165,7 @@ namespace JunkyardRocketClub
             Check(s.LastReport.events.Single(e=>e.kind=="PROPULSION_ENDED").time>ignition&&s.LastReport.events.Single(e=>e.kind=="APOGEE").height>s.LastReport.peak-.2f,"Delayed propulsion gap cannot claim final burnout or apogee");
             Check(s.LastReport.ExperimentMoments().Any(m=>m.measurement.kind=="STAGE_STARTED"),"Delayed experiment graph marks the measured second ignition");
             Check(s.progress.data.heightResearch.Contains("valve"),"Actual delayed launch completes the valve experiment");Capture("valve-result");
-            int coins=s.progress.data.coins;Check(s.progress.RewardHeightResearch(s.LastReport)==0&&s.progress.data.coins==coins,"Functional experiments cannot pay twice");
+            int coins=s.progress.data.coins;Check(s.progress.SettleEconomy(s.LastReport,s.shop.catalog)==0&&s.progress.data.coins==coins,"Functional experiments cannot pay twice");
             s.Retry();yield return Frames();Core();var legacy=new FlightReport{physicsVersion=8,missionId="height-club",design=old,samples=new List<FlightSample>{new FlightSample(),new FlightSample{time=1}}};
             Check(!s.LastReport.ComparableExperiment(legacy),"Old-physics results are not presented as a controlled comparison");
             yield return Tap(club.UI.Touch?"goal-mobile":"goal-note");Check(root.Q("goal-pick-valve")!=null&&root.Q("goal-pick-rear-fin")!=null&&root.Q("goal-pick-sleeve")!=null,"All three functional experiments are discoverable in the goal chooser");Capture("new-experiments");yield return Tap("modal-close");

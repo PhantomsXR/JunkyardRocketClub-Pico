@@ -1,0 +1,13 @@
+{
+    "passed": true,
+    "buildRun": false,
+    "headsetValidated": false,
+    "failure": "",
+    "checks": [
+        "MR startup yields across measured stages before revealing the completed tabletop",
+        "MR startup skips hidden legacy catalogue cards and reuses the existing CJK font atlas",
+        "Staged initialization restores docked liquid visuals while the legacy environment remains hidden",
+        "No runtime errors during staged MR startup"
+    ],
+    "errors": []
+}

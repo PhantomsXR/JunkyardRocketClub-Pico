@@ -1,0 +1,62 @@
+{
+  "date": "2026-11-04",
+  "changes": [
+    {
+      "issue": "手部在 UI 附近被物体抢占",
+      "implementation": "每只手的原生 Poke / NearFar / Direct 增加对象 hover/select 过滤；真实 UI 图形形状内、接近表面或原生指针捕获期间，阻止新的物体交互。已持物体继续持有；离开 UI 恢复抓取。保留原生 UI 事件、碰撞规则、交互组和抓取覆盖关系。",
+      "runtime": [
+        "XRUIObjectPriority.cs",
+        "XRSoloWorkspace.cs",
+        "XRWorkshopUI.cs"
+      ]
+    },
+    {
+      "issue": "材料与菜单同时展开",
+      "implementation": "两个展开状态互斥，旧行先完成退出，新行随后进入同一 29.5 cm 半径位置；切换关闭材料标签，保留类别和分页。",
+      "runtime": [
+        "XRWorkshopUIRadial.cs"
+      ]
+    },
+    {
+      "issue": "火箭偏大、场景偏小",
+      "before": {
+        "assemblyDisplayScale": 1,
+        "fieldWidthMetres": 1.5
+      },
+      "after": {
+        "assemblyDisplayScale": 0.8,
+        "fieldWidthMetres": 1.8,
+        "fieldDepthMetres": 1.44915
+      },
+      "implementation": "只改变本地装配展示与取材模型显示，统一同步 Collider、空间分配与吸附坐标；生产火箭保持原物理尺寸。场地单独缩放，近侧装配锚点及 UI 米制尺寸保持稳定。已保存场景和 Prefab。",
+      "runtime": [
+        "XRAssemblyPresentation.cs",
+        "XRAssemblySceneLayout.cs",
+        "XRSharedArenaLayout.cs",
+        "XRSpatialPartToken.cs",
+        "XRDesktopMaterials.cs"
+      ]
+    }
+  ],
+  "editing": {
+    "assembly": "XRAssemblySceneLayout / 装配模型显示比例",
+    "landscape": "XRSharedArenaLayout / 场地宽度（米）",
+    "note": "修改装配显示比例后重新进入 Play，使新取材与展示采用同一配置。"
+  },
+  "validation": {
+    "report": "acceptance.json",
+    "menu": "Junkyard Rocket Club / XR Hologram / Validate UI priority and proportions (no build)",
+    "headsetValidated": false,
+    "buildRun": false,
+    "passed": true,
+    "checks": 53,
+    "runtimeErrors": 0
+  },
+  "screenshots": [
+    "01-menu-replaces-materials.png",
+    "02-smaller-rocket-larger-scene.png",
+    "03-replay.png"
+  ],
+  "status": "历史版本；当前装配、场景和UI行为以 ../XRAdaptiveTabletop/implementation.json 为准",
+  "supersededBy": "../XRAdaptiveTabletop/implementation.json"
+}

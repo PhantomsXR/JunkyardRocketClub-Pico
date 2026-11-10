@@ -1,0 +1,42 @@
+{
+  "date": "2026-11-03",
+  "built": false,
+  "installed": false,
+  "headsetValidatedAfterFix": false,
+  "questInspected": {
+    "serial": "340YC10G6M029X",
+    "package": "club.junkyardrocket.workshop",
+    "version": "0.1.0",
+    "lastUpdateTime": "2026-11-03 20:08:34",
+    "currentPlayerLog": "No UI exception found; existing player has no per-button input diagnostics"
+  },
+  "findings": [
+    "Physics probes across materials and utility row found the production UI collider first; the legacy table collider was behind it, not in front",
+    "The phone category-dismiss VisualElement covered the whole UI and intercepted touches while the XR local category popover was open",
+    "XRI UI preprocessing can evaluate a contact before hoverEntered; stale armed/pressed state could create a press on tracking recovery inside the document",
+    "A rapid lift from the tilted popover was projected outside the button, cancelling click-on-release despite a valid press"
+  ],
+  "fixes": [
+    "Hide the full-document category-dismiss layer only in XR",
+    "Require a live hover before evaluating presses, clear stale contacts when untracked, reset on hover entry and rearm after a deliberate lift within the document",
+    "Use the UI Toolkit Clickable extension for native tracked near pointers: commit once on press depth, use normal capture cleanup without a second release click; mouse and mobile keep ordinary behavior"
+  ],
+  "verification": {
+    "native": {
+      "passed": true,
+      "checks": 31,
+      "errors": []
+    },
+    "completeFlow": {
+      "passed": true,
+      "checks": 220,
+      "errors": []
+    }
+  },
+  "sources": [
+    "https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.3/manual/ui-world-space-ui-toolkit-support.html",
+    "https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.6/manual/xr-poke-interactor.html",
+    "https://docs.unity3d.com/cn/6000.0/ScriptReference/UIElements.Clickable.html",
+    "https://developers.meta.com/vr/design/touch_bp/"
+  ]
+}

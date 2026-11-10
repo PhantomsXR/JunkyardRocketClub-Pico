@@ -1,0 +1,47 @@
+{
+  "device": "Quest 3S",
+  "input": "hand tracking",
+  "date": "2026-11-05",
+  "userConfirmed": {
+    "interactionRestored": true,
+    "iconsRestored": true
+  },
+  "cause": "Native XRI document-local pick succeeded, but UI Toolkit global physics pick could be occluded by non-UI scene colliders. A second PanelInputConfiguration was configured even though Unity disabled it.",
+  "fixes": [
+    "Reuse the active boot-owned panel input configuration",
+    "Restrict UI Toolkit world-space pointer physics queries to the UI layer (mask 32)",
+    "Keep normal object grabbing on the original XRI layers",
+    "Implement launch, grid and menu vector glyphs",
+    "Stop idle arc/ring mesh regeneration and unchanged surface transform writes",
+    "Limit per-document hit tests to that document’s own controls",
+    "Cache native tracking queries within one frame",
+    "Quest build profile now uses the current XRAssemblyWorkshop scene"
+  ],
+  "before": {
+    "moves": 1418,
+    "presses": 46,
+    "received": 0,
+    "clicks": 0
+  },
+  "after": {
+    "moves": 1049,
+    "presses": 51,
+    "received": 51,
+    "clicks": 29
+  },
+  "performance": {
+    "steadyState": "Approximately 72 FPS during the observed interaction session",
+    "firstSampleMaxFrameMs": 83.33334350585938,
+    "laterSampleMaxFrameMs": 41.6666374206543,
+    "limitation": "Short loading and occasional individual frame spikes remain; this is not a claim of a hitch-free whole game."
+  },
+  "editorRegression": {
+    "checks": 64,
+    "passed": true,
+    "runtimeErrors": 0
+  },
+  "occlusionRegression": {
+    "beforeFix": "Native menu touch fails with a Default-layer collider 55 mm in front of the UI",
+    "afterFix": "Same native touch succeeds and exactly one panel input configuration is active"
+  }
+}

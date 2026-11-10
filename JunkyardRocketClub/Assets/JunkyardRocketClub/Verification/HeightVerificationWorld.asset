@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c69c760a32399424db87bf3e777a8bd5, type: 3}
   m_Name: HeightVerificationWorld
   m_EditorClassIdentifier: Assembly-CSharp::JunkyardRocketClub.Verification.HeightVerificationWorld
-  revision: HeightWorkshop-6000.6.5f1-p10-fixed72-v1
-  contentHash: 6eec997c4217c608265b6d7adde23659c1b9a918e6456a17df62a00f47b09432
+  revision: HeightWorkshop-6000.6.5f1-p12-fixed72-v1
+  contentHash: 89f9cc4e156502aa8d73bc05b8e51efbfabbbb949f76a13b5caea40135afe241
   gravity: {x: 0, y: -9.81, z: 0}
   bounceThreshold: 2
   defaultContactOffset: 0.01

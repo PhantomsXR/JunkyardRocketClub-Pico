@@ -1,0 +1,25 @@
+{
+    "passed": true,
+    "buildRun": false,
+    "headsetValidated": false,
+    "failure": "",
+    "checks": [
+        "MR workshop renders native world-space UI Toolkit documents",
+        "Workshop creates no uGUI canvases, buttons, text or rendered texture bridge",
+        "Native XRI UI Toolkit input and panel input configuration are enabled",
+        "Edge-case reproduction installs B02",
+        "Edge-case reproduction installs U01",
+        "Edge-case reproduction installs U03",
+        "Edge-case reproduction installs F01",
+        "Edge-case reproduction installs U07",
+        "Edge-case reproduction installs W01",
+        "Edge-case reproduction installs P01",
+        "Edge-case reproduction installs U08",
+        "A supported sleeping rocket settles even when contact callbacks ended before the landing gate opened",
+        "Low velocity in midair never substitutes for a physical ground support",
+        "Detached material resolves a retained physical support or out-of-world loss without blocking the main landing: sleeping-detached-fin",
+        "Detached material resolves a retained physical support or out-of-world loss without blocking the main landing: out-of-world-fin",
+        "No runtime errors during reported rocket landing and material recovery validation"
+    ],
+    "errors": []
+}

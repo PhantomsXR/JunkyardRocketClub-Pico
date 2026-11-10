@@ -49,7 +49,7 @@ namespace JunkyardRocketClub
                     if(d.kind==PartKind.Tape){var pd=nodes.FirstOrDefault(p=>p.instanceId==n.parentId);var visual=WorkshopPolishedArt.Reinforcement(pd==null?bottle:D(pd.definitionId),model.transform);visual.transform.localPosition=Position(n);}
                     else Add(d,Position(n),HeightBuildGraph.SocketRotation(n,d));
                 }
-                if(!string.IsNullOrEmpty(design.tape))WorkshopArt.Shape("Blueprint reinforcement",PrimitiveType.Cylinder,model.transform,new Vector3(0,-.08f,0),new Vector3(.152f,.018f,.152f),WorkshopArt.OrangeMat);
+                if(!string.IsNullOrEmpty(design.tape))WorkshopPolishedArt.AppliedReinforcement(bottle,model.transform);
                 foreach(var t in model.GetComponentsInChildren<Transform>(true))t.gameObject.layer=PreviewLayer;
                 foreach(var collider in model.GetComponentsInChildren<Collider>(true))collider.enabled=false;
                 foreach(var body in model.GetComponentsInChildren<Rigidbody>(true)){body.isKinematic=true;body.detectCollisions=false;}

@@ -12,7 +12,7 @@ namespace JunkyardRocketClub
             var id=PartId(part);var node=nodes.FirstOrDefault(n=>n.instanceId==id);
             return Vector3.down*FinExtension(node?.parentId??"root");
         }
-        Vector3 NodeMountPosition(BuildNode node)=>Position(node)+(Definition(node).kind==PartKind.Fin?Vector3.down*FinExtension(node.parentId):Vector3.zero);
+        public Vector3 NodeMountPosition(BuildNode node)=>Position(node)+(Definition(node).kind==PartKind.Fin?Vector3.down*FinExtension(node.parentId):Vector3.zero);
         float FinAnchor(string parent,RocketPartDefinition bottle)
         {
             if(parent=="root")

@@ -1,0 +1,663 @@
+{
+    "baseline": false,
+    "cases": [
+        {
+            "id": "B01",
+            "context": "empty-install",
+            "meshError": 5.963374150042e-8,
+            "poseError": 0.0,
+            "errors": []
+        },
+        {
+            "id": "B02",
+            "context": "empty-install",
+            "meshError": 5.986600370988526e-8,
+            "poseError": 0.0,
+            "errors": []
+        },
+        {
+            "id": "B03",
+            "context": "empty-install",
+            "meshError": 7.450580596923828e-9,
+            "poseError": 0.0,
+            "errors": []
+        },
+        {
+            "id": "B04",
+            "context": "empty-install",
+            "meshError": 5.967009286678149e-8,
+            "poseError": 0.0,
+            "errors": []
+        },
+        {
+            "id": "B05",
+            "context": "empty-install",
+            "meshError": 6.006850128414953e-8,
+            "poseError": 0.0,
+            "errors": []
+        },
+        {
+            "id": "B06",
+            "context": "empty-install",
+            "meshError": 1.1944189282075968e-7,
+            "poseError": 0.0,
+            "errors": []
+        },
+        {
+            "id": "B07",
+            "context": "empty-install",
+            "meshError": 5.963374150042e-8,
+            "poseError": 0.0,
+            "errors": []
+        },
+        {
+            "id": "B08",
+            "context": "empty-install",
+            "meshError": 6.006850128414953e-8,
+            "poseError": 0.0,
+            "errors": []
+        },
+        {
+            "id": "B09",
+            "context": "empty-install",
+            "meshError": 5.967009286678149e-8,
+            "poseError": 0.0,
+            "errors": []
+        },
+        {
+            "id": "B10",
+            "context": "empty-install",
+            "meshError": 5.986600370988526e-8,
+            "poseError": 0.0,
+            "errors": []
+        },
+        {
+            "id": "F01",
+            "context": "empty-install",
+            "meshError": 6.143906006172983e-8,
+            "poseError": 0.0,
+            "errors": []
+        },
+        {
+            "id": "F02",
+            "context": "empty-install",
+            "meshError": 6.143906006172983e-8,
+            "poseError": 0.0,
+            "errors": []
+        },
+        {
+            "id": "F03",
+            "context": "empty-install",
+            "meshError": 6.143906006172983e-8,
+            "poseError": 0.0,
+            "errors": []
+        },
+        {
+            "id": "F04",
+            "context": "empty-install",
+            "meshError": 6.365778659755961e-8,
+            "poseError": 0.0,
+            "errors": []
+        },
+        {
+            "id": "F05",
+            "context": "empty-install",
+            "meshError": 6.143906006172983e-8,
+            "poseError": 0.0,
+            "errors": []
+        },
+        {
+            "id": "F06",
+            "context": "empty-install",
+            "meshError": 6.082185421973918e-8,
+            "poseError": 0.0,
+            "errors": []
+        },
+        {
+            "id": "F07",
+            "context": "empty-install",
+            "meshError": 6.143906006172983e-8,
+            "poseError": 0.0,
+            "errors": []
+        },
+        {
+            "id": "J01",
+            "context": "empty-install",
+            "meshError": 7.450580596923828e-9,
+            "poseError": 0.0,
+            "errors": []
+        },
+        {
+            "id": "J02",
+            "context": "empty-install",
+            "meshError": 1.1926748300084e-7,
+            "poseError": 0.0,
+            "errors": []
+        },
+        {
+            "id": "J03",
+            "context": "empty-install",
+            "meshError": 6.143906006172983e-8,
+            "poseError": 0.0,
+            "errors": []
+        },
+        {
+            "id": "J04",
+            "context": "empty-install",
+            "meshError": 7.450580596923828e-9,
+            "poseError": 0.0,
+            "errors": []
+        },
+        {
+            "id": "J05",
+            "context": "empty-install",
+            "meshError": 1.1926748300084e-7,
+            "poseError": 0.0,
+            "errors": []
+        },
+        {
+            "id": "J06",
+            "context": "empty-install",
+            "meshError": 6.143906006172983e-8,
+            "poseError": 0.0,
+            "errors": []
+        },
+        {
+            "id": "J07",
+            "context": "empty-install",
+            "meshError": 7.450580596923828e-9,
+            "poseError": 0.0,
+            "errors": []
+        },
+        {
+            "id": "J08",
+            "context": "empty-install",
+            "meshError": 1.3339712268134463e-7,
+            "poseError": 0.0,
+            "errors": []
+        },
+        {
+            "id": "N01",
+            "context": "empty-install",
+            "meshError": 1.3328003944934608e-7,
+            "poseError": 0.0,
+            "errors": []
+        },
+        {
+            "id": "N02",
+            "context": "empty-install",
+            "meshError": 1.3328003944934608e-7,
+            "poseError": 0.0,
+            "errors": []
+        },
+        {
+            "id": "N03",
+            "context": "empty-install",
+            "meshError": 1.1944189282075968e-7,
+            "poseError": 0.0,
+            "errors": []
+        },
+        {
+            "id": "N04",
+            "context": "empty-install",
+            "meshError": 7.450580596923828e-9,
+            "poseError": 0.0,
+            "errors": []
+        },
+        {
+            "id": "P01",
+            "context": "empty-install",
+            "meshError": 1.1926748300084e-7,
+            "poseError": 0.0,
+            "errors": []
+        },
+        {
+            "id": "P02",
+            "context": "empty-install",
+            "meshError": 1.1934018573356298e-7,
+            "poseError": 0.0,
+            "errors": []
+        },
+        {
+            "id": "P03",
+            "context": "empty-install",
+            "meshError": 1.1944189282075968e-7,
+            "poseError": 0.0,
+            "errors": []
+        },
+        {
+            "id": "P04",
+            "context": "empty-install",
+            "meshError": 1.1926748300084e-7,
+            "poseError": 0.0,
+            "errors": []
+        },
+        {
+            "id": "R01",
+            "context": "empty-install",
+            "meshError": 1.1944189282075968e-7,
+            "poseError": 0.0,
+            "errors": []
+        },
+        {
+            "id": "R02",
+            "context": "empty-install",
+            "meshError": 1.1944189282075968e-7,
+            "poseError": 0.0,
+            "errors": []
+        },
+        {
+            "id": "R03",
+            "context": "empty-install",
+            "meshError": 1.1944189282075968e-7,
+            "poseError": 0.0,
+            "errors": []
+        },
+        {
+            "id": "R04",
+            "context": "empty-install",
+            "meshError": 1.1944189282075968e-7,
+            "poseError": 0.0,
+            "errors": []
+        },
+        {
+            "id": "U01",
+            "context": "empty-install",
+            "meshError": 7.450580596923828e-9,
+            "poseError": 0.0,
+            "errors": []
+        },
+        {
+            "id": "U02",
+            "context": "empty-install",
+            "meshError": 7.450580596923828e-9,
+            "poseError": 0.0,
+            "errors": []
+        },
+        {
+            "id": "U03",
+            "context": "empty-install",
+            "meshError": 6.006850128414953e-8,
+            "poseError": 0.0,
+            "errors": []
+        },
+        {
+            "id": "U04",
+            "context": "empty-install",
+            "meshError": 5.963374150042e-8,
+            "poseError": 0.0,
+            "errors": []
+        },
+        {
+            "id": "U05",
+            "context": "empty-install",
+            "meshError": 6.006850128414953e-8,
+            "poseError": 0.0,
+            "errors": []
+        },
+        {
+            "id": "U06",
+            "context": "empty-install",
+            "meshError": 7.450580596923828e-9,
+            "poseError": 0.0,
+            "errors": []
+        },
+        {
+            "id": "U07",
+            "context": "empty-install",
+            "meshError": 7.450580596923828e-9,
+            "poseError": 0.0,
+            "errors": []
+        },
+        {
+            "id": "U08",
+            "context": "empty-install",
+            "meshError": 7.450580596923828e-9,
+            "poseError": 0.0,
+            "errors": []
+        },
+        {
+            "id": "W01",
+            "context": "empty-install",
+            "meshError": 3.725290298461914e-9,
+            "poseError": 0.0,
+            "errors": []
+        },
+        {
+            "id": "W02",
+            "context": "empty-install",
+            "meshError": 5.960464477539063e-8,
+            "poseError": 0.0,
+            "errors": []
+        },
+        {
+            "id": "B01",
+            "context": "replacement",
+            "meshError": 3.725290298461914e-9,
+            "poseError": 5.963374150042e-8,
+            "errors": []
+        },
+        {
+            "id": "B02",
+            "context": "replacement",
+            "meshError": 5.972094641037984e-8,
+            "poseError": 7.450580596923828e-9,
+            "errors": []
+        },
+        {
+            "id": "B03",
+            "context": "replacement",
+            "meshError": 5.972094641037984e-8,
+            "poseError": 7.450580596923828e-9,
+            "errors": []
+        },
+        {
+            "id": "B04",
+            "context": "replacement",
+            "meshError": 1.862645149230957e-9,
+            "poseError": 5.967009286678149e-8,
+            "errors": []
+        },
+        {
+            "id": "B05",
+            "context": "replacement",
+            "meshError": 3.725290298461914e-9,
+            "poseError": 6.006850128414953e-8,
+            "errors": []
+        },
+        {
+            "id": "B06",
+            "context": "replacement",
+            "meshError": 1.1920928955078125e-7,
+            "poseError": 1.2013700256829907e-7,
+            "errors": []
+        },
+        {
+            "id": "B07",
+            "context": "replacement",
+            "meshError": 5.963374150042e-8,
+            "poseError": 5.963374150042e-8,
+            "errors": []
+        },
+        {
+            "id": "B08",
+            "context": "replacement",
+            "meshError": 3.725290298461914e-9,
+            "poseError": 6.006850128414953e-8,
+            "errors": []
+        },
+        {
+            "id": "B09",
+            "context": "replacement",
+            "meshError": 1.862645149230957e-9,
+            "poseError": 5.967009286678149e-8,
+            "errors": []
+        },
+        {
+            "id": "B10",
+            "context": "replacement",
+            "meshError": 5.972094641037984e-8,
+            "poseError": 7.450580596923828e-9,
+            "errors": []
+        },
+        {
+            "id": "F01",
+            "context": "replacement",
+            "meshError": 6.006850128414953e-8,
+            "poseError": 6.143906006172983e-8,
+            "errors": []
+        },
+        {
+            "id": "F02",
+            "context": "replacement",
+            "meshError": 6.006850128414953e-8,
+            "poseError": 6.143906006172983e-8,
+            "errors": []
+        },
+        {
+            "id": "F03",
+            "context": "replacement",
+            "meshError": 6.006850128414953e-8,
+            "poseError": 8.429369557916289e-8,
+            "errors": []
+        },
+        {
+            "id": "F04",
+            "context": "replacement",
+            "meshError": 6.006850128414953e-8,
+            "poseError": 2.9802322387695313e-8,
+            "errors": []
+        },
+        {
+            "id": "F05",
+            "context": "replacement",
+            "meshError": 6.006850128414953e-8,
+            "poseError": 6.143906006172983e-8,
+            "errors": []
+        },
+        {
+            "id": "F06",
+            "context": "replacement",
+            "meshError": 1.4901161193847656e-8,
+            "poseError": 5.21540641784668e-8,
+            "errors": []
+        },
+        {
+            "id": "F07",
+            "context": "replacement",
+            "meshError": 6.006850128414953e-8,
+            "poseError": 6.143906006172983e-8,
+            "errors": []
+        },
+        {
+            "id": "J01",
+            "context": "replacement",
+            "meshError": 3.725290298461914e-9,
+            "poseError": 5.972094641037984e-8,
+            "errors": []
+        },
+        {
+            "id": "J02",
+            "context": "replacement",
+            "meshError": 1.1926748300084e-7,
+            "poseError": 1.3333209381016786e-7,
+            "errors": []
+        },
+        {
+            "id": "J03",
+            "context": "replacement",
+            "meshError": 1.4901161193847656e-8,
+            "poseError": 7.028863535651908e-8,
+            "errors": []
+        },
+        {
+            "id": "J04",
+            "context": "replacement",
+            "meshError": 3.725290298461914e-9,
+            "poseError": 5.972094641037984e-8,
+            "errors": []
+        },
+        {
+            "id": "J05",
+            "context": "replacement",
+            "meshError": 1.1926748300084e-7,
+            "poseError": 1.3333209381016786e-7,
+            "errors": []
+        },
+        {
+            "id": "J06",
+            "context": "replacement",
+            "meshError": 1.4901161193847656e-8,
+            "poseError": 7.028863535651908e-8,
+            "errors": []
+        },
+        {
+            "id": "J07",
+            "context": "replacement",
+            "meshError": 3.725290298461914e-9,
+            "poseError": 5.972094641037984e-8,
+            "errors": []
+        },
+        {
+            "id": "J08",
+            "context": "replacement",
+            "meshError": 1.1922384146600962e-7,
+            "poseError": 1.3328003944934608e-7,
+            "errors": []
+        },
+        {
+            "id": "N01",
+            "context": "replacement",
+            "meshError": 1.3328003944934608e-7,
+            "poseError": 1.1944189282075968e-7,
+            "errors": []
+        },
+        {
+            "id": "N02",
+            "context": "replacement",
+            "meshError": 1.3328003944934608e-7,
+            "poseError": 1.1944189282075968e-7,
+            "errors": []
+        },
+        {
+            "id": "N03",
+            "context": "replacement",
+            "meshError": 1.1920928955078125e-7,
+            "poseError": 1.1944189282075968e-7,
+            "errors": []
+        },
+        {
+            "id": "N04",
+            "context": "replacement",
+            "meshError": 1.1920928955078125e-7,
+            "poseError": 1.1944189282075968e-7,
+            "errors": []
+        },
+        {
+            "id": "P01",
+            "context": "replacement",
+            "meshError": 1.862645149230957e-9,
+            "poseError": 3.725290298461914e-9,
+            "errors": []
+        },
+        {
+            "id": "P02",
+            "context": "replacement",
+            "meshError": 1.862645149230957e-9,
+            "poseError": 5.960464477539063e-8,
+            "errors": []
+        },
+        {
+            "id": "P03",
+            "context": "replacement",
+            "meshError": 3.725290298461914e-9,
+            "poseError": 7.450580596923828e-9,
+            "errors": []
+        },
+        {
+            "id": "P04",
+            "context": "replacement",
+            "meshError": 3.725290298461914e-9,
+            "poseError": 5.587935447692871e-9,
+            "errors": []
+        },
+        {
+            "id": "R01",
+            "context": "replacement",
+            "meshError": 1.3333209381016786e-7,
+            "poseError": 1.1944189282075968e-7,
+            "errors": []
+        },
+        {
+            "id": "R02",
+            "context": "replacement",
+            "meshError": 1.3333209381016786e-7,
+            "poseError": 1.1944189282075968e-7,
+            "errors": []
+        },
+        {
+            "id": "R03",
+            "context": "replacement",
+            "meshError": 1.3333209381016786e-7,
+            "poseError": 1.1944189282075968e-7,
+            "errors": []
+        },
+        {
+            "id": "R04",
+            "context": "replacement",
+            "meshError": 1.3333209381016786e-7,
+            "poseError": 1.1944189282075968e-7,
+            "errors": []
+        },
+        {
+            "id": "U01",
+            "context": "replacement",
+            "meshError": 3.725290298461914e-9,
+            "poseError": 6.006850128414953e-8,
+            "errors": []
+        },
+        {
+            "id": "U02",
+            "context": "replacement",
+            "meshError": 3.725290298461914e-9,
+            "poseError": 7.450580596923828e-9,
+            "errors": []
+        },
+        {
+            "id": "U03",
+            "context": "replacement",
+            "meshError": 3.725290298461914e-9,
+            "poseError": 6.006850128414953e-8,
+            "errors": []
+        },
+        {
+            "id": "U04",
+            "context": "replacement",
+            "meshError": 3.725290298461914e-9,
+            "poseError": 5.972094641037984e-8,
+            "errors": []
+        },
+        {
+            "id": "U05",
+            "context": "replacement",
+            "meshError": 3.725290298461914e-9,
+            "poseError": 6.006850128414953e-8,
+            "errors": []
+        },
+        {
+            "id": "U06",
+            "context": "replacement",
+            "meshError": 1.862645149230957e-9,
+            "poseError": 7.450580596923828e-9,
+            "errors": []
+        },
+        {
+            "id": "U07",
+            "context": "replacement",
+            "meshError": 1.862645149230957e-9,
+            "poseError": 7.450580596923828e-9,
+            "errors": []
+        },
+        {
+            "id": "U08",
+            "context": "replacement",
+            "meshError": 9.313225746154785e-10,
+            "poseError": 7.450580596923828e-9,
+            "errors": []
+        },
+        {
+            "id": "W01",
+            "context": "replacement",
+            "meshError": 0.0,
+            "poseError": 5.587935447692871e-9,
+            "errors": []
+        },
+        {
+            "id": "W02",
+            "context": "replacement",
+            "meshError": 0.0,
+            "poseError": 5.960464477539063e-8,
+            "errors": []
+        }
+    ]
+}

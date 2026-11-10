@@ -39,13 +39,13 @@ namespace JunkyardRocketClub
             strokeAge+=Time.deltaTime;
             if(!hand&&strokeAge<.34f)fraction=1-.92f*Mathf.Sin(strokeAge/.34f*Mathf.PI);
             var currentHand=hand?hand.GetComponentInParent<WorkshopHand>():null;
-            if(hand && (currentHand==null || currentHand.tracked) && !session.IsPaused)
+            if(hand && session.rig.IsInteractorTracked(hand) && (currentHand==null || currentHand.tracked) && !session.IsPaused)
             {
-                fraction=Mathf.Clamp01((hand.position.y-transform.position.y-(.65f-Travel))/Travel);
+                fraction=Mathf.Clamp01((transform.InverseTransformPoint(hand.position).y-(.65f-Travel))/Travel);
                 SampleStroke(fraction,WorkshopPart.Hand(hand));
             }
             else armed=false;
-            handle.localPosition=new Vector3(0,.65f-Travel+fraction*Travel,0);
+            handle.position=transform.TransformPoint(new Vector3(0,.65f-Travel+fraction*Travel,0));
             rod.localPosition=new Vector3(0,.38f+fraction*.12f,0);rod.localScale=new Vector3(.023f,.04f+fraction*.09f,.023f);
         }
         public void Use(XRNode? node=null)

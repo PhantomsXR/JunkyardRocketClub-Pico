@@ -1,0 +1,211 @@
+{
+  "date": "2026-11-06",
+  "mode": "MR tabletop",
+  "headsetValidated": false,
+  "materialArea": {
+    "colour": "white tint",
+    "alpha": 0.08,
+    "transparencyPercent": 92,
+    "maximumAlpha": 0.1,
+    "capacity": 10,
+    "countsLogicalComponentsIncludingBundles": true,
+    "shape": "square with rounded corners",
+    "depthWrite": false,
+    "paletteRole": "MaterialArea",
+    "fullAreaBlocksDetachmentBeforeDesignMutation": true,
+    "outline": "solid opaque white, 1.2 mm",
+    "minimumAssemblyGapMetres": 0.035,
+    "spacingReservedThroughUIScale": 1.5,
+    "sideMetres": 0.36,
+    "position": "right of assembly, replacing legacy liquid bottles",
+    "liquidBottleDockVisible": false,
+    "allocation": "front rows; installing incoming stock releases its reserved footprint atomically for outgoing bundles",
+    "capacityRule": "Logical component count only: 10; rotate then expand the square outwards when packing requires it. No existing part repack and no part resize."
+  },
+  "detachment": {
+    "mode": "Direct XRI grasp without a mode toggle or popup; mounted handles reject fingertip poke hover and selection",
+    "dropBehaviour": "reserve home before detaching; return on release whether dropped over the tray or discarded",
+    "originalMountRestoredOnReattachment": true,
+    "subtreesReserveAllComponentsAtomically": true,
+    "groupedFinAndWeightRemoval": true,
+    "bundleContainsActualSelectedQuantity": true,
+    "individualFinRetainsOthers": false,
+    "subtreeGroupsPreserveOriginalNodeIds": true,
+    "capacityFailureLeavesWholeGroupInstalled": true,
+    "mountedPokeHoverAndSelectAllowed": false
+  },
+  "assembly": {
+    "rotationHitArea": "entire disk, with mounted object grasp priority",
+    "tape": "conforming mounted geometry for root and child bottles; verified against all eight PET shell profiles",
+    "mountedArt": "parent-specific geometry and pose shared across actual assembly and group socket preview",
+    "rotationStyle": {
+      "outline": "64 rounded dashes",
+      "fillAlpha": 0.05,
+      "fillTransparencyPercent": 95,
+      "interaction": "entire disk preserved"
+    },
+    "socketAudit": {
+      "cases": 700,
+      "bottleTypes": 8,
+      "maximumPositionErrorMetres": 0.0,
+      "coverage": "all accessories; root and child bottles; connectors; moved replacements; fin extension offsets; body utilities with an installed nose"
+    }
+  },
+  "windows": {
+    "statesReviewed": 66,
+    "uiScales": [
+      1,
+      1.25,
+      1.5
+    ],
+    "layoutFindings": 0,
+    "baselineFindings": 50,
+    "coverage": "mobile settings, help, blueprints, progression, ranking, nested dialogs and 2/3/4-player friend room states",
+    "fixes": [
+      "preserve text intrinsic measurement by drawing button feedback without a child",
+      "wrap and align actions; protect headers and footers from shrinking",
+      "clip scroll content to viewport",
+      "unify friend panel palette and selected text",
+      "hide full-size simulation rocket in MR friend views"
+    ]
+  },
+  "input": {
+    "normalButtons": "commit only after physical fingertip contact; merge SDK press pulses until lift",
+    "scrollViews": "retain physical contact taps, smooth drag ownership and anti-click protection"
+  },
+  "validation": {
+    "workbenchChecks": 771,
+    "workbenchPassed": true,
+    "fullNativeUIChecks": 121,
+    "fullNativeUIPassed": true,
+    "runtimeErrors": 0,
+    "realMultiplayerDevicesTested": false,
+    "fullNativeUIRegressionScope": "Final visibility-fix source; 121 native UI checks and 16 headset-mode fin/tape sequence checks",
+    "nativeTwoAndFourFinReleasePassed": true,
+    "nestedGroupRoundtripPassed": true,
+    "mountedPokeGuardChecks": 12,
+    "mountedPokeGuardPassed": true
+  },
+  "evidence": [
+    "regression.json",
+    "02-white-material-tray.png",
+    "01-fitted-tape.png",
+    "../XRLayoutReview/layout-audit.json",
+    "../XRLayoutReview/regression.json",
+    "../Quest3SUI/full-mobile-pages-regression.json",
+    "03-separated-tray-dashed-ring.png",
+    "04-separated-tray-scale150.png",
+    "05-two-fin-group.png",
+    "06-four-fin-group.png",
+    "all-socket-poses.json",
+    "native-group-release-regression.json",
+    "mounted-poke-guard-regression.json"
+  ],
+  "device": {
+    "installed": false,
+    "status": "Quest unavailable; Editor validation and APK only"
+  },
+  "build": {
+    "result": "Succeeded",
+    "errors": 0,
+    "mode": "Release",
+    "apk": "/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Build/Quest3S-UIFix.apk",
+    "sha256": "a2b7a9b23e2ab9548b9ad431beccd148fe309e2c5666c637f1ba7f7b455479ac",
+    "bytes": 138594986,
+    "revision": "MR native grip and pinch, category-preserving detachment, user-facing tooltips, assembly-anchored results, material recycling and count-only adaptive stock; 2026-11-06",
+    "duration": "Succeeded 0 errors 00:02:49.7762700",
+    "arm64Il2Cpp": true,
+    "zipIntegrity": "passed"
+  },
+  "buildStatus": "Release APK verified: ZIP integrity and ARM64 IL2CPP",
+  "countdown": {
+    "squareBackground": false,
+    "hoverSheen": false
+  },
+  "itemTooltip": {
+    "sourceVisibilityCoupled": true,
+    "tetherVisibilityCoupled": true,
+    "deferredUntilSourceReady": true
+  },
+  "finTapeVisibilityFix": {
+    "date": "2026-11-06",
+    "scenario": "Detach one F01, install three F02, add R01, launch",
+    "rootCause": "WorkshopPart hid parked simulation meshes only in pointer mode. On a headset the loose fin and unused tape roll were visible together at the same legacy home position after the assembly presenter restored renderers.",
+    "change": "Dedicated MR tabletop hides parked simulation visuals on ReturnHome and every Update; the real XR stock tokens and fitted bottle band stay visible.",
+    "reproducedBeforeFix": true,
+    "focusedChecks": 16,
+    "focusedPassed": true,
+    "fullUIChecks": 121,
+    "fullUIPassed": true,
+    "runtimeErrors": 0,
+    "headsetValidated": false,
+    "evidence": [
+      "fin-tape-device-before.json",
+      "fin-tape-device-before.txt",
+      "fin-tape-visibility-regression.json",
+      "fin-tape-swap.txt",
+      "08-fin-swap-tape-assembly.png",
+      "09-fin-swap-tape-flight.png"
+    ],
+    "build": {
+      "result": "Succeeded",
+      "errors": 0,
+      "mode": "Release",
+      "apk": "/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Build/Quest3S-UIFix.apk",
+      "sha256": "dbae663187085d212728e9fa79ea021f2e43cbf8e56fc7eb389ebf25decc1110",
+      "bytes": 138566078,
+      "revision": "MR loose simulation fin and tape-roll visibility fix; 2026-11-06",
+      "duration": "Succeeded 0 errors 00:01:04.0760710",
+      "arm64Il2Cpp": true,
+      "zipIntegrity": "passed"
+    }
+  },
+  "currentParityReview": "../XRParityReview/implementation.json",
+  "currentSurfacePolish": "../XRSurfacePolish/implementation.json",
+  "currentPartApproachReport": "../XRPartApproach/implementation.json",
+  "currentNativeRecoveryReport": "../XRNativeRecovery/implementation.json",
+  "currentGrabRecycleReport": "../XRGrabRecycle/implementation.json",
+  "currentReplacementCueReport": "../XRReplacementCues/implementation.json",
+  "currentSourceBuildRun": false,
+  "currentLightingReport": "../XRLighting/implementation.json",
+  "currentLightingContrastReport": "../XRLightingContrast/implementation.json",
+  "assemblyGoalRevision": {
+    "date": "2026-11-07",
+    "report": "../XRAssemblyGoals/implementation.json",
+    "focusedChecks": 57,
+    "fullNativeUIChecks": 123,
+    "passed": true,
+    "buildRun": false,
+    "headsetValidated": false
+  },
+  "latestEditorRevision": "Default MR tabletop avatars: head, hands and articulated fingers; table-relative v2 poses, legacy receive, authenticated relay and reconnect recovery; 2026-11-07",
+  "tooltipAppearanceRevision": {
+    "date": "2026-11-07",
+    "report": "../XRAssemblyGoals/tooltip-polish.json",
+    "editorChecks": 57,
+    "passed": true,
+    "buildRun": false,
+    "headsetValidated": false
+  },
+  "unifiedTooltipRevision": {
+    "date": "2026-11-07",
+    "scope": "Shared goal, catalog-material and part-proximity tooltip style",
+    "report": "../XRTooltipStyle/implementation.json",
+    "fullNativeUIChecks": 125,
+    "partApproachChecks": 56,
+    "gripPinchChecks": 44,
+    "passed": true,
+    "buildRun": false,
+    "headsetValidated": false
+  },
+  "xrAvatarRevision": {
+    "date": "2026-11-07",
+    "report": "../XRMultiplayerAvatars/implementation.json",
+    "avatarChecks": 53,
+    "fullNativeUIChecks": 125,
+    "editorTLSClients": 4,
+    "passed": true,
+    "buildRun": false,
+    "headsetValidated": false
+  }
+}

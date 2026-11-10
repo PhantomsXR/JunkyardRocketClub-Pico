@@ -1,0 +1,78 @@
+{
+  "stage": "assembly",
+  "version": 5,
+  "status": "design_approved_implementation_in_progress",
+  "tool": "built-in imagegen",
+  "unity_changes_authorized_after_review": true,
+  "build_run": false,
+  "headset_validated": false,
+  "reference_images": [
+    "../XRMaterialHologramV4/hologram-material-canvas.png",
+    "../XRSinglePlayerUXV2/images/01-assembly.png"
+  ],
+  "catalogue_example": {
+    "id": "F03",
+    "title": "小塑料尾翼",
+    "mass_g": 9,
+    "unlock_coins": 30,
+    "example_balance_before": 120,
+    "example_balance_after": 90
+  },
+  "catalogue_scale_test_count": 120,
+  "sources": [
+    "https://developers.meta.com/vr/design/hands-interaction-types/",
+    "https://learn.microsoft.com/en-us/windows/mixed-reality/design/button",
+    "https://learn.microsoft.com/en-us/windows/mixed-reality/design/comfort"
+  ],
+  "baseline_image": "assembly-hifi-models.png",
+  "baseline_resolution": [
+    1536,
+    1024
+  ],
+  "current_variant": "single_aperture_three_holographic_material_cards",
+  "current_image": "assembly-hifi-single-aperture.png",
+  "prompt_files": [
+    "image-prompt.txt",
+    "image-edit-prompt.txt",
+    "material-cards-prompt.txt"
+  ],
+  "card_structure": [
+    "dimensional sample above frame",
+    "material name",
+    "two relevant parameters",
+    "ownership or unlock condition"
+  ],
+  "input_mapping": {
+    "focus_card": "index poke or hand-ray pinch",
+    "take_part": "grab protruding 3D sample",
+    "unlock": "explicit confirmation only",
+    "narrow_fov": "single card without shrinking targets"
+  },
+  "current_resolution": [
+    1536,
+    1024
+  ],
+  "review_checks": {
+    "single_assembly_canvas": true,
+    "whole_layout_and_six_states": true,
+    "three_material_cards": true,
+    "real_catalogue_parameters": true,
+    "explicit_permanent_unlock": true,
+    "near_socket_proxy": true,
+    "far_ray_pinch": true,
+    "held_part_is_3d": true,
+    "status": "visual inspection only; user approval pending"
+  },
+  "projection_apertures": 1,
+  "reference_method": "imagegen",
+  "model_pipeline": "imagegen front left top -> Hunyuan 3.1 multi-view -> Blender reduction and PBR bake",
+  "implementation_checks": {
+    "passed": true,
+    "count": 30,
+    "runtime_errors": 0,
+    "build_run": false,
+    "headset_validated": false,
+    "report": "UnityValidation/acceptance.json"
+  },
+  "visual_status": "asset and interaction integration; scene art fidelity still requires calibration"
+}

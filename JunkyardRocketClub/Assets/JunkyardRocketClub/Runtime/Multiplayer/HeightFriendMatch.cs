@@ -11,6 +11,7 @@ namespace JunkyardRocketClub.Multiplayer
         HeightMatchPresentation presentation;string lookId,lastSentDraft;int appliedDraft;bool applyingShared,syncing;float syncAt;
         public HeightLanSession Network {get;private set;}
         public bool Active=>Network!=null;
+        public ClubProgress PermanentProgress=>freeProgress??S.progress;
         public bool Editing=>applyingShared||AssemblySurface&&!Network.CommandPending&&!syncing&&(Network.State.mode!=HeightMatchMode.TeamCoop||Team?.editorId==Network.ClientId&&!Network.State.members.Any(p=>p.team==Member.team&&p.submitted));
         public bool AssemblySurface=>Active&&Network.State?.phase==HeightMatchPhase.Building&&Network.Connected&&Member!=null&&!Member.eliminated&&!Member.submitted;
         public HeightMatchTeam Team=>Network?.State?.teams.FirstOrDefault(t=>t.number==Member?.team);
@@ -21,7 +22,7 @@ namespace JunkyardRocketClub.Multiplayer
         public HeightMatchMember Member=>Network?.State?.members.FirstOrDefault(m=>m.id==Network.ClientId);
         public string BusyError {get;private set;}
         WorkshopSession S=>owner.session;
-        public void Setup(HeightWorkshop workshop){owner=workshop;owner.UI.SetupFriendsUI(this);}
+        public void Setup(HeightWorkshop workshop){owner=workshop;owner.UI?.SetupFriendsUI(this);}
         public bool LimitedMaterials=>Active&&Network.State?.mode==HeightMatchMode.ScrapDraft;
         public bool Allows(RocketPartDefinition part)=>!Active||HeightMatchRules.Allows(part)&&(!LimitedMaterials||HeightScrapDraft.Owned(Member,part.id)>0);
         public int MaterialOwned(RocketPartDefinition part)=>HeightScrapDraft.Owned(Member,part.id);
@@ -48,25 +49,44 @@ namespace JunkyardRocketClub.Multiplayer
         }
         public bool CheckNodes(System.Collections.Generic.List<BuildNode> nodes)
         {if(!LimitedMaterials)return true;var d=S.CaptureDesign();d.nodes=nodes;return CheckMaterials(d);}
+        public bool Connecting {get;private set;}
+        public bool CreatingRoom {get;private set;}
         public async Task Enter(bool host,string invite,string name,string password=null,HeightMatchMode mode=HeightMatchMode.ClassicBudget)
         {
+            if(Connecting)throw new InvalidOperationException("正在连接房间");
+            if(S.Tabletop&&S.Tabletop.FreeRoom&&S.Tabletop.FreeRoom.Placing)throw new InvalidOperationException("请先返回组装台");
+            if(S.Tabletop&&S.Tabletop.Tutorial&&S.Tabletop.Tutorial.Active)throw new InvalidOperationException("请先退出入门练习");
             if(Active||!S.CanEdit||owner.Step!=HeightStep.Assembly||owner.Rankings.Participating)throw new InvalidOperationException("请先返回自由工坊的组装台，再加入好友房");
             if(!WorkshopAssets.Active.matchWorld)throw new InvalidOperationException("缺少比赛物理环境，请刷新项目配置");
+            Connecting=true;CreatingRoom=host;owner.XRUI?.Toolkit?.Refresh();
+            try
+            {
+                // Paint the existing connection surface before starting any work.
+                int frame=Time.frameCount;while(Time.frameCount<frame+2){await Task.Yield();if(!this)throw new OperationCanceledException();}
+                await EnterRoom(host,invite,name,password,mode);
+            }
+            finally{Connecting=false;if(owner&&S)owner.XRUI?.Toolkit?.Refresh();}
+        }
+        async Task EnterRoom(bool host,string invite,string name,string password,HeightMatchMode mode)
+        {
             await HeightLanPlatform.EnsurePermission();
+            var avatars=S.Tabletop?Task.WhenAll(XRAvatarCatalog.PrepareAsync(),XRAvatarParts.PrepareAsync()):Task.CompletedTask;
             S.SaveBlueprint();freeProgress=S.progress;freeDesign=S.CaptureDesign();freeBest=S.bestHeight;background=Application.runInBackground;
             try
             {
                 var match=new ClubProgress(Path.Combine(Application.temporaryCachePath,"jrc-friend-"+Guid.NewGuid().ToString("N")+".json"),true);
+                match.IsolateEconomy();
                 match.data.owned=HeightMatchRules.Pool.ToList();match.data.coins=HeightMatchRules.Gold;match.data.tutorialSkipped=true;match.data.waterRocketHelpIntroduced=true;
-                match.data.uiScale=freeProgress.data.uiScale;match.data.uiLeftHanded=freeProgress.data.uiLeftHanded;match.data.uiHighContrast=freeProgress.data.uiHighContrast;match.data.uiReduceMotion=freeProgress.data.uiReduceMotion;match.data.muted=freeProgress.data.muted;
+                match.data.uiScale=freeProgress.data.uiScale;match.data.uiLeftHanded=freeProgress.data.uiLeftHanded;match.data.uiHighContrast=freeProgress.data.uiHighContrast;match.data.uiReduceMotion=freeProgress.data.uiReduceMotion;match.data.muted=freeProgress.data.muted;match.data.xrMusicMuted=freeProgress.data.xrMusicMuted;match.data.xrAmbienceMuted=freeProgress.data.xrAmbienceMuted;
                 S.progress=match;S.bestHeight=0;lastDesign=HeightMatchRules.Starter(S.shop.catalog);appliedRound=0;appliedMatch=0;appliedDraft=0;lastSentDraft=null;S.ClearAssembly();
-                Application.runInBackground=true;Network=gameObject.AddComponent<HeightLanSession>();Network.Configure(S.shop.catalog,WorkshopAssets.Active.matchWorld);Network.Changed+=OnChanged;BusyError=null;
+                Application.runInBackground=true;Network=gameObject.AddComponent<HeightLanSession>();Network.Configure(S.shop.catalog,WorkshopAssets.Active.matchWorld,S.Tabletop?Resources.Load<RocketWeatherLibrary>(RocketWeatherLibrary.Resource):null);Network.Changed+=OnChanged;BusyError=null;
                 if(host)await Network.Host(name,password,mode);else await Network.Join(invite,name,password);
                 float until=Time.realtimeSinceStartup+15;
                 while(Network&&!Network.Connected)
                 {if(Network.Failure!=null)throw new InvalidOperationException(Network.Failure);if(Time.realtimeSinceStartup>until)throw new TimeoutException("房间未响应，请刷新房间列表或检查邀请地址");await Task.Yield();}
                 if(!Network)throw new OperationCanceledException("已取消加入房间");
-                owner.UI.RefreshFriendCatalog();OnChanged();
+                await avatars;if(!this||!Network)throw new OperationCanceledException("已取消加入房间");
+                owner.UI?.RefreshFriendCatalog();OnChanged();
             }
             catch{Leave();throw;}
         }
@@ -74,6 +94,11 @@ namespace JunkyardRocketClub.Multiplayer
         {
             if(!Active)return;
             var state=Network.State;
+            if(state!=null&&freeProgress!=null)
+            {
+                int earned=freeProgress.RewardFriendRound(state,Network.ClientId);
+                if(earned>0)S.Notify("比赛奖励 · 个人金币 +"+earned);
+            }
             if(state!=null&&appliedMatch!=state.matchIndex)
             {
                 appliedMatch=state.matchIndex;appliedRound=appliedDraft=0;lastSentDraft=lookId=null;lastDesign=HeightMatchRules.Starter(S.shop.catalog);
@@ -86,7 +111,7 @@ namespace JunkyardRocketClub.Multiplayer
                 S.progress.data.coins=state.Budget;
                 if(state.mode==HeightMatchMode.ScrapDraft)S.progress.data.owned=Member.materials.Select(m=>m.definitionId).ToList();
                 ApplyDesign((state.mode==HeightMatchMode.ScrapDraft?HeightScrapDraft.Starter(Member):state.mode==HeightMatchMode.TeamCoop?Team?.draft:state.round==1?HeightMatchRules.Starter(S.shop.catalog):lastDesign)?.Copy());
-                owner.UI.RefreshFriendCatalog();
+                owner.UI?.RefreshFriendCatalog();
             }
             if(state?.phase==HeightMatchPhase.Building&&state.mode==HeightMatchMode.TeamCoop&&Team?.draft!=null&&appliedDraft!=Team.revision)
             {
@@ -94,7 +119,7 @@ namespace JunkyardRocketClub.Multiplayer
                 if(Team.editorId!=Network.ClientId||lastSentDraft==null)ApplyDesign(Team.draft);
                 lastSentDraft=HeightMatchRules.Hash(JsonUtility.ToJson(Team.draft));
             }
-            owner.UI.RefreshFriends();
+            owner.UI?.RefreshFriends();
         }
         void ApplyDesign(SavedDesign d)
         {
@@ -107,7 +132,7 @@ namespace JunkyardRocketClub.Multiplayer
         public string Preflight(out int cost)
         {var d=Submission();if(!HeightMatchRules.Validate(d,S.shop.catalog,out var error,out cost,Budget))return error;return LimitedMaterials&&!HeightScrapDraft.ValidateInventory(d,Member,out error,S.shop.catalog)?error:null;}
         public void SetFill(float fill)
-        {if(!Editing)return;S.BeginDesignEdit();S.fill=Mathf.Clamp(fill,.1f,.7f);S.SaveBlueprint();owner.UI.RefreshFriends();}
+        {if(!Editing)return;S.BeginDesignEdit();S.fill=Mathf.Clamp(fill,.1f,.7f);S.SaveBlueprint();owner.UI?.RefreshFriends();}
         public async Task Submit()
         {
             if(!Editing)throw new InvalidOperationException("请等待共同搭建阶段");
@@ -138,7 +163,7 @@ namespace JunkyardRocketClub.Multiplayer
                 else await Network.SendCommand(action);
                 BusyError=null;
             }
-            catch(Exception e){BusyError=e.Message;}finally{syncing=false;}owner.UI.RefreshFriends();
+            catch(Exception e){BusyError=e.Message;}finally{syncing=false;}owner.UI?.RefreshFriends();
         }
         async void SyncDraft(SavedDesign d)
         {
@@ -171,7 +196,7 @@ namespace JunkyardRocketClub.Multiplayer
                 presentation.Render(time,Network.State.phase==HeightMatchPhase.Flying);
             }
             else if(presentation!=null){presentation.Dispose();presentation=null;}
-            owner.UI.RefreshFriends();
+            owner.UI?.RefreshFriends();
         }
         public void Leave()
         {
@@ -181,7 +206,7 @@ namespace JunkyardRocketClub.Multiplayer
             {
                 S.ClearAssembly();S.phase=SessionPhase.Build;S.progress=freeProgress;S.bestHeight=freeBest;owner.Back();
                 if(freeDesign?.saved==true)S.RestoreDesign(freeDesign);S.ResetDesignHistory();freeProgress=null;freeDesign=null;S.ReloadFlightReports();
-                Application.runInBackground=background;owner.UI.RefreshFriendCatalog();owner.UI.RefreshFriends();
+                Application.runInBackground=background;owner.UI?.RefreshFriendCatalog();owner.UI?.RefreshFriends();
             }
         }
         async Task FinishLeave(HeightLanSession leaving)

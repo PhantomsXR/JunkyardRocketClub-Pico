@@ -1,0 +1,14 @@
+{
+  "singleAndRoomSeparated": true,
+  "tabletopAvatar": true,
+  "headsetValidated": false,
+  "buildRun": false,
+  "wallet": {
+    "position": "below the left objective tooltip",
+    "align": "18px content inset, 16px gap",
+    "visibleWithMenuClosed": true,
+    "orientation": "same user-facing pose and scale as objective tooltip",
+    "palette": true
+  },
+  "editorChecks": 164
+}

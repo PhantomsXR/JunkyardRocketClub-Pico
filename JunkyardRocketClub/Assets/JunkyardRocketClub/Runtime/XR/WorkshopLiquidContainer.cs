@@ -43,6 +43,7 @@ namespace JunkyardRocketClub
             {
                 var tip=transform.TransformPoint(Vector3.up*.12f);
                 var opening=session.bottle.transform.position+Vector3.up*session.bottle.definition.height*.45f;
+                if(session.Tabletop&&session.Tabletop.Assembly.Active)opening=session.Tabletop.Assembly.Map(opening);
                 if(Vector3.Dot(transform.up,Vector3.up)<.35f&&Vector3.Distance(tip,opening)<.28f)
                 {
                     if(!poured)session.BeginDesignEdit();session.Pour(definition,Time.deltaTime*.25f);poured=true;stream.enabled=session.fill<.85f;

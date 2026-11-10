@@ -40,4 +40,11 @@ class ProductionPreparation(unittest.TestCase):
         statements=deploy.policy()['statements']
         self.assertTrue(any(s['Resource']=='urn:ugs:leaderboards:/**' and s['Effect']=='Deny' for s in statements))
         self.assertTrue(any('HeightVerification' in s['Resource'] for s in statements))
+    def test_local_snapshot_matches_runtime_inputs(self):
+        generated=deploy.configuration()
+        snapshot=json.loads((deploy.ROOT/'Backend/leaderboards/development.json').read_text())
+        for key in ['physicsVersion','catalogHash','rulesHash','environmentHash']:
+            self.assertEqual(snapshot[key],generated[key],key)
+        self.assertEqual(snapshot['parts'],generated['parts'])
+        self.assertTrue(generated['weekly']['rulesVersion'].startswith('p'+str(generated['physicsVersion'])+'-'))
 if __name__=='__main__':unittest.main()

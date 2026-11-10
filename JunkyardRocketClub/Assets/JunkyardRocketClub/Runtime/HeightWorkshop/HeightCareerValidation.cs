@@ -130,18 +130,18 @@ namespace JunkyardRocketClub
             Check(!WorkshopPlatform.WantsXR&&s.rig.touch==result.mobile,"PC and phone start without XR initialization");
             var economy=new ClubProgress(Fresh("economy"),true);int initial=economy.data.coins;
             int first=economy.SettleHeight("one",25,true);int bank=economy.data.coins;
-            Check(first>100&&economy.data.goals==2&&economy.data.best==25,"First height clears configured milestones and pays record improvement");
+            Check(first==0&&economy.data.goals==2&&economy.data.best==25,"Height-only settlement records milestones without minting gold");
             Check(economy.SettleHeight("one",25,true)==0&&economy.data.coins==bank,"Duplicate run cannot pay twice");
             Check(economy.SettleHeight("two",25,true)==HeightCareerRules.Active.launchGrant,"Same height grants no new record or milestone money");
             for(int i=0;i<8;i++)economy.SettleHeight("farm"+i,0,false);
-            Check(economy.SettleHeight("capped",25,true)==0,"Repeated failure and repeat designs exhaust the finite launch grant");
+            Check(economy.SettleHeight("capped",25,true)==0,"Height-only compatibility calls cannot bypass report-based income rules");
             bank=economy.data.coins;Check(economy.SettleHeight("nan",float.NaN,true)==0&&economy.data.coins==bank,"Invalid height cannot corrupt wallet or record");
-            economy.data.coins=1000;Check(!economy.Buy(D("12")),"Money alone cannot bypass a material's height unlock");
+            economy.data.coins=1000;Check(economy.Buy(D("12")),"Material purchasing uses coins without a height gate");
             Check(economy.Buy(D("16")),"Reached milestone permits permanent material unlock");bank=economy.data.coins;
             Check(economy.Buy(D("16"))&&economy.data.coins==bank,"Repeated installation rights never consume more coins");
             economy.Save();var reloaded=new ClubProgress(economy.SavePath,true);Check(reloaded.Owns(D("16"))&&reloaded.data.best==25,"Purchases and milestones persist across reload");
             string migration=Fresh("migration");File.WriteAllText(migration,JsonUtility.ToJson(new ClubSave{best=50,coins=123,padLevel=4,chemicalUnlocked=true}));
-            var migrated=new ClubProgress(migration,true);Check(migrated.data.coins==123&&migrated.data.goals==3&&migrated.SettleHeight("old",50,true)==3,"Old progression migrates without losing coins or regranting milestones");
+            var migrated=new ClubProgress(migration,true);Check(migrated.data.coins==123&&migrated.data.goals==3&&migrated.SettleHeight("old",50,true)==0,"Old progression migrates without losing coins or regranting milestones");
             foreach(var bottle in new[]{"01","02","10"})foreach(var nozzle in new[]{"06","07","20"})foreach(float fill in new[]{.15f,.3f,.5f})foreach(float ratio in new[]{.6f,.85f,1.1f})
             {
                 var b=D(bottle);var n=D(nozzle);var f=D("04");var spec=new RocketSpec{hasNozzle=true,dryMass=b.mass+n.mass+3*f.mass,capacityLitres=b.capacity,fill=fill,pressure=b.strength*ratio,strength=b.strength,nozzleArea=n.nozzleArea,drag=b.drag+3*f.drag,stability=.8f};

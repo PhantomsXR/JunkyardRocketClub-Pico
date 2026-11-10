@@ -6,6 +6,9 @@ using Unity.XR.CoreUtils;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
 using UnityEngine.XR.Interaction.Toolkit.Inputs.Readers;
+using UnityEngine.XR.Hands;
+using UnityEngine.XR.Interaction.Toolkit.Inputs;
+using System.Collections.Generic;
 
 namespace JunkyardRocketClub
 {
@@ -23,24 +26,41 @@ namespace JunkyardRocketClub
         public XROrigin NativeOrigin {get;private set;}
         public Transform NativeLeft {get;private set;}
         public Transform NativeRight {get;private set;}
+        public Transform NativeLeftHand {get;private set;}
+        public Transform NativeRightHand {get;private set;}
+        public XRLocalHandPresentation NativePresentation {get;private set;}
+        readonly List<XRHandSubsystem> handSubsystems=new List<XRHandSubsystem>();
+        public bool IsInteractorTracked(Transform source)
+        {
+            if(NativePresentation&&NativeOrigin&&source&&source.IsChildOf(NativeOrigin.transform))return NativePresentation.IsTracked(source);
+            if(desktop)return true;
+            // The Editor's isolated validation interactor is not a tracked rig hand.
+            if(Simulated&&(!NativeOrigin||!source.IsChildOf(NativeOrigin.transform)))return true;
+            bool leftHand=NativeLeftHand&&source.IsChildOf(NativeLeftHand),rightHand=NativeRightHand&&source.IsChildOf(NativeRightHand);
+            if(leftHand||rightHand)
+            {SubsystemManager.GetSubsystems(handSubsystems);return handSubsystems.Exists(s=>s.running&&(leftHand?s.leftHand.isTracked:s.rightHand.isTracked));}
+            var node=NativeLeft&&source.IsChildOf(NativeLeft)?XRNode.LeftHand:XRNode.RightHand;
+            return InputDevices.GetDeviceAtXRNode(node).TryGetFeatureValue(UnityEngine.XR.CommonUsages.isTracked,out bool tracked)&&tracked;
+        }
         public bool Simulated {get;private set;}
         public void SetupNative(XROrigin origin,bool simulated=false)
         {
             Simulated=simulated;NativeOrigin=origin;view=origin.Camera;
             gameObject.AddComponent<XRInteractionManager>();
-            origin.RequestedTrackingOriginMode=simulated?XROrigin.TrackingOriginMode.Device:XROrigin.TrackingOriginMode.Floor;
-            if(simulated){origin.CameraYOffset=1.6f;origin.CameraFloorOffsetObject.transform.localPosition=Vector3.up*1.6f;}
+            // XROrigin owns tracking mode/height; preserve its authored configuration.
             NativeLeft=origin.transform.Find("Camera Offset/Left Controller");NativeRight=origin.transform.Find("Camera Offset/Right Controller");
+            var modality=origin.GetComponent<XRInputModalityManager>();
+            if(modality&&modality.leftController)NativeLeft=modality.leftController.transform;
+            if(modality&&modality.rightController)NativeRight=modality.rightController.transform;
+            NativeLeftHand=modality&&modality.leftHand?modality.leftHand.transform:null;NativeRightHand=modality&&modality.rightHand?modality.rightHand.transform:null;
             // Tabletop keeps the tracking space stationary. Prefab interactors and actions stay intact.
             var locomotion=origin.transform.Find("Locomotion");if(locomotion)locomotion.gameObject.SetActive(false);
             var capsule=origin.GetComponent<CharacterController>();if(capsule)capsule.enabled=false;
             touch=false;desktop=!WorkshopPlatform.WantsXR&&!simulated;
-            if(desktop)
-            {
-                var driver=view.GetComponent<TrackedPoseDriver>();if(driver)driver.enabled=false;
-                foreach(var renderer in origin.GetComponentsInChildren<Renderer>())renderer.enabled=false;
-                foreach(var interactor in origin.GetComponentsInChildren<XRBaseInteractor>())interactor.enabled=false;
-            }
+            // The SDK owns authored component enablement. Tracking policy gates
+            // untracked sources and restores them when tracking arrives; a desktop
+            // fallback must not permanently disable a cold-starting XR rig.
+            NativePresentation=gameObject.AddComponent<XRLocalHandPresentation>();NativePresentation.Setup(this);
         }
         public void Setup()
         {

@@ -13,6 +13,7 @@ namespace JunkyardRocketClub
         public void BottleBurst(Vector3 position,Color tint,Vector3 velocity,WorkshopPart[] pieces)
         {
             EnsureFlight();BurstCount++;LastStage="BOTTLE_BURST";EffectHoldUntil=Time.unscaledTime+1.45f;
+            if(session.Tabletop){session.Tabletop.PresentBurst(position,pieces);foreach(var part in pieces)if(part)part.Visual.gameObject.SetActive(false);EffectHoldUntil=Time.unscaledTime+.95f;PlayFlightAudio("BOTTLE_BURST","burst",position,.7f);return;}
             foreach(var part in pieces)if(part)part.PlayBurst();
             ImpactSpray(position,new Color(.85f,.97f,1,.65f),60,2.5f,.045f,.12f);
             PlayFlightAudio("BOTTLE_BURST","burst",position,.88f);
@@ -36,6 +37,7 @@ namespace JunkyardRocketClub
         public void WaterImpact(Vector3 position,float speed)
         {
             WaterImpactCount++;LastStage="WATER_CONTACT";landingAt=Time.unscaledTime;EffectHoldUntil=Time.unscaledTime+.9f;
+            if(session.Tabletop){PlayFlightAudio("WATER_CONTACT","water",position,.6f);return;}
             float force=Mathf.Clamp01(speed/15);ImpactSpray(position,new Color(.78f,.94f,.97f,.8f),Mathf.RoundToInt(Mathf.Lerp(22,55,force)),Mathf.Lerp(1,3.2f,force),.025f,.065f);
             for(int j=0;j<3;j++)
             {

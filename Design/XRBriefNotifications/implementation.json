@@ -1,0 +1,42 @@
+{
+  "scope": "Approved simple MR notification above the existing left goal tooltip",
+  "content": "One existing vector icon and one single-line label; no secondary text, actions, close control or notification stack",
+  "anchor": {
+    "sameWidthAsGoal": true,
+    "gapUiPixels": 16,
+    "movesExistingGoal": false,
+    "coinPositionUnchanged": true,
+    "billboard": "Uses the existing goal pose with no roll"
+  },
+  "timing": {
+    "enterSeconds": 0.24,
+    "normalHoldSeconds": 3,
+    "attentionHoldSeconds": 5,
+    "exitSeconds": 0.18,
+    "clock": "Visible unscaled time",
+    "reducedMotion": "No slide, same text and duration"
+  },
+  "behavior": {
+    "transport": "WorkshopSession.Notify event; UI callback only exchanges a single pending string",
+    "replacement": "Latest message replaces the existing card; same active phrase is not duplicated or prolonged",
+    "fullWindows": "Hidden until full-window focus and closing transition finish",
+    "inFlightAndTutorial": "Retain original state feedback and guide; do not introduce extra banners",
+    "interaction": "Passive, no input targets, native collider/interactable disabled",
+    "palette": "Existing tooltip surface, WindowText/WindowRule and existing semantic icon roles",
+    "ring": "Existing operating states retained; transient Notify text removed from the old ring text to avoid duplication",
+    "locales": "Eight compact phrases appended to existing twelve locale tables; attention classified before translation"
+  },
+  "existingAnimationsChanged": false,
+  "existingUITransformsChanged": false,
+  "validation": {
+    "passed": true,
+    "checks": 37,
+    "errors": [],
+    "failure": "",
+    "headsetValidated": false,
+    "buildRun": false
+  },
+  "preview": "01-damage-notification.png",
+  "buildRun": false,
+  "questUpdated": false
+}

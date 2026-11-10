@@ -11,6 +11,8 @@ namespace JunkyardRocketClub
         {
             public string id,title,source,description;public PartKind kind;public ModuleAbility ability;
             public float finExtension,dragMultiplier=1,flowMultiplier=1;
+            public float recoveryCdArea,recoveryInflation=1;
+            public bool consumable;public float impactAbsorption;
             public float mass,capacity,drag,strength,finArea,nozzleArea,height,width=1,impulse,auxiliaryThrust,auxiliaryDuration,connectionLoad=10000;
             public int price,buildCost,unlockGoal;public bool starter;
         }
@@ -27,6 +29,8 @@ namespace JunkyardRocketClub
                 var template=source.FirstOrDefault(p=>p.id.StartsWith(e.source));var d=template?Instantiate(template):ScriptableObject.CreateInstance<RocketPartDefinition>();
                 d.name=d.id=e.id;d.title=e.title;d.kind=e.kind;d.ability=e.ability;d.description=e.description;d.mass=e.mass;d.capacity=e.capacity;d.drag=e.drag;d.strength=e.strength;d.finArea=e.finArea;d.nozzleArea=e.nozzleArea;d.height=e.height;
                 d.finExtension=e.finExtension;d.dragMultiplier=e.dragMultiplier;d.flowMultiplier=e.flowMultiplier;d.impulse=e.impulse;d.auxiliaryThrust=e.auxiliaryThrust;d.auxiliaryDuration=e.auxiliaryDuration;d.connectionLoad=e.connectionLoad;
+                d.recoveryCdArea=e.recoveryCdArea;d.recoveryInflation=e.recoveryInflation;
+                d.consumable=e.consumable;d.impactAbsorption=e.impactAbsorption;
                 d.price=e.price;d.buildCost=e.buildCost;d.unlockGoal=e.unlockGoal;d.starter=e.starter;
                 d.visualScale=new Vector3(e.width,template&&e.kind==PartKind.Bottle&&e.height>0?e.height/Mathf.Max(.01f,template.height):1,e.width);
                 if(d.kind==PartKind.Connector||d.kind==PartKind.Utility){d.visualPrefab=null;d.previewImage=Icon(d);}

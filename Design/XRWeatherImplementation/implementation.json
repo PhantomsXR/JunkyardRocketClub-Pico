@@ -1,0 +1,48 @@
+{
+  "implemented": true,
+  "buildRun": false,
+  "headsetValidated": false,
+  "scope": {
+    "tabletop": "Local weather only inside the miniature scene; passthrough and room lighting unchanged.",
+    "freeMR": "No weather state, rain/snow artwork, wet/snow surfaces, wind/rain audio or weather physics. Restores prior tabletop preset on return.",
+    "ranked": "Standard clear-weather physics; local weather cannot enter ranked launches.",
+    "ui": "No buttons, labels, layouts or existing entrance/exit/page animations changed."
+  },
+  "profileAsset": "JunkyardRocketClub/Assets/JunkyardRocketClub/Resources/XRLaunchPark/WeatherProfiles.asset",
+  "lifecycle": {
+    "solo": "On entry and after a completed tabletop flight returns to assembly, draw from configured weights. No time-based mid-flight rerolls. Free MR and ranked modes retain their exclusions.",
+    "multiplayer": "Host draws once before drafting/building and freezes parameters and seed through flight/results/reconnect. New rounds/matches draw again. All weather parameters and replay hashes are checked.",
+    "clock": "Forces sample course coordinates and each flight elapsed time. Initial exposure is the same two seconds regardless of assembly time. Presentation uses server/flight time in multiplayer."
+  },
+  "physics": {
+    "rain": "Paper fins F01/F02 gain moisture mass at their own mounting position; wet paper strength and ordinary tape connection strength change. PET and zip ties do not get paper absorption.",
+    "snow": "Bounded projected-surface snow load adds mass and moment. p/(R*T) changes density. Exponential ambient heat exchange changes reservoir temperature with conserved gas mass before/during water/air discharge.",
+    "typhoon": "Deterministic mean wind plus two gust harmonics changes relative air drag, crossflow torque, stability and landing drift. No random height multiplier or scripted launch trajectory.",
+    "clear": "Retains original mass, pressure, fixed wind sampling and physical trajectory."
+  },
+  "records": "Full weather snapshot/model version travels in flight reports and replays. Local weather records are stored separately from the standard clear height best. Standard ranked verification remains unchanged.",
+  "presentation": {
+    "budget": "One reusable mesh, at most 160 sprite slots, no particle colliders, native particle renderer, runtime reflection capture or extra lights. Reduced motion caps precipitation at 24 sprites.",
+    "surfaces": "Owned grass shaders receive snow cover and stronger wind. Pond retains the existing mobile water shader, with a wind-driven wave multiplier. Only opaque miniature props receive scoped wetness property blocks. Roof caps are prebuilt in Editor.",
+    "audio": "Original 16 second looping mono rain bed. Uses existing ambience mute, master level and room speech ducking; no real microphone opened by validation.",
+    "source": "Tools/Weather/compose_rain.py uses the bundled Blender Python + NumPy. No third-party audio."
+  },
+  "sources": [
+    {
+      "title": "Unity Editor read-only access to non-readable mesh data",
+      "url": "https://docs.unity.com/en-us/engine/6000.5/script-reference/unityeditor/meshutility/acquirereadonlymeshdata"
+    }
+  ],
+  "selection": {
+    "policy": "Weighted random at existing round boundaries; consecutive repeats are allowed.",
+    "defaultWeights": {
+      "Clear": 60,
+      "Rain": 25,
+      "Snow": 10,
+      "Typhoon": 5
+    },
+    "configuration": "WeatherProfiles.asset: Clear Weight, Rain Weight, Snow Weight, Typhoon Weight. Relative weights normalize automatically; all zero falls back to Clear.",
+    "randomness": "Solo gets a fresh session seed without touching Unity Random. Multiplayer host derives the round seed once, draws once, and sends the full frozen snapshot.",
+    "editorPreview": "Stop Play, set desired weather weight to 100 and other three to 0, start the mouse/keyboard simulator and place the tabletop. Restore 60/25/10/5 after preview."
+  }
+}

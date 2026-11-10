@@ -1,0 +1,458 @@
+{
+    "pages": [
+        {
+            "id": "settings-0-1.00",
+            "scale": 1.0,
+            "buttons": 9,
+            "findings": []
+        },
+        {
+            "id": "settings-1-1.00",
+            "scale": 1.0,
+            "buttons": 11,
+            "findings": []
+        },
+        {
+            "id": "settings-2-1.00",
+            "scale": 1.0,
+            "buttons": 8,
+            "findings": []
+        },
+        {
+            "id": "settings-3-1.00",
+            "scale": 1.0,
+            "buttons": 13,
+            "findings": [
+                "small-visible-control: clear-settings (x:26.00, y:498.00, width:16.00, height:44.00)",
+                "overlap: settings-research-open / modal-close (x:511.00, y:451.00, width:73.00, height:37.00)"
+            ]
+        },
+        {
+            "id": "blueprints-1.00",
+            "scale": 1.0,
+            "buttons": 13,
+            "findings": [
+                "button-text-clipped: library-undo-delete text=恢复上次删除 needs=84.0 has=76.0",
+                "button-text-clipped: library-new text=＋ 另存当前 needs=73.0 has=62.0",
+                "button-text-clipped: library-more text=··· needs=42.0 has=36.0",
+                "button-text-clipped: more-489ef754a72548fb8354e2185eea0b39 text=··· needs=42.0 has=36.0"
+            ]
+        },
+        {
+            "id": "friends-1.00",
+            "scale": 1.0,
+            "buttons": 4,
+            "findings": []
+        },
+        {
+            "id": "ranking-1.00",
+            "scale": 1.0,
+            "buttons": 9,
+            "findings": [
+                "small-visible-control: ranking-week (x:30.00, y:70.00, width:8.00, height:44.00)",
+                "small-visible-control: ranking-all (x:63.00, y:70.00, width:8.00, height:44.00)",
+                "small-visible-control: ranking-top (x:206.00, y:115.00, width:18.00, height:44.00)",
+                "small-visible-control: ranking-near (x:229.00, y:115.00, width:18.00, height:44.00)"
+            ]
+        },
+        {
+            "id": "progression-0-1.00",
+            "scale": 1.0,
+            "buttons": 5,
+            "findings": []
+        },
+        {
+            "id": "progression-1-1.00",
+            "scale": 1.0,
+            "buttons": 14,
+            "findings": [
+                "outside-window: goal-pick-rear-fin (x:23.00, y:480.00, width:564.00, height:88.00)",
+                "overlap: goal-pick-stable / modal-close (x:511.00, y:451.00, width:76.00, height:19.00)",
+                "overlap: goal-pick-rear-fin / modal-close (x:511.00, y:480.00, width:76.00, height:21.00)"
+            ]
+        },
+        {
+            "id": "progression-2-1.00",
+            "scale": 1.0,
+            "buttons": 10,
+            "findings": [
+                "overlap: club-badge-propulsion / modal-close (x:511.00, y:451.00, width:76.00, height:44.00)"
+            ]
+        },
+        {
+            "id": "settings-0-1.25",
+            "scale": 1.25,
+            "buttons": 9,
+            "findings": []
+        },
+        {
+            "id": "settings-1-1.25",
+            "scale": 1.25,
+            "buttons": 11,
+            "findings": []
+        },
+        {
+            "id": "settings-2-1.25",
+            "scale": 1.25,
+            "buttons": 8,
+            "findings": []
+        },
+        {
+            "id": "settings-3-1.25",
+            "scale": 1.25,
+            "buttons": 13,
+            "findings": [
+                "small-visible-control: clear-settings (x:26.00, y:498.00, width:16.00, height:44.00)",
+                "overlap: settings-research-open / modal-close (x:511.00, y:451.00, width:73.00, height:37.00)"
+            ]
+        },
+        {
+            "id": "blueprints-1.25",
+            "scale": 1.25,
+            "buttons": 13,
+            "findings": [
+                "button-text-clipped: library-undo-delete text=恢复上次删除 needs=84.0 has=76.0",
+                "button-text-clipped: library-new text=＋ 另存当前 needs=73.0 has=62.0",
+                "button-text-clipped: library-more text=··· needs=42.0 has=36.0",
+                "button-text-clipped: more-489ef754a72548fb8354e2185eea0b39 text=··· needs=42.0 has=36.0"
+            ]
+        },
+        {
+            "id": "friends-1.25",
+            "scale": 1.25,
+            "buttons": 4,
+            "findings": []
+        },
+        {
+            "id": "ranking-1.25",
+            "scale": 1.25,
+            "buttons": 9,
+            "findings": [
+                "small-visible-control: ranking-week (x:30.00, y:70.00, width:8.00, height:44.00)",
+                "small-visible-control: ranking-all (x:63.00, y:70.00, width:8.00, height:44.00)",
+                "small-visible-control: ranking-top (x:206.00, y:115.00, width:18.00, height:44.00)",
+                "small-visible-control: ranking-near (x:229.00, y:115.00, width:18.00, height:44.00)"
+            ]
+        },
+        {
+            "id": "progression-0-1.25",
+            "scale": 1.25,
+            "buttons": 5,
+            "findings": []
+        },
+        {
+            "id": "progression-1-1.25",
+            "scale": 1.25,
+            "buttons": 14,
+            "findings": [
+                "outside-window: goal-pick-rear-fin (x:23.00, y:480.00, width:564.00, height:88.00)",
+                "overlap: goal-pick-stable / modal-close (x:511.00, y:451.00, width:76.00, height:19.00)",
+                "overlap: goal-pick-rear-fin / modal-close (x:511.00, y:480.00, width:76.00, height:21.00)"
+            ]
+        },
+        {
+            "id": "progression-2-1.25",
+            "scale": 1.25,
+            "buttons": 10,
+            "findings": [
+                "overlap: club-badge-propulsion / modal-close (x:511.00, y:451.00, width:76.00, height:44.00)"
+            ]
+        },
+        {
+            "id": "settings-0-1.50",
+            "scale": 1.5,
+            "buttons": 9,
+            "findings": []
+        },
+        {
+            "id": "settings-1-1.50",
+            "scale": 1.5,
+            "buttons": 11,
+            "findings": []
+        },
+        {
+            "id": "settings-2-1.50",
+            "scale": 1.5,
+            "buttons": 8,
+            "findings": []
+        },
+        {
+            "id": "settings-3-1.50",
+            "scale": 1.5,
+            "buttons": 13,
+            "findings": [
+                "small-visible-control: clear-settings (x:26.00, y:498.00, width:16.00, height:44.00)",
+                "overlap: settings-research-open / modal-close (x:511.00, y:451.00, width:73.00, height:37.00)"
+            ]
+        },
+        {
+            "id": "blueprints-1.50",
+            "scale": 1.5,
+            "buttons": 13,
+            "findings": [
+                "button-text-clipped: library-undo-delete text=恢复上次删除 needs=84.0 has=76.0",
+                "button-text-clipped: library-new text=＋ 另存当前 needs=73.0 has=62.0",
+                "button-text-clipped: library-more text=··· needs=42.0 has=36.0",
+                "button-text-clipped: more-489ef754a72548fb8354e2185eea0b39 text=··· needs=42.0 has=36.0"
+            ]
+        },
+        {
+            "id": "friends-1.50",
+            "scale": 1.5,
+            "buttons": 4,
+            "findings": []
+        },
+        {
+            "id": "ranking-1.50",
+            "scale": 1.5,
+            "buttons": 9,
+            "findings": [
+                "small-visible-control: ranking-week (x:30.00, y:70.00, width:8.00, height:44.00)",
+                "small-visible-control: ranking-all (x:63.00, y:70.00, width:8.00, height:44.00)",
+                "small-visible-control: ranking-top (x:206.00, y:115.00, width:18.00, height:44.00)",
+                "small-visible-control: ranking-near (x:229.00, y:115.00, width:18.00, height:44.00)"
+            ]
+        },
+        {
+            "id": "progression-0-1.50",
+            "scale": 1.5,
+            "buttons": 5,
+            "findings": []
+        },
+        {
+            "id": "progression-1-1.50",
+            "scale": 1.5,
+            "buttons": 14,
+            "findings": [
+                "outside-window: goal-pick-rear-fin (x:23.00, y:480.00, width:564.00, height:88.00)",
+                "overlap: goal-pick-stable / modal-close (x:511.00, y:451.00, width:76.00, height:19.00)",
+                "overlap: goal-pick-rear-fin / modal-close (x:511.00, y:480.00, width:76.00, height:21.00)"
+            ]
+        },
+        {
+            "id": "progression-2-1.50",
+            "scale": 1.5,
+            "buttons": 10,
+            "findings": [
+                "overlap: club-badge-propulsion / modal-close (x:511.00, y:451.00, width:76.00, height:44.00)"
+            ]
+        },
+        {
+            "id": "guide",
+            "scale": 1.0,
+            "buttons": 1,
+            "findings": [
+                "button-text-clipped: modal-close text=开始实验 needs=69.0 has=57.0"
+            ]
+        },
+        {
+            "id": "principles",
+            "scale": 1.0,
+            "buttons": 10,
+            "findings": [
+                "button-text-clipped: principles-back text=帮助与设置 needs=75.0 has=64.0"
+            ]
+        },
+        {
+            "id": "sources",
+            "scale": 1.0,
+            "buttons": 5,
+            "findings": [
+                "button-text-clipped: principles-return text=返回原理 needs=69.0 has=63.0"
+            ]
+        },
+        {
+            "id": "blueprint-actions",
+            "scale": 1.0,
+            "buttons": 5,
+            "findings": []
+        },
+        {
+            "id": "blueprint-rename",
+            "scale": 1.0,
+            "buttons": 2,
+            "findings": [
+                "button-text-clipped: library-rename-confirm text=保存名称 needs=69.0 has=57.0"
+            ]
+        },
+        {
+            "id": "blueprint-save",
+            "scale": 1.0,
+            "buttons": 2,
+            "findings": [
+                "button-text-clipped: library-save text=另存蓝图 needs=69.0 has=57.0"
+            ]
+        },
+        {
+            "id": "blueprint-import-export",
+            "scale": 1.0,
+            "buttons": 4,
+            "findings": []
+        },
+        {
+            "id": "blueprint-compare",
+            "scale": 1.0,
+            "buttons": 1,
+            "findings": []
+        },
+        {
+            "id": "flight-archive",
+            "scale": 1.0,
+            "buttons": 12,
+            "findings": [
+                "button-text-clipped: library-undo-delete text=恢复上次删除 needs=84.0 has=76.0",
+                "button-text-clipped: library-new text=＋ 另存当前 needs=73.0 has=62.0"
+            ]
+        },
+        {
+            "id": "friend-create-HeightChallenge",
+            "scale": 1.0,
+            "buttons": 8,
+            "findings": []
+        },
+        {
+            "id": "friend-create-Elimination",
+            "scale": 1.0,
+            "buttons": 8,
+            "findings": []
+        },
+        {
+            "id": "friend-create-TeamCoop",
+            "scale": 1.0,
+            "buttons": 8,
+            "findings": []
+        },
+        {
+            "id": "friend-create-Efficiency",
+            "scale": 1.0,
+            "buttons": 8,
+            "findings": []
+        },
+        {
+            "id": "friend-create-ScrapDraft",
+            "scale": 1.0,
+            "buttons": 8,
+            "findings": []
+        },
+        {
+            "id": "friend-create-ClassicBudget",
+            "scale": 1.0,
+            "buttons": 8,
+            "findings": []
+        },
+        {
+            "id": "friend-join",
+            "scale": 1.0,
+            "buttons": 2,
+            "findings": []
+        },
+        {
+            "id": "ranking-account",
+            "scale": 1.0,
+            "buttons": 3,
+            "findings": [
+                "button-text-clipped: modal-close text=返回排行榜 needs=86.0 has=63.0"
+            ]
+        },
+        {
+            "id": "information",
+            "scale": 1.0,
+            "buttons": 1,
+            "findings": []
+        },
+        {
+            "id": "danger-confirmation",
+            "scale": 1.0,
+            "buttons": 2,
+            "findings": []
+        },
+        {
+            "id": "installed-B02",
+            "scale": 1.0,
+            "buttons": 3,
+            "findings": []
+        },
+        {
+            "id": "installed-N01",
+            "scale": 1.0,
+            "buttons": 2,
+            "findings": []
+        },
+        {
+            "id": "installed-P02",
+            "scale": 1.0,
+            "buttons": 2,
+            "findings": []
+        },
+        {
+            "id": "installed-F01",
+            "scale": 1.0,
+            "buttons": 6,
+            "findings": []
+        },
+        {
+            "id": "installed-F01",
+            "scale": 1.0,
+            "buttons": 6,
+            "findings": []
+        },
+        {
+            "id": "installed-F01",
+            "scale": 1.0,
+            "buttons": 6,
+            "findings": []
+        }
+    ],
+    "findings": [
+        "settings-3-1.00: small-visible-control: clear-settings (x:26.00, y:498.00, width:16.00, height:44.00)",
+        "settings-3-1.00: overlap: settings-research-open / modal-close (x:511.00, y:451.00, width:73.00, height:37.00)",
+        "blueprints-1.00: button-text-clipped: library-undo-delete text=恢复上次删除 needs=84.0 has=76.0",
+        "blueprints-1.00: button-text-clipped: library-new text=＋ 另存当前 needs=73.0 has=62.0",
+        "blueprints-1.00: button-text-clipped: library-more text=··· needs=42.0 has=36.0",
+        "blueprints-1.00: button-text-clipped: more-489ef754a72548fb8354e2185eea0b39 text=··· needs=42.0 has=36.0",
+        "ranking-1.00: small-visible-control: ranking-week (x:30.00, y:70.00, width:8.00, height:44.00)",
+        "ranking-1.00: small-visible-control: ranking-all (x:63.00, y:70.00, width:8.00, height:44.00)",
+        "ranking-1.00: small-visible-control: ranking-top (x:206.00, y:115.00, width:18.00, height:44.00)",
+        "ranking-1.00: small-visible-control: ranking-near (x:229.00, y:115.00, width:18.00, height:44.00)",
+        "progression-1-1.00: outside-window: goal-pick-rear-fin (x:23.00, y:480.00, width:564.00, height:88.00)",
+        "progression-1-1.00: overlap: goal-pick-stable / modal-close (x:511.00, y:451.00, width:76.00, height:19.00)",
+        "progression-1-1.00: overlap: goal-pick-rear-fin / modal-close (x:511.00, y:480.00, width:76.00, height:21.00)",
+        "progression-2-1.00: overlap: club-badge-propulsion / modal-close (x:511.00, y:451.00, width:76.00, height:44.00)",
+        "settings-3-1.25: small-visible-control: clear-settings (x:26.00, y:498.00, width:16.00, height:44.00)",
+        "settings-3-1.25: overlap: settings-research-open / modal-close (x:511.00, y:451.00, width:73.00, height:37.00)",
+        "blueprints-1.25: button-text-clipped: library-undo-delete text=恢复上次删除 needs=84.0 has=76.0",
+        "blueprints-1.25: button-text-clipped: library-new text=＋ 另存当前 needs=73.0 has=62.0",
+        "blueprints-1.25: button-text-clipped: library-more text=··· needs=42.0 has=36.0",
+        "blueprints-1.25: button-text-clipped: more-489ef754a72548fb8354e2185eea0b39 text=··· needs=42.0 has=36.0",
+        "ranking-1.25: small-visible-control: ranking-week (x:30.00, y:70.00, width:8.00, height:44.00)",
+        "ranking-1.25: small-visible-control: ranking-all (x:63.00, y:70.00, width:8.00, height:44.00)",
+        "ranking-1.25: small-visible-control: ranking-top (x:206.00, y:115.00, width:18.00, height:44.00)",
+        "ranking-1.25: small-visible-control: ranking-near (x:229.00, y:115.00, width:18.00, height:44.00)",
+        "progression-1-1.25: outside-window: goal-pick-rear-fin (x:23.00, y:480.00, width:564.00, height:88.00)",
+        "progression-1-1.25: overlap: goal-pick-stable / modal-close (x:511.00, y:451.00, width:76.00, height:19.00)",
+        "progression-1-1.25: overlap: goal-pick-rear-fin / modal-close (x:511.00, y:480.00, width:76.00, height:21.00)",
+        "progression-2-1.25: overlap: club-badge-propulsion / modal-close (x:511.00, y:451.00, width:76.00, height:44.00)",
+        "settings-3-1.50: small-visible-control: clear-settings (x:26.00, y:498.00, width:16.00, height:44.00)",
+        "settings-3-1.50: overlap: settings-research-open / modal-close (x:511.00, y:451.00, width:73.00, height:37.00)",
+        "blueprints-1.50: button-text-clipped: library-undo-delete text=恢复上次删除 needs=84.0 has=76.0",
+        "blueprints-1.50: button-text-clipped: library-new text=＋ 另存当前 needs=73.0 has=62.0",
+        "blueprints-1.50: button-text-clipped: library-more text=··· needs=42.0 has=36.0",
+        "blueprints-1.50: button-text-clipped: more-489ef754a72548fb8354e2185eea0b39 text=··· needs=42.0 has=36.0",
+        "ranking-1.50: small-visible-control: ranking-week (x:30.00, y:70.00, width:8.00, height:44.00)",
+        "ranking-1.50: small-visible-control: ranking-all (x:63.00, y:70.00, width:8.00, height:44.00)",
+        "ranking-1.50: small-visible-control: ranking-top (x:206.00, y:115.00, width:18.00, height:44.00)",
+        "ranking-1.50: small-visible-control: ranking-near (x:229.00, y:115.00, width:18.00, height:44.00)",
+        "progression-1-1.50: outside-window: goal-pick-rear-fin (x:23.00, y:480.00, width:564.00, height:88.00)",
+        "progression-1-1.50: overlap: goal-pick-stable / modal-close (x:511.00, y:451.00, width:76.00, height:19.00)",
+        "progression-1-1.50: overlap: goal-pick-rear-fin / modal-close (x:511.00, y:480.00, width:76.00, height:21.00)",
+        "progression-2-1.50: overlap: club-badge-propulsion / modal-close (x:511.00, y:451.00, width:76.00, height:44.00)",
+        "guide: button-text-clipped: modal-close text=开始实验 needs=69.0 has=57.0",
+        "principles: button-text-clipped: principles-back text=帮助与设置 needs=75.0 has=64.0",
+        "sources: button-text-clipped: principles-return text=返回原理 needs=69.0 has=63.0",
+        "blueprint-rename: button-text-clipped: library-rename-confirm text=保存名称 needs=69.0 has=57.0",
+        "blueprint-save: button-text-clipped: library-save text=另存蓝图 needs=69.0 has=57.0",
+        "flight-archive: button-text-clipped: library-undo-delete text=恢复上次删除 needs=84.0 has=76.0",
+        "flight-archive: button-text-clipped: library-new text=＋ 另存当前 needs=73.0 has=62.0",
+        "ranking-account: button-text-clipped: modal-close text=返回排行榜 needs=86.0 has=63.0"
+    ]
+}

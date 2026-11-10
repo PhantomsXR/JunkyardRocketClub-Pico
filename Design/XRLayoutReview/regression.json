@@ -1,0 +1,16 @@
+{
+    "passed": true,
+    "buildRun": false,
+    "headsetValidated": false,
+    "failure": "",
+    "checks": [
+        "MR workshop renders native world-space UI Toolkit documents",
+        "Workshop creates no uGUI canvases, buttons, text or rendered texture bridge",
+        "Native XRI UI Toolkit input and panel input configuration are enabled",
+        "Friend lobby hides the full-size simulation model for 2 players",
+        "Friend lobby hides the full-size simulation model for 3 players",
+        "Friend lobby hides the full-size simulation model for 4 players",
+        "Captured and measured 66 production window states at 100%, 125% and 150% UI scales with zero layout findings"
+    ],
+    "errors": []
+}

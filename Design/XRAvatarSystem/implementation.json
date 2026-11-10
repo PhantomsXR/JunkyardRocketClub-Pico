@@ -1,0 +1,113 @@
+{
+  "date": "2026-11-07",
+  "mode": "MR tabletop / selectable remote XR avatars",
+  "usage": "菜单 → 形象 → 点选预览 → 使用此形象；取消或关闭不保存。",
+  "catalog": "JunkyardRocketClub/Assets/JunkyardRocketClub/Resources/XRAvatars/Catalog.asset",
+  "entries": [
+    {
+      "id": "crew",
+      "title": "林间领航员",
+      "triangles": 7824,
+      "vertices": 9873,
+      "portrait": "crew.png",
+      "skinnedRenderers": 6
+    },
+    {
+      "id": "nova",
+      "title": "星野探索者",
+      "triangles": 9000,
+      "vertices": 12161,
+      "portrait": "nova.png",
+      "skinnedRenderers": 6
+    },
+    {
+      "id": "chief",
+      "title": "工坊老船长",
+      "triangles": 9139,
+      "vertices": 11649,
+      "portrait": "chief.png",
+      "skinnedRenderers": 6
+    },
+    {
+      "id": "maker",
+      "title": "浆果机械师",
+      "triangles": 8842,
+      "vertices": 11620,
+      "portrait": "maker.png",
+      "skinnedRenderers": 6
+    },
+    {
+      "id": "sentinel",
+      "title": "暮紫守望者",
+      "triangles": 9900,
+      "vertices": 12552,
+      "portrait": "sentinel.png",
+      "skinnedRenderers": 6
+    },
+    {
+      "id": "fox",
+      "title": "白狐飞行员",
+      "triangles": 10554,
+      "vertices": 13325,
+      "portrait": "fox.png",
+      "skinnedRenderers": 6
+    }
+  ],
+  "appearance": {
+    "headsAndHair": "Six source head presets, including four human heads, purple hair and a white fox mask.",
+    "wardrobes": "Source-style painted armour, original texture masks, matte skin and gentle PBR reflection. Fabric recolouring preserves skin, light armour and trim.",
+    "morphs": "Preset body type, size, muscle and face blend shapes are baked into generated meshes. Outfit proportions match the chosen head preset.",
+    "seatIdentity": "Seat colours are retained on docked nameplates; clothing keeps its chosen appearance.",
+    "localSelf": "Native XRI local hands are unchanged; remote peers see the selected avatar."
+  },
+  "ui": {
+    "technology": "Native world-space UI Toolkit, existing palette and XRI fingertip input.",
+    "presentation": "Six capsule choices with separate face thumbnails, a larger portrait and description, visible selection, Cancel and Apply.",
+    "window": "Centered 42 cm in front of the view on open, then world-anchored with no roll or head following.",
+    "previews": "Static transparent rendered textures imported as normal image assets; no runtime preview camera or render-texture bridge.",
+    "scrolling": "Existing smooth native scroll gesture and thin scrollbar skin; all six shipped choices fit without scrolling."
+  },
+  "storage": {
+    "key": "JRC.XR.Avatar",
+    "mechanism": "PlayerPrefs.SetString and PlayerPrefs.Save only after Apply.",
+    "unknownStoredId": "Resolve to the first valid built-in character; leave the preference untouched until an explicit choice."
+  },
+  "network": {
+    "field": "XRTabletopPose.avatarId",
+    "transport": "Existing authenticated TLS pose stream at 10 Hz.",
+    "idValidation": "At most 32 lowercase a-z, 0-9, hyphen or underscore characters; never interpreted as paths or URLs.",
+    "compatibility": "Empty legacy or unknown bounded IDs use the default character.",
+    "liveReplacement": "Replace only the affected remote model, retaining room/seat identity and current head, wrist and finger pose.",
+    "unchanged": "Authenticated sender binding, connection epochs, 26 joints per hand, interpolation, tracking loss and native UI input."
+  },
+  "extension": "Add prepared XRTabletopAvatar prefabs and portrait/thumbnail assets to the catalogue with unique stable IDs. Networking and the selector enumerate the catalogue without per-character code.",
+  "sourceReceipt": "../XRSyntySidekick/source.json",
+  "validation": {
+    "avatarReport": "acceptance.json",
+    "avatarStatus": "passed",
+    "fullNativeUIReport": "full-native-ui-acceptance.json",
+    "fullNativeUIStatus": "passed",
+    "buildRun": false,
+    "headsetValidated": false,
+    "headsetsTested": 0,
+    "realTLSClientsInOneEditor": 4,
+    "avatarChecks": 111,
+    "avatarRuntimeErrors": 0,
+    "fullNativeUIChecks": 125,
+    "fullNativeUIRuntimeErrors": 0,
+    "latestShaderAvatarReport": "../XRAvatarShader/avatar-acceptance.json",
+    "latestShaderUIReport": "../XRAvatarShader/ui-acceptance.json"
+  },
+  "previews": [
+    "character-library.png",
+    "avatar-picker.png",
+    "live-crew.png",
+    "live-nova.png",
+    "live-chief.png",
+    "live-maker.png",
+    "live-sentinel.png",
+    "live-fox.png"
+  ],
+  "shaderAdaptation": "../XRAvatarShader/implementation.json",
+  "latestSoftShading": "../XRAvatarSoftShading/implementation.json"
+}

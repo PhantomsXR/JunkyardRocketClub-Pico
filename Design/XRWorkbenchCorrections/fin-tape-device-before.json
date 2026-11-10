@@ -1,0 +1,21 @@
+{
+    "passed": false,
+    "buildRun": false,
+    "headsetValidated": false,
+    "failure": "System.InvalidOperationException: The detached simulation fin cannot reappear beside the flying rocket\n  at JunkyardRocketClub.Editor.XRHologramEditor+<>c__DisplayClass223_0.<RunToolkitValidation>g__Check|1 (System.Boolean ok, System.String text) [0x00021] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/XRToolkitMigrationValidation.cs:33 \n  at JunkyardRocketClub.Editor.XRHologramEditor.VerifyFinTapeSwap (JunkyardRocketClub.WorkshopSession s, JunkyardRocketClub.XRToolkitWorkshopUI ui, System.Action`2[T1,T2] check, System.String folder) [0x00b41] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/XRWorkbenchCorrectionsValidation.cs:146 \n  at JunkyardRocketClub.Editor.XRHologramEditor.VerifyWorkbenchCorrections (JunkyardRocketClub.WorkshopSession s, JunkyardRocketClub.XRToolkitWorkshopUI ui, UnityEngine.XR.Interaction.Toolkit.Interactors.XRPokeInteractor poke, UnityEngine.XR.Interaction.Toolkit.Interactors.NearFarInteractor near, System.Action`1[T] move, System.Action away, System.Action`2[T1,T2] check) [0x00184] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/XRWorkbenchCorrectionsValidation.cs:155 \n  at JunkyardRocketClub.Editor.XRHologramEditor.RunToolkitValidation () [0x00b73] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/XRToolkitMigrationValidation.cs:65 ",
+    "checks": [
+        "MR workshop renders native world-space UI Toolkit documents",
+        "Workshop creates no uGUI canvases, buttons, text or rendered texture bridge",
+        "Native XRI UI Toolkit input and panel input configuration are enabled",
+        "The single red small fin detaches into stock",
+        "Dispense F02 ×3",
+        "Install F02 ×3",
+        "Dispense R01 ×1",
+        "Install R01 ×1",
+        "Tape stays on the bottle after a single small-fin to three large-fin swap",
+        "Flight recording contains only the three installed large fins"
+    ],
+    "errors": [
+        "InvalidOperationException: The detached simulation fin cannot reappear beside the flying rocket"
+    ]
+}

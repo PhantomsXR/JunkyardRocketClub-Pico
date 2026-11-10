@@ -1,0 +1,36 @@
+{
+    "passed": [
+        "Dispense native grip sample Nozzle",
+        "Native cast and pinch acquire the physical Nozzle without manual selection",
+        "Dispense native grip sample Bottle",
+        "Native cast and pinch acquire the physical Bottle without manual selection",
+        "Dispense native grip sample Fin",
+        "Native cast and pinch acquire the physical Fin without manual selection",
+        "Native casting and pinch detach an installed fin as a complete group",
+        "The assembly disk and stock area share the same tabletop height",
+        "A single shallow native tap toggles settings-reduce-motion exactly once, trial 0",
+        "A single shallow native tap toggles settings-reduce-motion exactly once, trial 1",
+        "A single shallow native tap toggles settings-reduce-motion exactly once, trial 2",
+        "A single shallow native tap toggles settings-reduce-motion exactly once, trial 3",
+        "A single shallow native tap toggles settings-contrast exactly once, trial 0",
+        "A single shallow native tap toggles settings-contrast exactly once, trial 1",
+        "A single shallow native tap toggles settings-contrast exactly once, trial 2",
+        "A single shallow native tap toggles settings-contrast exactly once, trial 3"
+    ],
+    "findings": [],
+    "gripDetails": [
+        "Nozzle hit=True valid=True canSelect=True pokeHover= hits=Desktop material · P01 mask=64",
+        "Bottle hit=True valid=True canSelect=True pokeHover= hits=Desktop material · B01 mask=64",
+        "Fin hit=True valid=True canSelect=True pokeHover= hits=Desktop material · F01 mask=64"
+    ],
+    "toggleDetails": [
+        "settings-reduce-motion trial=0 target=settings-reduce-motion events=1 before=False after=True",
+        "settings-reduce-motion trial=1 target=settings-reduce-motion-copy events=1 before=True after=False",
+        "settings-reduce-motion trial=2 target=settings-reduce-motion events=1 before=False after=True",
+        "settings-reduce-motion trial=3 target=settings-reduce-motion-copy events=1 before=True after=False",
+        "settings-contrast trial=0 target=settings-contrast events=1 before=False after=True",
+        "settings-contrast trial=1 target=settings-contrast-copy events=1 before=True after=False",
+        "settings-contrast trial=2 target=settings-contrast events=1 before=False after=True",
+        "settings-contrast trial=3 target=settings-contrast-copy events=1 before=True after=False"
+    ]
+}

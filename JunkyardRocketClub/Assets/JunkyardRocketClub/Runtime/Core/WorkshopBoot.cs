@@ -1,3 +1,5 @@
+using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -12,6 +14,11 @@ namespace JunkyardRocketClub
         public bool xrTabletop;
         public GameObject tabletopRigPrefab,tabletopAvatarPrefab,tabletopKeyboardPrefab;
         public GameObject environmentInstance,benchInstance;
+        public XRAssemblySceneLayout xrAssemblyLayout;
+        public Unity.XR.CoreUtils.XROrigin tabletopRigInstance;
+        public Light tabletopKeyLight;
+        public XRPalmSceneEntrance SceneEntrance {get;private set;}
+        WorkshopRig preparedRig;bool simulateXR,initialized;
         Transform world;
         WorkshopFlow flow;Material runtimeSky;
         void Awake()
@@ -19,59 +26,118 @@ namespace JunkyardRocketClub
             if(!assets){Debug.LogError("Workshop bootstrap requires its authored asset catalog.",this);enabled=false;return;}
             if(xrTabletop&&!tabletopRigPrefab){Debug.LogError("Assign the native XRI tabletop origin prefab. Open the prototype through the XR Tabletop menu to prepare it.",this);enabled=false;return;}
             WorkshopAssets.Active=assets;
+            if(xrTabletop)
+            {
+                preparedRig=CreateRig();StartEditorSimulator();
+                SceneEntrance=gameObject.AddComponent<XRPalmSceneEntrance>();SceneEntrance.Setup(this,preparedRig,InitializeWorkshop);
+            }
+            else InitializeWorkshop();
+        }
+        public readonly Dictionary<string,double> InitializationMilliseconds=new Dictionary<string,double>();
+        readonly Dictionary<Renderer,bool> stagingHidden=new Dictionary<Renderer,bool>();
+        public bool Ready {get;private set;}
+        void InitializeWorkshop()
+        {
+            if(initialized)return;initialized=true;
+            if(xrTabletop)StartCoroutine(InitializeWorkshopStages());else{var stages=InitializeWorkshopStages();while(stages.MoveNext()){} }
+        }
+        void HideSimulationVisuals(){if(world)foreach(var r in world.GetComponentsInChildren<Renderer>(true)){if(!stagingHidden.ContainsKey(r))stagingHidden[r]=r.forceRenderingOff;r.forceRenderingOff=true;}}
+        void RestoreStagingVisibility(){foreach(var pair in stagingHidden)if(pair.Key)pair.Key.forceRenderingOff=pair.Value;stagingHidden.Clear();}
+        IEnumerator InitializeWorkshopStages()
+        {
+            var watch=System.Diagnostics.Stopwatch.StartNew();
+            void Mark(string name){InitializationMilliseconds[name]=watch.Elapsed.TotalMilliseconds;watch.Restart();}
+
             Application.targetFrameRate=60;Time.fixedDeltaTime=heightProgression?HeightCareerRules.Active.fixedStep:1f/72f;
             world=new GameObject("Junkyard Rocket Club Workshop").transform;
             if(WorkshopPlatform.TouchControls)world.gameObject.AddComponent<WorkshopMobileQuality>().Setup(assets.phonePipeline);
-            session=world.gameObject.AddComponent<WorkshopSession>();session.feedback=world.gameObject.AddComponent<FeedbackDirector>();
-            if(heightProgression){session.heightWorkshop=world.gameObject.AddComponent<HeightWorkshop>();session.heightWorkshop.session=session;}
-            var rigGo=new GameObject("XR Origin");rigGo.SetActive(false);rigGo.transform.position=new Vector3(0,0,-1.35f);
-            session.rig=rigGo.AddComponent<WorkshopRig>();
-            bool simulateXR=false;
-#if UNITY_EDITOR
-            simulateXR=xrTabletop&&UnityEditor.SessionState.GetBool("JRC.XR.SimulateNext",false);UnityEditor.SessionState.SetBool("JRC.XR.SimulateNext",false);
-#endif
-            if(xrTabletop&&tabletopRigPrefab)session.rig.SetupNative(Instantiate(tabletopRigPrefab,rigGo.transform,false).GetComponent<Unity.XR.CoreUtils.XROrigin>(),simulateXR);
-            else session.rig.Setup();
-            session.rig.heightWorkshop=session.heightWorkshop;rigGo.SetActive(true);
+            session=world.gameObject.AddComponent<WorkshopSession>();session.DedicatedTabletop=xrTabletop;session.enabled=!xrTabletop;session.feedback=world.gameObject.AddComponent<FeedbackDirector>();
+            if(heightProgression){session.heightWorkshop=world.gameObject.AddComponent<HeightWorkshop>();session.heightWorkshop.session=session;if(xrTabletop)session.heightWorkshop.enabled=false;}
+            session.rig=preparedRig?preparedRig:CreateRig();session.rig.heightWorkshop=session.heightWorkshop;session.rig.enabled=true;
             var camera=session.rig.view;camera.clearFlags=CameraClearFlags.Skybox;camera.backgroundColor=new Color(.72f,.83f,.84f);camera.allowHDR=true;
             var sky=runtimeSky=Instantiate(assets.skyMaterial);sky.name="Lakeside daylight sky";RenderSettings.skybox=sky;
             RenderSettings.ambientMode=AmbientMode.Trilight;RenderSettings.ambientSkyColor=new Color(.48f,.65f,.78f);RenderSettings.ambientEquatorColor=new Color(.52f,.59f,.57f);RenderSettings.ambientGroundColor=new Color(.25f,.28f,.22f);
             RenderSettings.fog=true;RenderSettings.fogMode=FogMode.Linear;RenderSettings.fogColor=new Color(.72f,.82f,.87f);RenderSettings.fogStartDistance=24;RenderSettings.fogEndDistance=110;
-            var sun=new GameObject("Warm afternoon key").AddComponent<Light>();sun.type=LightType.Directional;sun.intensity=1.18f;sun.color=new Color(1,.91f,.73f);sun.transform.rotation=Quaternion.Euler(48,-28,0);
+            var sun=tabletopKeyLight?tabletopKeyLight:new GameObject("Warm afternoon key").AddComponent<Light>();sun.type=LightType.Directional;sun.intensity=1.18f;sun.color=new Color(1,.91f,.73f);sun.transform.rotation=Quaternion.Euler(48,-28,0);
             sun.shadows=LightShadows.Soft;sun.shadowStrength=.7f;sun.shadowBias=.035f;sun.shadowNormalBias=.10f;RenderSettings.sun=sun;
+            if(!(xrAssemblyLayout&&xrAssemblyLayout.fillLight))
+            {
             var daylight=new GameObject("Canopy daylight fill").AddComponent<Light>();daylight.transform.SetParent(world,false);daylight.transform.position=new Vector3(-.35f,2.5f,-1.0f);daylight.type=LightType.Point;daylight.range=6;daylight.intensity=6;daylight.color=new Color(.82f,.91f,1);daylight.shadows=LightShadows.None;
+            }
             var volume=world.gameObject.AddComponent<Volume>();volume.isGlobal=true;volume.profile=ScriptableObject.CreateInstance<VolumeProfile>();
             var tone=volume.profile.Add<Tonemapping>();tone.mode.Override(TonemappingMode.ACES);
             var grading=volume.profile.Add<ColorAdjustments>();grading.contrast.Override(5);grading.saturation.Override(2);grading.postExposure.Override(.04f);
             var bloom=volume.profile.Add<Bloom>();bloom.threshold.Override(1.25f);bloom.intensity.Override(session.rig.touch?0:.12f);bloom.scatter.Override(.55f);
             if(session.rig.desktop){var depth=volume.profile.Add<DepthOfField>();depth.mode.Override(DepthOfFieldMode.Gaussian);depth.gaussianStart.Override(8);depth.gaussianEnd.Override(45);depth.gaussianMaxRadius.Override(.65f);}
             var cameraData=camera.GetUniversalAdditionalCameraData();cameraData.renderPostProcessing=true;if(session.rig.desktop){cameraData.antialiasing=AntialiasingMode.SubpixelMorphologicalAntiAliasing;cameraData.antialiasingQuality=AntialiasingQuality.High;}
-            if(environmentInstance)environmentInstance.transform.SetParent(world,true);else Instantiate(assets.environmentPrefab,world);
+            if(xrTabletop){Mark("core-and-lighting");SceneEntrance.Loading("正在准备场地…");yield return null;watch.Restart();}
+            if(environmentInstance)environmentInstance.transform.SetParent(world,true);else environmentInstance=Instantiate(assets.environmentPrefab,world);
             FixLaunchSurface();
             if(heightProgression)world.gameObject.AddComponent<WorkshopLaunchStand>().Setup();
-            if(benchInstance)benchInstance.transform.SetParent(world,true);else Instantiate(assets.benchPrefab,world);
+            if(benchInstance)benchInstance.transform.SetParent(world,true);else benchInstance=Instantiate(assets.benchPrefab,world);
             session.preview=WorkshopArt.Shape("Snap preview",PrimitiveType.Sphere,world,Vector3.zero,Vector3.one*.045f,WorkshopArt.TealMat).transform;session.preview.gameObject.SetActive(false);
             Parts();
+            if(xrTabletop){HideSimulationVisuals();Mark("physics-world");yield return null;watch.Restart();}
             var uiInput=new GameObject("World space UI input").AddComponent<UnityEngine.UIElements.PanelInputConfiguration>();
             uiInput.panelInputRedirection=UnityEngine.UIElements.PanelInputConfiguration.PanelInputRedirection.Never;
             uiInput.processWorldSpaceInput=!session.rig.touch&&(!heightProgression||WorkshopPlatform.WantsXR||session.rig.Simulated);uiInput.maxInteractionDistance=12;
             world.gameObject.AddComponent<UnityEngine.XR.Interaction.Toolkit.UI.XRUIToolkitManager>();
-            flow=world.gameObject.AddComponent<WorkshopFlow>();flow.session=session;
-            Controls();Shop();Liquids();
+            flow=world.gameObject.AddComponent<WorkshopFlow>();flow.session=session;if(xrTabletop)flow.enabled=false;
+            Controls();
+            if(xrTabletop){HideSimulationVisuals();Mark("legacy-controls");yield return null;watch.Restart();}
+            Shop();if(xrTabletop)session.shop.enabled=false;
+            Liquids();
+            if(xrTabletop){HideSimulationVisuals();Mark("catalog-and-supplies");SceneEntrance.Loading("正在准备交互界面…");yield return null;watch.Restart();}
             if(!WorkshopPlatform.WantsXR)foreach(var sample in world.GetComponentsInChildren<WorkshopStockSample>())if(sample.name.StartsWith("Bench supply"))sample.gameObject.SetActive(false);
             if(session.rig.touch&&!heightProgression)world.gameObject.AddComponent<WorkshopMobileController>().Setup(session,flow);
             if(!heightProgression)world.gameObject.AddComponent<WorkshopAssemblyInspection>().Setup(session);
-            else session.heightWorkshop.Setup(flow);
-            if(heightProgression)world.gameObject.AddComponent<WorkshopLookDevelopment>().Setup(session);
-            if(heightProgression&&xrTabletop)world.gameObject.AddComponent<XRTabletopWorkshop>().Setup(this);
+            else session.heightWorkshop.Setup(flow,xrTabletop);
+            if(heightProgression){var look=world.gameObject.AddComponent<WorkshopLookDevelopment>();look.enabled=!xrTabletop;look.Setup(session);}
+            if(heightProgression&&xrTabletop)
+            {
+                HideSimulationVisuals();Mark("workshop-services");session.enabled=true;session.heightWorkshop.enabled=true;flow.enabled=true;
+                yield return null;watch.Restart();
+                RestoreStagingVisibility();world.gameObject.AddComponent<XRTabletopWorkshop>().Setup(this,true);Mark("native-tabletop-ui");
+                yield return null;watch.Restart();session.Tabletop.Workspace.InitializeKeyboard();Mark("native-keyboard");
+                yield return null;watch.Restart();SceneEntrance.RevealReady();xrAssemblyLayout.Place(SceneEntrance.Placement);Mark("scene-reveal");
+            }
+            if(session.rig.desktop&&!xrTabletop){var reflection=new GameObject("Workshop material reflections");reflection.transform.SetParent(world,false);reflection.transform.position=new Vector3(0,1.65f,.4f);reflection.AddComponent<WorkshopEnvironmentReflection>();}
+            Ready=true;
+        }
+        WorkshopRig CreateRig()
+        {
+            var rigGo=new GameObject("XR Origin");rigGo.SetActive(false);if(!xrTabletop)rigGo.transform.position=new Vector3(0,0,-1.35f);
+            var rig=rigGo.AddComponent<WorkshopRig>();
 #if UNITY_EDITOR
-            if(simulateXR){var simulator=UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Samples/XR Interaction Toolkit/3.6.1/XR Device Simulator/XR Device Simulator.prefab");if(simulator)StartCoroutine(ParkSimulatorHelp(Instantiate(simulator)));}
+            simulateXR=xrTabletop&&UnityEditor.SessionState.GetBool("JRC.XR.SimulateNext",false);UnityEditor.SessionState.SetBool("JRC.XR.SimulateNext",false);
 #endif
-            if(session.rig.desktop){var reflection=new GameObject("Workshop material reflections");reflection.transform.SetParent(world,false);reflection.transform.position=new Vector3(0,1.65f,.4f);reflection.AddComponent<WorkshopEnvironmentReflection>();}
+            if(xrTabletop&&tabletopRigPrefab)
+            {var native=tabletopRigInstance?tabletopRigInstance:Instantiate(tabletopRigPrefab,rigGo.transform,false).GetComponent<Unity.XR.CoreUtils.XROrigin>();rig.SetupNative(native,simulateXR);}
+            else rig.Setup();
+            rigGo.SetActive(true);return rig;
+        }
+        void StartEditorSimulator()
+        {
+#if UNITY_EDITOR
+            bool isolated=UnityEditor.SessionState.GetBool("JRC.XR.IsolatedNearValidation",false);UnityEditor.SessionState.SetBool("JRC.XR.IsolatedNearValidation",false);
+            if(!simulateXR||isolated)return;
+            if(!UnityEngine.EventSystems.EventSystem.current)new GameObject("XR simulator input",typeof(UnityEngine.EventSystems.EventSystem),typeof(UnityEngine.XR.Interaction.Toolkit.UI.XRUIInputModule));
+            var simulator=UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Samples/XR Interaction Toolkit/3.6.1/XR Interaction Simulator/XR Interaction Simulator.prefab")??UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Samples/XR Interaction Toolkit/3.6.1/XR Device Simulator/XR Device Simulator.prefab");
+            if(simulator)StartCoroutine(ParkSimulatorHelp(Instantiate(simulator)));
+#endif
         }
 #if UNITY_EDITOR
         System.Collections.IEnumerator ParkSimulatorHelp(GameObject simulator)
-        {yield return null;if(simulator)simulator.BroadcastMessage("OnClickCloseSimulatorUIPanel",SendMessageOptions.DontRequireReceiver);}
+        {
+            yield return null;
+            if(UnityEditor.SessionState.GetBool("JRC.XR.FreePlay",false))
+            {
+                var native=simulator?simulator.GetComponent<UnityEngine.XR.Interaction.Toolkit.Inputs.Simulation.XRInteractionSimulator>():null;
+                if(native)native.usePointAndClick=false;
+                yield break;
+            }
+            if(simulator)simulator.BroadcastMessage("OnClickCloseSimulatorUIPanel",SendMessageOptions.DontRequireReceiver);
+        }
 #endif
         void FixLaunchSurface()
         {
@@ -155,6 +221,7 @@ namespace JunkyardRocketClub
         }
         void Parts()
         {
+            if(heightProgression&&xrTabletop)return; // The holographic catalogue supplies XR samples.
             int fin=0;
             foreach(var def in WorkshopAssets.Parts())
             {

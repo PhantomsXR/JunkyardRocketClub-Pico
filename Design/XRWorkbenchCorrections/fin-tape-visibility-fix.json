@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-06",
+  "scenario": "Detach one F01, install three F02, add R01, launch",
+  "rootCause": "WorkshopPart hid parked simulation meshes only in pointer mode. On a headset the loose fin and unused tape roll were visible together at the same legacy home position after the assembly presenter restored renderers.",
+  "change": "Dedicated MR tabletop hides parked simulation visuals on ReturnHome and every Update; the real XR stock tokens and fitted bottle band stay visible.",
+  "reproducedBeforeFix": true,
+  "focusedChecks": 16,
+  "focusedPassed": true,
+  "fullUIChecks": 121,
+  "fullUIPassed": true,
+  "runtimeErrors": 0,
+  "headsetValidated": false,
+  "evidence": [
+    "fin-tape-device-before.json",
+    "fin-tape-device-before.txt",
+    "fin-tape-visibility-regression.json",
+    "fin-tape-swap.txt",
+    "08-fin-swap-tape-assembly.png",
+    "09-fin-swap-tape-flight.png"
+  ],
+  "build": {
+    "result": "Succeeded",
+    "errors": 0,
+    "mode": "Release",
+    "apk": "/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Build/Quest3S-UIFix.apk",
+    "sha256": "dbae663187085d212728e9fa79ea021f2e43cbf8e56fc7eb389ebf25decc1110",
+    "bytes": 138566078,
+    "revision": "MR loose simulation fin and tape-roll visibility fix; 2026-11-06",
+    "duration": "Succeeded 0 errors 00:01:04.0760710",
+    "arm64Il2Cpp": true,
+    "zipIntegrity": "passed"
+  }
+}

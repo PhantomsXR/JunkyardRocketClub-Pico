@@ -5,11 +5,26 @@ using System.IO.Compression;
 using UnityEngine;
 namespace JunkyardRocketClub.Multiplayer
 {
-    [Serializable] public sealed class HeightMatchTrack {public string id,definitionId;}
-    [Serializable] public sealed class HeightMatchPose {public Vector3 position;public Quaternion rotation;public bool visible=true;public float liquid;}
+    [Serializable] public sealed class HeightMatchTrack
+    {
+        public string id,definitionId,partId,parentDefinitionId;
+        public float mountHeight,mountRadius;
+        public static HeightMatchTrack Capture(WorkshopSession session,WorkshopPart part,string id)
+        {
+            var graph=session.heightWorkshop.Build;string nodeId=graph.PartId(part);BuildNode node=null,parent=null;
+            foreach(var candidate in graph.Nodes)if(candidate.instanceId==nodeId)node=candidate;
+            if(node!=null&&node.parentId!="root")foreach(var candidate in graph.Nodes)if(candidate.instanceId==node.parentId)parent=candidate;
+            var bottle=parent!=null?graph.Definition(parent):session.bottle.definition;
+            return new HeightMatchTrack{id=id,definitionId=part.definition.id,partId=session.MaterialPartId(part),
+                parentDefinitionId=bottle.id,mountHeight=part==session.bottle?0:part.assemblyPosition.y-(parent!=null?graph.Position(parent).y:0),
+                mountRadius=part.definition.kind==PartKind.Fin?(node!=null?WorkshopPolishedArt.BottleRadius(bottle)+.004f:.067f):0};
+        }
+    }
+    [Serializable] public sealed class HeightMatchPose {public Vector3 position;public Quaternion rotation;public bool visible=true,detached;public float liquid;}
     [Serializable] public sealed class HeightMatchFrame {public float time,height,waterThrust,gasThrust;public HeightMatchPose[] poses;}
     [Serializable] public sealed class HeightMatchReplay
     {
+        public RocketWeatherSnapshot weather;public string weatherHash;
         public string rootTape;
         public Vector3 origin;
         public string runId,inputHash,version=HeightMatchRules.Version;
@@ -39,10 +54,12 @@ namespace JunkyardRocketClub.Multiplayer
         }
         public static void Validate(HeightMatchReplay r)
         {
-            if(r==null||r.version!=HeightMatchRules.Version||string.IsNullOrEmpty(r.runId)||r.runId.Length>128||r.inputHash?.Length!=64||r.tracks==null||r.tracks.Length<1||r.tracks.Length>24||r.frames==null||r.frames.Count<2||r.frames.Count>920||r.events==null||r.events.Count>512||!float.IsFinite(r.duration)||r.duration<=0||r.duration>92||!float.IsFinite(r.peak)||r.score!=HeightMatchRules.Quantize(r.peak))throw new InvalidDataException("Invalid replay manifest");
+            if(r==null||!RocketWeatherSnapshot.Matches(r.weather,r.weatherHash)||r.version!=HeightMatchRules.Version||string.IsNullOrEmpty(r.runId)||r.runId.Length>128||r.inputHash?.Length!=64||r.tracks==null||r.tracks.Length<1||r.tracks.Length>24||r.frames==null||r.frames.Count<2||r.frames.Count>920||r.events==null||r.events.Count>512||!float.IsFinite(r.duration)||r.duration<=0||r.duration>92||!float.IsFinite(r.peak)||r.score!=HeightMatchRules.Quantize(r.peak))throw new InvalidDataException("Invalid replay manifest");
             if(!string.IsNullOrEmpty(r.rootTape)&&r.rootTape!="R01"&&r.rootTape!="R02")throw new InvalidDataException("Invalid reinforcement");
             if(!float.IsFinite(r.origin.sqrMagnitude)||r.origin.magnitude>100000)throw new InvalidDataException("Invalid replay origin");
             var ids=new HashSet<string>();foreach(var t in r.tracks)if(t==null||string.IsNullOrEmpty(t.id)||t.id.Length>64||!ids.Add(t.id)||!Array.Exists(HeightMatchRules.Pool,p=>p==t.definitionId))throw new InvalidDataException("Invalid replay track");
+            foreach(var t in r.tracks)
+                if(!float.IsFinite(t.mountHeight)||!float.IsFinite(t.mountRadius)||Mathf.Abs(t.mountHeight)>4||t.mountRadius<0||t.mountRadius>1||(!string.IsNullOrEmpty(t.parentDefinitionId)&&!Array.Exists(HeightMatchRules.Pool,p=>p==t.parentDefinitionId)))throw new InvalidDataException("Invalid replay attachment geometry");
             if(Array.FindAll(r.tracks,t=>t.id=="root"&&t.definitionId.StartsWith("B",StringComparison.Ordinal)).Length!=1)throw new InvalidDataException("Replay requires a main bottle");
             float last=-1;foreach(var f in r.frames)
             {

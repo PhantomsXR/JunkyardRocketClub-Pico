@@ -1,0 +1,397 @@
+{
+  "status": "passed-editor-and-offline-validation",
+  "date": "2026-11-10",
+  "scope": "首飞到百米：目标梯度、构筑选择与经济收支；仅修改规则、数据与相关校验，不改既有布局和动画。",
+  "findings": [
+    {
+      "problem": "原委托集中在 5–10 米，与 130 米生涯里程碑脱节。",
+      "fix": "增加 25/50/65/80/100 米委托，分别从 10/25/50/65/80 米纪录开始出现；保留低成本基础委托。"
+    },
+    {
+      "problem": "50 米阶段名称暗示必须改用多瓶，65/80 米之间没有对应生涯阶段。",
+      "fix": "改为动力与结构，补齐承压调校与冲刺百米；单瓶、多瓶均保留可行路线。"
+    },
+    {
+      "problem": "委托目标卡统一记录 0.5 米，与实际合格高度不一致。",
+      "fix": "目标展示和报告记录使用委托的实际高度。"
+    },
+    {
+      "problem": "旧百米构筑证据使用旧物理，部分当前高空方案会漂入湖中。",
+      "fix": "以当前 PhysX 验证 31 次飞行；B05 尾翼后移和 B06 方案均通过百米陆地回收，未放宽回收判定。"
+    },
+    {
+      "problem": "本地排行榜配置仍为 p10，材料价格和输入指纹过期；生成器也写死 p10。",
+      "fix": "本地配置同步 p12、8 项材料价格及输入指纹；生成器读取当前物理和 Unity 版本。没有部署或更改线上配置。"
+    }
+  ],
+  "contracts": [
+    {
+      "id": "career-25",
+      "target": 25,
+      "offeredAfterBest": 10,
+      "firstCoinsPerTwoFlights": 32,
+      "repeatCoinsPerTwoFlights": 18,
+      "conditions": "起飞质量不超过 350 g，飞过 25 m，耐用品完整陆地带回两次。"
+    },
+    {
+      "id": "career-50",
+      "target": 50,
+      "offeredAfterBest": 25,
+      "firstCoinsPerTwoFlights": 44,
+      "repeatCoinsPerTwoFlights": 24,
+      "conditions": "仅用一个瓶体飞过 50 m，耐用品完整陆地带回两次。"
+    },
+    {
+      "id": "career-65",
+      "target": 65,
+      "offeredAfterBest": 50,
+      "firstCoinsPerTwoFlights": 52,
+      "repeatCoinsPerTwoFlights": 28,
+      "conditions": "上升倾角不超过 25°，飞过 65 m，耐用品完整陆地带回两次。"
+    },
+    {
+      "id": "career-80",
+      "target": 80,
+      "offeredAfterBest": 65,
+      "firstCoinsPerTwoFlights": 60,
+      "repeatCoinsPerTwoFlights": 32,
+      "conditions": "使用回收器飞过 80 m，以 ≤6 m/s 完整陆地着陆两次。"
+    },
+    {
+      "id": "career-100",
+      "target": 100,
+      "offeredAfterBest": 80,
+      "firstCoinsPerTwoFlights": 72,
+      "repeatCoinsPerTwoFlights": 40,
+      "conditions": "使用回收器飞过 100 m，以 ≤6 m/s 完整陆地着陆两次。"
+    }
+  ],
+  "journeys": [
+    {
+      "route": "Compact and standard volume",
+      "flights": 12,
+      "warmupFlights": 0,
+      "failedFlights": 0,
+      "coins": 204,
+      "income": 284,
+      "expenses": 115,
+      "steps": [
+        {
+          "target": 10.0,
+          "peak": 27.340412139892578,
+          "recipe": "Career / B02 / F01 / 48",
+          "commission": "repeat",
+          "before": 35,
+          "after": 52,
+          "income": 24,
+          "expenses": 7,
+          "warmupFlights": 0
+        },
+        {
+          "target": 25.0,
+          "peak": 27.340412139892578,
+          "recipe": "Career / B02 / F01 / 48",
+          "commission": "career-25",
+          "before": 52,
+          "after": 82,
+          "income": 32,
+          "expenses": 2,
+          "warmupFlights": 0
+        },
+        {
+          "target": 50.0,
+          "peak": 53.212318420410156,
+          "recipe": "Career / B03 / F05 / 80",
+          "commission": "career-50",
+          "before": 82,
+          "after": 93,
+          "income": 44,
+          "expenses": 33,
+          "warmupFlights": 0
+        },
+        {
+          "target": 65.0,
+          "peak": 84.98497772216797,
+          "recipe": "Career / B04 / F04 / 136",
+          "commission": "career-65",
+          "before": 93,
+          "after": 112,
+          "income": 52,
+          "expenses": 33,
+          "warmupFlights": 0
+        },
+        {
+          "target": 80.0,
+          "peak": 84.98497772216797,
+          "recipe": "Career / B04 / F04 / 136",
+          "commission": "career-80",
+          "before": 112,
+          "after": 160,
+          "income": 60,
+          "expenses": 12,
+          "warmupFlights": 0
+        },
+        {
+          "target": 100.0,
+          "peak": 106.712646484375,
+          "recipe": "Career / B05 / F04 / 120",
+          "commission": "career-100",
+          "before": 160,
+          "after": 204,
+          "income": 72,
+          "expenses": 28,
+          "warmupFlights": 0
+        }
+      ]
+    },
+    {
+      "route": "Light bottle and thick-wall / larger volume",
+      "flights": 12,
+      "warmupFlights": 0,
+      "failedFlights": 0,
+      "coins": 171,
+      "income": 284,
+      "expenses": 148,
+      "steps": [
+        {
+          "target": 10.0,
+          "peak": 30.34158706665039,
+          "recipe": "Career / B10 / F03 / 48",
+          "commission": "repeat",
+          "before": 35,
+          "after": 38,
+          "income": 24,
+          "expenses": 21,
+          "warmupFlights": 0
+        },
+        {
+          "target": 25.0,
+          "peak": 27.340412139892578,
+          "recipe": "Career / B02 / F01 / 48",
+          "commission": "career-25",
+          "before": 38,
+          "after": 68,
+          "income": 32,
+          "expenses": 2,
+          "warmupFlights": 0
+        },
+        {
+          "target": 50.0,
+          "peak": 52.92343521118164,
+          "recipe": "Career / B07 / F05 / 88",
+          "commission": "career-50",
+          "before": 68,
+          "after": 69,
+          "income": 44,
+          "expenses": 43,
+          "warmupFlights": 0
+        },
+        {
+          "target": 65.0,
+          "peak": 94.02259826660156,
+          "recipe": "Career / B09 / F04 / 144",
+          "commission": "career-65",
+          "before": 69,
+          "after": 84,
+          "income": 52,
+          "expenses": 37,
+          "warmupFlights": 0
+        },
+        {
+          "target": 80.0,
+          "peak": 94.02259826660156,
+          "recipe": "Career / B09 / F04 / 144",
+          "commission": "career-80",
+          "before": 84,
+          "after": 132,
+          "income": 60,
+          "expenses": 12,
+          "warmupFlights": 0
+        },
+        {
+          "target": 100.0,
+          "peak": 103.16004180908203,
+          "recipe": "Career / B06 / F04 / 112",
+          "commission": "career-100",
+          "before": 132,
+          "after": 171,
+          "income": 72,
+          "expenses": 33,
+          "warmupFlights": 0
+        }
+      ]
+    },
+    {
+      "route": "Two total losses during progression",
+      "flights": 16,
+      "warmupFlights": 2,
+      "failedFlights": 2,
+      "coins": 94,
+      "income": 308,
+      "expenses": 249,
+      "steps": [
+        {
+          "target": 10.0,
+          "peak": 30.34158706665039,
+          "recipe": "Career / B10 / F03 / 48",
+          "commission": "repeat",
+          "before": 35,
+          "after": 38,
+          "income": 24,
+          "expenses": 21,
+          "warmupFlights": 0
+        },
+        {
+          "target": 25.0,
+          "peak": 27.340412139892578,
+          "recipe": "Career / B02 / F01 / 48",
+          "commission": "career-25",
+          "before": 38,
+          "after": 68,
+          "income": 32,
+          "expenses": 2,
+          "warmupFlights": 0
+        },
+        {
+          "target": 50.0,
+          "peak": 52.92343521118164,
+          "recipe": "Career / B07 / F05 / 88",
+          "commission": "career-50",
+          "before": 48,
+          "after": 47,
+          "income": 44,
+          "expenses": 45,
+          "warmupFlights": 2
+        },
+        {
+          "target": 65.0,
+          "peak": 94.02259826660156,
+          "recipe": "Career / B09 / F04 / 144",
+          "commission": "career-65",
+          "before": 47,
+          "after": 62,
+          "income": 52,
+          "expenses": 37,
+          "warmupFlights": 0
+        },
+        {
+          "target": 80.0,
+          "peak": 94.02259826660156,
+          "recipe": "Career / B09 / F04 / 144",
+          "commission": "career-80",
+          "before": 62,
+          "after": 110,
+          "income": 60,
+          "expenses": 12,
+          "warmupFlights": 0
+        },
+        {
+          "target": 100.0,
+          "peak": 103.16004180908203,
+          "recipe": "Career / B06 / F04 / 112",
+          "commission": "career-100",
+          "before": 86,
+          "after": 94,
+          "income": 72,
+          "expenses": 64,
+          "warmupFlights": 0
+        }
+      ]
+    }
+  ],
+  "postCollection200Flights": [
+    {
+      "route": "Compact and standard volume",
+      "flights": 200,
+      "warmupFlights": 0,
+      "failedFlights": 0,
+      "coins": 2559,
+      "income": 4000,
+      "expenses": 1641,
+      "steps": []
+    },
+    {
+      "route": "Light bottle and thick-wall / larger volume",
+      "flights": 200,
+      "warmupFlights": 0,
+      "failedFlights": 0,
+      "coins": 2356,
+      "income": 4000,
+      "expenses": 1844,
+      "steps": []
+    }
+  ],
+  "newbieRecovery": {
+    "initialCoins": 0,
+    "initialStock": 0,
+    "failedSponsoredAttempts": 3,
+    "successfulSponsoredFlights": 5,
+    "supportExitCoins": 20,
+    "afterTwoOrdinaryFlights": 26
+  },
+  "validation": {
+    "actualPhysics": {
+      "passed": true,
+      "checks": 189,
+      "evidence": "Design/CareerAudit20261110/flight-validation.json"
+    },
+    "journey": {
+      "passed": true,
+      "checks": 2118,
+      "evidence": "Design/CareerAudit20261110/journey-validation.json"
+    },
+    "inventory": {
+      "passed": true,
+      "checks": 59,
+      "evidence": "Design/CareerAudit20261110/inventory-validation.json"
+    },
+    "supplies": {
+      "passed": true,
+      "checks": 38,
+      "evidence": "Design/CareerAudit20261110/supply-rules.json"
+    },
+    "economyRegression": {
+      "passed": true,
+      "checks": 2533,
+      "evidence": "Design/CareerAudit20261110/balance-after.json"
+    },
+    "resourceIntegrity": {
+      "passed": true,
+      "checks": 111,
+      "evidence": "Design/CareerAudit20261110/offline-validation.json"
+    }
+  },
+  "actualPhysicsFlights": 31,
+  "journeyLedgerReplays": 450,
+  "regressionPortfolioLedgerReplays": 2400,
+  "backendChecks": {
+    "nodeSuites": 2,
+    "sha256Vectors": 103,
+    "rejectedInvalidBlueprints": 6,
+    "gatewayChecks": 30,
+    "preparationUnitTests": 6,
+    "passed": true
+  },
+  "preserved": {
+    "existingTwelveContractsAndPayouts": true,
+    "existingMaterialDefinitionsAndPrices": true,
+    "shopAndSupplyPrices": true,
+    "presentationAndAnimationSourceHashes": 94,
+    "existingPartialContractProgress": true,
+    "singleReceiptSettlement": true
+  },
+  "sourceBasis": {
+    "url": "https://unity.com/how-to/design-balanced-in-game-economy-guide-part-3",
+    "application": "按玩家阶段和不同策略检查来源、支出与恢复路径，数值依据本项目实测与账本回放。"
+  },
+  "limits": [
+    "12 次试飞的顺利路线使用已知可行构筑，是可达性证明，不是新手平均通关时长。",
+    "实际飞行在 Unity Editor 的生产 PhysX 中进行；未完成手机或头显硬件验收。",
+    "账本回放复用测得轨迹，不是新增物理飞行或真实玩家行为数据。",
+    "重复委托仍有正收益；持续支出有实际作用，但长期反复执行盈利方案仍会积累金币。",
+    "本轮只更新本地配置与生成工具，线上验证服务需要按现有发布流程使用匹配资源。"
+  ],
+  "buildProduced": false,
+  "deployed": false,
+  "committed": false
+}

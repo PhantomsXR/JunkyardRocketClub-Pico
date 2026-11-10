@@ -1,0 +1,33 @@
+{
+    "passed": true,
+    "buildRun": false,
+    "headsetValidated": false,
+    "failure": "",
+    "checks": [
+        "MR workshop renders native world-space UI Toolkit documents",
+        "Workshop creates no uGUI canvases, buttons, text or rendered texture bridge",
+        "Native XRI UI Toolkit input and panel input configuration are enabled",
+        "Flight accent shader imports without shader errors",
+        "Idle and paused replays have no airflow or invented highest-point label: wisps=0 label=False value=",
+        "Physical ascent produces bounded airflow that ends at the measured apogee",
+        "Apogee label shows physical metres at the interpolated event position, independent of display scale",
+        "Adding height text preserves exactly one original highest-point particle burst",
+        "Height label faces the viewer without following head position or acquiring roll",
+        "Simultaneous multiplayer height labels reserve separated world positions",
+        "Highest-point labels cannot steal material or UI interaction",
+        "Height text fades away instead of remaining as a permanent marker",
+        "Paused scrubbing hides stale height text and never replays historical apogee effects",
+        "Reduced motion suppresses speed wisps while preserving physical flight",
+        "Newest-sample solo presentation derives velocity from the previous physical sample",
+        "Original window input gate still protects its invisible entrance",
+        "Window title leads body content by a subtle opacity-only delay",
+        "Click feedback executes once and preserves button hit bounds, layout and window pose",
+        "Existing settings switches animate their original thumb instead of adding a new control",
+        "Reduced motion immediately disables switch transitions in the existing world document",
+        "Result number starts its visual count without modifying the saved physical report",
+        "Result count finishes at exact measured height and retains both original actions",
+        "Reduced motion presents the exact final result immediately",
+        "No runtime errors during ascent, apogee and UI micro motion"
+    ],
+    "errors": []
+}

@@ -1,0 +1,54 @@
+[
+  {
+    "file": "Assets/JunkyardRocketClub/Runtime/Core/ClubEconomy.cs",
+    "sha256": "bde1bc4b620a238b84c890ef88b72b0d6f9b25f89bb56068c9c37b9e87269f68"
+  },
+  {
+    "file": "Assets/JunkyardRocketClub/Runtime/Core/ClubMaterialInventory.cs",
+    "sha256": "93c326f8904ac24972631629a880a833f5eeb36dadc69caf840f8eaceb440ba0"
+  },
+  {
+    "file": "Assets/JunkyardRocketClub/Runtime/HeightWorkshop/HeightEconomyUI.cs",
+    "sha256": "99de66dcb010f089b806d4d96e567859e97cdc3e155bd478e45ae072b6095c1a"
+  },
+  {
+    "file": "Assets/JunkyardRocketClub/Runtime/HeightWorkshop/HeightMaterialFlow.cs",
+    "sha256": "ac9da4be7946eb0b116da9ac503eb44079662e10edb615bd5f4f29869a50c5d6"
+  },
+  {
+    "file": "Assets/JunkyardRocketClub/Runtime/HeightWorkshop/HeightWorkshop.cs",
+    "sha256": "a09f787ca5f67f5257ca0e48905dd6fc847b2154e7aaa5b83722f15a37899c26"
+  },
+  {
+    "file": "Assets/JunkyardRocketClub/Runtime/HeightWorkshop/HeightExperimentGoals.cs",
+    "sha256": "5e6346902a99fdc3528830c9e91088bdfa5746d0d4c497d9c0503a1a3e868b88"
+  },
+  {
+    "file": "Assets/JunkyardRocketClub/Resources/ClubEconomyRules.json",
+    "sha256": "58d8fec848761876037c70e19f9daeb9059c44492dbe5ebda500df81e01f35ad"
+  },
+  {
+    "file": "Assets/JunkyardRocketClub/Editor/MaterialEconomyValidation.cs",
+    "sha256": "a36df14c9b6060029766b0b21955a55600fcde9911e51fe4f3a90c06f15b55fe"
+  },
+  {
+    "file": "Assets/JunkyardRocketClub/Editor/MaterialEconomyBalanceAudit.cs",
+    "sha256": "d03613912791b8d053868140d17d3e14c4bc96a1a5c355f87a7eda089325d2b1"
+  },
+  {
+    "file": "Assets/JunkyardRocketClub/Editor/MaterialEconomyFlightValidation.cs",
+    "sha256": "0dc13add10654bf5b721d1c1a5f1a3ad5d873413912ab81ebafb001a668fafb2"
+  },
+  {
+    "file": "Assets/JunkyardRocketClub/Editor/ClubEconomyFlatValidation.cs",
+    "sha256": "1bfd386afff630166badc75176fbbafcb3b0324e3e5e87654ba0d7e1ceacec64"
+  },
+  {
+    "file": "Assets/JunkyardRocketClub/Editor/XREconomyValidation.cs",
+    "sha256": "681056c5b2227eda22a125d346561b00be6268e2655b51892ec08416478648dc"
+  },
+  {
+    "file": "Assets/JunkyardRocketClub/Editor/XRToolkitMigrationValidation.cs",
+    "sha256": "b16b4c03103091363dce854709f7e004a6cc13b42f089065894c945f8ea4032b"
+  }
+]

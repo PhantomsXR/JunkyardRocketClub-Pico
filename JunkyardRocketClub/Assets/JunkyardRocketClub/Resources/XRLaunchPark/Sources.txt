@@ -1,0 +1,16 @@
+Lakeside Launch Park — asset provenance
+
+Nature meshes: Kenney, Nature Kit (CC0-1.0)
+Official source: https://kenney.nl/assets/nature-kit
+License reference: https://creativecommons.org/publicdomain/zero/1.0/
+
+Uses the project's existing original Kenney ASCII FBX files. No additional pack was imported; the official archive download returned HTTP 403. Selected tree, bush, grass and flower geometry was normalized, restyled and merged into this scene. Original paths and SHA-256 hashes are in SourceArt/XRStylizedLaunchPark/asset-report.json.
+
+New terrain, lake basin, paths, launch pad, hut, jetty, bridge, boat, windsock and small props are authored for this project. One 1024px shared ambient-occlusion atlas is baked in Blender; materials use Unity URP/Lit with a shared flat-colour palette. Water and backdrop shaders are authored for the XR scene.
+
+Editable source: SourceArt/XRStylizedLaunchPark/LakesideLaunchPark.blend
+Generator: SourceArt/XRStylizedLaunchPark/build_shared_park.py
+Shared authoring helpers: SourceArt/XRStylizedLaunchPark/build_park.py
+Original soundscape generator: SourceArt/XRStylizedLaunchPark/compose_soundscape.py
+
+The final scene uses four numbered shoreline launch pads, one shared central lake and four separate real-scale assembly anchors. Animated wind props are exported separately. Music, water and bird clips are project-original synthesis, with no third-party samples.

@@ -1,0 +1,35 @@
+{
+  "material_card": {
+    "width_m": 0.2048,
+    "normal_height_m": 0.10496,
+    "quantity_height_m": 0.14336,
+    "primary_information": [
+      "name",
+      "key_metrics",
+      "take_or_unlock"
+    ],
+    "secondary_information": "Description on explicit info press; quantity only for symmetric parts",
+    "sources": [
+      "https://developers.meta.com/vr/design/tooltips/",
+      "https://developers.meta.com/vr/design/touch_bp/"
+    ]
+  },
+  "release": {
+    "gravity": true,
+    "native_xri_throw_velocity": true,
+    "normal_drop_auto_return": false,
+    "rearrangement": "Rest pose and spawn reservations follow actual object positions; existing objects are never repacked",
+    "source": "https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.6/manual/xr-grab-interactable.html"
+  },
+  "assembly_fit": {
+    "presentation_only": true,
+    "nose_and_nozzle_seating_overlap_m": 0.001,
+    "fin_tolerance_m": 0.003,
+    "simulation_parameters_unchanged": true
+  },
+  "countdown": {
+    "placement": "Inside the miniature rocket base ring, above launch-pad geometry",
+    "during_countdown": "Height guides hidden; flight and replay restore them",
+    "cancel": "Native index poke"
+  }
+}

@@ -7,7 +7,7 @@ namespace JunkyardRocketClub.Multiplayer
     // Versioned friend-match rules. Never spends ClubProgress.Coins or writes ranked scores.
     public static class HeightMatchRules
     {
-        public const string Version="friends-room-v6";
+        public const string Version="friends-room-v7";
         public const int Gold=100,MaxBodies=3,MaxInstances=24,MaxDepth=6,Rounds=3;
         public static readonly string[] Pool={"B01","B02","B03","B07","N01","N02","F01","F02","F03","F05","P01","P02","P03","R01","R02","J01","J02","J03","U03","U04"};
         public static double BuildSeconds(int round)=>round==1?180:120;

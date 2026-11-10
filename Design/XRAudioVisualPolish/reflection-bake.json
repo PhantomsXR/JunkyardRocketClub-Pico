@@ -1,0 +1,20 @@
+{
+    "passed": true,
+    "buildRun": false,
+    "reflectedRenderers": 42,
+    "resolution": 128,
+    "assemblyVariance": 0.018447866663336754,
+    "parkVariance": 0.014558727853000164,
+    "betweenRms": 0.1518494188785553,
+    "assemblyPosition": {
+        "x": 0.19999998807907104,
+        "y": 1.2810001373291016,
+        "z": 0.2199999839067459
+    },
+    "parkPosition": {
+        "x": -0.03999999910593033,
+        "y": 1.2570170164108276,
+        "z": 1.1386440992355347
+    },
+    "reason": "The previous baked capture omitted movable tabletop renderers. Include ReflectionProbeStatic only for the offline bake, then restore every original flag."
+}

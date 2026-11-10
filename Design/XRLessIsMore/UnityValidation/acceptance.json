@@ -1,0 +1,22 @@
+{
+    "passed": true,
+    "buildRun": false,
+    "headsetValidated": false,
+    "failure": "",
+    "checks": [
+        "Native XR boot never creates the mobile UI component or its UXML document",
+        "No active UI Toolkit document remains to intercept XR input",
+        "Independent world-space uGUI uses the native tracked-device graphic raycaster",
+        "The independent UI needs neither document colliders nor the previous custom poke filter",
+        "The active EventSystem uses Unity's native XR UI input module",
+        "UI follows the three-second palm placement anchor without moving the camera",
+        "Native index poke owns UI; near pinch owns objects; far casting remains disabled",
+        "Tracking/focus loss disables native UI and object input",
+        "Tracking recovery restores only native near interaction",
+        "Countdown digits and cancel sit inside a horizontal ring at the miniature rocket's base",
+        "Countdown is raised above the launch-pad surface so its digits cannot be buried by platform geometry",
+        "Native prefab fingertip activates countdown-cancel exactly once while continuously moving",
+        "No runtime errors during countdown ring visibility and native cancel"
+    ],
+    "errors": []
+}

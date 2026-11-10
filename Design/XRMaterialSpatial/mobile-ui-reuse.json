@@ -1,0 +1,98 @@
+{
+  "状态": "材料及功能 popover 已按触发 item/按钮锚定，边界避让、滚动跟随和原生近手触碰已验证；1:1 多件取材、装配与缩略发射流程保留。Editor 98 项检查通过，未构建，未头显实测。",
+  "版本基准": {
+    "视觉": "当前工作区实际加载的 Resources/HeightWorkshop.uxml、HeightWorkshopStyles.uss 及 WorkshopControlSkin 加载的 WorkshopControls.uss；使用移动端 touch 状态的布局和皮肤。",
+    "视觉要求": "保留已实现的配色、字体、材料缩略图、分类、卡片、选中与禁用样式；不根据未落地的视觉提案重新换肤。",
+    "交互": "当前 HeightWorkshopUI、HeightWorkshopBrowser、HeightWorkshopSelection 等运行时代码实际绑定的材料浏览、详情、数量、解锁与安装流程。",
+    "优先级": "用户最新指示 > XR 已确认约束 > 当前工作区实际运行的移动端 UI 实现。",
+    "明确排除": "V44 视觉稿、V43 浏览器交互设计稿及此前 XR 空间草模均不作为已落地 UI 基准。",
+    "当前实现区别": "当前已落地实现与尚未落地的设计稿须严格区分；版本依据是实际加载链路和当前工作区源码，不能只按 Design 目录版本号、文件时间或提交号判断。",
+    "加载链路": "WorkshopBoot 的 heightProgression 路径创建 HeightWorkshop；HeightWorkshop 初始化 HeightWorkshopUI；Setup 加载 HeightWorkshop UXML、HeightWorkshopStyles、WorkshopSettings、LocaleStyles，并通过 WorkshopControlSkin.Apply 加载 WorkshopControls。",
+    "迁移原则": "复用已落地 UXML、样式、组件和业务，不修改共享 UXML 结构。XR 样式负责平放桌面和位置；原材料检查器和 modal-dialog 分别成为局部材料和功能 popover。",
+    "XR例外": "保留自然手优先、原生 XRI、tabletop 缩略场景及快拆；不因复用移动端界面而恢复 XR 撤销/重做，也不复制参考图里的桌子和房间。"
+  },
+  "替代": "此前单独设计的材料索引、独立参数标签、新的取用按钮与独立目录；browse-eye 等已有空间渲染仅保留历史参考，不代表当前 UI 方案。",
+  "核心决定": "桌面材料条浏览 → 上方信息 popover → 明确选择 → 追加一件 1:1 实体材料到取材区空位 → 抓取指定物体并松手装配；其他已取出的材料保持原位。购买只授予永久使用权，不自动生成或安装。",
+  "保留的空间关系": "参考用户确认的图片，将轻量界面放在缩略场景前下方，立体火箭保持主角；不加入虚拟桌子、投影器或三张常驻大卡片。",
+  "组件映射": [
+    {
+      "移动端组件": "selection-panel / category-scroll / categories",
+      "XR呈现": "材料区整体放在场景前下方，同一表面呈现分类入口；直接复用现有分类顺序和移动端展开方式，不新增另一套分类目录。",
+      "复用逻辑": "ChooseCategory / CloseMobileCategories / RevealCategory"
+    },
+    {
+      "移动端组件": "part-browser / part-pages / part-tile / part-thumb / tile-copy",
+      "XR呈现": "沿用横向材料条、真实缩略图、名称和状态；宽度按舒适视野决定可见项数，不硬性规定四个材料或把所有材料环绕摆放。",
+      "复用逻辑": "BuildMaterials / RefreshMaterials / InstalledCount / PartImage / ShortName"
+    },
+    {
+      "移动端组件": "part-context / context-scroll / install / quantities",
+      "XR呈现": "原材料检查器复用为锚定条目上方的空间 popover；沿用信息、对称数量、选择按钮，内容滚动时数量与选择固定可达。",
+      "复用逻辑": "SelectFromPalette / RefreshSelection / XRChooseDesktopMaterial / XRSetQuantity"
+    },
+    {
+      "移动端组件": "points / ranking-open / collection-open / friends-open / settings-open",
+      "XR呈现": "现有顶部控件重新排到材料下一行左侧，顺序为金币、俱乐部、蓝图、好友、帮助与设置；既有实验目标也保留。",
+      "复用逻辑": "现有命令回调，无第二套业务"
+    },
+    {
+      "移动端组件": "modal-dialog / modal-body / modal-actions",
+      "XR呈现": "复用原模态内容，按最初触发材料或功能按钮定位；确认和内层页面继承来源，不逐层向上漂移，无全屏暗幕。",
+      "复用逻辑": "OpenModal / Confirm / CloseModal / ClubProgress.Buy"
+    },
+    {
+      "移动端组件": "part-context / installed-locations / replace-part / remove-module",
+      "XR呈现": "选择已装部件时沿用现有上下文与更换、拆下行为；XR 使用已确认的快拆，不恢复撤销或重做入口。",
+      "复用逻辑": "SelectInstance / BeginReplacement / QuickDetachSelected / existing build validation"
+    }
+  ],
+  "原样保留": [
+    "当前移动端字体、图标、材料缩略图、配色、分类、材料条和状态；保持共享 UXML 结构，XR 仅改变几何位置和上下文交互。",
+    "已安装数量、可安装、待解锁高度、价格与永久使用权提示",
+    "当前 35 款材料、8 个分类及未来同源数据扩展",
+    "按分类保存滚动位置、滚动手势抑制误点击、取消选择",
+    "金币余额、永久解锁、里程碑、研究奖励及购买失败原因",
+    "兼容位置、占位替换、多瓶结构和尾翼对称数量规则",
+    "本次仅设计单人材料区；不扩展多人 UI"
+  ],
+  "XR适配范围": {
+    "空间载体": "材料条与功能入口固定贴在桌面前缘。材料详情、分类与功能 popover 以点击来源为锚点，优先在其上方水平居中，靠边时向内夹取；不再全部固定在左侧。",
+    "视觉尺寸": "按物理尺寸、文字角尺寸和舒适视野重新设定整体比例、间距与倾角；不把手机像素宽度直接换成米，也不为塞入更多内容缩小目标。",
+    "近处输入": "食指触碰原按钮，拖动原滚动区域；靠近只给反馈，不触发购买或安装。",
+    "远处输入": "禁用 Far Ray。原生 NearFarInteractor 只启用 Near Casting，独立 XRRayInteractor 和射线视觉关闭；只保留近手触碰、捏取与抓取。Editor 鼠标命中工具仅用于开发验证。",
+    "立体材料": "点条目只看信息，点选择后在固定桌面取材位生成使用原始材质、原始米制尺寸的 XRGrabInteractable；不再归一化为 7.5 cm 样件。物体可见底面落在桌面，保留原始装配原点，碰撞体覆盖实际尺寸。抓起后显示 1:1 兼容接口，松手安装时不变大、不变小、不跳位；无效放置保持原尺寸返回取材位。",
+    "手势分工": "UI 滚动区域处理浏览，独立的立体样件处理抓取；拖动材料条不产生零件，查看锁定材料不扣费。",
+    "生命周期": "购买、浏览和切换分类不生成材料。信息或功能 popover 打开期间暂停桌面样件交互，关闭恢复；追踪丢失不安装。快拆保留永久使用权。",
+    "输入实现": "同一原生世界空间 UIDocument；动态输入体积只在空间 popover 出现时扩展。XRI 的原生 XRPokeFilter 通过实际触碰平面求值，按渲染位置响应食指按压；关闭后收回输入体积，避免阻挡取材。Editor 射线也按实际 3D 卡片平面命中。",
+    "阶段比例": "装配与水量/压力准备保持 1:1，添加尾翼、喷嘴和上层结构不自动缩放已有作品。点火倒计时后清除全尺寸展示，使用独立的缩略发射/飞行显示；取消倒计时回到全尺寸准备，清掉缩略物。",
+    "多件取材": "同种或不同材料均可反复选择取出。每件保存独立的材料定义、对称数量与返回位置，安装只消费手中这一件；保留其余材料及永久使用权。按实际碰撞体占地找空位，优先横向排开，再增加后排，不移动既有材料。取材区满时只拒绝新增并提示，不覆盖、缩小或扣费。",
+    "弹窗锚定": "材料详情跟随当前条目；购买/解锁确认保留原材料条目锚点；功能弹窗跟随触发按钮，内部页面切换不改变来源。浏览列表滚动时实时跟随，来源条目完全移出可见区域后收起详情。",
+    "弹窗空间形态": "popover 从来源上方抬起 3.5 cm、绕底边向用户倾斜 55°，避免被装配夹具压住；保持原字体、颜色、按钮和业务。材料栏本身仍平贴桌面。",
+    "手部视觉": "原生 XRI 手网格使用细白色轮廓，内部透明，默认线宽 1.25 渲染像素；不写入场景深度，不保留原来实心手部材质。",
+    "追踪可见性": "逐侧验证运行中的 XR Hands 子系统、手与腕关节有效姿态；控制器验证连接、isTracked 与位置/旋转追踪位。无追踪、设备断开或失焦时隐藏网格并关闭交互；恢复只重新开放近手操作。BeforeRender 再次执行门控，避免原生可视化回调重新显示幽灵手。取消或丢失追踪导致的松手不安装材料。",
+    "相机归属": "保留场景内 XR Origin 的父级、世界位置、朝向与缩放，启动不归零、不移动到固定位置。保留原生追踪模式与高度；无设备时保留相机编辑值，有有效追踪时由 TrackedPoseDriver 驱动。移动端重置、缩放与观赛镜头不写 XR 相机。普通 Play 不自动启动模拟器，专用 Play single player 菜单可显式启动。"
+  },
+  "待后续头显验证": [
+    "统一材料界面的距离、倾角、文字尺寸、可见项数和触碰间距",
+    "UI 滚动与立体样件抓取的冲突、指针捕获与取消",
+    "左右手、坐姿、手遮挡、手部追踪丢失及手/控制器切换",
+    "锁定、金币不足、无兼容接口、替换和尾翼数量等状态均调用原规则"
+  ],
+  "源码依据": [
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Resources/HeightWorkshop.uxml",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Resources/HeightWorkshopStyles.uss",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/HeightWorkshop/HeightWorkshopBrowser.cs",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/HeightWorkshop/HeightWorkshopSelection.cs",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/Presentation/WorkshopControlSkin.cs"
+  ],
+  "设计依据": [
+    "当前工程实际运行的移动端 UI；以上源码依据为复用入口",
+    "用户已确认的空间参考图 approved-reference.png，仅约束空间组织，不替代当前移动端 UI 样式"
+  ],
+  "验证记录": "UnityNearHands/acceptance.json",
+  "已知限制": [
+    "当前仅验收单人材料区与局部 popover 迁移，不代表其他游戏阶段均已重新设计。",
+    "Editor 原生 XRI 交互器验证不等同于头显手追踪验证，坐姿、遮挡、距离与疲劳度仍待实机检查。",
+    "本次保留现有环境与装配夹具；从当前场景 prefab 删除全息投影器和预览物，原始美术资源仅作为源文件保留。"
+  ]
+}

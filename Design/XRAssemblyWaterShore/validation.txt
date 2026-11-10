@@ -1,0 +1,8 @@
+PASS Existing objects, positions, rotations and scales are unchanged; bed shares the pond renderer
+PASS Terrain, sand/grass materials, original pond material and mobile lake material are unchanged
+PASS Original water and new underwater sand bed occupy separate submeshes
+PASS One extra opaque bed draw, 512 triangles; no extra camera color/depth copy requested
+PASS Tabletop shoreline has a continuous 22 mm opacity and shallow-color transition
+PASS Water shader compiles on Metal
+PASS Production pond uses transparent water over an opaque sand bed
+PASS No interaction-blocking colliders were introduced

@@ -1,0 +1,31 @@
+{
+    "passed": true,
+    "buildRun": false,
+    "headsetValidated": false,
+    "failure": "",
+    "checks": [
+        "MR workshop renders native world-space UI Toolkit documents",
+        "Workshop creates no uGUI canvases, buttons, text or rendered texture bridge",
+        "Native XRI UI Toolkit input and panel input configuration are enabled",
+        "Entering a ready socket emits one readiness cue",
+        "Small hand jitter around the capture threshold cannot repeatedly announce readiness",
+        "Deliberately leaving and returning re-arms the socket feedback",
+        "Tracking loss or no held material cannot emit an assembly cue",
+        "An unsuccessful assembly transaction discards queued sounds and success feedback",
+        "Grouped part sounds are deferred until assembly actually succeeds",
+        "A three-part installation produces exactly one material-specific success cue",
+        "Success feedback uses the visible socket position and the selected material sound",
+        "The success pulse uses the visible tabletop particle pool instead of hidden legacy renderers",
+        "Recorded water thrust drives its own spatial sound layer",
+        "Recorded gas thrust switches to the gas layer without a stale water loop",
+        "Coasting, countdown and idle playback stop propulsion loops",
+        "Liftoff and contact are distinct; landing is not announced twice",
+        "Seeking into a replay does not invent a new launch sound",
+        "Global sound mute silences replay propulsion and milestone sounds",
+        "The existing tutorial completion label shows measured height and the first independent assembly action",
+        "A failed practice report gives an honest outcome instead of a generic success message",
+        "Presenting the tutorial outcome never changes progression, wallet or tutorial completion flags",
+        "No runtime errors during spatial feedback polish"
+    ],
+    "errors": []
+}

@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-07",
+  "scope": "Current assembly goal tooltip",
+  "appearance": [
+    "Rounded contour and quiet tether endpoint replace the clipped price-tag silhouette.",
+    "Palette-derived translucent surface; existing high contrast, reduced transparency, solid and OST surfaces are retained.",
+    "Small target icon and caption, distinct goal title, separate capsule for readiness or warning, mass footer.",
+    "Same passive input behavior, left assembly anchoring and user-facing orientation; original item and part tags retain their existing silhouettes."
+  ],
+  "validation": {
+    "editorChecks": 57,
+    "passed": true,
+    "runtimeErrors": 0,
+    "buildRun": false,
+    "headsetValidated": false
+  },
+  "images": [
+    "assembly-goal-detail.png",
+    "assembly-goal-warning-detail.png",
+    "assembly-goal-and-status.png",
+    "assembly-goal-and-status-before-polish.png"
+  ],
+  "followupRevision": "../XRTooltipStyle/implementation.json"
+}

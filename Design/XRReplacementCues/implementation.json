@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-06",
+  "mode": "MR tabletop / native UI Toolkit",
+  "buildRun": false,
+  "installed": false,
+  "headsetValidated": false,
+  "problem": "Replacement cues rendered incoming geometry around its prospective mount, which differs from the existing object after size changes, fitted geometry or manual placement.",
+  "fix": {
+    "replacementSource": "Use the actual displayed old core part, graph replacement group or reinforced seam. Copy render mesh hierarchies only, preserving local transforms and shared meshes.",
+    "alignment": "Anchor the replacement marker/guide to the old visible model center. Synchronize overlay source poses in LateUpdate at order 400, after assembly presentation order 300.",
+    "grouping": "Highlight all existing fin or weight members even when the incoming bundle quantity differs.",
+    "installation": "Keep new-part socket poses and native installation rules; empty sockets still show the incoming geometry.",
+    "performance": "Cache replacement sources against assembly geometry revisions; reuse overlays through view/scene rotations; no cloned interactables, rigidbodies or colliders.",
+    "palette": "Existing SocketAvailable / SocketCandidate / SocketReady roles and ghost tint."
+  },
+  "validation": {
+    "focusedChecks": 69,
+    "replacementCases": 10,
+    "nativeGroupSocketChecks": 12,
+    "maximumMeshErrorMetres": 1.3348812899494078e-07,
+    "maximumMarkerErrorMetres": 1.4901161193847656e-08,
+    "runtimeErrors": 0,
+    "passed": true,
+    "editorOnly": true
+  },
+  "evidence": [
+    "acceptance.json",
+    "geometry.json",
+    "native-socket-roundtrip.json",
+    "core-Fin.png",
+    "child-Nozzle.png"
+  ],
+  "apkStatus": "Existing APK is from the prior revision; intentionally not rebuilt per user instruction."
+}

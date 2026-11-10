@@ -1,0 +1,8 @@
+PASS Textured ground and sparse grass shaders compile on Metal
+PASS The decorative cover is sparse opaque grass; the shell-fur shader is not rendered
+PASS Dense point grass and the legacy grass fallback are disabled
+PASS Sparse tufts stay within 1,500 triangles: 1260
+PASS The active material no longer references the fur texture arrays
+PASS Ground colour uses mipmaps, trilinear filtering, 4x anisotropy and no CPU texture copy
+PASS Android ground texture is limited to 1024 pixels and ASTC 6x6
+PASS Grass contains no alpha cutout, dither, stochastic coverage or fur volume sampling

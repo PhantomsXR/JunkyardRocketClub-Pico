@@ -7,10 +7,17 @@ namespace JunkyardRocketClub
     public sealed class HeightExperimentGoal
     {
         public string id,title,conditions;public float height;public int coins;public HeightResearch research;
-        public bool Meets(FlightReport report)=>report!=null&&report.HasFlight&&(research!=null?research.Meets(report):report.peak>=height);
+        public bool commission,support;
+        public bool Meets(FlightReport report)=>report!=null&&report.HasFlight&&(support?report.supportFlight&&report.economyReward?.grant>0:commission?report.economyReward?.contractId==id&&report.economyReward.contract>0:research!=null?research.Meets(report):report.peak>=height);
         public string Result(FlightReport report)
         {
             if(report==null||!report.HasFlight)return "未取得完整测量，调整后再试。";
+            if(support)return Meets(report)?"✓ 支援任务完成 · +"+report.economyReward.grant+" 金币":"支援未完成 · 用固定借用套件完整飞过 5 m";
+            if(commission)
+            {
+                var receipt=report.economyReward;
+                return receipt?.contractId==id?(receipt.contract>0?"✓ 完成 · "+title:"委托进度 "+receipt.contractProgress+" / "+receipt.contractRequired+" · "+title):"本次委托未完成 · "+title;
+            }
             var missing=new List<string>();
             if(report.peak<height)missing.Add("高度还差 "+(height-report.peak).ToString("F1")+" m");
             if(research!=null)
@@ -20,23 +27,27 @@ namespace JunkyardRocketClub
                 if(report.maximumAscentTilt>research.maxTilt)missing.Add("上升倾角 "+report.maximumAscentTilt.ToString("F0")+"° / "+research.maxTilt.ToString("F0")+"°");
                 if(report.DetachedCount>research.maxDetached)missing.Add("结构失效 "+report.DetachedCount+" 处");
                 if(report.SeparatedCount>research.maxSeparated)missing.Add("本项要求不分离");
+                if(research.requiresRecovery&&!report.SafeRecovery(research.maxLandingSpeed))missing.Add("需展开回收器并以 ≤"+research.maxLandingSpeed.ToString("F0")+" m/s 完整着陆在陆地 · "+report.LandingAssessment);
                 if(research.requiresGasPhase&&report.gasPoweredDuration<=.01f)missing.Add("还需观察完整的气体推进阶段");
-                if(!string.IsNullOrEmpty(research.requiredPart)&&!report.HasPart(research.requiredPart))missing.Add("还未安装本项实验部件");
-                if(research.minimumFins>0&&report.FinsOnMount(research.requiredPart)<research.minimumFins)missing.Add("同一瓶体需要 "+research.minimumFins+" 片尾翼");
-                if(research.minIgnitionDelay>0&&report.IgnitionThrough(research.requiredPart)<research.minIgnitionDelay)missing.Add("副瓶需经延时阀在 "+research.minIgnitionDelay.ToString("F1")+" s 后实际启动");
+                if(!string.IsNullOrEmpty(research.requiredPart)&&!report.HasPart(research.requiredPart)&&!report.HasPart(research.alternativePart))missing.Add("还未安装本项实验部件");
+                if(research.minimumFins>0&&Math.Max(report.FinsOnMount(research.requiredPart),report.FinsOnMount(research.alternativePart))<research.minimumFins)missing.Add("同一瓶体需要 "+research.minimumFins+" 片尾翼");
+                if(research.minIgnitionDelay>0&&Math.Max(report.IgnitionThrough(research.requiredPart),report.IgnitionThrough(research.alternativePart))<research.minIgnitionDelay)missing.Add("副瓶需经延时阀在 "+research.minIgnitionDelay.ToString("F1")+" s 后实际启动");
                 if(research.minBottles>0&&(report.BottleCount==int.MaxValue||report.BottleCount<research.minBottles))missing.Add("需要至少 "+research.minBottles+" 个瓶体");
                 if(report.SeparatedCount<research.minSeparated)missing.Add("需要完成自动分离");
                 if(!string.IsNullOrEmpty(research.gasId)&&RocketGasDefinition.Normalize(report.launchSpec.gasId)!=research.gasId)missing.Add("使用"+RocketGasDefinition.Get(research.gasId).title);
-                if(!string.IsNullOrEmpty(research.comparison)&&report.comparisonType!=research.comparison)missing.Add(research.comparison=="repeat"?"保持同一造法与设置，完整复测一次":"只改变"+research.comparison+"，两次都完整飞过 10 m");
+                if(!string.IsNullOrEmpty(research.comparison)&&!report.MeetsResearchComparison(research.comparison))missing.Add(research.comparison=="液量"&&!string.IsNullOrEmpty(report.liquidComparisonReason)?report.liquidComparisonReason:research.comparison=="repeat"?"保持同一造法与设置，完整复测一次":"只改变"+research.comparison+"，两次都完整飞过 "+research.height.ToString("0.#")+" m");
                 if(report.BottleCount>research.maxBottles)missing.Add("瓶体 "+report.BottleCount+" / "+research.maxBottles);
             }
             return missing.Count==0?"✓ 完成 · "+title:title+"\n"+string.Join(" · ",missing);
         }
         public string NextTry(FlightReport report,string flightAdvice)
         {
+            if(support)return "支援任务只使用固定借用套件；攒够基础回收材料缺口和两次运营费后返回原蓝图。";
             // A structural failure takes priority over optimizing a challenge constraint.
+            if(commission)return !report.HasFlight||report.DetachedCount>0||!string.IsNullOrEmpty(report.failure)?flightAdvice:
+                report.economyReward?.contract>0?"委托已完成，可在金币与收藏中选择下一项实验。":conditions;
             if(research==null||!report.HasFlight||report.DetachedCount>0||!string.IsNullOrEmpty(report.failure))return flightAdvice;
-            if(!string.IsNullOrEmpty(research.comparison))return research.comparison=="repeat"?"用原样再飞保留全部设置；两次均完整飞过 10 m 即可。":"保留其余设置，只改变液量；高低都可以，比较两次完整试飞的结果。";
+            if(!string.IsNullOrEmpty(research.comparison))return research.comparison=="repeat"?"保留全部设置原样再飞，两次均完整离地至少 0.5 m。":"保留其余设置，只改变液量；比较两次完整离地的结果。";
             if(!string.IsNullOrEmpty(research.gasId))return "在准备步骤的高级气体实验中选择"+RocketGasDefinition.Get(research.gasId).title+"，再重新充气试飞。";
             if(research.id=="double")return "用短连接器接上第二个瓶体，保留连接，比较增重与储气空间。";
             if(research.id=="separate")return "设置快拆结构的自动分离；先保证完整飞行，再微调分离时机。";
@@ -60,7 +71,7 @@ namespace JunkyardRocketClub
             var next=progress.NextHeightMilestone;
             return next==null?new HeightExperimentGoal{id="record",title="刷新个人纪录",height=progress.data.best+.1f,conditions="超过 "+progress.data.best.ToString("F1")+" m · 继续改进自己的作品"}:
                 new HeightExperimentGoal{id="height:"+next.height.ToString(System.Globalization.CultureInfo.InvariantCulture),title="飞过 "+next.height.ToString("F0")+" m",height=next.height,coins=next.coins,
-                    conditions="个人纪录 "+progress.data.best.ToString("F1")+" m · 首达 +"+next.coins+" 金币"};
+                    conditions="个人纪录 "+progress.data.best.ToString("F1")+" m · 高度成就"};
         }
         public static HeightExperimentGoal Research(HeightResearch order)
         {
@@ -69,7 +80,13 @@ namespace JunkyardRocketClub
         }
         public static HeightExperimentGoal Current(ClubProgress progress)
         {
+            if(progress.SupportActive)return new HeightExperimentGoal{id="support",title="社团支援试飞",height=5,coins=4,support=true,conditions="固定借用套件完整飞过 5 m · 合格 +4 金币，不叠加普通委托。"};
             string selected=progress.data.heightFocusGoal;
+            if(selected=="contract"&&progress.SelectedContract is ClubContract contract)
+            {
+                var rule=ClubEconomyRules.Active.Contract(contract.kind);
+                return new HeightExperimentGoal{id=contract.id,title=rule.title,conditions=rule.conditions+" · "+contract.progress+" / "+rule.flights,height=rule.TargetHeight,coins=progress.ContractCoins(rule),commission=true};
+            }
             if(selected=="height")return Milestone(progress);
             var order=Array.Find(HeightCareerRules.Active.research,r=>r.id==selected&&!progress.data.heightResearch.Contains(r.id));
             if(order!=null)return Research(order);
@@ -77,7 +94,8 @@ namespace JunkyardRocketClub
             var next=Milestone(progress);
             if(progress.data.best>=10)
             {
-                order=Array.Find(HeightCareerRules.Active.research,r=>!progress.data.heightResearch.Contains(r.id)&&r.unlockGoals<=progress.data.goals&&r.height<=next.height);
+                order=Array.Find(HeightCareerRules.Active.research,r=>!progress.data.heightResearch.Contains(r.id)&&r.unlockGoals<=progress.data.goals&&r.height<=next.height&&
+                    (string.IsNullOrEmpty(r.requiredPart)||progress.data.owned.Contains(r.requiredPart)));
                 if(order!=null)return Research(order);
             }
             return next;
@@ -85,6 +103,8 @@ namespace JunkyardRocketClub
         public static HeightExperimentGoal ForReport(FlightReport report)
         {
             if(report==null)return null;
+            if(report.supportFlight)return new HeightExperimentGoal{id="support",title="社团支援试飞",height=5,support=true};
+            if(report.focusGoalId?.StartsWith("contract-")==true)return new HeightExperimentGoal{id=report.focusGoalId,title=report.focusGoalTitle,conditions="保留其余设置，继续完成当前实验委托。",commission=true};
             var order=Array.Find(HeightCareerRules.Active.research,r=>r.id==report.focusGoalId);
             return order!=null?Research(order):new HeightExperimentGoal{id=report.focusGoalId,title=string.IsNullOrEmpty(report.focusGoalTitle)?"飞过 "+report.targetHeight.ToString("F0")+" m":report.focusGoalTitle,height=report.targetHeight};
         }

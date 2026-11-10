@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1110" viewBox="0 0 1440 1110" role="img" aria-labelledby="title desc"><title id="title">材料操作工作区与有限视野校核</title><desc id="desc">在43乘29度参考显示视野下比较65厘米处三件样品与55厘米处单件布局，强调手部追踪、显示和触达是不同约束。</desc><style>text{font-family:"PingFang SC","Noto Sans CJK SC",sans-serif;fill:#29362d;font-size:18px}.title{font-size:34px;font-weight:500}.section{font-size:22px;font-weight:500}.muted{fill:#53634f}.small{font-size:16px;fill:#53634f}</style>
+<rect x="0" y="0" width="1440" height="1110" fill="#f5f2e9"/>
+<text x="52" y="47" class="small">JUNKYARD ROCKET CLUB / MATERIAL INTERACTION / 2026.11.02</text>
+<text x="52" y="103" class="title">先装下当前任务，再决定摆多少材料</text>
+<text x="52" y="142" class="muted">HoloLens 2 级有限显示视野校核 · 自然手部优先 · 几何示意，不是真实头显截图</text>
+<text x="52" y="200" class="section">显示 FOV 参考框 43° × 29°</text>
+<text x="800" y="200" class="section">靠近时改单件，保留目标大小</text>
+<rect x="71.95819085028745" y="273.8985701686713" width="512.0836182994251" height="336.20285966265743" fill="#e3e7dc" stroke="#7c8b76" stroke-width="2"/>
+<rect x="148" y="322" width="360" height="240" fill="#cbdac4" stroke="#587054" stroke-width="2"/>
+<text x="328" y="307" class="muted" text-anchor="middle">可见截面 51.2 × 33.6 cm</text>
+<text x="328" y="356" class="section" text-anchor="middle">当前任务 36 × 24 cm</text>
+<rect x="209" y="407" width="58" height="80" fill="#e9ede2" stroke="#71856a" rx="14" stroke-width="2"/>
+<polygon points="220,407 238,380 256,407" fill="#ad5029"/>
+<rect x="213" y="500" width="50" height="40" fill="#f5f2e9" stroke="#71856a" rx="5"/>
+<rect x="299" y="407" width="58" height="80" fill="#e9ede2" stroke="#71856a" rx="14" stroke-width="2"/>
+<polygon points="310,407 328,380 346,407" fill="#ad5029"/>
+<rect x="303" y="500" width="50" height="40" fill="#f5f2e9" stroke="#71856a" rx="5"/>
+<rect x="389" y="407" width="58" height="80" fill="#e9ede2" stroke="#71856a" rx="14" stroke-width="2"/>
+<polygon points="400,407 418,380 436,407" fill="#ad5029"/>
+<rect x="393" y="500" width="50" height="40" fill="#f5f2e9" stroke="#71856a" rx="5"/>
+<text x="328" y="584" class="muted" text-anchor="middle">最多三件样品 · 当前项一块短信息签</text>
+<text x="328" y="662" class="body" text-anchor="middle">短时近距操作 · 眼到任务中心 65 cm</text>
+<text x="328" y="696" class="small" text-anchor="middle">工作区角宽 31.0°，角高 20.9°</text>
+<rect x="843.3492384117817" y="299.7603286042603" width="433.30152317643666" height="284.4793427914794" fill="#e3e7dc" stroke="#7c8b76" stroke-width="2"/>
+<rect x="910" y="342" width="300" height="200" fill="#cbdac4" stroke="#587054" stroke-width="2"/>
+<text x="1060" y="327" class="muted" text-anchor="middle">可见截面 43.3 × 28.4 cm</text>
+<rect x="1024" y="377" width="72" height="100" fill="#e9ede2" stroke="#71856a" rx="18" stroke-width="2"/>
+<polygon points="1036,377 1060,346 1084,377" fill="#ad5029"/>
+<rect x="985" y="492" width="55" height="40" fill="#f5f2e9" stroke="#71856a" rx="5"/>
+<rect x="1080" y="492" width="55" height="40" fill="#f5f2e9" stroke="#71856a" rx="5"/>
+<text x="1013" y="519" class="small" text-anchor="middle">返回</text>
+<text x="1107" y="519" class="small" text-anchor="middle">选择</text>
+<text x="1060" y="567" class="muted" text-anchor="middle">按压目标保留尺寸，不把整套界面缩小</text>
+<text x="1060" y="662" class="body" text-anchor="middle">眼到任务中心 55 cm · 单件示例</text>
+<text x="1060" y="696" class="small" text-anchor="middle">30 × 20 cm 包络仅作排布示例</text>
+<line x1="52" y1="738" x2="1388" y2="738" stroke="#c2cbbb"/>
+<text x="52" y="785" class="section">显示、追踪、触达分别检查</text>
+<text x="52" y="823" class="body">显示视野：当前材料、价格与确认能否被看见？</text>
+<text x="52" y="858" class="body">追踪状态：捏合、松手和指尖接触是否可靠？</text>
+<text x="52" y="893" class="body">人体触达：能否自然完成，不持续伸臂或前倾？</text>
+<text x="52" y="938" class="small">可见截面 = 2 × 距离 × tan（FOV / 2）</text>
+<text x="52" y="969" class="small">实际桌面有倾角和深度，最终校核三维投影。</text>
+<text x="52" y="1004" class="small">持续浏览与阅读：优先 1–1.2 m，手部射线捏合。</text>
+<text x="800" y="785" class="section">精度通过交互容错解决</text>
+<rect x="837" y="821" width="90" height="90" fill="#dce5d5" stroke="#73886b" rx="18" stroke-width="2" stroke-dasharray="6 5"/>
+<polygon points="865,838 865,887 903,887" fill="#ad5029" stroke="#6f4b32" stroke-width="2"/>
+<line x1="937" y1="854" x2="983" y2="854" stroke="#73886b" stroke-width="2"/>
+<text x="998" y="851" class="body">抓取域约 50–60 mm 起测</text>
+<text x="998" y="883" class="small">模型几何与物理尺寸保持原规则</text>
+<text x="800" y="935" class="body">先锁目标 → 唯一预览 → 主动松手提交</text>
+<text x="800" y="969" class="small">追踪丢失不等于松手，不触发扣款或安装。</text>
+<text x="52" y="1040" class="small">参考：Microsoft Direct manipulation / Button；HoloLens 2 显示视野参考相关研究的设备表。</text>
+<text x="52" y="1074" class="small">本图只验证角度与排布关系；距离、抓取域、目标尺寸与舒适度均需目标头显佩戴验证。</text>
+</svg>

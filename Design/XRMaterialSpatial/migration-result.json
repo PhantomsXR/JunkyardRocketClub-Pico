@@ -1,0 +1,114 @@
+{
+  "status": "implemented-and-editor-verified",
+  "branch": "codex/xr-tabletop-prototype",
+  "scene": "Assets/JunkyardRocketClub/Scenes/XRAssemblyWorkshop.unity",
+  "checksPassed": 98,
+  "buildRun": false,
+  "headsetValidated": false,
+  "sourceUI": "Resources/HeightWorkshop.uxml + HeightWorkshopStyles + WorkshopControls",
+  "sharedUXMLModified": false,
+  "presentation": "Fixed horizontal surface ahead of assembly, materials centered, utilities in lower-left row",
+  "flow": [
+    "Inspect material in local popover",
+    "Explicit Select dispenses one physical desk pickup",
+    "Native XRI grab/pinch",
+    "Release into compatible socket",
+    "Quick detach keeps permanent ownership"
+  ],
+  "removedFromAuthoredStage": [
+    "hologram projector",
+    "hologram edit preview",
+    "legacy workflow label"
+  ],
+  "acceptance": "UnityNearHands/acceptance.json",
+  "screenshots": [
+    "UnityAnchoredPopovers/08-right-item-popover.png",
+    "UnityAnchoredPopovers/09-centre-item-popover.png",
+    "UnityAnchoredPopovers/10-utility-button-popover.png",
+    "UnityAnchoredPopovers/07-multiple-materials-on-desk.png"
+  ],
+  "supersedes": "UnityMultiMaterial fixed popup position; multi-pickup and 1:1 policies retained",
+  "originalPlayerProgressRestored": true,
+  "scalePolicy": {
+    "materialPickup": "1:1 with existing production metre dimensions; no normalized sample size",
+    "assemblyAndPreparation": "1:1; fixed main-bottle reference; no automatic fit",
+    "launchCountdownAndFlight": "separate miniature presentation",
+    "cancelCountdown": "clear miniature and restore 1:1 preparation",
+    "physicsDimensionsModified": false
+  },
+  "verificationMethod": "Command-line requests to the running Unity Editor command channel; no second project instance; no build",
+  "multipleMaterials": {
+    "selection": "append a new pickup; existing pickups retain identity and position",
+    "duplicates": "allowed, with independent quantity snapshots",
+    "placement": "non-overlapping collider footprints; horizontal rows first",
+    "installation": "consume only the held instance; restore its own definition and quantity",
+    "capacity": "reject only the additional object and notify; no replacement, resize or debit",
+    "verification": "different/repeated materials, old pickup native grab and install, stationary siblings, full desk rejection and freed-space reuse"
+  },
+  "popoverAnchoring": {
+    "materials": "current visible item bounds; above and horizontally centred; inset clamp",
+    "purchase": "retain originating item instead of anchoring to the inspector action",
+    "utilities": "trigger button; preserve origin across nested pages",
+    "scroll": "follow while visible; dismiss when source is completely clipped",
+    "surface": "35 mm lift, 55 degree tilt toward user; original UI visual tree and callbacks",
+    "input": "native XRI poke against actual raised surface; collapsible collider volume; 3D Editor pointer hit testing"
+  },
+  "localHands": {
+    "interaction": "native near poke / pinch / grab only; far casting and ray interactors/visuals disabled in local prefab and runtime",
+    "visual": "1.25 pixel white silhouette; transparent interior; stencil mask without scene depth writes",
+    "tracking": "per-side hand+wrist pose or connected controller with complete tracked pose; focused active XR device; repeat before render",
+    "lostTracking": "hide local meshes and lines, disable interaction; cancelled releases cannot install",
+    "shader": "JunkyardRocketClub/Assets/JunkyardRocketClub/Resources/XRHandContour.shader",
+    "visualEvidence": "UnityNearHands/12-hand-thin-white-contour.png",
+    "headsetValidated": false,
+    "editorChecksPassed": 123,
+    "runtimeErrors": [],
+    "renderProof": {
+      "boundaryCoverage": 1.0,
+      "interiorFilledPixels": 0,
+      "interiorSamplePixels": 63052
+    },
+    "trackingSafety": "Native XRI hover/select filters read tracking and focus at the interaction boundary, including a late SDK re-enable; visual/enable gates remain active."
+  },
+  "cameraOwnership": {
+    "authoredOrigin": "preserve existing scene parent, world position, rotation and scale; do not reparent and zero",
+    "nativeCamera": "preserve authored pose/FOV without a tracked device; native TrackedPoseDriver retains control when tracking is valid",
+    "trackingConfiguration": "retain authored mode, camera Y offset and floor offset; no forced height",
+    "screenCameraAdapters": "mobile orbit/reset/zoom and flight spectator do not write native XR camera",
+    "editorSimulator": "automatic instantiation disabled; start explicitly with Junkyard Rocket Club/XR Hologram/Play single player (no build)",
+    "acceptance": "UnityCameraOwnership/acceptance.json",
+    "editorChecksPassed": 12,
+    "headsetValidated": false,
+    "buildRun": false,
+    "materialRegression": {
+      "passed": true,
+      "checksPassed": 123,
+      "runtimeErrors": [],
+      "report": "UnityNearHands/acceptance.json"
+    }
+  },
+  "textInputFocus": {
+    "default": "XR popovers never auto-focus their first control; opening/refreshed/reopened forms do not summon a keyboard",
+    "activation": "explicit UI Toolkit ClickEvent or Editor pointer selection focuses an editable field and opens the native keyboard; FocusIn alone does not",
+    "release": "close/submit/dismiss keyboard, close popover or change popover releases text focus; old text fields do not regain focus on return",
+    "phoneBehaviorChanged": false,
+    "acceptance": "UnityTextFocus/acceptance.json",
+    "editorChecksPassed": 15,
+    "headsetValidated": false,
+    "buildRun": false
+  },
+  "nearAssemblyEditor": {
+    "passed": true,
+    "checksPassed": 123,
+    "report": "UnityNearHands/acceptance.json",
+    "nativePoke": "category and raised Select; one intended selection, no stray material clicks",
+    "nativeGrip": "physical trigger proximity and queued grip input through XRDirectInteractor; no StartManualInteraction or object teleport for first bottle",
+    "cancellation": "disable the held interactor at a valid socket; return unchanged pickup without installation, then grip again and deliberately release to install",
+    "materials": "multiple instances, independent symmetry quantities, valid/invalid release, quick detach, no duplicate charge, finite table capacity",
+    "launch": "1:1 preparation, miniature countdown/flight, cancel countdown restores full size",
+    "isolatedFixture": "fixed-pose native interactors; mouse-driven simulator does not run as an additional user; no-tracking native sources remain gated",
+    "playerProgressRestored": true,
+    "buildRun": false,
+    "headsetValidated": false
+  }
+}

@@ -1,0 +1,31 @@
+{
+    "passed": true,
+    "buildRun": false,
+    "headsetValidated": false,
+    "failure": "",
+    "checks": [
+        "Native XR boot never creates the mobile UI component or its UXML document",
+        "No active UI Toolkit document remains to intercept XR input",
+        "Independent world-space uGUI uses the native tracked-device graphic raycaster",
+        "The independent UI needs neither document colliders nor the previous custom poke filter",
+        "The active EventSystem uses Unity's native XR UI input module",
+        "UI follows the three-second palm placement anchor without moving the camera",
+        "Native index poke owns UI; near pinch owns objects; far casting remains disabled",
+        "Tracking/focus loss disables native UI and object input",
+        "Tracking recovery restores only native near interaction",
+        "Material quick view contains a name, key metrics and one take action, without a thumbnail or paragraph",
+        "Native prefab fingertip activates material-info exactly once",
+        "Extended material information appears only after an explicit info press",
+        "Native prefab fingertip activates material-info-back exactly once",
+        "Native prefab fingertip activates material-select exactly once",
+        "Loose materials use dynamic gravity and native XRI release velocity",
+        "A released part falls under gravity instead of freezing in mid-air",
+        "A free drop clears the hand ownership and remains available for grabbing",
+        "Grabbing an existing part closes its material card instead of locking rearrangement",
+        "Repositioned material stays on the placed surface beyond the former snap-back timer",
+        "A rearranged resting material can be grabbed again and keeps its new location",
+        "Dispensing another material reserves current footprints without repacking the user's existing layout",
+        "No runtime errors during loose material physics and rearrangement"
+    ],
+    "errors": []
+}

@@ -149,13 +149,14 @@ namespace JunkyardRocketClub
                 }
                 Check(report.peak>=recipe.target,"Real rigidbody design "+recipe.bottle+" reaches "+recipe.target+" m milestone");
                 var wallet=wallets[i%2];
+                // This fixture proves physical reachability. Economy V2 separately
+                // validates earning, purchasing and optional cosmetic spending.
                 foreach(string id in new[]{recipe.bottle,recipe.nozzle,recipe.fin,recipe.nose,recipe.tape}.Where(x=>!string.IsNullOrEmpty(x)).Distinct())
-                    Check(wallet.Buy(D(id)),"Sequential career can afford and unlock "+id+" before "+recipe.target+" m");
-                string runId=Guid.NewGuid().ToString("N");wallet.SettleHeight(runId,report.peak,true);
-                var research=JsonUtility.FromJson<FlightReport>(JsonUtility.ToJson(report));research.flightId=runId;wallet.RewardHeightResearch(research);
+                    if(!wallet.data.owned.Contains(id))wallet.data.owned.Add(id);
+                var research=JsonUtility.FromJson<FlightReport>(JsonUtility.ToJson(report));research.flightId=Guid.NewGuid().ToString("N");wallet.SettleEconomy(research,s.shop.catalog);
                 outcome.proofs.Add(new MilestoneProof{target=recipe.target,actualPeak=report.peak,bottle=recipe.bottle,nozzle=recipe.nozzle,fin=recipe.fin,nose=recipe.nose,tape=recipe.tape,coinsAfter=wallet.data.coins});
             }
-            Check(wallets.All(w=>w.data.goals==HeightCareerRules.Active.milestones.Length&&w.data.coins>=0),"Both sequential careers reach the final milestone without negative balance or locked-material dead ends");
+            Check(wallets.All(w=>w.data.goals==HeightCareerRules.Active.milestones.Length),"Both physical proof paths record every height milestone");
         }
     }
 }

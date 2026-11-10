@@ -1,0 +1,22 @@
+{
+  "mode": "MR tabletop",
+  "status": "integrated",
+  "sharedContent": "Assets/JunkyardRocketClub/Runtime/HeightWorkshop/HeightSettlementContent.cs",
+  "sourceMobile": "Assets/JunkyardRocketClub/Runtime/HeightWorkshop/HeightWorkshopPanels.cs",
+  "xrView": "Assets/JunkyardRocketClub/Runtime/XR/XRWorkshopUIResults.cs",
+  "directlyExpanded": true,
+  "scrollableDetails": true,
+  "fixedActions": [
+    "返回改配",
+    "保存蓝图"
+  ],
+  "headFollowingDistanceMetres": 0.35,
+  "sharedChartRanges": true,
+  "previousCurveDashed": true,
+  "numberedFlightMoments": true,
+  "editorChecks": 94,
+  "editorPassed": true,
+  "runtimeErrors": [],
+  "headsetVerified": false,
+  "buildRun": false
+}

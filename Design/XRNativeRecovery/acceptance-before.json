@@ -1,0 +1,14 @@
+{
+    "passed": false,
+    "buildRun": false,
+    "headsetValidated": false,
+    "failure": "System.NullReferenceException: Object reference not set to an instance of an object\n  at JunkyardRocketClub.Editor.XRHologramEditor.VerifyNativeRecovery (JunkyardRocketClub.WorkshopSession s, JunkyardRocketClub.XRToolkitWorkshopUI ui, UnityEngine.XR.Interaction.Toolkit.Interactors.XRPokeInteractor poke, UnityEngine.XR.Interaction.Toolkit.Interactors.NearFarInteractor near, System.Action`1[T] move, System.Action away, System.Action`2[T1,T2] check) [0x00c15] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/XRNativeRecoveryValidation.cs:54 \n  at JunkyardRocketClub.Editor.XRHologramEditor.VerifyWorkbenchCorrections (JunkyardRocketClub.WorkshopSession s, JunkyardRocketClub.XRToolkitWorkshopUI ui, UnityEngine.XR.Interaction.Toolkit.Interactors.XRPokeInteractor poke, UnityEngine.XR.Interaction.Toolkit.Interactors.NearFarInteractor near, System.Action`1[T] move, System.Action away, System.Action`2[T1,T2] check) [0x001a6] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/XRWorkbenchCorrectionsValidation.cs:238 \n  at JunkyardRocketClub.Editor.XRHologramEditor.RunToolkitValidation () [0x00b73] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/XRToolkitMigrationValidation.cs:65 ",
+    "checks": [
+        "MR workshop renders native world-space UI Toolkit documents",
+        "Workshop creates no uGUI canvases, buttons, text or rendered texture bridge",
+        "Native XRI UI Toolkit input and panel input configuration are enabled"
+    ],
+    "errors": [
+        "NullReferenceException: Object reference not set to an instance of an object"
+    ]
+}

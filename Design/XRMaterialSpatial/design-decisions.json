@@ -1,0 +1,59 @@
+{
+  "status": "superseded by mobile-ui-reuse.json: reuse existing mobile UI components, states and business flow; adapt spatial presentation and input. Historical layout renders are not current UI approval.",
+  "currentDesign": "mobile-ui-reuse.json",
+  "reference": {
+    "userImage": "approved-reference.png",
+    "borrow": ["unobtrusive spatial index below the object", "one selected object becomes a tangible 3D sample", "quiet lines and restrained color", "world anchoring and natural hand operation"],
+    "doNotInfer": ["a real table is mandatory", "a virtual table should be modelled", "small level-number buttons are suitable material targets", "all text must float directly on arbitrary passthrough backgrounds"]
+  },
+  "layout": {
+    "foreground": "shallow world-anchored material index, four large material entries visible; category selector opens in the same region",
+    "middleLeft": "one selected 3D material sample; enlarged for grasping and inspection; scale does not change the real simulation part",
+    "middleRight": "existing miniature assembled rocket, kept clear of catalog information",
+    "information": "one small stable readability tag near the selected sample; no three large permanent information cards",
+    "surface": "index may be aligned with a real surface when available; otherwise use a floating plane at a comfortable height; neither branch requires virtual furniture",
+    "placement": "place the whole miniature workspace first; material index and sample anchor move with it; placement is outside this material-only deliverable"
+  },
+  "materialFlow": [
+    {"state":"browse", "action":"poke an index tile or use hand-ray pinch", "result":"switch the selected sample and its information; never purchase or install"},
+    {"state":"inspect", "action":"grasp the selected sample and turn the hand", "result":"inspect the actual 3D shape; label stays outside the grasp volume"},
+    {"state":"owned", "action":"move the grasped sample toward the miniature rocket", "result":"retract index to one category entry and expose compatible placement targets; retain the existing assembly validation"},
+    {"state":"releaseAtCompatibleTarget", "action":"release inside an enlarged valid socket", "result":"install through the existing game logic; use a sound and short highlight as confirmation"},
+    {"state":"releaseElsewhere", "action":"release outside compatible targets", "result":"return sample to its source; no inventory loss, no undo control"},
+    {"state":"purchaseEligible", "action":"select the sample's unlock action", "result":"replace the information area with one compact confirmation, actual price and wallet before/after; only confirmation spends"},
+    {"state":"locked", "action":"inspect material", "result":"keep geometry and parameters visible; explain actual milestone or research route; do not allow installation"},
+    {"state":"trackingLost", "action":"hand tracking disappears", "result":"do not infer release, placement or purchase; suspend and recover or return the sample"}
+  ],
+  "largeCatalog": {
+    "currentData": "35 real materials in 8 categories",
+    "presentation": "four entries visible at a stable physical size; direct or hand-ray drag on the index strip snaps one item at a time",
+    "category": "single selector with eight large category targets on demand; remember each category's last selection",
+    "scale": "virtualize the strip; count may grow without adding surrounding walls of models, shrinking controls or spreading UI outside the central view",
+    "spending": "permanent access, not consumable stock; current prices, milestones and research rewards remain authoritative",
+    "symmetry": "fin installation count belongs to assembly after material selection; no permanent 1-4 buttons in the catalog"
+  },
+  "information": {
+    "alwaysSelected": ["material name", "two category-relevant characteristics", "ownership or price/condition"],
+    "onDemand": ["description", "remaining simulation parameters", "mode-specific assembly cost", "full research alternative"],
+    "priority": "avoid overstating raw strength as a guarantee of flight performance; do not fabricate upgrade scores"
+  },
+  "inputImplementationLater": {
+    "stack": "native Unity XRI and XR Hands, reuse official prefab affordances; Meta documentation is interaction guidance, not a decision to switch to Meta Interaction SDK",
+    "poke": "index fingertip contact activates UI; proximity only highlights; pinch does not masquerade as direct touch",
+    "sample": "native XRGrabInteractable, generous separate grab collider, distinguish object hit zone from information hit zone",
+    "far": "native hand-ray selection with pinch and unambiguous focus feedback",
+    "singleHand": "all actions sequentially possible with one hand",
+    "detach": "quick detach remains in installed-part context; no undo/redo"
+  },
+  "reviewLimits": [
+    "The renders show real metre-authored 3D geometry and camera projection, not image-generated concept art.",
+    "The imported official hand is a scale/reach reference. These static snapshots do not prove finger contact, tracking accuracy or comfortable reach.",
+    "The neutral background is a review environment, not the proposed game room or a passthrough capture.",
+    "Near-target sizing, field of view, text readability and hand/label occlusion require headset verification before finalizing.",
+    "No Unity scenes, runtime code, saves or builds are modified by the review generator."
+  ],
+  "sources": [
+    {"url":"https://www.cubism-vr.com/", "supports":"Quest hand tracking and mixed reality support; direct spatial object interaction reference"},
+    {"url":"https://developers.meta.com/vr/design/hands-interaction-types/", "supports":"poke, grab, far ray pinch, clear feedback, minimum target/gap guidance, avoid crowded or hard-to-reach targets"}
+  ]
+}

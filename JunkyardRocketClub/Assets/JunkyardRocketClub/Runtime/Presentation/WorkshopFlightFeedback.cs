@@ -69,6 +69,8 @@ namespace JunkyardRocketClub
         public void Beat(string kind,Vector3 position,float impactSpeed=0)
         {
             EnsureFlight();if(!seen.Add(kind))return;LastStage=kind;
+            if(session.Tabletop)
+            {string sound=kind=="LIFTOFF"?"launch":kind=="PROPULSION_ENDED"?"coast":kind=="APOGEE"?"apogee":kind=="LANDED"?"land":null;if(sound!=null)PlayFlightAudio(kind,sound,position,.65f);return;}
             string key;float gain;Color color;
             if(kind=="LIFTOFF")
             {key="launch";gain=.9f;color=new Color(.68f,.94f,1);Splash(position-Vector3.up*.21f,color,32,2.8f);Ripple(position-Vector3.up*.19f,color,.42f,.38f);Show("起飞！",position+Vector3.up*.15f,color,.65f);}
@@ -111,6 +113,7 @@ namespace JunkyardRocketClub
         }
         void LateUpdate()
         {
+            if(session&&session.Tabletop){jetCore.enabled=false;caption.gameObject.SetActive(false);foreach(var ring in rings)ring.enabled=false;if(mist.particleCount>0)mist.Clear();return;}
             if(session&&jetCore&&!session.IsPaused)
             {
                 bool spraying=session.phase==SessionPhase.Flying&&!session.IsSettling&&session.LiquidFractionFor(session.bottle)>.0001f&&session.WaterThrust>.001f;jetCore.enabled=spraying;

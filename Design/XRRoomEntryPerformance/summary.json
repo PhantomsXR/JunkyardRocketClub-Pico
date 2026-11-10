@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "headsetValidated": false,
+  "buildRun": false,
+  "reports": [
+    {
+      "name": "entry",
+      "passed": true,
+      "checks": 18,
+      "errors": []
+    },
+    {
+      "name": "four-member-voice-avatar",
+      "passed": true,
+      "checks": 36,
+      "errors": []
+    },
+    {
+      "name": "network-flight",
+      "passed": true,
+      "checks": 17,
+      "errors": []
+    }
+  ]
+}

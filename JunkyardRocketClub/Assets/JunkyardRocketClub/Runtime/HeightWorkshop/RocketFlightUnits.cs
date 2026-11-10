@@ -38,7 +38,7 @@ namespace JunkyardRocketClub
         Vector3 UnitForces(float dt,Vector3 currentVelocity,Vector3 up)
         {
             elapsed+=dt;float thrust=0;WaterThrust=GasThrust=0;LastLocalTorque=Vector3.zero;
-            var center=(DryMoment+LiquidMoment+GasMoment)/CurrentMass;
+            var center=(DryMoment+LiquidMoment+GasMoment+WeatherMoment)/CurrentMass;
             foreach(var u in units)
             {
                 var d=u.definition;u.lastForce=0;if(u.removed||propulsionStopped)continue;
@@ -68,20 +68,20 @@ namespace JunkyardRocketClub
                     }
                 }
                 if(active.GasForce>.001f&&!u.gasStarted){u.gasStarted=true;AutomaticEvents.Add(new FlightEvent{kind="GAS_DISCHARGE_STARTED",partId=d.id,time=elapsed,height=position.y});}
-                if(d.detachId!=null&&force>d.connectionLoad){DetachUnit(u,"CONNECTION_FAILED");continue;}
+                if(d.detachId!=null&&force>d.connectionLoad*WeatherConnectionStrength){DetachUnit(u,"CONNECTION_FAILED");continue;}
                 u.lastForce=force;thrust+=force;WaterThrust+=active.WaterForce;GasThrust+=active.GasForce;LastLocalTorque+=Vector3.Cross(d.position-center,Vector3.up*force);
             }
             foreach(var storage in units.Where(u=>!u.removed&&u.definition.feedsRoot))
             {
                 var d=storage.definition;float carried=d.detachedDryMass+units.Where(u=>!u.removed&&(d.detachNodeIds??Array.Empty<string>()).Contains(u.definition.id)).Sum(u=>u.water)*density;
-                if(carried*thrust/Mathf.Max(.04f,CurrentMass)>d.connectionLoad)DetachUnit(storage,"CONNECTION_FAILED");
+                if(carried*thrust/Mathf.Max(.04f,CurrentMass)>d.connectionLoad*WeatherConnectionStrength)DetachUnit(storage,"CONNECTION_FAILED");
             }
             foreach(var part in spec.flightParts??Array.Empty<FlightPartMass>())
                 if(!propulsionStopped&&part.ability==ModuleAbility.Balloon&&!removedParts.Contains(part.id)&&elapsed<part.duration)
                 {float force=part.thrust*Mathf.Clamp01(1-elapsed/Mathf.Max(.01f,part.duration));thrust+=force;LastLocalTorque+=Vector3.Cross(part.position-center,Vector3.up*force);}
             water=units.Where(u=>!u.removed).Sum(u=>u.water);pressure=UnitPressure;HasThrust=thrust>.001f;
             tilt=currentVelocity.sqrMagnitude>.0001f?Vector3.Cross(up,currentVelocity.normalized).magnitude:0;
-            var drag=currentVelocity.sqrMagnitude>.0001f?-currentVelocity.normalized*(.00045f*StructuralDrag(spec.baseDrag,spec.flightParts,removedParts)*currentVelocity.sqrMagnitude*(1+tilt*2)):Vector3.zero;
+            var drag=currentVelocity.sqrMagnitude>.0001f?-currentVelocity.normalized*(.00045f*(WeatherDensity/1.225f)*StructuralDrag(spec.baseDrag,spec.flightParts,removedParts)*currentVelocity.sqrMagnitude*(1+tilt*2)):Vector3.zero;
             return up*thrust+drag;
         }
         public static float StructuralDrag(float baseline,FlightPartMass[] parts,HashSet<string> removed=null)

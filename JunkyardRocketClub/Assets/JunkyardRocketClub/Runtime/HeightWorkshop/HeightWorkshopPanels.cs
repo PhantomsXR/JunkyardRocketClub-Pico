@@ -50,6 +50,8 @@ namespace JunkyardRocketClub
             var body=OpenModal("发射前，最后看一眼。");var spec=S.Evaluate();Label(body,"起飞质量 "+(owner.Mass*1000).ToString("F0")+" g / "+(HeightCareerRules.Active.maximumMass*1000).ToString("F0")+" g","modal-copy");
             Label(body,S.bottle?"主瓶体："+S.bottle.definition.title:"! 缺少主瓶体","modal-copy");Label(body,S.HasCustomNozzle?"✓ 主喷嘴就绪":"! 缺少有效喷嘴","modal-copy");
             Label(body,owner.Build.Preflight(out var error)?"✓ 结构连接完整":"! "+error,"modal-copy");
+            if(S.progress.HasPermanentWallet)
+            {var quote=S.progress.QuoteMaterials(S.CaptureMaterialManifest());Label(body,quote.Summary+"\n"+quote.Details,"modal-copy","preflight-material-cost");}
             Label(body,"稳定倾向："+(spec.stability>.75f?"偏稳":spec.stability>.4f?"需要观察":"容易偏斜")+"。尾翼后置距离、对称性和配重共同影响姿态。","modal-copy");
             if(owner.Mass>HeightCareerRules.Active.maximumMass)Label(body,"! 超出 "+((owner.Mass-HeightCareerRules.Active.maximumMass)*1000).ToString("F0")+" g，请回工坊减少负重。","error-copy");
             Label(body,"自动事件","modal-subheading");var timed=owner.Build.Nodes.Where(n=>(owner.Build.Definition(n).ability==ModuleAbility.Separation||owner.Build.Definition(n).ability==ModuleAbility.DelayValve)).ToArray();
@@ -90,27 +92,21 @@ namespace JunkyardRocketClub
         {
             var report=S.LastReport;if(report==null)return;
             if(lastReportId!=report.flightId){resultExpanded=false;root.Q("result-panel").RemoveFromClassList("result-expanded");root.schedule.Execute(FitResultScore);}
-            Text("result-title",report.design?.name??S.ActiveDesignName);RefreshClubSettlement(report);
-            string status=owner.Tutorial&&owner.Tutorial.JustCompleted?"已掌握试飞技巧":report.failure=="BOTTLE BURST"?"瓶体爆裂":report.DetachedCount>0?"有部件脱落":report.wasRecord?"新的个人纪录":report.peak<.4f?"还没离架":report.WaterLanding?"落水了":"试飞完成";
-            Text("result-message",resultExpanded?"飞行分析":status);Text("result-height",report.peak.ToString("F1")+" m");
-            float delta=report.peak-report.previousBestHeight;
-            Text("result-record",report.wasRecord?(report.previousBestHeight>.1f?"新纪录 +"+Mathf.Max(0,delta).ToString("F1")+" m":"第一份飞行纪录"):report.ComparableExperiment(S.PreviousReport)?"较上次 "+(report.peak-S.PreviousReport.peak).ToString("+0.0;-0.0;0.0")+" m":"个人纪录 "+S.progress.data.best.ToString("F1")+" m");
-            Text("result-summary",report.Advice(S.Mission));Button("result-details",resultExpanded?"返回成绩  ‹":"飞行详情  ›",true);
-            var focus=HeightExperimentGoals.ForReport(report);Text("result-goal",focus.Result(report));
-            var next=S.progress.NextHeightMilestone;Text("result-next",S.progress.ClubTitle+" · 下一次 · "+HeightExperimentGoals.Current(S.progress).title+"\n"+S.progress.NextClubReward(S.shop.catalog));
-            Text("result-points","+"+report.earnedCoins+" 金币");var reward=S.progress.LastHeightReward;
-            Text("reward-detail","首达 +"+reward.milestones+"     纪录 +"+reward.record+"     资助 +"+reward.grant+"     研究 +"+reward.research);
-            string evidence=!report.landed?"本次飞行提前结束，保留已有峰值。":report.DetachedCount>0?"有 "+report.DetachedCount+" 处结构失效。":report.SeparatedCount>0?"按预设完成了 "+report.SeparatedCount+" 次分离。":report.maximumAscentTilt>30?"上升出现明显偏斜。":"上升结构完整，没有明显翻滚。";
-            Text("result-observation",report.WaterLanding?"已落入湖中，火箭经水的阻力与浮力停稳。":evidence);Text("result-detail","下次 · "+focus.NextTry(report,report.Advice(S.Mission)));
-            RefreshExperimentFeedback(report);
-            plot.Set(S.PreviousReport,report);Text("plot-caption",S.PreviousReport!=null?"实测高度 / 时间 · 实线本次，虚线上次":"首次实测高度 / 时间");
+            var content=HeightSettlementContent.Build(owner,report,S.PreviousReport);
+            Text("result-title",content.Title);RefreshClubSettlement(content);
+            Text("result-message",resultExpanded?"飞行分析":content.Status);Text("result-height",content.Height);
+            Text("result-record",content.Record);Text("result-summary",content.Summary);Button("result-details",resultExpanded?"返回成绩  ‹":"飞行详情  ›",true);
+            Text("result-goal",content.Goal);Text("result-next",content.Next);Text("result-points",content.Points);Text("reward-detail",content.RewardBreakdown);
+            Text("result-observation",content.Observation);Text("result-detail",content.NextTry);RefreshExperimentFeedback(content);
+            plot.Set(S.PreviousReport,report);Text("plot-caption",content.PlotCaption);
             Button("retry-same",null,owner.PrimaryAvailable);Button("result-modify",null,owner.PrimaryAvailable);Button("result-save",null,owner.PrimaryAvailable);
             Show("result-highlight",owner.Highlights.Latest?.report==report);Button("result-highlight",owner.Highlights.Ready?"分享":"整理中…",owner.Highlights.Ready);
             if(lastReportId!=report.flightId){lastReportId=report.flightId;confirmRisk=false;}
         }
         void RewardDetails()
         {
-            var r=S.progress.LastHeightReward;Information("本次收益 +"+S.LastEarned,"首次里程碑 +"+r.milestones+"\n纪录改进 +"+r.record+"\n试验资助 +"+r.grant+"\n研究订单 +"+r.research+"\n\n"+string.Join("\n",(S.LastReport.researchCompleted??new System.Collections.Generic.List<string>()).Select(id=>System.Array.Find(HeightCareerRules.Active.research,r=>r.id==id)).Where(r=>r!=null).Select(r=>HeightExperimentGoals.Research(r).title+" · "+S.progress.ResearchReward(r,S.shop.catalog)))+"\n\n研究设计权直接永久获得；已经拥有时不重复转换成金币。相同高度不会重复领取纪录与里程碑奖励。");
+            var content=HeightSettlementContent.Build(owner,S.LastReport,S.PreviousReport);
+            Information("本次收益 +"+S.LastEarned,content.RewardDetails);
         }
     }
 }

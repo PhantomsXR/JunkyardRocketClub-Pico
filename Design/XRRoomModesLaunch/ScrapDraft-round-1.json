@@ -1,0 +1,264 @@
+{
+    "roomId": "554be87cba8d4e17b3d67201c3367a29",
+    "hostId": "e3ebca6acb504199aaae505a4c8a8594",
+    "version": "friends-room-v7",
+    "reason": "",
+    "runId": "e9d0d8d0d57749ea926e7211d7d0c0c1",
+    "sceneTheme": "daylight",
+    "weather": {
+        "version": 1,
+        "seed": 228322882,
+        "kind": 1,
+        "temperature": 285.1499938964844,
+        "airPressure": 101325.0,
+        "meanWind": 1.2999999523162842,
+        "gust": 0.800000011920929,
+        "period": 4.0,
+        "direction": 70.0,
+        "precipitation": 0.6499999761581421,
+        "paperAbsorption": 0.3799999952316284,
+        "paperStrength": 0.6800000071525574,
+        "tapeStrength": 0.8199999928474426,
+        "snowLoad": 0.0,
+        "exposure": 2.0,
+        "thermalSeconds": 24.0
+    },
+    "weatherHash": "0cccf669b8b29cc348306794588f74a1f709e30bbef3cc7fe102081bfa6a0d92",
+    "weatherAt": 0.0003002,
+    "mode": 5,
+    "phase": 7,
+    "revision": 26,
+    "round": 1,
+    "rosterSize": 2,
+    "matchIndex": 1,
+    "serverTime": 11.8378219,
+    "deadline": 31.8378161,
+    "members": [
+        {
+            "id": "e3ebca6acb504199aaae505a4c8a8594",
+            "name": "模式回归",
+            "confirmed": true,
+            "submitted": true,
+            "nextReady": false,
+            "connected": true,
+            "ack": true,
+            "eliminated": false,
+            "returnedToRoom": false,
+            "materials": [
+                {
+                    "definitionId": "B03",
+                    "quantity": 1
+                },
+                {
+                    "definitionId": "P02",
+                    "quantity": 1
+                },
+                {
+                    "definitionId": "F01",
+                    "quantity": 3
+                },
+                {
+                    "definitionId": "R01",
+                    "quantity": 1
+                },
+                {
+                    "definitionId": "N02",
+                    "quantity": 1
+                },
+                {
+                    "definitionId": "R02",
+                    "quantity": 1
+                }
+            ],
+            "seat": 1,
+            "team": 0,
+            "goldUsed": 29,
+            "totalPoints": 0,
+            "totalHeight": 337,
+            "bestHeight": 337,
+            "priorBest": 0,
+            "roundScore": 337,
+            "roundPoints": 0,
+            "eliminatedRound": 0,
+            "lastSeen": 11.8377704,
+            "disconnectedAt": 0.0
+        },
+        {
+            "id": "815dc8bfc7c04d1eba024f672f2db52b",
+            "name": "玩家 2",
+            "confirmed": true,
+            "submitted": true,
+            "nextReady": false,
+            "connected": true,
+            "ack": true,
+            "eliminated": false,
+            "returnedToRoom": false,
+            "materials": [
+                {
+                    "definitionId": "B02",
+                    "quantity": 1
+                },
+                {
+                    "definitionId": "P01",
+                    "quantity": 1
+                },
+                {
+                    "definitionId": "F01",
+                    "quantity": 3
+                },
+                {
+                    "definitionId": "R01",
+                    "quantity": 1
+                },
+                {
+                    "definitionId": "N01",
+                    "quantity": 1
+                },
+                {
+                    "definitionId": "F02",
+                    "quantity": 3
+                }
+            ],
+            "seat": 2,
+            "team": 0,
+            "goldUsed": 22,
+            "totalPoints": 0,
+            "totalHeight": 306,
+            "bestHeight": 306,
+            "priorBest": 0,
+            "roundScore": 306,
+            "roundPoints": 0,
+            "eliminatedRound": 0,
+            "lastSeen": 10.6585419,
+            "disconnectedAt": 0.0
+        }
+    ],
+    "teams": [],
+    "draftPool": [
+        {
+            "definitionId": "B01",
+            "remaining": 2,
+            "initial": 2,
+            "packSize": 1
+        },
+        {
+            "definitionId": "B02",
+            "remaining": 0,
+            "initial": 1,
+            "packSize": 1
+        },
+        {
+            "definitionId": "B03",
+            "remaining": 0,
+            "initial": 1,
+            "packSize": 1
+        },
+        {
+            "definitionId": "B07",
+            "remaining": 1,
+            "initial": 1,
+            "packSize": 1
+        },
+        {
+            "definitionId": "P01",
+            "remaining": 1,
+            "initial": 2,
+            "packSize": 1
+        },
+        {
+            "definitionId": "P02",
+            "remaining": 0,
+            "initial": 1,
+            "packSize": 1
+        },
+        {
+            "definitionId": "P03",
+            "remaining": 1,
+            "initial": 1,
+            "packSize": 1
+        },
+        {
+            "definitionId": "F01",
+            "remaining": 0,
+            "initial": 2,
+            "packSize": 3
+        },
+        {
+            "definitionId": "F02",
+            "remaining": 0,
+            "initial": 1,
+            "packSize": 3
+        },
+        {
+            "definitionId": "F03",
+            "remaining": 1,
+            "initial": 1,
+            "packSize": 3
+        },
+        {
+            "definitionId": "F05",
+            "remaining": 1,
+            "initial": 1,
+            "packSize": 3
+        },
+        {
+            "definitionId": "N01",
+            "remaining": 0,
+            "initial": 1,
+            "packSize": 1
+        },
+        {
+            "definitionId": "N02",
+            "remaining": 0,
+            "initial": 1,
+            "packSize": 1
+        },
+        {
+            "definitionId": "R01",
+            "remaining": 0,
+            "initial": 2,
+            "packSize": 1
+        },
+        {
+            "definitionId": "R02",
+            "remaining": 0,
+            "initial": 1,
+            "packSize": 1
+        },
+        {
+            "definitionId": "J01",
+            "remaining": 2,
+            "initial": 2,
+            "packSize": 1
+        },
+        {
+            "definitionId": "J02",
+            "remaining": 1,
+            "initial": 1,
+            "packSize": 1
+        },
+        {
+            "definitionId": "J03",
+            "remaining": 1,
+            "initial": 1,
+            "packSize": 1
+        },
+        {
+            "definitionId": "U03",
+            "remaining": 1,
+            "initial": 1,
+            "packSize": 1
+        },
+        {
+            "definitionId": "U04",
+            "remaining": 1,
+            "initial": 1,
+            "packSize": 1
+        }
+    ],
+    "draftOrder": [
+        "815dc8bfc7c04d1eba024f672f2db52b",
+        "e3ebca6acb504199aaae505a4c8a8594"
+    ],
+    "draftStep": 12
+}

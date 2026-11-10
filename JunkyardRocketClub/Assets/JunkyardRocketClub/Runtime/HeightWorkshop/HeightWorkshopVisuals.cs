@@ -8,13 +8,14 @@ namespace JunkyardRocketClub
     public sealed class HeightIcon:VisualElement
     {
         string kind;Color lastColor;
+        public string Symbol=>kind;public int DrawCount {get;private set;}
         public void SetSymbol(string symbol){if(kind==symbol)return;kind=symbol;MarkDirtyRepaint();}
         public HeightIcon(string icon){kind=icon;pickingMode=PickingMode.Ignore;AddToClassList("club-icon");generateVisualContent+=Draw;}
         public void RefreshColor(){var color=resolvedStyle.color;if(color!=lastColor){lastColor=color;MarkDirtyRepaint();}}
         void Draw(MeshGenerationContext context)
         {
             var p=context.painter2D;float scale=Mathf.Min(contentRect.width,contentRect.height)/24;
-            if(scale<=0)return;Vector2 Point(float x,float y)=>new Vector2((contentRect.width-24*scale)*.5f+x*scale,(contentRect.height-24*scale)*.5f+y*scale);
+            if(scale<=0)return;DrawCount++;Vector2 Point(float x,float y)=>new Vector2((contentRect.width-24*scale)*.5f+x*scale,(contentRect.height-24*scale)*.5f+y*scale);
             p.strokeColor=resolvedStyle.color;p.lineWidth=1.55f*scale;p.lineCap=LineCap.Round;p.lineJoin=LineJoin.Round;
             void Line(params float[] points){p.BeginPath();p.MoveTo(Point(points[0],points[1]));for(int i=2;i<points.Length;i+=2)p.LineTo(Point(points[i],points[i+1]));p.Stroke();}
             void Circle(float x,float y,float radius)
@@ -23,6 +24,12 @@ namespace JunkyardRocketClub
             }
             switch(kind)
             {
+                case "detach":Line(3,9,3,3,9,3);Line(3,3,9,9);Line(15,3,21,3,21,9);Line(21,3,15,9);Line(21,15,21,21,15,21);Line(21,21,15,15);Line(9,21,3,21,3,15);Line(3,21,9,15);break;
+                case "grid":Line(3,3,9,3,9,9,3,9,3,3);Line(15,3,21,3,21,9,15,9,15,3);Line(3,15,9,15,9,21,3,21,3,15);Line(15,15,21,15,21,21,15,21,15,15);break;
+                case "menu":Line(4,6,20,6);Line(4,12,20,12);Line(4,18,20,18);break;
+                case "launch":Line(8,17,8,9,12,2,16,9,16,17,8,17);Line(8,12,4,20,8,18);Line(16,12,20,20,16,18);Line(10,20,10,23);Line(14,20,14,23);Circle(12,10,2);break;
+                case "microphone-off":Line(9,12,9,5,10,3,14,3,15,5,15,12,14,14,10,14,9,12);Line(6,10,6,13,8,17,12,18,16,17,18,13,18,10);Line(12,18,12,22);Line(4,3,21,22);break;
+                case "microphone":Line(9,12,9,5,10,3,14,3,15,5,15,12,14,14,10,14,9,12);Line(6,10,6,13,8,17,12,18,16,17,18,13,18,10);Line(12,18,12,22);Line(8,22,16,22);break;
                 case "users":Circle(9,7,3);Circle(18,8,2.5f);Line(2,21,2,17,5,13,12,13,15,17,15,21);Line(18,14,21,17,21,21);break;
                 case "more":Circle(5,12,.8f);Circle(12,12,.8f);Circle(19,12,.8f);break;
                 case "plus":Line(12,4,12,20);Line(4,12,20,12);break;
@@ -34,6 +41,8 @@ namespace JunkyardRocketClub
                 case "exit":Line(10,3,4,3,4,21,10,21);Line(10,12,22,12,17,7);Line(22,12,17,17);break;
                 case "account":Circle(12,7,4);Line(4,21,4,18,7,14,17,14,20,18,20,21);break;
                 case "trophy":Line(7,3,17,3,17,10,15,14,9,14,7,10,7,3);Line(7,5,3,5,3,9,7,12);Line(17,5,21,5,21,9,17,12);Line(12,14,12,21);Line(8,21,16,21);break;
+                case "arrow-up":Line(5,15,12,8,19,15);break;
+                case "arrow-down":Line(5,9,12,16,19,9);break;
                 case "back":Line(15,5,8,12,15,19);break;
                 case "forward":Line(9,5,16,12,9,19);break;
                 case "close":Line(5,5,19,19);Line(19,5,5,19);break;
@@ -65,6 +74,7 @@ namespace JunkyardRocketClub
                 case "wide":Line(3,9,3,4,8,4);Line(16,4,21,4,21,9);Line(3,15,3,20,8,20);Line(16,20,21,20,21,15);break;
                 case "spark":Line(12,2,15,9,22,12,15,15,12,22,9,15,2,12,9,9,12,2);break;
                 case "lock":Line(6,10,18,10,18,21,6,21,6,10);Line(8,10,8,6,10,3,14,3,16,6,16,10);break;
+                default:Circle(12,12,8);Line(12,6,12,13);Circle(12,17,.6f);break;
             }
         }
     }
@@ -121,6 +131,6 @@ namespace JunkyardRocketClub
         }
         void DecorateAction(string name,string icon,string caption=null)
         {var button=root.Q<Button>(name);if(button==null)return;if(caption!=null)ClubLocaleView.Set(button,caption);button.AddToClassList("action-with-icon");var art=button.Q<HeightIcon>();if(art==null)button.Add(new HeightIcon(icon));else art.SetSymbol(icon);}
-        void ConfirmClear()=>Confirm("清空这次装配？","零件会归还，已购买的材料永久保留。这次清空可以撤销。","清空工作架",()=>{S.ResetDesign();CancelSelection();});
+        void ConfirmClear()=>Confirm("清空这次装配？","未发射的部件会归还库存，蓝图会保留。这次清空可以撤销。","清空工作架",()=>{S.ResetDesign();CancelSelection();});
     }
 }

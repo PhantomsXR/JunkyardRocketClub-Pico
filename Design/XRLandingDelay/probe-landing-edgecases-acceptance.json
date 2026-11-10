@@ -1,0 +1,22 @@
+{
+    "passed": true,
+    "buildRun": false,
+    "headsetValidated": false,
+    "failure": "",
+    "checks": [
+        "MR workshop renders native world-space UI Toolkit documents",
+        "Workshop creates no uGUI canvases, buttons, text or rendered texture bridge",
+        "Native XRI UI Toolkit input and panel input configuration are enabled",
+        "Edge-case reproduction installs B02",
+        "Edge-case reproduction installs U01",
+        "Edge-case reproduction installs U03",
+        "Edge-case reproduction installs F01",
+        "Edge-case reproduction installs U07",
+        "Edge-case reproduction installs W01",
+        "Edge-case reproduction installs P01",
+        "Edge-case reproduction installs U08",
+        "Callback-only baseline records missed sleeping/floating contacts and detached out-of-world material",
+        "No runtime errors during reported rocket landing and material recovery validation"
+    ],
+    "errors": []
+}

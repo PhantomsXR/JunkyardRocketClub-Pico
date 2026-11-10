@@ -1,0 +1,9 @@
+finished=False settling=False events=APOGEE;TARGET_HEIGHT body=(-0.14, 6.09, 5.49) transform=(-0.14, 6.09, 5.49) velocity=(0.00, 0.00, 0.00)
+GrabbablePart(Clone)/CapsuleCollider bounds=Center: (-0.14, 6.09, 5.49), Extents: (0.13, 0.16, 0.07) layer=0
+P01 collision/BoxCollider bounds=Center: (0.00, 5.90, 5.51), Extents: (0.04, 0.05, 0.03) layer=0
+F01 collision/BoxCollider bounds=Center: (0.07, 6.04, 5.49), Extents: (0.11, 0.12, 0.03) layer=0
+F01 collision/BoxCollider bounds=Center: (-0.10, 5.93, 5.62), Extents: (0.09, 0.09, 0.08) layer=0
+F01 collision/BoxCollider bounds=Center: (-0.10, 5.91, 5.39), Extents: (0.09, 0.11, 0.08) layer=0
+W01 collision/BoxCollider bounds=Center: (-0.03, 6.05, 5.49), Extents: (0.07, 0.08, 0.04) layer=0
+U03 collision/BoxCollider bounds=Center: (-0.07, 6.00, 5.50), Extents: (0.07, 0.06, 0.07) layer=0
+U07 collision/BoxCollider bounds=Center: (-0.11, 6.05, 5.49), Extents: (0.08, 0.08, 0.07) layer=0

@@ -1,0 +1,99 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eeba94bb91a334e0f9e0c6cb7d2290c9, type: 3}
+  m_Name: OST-Amber
+  m_EditorClassIdentifier: Assembly-CSharp::JunkyardRocketClub.XRUIColorPalette
+  displayName: "OST \xB7 Amber / \u7425\u73C0\u53D1\u5149"
+  notes: "OST \u8D77\u6D4B\u5019\u9009\uFF1A\u4EE5\u53D1\u5149\u989C\u8272\u3001\u6E05\u695A\u5F62\u6001\u53CA\u6B63\u5411\u9AD8\u4EAE\u8868\u8FBE\u72B6\u6001\u3002Alpha=1 \u4ECD\u4E0D\u80FD\u906E\u6321\u771F\u5B9E\u80CC\u666F\uFF1B\u989C\u8272\u4E0E\u4EAE\u5EA6\u9700\u4F69\u6234\u9A8C\u8BC1\u3002"
+  opticalSeeThrough: 1
+  solidSurfaces: 1
+  normal:
+    surface: {r: 0.26, g: 0.13, b: 0.025, a: 1}
+    control: {r: 0.43, g: 0.23, b: 0.035, a: 1}
+    dock: {r: 0.26, g: 0.13, b: 0.025, a: 1}
+    input: {r: 0.26, g: 0.13, b: 0.025, a: 1}
+    text: {r: 1, g: 1, b: 1, a: 1}
+    secondaryText: {r: 1, g: 0.91, b: 0.66, a: 1}
+    icon: {r: 1, g: 0.94, b: 0.74, a: 1}
+    action: {r: 0.95, g: 0.33, b: 0.045, a: 1}
+    actionText: {r: 1, g: 1, b: 1, a: 1}
+    selected: {r: 0.65, g: 0.39, b: 0.045, a: 1}
+    selectedText: {r: 1, g: 1, b: 1, a: 1}
+    track: {r: 0.49, g: 0.29, b: 0.05, a: 1}
+    thumb: {r: 1, g: 0.88, b: 0.4, a: 1}
+    progress: {r: 1, g: 0.88, b: 0.4, a: 1}
+    pressureSafe: {r: 0.96, g: 0.98, b: 1, a: 1}
+    pressureWarning: {r: 1, g: 0.57, b: 0.17, a: 1}
+    pressureDanger: {r: 1, g: 0.22, b: 0.15, a: 1}
+    caret: {r: 1, g: 1, b: 1, a: 1}
+    textSelection: {r: 0.1, g: 0.6, b: 0.8, a: 0.6}
+    eventMarker: {r: 1, g: 0.88, b: 0.4, a: 1}
+    chartGrid: {r: 0.2, g: 0.6, b: 0.75, a: 0.65}
+    chartCurrent: {r: 0.35, g: 1, b: 1, a: 1}
+    chartPrevious: {r: 1, g: 0.75, b: 0.28, a: 1}
+    socketAvailable: {r: 0.82, g: 0.94, b: 1, a: 1}
+    socketCandidate: {r: 1, g: 0.84, b: 0.36, a: 1}
+    socketReady: {r: 0.48, g: 1, b: 0.76, a: 1}
+    windowSurface: {r: 0.26, g: 0.13, b: 0.025, a: 1}
+    windowSection: {r: 0.28959998, g: 0.16239999, b: 0.0536, a: 0.4}
+    windowRule: {r: 1, g: 0.94, b: 0.74, a: 0.38}
+    windowControl: {r: 1, g: 0.94, b: 0.74, a: 0.82}
+    windowInput: {r: 0.2859, g: 0.15834999, b: 0.050025, a: 1}
+    materialArea: {r: 1, g: 1, b: 1, a: 0.02}
+    materialAreaOutline: {r: 1, g: 1, b: 1, a: 1}
+    assemblyArea: {r: 1, g: 1, b: 1, a: 0.02}
+  highContrast:
+    surface: {r: 0.3705, g: 0.195, b: 0.0315, a: 1}
+    control: {r: 0.518, g: 0.294, b: 0.039, a: 1}
+    dock: {r: 0.26, g: 0.13, b: 0.025, a: 1}
+    input: {r: 0.26, g: 0.13, b: 0.025, a: 1}
+    text: {r: 1, g: 1, b: 1, a: 1}
+    secondaryText: {r: 1, g: 1, b: 1, a: 1}
+    icon: {r: 1, g: 0.94, b: 0.74, a: 1}
+    action: {r: 0.95, g: 0.33, b: 0.045, a: 1}
+    actionText: {r: 1, g: 1, b: 1, a: 1}
+    selected: {r: 0.65, g: 0.39, b: 0.045, a: 1}
+    selectedText: {r: 1, g: 1, b: 1, a: 1}
+    track: {r: 0.49, g: 0.29, b: 0.05, a: 1}
+    thumb: {r: 1, g: 0.88, b: 0.4, a: 1}
+    progress: {r: 1, g: 0.88, b: 0.4, a: 1}
+    pressureSafe: {r: 0.96, g: 0.98, b: 1, a: 1}
+    pressureWarning: {r: 1, g: 0.57, b: 0.17, a: 1}
+    pressureDanger: {r: 1, g: 0.22, b: 0.15, a: 1}
+    caret: {r: 1, g: 1, b: 1, a: 1}
+    textSelection: {r: 0.1, g: 0.6, b: 0.8, a: 0.6}
+    eventMarker: {r: 1, g: 0.88, b: 0.4, a: 1}
+    chartGrid: {r: 0.2, g: 0.6, b: 0.75, a: 0.65}
+    chartCurrent: {r: 0.35, g: 1, b: 1, a: 1}
+    chartPrevious: {r: 1, g: 0.75, b: 0.28, a: 1}
+    socketAvailable: {r: 0.82, g: 0.94, b: 1, a: 1}
+    socketCandidate: {r: 1, g: 0.84, b: 0.36, a: 1}
+    socketReady: {r: 0.48, g: 1, b: 0.76, a: 1}
+    windowSurface: {r: 0.3705, g: 0.195, b: 0.0315, a: 1}
+    windowSection: {r: 0.39568, g: 0.22479999, b: 0.05984, a: 0.4}
+    windowRule: {r: 1, g: 0.94, b: 0.74, a: 0.38}
+    windowControl: {r: 1, g: 0.94, b: 0.74, a: 0.82}
+    windowInput: {r: 0.3925325, g: 0.221075, b: 0.0562975, a: 1}
+    materialArea: {r: 1, g: 1, b: 1, a: 0.02}
+    materialAreaOutline: {r: 1, g: 1, b: 1, a: 1}
+    assemblyArea: {r: 1, g: 1, b: 1, a: 0.02}
+  rimColor: {r: 1, g: 0.79, b: 0.3, a: 1}
+  hoverColor: {r: 1, g: 0.79, b: 0.3, a: 1}
+  contactColor: {r: 1, g: 1, b: 1, a: 1}
+  sheenColor: {r: 1, g: 0.68, b: 0.2, a: 1}
+  rimStrength: 0.55
+  hoverStrength: 0.25
+  contactStrength: 0.25
+  sheenStrength: 0.015
+  gradientStrength: 0.02
+  pressDimming: 0
+  disabledAlpha: 0.85

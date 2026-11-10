@@ -1,0 +1,120 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2afe75687be8c42f8aa74ca7c816a5b2, type: 3}
+  m_Name: PresentationAudio
+  m_EditorClassIdentifier: Assembly-CSharp::JunkyardRocketClub.XRPresentationAudioBank
+  music: {fileID: 8300000, guid: 30c0899867e0f435ba3318a5c8e9a1d6, type: 3}
+  water: {fileID: 8300000, guid: d51ac7e5aa44e4e5e8c998d07233bb56, type: 3}
+  wind: {fileID: 8300000, guid: f5d04e47afb654cc4935fbd991a40f06, type: 3}
+  birds:
+  - {fileID: 8300000, guid: b51e2048b2a274fce934cc5c8b094284, type: 3}
+  - {fileID: 8300000, guid: e57c59115424d47ae8570f78f1c4987a, type: 3}
+  - {fileID: 8300000, guid: a14d09bdb0e1a4bbd9470b660223f3c1, type: 3}
+  sfx:
+  - key: apogee
+    clip: {fileID: 8300000, guid: 3058e9e57c439408abfa5d475a0e79e7, type: 3}
+  - key: break
+    clip: {fileID: 8300000, guid: b85e20e4278ae4b8ba832a6128a07443, type: 3}
+  - key: break-1
+    clip: {fileID: 8300000, guid: a30c353229cab41ec97b92503a876dd4, type: 3}
+  - key: break-2
+    clip: {fileID: 8300000, guid: 44b155f57a2014e21a1bd9b4cfabbc33, type: 3}
+  - key: burst
+    clip: {fileID: 8300000, guid: da0681a76132e4bc29a45cb65e481808, type: 3}
+  - key: burst-1
+    clip: {fileID: 8300000, guid: 99a2294dbd852476eac0a799fb0fdcfd, type: 3}
+  - key: burst-2
+    clip: {fileID: 8300000, guid: 23a6a738f19df439bb993b5cdc195962, type: 3}
+  - key: coast
+    clip: {fileID: 8300000, guid: 84e9be7a31d9f40f992164f720683c40, type: 3}
+  - key: count
+    clip: {fileID: 8300000, guid: e2d3342e157324a24a10ebe4c398274d, type: 3}
+  - key: fail
+    clip: {fileID: 8300000, guid: f005474db5ea9483b9f00387326f0ff5, type: 3}
+  - key: grab
+    clip: {fileID: 8300000, guid: 1b32d8bdd7acb4d86ad45d37c112e962, type: 3}
+  - key: grab-1
+    clip: {fileID: 8300000, guid: 320b1f5a7ecf74b0e8d4384de2cabd6c, type: 3}
+  - key: grab-2
+    clip: {fileID: 8300000, guid: 5de1e0bb8477a4cf1a28941cd515f398, type: 3}
+  - key: land
+    clip: {fileID: 8300000, guid: 97cc87a4f67ce43a1809d2b2c90cd5cc, type: 3}
+  - key: land-1
+    clip: {fileID: 8300000, guid: 0fe76405859264c87b383484080eba5e, type: 3}
+  - key: land-2
+    clip: {fileID: 8300000, guid: 9a577c6fd05c8446da4be593f0d54943, type: 3}
+  - key: launch
+    clip: {fileID: 8300000, guid: e2f9f794b7f5d43bfa14122ac19b0d03, type: 3}
+  - key: launch-1
+    clip: {fileID: 8300000, guid: 725698fbff8314deb89426e733f1d464, type: 3}
+  - key: launch-2
+    clip: {fileID: 8300000, guid: 76bb32c95e91c44acbf2d34c0468421b, type: 3}
+  - key: pour
+    clip: {fileID: 8300000, guid: 03d2d6d04c0cb4dada8faac00b1fa4ce, type: 3}
+  - key: pour-1
+    clip: {fileID: 8300000, guid: 4cd14821d5d074d3ba7abbec383d849a, type: 3}
+  - key: pour-2
+    clip: {fileID: 8300000, guid: 786e2eac117fe46e187f7af2caa7fa5d, type: 3}
+  - key: pump
+    clip: {fileID: 8300000, guid: 1e1488d783a674c12b46aab30a92c767, type: 3}
+  - key: record
+    clip: {fileID: 8300000, guid: 804a330dc7585424691fc45c464815a3, type: 3}
+  - key: separate
+    clip: {fileID: 8300000, guid: cd4fcf67abe9749d7add7bd051fa8a27, type: 3}
+  - key: separate-1
+    clip: {fileID: 8300000, guid: 79e941f0ea43e412081b2f5f9c5a99de, type: 3}
+  - key: separate-2
+    clip: {fileID: 8300000, guid: 2fb1a3e471b204bd6b767df49b67999d, type: 3}
+  - key: snap
+    clip: {fileID: 8300000, guid: cd158e478dd04481c9b4dbf83fc4b641, type: 3}
+  - key: snap-1
+    clip: {fileID: 8300000, guid: fe87e434707ac4af19d6ff98c4c43b45, type: 3}
+  - key: snap-2
+    clip: {fileID: 8300000, guid: dd2b3feeedbdf472fa88341ee1a68438, type: 3}
+  - key: snap-metal
+    clip: {fileID: 8300000, guid: 12be5ba4b1ee04bc7a70c0a1e24c13e3, type: 3}
+  - key: snap-metal-1
+    clip: {fileID: 8300000, guid: c806224778213460189a61e27635b840, type: 3}
+  - key: snap-metal-2
+    clip: {fileID: 8300000, guid: 9c170eba0fea94eeab177d1742aeebdc, type: 3}
+  - key: snap-paper
+    clip: {fileID: 8300000, guid: bec16e895e4404e89982f2961c74bb5c, type: 3}
+  - key: snap-paper-1
+    clip: {fileID: 8300000, guid: 25bd69e0d629e43f18b9e2cd15be2a23, type: 3}
+  - key: snap-paper-2
+    clip: {fileID: 8300000, guid: 83f131975f72049149c540c7e3f3be76, type: 3}
+  - key: snap-tape
+    clip: {fileID: 8300000, guid: cb7847eea641b440c9e7348beb8dcd0f, type: 3}
+  - key: snap-tape-1
+    clip: {fileID: 8300000, guid: 8c7c435e6540648938eeba7e060a61e9, type: 3}
+  - key: snap-tape-2
+    clip: {fileID: 8300000, guid: 48d0ca882a104439dbafb425f550124c, type: 3}
+  - key: stage
+    clip: {fileID: 8300000, guid: 9e3d20705325c40658709d0fa15ff19d, type: 3}
+  - key: stage-1
+    clip: {fileID: 8300000, guid: 9e2c15308c8024149b6d7d14c14fa9a4, type: 3}
+  - key: stage-2
+    clip: {fileID: 8300000, guid: e4257f257bed3413fa63b441b9fb87e2, type: 3}
+  - key: unsnap
+    clip: {fileID: 8300000, guid: 990b0548aa8b343b9beacefa3fb1fd2e, type: 3}
+  - key: unsnap-1
+    clip: {fileID: 8300000, guid: 8a57eb2cccd7b434b8a8bc77166ebca9, type: 3}
+  - key: unsnap-2
+    clip: {fileID: 8300000, guid: 2d5557ad7ab1242b39efc1a8e177df84, type: 3}
+  - key: vent
+    clip: {fileID: 8300000, guid: 53e5ce0c4568545999cbbf7a94d48bb4, type: 3}
+  - key: water
+    clip: {fileID: 8300000, guid: 0dfb9e928ebe64ca9b2e327880e7b28b, type: 3}
+  - key: water-1
+    clip: {fileID: 8300000, guid: 9cb1a27a3569047eab3075a714bc11ee, type: 3}
+  - key: water-2
+    clip: {fileID: 8300000, guid: 568fef50c72244c028743b35857ceda4, type: 3}

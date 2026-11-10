@@ -1,0 +1,23 @@
+{
+    "passed": true,
+    "buildRun": false,
+    "headsetValidated": false,
+    "failure": "",
+    "checks": [
+        "Native XR boot never creates the mobile UI component or its UXML document",
+        "No active UI Toolkit document remains to intercept XR input",
+        "Independent world-space uGUI uses the native tracked-device graphic raycaster",
+        "The independent UI needs neither document colliders nor the previous custom poke filter",
+        "The active EventSystem uses Unity's native XR UI input module",
+        "UI follows the three-second palm placement anchor without moving the camera",
+        "Native index poke owns UI; near pinch owns objects; far casting remains disabled",
+        "Tracking/focus loss disables native UI and object input",
+        "Tracking recovery restores only native near interaction",
+        "Native prefab fingertip activates dock-detach exactly once",
+        "The assembly dock enters explicit quick-detach mode",
+        "Native dock quick detach removes the pinched fin group without exposing undo or clearing the bottle",
+        "Quick detach preserves unrelated installed parts",
+        "No runtime errors during native quick detach"
+    ],
+    "errors": []
+}

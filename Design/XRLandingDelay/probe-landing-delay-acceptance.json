@@ -1,0 +1,27 @@
+{
+    "passed": true,
+    "buildRun": false,
+    "headsetValidated": false,
+    "failure": "",
+    "checks": [
+        "MR workshop renders native world-space UI Toolkit documents",
+        "Workshop creates no uGUI canvases, buttons, text or rendered texture bridge",
+        "Native XRI UI Toolkit input and panel input configuration are enabled",
+        "B02-80-pad-True: the reported spring, extended three-fin, parachute, weight, small-nozzle and honeycomb design assembles",
+        "B02-80-pad-True: assembled root exists before preparation",
+        "B02-80-pad-True: prepared root persists into real flight",
+        "B02-80-pad-True: the real XR launch eventually produces a completed report",
+        "B01-75-pad-True: the reported spring, extended three-fin, parachute, weight, small-nozzle and honeycomb design assembles",
+        "B01-75-pad-True: assembled root exists before preparation",
+        "B01-75-pad-True: prepared root persists into real flight",
+        "B01-75-pad-True: the real XR launch eventually produces a completed report",
+        "B03-105-pad-True: the reported spring, extended three-fin, parachute, weight, small-nozzle and honeycomb design assembles",
+        "B03-105-pad-True: assembled root exists before preparation",
+        "B03-105-pad-True: prepared root persists into real flight",
+        "B03-105-pad-True: the real XR launch eventually produces a completed report",
+        "Baseline contact, duration, pending materials and settlement diagnostics were recorded before changing physics",
+        "Isolated PhysX orange-pressure matrix records support contacts in both tabletop and Free MR",
+        "No runtime errors during reported rocket landing and material recovery validation"
+    ],
+    "errors": []
+}

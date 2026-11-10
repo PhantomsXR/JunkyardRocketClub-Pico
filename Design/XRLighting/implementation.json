@@ -1,0 +1,68 @@
+{
+  "date": "2026-11-06",
+  "mode": "MR tabletop / Meadow daylight",
+  "buildRun": false,
+  "installed": false,
+  "headsetValidated": false,
+  "profile": "JunkyardRocketClub/Assets/JunkyardRocketClub/Resources/XRLaunchPark/Lighting/MeadowDaylight.asset",
+  "scene": "JunkyardRocketClub/Assets/JunkyardRocketClub/Scenes/XRAssemblyWorkshop.unity",
+  "lighting": {
+    "key": "Warm daylight 1.35, 45 degree elevation, -38 yaw, 76 percent shadow strength; ambient and fill retained.",
+    "fill": "Cool directional fill 0.14 plus sky/equator/ground ambient, independent of placement distance. Hidden legacy room lamps disabled.",
+    "shadows": "One realtime 1024 main-light shadow map, 4 metre range, one cascade, low soft filtering. Ground, feathered edge and grass receive main-light shadows. No additional-light shadow maps.",
+    "renderResolution": "Matches the mobile source: renderScale 1.0 and 4x MSAA. Existing mobile/PC/iPhone/Quest profile assets and platform-default quality indices preserved.",
+    "qualityTier": "XR Tabletop tier registers the dedicated forward pipeline so future player shader stripping retains its shadow variants; activated by the MR layout only at runtime."
+  },
+  "reflections": {
+    "method": "Two offline-baked 128 HDR cubemaps with specular mip convolution. Runtime Custom probes follow content placement and adapt to landscape scale. No runtime captures or realtime GI updates.",
+    "boxProjection": false,
+    "fallback": "Assembly reflection used as environment fallback for loose materials and flight models.",
+    "bakeExclusions": "UI layer, material layer, tracked rig, editor rocket preview; temporary softbox cards removed before saving the scene.",
+    "persistenceFix": "Record prefab instance overrides for authored preview references and disable the preview group at runtime.",
+    "maps": [
+      {
+        "file": "JunkyardRocketClub/Assets/JunkyardRocketClub/Resources/XRLaunchPark/Lighting/ParkReflection.exr",
+        "bytes": 73541,
+        "sha256": "6b14dbb3679448772dfb4c67fe97ef8284ee47df568672047aa9684ff6fd1c9b"
+      },
+      {
+        "file": "JunkyardRocketClub/Assets/JunkyardRocketClub/Resources/XRLaunchPark/Lighting/AssemblyReflection.exr",
+        "bytes": 73541,
+        "sha256": "6b14dbb3679448772dfb4c67fe97ef8284ee47df568672047aa9684ff6fd1c9b"
+      }
+    ]
+  },
+  "compatibility": {
+    "camera": "Preserves compositor background behaviour, tracked origin/head pose and gameplay placement.",
+    "water": "Retains existing mobile ClubLake shader, flow texture and MR tabletop coordinates.",
+    "interaction": "No new colliders, UI controls or interaction-layer changes.",
+    "palette": "UI palettes and production material colours retained."
+  },
+  "validation": {
+    "focusedChecks": 33,
+    "nativeCastAndToggleChecks": 16,
+    "runtimeErrors": 0,
+    "passed": true,
+    "questFrameRateMeasured": false,
+    "currentContrastPassed": true
+  },
+  "evidence": [
+    "before-overview.png",
+    "after-overview.png",
+    "before-park.png",
+    "after-park.png",
+    "live-park-lighting.png",
+    "live-assembly-reflections.png",
+    "acceptance.json",
+    "native-grip-toggle-regression.json",
+    "runtime-probes.txt",
+    "renderers.txt",
+    "extra-probes-before.json"
+  ],
+  "editorWorkflow": {
+    "profile": "Select Assets/JunkyardRocketClub/Resources/XRLaunchPark/Lighting/MeadowDaylight.asset to edit daylight, ambient and reflection intensities.",
+    "rebake": "Junkyard Rocket Club > XR Hologram > Relight tabletop and bake reflections (no build)",
+    "scene": "Assets/JunkyardRocketClub/Scenes/XRAssemblyWorkshop.unity; saved lighting is visible in Scene view and Play mode."
+  },
+  "currentContrastReport": "../XRLightingContrast/implementation.json"
+}

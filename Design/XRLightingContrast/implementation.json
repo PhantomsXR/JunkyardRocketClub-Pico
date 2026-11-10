@@ -1,0 +1,70 @@
+{
+  "date": "2026-11-06",
+  "mode": "MR tabletop / Meadow / local contact contrast",
+  "buildRun": false,
+  "headsetValidated": false,
+  "changes": {
+    "mainLight": {
+      "intensity": 1.35,
+      "elevationDegrees": 45,
+      "shadowStrength": 0.76,
+      "reason": "Broaden side-light modelling and compensate lit areas while deepening local shadows."
+    },
+    "preserved": [
+      "Sky, equator and ground ambient colours",
+      "0.14 cool fill",
+      "Meadow canopy emission colour and power",
+      "Mobile water shader",
+      "128 baked reflections and one 1024 realtime shadow map",
+      "UI palettes and gameplay interactions"
+    ],
+    "grassShadowInfluence": {
+      "before": 0.24,
+      "after": 0.58,
+      "receiveShadows": true
+    },
+    "buildingAO": {
+      "before": 0.58,
+      "after": 0.82,
+      "scope": "Existing project-owned park material AO maps; no global exposure reduction."
+    },
+    "foliage": "Enable receiving shadows on project material variants and blend base colour 42 percent toward the existing Meadow shade; preserve alpha and the bright emission layer.",
+    "contactField": {
+      "resolution": 256,
+      "trees": 6,
+      "channels": "R root/wall foot contact; G broad canopy shade",
+      "contactStrength": 0.34,
+      "canopyStrength": 0.18,
+      "meanMaskAttenuation": 0.01371374,
+      "affectedMaskFraction": 0.08401489,
+      "runtime": "One texture sample in meadow, opaque blades and fluffy cover; landscape-space matrix follows placement/scale. No fullscreen AO pass, new lights, colliders or reflection captures."
+    },
+    "editorPreview": "Restore shader state on teardown and refresh the contact field after domain reload, scene opening, Play exit and landscape transform edits."
+  },
+  "brightnessComparison": {
+    "sceneMeanBefore": 0.5508992075920105,
+    "sceneMeanAfter": 0.550106406211853,
+    "sceneBrightnessRatio": 0.9985609650611877,
+    "brightSurfaceRatio": 1.0093060731887817,
+    "darkenedFraction": 0.03615310788154602,
+    "pixels": 433711
+  },
+  "validation": {
+    "focusedChecks": 33,
+    "runtimeErrors": 0,
+    "passed": true,
+    "shaderCompilation": "Meadow Surface, Interactive Meadow, Meadow Point Grass and Fluffy Groundcover",
+    "placement": "Contact coordinates and both baked reflection volumes follow translated/rotated tabletop placement."
+  },
+  "evidence": [
+    "acceptance.json",
+    "brightness.json",
+    "contact-map.json",
+    "before-after-overview.png",
+    "after-overview.png",
+    "before-after-park.png",
+    "after-park.png",
+    "live-park-lighting.png"
+  ],
+  "profile": "JunkyardRocketClub/Assets/JunkyardRocketClub/Resources/XRLaunchPark/Lighting/MeadowDaylight.asset"
+}

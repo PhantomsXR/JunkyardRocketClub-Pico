@@ -1,0 +1,53 @@
+{
+  "changes": [
+    "Room and voice RSA certificate/listener initialization run on workers in parallel.",
+    "NIC discovery is performed once off the main thread, and welcome packets reuse the prepared endpoint.",
+    "Transport I/O continuations run off the Unity synchronization context; gameplay, JSON and Unity object access remain on the main thread.",
+    "The existing tabletop loading state renders for two frames before setup work.",
+    "Avatar catalog and modular parts prepare asynchronously; remote avatars instantiate asynchronously under an inactive staging parent and integrate one at a time.",
+    "Pending avatars are cancelled or destroyed on room changes; concurrent cosmetic replacement preserves original arrival counts.",
+    "A fast hello rejection can no longer be overwritten by the continuation after send. A closed pre-welcome connection fails without waiting the full room timeout.",
+    "Shutdown prevents late handshakes from escaping cleanup and drains accepted sockets after in-flight TLS work finishes."
+  ],
+  "preserved": [
+    "existing MR tabletop loading layout and spinner",
+    "UI layouts, buttons, small text and original transitions",
+    "avatar head/hand/finger synchronization and arrival effect",
+    "TLS certificate pin validation, passwords and separate authenticated voice channel",
+    "existing flight physics and weather values"
+  ],
+  "editorMeasurements": {
+    "synchronousCertificateMilliseconds": 556.6938,
+    "join": {
+      "synchronousCallMilliseconds": 3.0322,
+      "totalMilliseconds": 103.6336,
+      "maxEditorFrameGapMilliseconds": 29.274500000000003,
+      "frames": 6,
+      "loadingVisible": true
+    },
+    "create": {
+      "synchronousCallMilliseconds": 1.8074000000000001,
+      "totalMilliseconds": 1062.9626,
+      "maxEditorFrameGapMilliseconds": 27.302700000000073,
+      "frames": 75,
+      "loadingVisible": true
+    },
+    "passed": true,
+    "headsetValidated": false,
+    "buildRun": false
+  },
+  "measurementLimits": [
+    "These are Editor measurements, not Quest 3S frame-time guarantees.",
+    "synchronousCallMilliseconds measures the call returning an asynchronous Task, not completed room connection time.",
+    "The certificate baseline is one old-style synchronous certificate initialization, not the complete former room entry duration.",
+    "Editor frame gaps include Editor and rendering overhead; real-device profiling remains necessary."
+  ],
+  "validation": {
+    "groups": 3,
+    "checks": 71,
+    "realMicrophoneUsed": false,
+    "headsetValidated": false,
+    "buildRun": false
+  },
+  "weather": "Proposal only; see ../XRWeatherProposal/proposal.json. No weather implementation or numerical changes were made."
+}

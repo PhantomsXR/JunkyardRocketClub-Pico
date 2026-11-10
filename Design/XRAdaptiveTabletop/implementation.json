@@ -1,0 +1,143 @@
+{
+  "title": "MR tabletop 场景适配、放置与交互草地",
+  "date": "2026-11-04",
+  "status": "已落地；最终回归报告见 UnityValidation/acceptance.json",
+  "participantLayout": {
+    "source": "真实房间成员列表，席位编号保持身份，不按最大四席默认显示",
+    "defaultPlayers": 1,
+    "layouts": {
+      "1": "单席",
+      "2": "对坐",
+      "3": "U形，后岸开放",
+      "4": "四边围桌"
+    },
+    "coreWidthMetres": {
+      "1": 1.512,
+      "2": 1.656,
+      "3": 1.746,
+      "4": 1.8
+    },
+    "invariants": [
+      "本地装配与 UI 触达不随人数移动",
+      "飞行与转运期间不改变发射原点；随后应用成员变化",
+      "编号不连续的席位仍保留身份映射"
+    ],
+    "editorMenu": "Junkyard Rocket Club / XR 场景 / 预览人数"
+  },
+  "assembly": {
+    "maximumScale": 0.65,
+    "fitRadiusMetres": 0.118,
+    "maximumHeightMetres": 0.28,
+    "approach": "实际装配外形超出限制时统一缩小；拾取、吸附位置与显示使用同一比例。固定瓶底参考，生产模型和飞行物理保持原尺寸。"
+  },
+  "placement": {
+    "gesture": "手掌水平稳定连续3秒",
+    "reference": "近侧材料／菜单操作行中心",
+    "method": "由局部操作行参考反解整个内容锚点；场地向前展开，不移动头显或 XR Origin。",
+    "surfaceOffsetMetres": 0.018,
+    "preview": "放置提示也平行于桌面"
+  },
+  "edge": {
+    "removed": "原场景竖直土层与硬底座",
+    "replacement": "低坡草地裙边，逐步下降到桌面高度并以顶点 Alpha 淡出，外围草叶密度同步减少",
+    "apronRadii": [
+      0.985,
+      1.035,
+      1.12,
+      1.22,
+      1.3
+    ],
+    "localHeights": [
+      0.0282,
+      0.024,
+      0.012,
+      0.004,
+      0.0008
+    ],
+    "alpha": [
+      1,
+      1,
+      0.6,
+      0.18,
+      0
+    ],
+    "background": "无需读取真实透视纹理；透明混合不代表 OST 能遮挡现实光。"
+  },
+  "grass": {
+    "mesh": "一次预生成，4200片有分段的草叶，约21000三角形，根部高度权重为0",
+    "shader": "JRC/XR/Interactive Meadow",
+    "surfaceShader": "JRC/XR/Meadow Surface",
+    "motion": "共享空间相位的双频风摆；根部固定、叶尖弯曲",
+    "interaction": "本地两只原生手指与持有零件的邻近场，半径平滑恢复；没有草地碰撞体或额外抓取目标",
+    "rendering": "URP HLSL，前向与同形变 DepthOnly，XR立体与实例宏；不使用 Geometry Shader 或 tessellation",
+    "accessibility": "减少动效设置关闭风摆，保留必要的直接接触反馈",
+    "material": "JunkyardRocketClub/Assets/JunkyardRocketClub/Resources/XRLaunchPark/Materials/InteractiveMeadow.mat"
+  },
+  "ui": {
+    "notice": "提示与旋转说明统一沿底环近侧排布，文字不占菜单／材料行，且不接收射线",
+    "orientation": "常驻控件、材料、菜单、动力弧、结果面板、放置引导、飞行数值、多人姓名牌平行于桌面；弹窗与键盘保持独立模态位置",
+    "previousFix": "材料与菜单仍互斥；原生 UI 优先与物体抓取仲裁保留"
+  },
+  "persistence": {
+    "issue": "重新生成预制体后，场景实例需要显式保存生成对象及组件的 Prefab 覆盖引用",
+    "fix": "生成器记录层级组件的覆盖；修复后已保存并重新打开场景验证平台与草地引用不丢失",
+    "command": "repair-adaptive-tabletop"
+  },
+  "validation": {
+    "report": "UnityValidation/acceptance.json",
+    "menu": "Junkyard Rocket Club / XR Hologram / Validate adaptive tabletop and interactive grass (no build)",
+    "buildRun": false,
+    "headsetValidated": false,
+    "scope": [
+      "1-4人布局与非连续席位身份",
+      "连续3秒放置后的操作行对齐与旋转坐标",
+      "动态草地Shader编译及实际GPU风摆／接触图像差异",
+      "跟踪手部驱动草地参数",
+      "环形提示文字几何与水平UI",
+      "宽尾翼组装的完整底环包围",
+      "原生近触、UI／物体冲突、近抓、吸附、水量压力、取消倒数、试飞与记录复盘"
+    ],
+    "passed": true,
+    "checks": 79,
+    "runtimeErrors": 0,
+    "sceneReloadVerified": true
+  },
+  "screenshots": {
+    "solo": "UnityValidation/participants-1.png",
+    "two": "UnityValidation/participants-2.png",
+    "three": "UnityValidation/participants-3.png",
+    "four": "UnityValidation/participants-4.png",
+    "assembly": "UnityValidation/rocket-fits-rotation-ring.png",
+    "wind": "UnityValidation/grass-wind.png",
+    "contact": "UnityValidation/grass-contact.png"
+  },
+  "captureNote": "人数场景图中的桌面是仅用于编辑器截图的临时参照平面，不保存至游戏场景，也不代表头显透视画面。",
+  "references": [
+    {
+      "title": "Unity — Write an unlit basic shader in URP",
+      "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/urp/writing-shaders-urp-basic-unlit-structure.html",
+      "application": "URP HLSL、空间变换与深度通道结构"
+    },
+    {
+      "title": "Unity — Single-pass instanced rendering and custom shaders",
+      "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/SinglePassInstancing.html",
+      "application": "XR 顶点实例和立体输出宏"
+    },
+    {
+      "title": "Roystan — Grass Shader Tutorial",
+      "url": "https://roystan.net/articles/grass-shader/",
+      "application": "空间一致风摆与根部固定思路；本项目改为预生成网格的顶点变形"
+    },
+    {
+      "title": "Kenney — Nature Kit",
+      "url": "https://kenney.nl/assets/nature-kit",
+      "application": "沿用项目已有 CC0 场景资产，来源清单见 SourceArt/XRStylizedLaunchPark/asset-report.json"
+    }
+  ],
+  "pending": [
+    "实际 OST／VST 设备的可读性、桌面高度与边缘贴合",
+    "2-4台实际设备联机体验与重连",
+    "移动头显双眼GPU耗时、功耗与热表现"
+  ],
+  "vegetationUpdate": "VegetationIntegration/implementation.json"
+}

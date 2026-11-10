@@ -93,7 +93,9 @@ namespace JunkyardRocketClub
         void Update()
         {
             if(!definition||!grab||!visual)return;
-            if(session.heightWorkshop&&WorkshopLooseLayout.UsesPointer(session))visual.gameObject.SetActive(!burstHidden&&(attached||flightDetached||IsHeld));
+            // MR stock has its own XRSpatialPartToken. Keep parked simulation
+            // parts hidden on headsets too, including the unattached tape roll.
+            if(session.heightWorkshop&&(session.DedicatedTabletop||WorkshopLooseLayout.UsesPointer(session)))visual.gameObject.SetActive(!burstHidden&&(attached||flightDetached||IsHeld));
             SetHighlight(guided||grab.isHovered||grab.isSelected||Time.unscaledTime<pointerUntil);
             if(snapBounce>0){snapBounce=Mathf.Max(0,snapBounce-Time.deltaTime);float t=1-snapBounce/.28f;visual.localScale=visualScale*(1+.085f*Mathf.Sin(t*Mathf.PI*2)*Mathf.Exp(-t*3));}
             if(!attached && !workbenchLoose && !IsHeld && (transform.position.y<.15f || Vector3.Distance(transform.position,home)>3f))
@@ -144,16 +146,17 @@ namespace JunkyardRocketClub
             workbenchLoose=false;flightDetached=false;attached=false;slot=-1;transform.SetParent(session.transform,false);transform.position=home;transform.rotation=Quaternion.identity;
             body.isKinematic=true;body.useGravity=false;body.detectCollisions=true;body.position=home;body.rotation=Quaternion.identity;outOfReach=0;
             WorkshopLooseLayout.Park(this);
+            if(session.DedicatedTabletop&&visual)visual.gameObject.SetActive(false);
         }
         public void Lock(bool locked){if(grab)grab.enabled=!locked;}
-        RocketPartDefinition attachmentBottle;
-        public void FitBottleAttachment(RocketPartDefinition bottle)
+        RocketPartDefinition attachmentBottle;float attachmentMountHeight;
+        public void FitBottleAttachment(RocketPartDefinition bottle,float mountHeight=0)
         {
-            if(attachmentBottle==bottle)return;
+            if(attachmentBottle==bottle&&Mathf.Approximately(attachmentMountHeight,mountHeight))return;
             bool fitted=definition.ability==ModuleAbility.FinExtension||definition.ability==ModuleAbility.Fairing;
-            if(definition.kind!=PartKind.Tape&&!fitted)return;attachmentBottle=bottle;
+            if(definition.kind!=PartKind.Tape&&!fitted)return;attachmentBottle=bottle;attachmentMountHeight=mountHeight;
             if(visual){visual.gameObject.SetActive(false);Destroy(visual.gameObject);}
-            visual=(fitted?HeightModuleArt.Create(definition,transform,bottle):WorkshopPolishedArt.Reinforcement(bottle,transform)).transform;visualScale=visual.localScale;
+            visual=(fitted?HeightModuleArt.Create(definition,transform,bottle):WorkshopPolishedArt.Reinforcement(bottle,transform,mountHeight)).transform;visualScale=visual.localScale;
             renderers=visual.GetComponentsInChildren<Renderer>();FitLooseCollider();WorkshopSpatialUI.InvalidateGeometry();
         }
         public void ChangeDefinition(RocketPartDefinition value)

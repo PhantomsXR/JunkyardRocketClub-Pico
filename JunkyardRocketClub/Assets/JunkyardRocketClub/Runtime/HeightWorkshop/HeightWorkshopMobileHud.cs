@@ -15,7 +15,7 @@ namespace JunkyardRocketClub
 
         void SetupMobileHud()
         {
-            if(!Touch)return;
+            if(!Touch||mobileCategories!=null)return;
             // Phone tools share the header instead of covering the left side of the rocket.
             var top=root.Q("top-bar");var tools=root.Q("workshop-tools");tools.RemoveFromHierarchy();top.Insert(top.IndexOf(root.Q("points")),tools);
             mobileCategoryButton=ActionButton(root.Q("selection-panel"),"材料",()=>
@@ -52,17 +52,22 @@ namespace JunkyardRocketClub
             if(!Touch||mobileCategories==null)return;
             if(!owner.CanAssemble||CollectionOpen||ModalOpen)CloseMobileCategories();
             mobileCategories.style.display=MobileCategoryOpen?DisplayStyle.Flex:DisplayStyle.None;
-            mobileMenuDismiss.style.display=MobileCategoryOpen?DisplayStyle.Flex:DisplayStyle.None;
-            mobileCategories.style.width=Mathf.Min(344,Mathf.Max(200,hud.resolvedStyle.width-32));
+            // A phone-sized invisible dismissal layer blocks every spatial
+            // button behind a local category popover. XR uses the category
+            // button to close it, or closes it when another action is chosen.
+            mobileMenuDismiss.style.display=MobileCategoryOpen&&!xrWorkspace?DisplayStyle.Flex:DisplayStyle.None;
+            mobileCategories.style.width=Mathf.Min(xrWorkspace?440:344,Mathf.Max(200,hud.resolvedStyle.width-32));
             float contentWidth=mobileCategories.style.width.value.value-22;
             int columns=contentWidth>=304?4:contentWidth>=228?3:2;
             root.Q("categories").style.width=contentWidth;
+            int column=0;
             foreach(var element in root.Q("categories").Children())
-            {element.style.width=Mathf.Floor(contentWidth/columns)-3;element.style.minWidth=48;}
-            root.Q("category-scroll").style.height=Mathf.Ceil(8f/columns)*52;
-            root.Q("category-scroll").style.minHeight=Mathf.Ceil(8f/columns)*52;
-            float popupHeight=Mathf.Ceil(8f/columns)*52+22;
-            mobileCategories.style.bottom=Mathf.Min(NarrowWindow?180:102,Mathf.Max(8,hud.resolvedStyle.height-popupHeight-8));
+            {element.style.width=xrWorkspace?Mathf.Floor((contentWidth-20*(columns-1))/columns):Mathf.Floor(contentWidth/columns)-3;element.style.minWidth=48;if(xrWorkspace){element.style.marginRight=++column%columns==0?0:20;element.style.marginBottom=20;}}
+            float rowHeight=xrWorkspace?82:52;
+            root.Q("category-scroll").style.height=Mathf.Ceil(8f/columns)*rowHeight;
+            root.Q("category-scroll").style.minHeight=Mathf.Ceil(8f/columns)*rowHeight;
+            float popupHeight=Mathf.Ceil(8f/columns)*rowHeight+22;
+            if(!xrWorkspace)mobileCategories.style.bottom=Mathf.Min(NarrowWindow?180:102,Mathf.Max(8,hud.resolvedStyle.height-popupHeight-8));
             ClubLocaleView.Set(mobileCategoryButton,ClubLocale.IsCjk?"材料\n"+CategoryName(category):CategoryName(category));mobileCategoryButton.tooltip="选择材料类别";
             mobileCategoryButton.EnableInClassList("selected",MobileCategoryOpen);
             Show("undo",S.CanUndo);Show("redo",S.CanRedo);

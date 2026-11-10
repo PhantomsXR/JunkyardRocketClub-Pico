@@ -63,6 +63,7 @@ namespace JunkyardRocketClub
         string identity="";
         public void Refresh()
         {
+            if(document&&!document.gameObject.activeInHierarchy)return;
             if(root==null||S.progress==null)return;var f=Club.Friends;var net=f.Network;var state=net?.State;
             bool editable=Club.CanAssemble,powerPhase=Club.CanAddPower,friendBuild=f.Active&&f.AssemblySurface;
             assembly.style.display=editable?DisplayStyle.Flex:DisplayStyle.None;

@@ -18,7 +18,7 @@ namespace JunkyardRocketClub
         static void Reset(){bindings=new ConditionalWeakTable<object,Binding>();tooltips=new ConditionalWeakTable<VisualElement,Binding>();worldTexts.Clear();listening=false;}
         static void Listen(){if(listening)return;ClubLocale.Changed+=RefreshWorld;listening=true;}
         static Binding Update(object element,string source)
-        {Listen();var b=bindings.GetOrCreateValue(element);b.source=source??"";b.rendered=ClubLocale.Translate(b.source);b.generation=ClubLocale.Generation;return b;}
+        {Listen();var b=bindings.GetOrCreateValue(element);source=source??"";if(b.generation==ClubLocale.Generation&&b.source==source)return b;b.source=source;b.rendered=ClubLocale.Translate(b.source);b.generation=ClubLocale.Generation;return b;}
         public static void Set(TextElement element,string source)
         {if(element==null)return;var b=Update(element,source);if(element.text!=b.rendered)element.text=b.rendered;}
         public static void Set(TMP_Text element,string source)

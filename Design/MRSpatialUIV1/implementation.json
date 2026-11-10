@@ -1,0 +1,65 @@
+{
+  "date": "2026-11-04",
+  "status": "已接入当前原生 XR uGUI，编辑器完整回归通过",
+  "scene": "Assets/JunkyardRocketClub/Scenes/XRAssemblyWorkshop.unity",
+  "entry": "进入现有 Play 流程后自动创建新版界面，无需手动替换 Canvas。",
+  "files": [
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/XR/XRWorkshopUI.cs",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/XR/XRWorkshopUIPanels.cs",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/XR/XRWorkshopUISkin.cs",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/XR/XRSpatialUISurface.cs",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Resources/XRSpatialGlass.shader",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/Core/ClubProgress.cs",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/XRSpatialUIValidation.cs",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/XRDedicatedUIValidation.cs",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/XRHologramEditor.cs"
+  ],
+  "changes": [
+    "共享 SDF 圆角玻璃样式，保留原生 GraphicRaycaster、裁剪、输入捕获和按键触发时机",
+    "共用容器、圆角控件、统一排版、暖橙色主操作与清楚的选中状态",
+    "沿用项目现有线图标语言，原有功能入口保持可见",
+    "材料详情局部展开，增加材料缩略图，保留真实参数、数量与永久解锁确认",
+    "近触接近高光、接触点与视觉压缩只影响着色，保持按钮与命中平面稳定",
+    "动力面板保留液量、压力、液体选择、注入、打气、泄压与气体实验；修复圆柄跨轴拉伸并显示滑条已用范围",
+    "复盘面板使用真实报告数据，并在时间轴标出最高点与落地事件",
+    "帮助与设置新增减少透明度、减少动态，保留高对比和界面缩放；新设置兼容旧存档"
+  ],
+  "validation": {
+    "passed": true,
+    "checks": 114,
+    "runtime_errors": 0,
+    "report": "PaletteValidation/acceptance.json",
+    "command": "validate-ui-palettes",
+    "menu": "Junkyard Rocket Club / XR Hologram / Validate spatial glass UI (no build)",
+    "scope": "Unity 6000.6.5f1 编辑器、原生 XRI 指尖与近场抓取测试夹具；使用隔离存档并恢复原进度。",
+    "covered": [
+      "追踪与焦点丢失恢复",
+      "近触连续移动与单次触发",
+      "材料查看、取材、购买和数量选择",
+      "原尺寸抓取安装与快拆",
+      "液量和压力拖动",
+      "取消发射与重新上架",
+      "真实飞行与报告",
+      "复盘播放、暂停和拖动",
+      "原生空间键盘和蓝图保存",
+      "高对比、减少透明度和减少动态",
+      "滑条圆柄和交互平面稳定"
+    ],
+    "targeted_whitespace_check": "本次相关源文件通过；未改动已有 OpenXR 配置中的历史空白问题。"
+  },
+  "screenshots": [
+    "UnityValidation/04-power.png",
+    "UnityValidation/05-replay.png",
+    "UnityValidation/06-high-contrast.png",
+    "UnityValidation/dedicated-xr-01-home.png",
+    "UnityValidation/dedicated-xr-02-restored.png",
+    "UnityValidation/dedicated-xr-03-material-popover.png"
+  ],
+  "limits": [
+    "截图是 Unity 单目离屏实际运行画面，沿用编辑器纯色背景，不是真实透视房间或头显实拍。",
+    "玻璃通过共享轻量着色、透明混合、柔和高光和稳定对比底色表现；不读取或模糊真实透视纹理。",
+    "本轮仅落地 UI/UX；imagegen 湖景和真实房间图仍是环境美术提案。",
+    "未构建播放器，未验证头显立体显示、佩戴舒适度、真机 GPU、发热和实际手部追踪。"
+  ],
+  "palette_update": "palette-implementation.json"
+}

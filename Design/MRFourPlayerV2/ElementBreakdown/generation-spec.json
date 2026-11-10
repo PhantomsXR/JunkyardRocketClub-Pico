@@ -1,0 +1,59 @@
+{
+  "title": "场景元素拆解 · 五视图合图",
+  "date": "2026-11-04",
+  "generator": "built-in image_gen",
+  "output": "elements-five-view-sheet.png",
+  "references": [
+    "../CleanViews/04-top.png",
+    "../CleanViews/01-front.png"
+  ],
+  "layout": {
+    "blocks": 2,
+    "rowsPerBlock": 6,
+    "columns": [
+      "front",
+      "back",
+      "left",
+      "right",
+      "top"
+    ],
+    "uniqueAssets": 12,
+    "intendedViews": 60,
+    "background": "opaque warm white",
+    "text": false
+  },
+  "assetRows": {
+    "left": [
+      "bare_terrain_and_lake",
+      "clubhouse_prefab",
+      "dock",
+      "empty_launch_platform",
+      "canoe",
+      "rope_fence_module"
+    ],
+    "right": [
+      "conifer",
+      "broadleaf_shrub",
+      "shoreline_boulder_cluster",
+      "grass_and_flower_clump",
+      "path_lamp",
+      "corrugated_scrap_panel"
+    ]
+  },
+  "deduplication": "每个资产类别仅一行；该行五个不同角度。不重复整场景、不提供同类变体。",
+  "scope": "无文字、无人物、无真实桌面、无UI、无火箭或组装设备。小屋内附属家具作为小屋 prefab 一部分。",
+  "limitations": "由参考图生成的概念资产拆解，不是同一3D网格的严格工程正投影；建模时仍需统一尺度与遮挡细节。",
+  "source_image": "/Users/nswells/.codex/generated_images/01a1a217-12a1-75e0-b6c9-031272b7e92b/exec-a433a6fc-bb6e-44ea-b230-09d47506ac82.png",
+  "image_size": [
+    1536,
+    1024
+  ],
+  "review": {
+    "unique_asset_groups": 12,
+    "views_per_group": 5,
+    "total_views": 60,
+    "no_text": true,
+    "single_sheet": true,
+    "note": "部分侧视仍略带俯角；概念建模参考，不是网格工程投影。"
+  }
+}

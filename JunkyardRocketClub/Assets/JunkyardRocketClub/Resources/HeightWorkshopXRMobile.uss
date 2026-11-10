@@ -1,0 +1,119 @@
+/* Existing mobile components and skin, arranged on the tabletop. */
+.club-controls.xr-mobile-workspace { background-color:rgba(0,0,0,0); }
+.club-controls.xr-mobile-workspace #height-hud { left:0; right:0; top:0; bottom:0; }
+.club-controls.xr-mobile-workspace .touch Button { min-height:58px; }
+.club-controls.xr-mobile-workspace .touch #top-bar { left:18px; right:210px; top:auto; bottom:12px; height:68px; justify-content:flex-start; }
+.club-controls.xr-mobile-workspace .touch .hud-spacer,
+.club-controls.xr-mobile-workspace .touch #workshop-tools { display:none; }
+.club-controls.xr-mobile-workspace .touch #points { min-width:88px; height:60px; font-size:22px; margin-left:0; margin-right:20px; }
+.club-controls.xr-mobile-workspace .touch #ranking-open,
+.club-controls.xr-mobile-workspace .touch #collection-open { width:104px; min-width:104px; margin-left:0; margin-right:20px; }
+.club-controls.xr-mobile-workspace .touch #friends-open { width:90px; min-width:90px; margin-left:0; margin-right:20px; }
+.club-controls.xr-mobile-workspace .touch #settings-open { width:62px; min-width:62px; margin-left:0; margin-right:20px; }
+.club-controls.xr-mobile-workspace .touch #goal-mobile { width:160px; min-width:0; margin-left:0; }
+.club-controls.xr-mobile-workspace .touch .mobile-goal-title { font-size:16px; }
+.club-controls.xr-mobile-workspace .touch #selection-panel,
+.club-controls.xr-mobile-workspace .touch.placing #selection-panel,
+.club-controls.xr-mobile-workspace .touch.editing #selection-panel { left:18px; right:18px; top:auto; bottom:100px; height:126px; padding:10px; }
+.club-controls.xr-mobile-workspace .touch #selection-panel .part-tile,
+.club-controls.xr-mobile-workspace .touch.placing #selection-panel .part-tile.selected { height:92px; min-height:92px; width:200px; min-width:200px; margin-right:20px; }
+.club-controls.xr-mobile-workspace .touch .part-thumb { width:64px; min-width:64px; height:68px; min-height:68px; flex-shrink:0; }
+.club-controls.xr-mobile-workspace .touch .tile-copy { min-width:0; flex-grow:1; flex-shrink:1; }
+.club-controls.xr-mobile-workspace .touch .tile-name { font-size:18px; height:26px; }
+.club-controls.xr-mobile-workspace .touch .tile-state { font-size:16px; height:24px; }
+.club-controls.xr-mobile-workspace .touch #category-menu { min-width:84px; width:84px; height:76px; min-height:76px; margin-right:20px; font-size:18px; }
+.club-controls.xr-mobile-workspace .touch #category-popover .category-button { min-height:58px; font-size:18px; }
+.club-controls.xr-mobile-workspace .touch #placement-bar { display:none; }
+.club-controls.xr-mobile-workspace .touch #selection-panel #part-browser { height:104px; min-height:104px; }
+/* Reuse the shipped part inspector as the material/installed-part popover. */
+.club-controls.xr-mobile-workspace .touch #part-context,
+.club-controls.xr-mobile-workspace .touch.editing #part-context,
+.club-controls.xr-mobile-workspace .touch.editing.details-open #part-context { left:18px; right:auto; top:auto; bottom:252px; width:480px; height:auto; min-height:0; max-height:330px; padding:18px; }
+.club-controls.xr-mobile-workspace .touch #context-scroll { max-height:218px; min-height:0; flex-shrink:1; }
+.club-controls.xr-mobile-workspace .touch #part-name { font-size:24px; margin:4px 0 8px 0; }
+.club-controls.xr-mobile-workspace .touch #part-data,
+.club-controls.xr-mobile-workspace .touch #part-tradeoff,
+.club-controls.xr-mobile-workspace .touch #attachment-label { font-size:19px; }
+.club-controls.xr-mobile-workspace .touch #quantities Button { min-height:58px; min-width:58px; margin-right:20px; font-size:20px; }
+.club-controls.xr-mobile-workspace .touch #install { min-height:62px; font-size:22px; }
+.club-controls.xr-mobile-workspace .touch #part-actions Button { min-height:58px; font-size:20px; }
+.club-controls.xr-mobile-workspace .touch #primary { min-height:68px; font-size:23px; }
+.club-controls.xr-mobile-workspace .touch #bottom { bottom:12px; right:18px; }
+/* Shared dialog content becomes a local popover, with no fullscreen shade. */
+.club-controls.xr-mobile-workspace .touch #modal-layer { background-color:rgba(0,0,0,0); }
+.club-controls.xr-mobile-workspace .touch #modal-safe-area { left:0; right:0; top:0; bottom:0; align-items:flex-start; justify-content:flex-start; }
+.club-controls.xr-mobile-workspace .touch #modal-dialog { position:absolute; left:18px; right:auto; top:auto; bottom:252px; width:480px; min-width:0; max-width:480px; height:auto; max-height:330px; padding:18px; }
+.club-controls.xr-mobile-workspace .touch #modal-title { font-size:23px; }
+.club-controls.xr-mobile-workspace .touch #modal-body { max-height:202px; min-height:0; flex-shrink:1; }
+.club-controls.xr-mobile-workspace .touch #modal-actions Button { min-height:62px; min-width:80px; margin-right:20px; font-size:21px; }
+.club-controls.xr-mobile-workspace .touch .modal-copy { font-size:20px; }
+.club-controls.xr-mobile-workspace .touch #undo,
+.club-controls.xr-mobile-workspace .touch #redo,
+.club-controls.xr-mobile-workspace .touch #toast-undo,
+.club-controls.xr-mobile-workspace .touch #camera-reset { display:none; }
+
+/* Material quantity and the primary action remain outside the scrollable copy. */
+.club-controls.xr-mobile-workspace .touch.xr-material-inspect #part-context .context-heading { position:absolute; top:10px; right:12px; width:58px; height:58px; }
+.club-controls.xr-mobile-workspace .touch.xr-material-inspect #context-mode,
+.club-controls.xr-mobile-workspace .touch.xr-material-inspect #context-hint { display:none; }
+.club-controls.xr-mobile-workspace .touch.xr-material-inspect #part-name { padding-right:58px; }
+.club-controls.xr-mobile-workspace .touch.xr-material-inspect #quantity-row { flex-direction:row; align-items:center; min-height:58px; margin-top:8px; margin-bottom:8px; }
+.club-controls.xr-mobile-workspace .touch.xr-material-inspect #quantity-row .field-caption { width:80px; min-width:80px; margin-right:20px; margin-bottom:0; font-size:18px; }
+.club-controls.xr-mobile-workspace .touch.xr-material-inspect #quantities { flex-grow:1; }
+.club-controls.xr-mobile-workspace .touch.xr-material-inspect #quantities Button:last-child { margin-right:0; }
+
+/* One persistent home-aligned utility row for assembly, power, launch and review. */
+.club-controls.xr-mobile-workspace .touch #brand,
+.club-controls.xr-mobile-workspace .touch #bench-back,
+.club-controls.xr-mobile-workspace .touch #goal-note { display:none; }
+.club-controls.xr-mobile-workspace .touch #assembly-summary { left:18px; top:auto; bottom:240px; }
+.club-controls.xr-mobile-workspace .touch #object-name { display:none; }
+.club-controls.xr-mobile-workspace .touch #power-panel { left:18px; right:18px; top:auto; bottom:108px; width:auto; height:312px; max-height:312px; padding:16px 20px; }
+.club-controls.xr-mobile-workspace .touch #power-scroll { flex-grow:1; min-height:0; }
+.club-controls.xr-mobile-workspace .touch .power-tabs { height:60px; min-height:60px; margin-bottom:12px; }
+.club-controls.xr-mobile-workspace .touch .power-tabs Button { min-width:140px; margin-right:20px; font-size:20px; }
+.club-controls.xr-mobile-workspace .touch .power-heading { font-size:22px; }
+.club-controls.xr-mobile-workspace .touch .power-subheading { display:none; }
+.club-controls.xr-mobile-workspace .touch .readout-row { min-height:42px; font-size:20px; }
+.club-controls.xr-mobile-workspace .touch .readout-row .number { font-size:27px; }
+.club-controls.xr-mobile-workspace .touch .water-presets Button,
+.club-controls.xr-mobile-workspace .touch .pump-actions Button { min-height:58px; min-width:140px; margin-right:20px; font-size:21px; }
+.club-controls.xr-mobile-workspace .touch Slider { min-height:52px; margin-top:8px; margin-bottom:12px; }
+.club-controls.xr-mobile-workspace .touch .risk-box,
+.club-controls.xr-mobile-workspace .touch #water-state { font-size:19px; }
+.club-controls.xr-mobile-workspace .touch #preflight-checks { left:18px; right:auto; top:auto; bottom:434px; width:560px; min-height:58px; font-size:18px; }
+.club-controls.xr-mobile-workspace .touch.xr-launch #preflight-checks { left:18px; right:18px; bottom:128px; width:auto; min-height:110px; padding:20px; }
+.club-controls.xr-mobile-workspace .touch #countdown-panel { left:18px; right:18px; top:auto; bottom:112px; height:220px; padding:16px; }
+.club-controls.xr-mobile-workspace .touch #countdown { font-size:64px; }
+.club-controls.xr-mobile-workspace .touch #countdown-cancel { min-height:62px; font-size:22px; }
+.club-controls.xr-mobile-workspace .touch #flight-panel { left:18px; right:auto; top:auto; bottom:112px; width:500px; height:auto; padding:20px; }
+.club-controls.xr-mobile-workspace .touch #live-height { font-size:58px; }
+.club-controls.xr-mobile-workspace .touch #flight-state,
+.club-controls.xr-mobile-workspace .touch #flight-record { font-size:20px; }
+.club-controls.xr-mobile-workspace .touch #result-panel,
+.club-controls.xr-mobile-workspace .touch #result-panel.result-expanded { left:18px; right:18px; top:auto; bottom:108px; width:auto; height:430px; max-height:430px; translate:0 0; max-width:none; padding:16px 20px; }
+.club-controls.xr-mobile-workspace .touch #result-panel #result-height { font-size:46px; }
+.club-controls.xr-mobile-workspace .touch #result-panel #result-title,
+.club-controls.xr-mobile-workspace .touch #result-panel #result-summary { font-size:18px; }
+.club-controls.xr-mobile-workspace .touch #result-panel .result-actions Button { min-height:60px; height:60px; font-size:21px; }
+.club-controls.xr-mobile-workspace .touch .xr-replay-bar { flex-shrink:0; margin-bottom:12px; border-bottom-width:1px; border-bottom-color:rgba(42,85,73,.2); padding-bottom:12px; }
+.club-controls.xr-mobile-workspace .touch .xr-replay-bar .row Button { flex-grow:1; min-height:58px; margin-right:20px; font-size:20px; }
+.club-controls.xr-mobile-workspace .touch #xr-replay-time { margin-top:0; margin-bottom:4px; }
+.club-controls.xr-mobile-workspace .touch #xr-replay-clock { font-size:18px; margin-bottom:4px; }
+
+.club-controls.xr-mobile-workspace .touch #water-group,
+.club-controls.xr-mobile-workspace .touch #pressure-group { flex-direction:row; align-items:flex-start; }
+.club-controls.xr-mobile-workspace .touch .xr-prep-column { flex-grow:1; flex-basis:0; min-width:0; margin-right:20px; }
+.club-controls.xr-mobile-workspace .touch .xr-prep-column:last-child { margin-right:0; }
+.club-controls.xr-mobile-workspace .touch .liquid-choices Button { min-width:110px; min-height:52px; font-size:19px; margin-right:12px; }
+.club-controls.xr-mobile-workspace .touch .water-presets Button { min-width:105px; flex-grow:1; margin-right:12px; }
+.club-controls.xr-mobile-workspace .touch #gas-experiments { min-height:58px; margin-top:14px; font-size:19px; }
+/* The phone hides pump shortcuts; the wider spatial surface can expose them. */
+.club-controls.xr-mobile-workspace .touch .pump-actions { display:flex; }
+
+.club-controls.xr-mobile-workspace .touch #result-panel #result-details { min-height:58px; height:58px; font-size:19px; }
+/* Immediate near-touch feedback changes colour only, never hit geometry. */
+.club-controls.xr-mobile-workspace Button.xr-touch-hover { border-color:rgb(211,175,84); }
+.club-controls.xr-mobile-workspace Button.xr-touch-pressed { border-color:rgb(255,237,174); opacity:0.86; }
+
+.club-controls.xr-mobile-workspace Button { transition-duration:0s; }

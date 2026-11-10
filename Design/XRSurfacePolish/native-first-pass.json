@@ -1,0 +1,27 @@
+{
+    "passed": false,
+    "buildRun": false,
+    "headsetValidated": false,
+    "failure": "System.InvalidOperationException: Native tracked scroll uses the whole reading region, including buttons\n  at JunkyardRocketClub.Editor.XRHologramEditor+<>c__DisplayClass224_0.<RunToolkitValidation>g__Check|1 (System.Boolean ok, System.String text) [0x00021] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/XRToolkitMigrationValidation.cs:33 \n  at JunkyardRocketClub.Editor.XRHologramEditor.RunToolkitValidation () [0x01bc0] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/XRToolkitMigrationValidation.cs:87 ",
+    "checks": [
+        "MR workshop renders native world-space UI Toolkit documents",
+        "Workshop creates no uGUI canvases, buttons, text or rendered texture bridge",
+        "Native XRI UI Toolkit input and panel input configuration are enabled",
+        "Real native fingertip activates UI Toolkit dock-menu exactly once",
+        "A non-UI scene collider cannot steal the native UI Toolkit fingertip ray",
+        "Exactly one active panel input configuration owns native world-space input",
+        "All three formerly missing dock glyphs generate vector geometry",
+        "Real native fingertip activates UI Toolkit dock-menu exactly once",
+        "Real native fingertip activates UI Toolkit settings-open exactly once",
+        "Help opens the mobile help page, separated from Display, Sound and Experiment",
+        "UI Toolkit window opens centered 42 cm in front of the current view",
+        "Opened UI Toolkit windows remain world-anchored when the head moves",
+        "Real native fingertip activates UI Toolkit settings-tab-1 exactly once",
+        "Shared mobile reading region has a native scroll gesture",
+        "A stopped released swipe relinquishes ownership without requiring a large hand withdrawal",
+        "A native swipe with repeated XRI press releases owns the gesture until physical lift and never activates crossed buttons"
+    ],
+    "errors": [
+        "InvalidOperationException: Native tracked scroll uses the whole reading region, including buttons"
+    ]
+}

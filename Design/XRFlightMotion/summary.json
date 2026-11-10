@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "headsetValidated": false,
+  "buildRun": false,
+  "reports": [
+    {
+      "name": "motion",
+      "passed": true,
+      "checks": 24,
+      "errors": 0
+    },
+    {
+      "name": "animation",
+      "passed": true,
+      "checks": 24,
+      "errors": 0
+    },
+    {
+      "name": "fov",
+      "passed": true,
+      "checks": 28,
+      "errors": 0
+    },
+    {
+      "name": "network-flight",
+      "passed": true,
+      "checks": 16,
+      "errors": 0
+    }
+  ]
+}

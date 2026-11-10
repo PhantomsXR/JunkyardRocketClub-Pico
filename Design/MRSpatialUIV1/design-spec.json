@@ -1,0 +1,181 @@
+{
+  "title": "MR 桌面火箭俱乐部：空间 UI/UX 第一版",
+  "date": "2026-11-04",
+  "status": "UI 已接入原生 XR uGUI；图像保留为设计目标，落地与验证记录见 implementation.json",
+  "deliverables": {
+    "context": "scene-ui.png",
+    "states": "ui-states.png",
+    "prompts": "generation-prompts.json"
+  },
+  "scope": {
+    "preserve": [
+      "MR tabletop 与真实房间透视背景",
+      "现有世界空间锚点和 UI 分区",
+      "近侧横向材料目录",
+      "下方常驻功能栏及右侧主操作",
+      "卡片附近的临时详情",
+      "左侧实体取材区",
+      "中部原尺寸装配与动力准备",
+      "右侧三种液体和立式压力滑条",
+      "后方固定发射位和微缩飞行展示",
+      "真实目录、经济、蓝图、任务、物理与报告语义"
+    ],
+    "redesign": [
+      "界面材质",
+      "字号与信息层级",
+      "分组、圆角与留白",
+      "按钮与滑条状态",
+      "近触视觉及短音反馈",
+      "减少透明度与高对比模式"
+    ]
+  },
+  "references": [
+    {
+      "title": "Apple HIG — Materials",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/materials",
+      "applied": "采用柔和磨砂外层和自适应对比思路；文字区域使用稳定衬底。visionOS 系统材质不是 Unity 可直接复用的资源。"
+    },
+    {
+      "title": "Apple HIG — Ornaments",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/ornaments/",
+      "applied": "常驻工具栏保持相对内容的稳定位置，使用共用容器；不改变已确认的桌面布局。"
+    },
+    {
+      "title": "Apple HIG — Spatial layout",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/spatial-layout/",
+      "applied": "少量深度用于区分内容、工具栏与临时详情；文字和图标贴合各自承载面。"
+    },
+    {
+      "title": "Apple HIG — Buttons",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/buttons",
+      "applied": "圆角形态、充分间隔和可辨识的闲置、聚焦、选中、禁用状态。Apple 的 pt 不直接换算为 Unity 米制。"
+    },
+    {
+      "title": "Apple WWDC23 — Design for spatial user interfaces",
+      "url": "https://developer.apple.com/videos/play/wwdc2023/10076/",
+      "applied": "参考玻璃分层、工具栏和清晰排版；使用本项目的近触输入。"
+    },
+    {
+      "title": "Microsoft — Button",
+      "url": "https://learn.microsoft.com/en-us/windows/mixed-reality/design/button",
+      "applied": "接近光、接触与按下反馈、短音确认、共用背板。其针对 HoloLens 的不透明背板建议提醒本方案需要优先保证文字与按压面的可读性。"
+    },
+    {
+      "title": "Microsoft — Typography",
+      "url": "https://learn.microsoft.com/en-us/windows/mixed-reality/design/typography",
+      "applied": "稳定字号层级、避免过细字重、基于角尺寸检验。HoloLens 光学透视的黑色显示特性不直接套用到视频透视。"
+    }
+  ],
+  "implementation_baseline": {
+    "files": [
+      "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/XR/XRWorkshopUI.cs",
+      "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/XR/XRWorkshopUIPanels.cs",
+      "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/XR/XRSoloWorkspace.cs",
+      "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/XR/XRDesktopMaterials.cs",
+      "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/XR/XRSpatialWorkbench.cs",
+      "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/XR/XRAssemblyPresentation.cs"
+    ],
+    "screenshots": [
+      "Design/XRMaterialSpatial/UnityCleanWorkshop/dedicated-xr-01-home.png",
+      "Design/XRMaterialSpatial/UnityCleanWorkshop/dedicated-xr-03-material-popover.png",
+      "Design/XRMaterialSpatial/UnityCleanWorkshop/13-native-water-pressure-preparation.png"
+    ],
+    "input": "沿用 XRI 近触、原生指针捕获和现有触发时机；取材后的实体零件通过抓取与接口安装。",
+    "geometry": "现有主 Canvas 为 1100 × 620，基准缩放 0.00064；近侧锚点 local(0,0.004,-0.29)，旋转(90,0,0)。这些是现有实现记录，不是经过头显验证的新尺寸。"
+  },
+  "visual_system": {
+    "material": "外层为中性烟灰或珍珠色磨砂效果，内层承载文字和按压面；降低背景高频纹理，保留柔和环境色。",
+    "grouping": "材料目录和工具栏分别使用共享底板；同级静态入口减少重复边框，选中和按压时才加强形态。",
+    "palette": {
+      "container": "中性灰，随环境明暗和对比需求调整",
+      "text": "高对比的白色或深灰；次要文字仍需可读",
+      "primary": "暖橙色，仅强调当前可执行的主动作",
+      "selected": "浅中性填充与深色文字",
+      "risk": "颜色、图形和文字共同表达"
+    },
+    "typography": "使用支持中文的统一无衬线字体族，正文 regular，关键标签 medium；取消斜体和装饰性描边。容量、价格与压力单位遵循真实数据。",
+    "depth": "目录、工具栏与局部弹窗有少量层级差；不让单个字或符号脱离承载面，不做常驻漂浮动画。",
+    "rendering_constraint": "实现不得以能访问真实透视背景纹理为前提。先验证中性衬底、环境反射和轻量材质，再评估任何背景模糊方案；避免每个按钮独立执行模糊。"
+  },
+  "flows": {
+    "material_browse": [
+      "近触卡片只打开局部信息，不扣款、不生成部件",
+      "已拥有材料按选择材料后生成可抓取实体",
+      "左侧空间已满时显示原有提示，保留当前目录位置",
+      "未拥有材料沿用原永久解锁确认，显示真实价格与余额",
+      "关闭弹窗后返回所选类别和滚动位置"
+    ],
+    "power": [
+      "材料目录与动力阶段面板互斥",
+      "保留液量滑条、压力滑条、打气、泄压、液体选择、气体高级实验和返回装配",
+      "三种实体液体和立式压力滑条的位置保持稳定",
+      "上架并发射沿用原有预检和阶段流转，按钮文案按真实状态变化"
+    ],
+    "flight": [
+      "保留取消倒数的可达入口",
+      "飞行展示使用后方固定发射原点",
+      "只在适用阶段显示实时高度、刻度和轨迹",
+      "身体与头部视点由玩家控制"
+    ],
+    "replay": [
+      "阶段面板复用原区域",
+      "保留播放暂停、时间轴、适配高度、结构、飞行详情、保存蓝图、同造法重试和改装再试",
+      "时间轴只操作记录的播放时间，不改变真实试飞结果",
+      "图像中的32.4m与3.2/8.6s为排版示例，不是测量报告"
+    ],
+    "utilities": [
+      "金币",
+      "俱乐部",
+      "蓝图库",
+      "好友",
+      "帮助",
+      "实验目标"
+    ]
+  },
+  "feedback": {
+    "idle": "稳定承载面、清晰标签、无需持续光效",
+    "proximity": "仅当前目标出现局部柔光；接近本身不提交任何事务",
+    "contact": "按压表面轻微压缩，手指接触点有局部反馈；保留原生捕获，不缩小命中区域",
+    "committed": "真实命令成功后短暂显示结果，并播放一次短音；确认反馈不能先于事务成功",
+    "selected": "选中状态与接近状态可区分，具有稳定填充",
+    "unavailable": "降低强调，保留标签与可查看的原因",
+    "tracking_loss": "丢失追踪不视为主动松手，不自动安装、购买或补交操作",
+    "modality": "反馈由手部交互驱动，不要求眼动追踪；裸手交互不以触觉震动作为确认依据"
+  },
+  "prototype_starts_not_validated": {
+    "touch_target_mm": [
+      40,
+      48
+    ],
+    "body_text_visual_angle_degrees": [
+      0.7,
+      1
+    ],
+    "notes": "设计起测值。根据实际眼距、臂展、近触精度与中文辨识度调整；不能将 Apple pt、设计图像像素或 HoloLens 建议当作本项目已通过的测量。"
+  },
+  "accessibility": [
+    "保留现有 UI 缩放能力",
+    "保留高对比模式并提供降低透明度的表面表现",
+    "重要入口使用图标加文字",
+    "风险、禁用和选中不只依赖颜色",
+    "关闭或减少非必要动效",
+    "详情可读而不要求长时间保持抬手"
+  ],
+  "visual_review": {
+    "completed": [
+      "整体图检查 MR 桌面约束、既定布局及近侧 UI",
+      "状态图检查材料详情、动力、复盘及四种近触反馈",
+      "定向补齐打气、泄压和气体实验入口",
+      "原生近触、抓取、装配、动力、发射、复盘和蓝图完整回归：83项通过，运行错误0",
+      "Unity 实际界面截图已保存至 UnityValidation",
+      "圆柄拉伸问题已修正并加入回归验证"
+    ],
+    "pending": [
+      "头显佩戴下的触达、文字、遮挡和透明度",
+      "真实房间明暗与繁杂背景下的表现",
+      "真机立体显示及 GPU、发热和内存表现",
+      "独立环境美术提案的制作与接入"
+    ]
+  },
+  "image_generation_limitations": "效果图用于评审视觉语言；排版细节与数据绑定以设计规则及现有功能为准。它们不构成已运行的 visionOS、HoloLens 或 Quest 系统 UI。"
+}

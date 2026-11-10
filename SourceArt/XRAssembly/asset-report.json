@@ -1,0 +1,25 @@
+{
+  "projector": {
+    "source": "SingleApertureImagegen/asset-report.json",
+    "pipeline": "imagegen -> Hunyuan 3.1 -> Blender",
+    "supersedes_legacy_three_aperture_asset": true,
+    "current_surface": "ScenePolish/projector-surface-report.json",
+    "current_atlas_size": 2048
+  },
+  "fixture": [
+    {
+      "asset": "Fixture",
+      "high_triangles": 17932,
+      "low_triangles": 5738,
+      "reduction": 0.68,
+      "atlas": 1024,
+      "maps": [
+        "BaseColor sRGB",
+        "Tangent Normal linear",
+        "Mask R metallic A smoothness linear"
+      ],
+      "normal_bake": "selected high to active low"
+    }
+  ],
+  "scene_polish": "ScenePolish/asset-report.json"
+}

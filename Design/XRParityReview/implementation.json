@@ -1,0 +1,61 @@
+{
+  "date": "2026-11-06",
+  "mode": "MR tabletop / native world-space UI Toolkit",
+  "headsetValidated": false,
+  "installed": false,
+  "windowReference": "Existing HeightWorkshopUI production page builders and rules",
+  "changes": [
+    "Share the mobile information and confirmation dialogs, two-action confirmation footer, and journey/rewards coin entry.",
+    "Apply the shipped control skin, saved handedness/contrast preferences, and editable MR palette roles for primary actions, value sliders, inputs, selected cards and text.",
+    "Avoid applying phone friend-window font enlargement a second time to a scaled MR window.",
+    "Use production delay-valve/separation timing controls, tenth-second precision and explicit validation. Ordinary connectors have no timing entry.",
+    "Compact installed-part and timing windows to their actual action count.",
+    "Cancel a pending button click once slow swipe displacement exceeds tap slop, before transient XRI release can commit it.",
+    "Capture parent geometry, relative mount height and fin radius in optional replay-track metadata; render fitted accessories and root tape from the recording rather than the current edited design."
+  ],
+  "validation": {
+    "status": "passed",
+    "focusedReport": "review.json",
+    "windowLayoutReport": "../XRLayoutReview/layout-audit.json",
+    "nativeRegressionReport": "native-ui-regression.json",
+    "questFinTapeReport": "quest-fin-tape-regression.json",
+    "nativeInteractionChecks": 121,
+    "nativeInteractionPassed": true,
+    "runtimeErrors": 0,
+    "focusedParityChecks": 37,
+    "focusedParityFindings": 0,
+    "windowStates": 68,
+    "layoutFindings": 0,
+    "uiScalePercent": [
+      100,
+      125,
+      150
+    ],
+    "questBranchFinTapeChecks": 16,
+    "questBranchFinTapePassed": true,
+    "replayCodecRoundtripPassed": true,
+    "historicalGeometryIsolationPassed": true,
+    "slowSwipeAndNormalTapPassed": true
+  },
+  "visualReview": [
+    "../XRLayoutReview/parity-review-1.jpg",
+    "../XRLayoutReview/parity-review-2.jpg",
+    "../XRLayoutReview/parity-review-3.jpg"
+  ],
+  "limits": [
+    "Editor tracked-hand fixtures and visual layout review; no new Quest headset test.",
+    "No multi-device network session was run. Replay codec roundtrip and rendered remote/historical geometry were tested locally."
+  ],
+  "build": {
+    "result": "Succeeded",
+    "errors": 0,
+    "mode": "Release",
+    "apk": "/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Build/Quest3S-UIFix.apk",
+    "sha256": "d65bb38a10c08de1ca505ed13eea7ae0d72fbff5edaa32f2cca57d7e246092e7",
+    "bytes": 138570418,
+    "revision": "MR mobile window parity, slow-swipe tap guard and recorded attachment geometry; 2026-11-06",
+    "duration": "Succeeded 0 errors 00:02:28.4534670",
+    "arm64Il2Cpp": true,
+    "zipIntegrity": "passed"
+  }
+}

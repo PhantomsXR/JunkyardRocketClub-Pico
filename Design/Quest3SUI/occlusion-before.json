@@ -1,0 +1,14 @@
+{
+    "passed": false,
+    "buildRun": false,
+    "headsetValidated": false,
+    "failure": "System.InvalidOperationException: Real native fingertip activates UI Toolkit dock-menu exactly once\n  at JunkyardRocketClub.Editor.XRHologramEditor+<>c__DisplayClass223_0.<RunToolkitValidation>g__Check|1 (System.Boolean ok, System.String text) [0x00021] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/XRToolkitMigrationValidation.cs:33 \n  at JunkyardRocketClub.Editor.XRHologramEditor+<>c__DisplayClass223_1.<RunToolkitValidation>g__Tap|9 (System.String id) [0x0092d] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/XRToolkitMigrationValidation.cs:53 \n  at JunkyardRocketClub.Editor.XRHologramEditor.RunToolkitValidation () [0x00bd8] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/XRToolkitMigrationValidation.cs:63 ",
+    "checks": [
+        "MR workshop renders native world-space UI Toolkit documents",
+        "Workshop creates no uGUI canvases, buttons, text or rendered texture bridge",
+        "Native XRI UI Toolkit input and panel input configuration are enabled"
+    ],
+    "errors": [
+        "InvalidOperationException: Real native fingertip activates UI Toolkit dock-menu exactly once"
+    ]
+}

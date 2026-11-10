@@ -40,6 +40,16 @@ namespace JunkyardRocketClub
     }
     public sealed partial class WorkshopSession
     {
+        IReadOnlyList<FlightReport> experimentReports;string experimentReportsPath;
+        void RememberExperimentReports(IReadOnlyList<FlightReport> reports){experimentReports=reports;experimentReportsPath=progress.SavePath;}
+        IReadOnlyList<FlightReport> PriorExperimentReports
+        {
+            get
+            {
+                if(experimentReports==null||experimentReportsPath!=progress.SavePath)RememberExperimentReports(FlightReportArchive.Read(progress.SavePath).flights);
+                return experimentReports;
+            }
+        }
         [Serializable] sealed class NodeList {public List<BuildNode> nodes;}
         static readonly string[] DesignNames={"试验号","轻量号","稳稳号","载货号"};
         public string ActiveDesignName=>string.IsNullOrWhiteSpace(progress?.data.heightDesignName)?SelectedDesign?.name??"试验号":progress.data.heightDesignName;
@@ -75,6 +85,7 @@ namespace JunkyardRocketClub
         {
             LastReport=null;PreviousReport=null;ShowingComparison=false;
             var reports=FlightReportArchive.Read(progress.SavePath).flights;
+            RememberExperimentReports(reports);
             if(reports.Count>0)LastReport=reports[reports.Count-1];
             for(int i=reports.Count-2;i>=0;i--)if(reports[i].HasFlight&&reports[i].landed){PreviousReport=reports[i];break;}
             RefreshRepeatSummary(reports);

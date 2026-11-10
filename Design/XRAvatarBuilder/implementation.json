@@ -1,0 +1,37 @@
+{
+  "implemented": "Modular Sidekick upper-body avatar builder",
+  "entry": "菜单 → 形象 → 自由搭配",
+  "categories": {
+    "heads": 4,
+    "hairstyles": 4,
+    "baldOption": true,
+    "beards": 2,
+    "outfits": 2,
+    "gloveSets": 2,
+    "headwear": 3,
+    "palettes": 6
+  },
+  "preview": "On-demand isolated 288x352 render, rotate buttons, draft/cancel/apply",
+  "persistence": "JRC.XR.AvatarRecipe PlayerPrefs; choosing a preset clears custom recipe",
+  "multiplayer": "Bounded version-1 seven-ID recipe carried by authenticated existing tabletop pose relay; safe local part whitelist; live changes, reconnect and late join verified using one host and three TLS loopback clients",
+  "tracking": "Existing head, wrist and thirty finger-bone retargeting retained; headwear follows head visibility; no colliders or interaction hotspots",
+  "compatibility": "Four proportion fits; headwear hides incompatible hair and beard; six presets remain available",
+  "validation": {
+    "passed": true,
+    "checks": 149,
+    "errors": 0,
+    "headsetValidated": false,
+    "buildRun": false
+  },
+  "images": [
+    "avatar-builder.png",
+    "avatar-builder-multiplayer.png",
+    "composition-0.png",
+    "composition-1.png",
+    "composition-2.png",
+    "composition-3.png",
+    "composition-4.png"
+  ],
+  "source": "Licensed Synty Sidekick FREE Starter Pack modular FBX parts already imported; project-generated meshes and materials only",
+  "limits": "Available upper-body parts from the current free pack; no arbitrary mesh uploads, continuous body-shape sliders, full-body tracking or Meta Avatars SDK integration."
+}

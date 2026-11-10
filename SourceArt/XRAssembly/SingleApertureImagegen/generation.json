@@ -1,0 +1,39 @@
+{
+  "method": "built-in imagegen",
+  "asset": "single aperture tabletop material projector",
+  "projection_apertures": 1,
+  "simultaneous_material_cards": 3,
+  "views": {
+    "front": {
+      "file": "projector-front.png",
+      "prompt": "front-prompt.txt",
+      "resolution": [
+        1254,
+        1254
+      ]
+    },
+    "left": {
+      "file": "projector-left.png",
+      "prompt": "left-prompt.txt",
+      "resolution": [
+        1254,
+        1254
+      ]
+    },
+    "top": {
+      "file": "projector-top.png",
+      "prompt": "top-prompt.txt",
+      "resolution": [
+        1254,
+        1254
+      ]
+    }
+  },
+  "source_sheet": "projector-three-views.png",
+  "supersedes": "../references (Blender renders, old three-aperture design)",
+  "model_generated": true,
+  "model_source": "HunyuanProjector-high.glb",
+  "asset_report": "asset-report.json",
+  "blender_source": "Projector-PBR.blend",
+  "lowpoly_export": "../../../JunkyardRocketClub/Assets/JunkyardRocketClub/Resources/XRAssembly/Projector.fbx"
+}

@@ -1,0 +1,79 @@
+{
+  "date": "2026-11-07",
+  "mode": "MR tabletop / Synty Sidekick remote multiplayer upper bodies",
+  "sourceReceipt": "source.json",
+  "sourceCharacters": {
+    "clothing": "Starter/Starter_02",
+    "head": "HumanSpecies/HumanSpecies_01",
+    "reason": "Keep the licensed sci-fi clothing and a visible human face; omit the starter mask, backpack, shoulder pet, hip attachments and lower body."
+  },
+  "prefab": "JunkyardRocketClub/Assets/JunkyardRocketClub/Prefabs/Tabletop/XRTabletopAvatar.prefab",
+  "seatAppearances": [
+    "SidekickSeat1.prefab",
+    "SidekickSeat2.prefab",
+    "SidekickSeat3.prefab",
+    "SidekickSeat4.prefab"
+  ],
+  "seatColours": [
+    "coral",
+    "teal",
+    "honey",
+    "sage"
+  ],
+  "rendering": {
+    "verticesPerAvatar": 9873,
+    "trianglesPerAvatar": 7824,
+    "skinnedRenderersPerAvatar": 6,
+    "remoteAvatarsMaximum": 3,
+    "shadowCasting": false,
+    "animators": 0,
+    "colliders": 0,
+    "xriInteractables": 0,
+    "clothColours": "Existing XRSharedArenaLayout.SeatColors; source face atlas is preserved.",
+    "shader": "JunkyardRocketClub/XR/SidekickAvatar",
+    "localSelfAvatar": false
+  },
+  "tracking": {
+    "source": "Existing XR Hands / XRI native capture and authenticated TLS pose relay, unchanged",
+    "headAndWristInterpolationSeconds": 0.1,
+    "poseRateHz": 10,
+    "fingerJointsPerHand": 26,
+    "drivenFingerBonesPerHand": 15,
+    "headAlignment": "Headset marker aligns to the average eye bones, with source head bind rotation retained.",
+    "arms": "Two-bone IK inferred from head/torso and tracked wrists; no claim of tracked elbows or full body.",
+    "trackingLoss": "Hide corresponding skinned hand and arm; hide all tracked geometry after one second without fresh poses.",
+    "controllerFallback": "Drive the same skinned hands from controller wrists with a neutral finger pose; no duplicate procedural hand."
+  },
+  "editorValidation": {
+    "avatarPassed": true,
+    "avatarChecks": 70,
+    "avatarRuntimeErrors": 0,
+    "realTLSClientsInOneEditor": 4,
+    "hardwareHeadsetsTested": 0,
+    "buildRun": false,
+    "headsetValidated": false,
+    "avatarReport": "acceptance.json",
+    "fullNativeUI": {
+      "passed": true,
+      "checks": 125,
+      "runtimeErrors": 0,
+      "report": "full-native-ui-acceptance.json"
+    }
+  },
+  "previews": [
+    "four-seat-preview.png",
+    "default-avatar.png",
+    "room-2-players.png",
+    "room-3-players.png",
+    "room-4-players.png",
+    "finger-gesture.png"
+  ],
+  "editorUsage": "Open XRAssemblyWorkshop and enter a multiplayer room. Only remote members with fresh XR poses show bodies; non-XR or pending peers have docked nameplates. Individual appearance prefabs can be inspected in Assets/JunkyardRocketClub/Prefabs/Tabletop/Sidekick.",
+  "regenerate": "The existing avatars-prepare command prefers Sidekick when the licensed source exists. Generated mesh/material/prefab assets live in the project folder; original vendor art and metadata remain unchanged.",
+  "limitations": [
+    "Editor loopback peers simulate XR poses; live Quest hand tracking, stereo shader rendering and multi-headset frame time remain unverified.",
+    "The full Synty character customization editor and unused modular resources were not installed."
+  ],
+  "supersededBy": "../XRAvatarSystem/implementation.json",
+  "historicalNote": "Historical earlier avatar implementation. The current default and remote avatars use the selectable six-character catalogue; wardrobes keep their character colours and seat colours appear on docked nameplates."
+}

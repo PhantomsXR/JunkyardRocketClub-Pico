@@ -57,8 +57,8 @@ namespace JunkyardRocketClub
             Check(rules.research.All(r=>string.IsNullOrEmpty(r.rewardPart)||s.shop.catalog.Any(d=>d.id==r.rewardPart))&&rules.research.All(r=>r.requiredPart==null||r.requiredPart!=r.rewardPart),"Research rewards reference real designs and never require their own locked reward");
             Check(rules.partUnlocks.Select(x=>x.id).Distinct().Count()==rules.partUnlocks.Length&&rules.partUnlocks.All(x=>x.goals>=0&&x.goals<rules.milestones.Length&&s.shop.catalog.Any(d=>d.id==x.id)),"New purchase gates reference reachable milestone indices and existing parts");
             var fresh=Wallet("fresh");Check(fresh.data.coins==35&&fresh.data.legacyHeightAccess==-1&&fresh.ClubStage.id=="start","A new player starts at the first stage without legacy entitlements");
-            fresh.SettleHeight("first",50,true);Check(fresh.HasPartAccess(D("J01"))&&!fresh.HasPartAccess(D("P04"))&&!fresh.HasPartAccess(D("B06")),"A new 50 m career opens its first connector but preserves later discoveries");
-            Check(!fresh.Buy(D("B06")),"Purchase cannot bypass the new height gate even with milestone income");
+            fresh.SettleHeight("first",50,true);Check(fresh.HasPartAccess(D("J01"))&&fresh.HasPartAccess(D("P04"))&&fresh.HasPartAccess(D("B06")),"Material purchase eligibility is independent of height milestones");
+            Check(!fresh.Buy(D("B06")),"A material purchase still requires sufficient coins");
             var old=Wallet("legacy");var save=new ClubSave{heightRulesVersion=2,best=50,coins=123,heightCatalogMigrated=true};save.owned.Add("B06");save.heightResearch.Add("light");old.Save();File.WriteAllText(old.SavePath,JsonUtility.ToJson(save));old=new ClubProgress(old.SavePath,true);
             Check(old.data.coins==123&&old.Owns(D("B06"))&&old.Owns(D("U04")),"Migration preserves coins and purchases and grants earned research designs without retroactive coins");
             Check(old.HasPartAccess(D("P04"))&&old.HasPartAccess(D("B08")),"An old career retains already-earned purchase eligibility");old.Save();var again=new ClubProgress(old.SavePath,true);
@@ -91,13 +91,13 @@ namespace JunkyardRocketClub
             yield return Tap("club-tab-1");yield return Tap("club-filter-stability");Check(root.Q("goal-pick-repeat")!=null&&root.Q("goal-pick-gas-helium")==null,"Native route filtering keeps only the chosen branch");yield return Tap("goal-pick-repeat");Check(s.progress.data.heightFocusGoal=="repeat"&&!club.UI.ModalOpen,"Pinning a research objective preserves the current rocket");
             yield return Launch(48);yield return Finish();result.heights.Add(s.LastReport.peak);Check(s.LastReport.peak>=25,"Starter parts can reach the first two milestones in actual scene physics");FooterFits();Capture("first-result");ComparisonChecks(s.LastReport);
             Check(s.progress.data.heightResearch.Contains("gas-baseline")&&s.progress.Owns(D("P03"))&&s.progress.Owns(D("B03")),"Actual flight grants permanent research designs through settlement");
-            int coins=s.progress.data.coins;Check(s.progress.RewardHeightResearch(s.LastReport)==0&&s.progress.data.coins==coins,"Viewing or settling the same report twice cannot duplicate rewards");
+            int coins=s.progress.data.coins;Check(s.progress.SettleEconomy(s.LastReport,s.shop.catalog)==0&&s.progress.data.coins==coins,"Viewing or settling the same report twice cannot duplicate rewards");
             yield return Tap("retry-same");yield return Wait(()=>club.CanAddPower,"Same-design retry reaches preparation",8);club.SetPressure(48);club.Advance();yield return Wait(()=>!s.IsTransferring,"Second transfer completes",8);club.Advance();yield return Finish();result.heights.Add(s.LastReport.peak);
             Check(s.LastReport.comparisonType=="repeat"&&s.LastReport.researchCompleted.Contains("repeat"),"A second real same-design flight completes repeat mastery");
             yield return Tap("retry-same");yield return Wait(()=>club.CanAddPower,"Third preparation",8);club.SetFill(.4f);club.SetPressure(48);club.Advance();yield return Wait(()=>!s.IsTransferring,"Third transfer completes",8);club.Advance();yield return Finish();result.heights.Add(s.LastReport.peak);
             Check(s.LastReport.comparisonType=="液量"&&s.LastReport.researchCompleted.Contains("water-control"),"Changing only liquid volume in a third actual flight completes controlled research");FooterFits();Capture("research-result");
             Check(s.progress.data.clubWorks.Any(w=>w.id=="record")&&s.progress.data.clubWorks.Any(w=>w.id=="steady")&&s.progress.data.clubWorks.Count<=3,"Representative record and stable designs are retained with bounded storage");
-            var record=s.progress.data.clubWorks.First(w=>w.id=="record");string kept=record.flightId;var lesser=JsonUtility.FromJson<FlightReport>(JsonUtility.ToJson(s.LastReport));lesser.flightId="lesser";lesser.peak=.6f;s.progress.SettleHeight(lesser.flightId,lesser.peak,true);s.progress.RewardHeightResearch(lesser);Check(s.progress.data.clubWorks.First(w=>w.id=="record").flightId==kept,"A weaker later flight cannot evict the record exhibit");
+            var record=s.progress.data.clubWorks.First(w=>w.id=="record");string kept=record.flightId;var lesser=JsonUtility.FromJson<FlightReport>(JsonUtility.ToJson(s.LastReport));lesser.flightId="lesser";lesser.peak=.6f;s.progress.SettleEconomy(lesser,s.shop.catalog);Check(s.progress.data.clubWorks.First(w=>w.id=="record").flightId==kept,"A weaker later flight cannot evict the record exhibit");
             // Return to assembly before opening the goal entry; fixture changes never become a real extra launch.
             yield return Tap("result-modify");yield return Wait(()=>club.CanAssemble,"Return to workshop",8);yield return Tap(club.UI.Touch?"goal-mobile":"goal-note");yield return Tap("club-tab-2");Capture("earned-achievements");
             var route=HeightCareerRules.Active.branches.First(b=>s.progress.HasBadge(b.id));yield return Tap("club-badge-"+route.id);Check(s.progress.data.clubBadge==route.id&&s.progress.ClubTitle==route.badge,"An earned title can be equipped through native input");Capture("equipped-title");root.Q<ScrollView>("modal-body").ScrollTo(root.Q("club-work-record"));yield return Frames();Capture("representative-works");yield return Tap("club-tab-0");Capture("earned-journey");
@@ -116,7 +116,17 @@ namespace JunkyardRocketClub
                 foreach(var recipe in sweep.candidates.Where(r=>r.target==milestone.height))
                 {
                     if(s.phase==SessionPhase.Result){club.Advance();yield return Wait(()=>club.CanAssemble,"Return before next career design",8);}
-                    foreach(string id in new[]{recipe.bottle,recipe.nozzle,recipe.fin,recipe.nose,recipe.tape}.Where(x=>!string.IsNullOrEmpty(x)).Distinct())Check(s.progress.Buy(D(id)),"Fresh career can afford and unlock "+id+" before "+milestone.height+" m");
+                    foreach(string id in new[]{recipe.bottle,recipe.nozzle,recipe.fin,recipe.nose,recipe.tape}.Where(x=>!string.IsNullOrEmpty(x)).Distinct())
+                    {
+                        int attempts=0;
+                        while(!s.progress.CanBuy(D(id))&&s.bottle&&attempts++<60)
+                        {
+                            if(s.phase==SessionPhase.Result){club.Advance();yield return Wait(()=>club.CanAssemble,"Return to earn a design purchase",8);}
+                            yield return Launch(48,.3f);yield return Finish();
+                        }
+                        if(s.phase==SessionPhase.Result){club.Advance();yield return Wait(()=>club.CanAssemble,"Return before purchasing a design",8);}
+                        Check(s.progress.Buy(D(id)),"Earned trial income can fund "+id+" before "+milestone.height+" m");
+                    }
                     s.ClearAssembly();s.gasId="air";s.phase=SessionPhase.Build;s.fill=recipe.fill;s.pressure=0;
                     Check(club.Install(D(recipe.bottle),1)&&club.Install(D(recipe.nozzle),1)&&club.Install(D(recipe.fin),3)&&club.Install(D(recipe.nose),1),"Install eligible career recipe for "+milestone.height+" m");
                     if(!string.IsNullOrEmpty(recipe.tape))Check(club.Install(D(recipe.tape),1),"Install purchased reinforcement");club.UI.CancelSelection();

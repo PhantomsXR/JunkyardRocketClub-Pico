@@ -1,0 +1,63 @@
+{
+  "status": "material-only design for review; not implemented in Unity",
+  "scope": ["category selection", "large-catalog browsing", "material information", "permanent unlock", "sample pickup and return"],
+  "excluded": ["environment and furniture", "launch flow", "multiplayer", "undo", "Unity scene changes", "builds"],
+  "visual": {
+    "direction": "quiet holographic samples above readable navy information cards; cyan for focus and primary action; no decorative HUD lines or hardware",
+    "sample": "real rotatable 3D part, approximately 6 cm in front of information surface; preview model scale is independent of gameplay scale",
+    "prototypeLimit": "Clickable component preview uses current project thumbnails as material stand-ins. It does not demonstrate stereo depth, hand tracking, or final 3D model quality.",
+    "informationOrder": ["material name", "two category-specific parameters", "ownership or actual unlock requirement", "single contextual action"],
+    "secondaryInformation": "description, remaining simulation parameters and mode-specific assembly cost on demand; never mislabel buildCost as an inventory price"
+  },
+  "spatialHypothesisForHeadsetTest": {
+    "anchor": "world-anchored beside the miniature rocket; no literal desk; user may reposition the group; no continuous head-following",
+    "distanceMeters": 0.7,
+    "deckWidthMeters": 0.42,
+    "deckAngularWidthDegrees": 33.4,
+    "view": "three samples maximum, one focused; category and index replace the same footprint",
+    "text": "primary name approximately 0.7 degrees; validate actual legibility with target headset; never treat HoloLens 2 field of view as Quest hardware specification",
+    "targets": "design starting point 32 mm targets, 12 mm clear gaps; enlarge invisible sample grab volumes; verify occlusion and reach in headset",
+    "ergonomics": "below eye line and reachable without prolonged raised arms; indirect interaction always available"
+  },
+  "handFirst": {
+    "near": "index poke selects card/category and presses actions; only contact activates, not pinch near a button",
+    "far": "hand ray hover highlights one target; pinch selects; focus hysteresis prevents neighboring cards switching during pinch",
+    "browse": "touch or ray-pinch drag the dedicated lower browsing strip with discrete card snapping; gestures on a sample never scroll the list",
+    "pickup": "direct pinch or palm grab on the focused owned 3D sample; far sample can be selected and then taken using the large contextual action; browser Take sample button only previews the resulting state",
+    "separation": "information card is stationary, only its 3D sample is grabbable; browsing never buys or installs",
+    "handoff": "pickup collapses catalog, provides one sample and highlights compatible rocket sockets; release in a valid enlarged socket commits through existing assembly logic; outside targets returns sample without placement",
+    "singleHand": "all steps possible sequentially with one hand; no required two-hand gesture, wrist menu, dwell or long-press",
+    "trackingLoss": "freeze pending manipulation, retain selection, suppress commit and spending; recover or return sample; never infer release from tracking loss"
+  },
+  "catalog": {
+    "actualCountAtReview": 35,
+    "categories": ["Bottle", "Nose", "Fin", "Nozzle", "Tape", "Weight", "Connector", "Utility"],
+    "entry": "one current-category control; eight categories shown on demand in a 2 by 4 picker",
+    "browsing": "three readable material cards with continuous snapped browsing; no permanent prev/next buttons",
+    "index": "on-demand six-item index; browser preview uses previous/next group controls only within the index; XR can use direct or indirect scrolling in the same large surface",
+    "largeCollections": "virtualized index; preserve position per category; keep item and text physical size constant as catalog grows; add data-backed subcategories only when actual catalog needs them",
+    "noNewSystems": "no speculative search engine, inventory counts or recommendation score"
+  },
+  "states": {
+    "owned": "show reusable ownership; focus does not install; take sample is available when there is a valid placement or replacement target",
+    "purchaseEligible": "display actual permanent unlock price; open explicit confirmation with name, price and wallet before/after",
+    "purchaseConfirmed": "deduct once through existing purchase service; return to selected owned card; do not automatically take or install",
+    "conditionLocked": "allow inspecting all parameters; explain current milestone and existing research-reward alternative; do not show active paid unlock",
+    "insufficientCoins": "show exact shortfall and route to existing ways to earn; no automatic debit or invented shop",
+    "noCompatibleSocket": "keep material inspectable; explain missing structure or occupied state using existing validation; purchase permission is independent of current assembly compatibility",
+    "assemblyQuantity": "fin symmetry and multiple installation belong to assembly context after pickup, not material ownership or a permanent 1-4 row",
+    "quickDetach": "belongs to installed part context, not material browser; no undo UI"
+  },
+  "prototype": {
+    "data": "all 35 real HeightParts entries, current milestone thresholds and partUnlocks; existing thumbnails reused",
+    "exampleProgress": "80 coins, purchase eligibility through 25 m milestone; starters initially owned; isolated simulated state, no game save writes",
+    "browserInputs": "click cards, category picker and index; arrow keys browse; Escape dismisses; host state controls preview insufficient coins, tracking loss and missing compatible targets",
+    "approvalBoundary": "Review material component and state flow before Unity implementation; no claim of headset usability validation"
+  },
+  "sources": [
+    {"url":"https://developers.meta.com/vr/design/hands-interaction-types/", "applied":"separate poke from pinch, direct and indirect inputs, non-small targets and spacing, object magnetism, clear feedback"},
+    {"url":"https://developers.meta.com/vr/design/hands-best-practices/", "applied":"simple gestures and reachable low-fatigue placement"},
+    {"url":"https://www.cubism-vr.com/", "applied":"direct manipulation reference; Quest native hand and MR support; not evidence for exact proposed component dimensions"},
+    {"url":"https://www.realities.io/puzzlingplaces", "applied":"spatial miniature and part organization reference; do not place the entire catalog around the user"}
+  ]
+}

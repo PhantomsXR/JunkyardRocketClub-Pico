@@ -1,0 +1,19 @@
+{
+    "codecSnr": 33.772469570836506,
+    "bufferJitterMilliseconds": 16.277525405074833,
+    "localVoiceRoundTripMilliseconds": 18.8489,
+    "burstFrames": 4,
+    "burstDelivered": 4,
+    "jitterSilentBlocks": 3,
+    "jitterAudibleBlocks": 582,
+    "concealedFrames": 6,
+    "hostReceived": 60,
+    "guestReceived": 60,
+    "sendDrops": 0,
+    "relayDrops": 0,
+    "sequenceGaps": 0,
+    "passed": true,
+    "headsetValidated": false,
+    "realMicrophoneUsed": false,
+    "buildRun": false
+}

@@ -1,0 +1,25 @@
+{
+    "passed": false,
+    "buildRun": false,
+    "headsetValidated": false,
+    "failure": "System.InvalidOperationException: The complete assembly, tools, miniature and independent XR UI initializes after confirmation\n  at JunkyardRocketClub.Editor.XRHologramEditor+<>c__DisplayClass158_0.<RunPalmValidation>g__Check|1 (System.Boolean value, System.String message) [0x00021] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/XRPalmEntranceValidation.cs:31 \n  at JunkyardRocketClub.Editor.XRHologramEditor.RunPalmValidation () [0x00aca] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/XRPalmEntranceValidation.cs:60 ",
+    "checks": [
+        "A horizontal palm held for 2.99 seconds does not reveal the scene",
+        "The continuous hold confirms only after a full three seconds",
+        "Losing the hand resets the entire hold instead of pausing it",
+        "Losing application focus resets the hold",
+        "A vertical palm cannot complete the horizontal tabletop gesture",
+        "A fist cannot confirm placement",
+        "Moving more than the stability radius starts a fresh three-second hold",
+        "Switching hands cannot accumulate another hand's elapsed hold time",
+        "A paused or stalled frame cannot fast-forward scene appearance",
+        "Gameplay, tools and production UI are not initialized while waiting for the palm gesture",
+        "Every authored gameplay stage and legacy environment stays inactive before confirmation",
+        "Native hand tracking stays alive while the game scene is absent",
+        "The real boot path still has no gameplay scene during the final half-second of the hold",
+        "The palm determines tabletop height and position, with scene yaw aligned to the headset rather than the offset palm",
+        "Placement keeps the scene level and preserves the configured assembly display scale",
+        "Placing the scene never translates or rotates the tracked camera or XR Origin"
+    ],
+    "errors": []
+}

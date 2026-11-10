@@ -11,8 +11,10 @@ namespace JunkyardRocketClub
         public Vector3 size=new Vector3(6,4,5);
         public float intensity=.8f;
         public int cullingMask=~(1<<31);public bool boxProjection=true;
+        public float startDelaySeconds;
         IEnumerator Start()
         {
+            if(startDelaySeconds>0)yield return new WaitForSecondsRealtime(startDelaySeconds);
             if(users++==0)previousRealtimeProbes=QualitySettings.realtimeReflectionProbes;configured=true;
             // RenderProbe silently produces no texture when this quality switch is disabled.
             // The probe still captures only once through ViaScripting on both quality tiers.

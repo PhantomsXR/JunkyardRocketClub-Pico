@@ -49,6 +49,7 @@ namespace JunkyardRocketClub
         }
         public void Play(string key, Vector3 position, XRNode? hand=null, float pitch=1f)
         {
+            if(assemblyFeedback!=null&&AssemblyKey(key)){assemblyFeedback.Record(key,pitch);return;}
             if(key=="launch"&&Flight){AudioEventCount++;Flight.Liftoff();}
             else PlayFeedbackAudio(key,position,pitch);
             if(hand.HasValue)
@@ -60,7 +61,7 @@ namespace JunkyardRocketClub
             if(key=="record"&&!hand.HasValue)foreach(var node in new[]{XRNode.LeftHand,XRNode.RightHand}){var device=InputDevices.GetDeviceAtXRNode(node);if(device.TryGetHapticCapabilities(out var caps)&&caps.supportsImpulse)device.SendHapticImpulse(0,.35f*hapticScale,.09f);}
             if(key=="record")Burst(position,new Color(1,.76f,.26f),34);
             if(key=="fail")Halo(position,WorkshopArt.Orange,.10f);
-            if(key.StartsWith("snap"))Halo(position,WorkshopArt.Teal,.075f);
+            if(key.StartsWith("snap")){if(spatialAssemblyFlush&&SpatialAssemblyPulse!=null)SpatialAssemblyPulse(position,assemblyFlushTint,reducedAssemblyFlush);else Halo(position,spatialAssemblyFlush?assemblyFlushTint:WorkshopArt.Teal,spatialAssemblyFlush?.022f:.075f);}
         }
         public void Burst(Vector3 position,Color color,int count)
         {

@@ -1,0 +1,13 @@
+{
+  "status": "implemented and Editor-verified",
+  "branch": "codex/xr-tabletop-prototype",
+  "scene": "Assets/JunkyardRocketClub/Scenes/XRAssemblyWorkshop.unity",
+  "uiSource": "current shipped HeightWorkshop UXML, styles and native callbacks; no V43/V44 design skin",
+  "scope": "single-player material UI migration",
+  "checks": 32,
+  "buildRun": false,
+  "headsetValidated": false,
+  "report": "acceptance.json",
+  "screenshot": "03-reused-material-flow.png",
+  "preview": "Open the XR Assembly scene and enter Play Mode, or use Junkyard Rocket Club/XR Hologram/Play single player (no build) for the official simulator."
+}

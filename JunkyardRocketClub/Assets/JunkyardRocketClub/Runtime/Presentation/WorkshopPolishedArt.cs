@@ -62,11 +62,14 @@ namespace JunkyardRocketClub
             WorkshopArt.Shape("Grip collar",PrimitiveType.Cylinder,root.transform,Vector3.up*.005f,new Vector3(.065f*size,.010f,.065f*size),Finish(ref enamel,new Color(.96f,.39f,.15f),.52f));
             WorkshopArt.Shape("Outlet shadow",PrimitiveType.Cylinder,root.transform,Vector3.down*.057f,new Vector3(.018f*size,.001f,.018f*size),WorkshopArt.InkMat);return root;
         }
-        public static GameObject Reinforcement(RocketPartDefinition bottle,Transform parent)
+        public static GameObject AppliedReinforcement(RocketPartDefinition bottle,Transform parent)
+        {var band=Reinforcement(bottle,parent,-.08f);band.name="Reinforced seam";band.transform.localPosition=Vector3.down*.08f;return band;}
+        public static GameObject Reinforcement(RocketPartDefinition bottle,Transform parent,float mountHeight=0)
         {
-            if(!tapeBand)tapeBand=Lathe("Wrapped reinforcement band",48,1,t=>new Vector2(1,t-.5f));
-            var root=new GameObject("Visual · applied reinforcement");root.transform.SetParent(parent,false);float r=BottleRadius(bottle)*1.025f;
-            Surface("Tape wrapped around bottle",root.transform,tapeBand,WorkshopArt.OrangeMat,new Vector3(r,.032f,r));return root;
+            const float width=.032f;
+            var mesh=Lathe("Conforming reinforcement band",48,8,t=>new Vector2(RadiusAt((mountHeight+(t-.5f)*width)/bottle.height+.5f)*1.018f,t-.5f));
+            var root=new GameObject("Visual · applied reinforcement");root.transform.SetParent(parent,false);root.AddComponent<WorkshopOwnedMesh>().Own(mesh);
+            Surface("Tape wrapped around bottle",root.transform,mesh,WorkshopArt.OrangeMat,new Vector3(BottleRadius(bottle),width,BottleRadius(bottle)));return root;
         }
     }
 }

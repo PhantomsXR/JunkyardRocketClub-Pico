@@ -1,0 +1,889 @@
+{
+    "baseline": true,
+    "cases": [
+        {
+            "id": "B01",
+            "context": "empty-install",
+            "meshError": 0.024228613823652267,
+            "poseError": 3.725290298461914e-9,
+            "errors": [
+                "installation highlight keeps an old pose during assembly rotation",
+                "installation preview does not match the installed geometry"
+            ]
+        },
+        {
+            "id": "B02",
+            "context": "empty-install",
+            "meshError": 0.028172846883535385,
+            "poseError": 3.725290298461914e-9,
+            "errors": [
+                "installation highlight keeps an old pose during assembly rotation",
+                "installation preview does not match the installed geometry"
+            ]
+        },
+        {
+            "id": "B03",
+            "context": "empty-install",
+            "meshError": 0.035102348774671555,
+            "poseError": 3.725290298461914e-9,
+            "errors": [
+                "installation highlight keeps an old pose during assembly rotation",
+                "installation preview does not match the installed geometry"
+            ]
+        },
+        {
+            "id": "B04",
+            "context": "empty-install",
+            "meshError": 0.03808271884918213,
+            "poseError": 3.725290298461914e-9,
+            "errors": [
+                "installation highlight keeps an old pose during assembly rotation",
+                "installation preview does not match the installed geometry"
+            ]
+        },
+        {
+            "id": "B05",
+            "context": "empty-install",
+            "meshError": 0.039738502353429794,
+            "poseError": 3.725290298461914e-9,
+            "errors": [
+                "installation highlight keeps an old pose during assembly rotation",
+                "installation preview does not match the installed geometry"
+            ]
+        },
+        {
+            "id": "B06",
+            "context": "empty-install",
+            "meshError": 0.04371236637234688,
+            "poseError": 3.725290298461914e-9,
+            "errors": [
+                "installation highlight keeps an old pose during assembly rotation",
+                "installation preview does not match the installed geometry"
+            ]
+        },
+        {
+            "id": "B07",
+            "context": "empty-install",
+            "meshError": 0.023946959525346756,
+            "poseError": 3.725290298461914e-9,
+            "errors": [
+                "installation highlight keeps an old pose during assembly rotation",
+                "installation preview does not match the installed geometry"
+            ]
+        },
+        {
+            "id": "B08",
+            "context": "empty-install",
+            "meshError": 0.03887848183512688,
+            "poseError": 3.725290298461914e-9,
+            "errors": [
+                "installation highlight keeps an old pose during assembly rotation",
+                "installation preview does not match the installed geometry"
+            ]
+        },
+        {
+            "id": "B09",
+            "context": "empty-install",
+            "meshError": 0.03808271884918213,
+            "poseError": 3.725290298461914e-9,
+            "errors": [
+                "installation highlight keeps an old pose during assembly rotation",
+                "installation preview does not match the installed geometry"
+            ]
+        },
+        {
+            "id": "B10",
+            "context": "empty-install",
+            "meshError": 0.028172846883535385,
+            "poseError": 3.725290298461914e-9,
+            "errors": [
+                "installation highlight keeps an old pose during assembly rotation",
+                "installation preview does not match the installed geometry"
+            ]
+        },
+        {
+            "id": "F01",
+            "context": "empty-install",
+            "meshError": 0.06816413998603821,
+            "poseError": 0.023276442661881447,
+            "errors": [
+                "installation highlight keeps an old pose during assembly rotation",
+                "installation preview does not match the installed geometry"
+            ]
+        },
+        {
+            "id": "F02",
+            "context": "empty-install",
+            "meshError": 0.06816413998603821,
+            "poseError": 0.023276442661881447,
+            "errors": [
+                "installation highlight keeps an old pose during assembly rotation",
+                "installation preview does not match the installed geometry"
+            ]
+        },
+        {
+            "id": "F03",
+            "context": "empty-install",
+            "meshError": 0.06573488563299179,
+            "poseError": 0.023276442661881447,
+            "errors": [
+                "installation highlight keeps an old pose during assembly rotation",
+                "installation preview does not match the installed geometry"
+            ]
+        },
+        {
+            "id": "F04",
+            "context": "empty-install",
+            "meshError": 0.07299381494522095,
+            "poseError": 0.023276442661881447,
+            "errors": [
+                "installation highlight keeps an old pose during assembly rotation",
+                "installation preview does not match the installed geometry"
+            ]
+        },
+        {
+            "id": "F05",
+            "context": "empty-install",
+            "meshError": 0.06816413998603821,
+            "poseError": 0.023276442661881447,
+            "errors": [
+                "installation highlight keeps an old pose during assembly rotation",
+                "installation preview does not match the installed geometry"
+            ]
+        },
+        {
+            "id": "F06",
+            "context": "empty-install",
+            "meshError": 0.05605876445770264,
+            "poseError": 0.023276442661881447,
+            "errors": [
+                "installation highlight keeps an old pose during assembly rotation",
+                "installation preview does not match the installed geometry"
+            ]
+        },
+        {
+            "id": "F07",
+            "context": "empty-install",
+            "meshError": 0.06816413998603821,
+            "poseError": 0.023276442661881447,
+            "errors": [
+                "installation highlight keeps an old pose during assembly rotation",
+                "installation preview does not match the installed geometry"
+            ]
+        },
+        {
+            "id": "J01",
+            "context": "empty-install",
+            "meshError": 0.034391891211271286,
+            "poseError": 3.725290298461914e-9,
+            "errors": [
+                "installation highlight keeps an old pose during assembly rotation",
+                "installation preview does not match the installed geometry"
+            ]
+        },
+        {
+            "id": "J02",
+            "context": "empty-install",
+            "meshError": 0.034391891211271286,
+            "poseError": 3.725290298461914e-9,
+            "errors": [
+                "installation highlight keeps an old pose during assembly rotation",
+                "installation preview does not match the installed geometry"
+            ]
+        },
+        {
+            "id": "J03",
+            "context": "empty-install",
+            "meshError": 0.10665541887283325,
+            "poseError": 3.725290298461914e-9,
+            "errors": [
+                "installation highlight keeps an old pose during assembly rotation",
+                "installation preview does not match the installed geometry"
+            ]
+        },
+        {
+            "id": "J04",
+            "context": "empty-install",
+            "meshError": 0.03955363482236862,
+            "poseError": 3.725290298461914e-9,
+            "errors": [
+                "installation highlight keeps an old pose during assembly rotation",
+                "installation preview does not match the installed geometry"
+            ]
+        },
+        {
+            "id": "J05",
+            "context": "empty-install",
+            "meshError": 0.034391891211271286,
+            "poseError": 3.725290298461914e-9,
+            "errors": [
+                "installation highlight keeps an old pose during assembly rotation",
+                "installation preview does not match the installed geometry"
+            ]
+        },
+        {
+            "id": "J06",
+            "context": "empty-install",
+            "meshError": 0.10665541887283325,
+            "poseError": 3.725290298461914e-9,
+            "errors": [
+                "installation highlight keeps an old pose during assembly rotation",
+                "installation preview does not match the installed geometry"
+            ]
+        },
+        {
+            "id": "J07",
+            "context": "empty-install",
+            "meshError": 0.034391891211271286,
+            "poseError": 3.725290298461914e-9,
+            "errors": [
+                "installation highlight keeps an old pose during assembly rotation",
+                "installation preview does not match the installed geometry"
+            ]
+        },
+        {
+            "id": "J08",
+            "context": "empty-install",
+            "meshError": 0.034391891211271286,
+            "poseError": 3.725290298461914e-9,
+            "errors": [
+                "installation highlight keeps an old pose during assembly rotation",
+                "installation preview does not match the installed geometry"
+            ]
+        },
+        {
+            "id": "N01",
+            "context": "empty-install",
+            "meshError": 0.03267230466008186,
+            "poseError": 3.725290298461914e-9,
+            "errors": [
+                "installation highlight keeps an old pose during assembly rotation",
+                "installation preview does not match the installed geometry"
+            ]
+        },
+        {
+            "id": "N02",
+            "context": "empty-install",
+            "meshError": 0.03267230466008186,
+            "poseError": 3.725290298461914e-9,
+            "errors": [
+                "installation highlight keeps an old pose during assembly rotation",
+                "installation preview does not match the installed geometry"
+            ]
+        },
+        {
+            "id": "N03",
+            "context": "empty-install",
+            "meshError": 0.02613786607980728,
+            "poseError": 3.725290298461914e-9,
+            "errors": [
+                "installation highlight keeps an old pose during assembly rotation",
+                "installation preview does not match the installed geometry"
+            ]
+        },
+        {
+            "id": "N04",
+            "context": "empty-install",
+            "meshError": 0.02613786607980728,
+            "poseError": 3.725290298461914e-9,
+            "errors": [
+                "installation highlight keeps an old pose during assembly rotation",
+                "installation preview does not match the installed geometry"
+            ]
+        },
+        {
+            "id": "P01",
+            "context": "empty-install",
+            "meshError": 0.012595475651323795,
+            "poseError": 3.725290298461914e-9,
+            "errors": [
+                "installation highlight keeps an old pose during assembly rotation",
+                "installation preview does not match the installed geometry"
+            ]
+        },
+        {
+            "id": "P02",
+            "context": "empty-install",
+            "meshError": 0.016831375658512115,
+            "poseError": 3.725290298461914e-9,
+            "errors": [
+                "installation highlight keeps an old pose during assembly rotation",
+                "installation preview does not match the installed geometry"
+            ]
+        },
+        {
+            "id": "P03",
+            "context": "empty-install",
+            "meshError": 0.02258172258734703,
+            "poseError": 3.725290298461914e-9,
+            "errors": [
+                "installation highlight keeps an old pose during assembly rotation",
+                "installation preview does not match the installed geometry"
+            ]
+        },
+        {
+            "id": "P04",
+            "context": "empty-install",
+            "meshError": 0.018437892198562622,
+            "poseError": 3.725290298461914e-9,
+            "errors": [
+                "installation highlight keeps an old pose during assembly rotation",
+                "installation preview does not match the installed geometry"
+            ]
+        },
+        {
+            "id": "R01",
+            "context": "empty-install",
+            "meshError": 0.028508873656392097,
+            "poseError": 3.725290298461914e-9,
+            "errors": [
+                "installation highlight keeps an old pose during assembly rotation",
+                "installation preview does not match the installed geometry"
+            ]
+        },
+        {
+            "id": "R02",
+            "context": "empty-install",
+            "meshError": 0.028508873656392097,
+            "poseError": 3.725290298461914e-9,
+            "errors": [
+                "installation highlight keeps an old pose during assembly rotation",
+                "installation preview does not match the installed geometry"
+            ]
+        },
+        {
+            "id": "R03",
+            "context": "empty-install",
+            "meshError": 0.028508873656392097,
+            "poseError": 3.725290298461914e-9,
+            "errors": [
+                "installation highlight keeps an old pose during assembly rotation",
+                "installation preview does not match the installed geometry"
+            ]
+        },
+        {
+            "id": "R04",
+            "context": "empty-install",
+            "meshError": 0.028508873656392097,
+            "poseError": 3.725290298461914e-9,
+            "errors": [
+                "installation highlight keeps an old pose during assembly rotation",
+                "installation preview does not match the installed geometry"
+            ]
+        },
+        {
+            "id": "U01",
+            "context": "empty-install",
+            "meshError": 0.049131203442811966,
+            "poseError": 3.725290298461914e-9,
+            "errors": [
+                "installation highlight keeps an old pose during assembly rotation",
+                "installation preview does not match the installed geometry"
+            ]
+        },
+        {
+            "id": "U02",
+            "context": "empty-install",
+            "meshError": 0.03439183905720711,
+            "poseError": 3.725290298461914e-9,
+            "errors": [
+                "installation highlight keeps an old pose during assembly rotation",
+                "installation preview does not match the installed geometry"
+            ]
+        },
+        {
+            "id": "U03",
+            "context": "empty-install",
+            "meshError": 0.03193528577685356,
+            "poseError": 3.725290298461914e-9,
+            "errors": [
+                "installation highlight keeps an old pose during assembly rotation",
+                "installation preview does not match the installed geometry"
+            ]
+        },
+        {
+            "id": "U04",
+            "context": "empty-install",
+            "meshError": 0.030215701088309288,
+            "poseError": 3.725290298461914e-9,
+            "errors": [
+                "installation highlight keeps an old pose during assembly rotation",
+                "installation preview does not match the installed geometry"
+            ]
+        },
+        {
+            "id": "U05",
+            "context": "empty-install",
+            "meshError": 0.03193528577685356,
+            "poseError": 3.725290298461914e-9,
+            "errors": [
+                "installation highlight keeps an old pose during assembly rotation",
+                "installation preview does not match the installed geometry"
+            ]
+        },
+        {
+            "id": "U06",
+            "context": "empty-install",
+            "meshError": 0.013511082157492638,
+            "poseError": 3.725290298461914e-9,
+            "errors": [
+                "installation highlight keeps an old pose during assembly rotation",
+                "installation preview does not match the installed geometry"
+            ]
+        },
+        {
+            "id": "U07",
+            "context": "empty-install",
+            "meshError": 0.013511082157492638,
+            "poseError": 3.725290298461914e-9,
+            "errors": [
+                "installation highlight keeps an old pose during assembly rotation",
+                "installation preview does not match the installed geometry"
+            ]
+        },
+        {
+            "id": "U08",
+            "context": "empty-install",
+            "meshError": 0.020103316754102707,
+            "poseError": 3.725290298461914e-9,
+            "errors": [
+                "installation highlight keeps an old pose during assembly rotation",
+                "installation preview does not match the installed geometry"
+            ]
+        },
+        {
+            "id": "W01",
+            "context": "empty-install",
+            "meshError": 0.03579588234424591,
+            "poseError": 0.023276442661881447,
+            "errors": [
+                "installation highlight keeps an old pose during assembly rotation",
+                "installation preview does not match the installed geometry"
+            ]
+        },
+        {
+            "id": "W02",
+            "context": "empty-install",
+            "meshError": 0.044166091829538345,
+            "poseError": 0.023276442661881447,
+            "errors": [
+                "installation highlight keeps an old pose during assembly rotation",
+                "installation preview does not match the installed geometry"
+            ]
+        },
+        {
+            "id": "B01",
+            "context": "replacement",
+            "meshError": 3.725290298461914e-9,
+            "poseError": 5.963374150042e-8,
+            "errors": [
+                "visible geometry extends outside the hover collider"
+            ]
+        },
+        {
+            "id": "B02",
+            "context": "replacement",
+            "meshError": 5.972094641037984e-8,
+            "poseError": 7.450580596923828e-9,
+            "errors": [
+                "visible geometry extends outside the hover collider"
+            ]
+        },
+        {
+            "id": "B03",
+            "context": "replacement",
+            "meshError": 5.972094641037984e-8,
+            "poseError": 7.450580596923828e-9,
+            "errors": [
+                "visible geometry extends outside the hover collider"
+            ]
+        },
+        {
+            "id": "B04",
+            "context": "replacement",
+            "meshError": 1.862645149230957e-9,
+            "poseError": 5.967009286678149e-8,
+            "errors": [
+                "visible geometry extends outside the hover collider"
+            ]
+        },
+        {
+            "id": "B05",
+            "context": "replacement",
+            "meshError": 3.725290298461914e-9,
+            "poseError": 6.006850128414953e-8,
+            "errors": [
+                "visible geometry extends outside the hover collider"
+            ]
+        },
+        {
+            "id": "B06",
+            "context": "replacement",
+            "meshError": 1.1920928955078125e-7,
+            "poseError": 1.2013700256829907e-7,
+            "errors": [
+                "visible geometry extends outside the hover collider"
+            ]
+        },
+        {
+            "id": "B07",
+            "context": "replacement",
+            "meshError": 5.963374150042e-8,
+            "poseError": 5.963374150042e-8,
+            "errors": [
+                "visible geometry extends outside the hover collider"
+            ]
+        },
+        {
+            "id": "B08",
+            "context": "replacement",
+            "meshError": 3.725290298461914e-9,
+            "poseError": 6.006850128414953e-8,
+            "errors": [
+                "visible geometry extends outside the hover collider"
+            ]
+        },
+        {
+            "id": "B09",
+            "context": "replacement",
+            "meshError": 1.862645149230957e-9,
+            "poseError": 5.967009286678149e-8,
+            "errors": [
+                "visible geometry extends outside the hover collider"
+            ]
+        },
+        {
+            "id": "B10",
+            "context": "replacement",
+            "meshError": 5.972094641037984e-8,
+            "poseError": 7.450580596923828e-9,
+            "errors": [
+                "visible geometry extends outside the hover collider"
+            ]
+        },
+        {
+            "id": "F01",
+            "context": "replacement",
+            "meshError": 6.006850128414953e-8,
+            "poseError": 7.450580596923828e-8,
+            "errors": [
+                "visible geometry extends outside the hover collider"
+            ]
+        },
+        {
+            "id": "F02",
+            "context": "replacement",
+            "meshError": 6.006850128414953e-8,
+            "poseError": 7.450580596923828e-8,
+            "errors": [
+                "visible geometry extends outside the hover collider"
+            ]
+        },
+        {
+            "id": "F03",
+            "context": "replacement",
+            "meshError": 6.006850128414953e-8,
+            "poseError": 8.429369557916289e-8,
+            "errors": [
+                "visible geometry extends outside the hover collider"
+            ]
+        },
+        {
+            "id": "F04",
+            "context": "replacement",
+            "meshError": 6.006850128414953e-8,
+            "poseError": 5.960464477539063e-8,
+            "errors": [
+                "visible geometry extends outside the hover collider"
+            ]
+        },
+        {
+            "id": "F05",
+            "context": "replacement",
+            "meshError": 6.006850128414953e-8,
+            "poseError": 7.450580596923828e-8,
+            "errors": [
+                "visible geometry extends outside the hover collider"
+            ]
+        },
+        {
+            "id": "F06",
+            "context": "replacement",
+            "meshError": 1.4901161193847656e-8,
+            "poseError": 5.21540641784668e-8,
+            "errors": [
+                "visible geometry extends outside the hover collider"
+            ]
+        },
+        {
+            "id": "F07",
+            "context": "replacement",
+            "meshError": 6.006850128414953e-8,
+            "poseError": 7.450580596923828e-8,
+            "errors": [
+                "visible geometry extends outside the hover collider"
+            ]
+        },
+        {
+            "id": "J01",
+            "context": "replacement",
+            "meshError": 3.725290298461914e-9,
+            "poseError": 5.972094641037984e-8,
+            "errors": [
+                "visible geometry extends outside the hover collider"
+            ]
+        },
+        {
+            "id": "J02",
+            "context": "replacement",
+            "meshError": 1.1926748300084e-7,
+            "poseError": 1.3333209381016786e-7,
+            "errors": [
+                "visible geometry extends outside the hover collider"
+            ]
+        },
+        {
+            "id": "J03",
+            "context": "replacement",
+            "meshError": 1.4901161193847656e-8,
+            "poseError": 7.028863535651908e-8,
+            "errors": [
+                "visible geometry extends outside the hover collider"
+            ]
+        },
+        {
+            "id": "J04",
+            "context": "replacement",
+            "meshError": 3.725290298461914e-9,
+            "poseError": 5.972094641037984e-8,
+            "errors": [
+                "visible geometry extends outside the hover collider"
+            ]
+        },
+        {
+            "id": "J05",
+            "context": "replacement",
+            "meshError": 1.1926748300084e-7,
+            "poseError": 1.3333209381016786e-7,
+            "errors": [
+                "visible geometry extends outside the hover collider"
+            ]
+        },
+        {
+            "id": "J06",
+            "context": "replacement",
+            "meshError": 1.4901161193847656e-8,
+            "poseError": 7.028863535651908e-8,
+            "errors": [
+                "visible geometry extends outside the hover collider"
+            ]
+        },
+        {
+            "id": "J07",
+            "context": "replacement",
+            "meshError": 3.725290298461914e-9,
+            "poseError": 5.972094641037984e-8,
+            "errors": [
+                "visible geometry extends outside the hover collider"
+            ]
+        },
+        {
+            "id": "J08",
+            "context": "replacement",
+            "meshError": 1.1922384146600962e-7,
+            "poseError": 1.3328003944934608e-7,
+            "errors": [
+                "visible geometry extends outside the hover collider"
+            ]
+        },
+        {
+            "id": "N01",
+            "context": "replacement",
+            "meshError": 1.3328003944934608e-7,
+            "poseError": 1.1944189282075968e-7,
+            "errors": [
+                "visible geometry extends outside the hover collider"
+            ]
+        },
+        {
+            "id": "N02",
+            "context": "replacement",
+            "meshError": 1.3328003944934608e-7,
+            "poseError": 1.1944189282075968e-7,
+            "errors": [
+                "visible geometry extends outside the hover collider"
+            ]
+        },
+        {
+            "id": "N03",
+            "context": "replacement",
+            "meshError": 1.1920928955078125e-7,
+            "poseError": 1.1944189282075968e-7,
+            "errors": [
+                "visible geometry extends outside the hover collider"
+            ]
+        },
+        {
+            "id": "N04",
+            "context": "replacement",
+            "meshError": 1.1920928955078125e-7,
+            "poseError": 1.1944189282075968e-7,
+            "errors": [
+                "visible geometry extends outside the hover collider"
+            ]
+        },
+        {
+            "id": "P01",
+            "context": "replacement",
+            "meshError": 1.862645149230957e-9,
+            "poseError": 3.725290298461914e-9,
+            "errors": [
+                "visible geometry extends outside the hover collider"
+            ]
+        },
+        {
+            "id": "P02",
+            "context": "replacement",
+            "meshError": 1.862645149230957e-9,
+            "poseError": 5.960464477539063e-8,
+            "errors": [
+                "visible geometry extends outside the hover collider"
+            ]
+        },
+        {
+            "id": "P03",
+            "context": "replacement",
+            "meshError": 3.725290298461914e-9,
+            "poseError": 7.450580596923828e-9,
+            "errors": [
+                "visible geometry extends outside the hover collider"
+            ]
+        },
+        {
+            "id": "P04",
+            "context": "replacement",
+            "meshError": 3.725290298461914e-9,
+            "poseError": 5.587935447692871e-9,
+            "errors": [
+                "visible geometry extends outside the hover collider"
+            ]
+        },
+        {
+            "id": "R01",
+            "context": "replacement",
+            "meshError": 1.3333209381016786e-7,
+            "poseError": 1.1944189282075968e-7,
+            "errors": []
+        },
+        {
+            "id": "R02",
+            "context": "replacement",
+            "meshError": 1.3333209381016786e-7,
+            "poseError": 1.1944189282075968e-7,
+            "errors": []
+        },
+        {
+            "id": "R03",
+            "context": "replacement",
+            "meshError": 1.3333209381016786e-7,
+            "poseError": 1.1944189282075968e-7,
+            "errors": []
+        },
+        {
+            "id": "R04",
+            "context": "replacement",
+            "meshError": 1.3333209381016786e-7,
+            "poseError": 1.1944189282075968e-7,
+            "errors": []
+        },
+        {
+            "id": "U01",
+            "context": "replacement",
+            "meshError": Infinity,
+            "poseError": Infinity,
+            "errors": [
+                "replacement geometry does not overlay the installed object",
+                "replacement highlight lags behind moving geometry",
+                "visible geometry extends outside the hover collider",
+                "visible line geometry receives no hover highlight"
+            ]
+        },
+        {
+            "id": "U02",
+            "context": "replacement",
+            "meshError": 3.725290298461914e-9,
+            "poseError": 7.450580596923828e-9,
+            "errors": [
+                "visible geometry extends outside the hover collider"
+            ]
+        },
+        {
+            "id": "U03",
+            "context": "replacement",
+            "meshError": 3.725290298461914e-9,
+            "poseError": 6.006850128414953e-8,
+            "errors": [
+                "visible geometry extends outside the hover collider"
+            ]
+        },
+        {
+            "id": "U04",
+            "context": "replacement",
+            "meshError": 3.725290298461914e-9,
+            "poseError": 5.972094641037984e-8,
+            "errors": [
+                "visible geometry extends outside the hover collider"
+            ]
+        },
+        {
+            "id": "U05",
+            "context": "replacement",
+            "meshError": 3.725290298461914e-9,
+            "poseError": 6.006850128414953e-8,
+            "errors": [
+                "visible geometry extends outside the hover collider"
+            ]
+        },
+        {
+            "id": "U06",
+            "context": "replacement",
+            "meshError": 1.862645149230957e-9,
+            "poseError": 7.450580596923828e-9,
+            "errors": []
+        },
+        {
+            "id": "U07",
+            "context": "replacement",
+            "meshError": 1.862645149230957e-9,
+            "poseError": 7.450580596923828e-9,
+            "errors": []
+        },
+        {
+            "id": "U08",
+            "context": "replacement",
+            "meshError": 9.313225746154785e-10,
+            "poseError": 7.450580596923828e-9,
+            "errors": [
+                "visible geometry extends outside the hover collider"
+            ]
+        },
+        {
+            "id": "W01",
+            "context": "replacement",
+            "meshError": 0.0,
+            "poseError": 5.587935447692871e-9,
+            "errors": [
+                "visible geometry extends outside the hover collider"
+            ]
+        },
+        {
+            "id": "W02",
+            "context": "replacement",
+            "meshError": 0.0,
+            "poseError": 5.960464477539063e-8,
+            "errors": [
+                "visible geometry extends outside the hover collider"
+            ]
+        }
+    ]
+}

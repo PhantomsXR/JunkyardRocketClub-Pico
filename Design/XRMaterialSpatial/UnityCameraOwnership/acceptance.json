@@ -1,0 +1,21 @@
+{
+    "passed": true,
+    "buildRun": false,
+    "headsetValidated": false,
+    "failure": "",
+    "checks": [
+        "Normal Play does not automatically create simulated XR devices",
+        "Boot preserves the authored XR Origin parent instead of reparenting and zeroing it",
+        "Boot preserves the authored XR Origin world position, rotation and scale",
+        "Without a tracked device, Play preserves the authored camera pose and field of view",
+        "Boot does not replace authored tracking mode or force a new camera height",
+        "The native camera pose driver remains enabled for real tracking",
+        "Inspector camera adjustments without a device are not snapped back by gameplay",
+        "Mobile reset, zoom and spectator camera commands cannot take ownership of the native XR camera",
+        "Runtime Origin placement remains editable and is not overwritten on later frames",
+        "A connected tracked HMD still drives the native camera through XRI input actions",
+        "Head tracking updates the local head pose without relocating the authored Origin",
+        "No runtime errors during normal Play and camera ownership transitions"
+    ],
+    "errors": []
+}

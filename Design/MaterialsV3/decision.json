@@ -1,0 +1,95 @@
+{
+  "状态": "已实现并通过 Unity Editor 规则、实际物理飞行及 PC 手机 MR 交互验收",
+  "结论": "推荐实物材料库存与损失补购；永久保存蓝图、研究、形象和场景。",
+  "方案对比": [
+    {
+      "方案": "永久材料无限取用",
+      "结论": "适合创作沙盒；缺少回收的普遍经济价值。"
+    },
+    {
+      "方案": "保留实物、损坏补购",
+      "结论": "推荐作为生涯候选；金币支出对应可见损失。"
+    },
+    {
+      "方案": "整箭预扣、回收折现",
+      "结论": "同损失口径下长期成本相同，但需要更多周转现金；当前资金与奖励不可直接沿用。"
+    }
+  ],
+  "需要修正的旧判断": [
+    "免费试错是此前的设计判断，不是项目、系统或公开资料的要求。",
+    "有成本的失败是可选且适合本作的设计方向，但失败成本越大并不自动越好。",
+    "回收保留材料价值，不等于额外铸造一笔金币奖励。",
+    "现有已测功能检查不等于新经济规则的平衡验收。",
+    "金币长期支出不能替代新内容；熟练玩家降低损耗应当获得收益。"
+  ],
+  "关键核算": {
+    "现有常见入门构筑预算点": 34,
+    "现有初始金币": 35,
+    "误把预算点当材料金币并按一半返还后余额": 20,
+    "候选基础实物套件金币": 11,
+    "候选发射运营费": 1,
+    "候选支援任务单次合格奖励": 4,
+    "从零重新买到基础套件与一次运营费所需合格支援次数": 3,
+    "说明": "所有候选价格、概率与收益都是设计参数；非实测玩家数据，尚未写入正式结算。"
+  },
+  "模型文件": "Design/MaterialsV3/reevaluate.py",
+  "模型证据": "Design/MaterialsV3/reevaluate.json",
+  "核算检查数": 20,
+  "公开资料": [
+    {
+      "url": "https://store.steampowered.com/news/posts/?appids=220200&enddate=1406238974&feed=steam_community_announcements",
+      "supports": "KSP uses launch costs, contracts, failure consequences and vessel recovery; does not prove a universal optimum."
+    },
+    {
+      "url": "https://unity.com/how-to/design-balanced-in-game-economy-guide-part-3",
+      "supports": "Budget the early experience and test initial funds, reward and progression costs; parameters are not validated by a paper model alone."
+    },
+    {
+      "url": "https://www.sciencebuddies.org/science-fair-projects/project-ideas/SpaceEx_p062/space-exploration/model-rocket-recovery",
+      "supports": "Recovery methods trade descent speed against drift; different rocket sizes require different choices."
+    }
+  ],
+  "价格说明": "单件价格已写入 HeightParts.json；F07 为每片价格。实际飞行验证功能与取舍，购买节奏仍需后续玩家数据校准。",
+  "验收证据": "Design/MaterialsV3/acceptance.json",
+  "已完成实施顺序": [
+    "先补齐可见的逐件损坏、落水与分离后的材料回收判定。",
+    "再实现实物库存、补购、运营费与委托结算的单一流水，检查重复结算与中途退出。",
+    "实测无回收器、彩带、降落伞的同构筑对照，以及质量、倾角、开伞和回收时间的变化。",
+    "最后按原定八种结构替代件、两种回收器的顺序定价验收，检查存档和 PC/手机/MR 交互。"
+  ],
+  "已完成验收前置项": [
+    "No complete per-instance stock, condition, replacement, and return ledger exists.",
+    "Current live collision reports landing speed but does not determine or present per-part impact damage.",
+    "Detached modules and intentional stages need independent recovery outcomes; intended separation is not automatically destruction.",
+    "Water contact is currently a blanket failure for prototype recovery goals; economically, an intact floating bottle may still be recoverable.",
+    "Recovery goals were added as prototypes but their economy qualification switch is not integrated; do not claim these commissions work yet.",
+    "Migration must preserve old coins, blueprints and research, and provide currently assembled counts without invented cash refunds.",
+    "Prices, commissions and recovery thresholds need paired actual-flight tests before production acceptance."
+  ],
+  "十种材料正式单件价": {
+    "B09": 16,
+    "B10": 8,
+    "F07": 2,
+    "J06": 8,
+    "J07": 12,
+    "J08": 15,
+    "R03": 1,
+    "U05": 8,
+    "U06": 5,
+    "U07": 18
+  },
+  "当前规则": {
+    "购买": "直接购买有数量的材料实物；取消另收永久设计权费。",
+    "装配": "可拆装，按实物数量占用；未发射的拆卸完整退回库存。",
+    "完整回收": "材料继续可用，无需重新购买；回收保值不发额外金币。",
+    "损坏与爆裂": "只补购实际损坏、失落的部件；不能仅因为贴上硬着陆标签就扣钱。",
+    "高度委托": "按上升阶段的目标判定；后续落地损坏仍承担材料损失。",
+    "回收委托": "同时判定目标高度、接地与回收状态，不要求花钱买过某个物品才算成功。",
+    "收入": "以委托结算为主；取消无条件每次有效飞行 +2。",
+    "费用": "每次发射运营费 1 金币，另计实际损失；无重复整箭收费。",
+    "兜底": "资金不足基础套件时，使用固定借用套件完成低收益支援任务；不带入高级材料、不叠加普通委托、不赠送金币补到固定余额。",
+    "损失与恢复": "支援任务只是恢复路径，常规生涯的损失仍然保留。",
+    "旧存档": "保留金币、蓝图和研究；原已拥有材料及当前构筑需要透明地转换为起始实物，不虚构历史退款。",
+    "委托分层": "0.5 m 原样复测只用于一次性入门教学；正式重复委托至少 5 m。高级委托按固定难度和预算档给奖励，不按玩家花费自动抬价。"
+  }
+}

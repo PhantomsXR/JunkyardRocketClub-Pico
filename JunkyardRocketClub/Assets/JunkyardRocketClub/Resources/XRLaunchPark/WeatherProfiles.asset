@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 110e713a4d6734663acc23795e8c3651, type: 3}
+  m_Name: WeatherProfiles
+  m_EditorClassIdentifier: Assembly-CSharp::JunkyardRocketClub.RocketWeatherLibrary
+  presets:
+  - version: 1
+    seed: 0
+    kind: 0
+    temperature: 293.15
+    airPressure: 101325
+    meanWind: 0
+    gust: 0
+    period: 4
+    direction: 0
+    precipitation: 0
+    paperAbsorption: 0
+    paperStrength: 1
+    tapeStrength: 1
+    snowLoad: 0
+    exposure: 2
+    thermalSeconds: 24
+  - version: 1
+    seed: 0
+    kind: 1
+    temperature: 285.15
+    airPressure: 101325
+    meanWind: 1.3
+    gust: 0.8
+    period: 4
+    direction: 70
+    precipitation: 0.65
+    paperAbsorption: 0.38
+    paperStrength: 0.68
+    tapeStrength: 0.82
+    snowLoad: 0
+    exposure: 2
+    thermalSeconds: 24
+  - version: 1
+    seed: 0
+    kind: 2
+    temperature: 268.15
+    airPressure: 101325
+    meanWind: 0.8
+    gust: 0.5
+    period: 4
+    direction: 110
+    precipitation: 0.5
+    paperAbsorption: 0
+    paperStrength: 1
+    tapeStrength: 1
+    snowLoad: 0.14
+    exposure: 2
+    thermalSeconds: 18
+  - version: 1
+    seed: 0
+    kind: 3
+    temperature: 289.15
+    airPressure: 98500
+    meanWind: 6.5
+    gust: 3.5
+    period: 2.8
+    direction: 80
+    precipitation: 1
+    paperAbsorption: 0.55
+    paperStrength: 0.52
+    tapeStrength: 0.72
+    snowLoad: 0
+    exposure: 2
+    thermalSeconds: 24
+  clearWeight: 60
+  rainWeight: 25
+  snowWeight: 10
+  typhoonWeight: 5

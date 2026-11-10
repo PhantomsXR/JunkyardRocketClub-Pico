@@ -19,11 +19,13 @@ namespace JunkyardRocketClub
 #endif
             }
         }
+        // Build Profiles can enable OpenXR without a custom JRC_XR define.
+        // Detect the player loader as well as an active device during XR startup.
         public static bool WantsXR
         {
             get
             {
-#if !JRC_XR
+#if JRC_PHONE
                 return false;
 #elif UNITY_EDITOR
                 return !UnityEditor.EditorPrefs.GetBool(PreviewKey,false)&&XRSettings.isDeviceActive;

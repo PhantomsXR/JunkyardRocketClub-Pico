@@ -1,0 +1,204 @@
+{
+  "title": "四人 MR tabletop · 湖畔废品火箭俱乐部",
+  "date": "2026-11-04",
+  "status": "场景设计提案；未修改 Unity 场景、玩法或联网实现",
+  "deliverables": {
+    "overview": "01-four-player-overview.png",
+    "player_view": "02-player-view.png",
+    "spatial_plan": "03-spatial-plan.svg",
+    "prompts": "generation-prompts.json",
+    "spatial_plan_png": "03-spatial-plan.png",
+    "clean_environment_views": "CleanViews/manifest.json"
+  },
+  "design_intent": [
+    "真实房间与真实桌面始终可见",
+    "四个个人工位围绕一个连续的中央共享微缩景观",
+    "场景形成湖畔火箭俱乐部的完整场所，避免随机摆放独立道具",
+    "四向平等，不设置面向唯一正面的常驻大屏",
+    "局部 UI 沿用已确认的材料目录、功能栏和阶段面板布局"
+  ],
+  "assumptions": [
+    "以四人同桌为主要效果图场景；也支持远程玩家围同一逻辑桌的设计方向",
+    "先按现有高度竞赛等四人规则设计，不假设新增四人共同编辑一枚火箭",
+    "空间尺寸为原型起测值，不是人体工学或真机验收结论"
+  ],
+  "spatial_start_m": {
+    "real_table_size": [
+      1.6,
+      1.6
+    ],
+    "table_surface_height": "由真实桌面校准，Y=0 为桌面",
+    "central_shared_landscape_size": [
+      0.76,
+      0.76
+    ],
+    "central_max_environment_height": 0.14,
+    "personal_bay_size": [
+      0.72,
+      0.38
+    ],
+    "personal_bay_center_distance_from_table_center": 0.61,
+    "personal_bay_inward_edge_distance": 0.42,
+    "landscape_to_bay_gap": 0.04,
+    "bay_corners": "四个桌角保留真实木面，不放跨席位控件",
+    "build_scale": 1,
+    "small_flight_display_above_table": [
+      0.45,
+      0.65
+    ],
+    "small_flight_display_note": "显示体积上限候选；真实高度以数据表示，不能把显示高度当成物理高度。压缩远景而不缩小可抓装配件。",
+    "small_tables": "不等比缩小所有工位和 UI。先测可达范围；无法容纳时改用本地个人工位加共享微缩场，不承诺任意小桌能四人同桌。"
+  },
+  "coordinate_convention": {
+    "world": "中心为原点；桌面为 XZ 平面，+Y 向上；P1 位于 -Z 边。",
+    "seats": [
+      {
+        "id": 1,
+        "bay_center_xz": [
+          0,
+          -0.61
+        ],
+        "rotation_y_degrees": 0,
+        "symbol": "triangle"
+      },
+      {
+        "id": 2,
+        "bay_center_xz": [
+          0.61,
+          0
+        ],
+        "rotation_y_degrees": -90,
+        "symbol": "circle"
+      },
+      {
+        "id": 3,
+        "bay_center_xz": [
+          0,
+          0.61
+        ],
+        "rotation_y_degrees": 180,
+        "symbol": "diamond"
+      },
+      {
+        "id": 4,
+        "bay_center_xz": [
+          -0.61,
+          0
+        ],
+        "rotation_y_degrees": 90,
+        "symbol": "star"
+      }
+    ],
+    "local_layout": "每个工位单独面向所属玩家旋转：左取材、中央装配、右三液体与立式压力滑条；近侧材料目录、再近侧功能栏；中心景观在个人工位内侧远方。",
+    "art_note": "生成效果图用于美术方向；工位数、局部左右方向、布局尺寸和控件语义以本设计规范及精确平面图为准。"
+  },
+  "environment": {
+    "central_world": "一个连续湖盆、浅色阶地与环湖小路；四个发射台整合在四段岸线，面积与权重相等。",
+    "club_pavilion": "低矮再生波纹金属俱乐部小屋、木码头和橙色小旗；靠景观边缘，不占中轴。",
+    "sightlines": "湖面形成低矮开敞中心；禁止中间大山、巨型火箭塔与遮挡对面真人的排行榜墙。",
+    "visual_layers": [
+      "主形体：湖面、岸线、四段平台",
+      "次形体：小屋、码头、路径、回收金属护栏",
+      "近景细节：瓶盖紧固件、回收标记、胶带边缘；避免无功能散落杂物"
+    ],
+    "materials": [
+      "奶油白再生金属",
+      "浅色石岸与木构",
+      "低饱和海松绿",
+      "青绿色水面",
+      "少量暖橙动作强调"
+    ],
+    "hardware_constraints": "水、透明瓶、玻璃 UI 分开控制透明层数；水面优先简单无实时屏幕反射材质。逐设备预算、性能与立体显示待原型验证。"
+  },
+  "visibility_and_authority": {
+    "everyone": [
+      "中央景观、共享倒数、四个发射位、真实赛况与轨迹",
+      "其他玩家已公开的火箭外观、席位数字及符号、就绪状态"
+    ],
+    "local_only": [
+      "个人完整材料目录、价格与材料详情",
+      "个人功能栏、帮助、输入键盘与蓝图弹窗",
+      "精细装配反馈与液量压力控件；是否公开构造细节遵循赛制"
+    ],
+    "orientation": "公共物体锚定共享桌面；文字以本地朝向副本显示，绑定同一份状态。中央不制作四块背靠背大屏。",
+    "interactions": "中央是观看场，不作为需要伸手够到的编辑区。个人近触与抓取留在自身工位，其他人的工位不进入本机可编辑目标。",
+    "identity": "席位数字＋形状＋颜色冗余标识；所有权颜色与主操作橙色分开。",
+    "coop": "同队非改装者显示观察态和交接入口，不出现两套可同时提交的编辑权。"
+  },
+  "phase_design": [
+    {
+      "phase": "入场",
+      "scene": "先校准真实桌面与席位；中央湖景展开，四个发射台按真实连接状态显示空席、加入、就绪。",
+      "ui": "个人近侧房间操作；共享区只显示必要房间状态。"
+    },
+    {
+      "phase": "组装",
+      "scene": "个人 1:1 瓶体可近抓；中央景观稳定。共享火箭预览仅依据赛制与实际公开状态更新。",
+      "ui": "材料横向目录＋常驻功能栏；详情在对应卡片附近打开。"
+    },
+    {
+      "phase": "动力",
+      "scene": "右侧三液体与黑／象牙白立式压力滑条位置固定。",
+      "ui": "现有动力面板替换目录；保留打气、泄压、液体选择、气体与返回。"
+    },
+    {
+      "phase": "就绪／倒数",
+      "scene": "提交后对应发射台出现明确标注的微缩展示副本；本地原尺寸装配体进入停靠态，避免两套火箭同时可抓。",
+      "ui": "就绪沿用服务器阶段；倒数取消沿用现有赛制权限，不新增任意玩家强制全局操作。"
+    },
+    {
+      "phase": "共同试飞",
+      "scene": "中央四发射位使用同一时钟；四条简洁轨迹用数字和符号识别。减少烟雾，不遮挡人脸与另一条轨迹。",
+      "ui": "个人阶段区域替换为简洁赛况；公共高度标签只保留重点，本地完整数值不堆在中心。"
+    },
+    {
+      "phase": "复盘",
+      "scene": "共享结算使用真实结果；选中轨迹强调、其余弱化，仍保留标识。",
+      "ui": "个人时间轴只控制本地查看副本；不改变真实赛果或别人的播放。保存蓝图、重试和改装保留。"
+    }
+  ],
+  "mode_mapping": {
+    "四人个人赛": "四个个人工位、四枚装配对象、四个中央发射位；当前赛制决定排名。",
+    "2v2合作赛": "保留四席位社交结构，每队一份设计、一个改装权、一个确认者；中央只启用两枚参赛火箭及两组队伍发射标识。座位与队伍分配可独立配置。",
+    "废品争夺赛": "中央有限材料池作为共享轮次展示；选材操作在当前轮到者的本地工位，仍按蛇形与真实服务器轮次结算。",
+    "淘汰观赛": "空出的编辑区收为观赛状态，席位保持，其他玩家工位不移动。"
+  },
+  "display_profiles": {
+    "VST": "主效果图使用珍珠／烟灰玻璃与有色景观；直接读取现有 PaletteLibrary 语义颜色。",
+    "OST": "独立亮色材质与现有 OST-Cyan/Amber/CoolWhite 候选配色；不依赖黑色背板、暗阴影或透明水深来分隔信息。减少无用玻璃叠层，以亮边、形状与文字状态区分交互。",
+    "OST_limit": "alpha=1 不遮挡真实光；本图不是 OST 真机成像预测。真实浅色墙面、桌面和高亮环境下仍可能低对比，必须真机校准。"
+  },
+  "co_location_and_remote": {
+    "same_room": "需要共享空间锚点、真实桌面边界、稳定席位映射、重定位与漂移校验；真实同桌玩家可见时不叠加一份虚拟头手替身。",
+    "remote": "各设备可按自身真实桌面摆放本地工位；其余席位用简洁远程头像和手部存在感，共享的是逻辑坐标和权威状态，不假设房间尺寸相同。",
+    "current_code_evidence": "现有代码支持四席位、90度相对席位映射、远程头手姿态与双人合作赛改装权；这些不等于已完成同屋共享锚点校准。"
+  },
+  "acceptance_before_implementation": [
+    "四人互不伸入相邻工位仍可完成材料选择、装配和动力准备",
+    "四向查看中央发射位均不被建筑或常驻 UI 遮挡",
+    "个人详情、键盘与菜单不会广播遮住其他人",
+    "四条轨迹能通过数字和形状区分，关闭颜色仍可辨认",
+    "本地回放不更改共享赛果或他人观看进度",
+    "2v2 保留真实编辑权与双确认规则",
+    "分别验证 VST 和 OST 的亮背景、文字与瓶体透明度",
+    "多人共享锚点、重连、丢手追踪与视线遮挡需真实设备原型测试"
+  ],
+  "references": [
+    {
+      "title": "Microsoft — Shared experiences in mixed reality",
+      "url": "https://learn.microsoft.com/en-us/windows/mixed-reality/design/shared-experiences-in-mixed-reality"
+    },
+    {
+      "title": "Microsoft — Color, light, and materials",
+      "url": "https://learn.microsoft.com/en-us/windows/mixed-reality/design/color-light-and-materials"
+    },
+    {
+      "title": "已确认 UI 设计",
+      "local": "../MRSpatialUIV1/design-spec.json"
+    },
+    {
+      "title": "已实现配色库",
+      "local": "../MRSpatialUIV1/palette-implementation.json"
+    }
+  ]
+}

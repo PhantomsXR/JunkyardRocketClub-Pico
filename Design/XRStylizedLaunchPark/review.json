@@ -1,0 +1,108 @@
+{
+  "scene": "Assets/JunkyardRocketClub/Scenes/XRAssemblyWorkshop.unity",
+  "prefab": "Assets/JunkyardRocketClub/Prefabs/Tabletop/XRAssemblyStage.prefab",
+  "artDirection": "Warm cartoon lakeside club; one central shared lake, four numbered shoreline pads, four outer assembly anchors; no virtual table or room mesh",
+  "lighting": "Warm directional key, cool fill, emissive hut windows/festoon bulbs/lanterns, 1024px baked shared contact AO, quiet gradient background; no additional realtime light shadows or post-processing",
+  "dynamics": "Shader-driven pond ripples and shoreline foam; two gently moving wind socks; four status halos; at most 24 ambient pollen particles and 96 launch mist particles; reduce motion freezes wind and clears ambient particles",
+  "audio": {
+    "layers": [
+      "local stereo music",
+      "spatial pond/wind bed",
+      "sparse spatial bird phrases"
+    ],
+    "ducking": {
+      "countdown": 0.25,
+      "flight": 0.4,
+      "normal": 1
+    },
+    "settings": "Master sound + independent music/ambience preferences; pause/focus loss suspends audio and preserves music time",
+    "composition": {
+      "originalComposition": true,
+      "bpm": 78,
+      "musicSeconds": 49.23075,
+      "sampleRate": 24000,
+      "musicPeak": 0.58,
+      "musicRMS": 0.14598279708908368,
+      "license": "Project-original synthesis, no third-party samples",
+      "files": [
+        "clubhouse-afternoon",
+        "pond-water-bed",
+        "forest-bird-phrase"
+      ]
+    }
+  },
+  "layout": {
+    "sharedIslandSizeMetres": [
+      1.5,
+      1.2076271772384644
+    ],
+    "assemblyRegionDiameterMetres": 0.6,
+    "workCentreRadiusMetres": 0.8338136076927185,
+    "adjacentCentreDistanceMetres": 1.179190512490282,
+    "launchPadsLocal": [
+      [
+        0,
+        0.081,
+        -0.355
+      ],
+      [
+        0.435,
+        0.081,
+        0
+      ],
+      [
+        0,
+        0.081,
+        0.355
+      ],
+      [
+        -0.435,
+        0.081,
+        0
+      ]
+    ],
+    "networkScope": "Presentation uses a separate pad origin per recorded player; network transport unchanged. Native avatar prefab is retained. Same-room shared-anchor alignment and four physical headsets are not validated.",
+    "localAssemblyEdgeGapMetres": 0.23000000417232513,
+    "sizeControl": "XRSharedArenaLayout Inspector: 场地宽度（米）, 近侧留白（米）; live size changes update pads, workstations and atmosphere, without scaling assembly or UI"
+  },
+  "budget": {
+    "sourceSolidTriangles": 32345,
+    "sourceWaterTriangles": 128,
+    "sharedFinishMeshes": 17,
+    "windMeshes": 2,
+    "aoAtlasPixels": [
+      1024,
+      1024
+    ],
+    "notes": "Geometry/material budgets are recorded; no Quest GPU/frame-time certification is claimed."
+  },
+  "validation": {
+    "report": "acceptance.json",
+    "passed": true,
+    "checks": 127,
+    "errors": [],
+    "buildRun": false,
+    "headsetValidated": false,
+    "followUp": "Cold-start board cache initialization fixed, then verified through normal free-play initialization and 72 captured Unity frames. Assembly-mode residual height guides also cleared.",
+    "coldStart": "cold-start-motion.json",
+    "sizeRegression": {
+      "report": "Scale/acceptance.json",
+      "passed": true,
+      "checks": 28,
+      "errors": 0
+    }
+  },
+  "references": [
+    "https://kenney.nl/assets/nature-kit",
+    "https://docs.unity.cn/Packages/com.unity.template.mr-multiplayer@1.0/manual/sample-scene.html",
+    "https://developers.meta.com/vr/documentation/unity/meta-xr-audio-sdk-features/",
+    "https://developers.meta.com/horizon/documentation/unity/unity-shared-spatial-anchors/"
+  ],
+  "editableSource": "SourceArt/XRStylizedLaunchPark/LakesideLaunchPark.blend",
+  "generator": "SourceArt/XRStylizedLaunchPark/build_shared_park.py",
+  "preview": {
+    "video": "lakeside-scene-preview.mp4",
+    "fourPlayerArrangement": "four-player-arrangement.png",
+    "music": "clubhouse-music-preview.mp3"
+  }
+}

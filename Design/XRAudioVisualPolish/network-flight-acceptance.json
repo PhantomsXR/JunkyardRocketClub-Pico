@@ -1,0 +1,26 @@
+{
+    "passed": true,
+    "buildRun": false,
+    "headsetValidated": false,
+    "failure": "",
+    "checks": [
+        "MR workshop renders native world-space UI Toolkit documents",
+        "Workshop creates no uGUI canvases, buttons, text or rendered texture bridge",
+        "Native XRI UI Toolkit input and panel input configuration are enabled",
+        "The persisted match environment checksum matches its current physics revision",
+        "Two real LAN peers start Height Challenge in the MR workshop",
+        "The MR submission passes authority validation: ",
+        "Submission visits simulation, buffering, countdown and flight before final results",
+        "Both rocket actors exist during MR countdown and actual flight",
+        "Both accepted submissions produce nonempty physical flights",
+        "Height Challenge awards measured flight scores rather than closing the room",
+        "Real multiplayer recordings stay silent during countdown and drive propulsion sound during flight",
+        "Each real MR rocket plays its flight milestones and exactly one landing contact",
+        "Real authority-generated flights display speed wisps during ascent and temporary measured height at apogee",
+        "The actual MR music reads multiplayer countdown and flight phases without requiring the solo session phase to change",
+        "Paused replay seeking does not trigger historical sounds or apogee particles",
+        "Resuming after a seek does not backfill past launch or apogee feedback",
+        "No runtime errors during multiplayer submission and flight"
+    ],
+    "errors": []
+}

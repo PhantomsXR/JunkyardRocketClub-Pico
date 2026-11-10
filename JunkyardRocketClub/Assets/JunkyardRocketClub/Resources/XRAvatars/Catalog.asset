@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68af54c59e4cb4a74bbf8d732bc241a7, type: 3}
+  m_Name: Catalog
+  m_EditorClassIdentifier: Assembly-CSharp::JunkyardRocketClub.XRAvatarCatalog
+  entries:
+  - id: crew
+    title: "\u6797\u95F4\u9886\u822A\u5458"
+    description: "\u77ED\u53D1 \xB7 \u8F7B\u88C5\u98DE\u884C\u670D"
+    prefab: {fileID: 8926738110307109465, guid: a845a6a21cc8f432f83081ec7fbd8d11, type: 3}
+    portrait: {fileID: 2800000, guid: 9b16ba3d88595457283ff5def5d56e50, type: 3}
+    thumbnail: {fileID: 2800000, guid: e19f4bb10ab7846a0ba19f7ac8a2a8ec, type: 3}
+  - id: nova
+    title: "\u661F\u91CE\u63A2\u7D22\u8005"
+    description: "\u76D8\u53D1 \xB7 \u8C61\u7259\u767D\u98DE\u884C\u670D"
+    prefab: {fileID: 70291557990698185, guid: 114dcda49447045a88bc9451a4c80b6c, type: 3}
+    portrait: {fileID: 2800000, guid: 202fbcca7809b4714ab4c6f35406c154, type: 3}
+    thumbnail: {fileID: 2800000, guid: 6d237fe578d5546a18746b927ae5de57, type: 3}
+  - id: chief
+    title: "\u5DE5\u574A\u8001\u8239\u957F"
+    description: "\u6D53\u987B \xB7 \u590D\u53E4\u94DC\u8272\u62A4\u7532"
+    prefab: {fileID: 7332532317433073939, guid: eaceedb31dccc48adb837a4c3f4931aa, type: 3}
+    portrait: {fileID: 2800000, guid: d8aab68722b7e4375ac3818b448a3676, type: 3}
+    thumbnail: {fileID: 2800000, guid: 5ab62c8b4a8e94707941c6aff0040688, type: 3}
+  - id: maker
+    title: "\u6D46\u679C\u673A\u68B0\u5E08"
+    description: "\u5377\u53D1 \xB7 \u6D46\u679C\u8272\u98DE\u884C\u670D"
+    prefab: {fileID: 1885356804512269341, guid: b69c6da06b8d8427a9819d5836a07eee, type: 3}
+    portrait: {fileID: 2800000, guid: 6a02075acdbeb44689b18c240d882bf9, type: 3}
+    thumbnail: {fileID: 2800000, guid: ca971af4a79b34656b52e5007fb9b8bf, type: 3}
+  - id: sentinel
+    title: "\u66AE\u7D2B\u5B88\u671B\u8005"
+    description: "\u957F\u53D1 \xB7 \u7D2B\u94F6\u8272\u91CD\u88C5"
+    prefab: {fileID: 1429190814238626310, guid: 307443656032b45709843a80112c07dd, type: 3}
+    portrait: {fileID: 2800000, guid: e79bc4fe7d3014472b317fb7a1bcd89c, type: 3}
+    thumbnail: {fileID: 2800000, guid: 2a8454fb08797499fb9ceb22755013f0, type: 3}
+  - id: fox
+    title: "\u767D\u72D0\u98DE\u884C\u5458"
+    description: "\u767D\u72D0\u9762\u5177 \xB7 \u539F\u8272\u98DE\u884C\u670D"
+    prefab: {fileID: 3731291968343736521, guid: c2df6ef1559954a7dbd5230db6ed9829, type: 3}
+    portrait: {fileID: 2800000, guid: 4d441ac0a121941c39f07bd63260fb48, type: 3}
+    thumbnail: {fileID: 2800000, guid: 5d4b13917925c4865a1faa328c545d88, type: 3}
