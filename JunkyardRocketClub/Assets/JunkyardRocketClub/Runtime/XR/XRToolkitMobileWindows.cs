@@ -8,6 +8,11 @@ namespace JunkyardRocketClub
     public sealed partial class XRToolkitWorkshopUI
     {
         HeightWorkshopUI mobileUI;Surface mobileSurface;bool openingMobile;
+        VisualElement mobileDialog;
+        MeshRenderer friendsWindowDepth;
+        Mesh friendsWindowDepthMesh;
+        Material friendsWindowDepthMaterial;
+        static readonly int FriendsWindowDepthRect=Shader.PropertyToID("_DialogRect");
         readonly HashSet<VisualElement> mobileAdopted=new();
         readonly Dictionary<VisualElement,int> mobileSelected=new();
         VisualElement choiceMenu;float mobileScale=1;bool? mobileTabletop;bool blueprintAlignmentQueued;
@@ -144,8 +149,61 @@ namespace JunkyardRocketClub
 
                 }
                 if(mobileAdopted.Add(area)){Theme(area,XRUIColorRole.WindowText);if(area.name!="friends-layer"){Theme(area,XRUIColorRole.WindowSurface,1);Theme(area,XRUIColorRole.WindowRule,2);}}
+                if(area.name=="modal-dialog")
+                {
+                    mobileDialog=area;
+                    var fill=Colour(XRUIColorRole.WindowSurface);
+                    if(area.ClassListContains("friends-entry-dialog"))fill.a=1;
+                    area.style.backgroundColor=fill;
+                }
             }
             SyncMobileVisibility();
+        }
+        void UpdateFriendsWindowDepth()
+        {
+            // The world-space UI fill does not write depth. Give the opaque
+            // friends dialog depth before the bottle's transparent passes.
+            bool visible=mobileSurface!=null&&mobileSurface==Popup&&mobileSurface.Visible&&mobileSurface.IntroAt<0&&
+                mobileDialog!=null&&mobileDialog.ClassListContains("friends-entry-dialog")&&
+                mobileDialog.resolvedStyle.opacity>=.999f&&mobileDialog.resolvedStyle.display!=DisplayStyle.None;
+            if(!visible)
+            {
+                if(friendsWindowDepth)friendsWindowDepth.enabled=false;
+                return;
+            }
+
+            var root=mobileSurface.Root;
+            var bounds=root.WorldToLocal(mobileDialog.worldBound);
+            if(!(bounds.width>0&&bounds.height>0))
+            {
+                if(friendsWindowDepth)friendsWindowDepth.enabled=false;
+                return;
+            }
+            if(!friendsWindowDepth)
+            {
+                var shader=Resources.Load<Shader>("XRUI/FriendsWindowDepth");
+                if(!shader)return;
+                var depth=new GameObject("Friends dialog depth"){layer=mobileSurface.Document.gameObject.layer};
+                depth.transform.SetParent(mobileSurface.Transform,false);
+                friendsWindowDepthMesh=new Mesh{name="Friends dialog depth quad"};
+                friendsWindowDepthMesh.vertices=new[]{new Vector3(-.5f,-.5f,0),new Vector3(.5f,-.5f,0),new Vector3(.5f,.5f,0),new Vector3(-.5f,.5f,0)};
+                friendsWindowDepthMesh.uv=new[]{Vector2.zero,Vector2.right,Vector2.one,Vector2.up};
+                friendsWindowDepthMesh.triangles=new[]{0,1,2,0,2,3};
+                depth.AddComponent<MeshFilter>().sharedMesh=friendsWindowDepthMesh;
+                friendsWindowDepth=depth.AddComponent<MeshRenderer>();
+                friendsWindowDepth.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
+                friendsWindowDepth.receiveShadows=false;
+                friendsWindowDepthMaterial=new Material(shader);
+                friendsWindowDepth.sharedMaterial=friendsWindowDepthMaterial;
+            }
+            var center=bounds.center;
+            var size=mobileSurface.Size;
+            // Leave the UI plane in front of the mask, including on both XR eyes.
+            friendsWindowDepth.transform.localPosition=new Vector3((center.x-size.x*.5f)/500,(size.y*.5f-center.y)/500,.001f);
+            friendsWindowDepth.transform.localScale=new Vector3(bounds.width/500,bounds.height/500,1);
+            friendsWindowDepthMaterial.SetVector(FriendsWindowDepthRect,new Vector4(bounds.width,bounds.height,
+                mobileDialog.resolvedStyle.borderTopLeftRadius,0));
+            friendsWindowDepth.enabled=true;
         }
         void QueueBlueprintAlignment()
         {

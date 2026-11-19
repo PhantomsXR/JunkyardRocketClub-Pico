@@ -371,6 +371,8 @@ Button { transition-property:background-color,border-color; transition-duration:
 #collection-open .club-icon { left:15px; top:14px; }
 #settings-open { width:48px; min-width:48px; height:48px; padding:0; }
 #settings-open .club-icon { left:12px; top:12px; width:23px; height:23px; }
+.desktop #top-bar > #settings-open { height:52px; }
+.desktop #top-bar > #settings-open .club-icon { top:50%; translate:0 -50%; }
 .result-panel { left:100px; right:100px; top:82px; bottom:95px; }
 .result-hero { width:43%; padding:55px 46px; }
 .result-detail { padding:40px 46px; }

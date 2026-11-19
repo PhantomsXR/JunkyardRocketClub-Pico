@@ -47,7 +47,7 @@ namespace JunkyardRocketClub
             Bind("modal-dismiss",CloseModal);
             root.Q("points").RegisterCallback<ClickEvent>(_=>OpenEconomy());root.Q("points").tooltip="金币、实验委托与收藏商店";
             root.Q("points").focusable=true;root.Q("points").tabIndex=0;root.Q("points").RegisterCallback<KeyDownEvent>(e=>{if(e.keyCode==KeyCode.Return||e.keyCode==KeyCode.Space){OpenEconomy();e.StopPropagation();}});
-            SetSpatialConsole(!(S.rig.desktop||Touch));hud.EnableInClassList("touch",Touch);
+            SetSpatialConsole(!(S.rig.desktop||Touch));hud.EnableInClassList("touch",Touch);hud.EnableInClassList("desktop",S.rig.desktop&&!Touch);
             thumbnails=gameObject.AddComponent<HeightBlueprintPreview>();thumbnails.Setup(S);
             Bind("primary",Primary);Bind("countdown-cancel",()=>owner.Advance());Bind("bench-back",Back);Bind("undo",Undo);Bind("redo",()=>S.RedoDesign());
             Bind("toast-undo",()=>{if(toastUndo!=null){var action=toastUndo;toastUndo=null;if(Touch)toastUntil=0;action();}else if(!Touch)Undo();});

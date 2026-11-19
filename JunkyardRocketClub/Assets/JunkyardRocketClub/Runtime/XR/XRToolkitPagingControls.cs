@@ -24,7 +24,7 @@ namespace JunkyardRocketClub
         (string id,string title,string icon)[] MenuEntries()
         {
             var entries=RoomMode?new[]{("room-members","成员","users"),("room-rules","规则","book"),("settings-open","帮助","help"),("room-leave","离开房间","exit")}:
-                new[]{("ranking-open","俱乐部","users"),("collection-open","蓝图","book"),("friends-open","多人","account"),("avatar-open","形象","account"),("settings-open","帮助","help"),("goal-open","目标","target"),("play-mode","模式","grid")};
+                new[]{("ranking-open","俱乐部","trophy"),("collection-open","蓝图","book"),("friends-open","多人","users"),("avatar-open","形象","account"),("settings-open","帮助","help"),("goal-open","目标","target"),("play-mode","模式","grid")};
             if(RoomMode&&Club.Friends.InRoom&&Club.Friends.Network.State.mode==Multiplayer.HeightMatchMode.TeamCoop)entries=entries.Concat(new[]{("room-teams","换队","users")}).ToArray();
             if(FreeRoomActive)entries=entries.Where(e=>e.Item1!="friends-open").ToArray();
             if(Club.Rankings.Participating)entries=entries.Where(e=>e.Item1!="play-mode").ToArray();

@@ -212,6 +212,7 @@ namespace JunkyardRocketClub
             if(lost<0)return;foreach(var target in targets)if(target.HasPointerCapture(lost))target.ReleasePointer(lost);captured.Remove(lost);
         }
         void Update(){if(!ready||!facade||Table.Spatial==null)return;for(int i=scrollGestures.Count-1;i>=0;i--){var gesture=scrollGestures[i];gesture.Tick(Time.unscaledDeltaTime);if(!gesture.Attached)scrollGestures.RemoveAt(i);}CancelLostPointers();TickRokidMenuPlacement();TickWalletFeedback();AnimatePresentation();TickMicroMotion();TickResultRewardAudio();AnimateCenteredTiles();AnimateRow();if(roomConnectionSurface!=null&&roomConnectionSurface.Visible)roomConnectionSpinner?.MarkDirtyRepaint();SyncMaterialTag();TickMemberVoiceTooltip();RefreshPartApproach();PositionAssemblyGoal();PositionWallet();PositionTutorial();TickNotification();TickWindowGuide();if(Time.unscaledTime<next)return;next=Time.unscaledTime+.05f;Refresh();}
-        void OnDestroy(){DisposeNotifications();EndAvatarEditing(false);DisposeAssemblyGoal();DisposeTutorial();DisposePartApproach();foreach(var s in surfaces.ToArray())Remove(s);if(mobileUI)Destroy(mobileUI);if(settings)Destroy(settings);}
+        void LateUpdate(){UpdateFriendsWindowDepth();}
+        void OnDestroy(){DisposeNotifications();EndAvatarEditing(false);DisposeAssemblyGoal();DisposeTutorial();DisposePartApproach();foreach(var s in surfaces.ToArray())Remove(s);if(mobileUI)Destroy(mobileUI);if(friendsWindowDepthMesh)Destroy(friendsWindowDepthMesh);if(friendsWindowDepthMaterial)Destroy(friendsWindowDepthMaterial);if(settings)Destroy(settings);}
     }
 }

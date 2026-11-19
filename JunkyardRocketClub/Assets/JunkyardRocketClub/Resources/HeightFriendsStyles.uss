@@ -278,6 +278,7 @@
 .friend-time-low .friend-build-clock { color:rgb(245,196,83); }
 #friends-build-rules { align-self:center; }
 #friends-open { flex-shrink:0; margin-left:12px; }
+.desktop #top-bar > #friends-open { height:52px; }
 #friends-open.friend-entry-icon { padding-left:0; padding-right:0; }
 #friends-open.friend-entry-icon > .club-icon { left:15px; }
 .hud-top > .brand { flex-shrink:1; min-width:0; }
