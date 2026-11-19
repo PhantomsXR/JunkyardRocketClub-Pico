@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" data-copy-content="description" content="在《破烂火箭社》里用旧瓶子造水火箭，探索 47 种材料，约好友到湖边试飞。支持 PC、手机和 Meta Quest XR。">
+  <meta name="theme-color" content="#f9f9f7">
+  <title data-copy="title">破烂火箭社 · Junkyard Rocket Club</title>
+  <link rel="icon" type="image/png" href="assets/club-icon.png">
+  <style>
+    :root {
+      color-scheme: light;
+      /* USWDS system tokens: https://designsystem.digital.gov/design-tokens/color/system-tokens/ */
+      --paper: #f9f9f7; /* gray-warm-2 */
+      --surface: #fcfcfb; /* gray-warm-1 */
+      --ink: #193324; /* mint-80 */
+      --ink-soft: #37493b; /* green-cool-70 */
+      --green: #286846; /* mint-60 */
+      --tint: #ecf3ec; /* green-cool-5 */
+      --muted: #dbebde; /* green-cool-10 */
+      --line: #b4d0b9; /* green-cool-20 */
+      --gold: #ffbe2e; /* gold-20v */
+      --gold-hover: #ffe396; /* gold-10v */
+      --focus: #005ea2; /* blue-warm-60v */
+      --radius: .875rem;
+      --gutter: clamp(1.25rem, 2.5vw, 2rem);
+      --section-space: clamp(3rem, 5.5vw, 5.5rem);
+      --split: minmax(0, 5fr) minmax(0, 7fr);
+      --sans: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.65;
+    }
+
+    a { color: inherit; }
+
+    :is(a, button, select, video):focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 4px;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: min(100% - 5rem, 80rem);
+      margin-inline: auto;
+    }
+
+    .site-header { border-bottom: 1px solid var(--line); }
+
+    .header-content {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      align-items: center;
+      gap: .25rem clamp(1rem, 3vw, 2.5rem);
+      min-height: 4.75rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      justify-self: start;
+      min-width: 0;
+      gap: .75rem;
+      text-decoration: none;
+    }
+
+    .brand img { flex: none; border-radius: .7rem; }
+
+    .brand strong {
+      display: block;
+      font-size: 1.125rem;
+      line-height: 1.2;
+      font-weight: 800;
+    }
+
+    .brand span {
+      display: block;
+      margin-top: .2rem;
+      color: var(--ink-soft);
+      font-family: system-ui, sans-serif;
+      font-size: .8125rem;
+      line-height: 1.2;
+    }
+
+    html:not(:lang(zh)) .brand span { display: none; }
+
+    .site-nav {
+      display: flex;
+      gap: clamp(.75rem, 2.15vw, 1.875rem);
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      font-size: .9375rem;
+      font-weight: 700;
+      text-decoration-color: transparent;
+      text-underline-offset: .35em;
+      line-height: 1.2;
+    }
+
+    .nav-link:hover { text-decoration-color: currentColor; }
+
+    .language-control {
+      position: relative;
+      justify-self: end;
+    }
+
+    .language-control:not([hidden])::after {
+      content: "";
+      position: absolute;
+      top: calc(50% - .25rem);
+      right: .85rem;
+      width: .45rem;
+      height: .45rem;
+      border-right: 2px solid;
+      border-bottom: 2px solid;
+      transform: rotate(45deg);
+      pointer-events: none;
+    }
+
+    .language-switch {
+      appearance: none;
+      min-height: 2.75rem;
+      max-width: 100%;
+      padding: .4rem 1.9rem .4rem .75rem;
+      border: 1px solid var(--line);
+      border-radius: .6rem;
+      background: var(--surface);
+      color: var(--ink);
+      font: 700 .9375rem/1.15 var(--sans);
+      cursor: pointer;
+    }
+
+    .language-switch:hover { background: var(--tint); }
+
+    .hero-content {
+      display: grid;
+      grid-template-columns: var(--split);
+      align-items: center;
+      gap: var(--gutter);
+      padding-block: clamp(2.75rem, 4vw, 4.25rem) clamp(3.25rem, 5vw, 5rem);
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(3.125rem, 5.3vw, 5rem);
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -.045em;
+      text-wrap: balance;
+      overflow-wrap: anywhere;
+    }
+
+    .hero h1 span { display: block; }
+    .hero h1 span:last-child { color: var(--green); }
+
+    html:not(:is(:lang(zh), :lang(ja), :lang(ko))) .hero h1 {
+      font-size: clamp(2.25rem, 4.25vw, 4.25rem);
+      letter-spacing: -.045em;
+    }
+
+    .hero p {
+      max-width: 22em;
+      margin: 1.5rem 0 1.875rem;
+      color: var(--ink-soft);
+      font-size: clamp(1rem, 1.4vw, 1.1875rem);
+      line-height: 1.85;
+    }
+
+    .hero .platforms {
+      margin: 1.4rem 0 0;
+      font-size: .9375rem;
+      font-weight: 700;
+    }
+
+    .hero-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 3.375rem;
+      padding: .65rem 1.45rem;
+      border: 1px solid var(--ink);
+      border-radius: .7rem;
+      background: var(--gold);
+      box-shadow: 0 3px 0 var(--ink);
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .hero-link:hover { background: var(--gold-hover); }
+
+    .hero-link:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--ink);
+    }
+
+    .hero-art {
+      min-width: 0;
+      margin: 0;
+      padding: .375rem;
+      border: 1px solid var(--line);
+      border-radius: calc(var(--radius) + .375rem);
+      background: var(--surface);
+      box-shadow: 0 14px 34px #19332415;
+    }
+
+    .hero-art video {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius);
+      background: var(--ink);
+    }
+
+    .gameplay {
+      padding-block: var(--section-space);
+      background: var(--ink);
+      color: var(--surface);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: .4rem 1.5rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .section-heading h2 { margin: 0; }
+
+    .section-heading p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .9375rem;
+    }
+
+    .gameplay-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .75rem var(--gutter);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .gameplay-step img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border: 1px solid var(--green);
+      border-radius: var(--radius);
+      background: var(--ink-soft);
+    }
+
+    .gameplay-step h3 {
+      margin: 1rem 0 .3rem;
+      font-size: 1.25rem;
+      line-height: 1.4;
+    }
+
+    .gameplay-step p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    .science, .catalog, .features {
+      padding-block: var(--section-space);
+    }
+
+    .science-layout, .quest-layout {
+      display: grid;
+      grid-template-columns: var(--split);
+      align-items: start;
+      gap: var(--gutter);
+    }
+
+    .section-title {
+      margin: 0 0 1rem;
+      font-size: clamp(1.875rem, 3.4vw, 3rem);
+      line-height: 1.25;
+      letter-spacing: -.035em;
+      text-wrap: balance;
+    }
+
+    .section-copy {
+      max-width: 37em;
+      margin: 0 0 1rem;
+      color: var(--ink-soft);
+      line-height: 1.8;
+    }
+
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      color: var(--green);
+      font-weight: 800;
+      text-underline-offset: .3em;
+    }
+
+    .science-factors {
+      margin: .85rem 0 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .science-factors div { padding-block: 1rem; }
+    .science-factors div + div { border-top: 1px solid var(--line); }
+    .science-factors dt { font-size: 1.125rem; font-weight: 800; }
+    .science-factors dd { margin: .25rem 0 0; color: var(--ink-soft); }
+
+    .rocket-demo {
+      margin: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .rocket-demo canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 8 / 5;
+      background: var(--ink);
+    }
+
+    .demo-caption {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: .9rem 1.25rem;
+      padding: clamp(1rem, 2vw, 1.5rem);
+    }
+
+    .demo-status { min-height: 5.5rem; }
+    .demo-status strong { display: block; font-size: 1.125rem; }
+    .demo-status p { margin: .25rem 0 0; color: var(--ink-soft); }
+
+    .demo-action {
+      flex: 0 0 auto;
+      min-height: 2.75rem;
+      max-width: 100%;
+      padding: .5rem .95rem;
+      border: 1px solid var(--ink);
+      border-radius: .6rem;
+      background: var(--gold);
+      color: var(--ink);
+      font: 750 .9375rem/1.25 var(--sans);
+      cursor: pointer;
+    }
+
+    .demo-action:hover { background: var(--gold-hover); }
+
+    .catalog {
+      border-block: 1px solid var(--muted);
+      background: var(--tint);
+    }
+
+    .catalog-stats, .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .75rem var(--gutter);
+    }
+
+    .catalog-stat {
+      padding: clamp(1.25rem, 3vw, 2rem) clamp(1.25rem, 3.3vw, 2.5rem);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .catalog-stat h3 {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: .3rem .65rem;
+      margin: 0 0 .65rem;
+      font-size: 1.125rem;
+    }
+
+    .catalog-stat strong {
+      color: var(--green);
+      font: 800 clamp(2.75rem, 5vw, 4.5rem)/1 system-ui, sans-serif;
+      letter-spacing: -.06em;
+    }
+
+    .catalog-stat p, .feature-card p { margin: 0; color: var(--ink-soft); }
+
+    .quest-layout {
+      align-items: center;
+      margin-bottom: clamp(2rem, 4vw, 3rem);
+    }
+
+    .quest-layout img, .feature-card img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--muted);
+    }
+
+    .quest-layout img {
+      aspect-ratio: 16 / 10;
+      object-position: center 15%;
+    }
+
+    .feature-card h3, .languages h3 {
+      margin: .9rem 0 .3rem;
+      font-size: 1.25rem;
+    }
+
+    .languages {
+      margin-top: clamp(2rem, 4vw, 3rem);
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .native-languages {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .15rem 1rem;
+      margin: .4rem 0 0;
+      padding: 0;
+      color: var(--ink-soft);
+      list-style: none;
+    }
+
+    @supports (grid-template-rows: subgrid) {
+      @media (min-width: 48.001rem) {
+        .gameplay-step, .feature-card {
+          display: grid;
+          grid-row: span 3;
+          grid-template-rows: subgrid;
+        }
+
+        .gameplay-step h3, .feature-card h3 { margin: 0; }
+      }
+    }
+
+    @media (max-width: 60rem) {
+      .hero h1 { font-size: clamp(2.25rem, 6vw, 4rem); }
+    }
+
+    @media (max-width: 48rem) {
+      .container { width: calc(100% - 3rem); }
+
+      .header-content {
+        grid-template-columns: 1fr auto;
+        padding-top: .8rem;
+      }
+
+      .site-nav {
+        grid-row: 2;
+        grid-column: 1 / -1;
+        gap: .25rem 1.125rem;
+        flex-wrap: wrap;
+      }
+
+      .language-control { grid-column: 2; grid-row: 1; }
+
+      .hero-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .hero h1 { font-size: clamp(2.65rem, 9vw, 4.375rem); }
+      html:not(:is(:lang(zh), :lang(ja), :lang(ko))) .hero h1 {
+        font-size: clamp(2rem, 8vw, 3.75rem);
+      }
+
+      .hero p { margin-block: 1rem 1.35rem; }
+
+      .gameplay-grid, .science-layout, .quest-layout, .catalog-stats, .feature-grid {
+        grid-template-columns: 1fr;
+        gap: 1.875rem;
+      }
+
+      .gameplay-step h3 { margin-top: .8rem; }
+    }
+
+    @media (max-width: 24rem) {
+      .container { width: calc(100% - 2rem); }
+      .header-content { gap: .35rem .65rem; }
+      .brand { gap: .5rem; }
+      .language-switch { max-width: 9.75rem; }
+      .demo-caption { flex-direction: column; }
+      .demo-status { min-height: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="brand" href="#top">
+        <img src="assets/club-icon.png" alt="" width="42" height="42">
+        <div>
+          <strong data-copy="brand">破烂火箭社</strong>
+          <span lang="en">Junkyard Rocket Club</span>
+        </div>
+      </a>
+      <nav class="site-nav" aria-label="页面导航" data-copy-label="navigation">
+        <a class="nav-link" href="#gameplay" data-copy="gameplayNav">玩法</a>
+        <a class="nav-link" href="#science" data-copy="scienceNav">水火箭原理</a>
+        <a class="nav-link" href="#features" data-copy="featuresNav">游戏特色</a>
+      </nav>
+      <div class="language-control" id="language-control" hidden>
+        <select class="language-switch" id="language-switch" aria-label="网页语言" data-copy-label="languageLabel">
+          <option value="zh-Hans" lang="zh-Hans">简体中文</option>
+          <option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+          <option value="en" lang="en">English</option>
+          <option value="ja" lang="ja">日本語</option>
+          <option value="ko" lang="ko">한국어</option>
+          <option value="fr" lang="fr">Français</option>
+          <option value="de" lang="de">Deutsch</option>
+          <option value="es" lang="es">Español</option>
+          <option value="pt-BR" lang="pt-BR">Português (Brasil)</option>
+          <option value="it" lang="it">Italiano</option>
+          <option value="ru" lang="ru">Русский</option>
+          <option value="id" lang="id">Bahasa Indonesia</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="headline">
+      <div class="container hero-content">
+        <div>
+          <h1 id="headline">
+            <span data-copy="heroFirst">谁的破烂</span>
+            <span data-copy="heroLast">飞得最高？</span>
+          </h1>
+          <p data-copy="heroCopy">把旧瓶子拼成水火箭。在湖边试飞，回工坊改装，再挑战一次自己的最高纪录。</p>
+          <a class="hero-link" href="#gameplay" data-copy="heroLink">看看怎么玩</a>
+          <p class="platforms" data-copy="platforms">PC · 手机 · Meta Quest XR</p>
+        </div>
+        <figure class="hero-art">
+          <video id="hero-film" controls playsinline muted preload="metadata"
+            poster="assets/flight-comparison-poster.jpg" width="1280" height="720"
+            aria-label="两次实机试飞对照。第一次飞歪，换一片尾翼后飞得更稳、更高，片尾展示两次成绩，分别为 13.9 米和 16.8 米。"
+            data-copy-label="heroFilmLabel">
+            <source src="assets/flight-comparison.mp4" type="video/mp4">
+          </video>
+        </figure>
+      </div>
+    </section>
+
+    <section id="gameplay" class="gameplay" aria-labelledby="gameplay-heading">
+      <div class="container">
+        <div class="section-heading">
+          <h2 id="gameplay-heading" class="section-title" data-copy="gameplayTitle">从工作台到天空</h2>
+          <p data-copy="screenshots">实机画面</p>
+        </div>
+        <ul class="gameplay-grid" role="list">
+          <li class="gameplay-step">
+            <img src="assets/workbench.jpg" alt="工坊的材料栏里陈列着多种尾翼，右侧显示部件详情。" data-copy-alt="assemblyAlt" width="1280" height="720" loading="lazy" decoding="async">
+            <h3 data-copy="assemblyTitle">用旧瓶子组装</h3>
+            <p data-copy="assemblyCopy">挑选瓶体、尾翼和喷嘴，拼出自己的水火箭。</p>
+          </li>
+          <li class="gameplay-step">
+            <img src="assets/flight.jpg" alt="装好的水火箭立在工作台上，右侧有水量和压力调节。" data-copy-alt="launchAlt" width="1280" height="720" loading="lazy" decoding="async">
+            <h3 data-copy="launchTitle">去湖边试飞</h3>
+            <p data-copy="launchCopy">调好水量和压力，发射后看看它能飞多高。</p>
+          </li>
+          <li class="gameplay-step">
+            <img src="assets/flight-report.jpg" alt="试飞结果显示最高 27.8 米，并指出瓶体落地时损坏。" data-copy-alt="reportAlt" width="1280" height="720" loading="lazy" decoding="async">
+            <h3 data-copy="reportTitle">看报告，再改装</h3>
+            <p data-copy="reportCopy">看飞行高度和损坏原因，回工坊换个零件，再飞一次。</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="science" class="science" aria-labelledby="science-heading">
+      <div class="container science-layout">
+        <div>
+          <h2 id="science-heading" class="section-title" data-copy="scienceTitle">水火箭为什么能飞？</h2>
+          <p class="section-copy" data-copy="scienceCopy">NASA 的 STEM 教学活动用瓶装水火箭演示牛顿运动定律。压缩空气把水从喷嘴推出，水向下喷，火箭受到向上的推力。这就是牛顿第三定律。</p>
+          <a class="text-link" href="https://www.nasa.gov/stem-content/activity-four-optimize-a-water-rocket-engine/" data-copy="nasaLink">阅读 NASA 水火箭教学活动</a>
+          <dl class="science-factors">
+            <div>
+              <dt data-copy="waterTitle">水量和气压</dt>
+              <dd data-copy="waterCopy">水多了会增加起飞重量，也会挤占压缩空气的空间。在工坊分别改变水量和气压，看看高度怎么变。</dd>
+            </div>
+            <div>
+              <dt data-copy="nozzleTitle">喷嘴和推力</dt>
+              <dd data-copy="nozzleCopy">喷嘴大小会影响排水速度和推力持续的时间。</dd>
+            </div>
+            <div>
+              <dt data-copy="finsTitle">尾翼和稳定性</dt>
+              <dd data-copy="finsCopy">尾翼帮助火箭保持方向，形状和位置也会影响阻力。</dd>
+            </div>
+          </dl>
+        </div>
+        <figure class="rocket-demo" id="rocket-demo" hidden>
+          <canvas id="rocket-canvas" width="800" height="500" role="img" aria-label="水火箭发射过程示意图" data-copy-label="demoAlt"></canvas>
+          <figcaption class="demo-caption">
+            <div class="demo-status" aria-live="polite" aria-atomic="true">
+              <strong id="demo-phase"></strong>
+              <p id="demo-explanation"></p>
+            </div>
+            <button class="demo-action" id="demo-action" type="button"></button>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="catalog" class="catalog" aria-labelledby="catalog-heading">
+      <div class="container">
+        <h2 id="catalog-heading" class="section-title" data-copy="catalogTitle">火箭能有多少种造法？</h2>
+        <div class="catalog-stats">
+          <article class="catalog-stat">
+            <h3><strong>47</strong> <span data-copy="partsLabel">种材料与道具</span></h3>
+            <p data-copy="partsCopy">共八类，包括瓶体、头锥、尾翼、喷嘴、加固件、配重、连接件，以及降落伞等功能件。</p>
+          </article>
+          <article class="catalog-stat">
+            <h3><strong>280</strong> <span data-copy="buildsLabel">种基础单瓶搭配</span></h3>
+            <p data-copy="buildsCopy">10 种瓶体 × 4 种喷嘴 × 7 种尾翼。换头锥、增减尾翼、加装道具或连接多瓶，还能搭出更多方案。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="features" aria-labelledby="features-heading">
+      <div class="container">
+        <div class="quest-layout">
+          <div>
+            <h2 id="features-heading" class="section-title" data-copy="questTitle">用 Meta Quest 走进工坊</h2>
+            <p class="section-copy" data-copy="questCopy">在 Quest XR 版中，拿起瓶体、尾翼和喷嘴，在三维空间里对准接口装上。发射后，看火箭从桌面湖畔模型上升空。</p>
+          </div>
+          <img src="assets/quest.jpg" alt="Quest XR 画面中，已组装的水火箭悬在桌面湖畔模型前。" data-copy-alt="questAlt" width="1440" height="1040" loading="lazy" decoding="async">
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <img src="assets/multiplayer.jpg" alt="创建好友房间的界面列出六种比赛模式。" data-copy-alt="multiplayerAlt" width="1280" height="720" loading="lazy" decoding="async">
+            <h3 data-copy="multiplayerTitle">2–4 人好友赛</h3>
+            <p data-copy="multiplayerCopy">创建或加入局域网房间，在高度争霸、2v2 合作、废品争夺等六种模式中同场试飞。公开匹配已在开发环境完成验证。</p>
+          </article>
+          <article class="feature-card">
+            <img src="assets/leaderboard.jpg" alt="Quest XR 中的俱乐部排行榜显示玩家的飞行高度和名次。" data-copy-alt="leaderboardAlt" width="1440" height="1020" loading="lazy" decoding="async">
+            <h3 data-copy="leaderboardTitle">俱乐部高度榜</h3>
+            <p data-copy="leaderboardCopy">参加每周挑战，查看榜首、附近名次和长期纪录。在线榜单目前用于开发版测试。</p>
+          </article>
+        </div>
+        <div class="languages">
+          <h3 data-copy="languagesTitle">游戏和网页支持 12 种语言</h3>
+          <ul class="native-languages" id="native-languages" role="list"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="locales.js" defer></script>
+  <script src="water-rocket.js" defer></script>
+  <script src="landing.js" defer></script>
+</body>
+</html>
