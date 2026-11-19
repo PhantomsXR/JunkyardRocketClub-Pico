@@ -1,0 +1,57 @@
+{
+  "$schema": "https://ugs-config-schemas.unity3d.com/v1/matchmaker/matchmaker-queue.schema.json",
+  "name": "jrc-public",
+  "enabled": true,
+  "maxPlayersPerTicket": 1,
+  "defaultPool": {
+    "name": "public-rooms",
+    "enabled": true,
+    "timeoutSeconds": 90,
+    "matchHosting": {
+      "type": "MatchId"
+    },
+    "matchLogic": {
+      "name": "Compatible public rooms",
+      "backfillEnabled": false,
+      "matchDefinition": {
+        "teams": [
+          {
+            "name": "Players",
+            "teamCount": {
+              "min": 1,
+              "max": 1
+            },
+            "playerCount": {
+              "min": 4,
+              "max": 4,
+              "relaxations": [
+                {
+                  "type": "RangeControl.ReplaceMin",
+                  "ageType": "Oldest",
+                  "atSeconds": 6,
+                  "value": 3
+                },
+                {
+                  "type": "RangeControl.ReplaceMin",
+                  "ageType": "Oldest",
+                  "atSeconds": 12,
+                  "value": 2
+                }
+              ]
+            }
+          }
+        ],
+        "matchRules": [
+          {
+            "name": "Same room and content version",
+            "type": "Equality",
+            "source": "Players.CustomData.compatibility",
+            "enableRule": true
+          }
+        ]
+      }
+    },
+    "variants": []
+  },
+  "filteredPools": []
+}

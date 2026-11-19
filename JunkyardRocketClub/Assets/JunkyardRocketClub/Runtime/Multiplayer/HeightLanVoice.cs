@@ -28,10 +28,10 @@ namespace JunkyardRocketClub.Multiplayer
         public int VoiceReceiveQueueDrops=>voiceConnection?.RealtimeFramesDropped??0;
         public event Action<string,float[],int,int> VoicePacketReceived;
         string VoiceEndpoint()
-        {if(voiceServer==null)throw new InvalidOperationException("Room voice endpoint is not ready");return MakeInvite(advertisedAddress,voiceServer.Port,voiceServer.Fingerprint);}
+        {if(IsPublic)return null;if(voiceServer==null)throw new InvalidOperationException("Room voice endpoint is not ready");return MakeInvite(advertisedAddress,voiceServer.Port,voiceServer.Fingerprint);}
         public void EnableVoice(bool enabled)
         {
-            if(voiceEnabled==enabled)return;voiceEnabled=enabled;CloseVoiceClient();voiceRetryAt=0;
+            if(IsPublic||voiceEnabled==enabled)return;voiceEnabled=enabled;CloseVoiceClient();voiceRetryAt=0;
         }
         void CloseVoiceClient(){voiceGeneration++;voiceSendDrops+=voiceOutgoing?.Dropped??0;voiceOutgoing?.Dispose();voiceOutgoing=null;voiceConnection?.Dispose();voiceConnection=null;voiceWelcomed=false;heardVoiceEpochs.Clear();heardVoiceSequences.Clear();}
         void VoiceWelcome(string invite)

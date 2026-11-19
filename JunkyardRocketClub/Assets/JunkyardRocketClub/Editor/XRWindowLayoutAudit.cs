@@ -127,7 +127,9 @@ namespace JunkyardRocketClub.Editor
             var friends=club.Friends;bool wasEnabled=friends.enabled;var presence=s.Tabletop.GetComponent<XRTabletopPresence>();bool presenceWasEnabled=presence&&presence.enabled;if(presence)presence.enabled=false;var net=club.gameObject.AddComponent<HeightLanSession>();net.enabled=false;friends.enabled=false;
             void Set(object target,string name,object value)=>target.GetType().GetProperty(name,BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic).SetValue(target,value);
             var transport=(ObserverTlsConnection)FormatterServices.GetUninitializedObject(typeof(ObserverTlsConnection));
-            typeof(HeightLanSession).GetField("connection",BindingFlags.Instance|BindingFlags.NonPublic).SetValue(net,transport);
+            var channelType=typeof(HeightLanSession).Assembly.GetType("JunkyardRocketClub.Multiplayer.HeightTlsRoomChannel");
+            var channel=Activator.CreateInstance(channelType,BindingFlags.Instance|BindingFlags.NonPublic,null,new object[]{transport},null);
+            typeof(HeightLanSession).GetField("connection",BindingFlags.Instance|BindingFlags.NonPublic).SetValue(net,channel);
             typeof(HeightLanSession).GetField("hadWelcome",BindingFlags.Instance|BindingFlags.NonPublic).SetValue(net,true);Set(net,"ClientId","audit-1");Set(friends,"Network",net);
             var state=new HeightMatchSnapshot{roomId="layout-only",hostId="audit-1",phase=HeightMatchPhase.Lobby,mode=HeightMatchMode.ClassicBudget,round=1,rosterSize=4,deadline=10000};
             for(int i=1;i<=4;i++)state.members.Add(new HeightMatchMember{id="audit-"+i,name=i==1?"本地研究员 · 长名称":i==2?"认真改装的火箭搭子":i==3?"第三位研究员":"第四位研究员",seat=i,team=i<=2?1:2,connected=true,totalPoints=i*5,totalHeight=i*231,bestHeight=i*120,roundScore=i*120,goldUsed=30});

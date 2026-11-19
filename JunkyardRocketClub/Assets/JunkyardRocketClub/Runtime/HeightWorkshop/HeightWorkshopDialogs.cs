@@ -13,7 +13,7 @@ namespace JunkyardRocketClub
         {
             owner.GetComponent<ClubSceneAppearance>()?.EndPreview();
             ReleaseEconomyPreview();
-            StopFriendBrowse();CancelRankingIdentityFlow();ResetRankingPresentation();
+            CancelPublicMatch();StopFriendBrowse();CancelRankingIdentityFlow();ResetRankingPresentation();
             foreach(var style in new[]{"principles-dialog","settings-dialog","settings-guide-dialog","experiment-goals-dialog","highlights-dialog","club-progression-dialog","gas-dialog","ranking-dialog","ranking-account-dialog","friends-dialog","friends-entry-dialog","mr-friends-create"})root.Q("modal-dialog").RemoveFromClassList(style);
             Clear(root.Q("modal-nav"));Show("modal-nav",false);Show("modal-dismiss",false);
         }

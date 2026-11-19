@@ -51,8 +51,8 @@ namespace JunkyardRocketClub
             if(!RoomMode)return;
             var match=Club.Friends.Network.State;if(match==null)return;
             var window=RoomDialog("这局怎么比？","room-match-rules",480);var body=Body(window);
-            Text(body,"room-rules-mode",HeightMatchModes.Name(match.mode),21);
-            Text(body,"room-rules-description",HeightMatchModes.Description(match.mode),19);
+            Text(body,"room-rules-mode",match.AwaitingMode?"待选玩法":HeightMatchModes.Name(match.mode),21);
+            Text(body,"room-rules-description",match.AwaitingMode?"等待房主选择玩法":HeightMatchModes.Description(match.mode),19);
             Text(body,"room-rules-common","统一 20 种材料，最多 3 瓶、24 件、六层。水＋空气，水量 10%–70%，自动安全充气。飞行、风和碰撞规则与单人工坊相同。高度精确到 0.1 m。",19);
             Text(body,"room-rules-scope","仅好友赛，不影响正式排行榜、单人金币或生涯奖励。有效零高度参与排名；未提交没有有效成绩。",19);
             var done=Button(window.Root,"modal-close","知道了",ClosePopover);done.AddToClassList("footer");MakePrimary(done);

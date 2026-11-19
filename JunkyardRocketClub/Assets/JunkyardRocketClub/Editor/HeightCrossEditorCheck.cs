@@ -110,7 +110,7 @@ namespace JunkyardRocketClub.Editor
                     {
                         if(!report.host&&round==1)
                         {
-                            string id=net.ClientId;((ObserverTlsConnection)typeof(HeightLanSession).GetField("connection",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance).GetValue(net)).Dispose();
+                            string id=net.ClientId;((IDisposable)typeof(HeightLanSession).GetField("connection",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance).GetValue(net)).Dispose();
                             await Until(()=>!net.Connected,"Drop physical TCP connection");await Until(()=>net.Connected,"Resume",15);Check(net.ClientId==id,"Reconnection keeps original identity");
                         }
                         await Until(()=>!net.CommandPending,"Ready command barrier");await net.SendCommand("next");

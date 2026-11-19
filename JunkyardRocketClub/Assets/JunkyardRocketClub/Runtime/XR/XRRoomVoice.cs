@@ -133,7 +133,9 @@ namespace JunkyardRocketClub
         }
         void Update()
         {
-            if(!table||!table.Session)return;var current=table.Session.heightWorkshop.Friends.Network;if(current!=network)ResetNetwork(current);
+            if(!table||!table.Session)return;var current=table.Session.heightWorkshop.Friends.Network;
+            if(current&&current.IsPublic)current=null;
+            if(current!=network)ResetNetwork(current);
             bool active=network&&network.Connected&&network.State!=null&&network.State.phase!=HeightMatchPhase.Closed;
             if(!active||!focused){StopMicrophone();foreach(var speaker in speakers.Values)if(speaker)speaker.Clear();Status=active?"语音已暂停":"加入房间后可使用语音";return;}
             foreach(var id in speakers.Keys.Where(id=>!network.State.members.Exists(m=>m.id==id&&m.connected)).ToArray()){if(speakers[id])Destroy(speakers[id].gameObject);speakers.Remove(id);mutedUsers.Remove(id);}

@@ -245,8 +245,8 @@ namespace JunkyardRocketClub
         void Update(){if(sharedWindowsOnly){TickSharedWindows();return;}if(xrWorkspace)TickXRResponsiveUI();else{timer+=Time.unscaledDeltaTime;if(timer>=.1f){timer=0;ApplySafeArea();Refresh();}}PollShortcuts();}
         void LateUpdate(){if(sharedWindowsOnly){if(root!=null)UpdateMotion();return;}if(root==null||!owner.FlightCamera)return;TickMaterialBrowser();UpdateMotion();PositionXRPopovers();TickHighlightSharing();root.Q("camera-fade").style.opacity=ReduceMotion?0:owner.FlightCamera.Fade;PositionSockets();HighlightSelection();}
         void OnApplicationFocus(bool focused){if(!focused){CancelMaterialGesture();if(xrWorkspace)ClearXRContactFeedback();}}
-        void OnApplicationPause(bool paused){if(paused){StopFriendBrowse();CancelMaterialGesture();highlightCancel=true;StopHighlightPlayback();}else if(modalOpen&&root.Q("modal-dialog").ClassListContains("friends-dialog"))ResumeFriendBrowse();}
+        void OnApplicationPause(bool paused){if(paused){CancelPublicMatch();StopFriendBrowse();CancelMaterialGesture();highlightCancel=true;StopHighlightPlayback();}else if(FriendEntryOpen)ResumeFriendBrowse();}
         void OnLocaleChanged(){if(root==null)return;Refresh();ClubLocaleView.ApplyTree(root);}
-        void OnDestroy(){ReleaseEconomyPreview();StopFriendBrowse();ClubLocale.Changed-=OnLocaleChanged;CancelRankingIdentityFlow();ReleaseRankingSource();AbortHighlightExport();ReleaseHighlightView();if(materialBrowser!=null)EndBrowserGesture();ClearGhost();if(panelObject)Destroy(panelObject);if(settings&&!sharedWindowsOnly)Destroy(settings);}
+        void OnDestroy(){CancelPublicMatch();ReleaseEconomyPreview();StopFriendBrowse();ClubLocale.Changed-=OnLocaleChanged;CancelRankingIdentityFlow();ReleaseRankingSource();AbortHighlightExport();ReleaseHighlightView();if(materialBrowser!=null)EndBrowserGesture();ClearGhost();if(panelObject)Destroy(panelObject);if(settings&&!sharedWindowsOnly)Destroy(settings);}
     }
 }

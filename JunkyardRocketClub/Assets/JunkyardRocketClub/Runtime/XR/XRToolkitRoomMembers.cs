@@ -46,7 +46,7 @@ namespace JunkyardRocketClub
             if(invite&&memberInvite==null)
             {
                 float angle=vacancy??(count-1)*9;
-                memberInvite=Tile(row,"room-invite","邀请","plus",radius,angle,()=>{if(MemberInviteAvailable)OpenUtility("room-invite");});
+                memberInvite=Tile(row,"room-invite","邀请","plus",radius,angle,()=>{if(MemberInviteAvailable)OpenUtility(f.Network.IsPublic?"room-rules":"room-invite");});
                 centeredSlots[memberInvite]=new CenteredSlot{order=5,radius=radius,angle=angle};
                 if(!building)
                 {
@@ -83,20 +83,20 @@ namespace JunkyardRocketClub
             if(memberInvite!=null)
             {
                 bool copied=Time.unscaledTime<memberInviteCopiedUntil;
-                Set("room-invite-label",copied?"已复制":"邀请");
-                if(Buttons.TryGetValue("room-invite",out var inviteButton))inviteButton.Q<HeightIcon>()?.SetSymbol(copied?"check":"plus");
+                Set("room-invite-label",f.Network.IsPublic?"规则":copied?"已复制":"邀请");
+                if(Buttons.TryGetValue("room-invite",out var inviteButton))inviteButton.Q<HeightIcon>()?.SetSymbol(f.Network.IsPublic?"book":copied?"check":"plus");
             }
             var voice=RoomVoice;bool teams=rowMode=="room-teams";
             foreach(var member in state.members)
             {
                 string id="room-player-"+member.id;if(!Buttons.TryGetValue(id,out var b))continue;
                 bool local=member.id==f.Network.ClientId;bool muted=voice&&(local?voice.Muted||voice.CaptureError!=null:voice.IsUserMuted(member.id));
-                b.SetEnabled(member.connected&&f.Network.Connected&&(teams?!f.Network.CommandPending&&state.mode==HeightMatchMode.TeamCoop&&f.Member?.team!=member.team:voice));
+                b.SetEnabled(member.connected&&f.Network.Connected&&(teams?!f.Network.CommandPending&&state.mode==HeightMatchMode.TeamCoop&&f.Member?.team!=member.team:voice&&!f.Network.IsPublic));
                 var status=voice?voice.MemberStatus(member.id,member.connected):new XRMemberVoiceStatus(XRMemberVoiceState.Connecting,"语音连接中");
-                b.Q<HeightIcon>()?.SetSymbol(teams?"users":status.Icon);
+                b.Q<HeightIcon>()?.SetSymbol(teams||f.Network.IsPublic?"users":status.Icon);
                 PaintTileSelection(b,local||!teams&&voice&&voice.IsSpeaking(member.id)&&!muted);
                 if(!teams&&status.Warning&&b.Q<HeightIcon>() is HeightIcon glyph)glyph.style.color=Colour(XRUIColorRole.PressureWarning);
-                b.tooltip=teams?null:ClubLocale.Translate(status.Text);
+                b.tooltip=teams||f.Network.IsPublic?null:ClubLocale.Translate(status.Text);
                 string name=state.mode==HeightMatchMode.TeamCoop?(member.team==1?"A · ":"B · ")+member.name:member.name;
                 Set(id+"-label",name);var surface=surfaces.FirstOrDefault(s=>s.Root.Contains(b));
                 var dot=surface?.Root.Q("room-player-ready-"+member.id)?.Q("room-player-ready-dot");

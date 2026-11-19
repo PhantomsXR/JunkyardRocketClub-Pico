@@ -79,7 +79,7 @@ namespace JunkyardRocketClub
             if(f.InRoom&&phase==HeightMatchPhase.Complete)return "等待成员";
             switch(phase)
             {
-                case HeightMatchPhase.Lobby:return net.IsHost?(net.State.mode==HeightMatchMode.ScrapDraft?"开始选材":"开始搭建"):me?.confirmed==true?"取消准备":"准备";
+                case HeightMatchPhase.Lobby:return net.State.AwaitingMode?net.IsHost?"选择玩法":"等待选择玩法":net.IsHost?(net.State.waitingForPublicPlayers?"等待玩家进房":net.State.mode==HeightMatchMode.ScrapDraft?"开始选材":"开始搭建"):me?.confirmed==true?"取消准备":"准备";
                 case HeightMatchPhase.Building:
                     if(me?.eliminated==true)return "查看成员";
                     if(me?.submitted==true)return "取消确认";
@@ -99,7 +99,7 @@ namespace JunkyardRocketClub
             if(f.InRoom&&state.phase==HeightMatchPhase.Complete)return false;
             switch(state.phase)
             {
-                case HeightMatchPhase.Lobby:return !net.IsHost||state.members.Count>=(state.mode==HeightMatchMode.TeamCoop?4:2)&&state.members.All(p=>p.connected&&(p.id==state.hostId||p.confirmed));
+                case HeightMatchPhase.Lobby:return state.AwaitingMode?net.IsHost:!net.IsHost||!state.waitingForPublicPlayers&&state.members.Count>=(state.mode==HeightMatchMode.TeamCoop?4:2)&&state.members.All(p=>p.connected&&(p.id==state.hostId||p.confirmed));
                 case HeightMatchPhase.Building:return me?.eliminated==true||me?.submitted==true||f.Preflight(out _)==null&&(f.Editing||state.mode==HeightMatchMode.TeamCoop&&state.members.Any(p=>p.team==me?.team&&p.submitted));
                 case HeightMatchPhase.Results:return me?.nextReady!=true;
                 case HeightMatchPhase.Complete:return me?.returnedToRoom!=true;

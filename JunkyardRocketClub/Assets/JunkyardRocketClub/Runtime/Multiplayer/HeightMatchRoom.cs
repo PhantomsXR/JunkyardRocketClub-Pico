@@ -20,24 +20,35 @@ namespace JunkyardRocketClub.Multiplayer
         public string roomId,hostId,version=HeightMatchRules.Version,reason,runId,sceneTheme="daylight";
         public RocketWeatherSnapshot weather;public string weatherHash;public double weatherAt;
         public HeightMatchMode mode;public HeightMatchPhase phase;public int revision,round,rosterSize;public int matchIndex=1;public double serverTime,deadline;
+        public bool publicMatch,modeChosen,waitingForPublicPlayers;
         public List<HeightMatchMember> members=new List<HeightMatchMember>();
         public List<HeightMatchTeam> teams=new List<HeightMatchTeam>();
         public List<HeightDraftStock> draftPool=new List<HeightDraftStock>();public List<string> draftOrder=new List<string>();public int draftStep;
         public string DraftTurn=>HeightScrapDraft.Turn(this);
         public int Budget=>HeightMatchModes.Budget(mode,round);
+        public bool AwaitingMode=>publicMatch&&!modeChosen;
     }
     // Authority-thread-only state machine. Transport and rendering never award points.
     public sealed partial class HeightMatchRoom
     {
         readonly RocketPartDefinition[] catalog;readonly Func<double> clock;
+        readonly int assignedPlayers;
+        readonly double publicJoinDeadline;
         readonly RocketWeatherLibrary weatherLibrary;int weatherRound=-1,weatherMatch=-1;
         readonly Dictionary<string,SavedDesign> designs=new Dictionary<string,SavedDesign>(),previousDesigns=new Dictionary<string,SavedDesign>();
         readonly Dictionary<string,(int seq,string hash)> commands=new Dictionary<string,(int,string)>();
         readonly HashSet<string> settled=new HashSet<string>();
         public readonly HeightMatchSnapshot State=new HeightMatchSnapshot{roomId=Guid.NewGuid().ToString("N")};
         public IReadOnlyDictionary<string,SavedDesign> Frozen=>designs.ToDictionary(k=>k.Key,v=>v.Value.Copy());
-        public HeightMatchRoom(RocketPartDefinition[] parts,Func<double> time,HeightMatchMode mode=HeightMatchMode.ClassicBudget,RocketWeatherLibrary weather=null)
-        {weatherLibrary=weather;if(!HeightMatchModes.Valid(mode))throw new ArgumentOutOfRangeException(nameof(mode));catalog=parts;clock=time;State.mode=mode;FreezeWeather();}
+        public HeightMatchRoom(RocketPartDefinition[] parts,Func<double> time,HeightMatchMode mode=HeightMatchMode.ClassicBudget,RocketWeatherLibrary weather=null,int assignedPlayers=0)
+        {
+            if(!HeightMatchModes.Valid(mode))throw new ArgumentOutOfRangeException(nameof(mode));
+            if(assignedPlayers!=0&&(assignedPlayers<2||assignedPlayers>4))throw new ArgumentOutOfRangeException(nameof(assignedPlayers));
+            weatherLibrary=weather;catalog=parts;clock=time;State.mode=mode;
+            this.assignedPlayers=assignedPlayers;publicJoinDeadline=assignedPlayers>0?clock()+25:0;
+            State.waitingForPublicPlayers=State.publicMatch=assignedPlayers>0;State.modeChosen=!State.publicMatch;
+            FreezeWeather();
+        }
         void FreezeWeather()
         {
             int round=Math.Max(1,State.round);if(weatherRound==round&&weatherMatch==State.matchIndex)return;
@@ -74,7 +85,21 @@ namespace JunkyardRocketClub.Multiplayer
             {if(sequence<previous.seq){error="过期请求";return false;}if(sequence==previous.seq){if(hash==previous.hash)return true;error="重复编号的内容不同";return false;}}
             if(sequence<=0||sequence>int.MaxValue-1){error="请求编号无效";return false;}
             if(matchIndex>=0&&matchIndex!=State.matchIndex){error="本局已经结束，请使用最新房间状态";return false;}
-            if(action=="confirm"&&State.phase==HeightMatchPhase.Lobby)p.confirmed=true;
+            if(State.publicMatch&&id==State.hostId&&State.phase==HeightMatchPhase.Lobby&&action!=null&&action.StartsWith("mode/",StringComparison.Ordinal))
+            {
+                if(!int.TryParse(action.Substring(5),out int raw)||!HeightMatchModes.Valid((HeightMatchMode)raw))
+                {error="请选择有效的玩法";return false;}
+                var chosen=(HeightMatchMode)raw;
+                if(chosen==HeightMatchMode.TeamCoop&&State.members.Count(m=>m.connected)<4)
+                {error="合作赛需要四人";return false;}
+                State.mode=chosen;State.modeChosen=true;
+                int seat=0;
+                foreach(var member in State.members.OrderBy(m=>m.seat))
+                {member.confirmed=false;member.team=chosen==HeightMatchMode.TeamCoop?1+(seat++%2):0;}
+            }
+            else if(State.AwaitingMode&&State.phase==HeightMatchPhase.Lobby)
+            {error="请等房主选择玩法";return false;}
+            else if(action=="confirm"&&State.phase==HeightMatchPhase.Lobby)p.confirmed=true;
             else if(action=="unconfirm"&&State.phase==HeightMatchPhase.Lobby)p.confirmed=false;
             else if((action=="team-1"||action=="team-2")&&State.mode==HeightMatchMode.TeamCoop&&State.phase==HeightMatchPhase.Lobby)
             {int team=action=="team-1"?1:2;if(p.team!=team&&State.members.Count(m=>m.team==team)>=2){error="这支队伍已有两人";return false;}p.team=team;foreach(var m in State.members)m.confirmed=false;}
@@ -82,6 +107,7 @@ namespace JunkyardRocketClub.Multiplayer
             {var other=State.members.FirstOrDefault(m=>m.id==action.Substring(10));if(other==null||other.team==p.team){error="请选择另一队的玩家交换";return false;}int team=p.team;p.team=other.team;other.team=team;foreach(var m in State.members)m.confirmed=false;}
             else if(action=="start"&&id==State.hostId&&State.phase==HeightMatchPhase.Lobby)
             {
+                if(State.waitingForPublicPlayers){error="正在等待匹配的玩家进房";return false;}
                 p.confirmed=true;if(State.members.Count<2||State.members.Any(x=>!x.confirmed||!x.connected)){error="请等所有玩家确认规则";return false;}
                 if(State.mode==HeightMatchMode.TeamCoop&&(State.members.Count!=4||State.members.Count(x=>x.team==1)!=2||State.members.Count(x=>x.team==2)!=2)){error="合作赛需要四人，A/B 两队各两人";return false;}
                 State.rosterSize=State.members.Count;State.round=1;if(State.mode==HeightMatchMode.ScrapDraft)StartDraft();else StartBuilding();
@@ -142,7 +168,7 @@ namespace JunkyardRocketClub.Multiplayer
         public void Disconnect(string id,bool voluntary=false)
         {
             var p=State.members.FirstOrDefault(x=>x.id==id);if(p==null)return;
-            if((State.phase==HeightMatchPhase.Lobby||State.phase==HeightMatchPhase.Complete)&&voluntary){State.members.Remove(p);commands.Remove(id);if(State.hostId==id)Close("局域网房主已离开");}
+            if((State.phase==HeightMatchPhase.Lobby||State.phase==HeightMatchPhase.Complete)&&voluntary){State.members.Remove(p);commands.Remove(id);if(State.hostId==id)Close(State.publicMatch?"房主已离开":"局域网房主已离开");}
             else{p.connected=false;p.disconnectedAt=clock()-(voluntary?31:0);}Changed();
         }
         void StartBuilding()
@@ -159,6 +185,9 @@ namespace JunkyardRocketClub.Multiplayer
             double now=clock();State.serverTime=now;
             if(State.phase==HeightMatchPhase.Closed)return;
             foreach(var p in State.members)if(p.connected&&now-p.lastSeen>8){p.connected=false;p.disconnectedAt=now;Changed();}
+            // Give all assigned players time to complete the Relay handshake before starting.
+            if(State.waitingForPublicPlayers&&(now>=publicJoinDeadline||State.members.Count(p=>p.connected)>=assignedPlayers))
+            {State.waitingForPublicPlayers=false;Changed();}
             if(State.phase==HeightMatchPhase.Lobby||State.phase==HeightMatchPhase.Complete)foreach(var expired in State.members.Where(p=>p.id!=State.hostId&&!p.connected&&now-p.disconnectedAt>30).ToArray()){State.members.Remove(expired);commands.Remove(expired.id);Changed();}
             var host=State.members.FirstOrDefault(p=>p.id==State.hostId);
             if(host!=null&&!host.connected&&now-host.disconnectedAt>30){Close("房主未能恢复连接，本局未完成；已确认轮次保留");return;}
@@ -188,6 +217,7 @@ namespace JunkyardRocketClub.Multiplayer
             // Keep room ID, host, seats, teams and transport credentials; reset match-owned data.
             designs.Clear();previousDesigns.Clear();settled.Clear();State.teams.Clear();State.draftPool.Clear();State.draftOrder.Clear();State.draftStep=0;
             State.phase=HeightMatchPhase.Lobby;State.matchIndex++;State.round=State.rosterSize=0;State.runId=State.reason=null;State.deadline=0;flightDuration=0;FreezeWeather();
+            if(State.publicMatch)State.modeChosen=false;
             foreach(var p in State.members)
             {p.confirmed=p.submitted=p.nextReady=p.ack=p.eliminated=p.returnedToRoom=false;p.goldUsed=p.totalPoints=p.totalHeight=p.bestHeight=p.priorBest=p.roundScore=p.roundPoints=p.eliminatedRound=0;p.materials.Clear();}
             Changed();

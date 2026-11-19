@@ -15,7 +15,7 @@ namespace JunkyardRocketClub
             friendPanel=FriendElement(friendLayer,"friends-panel","friend-sheet screen-blocker");friendPanel.pickingMode=PickingMode.Position;
             friendHeader=FriendElement(friendPanel,"friends-sheet-head","friend-sheet-head");var copy=FriendElement(friendHeader,null,"friend-grow");
             friendTitle=FriendLabel(copy,title,"friend-title","friends-title");FriendLabel(copy,subtitle,"friend-caption");
-            if(lobby){friendSecondary=FriendButton(friendHeader,"邀请","copy",CopyFriendInvite,"friends-secondary");friendBack=FriendButton(friendHeader,"离开","exit",LeaveFriends,"friends-leave");}
+            if(lobby){bool online=friends.Network.IsPublic;friendSecondary=FriendButton(friendHeader,online?"规则":"邀请",online?"help":"copy",FriendSecondary,"friends-secondary");friendBack=FriendButton(friendHeader,"离开","exit",LeaveFriends,"friends-leave");}
             else FriendButton(friendHeader,"更多","more",ShowFriendMenu,"friends-menu");
             friendStatus=FriendLabel(friendPanel,"","friend-banner","friends-status");
             var scroll=new ScrollView(ScrollViewMode.Vertical){name="friends-body",horizontalScrollerVisibility=ScrollerVisibility.Hidden};scroll.AddToClassList("friend-sheet-body");friendPanel.Add(scroll);friendRows=scroll.contentContainer;friendRows.AddToClassList("friend-sheet-content");
@@ -45,9 +45,12 @@ namespace JunkyardRocketClub
             }
             if(phase==HeightMatchPhase.Lobby)
             {
-                FriendSheet(friends.Network.IsHost?"你的火箭局":"好友的火箭局",state.mode==HeightMatchMode.TeamCoop?"同一局域网 · 2v2 · 4 人":"同一局域网 · 2–4 人",true);
+                var network=state.publicMatch?"公开房间":"同一局域网";
+                FriendSheet(friends.Network.IsHost?"你的火箭局":"好友的火箭局",network+(state.mode==HeightMatchMode.TeamCoop&&!state.AwaitingMode?" · 2v2 · 4 人":" · 2–4 人"),true);
                 var summary=FriendElement(friendRows,null,"friend-lobby-summary");var chips=FriendElement(summary,null,"friend-rule-chips");
-                FriendLabel(chips,HeightMatchModes.Name(state.mode),"friend-chip");FriendLabel(chips,state.mode==HeightMatchMode.ScrapDraft?"共享有限材料":HeightMatchModes.Budget(state.mode,1)+" 金币"+(state.mode==HeightMatchMode.TeamCoop?" / 队":" / 人"),"friend-chip");FriendLabel(chips,state.mode==HeightMatchMode.ScrapDraft?"6 轮选材 · 3 分钟搭建":state.mode==HeightMatchMode.TeamCoop?"4 人 · 5 分钟":state.mode==HeightMatchMode.ClassicBudget?"3 轮":state.mode==HeightMatchMode.Elimination?"每轮 +30 金币":"3 分钟","friend-chip friend-lobby-duration");
+                FriendLabel(chips,state.AwaitingMode?"待选玩法":HeightMatchModes.Name(state.mode),"friend-chip");
+                FriendLabel(chips,state.AwaitingMode?"—":state.mode==HeightMatchMode.ScrapDraft?"共享有限材料":HeightMatchModes.Budget(state.mode,1)+" 金币"+(state.mode==HeightMatchMode.TeamCoop?" / 队":" / 人"),"friend-chip");
+                FriendLabel(chips,state.AwaitingMode?"—":state.mode==HeightMatchMode.ScrapDraft?"6 轮选材 · 3 分钟搭建":state.mode==HeightMatchMode.TeamCoop?"4 人 · 5 分钟":state.mode==HeightMatchMode.ClassicBudget?"3 轮":state.mode==HeightMatchMode.Elimination?"每轮 +30 金币":"3 分钟","friend-chip friend-lobby-duration");
                 friendRules=FriendButton(summary,"规则","help",ShowFriendRules,"friends-rules");
                 friendRows=FriendElement(friendRows,"friends-players","friend-player-grid");
             }
@@ -159,7 +162,7 @@ namespace JunkyardRocketClub
         {
             if(state==null)return "connecting";
             if(!friends.Network.Connected&&state.phase!=HeightMatchPhase.Closed)return "reconnect";
-            return state.mode+"/"+state.matchIndex+"/"+state.phase+"/"+state.round+(friends.InRoom?"/room":"")+(state.phase==HeightMatchPhase.Building?(friends.Member?.eliminated==true?"/spectator":friends.Member?.submitted==true?"/submitted":"/editing"):"");
+            return state.mode+"/"+state.matchIndex+"/"+state.phase+"/"+state.round+(state.AwaitingMode?"/mode-pending":"")+(friends.InRoom?"/room":"")+(state.phase==HeightMatchPhase.Building?(friends.Member?.eliminated==true?"/spectator":friends.Member?.submitted==true?"/submitted":"/editing"):"");
         }
         void SetFriendWorkshopLayout(bool active,bool editing)
         {
@@ -228,9 +231,17 @@ namespace JunkyardRocketClub
             if(friends.InRoom)
             {
                 RefreshFriendRoster();FriendText(friendTitle,friends.Network.IsHost?"你的火箭局":ClubLocale.Raw(state.members.FirstOrDefault(m=>m.id==state.hostId)?.name??"好友")+"的火箭局");
-                bool ready=state.members.Count>=(state.mode==HeightMatchMode.TeamCoop?4:2)&&state.members.All(p=>p.connected&&(p.id==state.hostId||p.confirmed));
+                bool ready=!state.waitingForPublicPlayers&&state.members.Count>=(state.mode==HeightMatchMode.TeamCoop?4:2)&&state.members.All(p=>p.connected&&(p.id==state.hostId||p.confirmed));
                 FriendText(friendReason,Time.unscaledTime<friendCopiedUntil?"已复制邀请地址":state.members.Count<2?"等待朋友加入":friends.Network.IsHost?ready?"大家都准备好了":"等待其他玩家确认规则":me?.confirmed==true?"你已准备，等待房主开始":"确认规则后，即可准备开工");
                 FriendText(friendMain,pending?"正在同步…":friends.Network.IsHost?state.mode==HeightMatchMode.ScrapDraft?"开始选材":"开始搭建":me?.confirmed==true?"取消准备":"确认规则并准备");friendMain.SetEnabled(connected&&!pending&&(!friends.Network.IsHost||ready));
+                if(state.AwaitingMode)
+                {
+                    FriendText(friendReason,friends.Network.IsHost?"进房后选择本局玩法":"等待房主选择玩法");
+                    FriendText(friendMain,pending?"正在同步…":friends.Network.IsHost?"选择玩法":"等待选择玩法");
+                    friendMain.SetEnabled(connected&&!pending&&friends.Network.IsHost);
+                }
+                else if(state.waitingForPublicPlayers)
+                    FriendText(friendReason,"正在等待匹配的玩家进房");
                 error=error??friends.Network.DiscoveryError;
                 if(state.phase==HeightMatchPhase.Complete)
                 {FriendText(friendReason,"等待其他玩家返回房间 · "+state.members.Count(p=>p.returnedToRoom)+" / "+state.members.Count);FriendText(friendMain,"等待其他玩家返回");friendMain.SetEnabled(false);}

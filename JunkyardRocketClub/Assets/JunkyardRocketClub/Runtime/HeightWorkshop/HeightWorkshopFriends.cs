@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using UnityEngine;
 using UnityEngine.UIElements;
 using JunkyardRocketClub.Multiplayer;
@@ -24,12 +25,14 @@ namespace JunkyardRocketClub
         readonly Dictionary<string,Label> friendHeightValues=new Dictionary<string,Label>();
         readonly Color[] friendColors={new Color32(40,95,107,255),new Color32(144,96,24,255),new Color32(118,96,133,255),new Color32(161,79,60,255)};
         HeightLanDiscovery friendBrowser;VisualElement friendRooms;Label friendSearchStatus;string friendRoomsKey;float friendSearchAt;int friendSearchGeneration;
+        CancellationTokenSource publicMatchSearch;
+        bool publicMatchRequest;
         bool FriendAssemblySurface=>friends!=null&&friends.AssemblySurface;
         bool FriendEntryOpen=>modalOpen&&root.Q("modal-dialog").ClassListContains("friends-entry-dialog");
         public void SetupFriendsUI(HeightFriendMatch controller)
         {
             friends=controller;var styles=Resources.Load<StyleSheet>("HeightFriendsStyles");if(styles)root.styleSheets.Add(styles);
-            var open=FriendButton(root.Q("top-bar"),Touch?"好友":"一起上天","users",OpenFriends,"friends-open","hud-button");open.tooltip="一起上天 · 局域网好友赛";if(Touch)open.style.fontSize=14;
+            var open=FriendButton(root.Q("top-bar"),Touch?"好友":"一起上天","users",OpenFriends,"friends-open","hud-button");open.tooltip="一起上天 · 公开匹配与好友房";if(Touch)open.style.fontSize=14;
             open.PlaceBehind(root.Q("settings-open"));
             friendLayer=new VisualElement{name="friends-layer",pickingMode=PickingMode.Ignore};friendLayer.AddToClassList("friends-layer");
             hud.Insert(hud.IndexOf(root.Q("modal-layer")),friendLayer);friendLayer.style.display=DisplayStyle.None;
@@ -54,7 +57,7 @@ namespace JunkyardRocketClub
             bool iconOnly=hud.resolvedStyle.width<(Touch?840:1200);
             bool wasIcon=open.ClassListContains("friend-entry-icon");
             FriendText(open,iconOnly?"":active?"房间":Touch?"好友":"一起上天");
-            open.tooltip=active?"房间 · 成员与离开":"一起上天 · 局域网好友赛";
+            open.tooltip=active?"房间 · 成员与离开":"一起上天 · 公开匹配与好友房";
             open.EnableInClassList("friend-entry-icon",iconOnly);
             open.style.width=iconOnly?50:StyleKeyword.Null;
             if(iconOnly)open.style.minWidth=50;
@@ -92,6 +95,68 @@ namespace JunkyardRocketClub
         void RememberFriendName()
         {var input=root.Q<TextField>("friends-name");if(input!=null)friendName=input.value.Trim();}
         void StopFriendBrowse(){friendSearchGeneration++;friendBrowser?.Dispose();friendBrowser=null;friendRoomsKey=null;}
+        void SetPublicMatchButton(bool searching)
+        {
+            var button=root.Q<Button>("friends-refresh");
+            FriendText(button,searching?"取消匹配":"公开匹配");
+            button?.Q<HeightIcon>()?.SetSymbol(searching?"close":"users");
+        }
+        void CancelPublicMatch()
+        {
+            var search=publicMatchSearch;
+            publicMatchSearch=null;
+            if(search==null)return;
+            search.Cancel();
+            if(FriendEntryOpen)SetPublicMatchButton(false);
+        }
+        async void TogglePublicMatch()
+        {
+            if(publicMatchSearch!=null)
+            {
+                CancelPublicMatch();
+                FriendText(friendSearchStatus,"已取消匹配");
+                friendEntryError="已取消匹配";
+                RefreshFriends();
+                return;
+            }
+            if(publicMatchRequest||friendJoining||friends.Connecting||!FriendEntryOpen)return;
+            RememberFriendName();
+            if(string.IsNullOrWhiteSpace(friendName)||friendName.Any(char.IsControl))
+            {Toast("先填写一个有效的玩家名字",important:true);return;}
+            PlayerPrefs.SetString("JRC.Friends.PlayerName",friendName);
+            using var search=new CancellationTokenSource(TimeSpan.FromSeconds(100));
+            publicMatchSearch=search;publicMatchRequest=true;
+            bool matched=false;
+            friendEntryError=null;
+            SetPublicMatchButton(true);
+            FriendText(friendSearchStatus,"正在匹配在线玩家…");
+            RefreshFriends();
+            try
+            {
+                await friends.EnterPublic(friendName,search.Token,()=>
+                {
+                    matched=friendJoining=true;
+                    publicMatchSearch=null;
+                    CloseModal();
+                });
+                if(this&&FriendEntryOpen)CloseModal();
+            }
+            catch(Exception error)
+            {
+                if(!this||!matched&&(publicMatchSearch!=search||!FriendEntryOpen))return;
+                if(matched){friendJoining=false;OpenFriends();}
+                friendEntryError=search.IsCancellationRequested?"匹配超时，请重试":"暂时无法完成公开匹配，请重试";
+                if(!search.IsCancellationRequested)Debug.LogWarning("Public matchmaking: "+error.GetType().Name);
+                FriendText(friendSearchStatus,friendEntryError);
+            }
+            finally
+            {
+                publicMatchRequest=false;
+                if(matched)friendJoining=false;
+                if(publicMatchSearch==search){publicMatchSearch=null;SetPublicMatchButton(false);}
+                if(this)RefreshFriends();
+            }
+        }
         void StartFriendBrowse()=>BeginFriendBrowse(true);
         void ResumeFriendBrowse()=>BeginFriendBrowse(false);
         async void BeginFriendBrowse(bool allowPermissionPrompt)
@@ -114,7 +179,7 @@ namespace JunkyardRocketClub
             if(friendBrowser==null||!FriendEntryOpen||friendRooms==null)return;
             if(!force&&Time.unscaledTime<friendBrowseRefreshAt)return;friendBrowseRefreshAt=Time.unscaledTime+.25f;friendBrowser.Tick();
             var rooms=friendBrowser.Rooms;bool searching=Time.unscaledTime-friendSearchAt<3;
-            FriendText(friendSearchStatus,friendEntryError??friendBrowser.Error??(rooms.Count>0?"找到 "+rooms.Count+" 个好友房":searching?"正在查找同一网络的好友房…":"还没发现好友房 · 请让朋友创建房间"));
+            FriendText(friendSearchStatus,publicMatchSearch!=null?"正在匹配在线玩家…":friendEntryError??friendBrowser.Error??(rooms.Count>0?"找到 "+rooms.Count+" 个好友房":searching?"正在查找同一网络的好友房…":"还没发现好友房 · 请让朋友创建房间"));
             string key=string.Join("/",rooms.Select(r=>r.roomId+"/"+r.address+"/"+r.port+"/"+r.version+"/"+r.pin+"/"+r.name+"/"+r.hasPassword+"/"+r.mode))+"/"+searching;
             if(key==friendRoomsKey&&!force)return;friendRoomsKey=key;Clear(friendRooms);
             if(rooms.Count==0)
@@ -139,19 +204,20 @@ namespace JunkyardRocketClub
             var body=OpenModal("一起上天");var dialog=root.Q("modal-dialog");dialog.AddToClassList("friends-dialog");dialog.AddToClassList("friends-entry-dialog");
             var layout=FriendElement(body,"friends-entry-layout","friend-entry-layout");
             var intro=FriendElement(layout,null,"friend-entry-intro");FriendLabel(intro,"JUNKYARD ROCKET CLUB","friend-eyebrow");FriendLabel(intro,"好点子，\n一起飞。","friend-intro-title");
-            intro.Add(new HeightIcon("Bottle"));FriendLabel(intro,"2–4 人 · PC × 手机 · 局域网","friend-copy");FriendLabel(intro,"多种玩法，一起改装。\n不扣单人工坊金币。","friend-copy");
+            intro.Add(new HeightIcon("Bottle"));FriendLabel(intro,"2–4 人 · 公开匹配与局域网","friend-copy");FriendLabel(intro,"多种玩法，一起改装。\n不扣单人工坊金币。","friend-copy");
             var discovery=FriendElement(layout,null,"friend-discovery");
             var name=new TextField("你的名字"){name="friends-name",value=friendName,maxLength=24};discovery.Add(name);name.RegisterValueChangedCallback(e=>friendName=e.newValue);
-            var head=FriendElement(discovery,null,"friend-discovery-head");FriendLabel(head,"附近的好友房","friend-section-title");FriendButton(head,"刷新","redo",StartFriendBrowse,"friends-refresh");
+            var head=FriendElement(discovery,null,"friend-discovery-head");FriendLabel(head,"附近的好友房","friend-section-title");FriendButton(head,"公开匹配","users",TogglePublicMatch,"friends-refresh");
             friendSearchStatus=FriendLabel(discovery,friendEntryError??"正在搜索…","friend-caption","friends-search-status");
             var roomScroll=new ScrollView(ScrollViewMode.Vertical){name="friends-room-scroll",horizontalScrollerVisibility=ScrollerVisibility.Hidden};roomScroll.AddToClassList("friend-room-scroll");discovery.Add(roomScroll);friendRooms=roomScroll.contentContainer;friendRooms.name="friends-discovered";
             FriendButton(root.Q("modal-actions"),"返回","back",()=>{RememberFriendName();CloseModal();},"friends-entry-back");
             FriendButton(root.Q("modal-actions"),"通过地址加入","copy",OpenFriendManual,"friends-manual");
             FriendButton(root.Q("modal-actions"),"创建房间","plus",OpenFriendCreate,"friends-host","friend-primary");StartFriendBrowse();
         }
-        void OpenFriendCreate()
+        void OpenFriendCreate()=>OpenFriendModePicker(false);
+        void OpenFriendModePicker(bool publicRoom)
         {
-            RememberFriendName();var body=OpenModal("创建房间");var dialog=root.Q("modal-dialog");dialog.AddToClassList("friends-dialog");
+            RememberFriendName();var body=OpenModal(publicRoom?"选择玩法":"创建房间");var dialog=root.Q("modal-dialog");dialog.AddToClassList("friends-dialog");
             VisualElement modes=body,details=body;
             if(sharedWindowsOnly)
             {
@@ -162,13 +228,25 @@ namespace JunkyardRocketClub
             var choices=FriendElement(modes,"friends-mode-choices","friend-mode-choices");
             var description=FriendLabel(details,HeightMatchModes.Description(friendCreateMode),"friend-copy","friends-mode-description");
             var modeButtons=new Dictionary<HeightMatchMode,Button>();
+            if(publicRoom&&friendCreateMode==HeightMatchMode.TeamCoop&&friends.Network.State.members.Count(m=>m.connected)<4)
+            {friendCreateMode=HeightMatchMode.HeightChallenge;FriendText(description,HeightMatchModes.Description(friendCreateMode));}
             foreach(var option in HeightMatchModes.Choices)
             {
                 var selectedMode=option;var button=FriendButton(choices,HeightMatchModes.Name(option),option==HeightMatchMode.TeamCoop?"users":"flag",()=>
                 {friendCreateMode=selectedMode;FriendText(description,HeightMatchModes.Description(selectedMode));foreach(var pair in modeButtons)pair.Value.EnableInClassList("friend-mode-selected",pair.Key==selectedMode);},"friends-mode-"+option);
                 button.EnableInClassList("friend-mode-selected",option==friendCreateMode);modeButtons.Add(option,button);
+                if(publicRoom&&option==HeightMatchMode.TeamCoop)button.SetEnabled(friends.Network.State.members.Count(m=>m.connected)==4);
             }
             var password=new TextField("房间密码"){name="friends-create-password",isPasswordField=true,maxLength=32};details.Add(password);
+            if(publicRoom)
+            {
+                password.style.visibility=Visibility.Hidden;
+                if(!sharedWindowsOnly)FriendLabel(body,"","friend-copy");
+                FriendButton(root.Q("modal-actions"),"返回","back",CloseModal,"friends-entry-back");
+                FriendButton(root.Q("modal-actions"),"确认玩法","check",()=>
+                {CloseModal();friends.Action("mode/"+(int)friendCreateMode);},"friends-create-confirm","friend-primary");
+                return;
+            }
             if(!sharedWindowsOnly)FriendLabel(body,"可留空；设置后，朋友需要输入 4–32 个字符的密码。","friend-copy");
             FriendButton(root.Q("modal-actions"),"返回","back",OpenFriends,"friends-entry-back");
             var create=FriendButton(root.Q("modal-actions"),"创建房间","plus",()=>EnterFriend(true,friendName,null,password.value,friendCreateMode),"friends-create-confirm","friend-primary");
@@ -274,7 +352,8 @@ namespace JunkyardRocketClub
             if(sharedWindowsOnly&&NativeRoomPhases&&friends.Active&&owner.XRUI?.Toolkit!=null){owner.XRUI.Toolkit.OpenNativeRoomRules();return;}
             var body=OpenModal("这局怎么比？");root.Q("modal-dialog").AddToClassList("friends-dialog");
             var mode=friends.Active?friends.Network.State.mode:friendCreateMode;
-            FriendLabel(body,HeightMatchModes.Name(mode),"friend-section-title");FriendLabel(body,HeightMatchModes.Description(mode),"friend-copy");
+            bool awaiting=friends.Network?.State?.AwaitingMode==true;
+            FriendLabel(body,awaiting?"待选玩法":HeightMatchModes.Name(mode),"friend-section-title");FriendLabel(body,awaiting?"等待房主选择玩法":HeightMatchModes.Description(mode),"friend-copy");
             FriendLabel(body,"统一 20 种材料，最多 3 瓶、24 件、六层。水＋空气，水量 10%–70%，自动安全充气。飞行、风和碰撞规则与单人工坊相同。高度精确到 0.1 m。","friend-copy");
             FriendLabel(body,"仅好友赛，不影响正式排行榜、单人金币或生涯奖励。有效零高度参与排名；未提交没有有效成绩。","friend-caption");
             FriendButton(root.Q("modal-actions"),"知道了","check",CloseModal,"modal-close","friend-confirmed");
@@ -283,14 +362,16 @@ namespace JunkyardRocketClub
         {
             var state=friends.Network?.State;if(state==null)return;
             switch(state.phase)
-            {case HeightMatchPhase.Lobby:friends.Action(friends.Network.IsHost?"start":friends.Member?.confirmed==true?"unconfirm":"confirm");break;
+            {case HeightMatchPhase.Lobby:
+                if(state.AwaitingMode){if(friends.Network.IsHost)OpenFriendModePicker(true);break;}
+                friends.Action(friends.Network.IsHost?"start":friends.Member?.confirmed==true?"unconfirm":"confirm");break;
              case HeightMatchPhase.Drafting:ConfirmDraftPick();break;
              case HeightMatchPhase.Building:friends.Action(friends.Member?.submitted==true?"unready":"submit");break;
              case HeightMatchPhase.Results:friends.Action("next");break;
              case HeightMatchPhase.Complete:if(modalOpen)CloseModal();friends.Action("return-room");break;
              case HeightMatchPhase.Closed:if(modalOpen)CloseModal();friends.Leave();OpenFriends();break;}
         }
-        void FriendSecondary(){if(friends.Network?.State?.phase==HeightMatchPhase.Lobby)CopyFriendInvite();else if(friends.Watching)FriendLook(!friendFollow);else if(friends.Editing)Undo();else ShowFriendRules();}
+        void FriendSecondary(){if(friends.Network?.State?.phase==HeightMatchPhase.Lobby){if(friends.Network.IsPublic)ShowFriendRules();else CopyFriendInvite();}else if(friends.Watching)FriendLook(!friendFollow);else if(friends.Editing)Undo();else ShowFriendRules();}
         void FriendLook(bool own){friendFollow=own;friendFocusId=own?friends.OwnReplayKey:null;friends.LookAt(own?"me":null);RefreshFriends();}
         IEnumerable<HeightMatchMember> FriendMembers()=>friends.Network.State.members.OrderBy(p=>FriendNumber(p.id));
         string FriendMemberStatus(HeightMatchMember p)

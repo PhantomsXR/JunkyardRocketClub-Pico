@@ -107,7 +107,7 @@ namespace JunkyardRocketClub.Editor
                         Check(host.State.phase==HeightMatchPhase.Results&&!club.Friends.Editing&&!s.CanEdit,"Next-ready never starts editing early");
                         if(round==1)
                         {
-                            ((ObserverTlsConnection)typeof(HeightLanSession).GetField("connection",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance).GetValue(guest)).Dispose();
+                            ((IDisposable)typeof(HeightLanSession).GetField("connection",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance).GetValue(guest)).Dispose();
                             await Until(()=>!guest.Connected,"Guest physical socket dropped");string id=guest.ClientId;await Until(()=>guest.Connected&&!guest.CommandPending,"Guest resumed",15);Check(guest.ClientId==id&&host.State.members.Count==report.players,"Resume reuses authenticated identity without duplicate player");
                         }
                         await guest.SendCommand("next");foreach(var n in extras)await n.SendCommand("next");

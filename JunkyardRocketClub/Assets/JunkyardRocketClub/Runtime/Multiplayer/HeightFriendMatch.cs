@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
 namespace JunkyardRocketClub.Multiplayer
@@ -51,13 +52,17 @@ namespace JunkyardRocketClub.Multiplayer
         {if(!LimitedMaterials)return true;var d=S.CaptureDesign();d.nodes=nodes;return CheckMaterials(d);}
         public bool Connecting {get;private set;}
         public bool CreatingRoom {get;private set;}
-        public async Task Enter(bool host,string invite,string name,string password=null,HeightMatchMode mode=HeightMatchMode.ClassicBudget)
+        void ValidateRoomEntry()
         {
             if(Connecting)throw new InvalidOperationException("正在连接房间");
             if(S.Tabletop&&S.Tabletop.FreeRoom&&S.Tabletop.FreeRoom.Placing)throw new InvalidOperationException("请先返回组装台");
             if(S.Tabletop&&S.Tabletop.Tutorial&&S.Tabletop.Tutorial.Active)throw new InvalidOperationException("请先退出入门练习");
             if(Active||!S.CanEdit||owner.Step!=HeightStep.Assembly||owner.Rankings.Participating)throw new InvalidOperationException("请先返回自由工坊的组装台，再加入好友房");
             if(!WorkshopAssets.Active.matchWorld)throw new InvalidOperationException("缺少比赛物理环境，请刷新项目配置");
+        }
+        public async Task Enter(bool host,string invite,string name,string password=null,HeightMatchMode mode=HeightMatchMode.ClassicBudget)
+        {
+            ValidateRoomEntry();
             Connecting=true;CreatingRoom=host;owner.XRUI?.Toolkit?.Refresh();
             try
             {
@@ -67,25 +72,48 @@ namespace JunkyardRocketClub.Multiplayer
             }
             finally{Connecting=false;if(owner&&S)owner.XRUI?.Toolkit?.Refresh();}
         }
-        async Task EnterRoom(bool host,string invite,string name,string password,HeightMatchMode mode)
+        public async Task EnterPublic(string name,CancellationToken cancellation,Action matched)
         {
-            await HeightLanPlatform.EnsurePermission();
+            ValidateRoomEntry();
+            var signature=HeightLanSession.CompatibilitySignature(WorkshopAssets.Active.matchWorld);
+            var match=await HeightPublicMatch.Find(owner.Rankings.Source,signature,S.Tabletop!=null,cancellation);
+            bool entering=false;
+            try
+            {
+                cancellation.ThrowIfCancellationRequested();
+                if(!this)throw new OperationCanceledException();
+                ValidateRoomEntry();
+                matched();
+                Connecting=entering=true;CreatingRoom=match.Session.IsHost;owner.XRUI?.Toolkit?.Refresh();
+                await EnterRoom(CreatingRoom,null,name,null,HeightMatchMode.ClassicBudget,match,cancellation);
+                match=null;
+            }
+            finally
+            {
+                if(entering){Connecting=false;if(owner&&S)owner.XRUI?.Toolkit?.Refresh();}
+                if(match!=null)await match.Leave();
+            }
+        }
+        async Task EnterRoom(bool host,string invite,string name,string password,HeightMatchMode mode,HeightPublicMatch match=null,CancellationToken cancellation=default)
+        {
+            if(match==null)await HeightLanPlatform.EnsurePermission();
             var avatars=S.Tabletop?Task.WhenAll(XRAvatarCatalog.PrepareAsync(),XRAvatarParts.PrepareAsync()):Task.CompletedTask;
             S.SaveBlueprint();freeProgress=S.progress;freeDesign=S.CaptureDesign();freeBest=S.bestHeight;background=Application.runInBackground;
             try
             {
-                var match=new ClubProgress(Path.Combine(Application.temporaryCachePath,"jrc-friend-"+Guid.NewGuid().ToString("N")+".json"),true);
-                match.IsolateEconomy();
-                match.data.owned=HeightMatchRules.Pool.ToList();match.data.coins=HeightMatchRules.Gold;match.data.tutorialSkipped=true;match.data.waterRocketHelpIntroduced=true;
-                match.data.uiScale=freeProgress.data.uiScale;match.data.uiLeftHanded=freeProgress.data.uiLeftHanded;match.data.uiHighContrast=freeProgress.data.uiHighContrast;match.data.uiReduceMotion=freeProgress.data.uiReduceMotion;match.data.muted=freeProgress.data.muted;match.data.xrMusicMuted=freeProgress.data.xrMusicMuted;match.data.xrAmbienceMuted=freeProgress.data.xrAmbienceMuted;
-                S.progress=match;S.bestHeight=0;lastDesign=HeightMatchRules.Starter(S.shop.catalog);appliedRound=0;appliedMatch=0;appliedDraft=0;lastSentDraft=null;S.ClearAssembly();
+                var roomProgress=new ClubProgress(Path.Combine(Application.temporaryCachePath,"jrc-friend-"+Guid.NewGuid().ToString("N")+".json"),true);
+                roomProgress.IsolateEconomy();
+                roomProgress.data.owned=HeightMatchRules.Pool.ToList();roomProgress.data.coins=HeightMatchRules.Gold;roomProgress.data.tutorialSkipped=true;roomProgress.data.waterRocketHelpIntroduced=true;
+                roomProgress.data.uiScale=freeProgress.data.uiScale;roomProgress.data.uiLeftHanded=freeProgress.data.uiLeftHanded;roomProgress.data.uiHighContrast=freeProgress.data.uiHighContrast;roomProgress.data.uiReduceMotion=freeProgress.data.uiReduceMotion;roomProgress.data.muted=freeProgress.data.muted;roomProgress.data.xrMusicMuted=freeProgress.data.xrMusicMuted;roomProgress.data.xrAmbienceMuted=freeProgress.data.xrAmbienceMuted;
+                S.progress=roomProgress;S.bestHeight=0;lastDesign=HeightMatchRules.Starter(S.shop.catalog);appliedRound=0;appliedMatch=0;appliedDraft=0;lastSentDraft=null;S.ClearAssembly();
                 Application.runInBackground=true;Network=gameObject.AddComponent<HeightLanSession>();Network.Configure(S.shop.catalog,WorkshopAssets.Active.matchWorld,S.Tabletop?Resources.Load<RocketWeatherLibrary>(RocketWeatherLibrary.Resource):null);Network.Changed+=OnChanged;BusyError=null;
-                if(host)await Network.Host(name,password,mode);else await Network.Join(invite,name,password);
+                if(match!=null)await Network.JoinPublic(match,name);
+                else if(host)await Network.Host(name,password,mode);else await Network.Join(invite,name,password);
                 float until=Time.realtimeSinceStartup+15;
                 while(Network&&!Network.Connected)
-                {if(Network.Failure!=null)throw new InvalidOperationException(Network.Failure);if(Time.realtimeSinceStartup>until)throw new TimeoutException("房间未响应，请刷新房间列表或检查邀请地址");await Task.Yield();}
+                {cancellation.ThrowIfCancellationRequested();if(Network.Failure!=null)throw new InvalidOperationException(Network.Failure);if(Time.realtimeSinceStartup>until)throw new TimeoutException("房间未响应，请重试");await Task.Yield();}
                 if(!Network)throw new OperationCanceledException("已取消加入房间");
-                await avatars;if(!this||!Network)throw new OperationCanceledException("已取消加入房间");
+                await avatars;cancellation.ThrowIfCancellationRequested();if(!this||!Network)throw new OperationCanceledException("已取消加入房间");
                 owner.UI?.RefreshFriendCatalog();OnChanged();
             }
             catch{Leave();throw;}
