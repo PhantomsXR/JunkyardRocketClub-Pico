@@ -1,0 +1,75 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+public sealed class NativeDisplayValidation : MonoBehaviour
+{
+    sealed class Case {public string name;public Action setup;public Func<Color,bool> valid;}
+    Camera view;RenderTexture target;Texture2D atlas,pose;Material material,handMaterial;GameObject surface,hand;Mesh mesh;
+    Action<bool,string> check;Action<string> finish;
+    public void Begin(Action<bool,string> check,Action<string> finish)
+    {
+        this.check=check;this.finish=finish;
+        try
+        {
+            view=new GameObject("XR composition validation camera").AddComponent<Camera>();view.cullingMask=1<<30;view.clearFlags=CameraClearFlags.SolidColor;view.backgroundColor=Color.black;view.nearClipPlane=.01f;view.farClipPlane=10;view.fieldOfView=90;view.aspect=1;view.allowHDR=false;view.allowMSAA=false;view.depth=100;
+            target=new RenderTexture(128,128,24,RenderTextureFormat.ARGB32,RenderTextureReadWrite.Linear);target.Create();view.targetTexture=target;
+            atlas=new Texture2D(256,128,TextureFormat.RGBA32,false,true);atlas.wrapMode=TextureWrapMode.Clamp;var pixels=new Color[256*128];for(int y=0;y<128;y++)for(int x=0;x<256;x++){float u=(x%128)/127f;pixels[y*256+x]=x<128?new Color(u,y/127f,0,1):new Color(0,y/127f,u,1);}atlas.SetPixels(pixels);atlas.Apply();
+            pose=new Texture2D(2,1,TextureFormat.RGBAFloat,false,true){filterMode=FilterMode.Point,wrapMode=TextureWrapMode.Clamp};
+            var shader=Shader.Find("Hidden/PhantomLabRemote/NativeXR");if(!shader)throw new Exception("XR shader missing");material=new Material(shader);material.SetTexture("_MainTex",atlas);material.SetTexture("_FramePose",pose);material.SetFloat("_Stereo",1);material.SetMatrix("_LeftEyeToHead",Matrix4x4.identity);material.SetMatrix("_RightEyeToHead",Matrix4x4.identity);
+            surface=new GameObject("XR background validation");surface.layer=30;surface.transform.position=Vector3.forward;mesh=new Mesh();mesh.vertices=new[]{new Vector3(-1,-1,0),new Vector3(-1,1,0),new Vector3(1,1,0),new Vector3(1,-1,0)};mesh.triangles=new[]{0,1,2,0,2,3};mesh.bounds=new Bounds(Vector3.zero,Vector3.one*10000);surface.AddComponent<MeshFilter>().sharedMesh=mesh;surface.AddComponent<MeshRenderer>().sharedMaterial=material;
+            hand=GameObject.CreatePrimitive(PrimitiveType.Cube);hand.name="Local hand occlusion proxy";hand.layer=30;hand.transform.position=Vector3.forward*.5f;hand.transform.localScale=Vector3.one*.2f;handMaterial=new Material(Shader.Find("Unlit/Color"));handMaterial.color=Color.green;hand.GetComponent<Renderer>().sharedMaterial=handMaterial;hand.SetActive(false);
+            StartCoroutine(Run());
+        }
+        catch(Exception e){Cleanup();finish(e.ToString());}
+    }
+    void FramePose(Quaternion rotation,uint origin=1,bool valid=true){pose.SetPixels(new[]{new Color(rotation.x,rotation.y,rotation.z,rotation.w),new Color(valid?1:0,origin&65535,origin>>16,0)});pose.Apply();}
+    void Current(Quaternion rotation){material.SetMatrix("_LeftToTracking",Matrix4x4.Rotate(rotation));material.SetMatrix("_RightToTracking",Matrix4x4.Rotate(rotation));}
+    void Projections(Matrix4x4 left,Matrix4x4 right,Matrix4x4 current){material.SetMatrix("_LeftSourceProjection",left);material.SetMatrix("_RightSourceProjection",right);material.SetMatrix("_LeftInvProjection",current.inverse);material.SetMatrix("_RightInvProjection",current.inverse);}
+    Color Read()
+    {
+        var previous=RenderTexture.active;RenderTexture.active=target;var read=new Texture2D(128,128,TextureFormat.RGBA32,false,true);read.ReadPixels(new Rect(0,0,128,128),0,0);read.Apply();var color=read.GetPixel(64,64);Destroy(read);RenderTexture.active=previous;return color;
+    }
+    IEnumerator Run()
+    {
+        var projection=Matrix4x4.Perspective(90,1,.01f,10);var left=projection;left.m02=.4f;left.m12=.2f;var right=projection;right.m02=-.2f;right.m12=-.1f;
+        material.SetVector("_Origin",new Vector4(1,0,0,0));Current(Quaternion.identity);FramePose(Quaternion.identity);
+        var cases=new List<Case>{
+            new Case{name="Left asymmetric eye FOV samples its own atlas region",setup=()=>{Projections(left,right,projection);material.SetFloat("_MonoEye",0);},valid=c=>Mathf.Abs(c.r-.3f)<.035f&&Mathf.Abs(c.g-.4f)<.035f&&c.b<.03f},
+            new Case{name="Right asymmetric eye FOV samples its own atlas region",setup=()=>material.SetFloat("_MonoEye",1),valid=c=>Mathf.Abs(c.b-.6f)<.035f&&Mathf.Abs(c.g-.55f)<.035f&&c.r<.03f},
+            new Case{name="Current head rotation reprojects the older image",setup=()=>{material.SetFloat("_MonoEye",0);Projections(projection,projection,projection);Current(Quaternion.Euler(0,10,0));FramePose(Quaternion.identity);},valid=c=>c.r>.57f&&c.r<.62f},
+            new Case{name="Matching captured and current rotation has zero drift",setup=()=>FramePose(Quaternion.Euler(0,10,0)),valid=c=>Mathf.Abs(c.r-.5f)<.025f},
+            new Case{name="Unavailable startup pose preserves visible video",setup=()=>FramePose(Quaternion.identity,1,false),valid=c=>Mathf.Abs(c.r-.5f)<.025f},
+            new Case{name="Origin changes disable stale timewarp without blacking video",setup=()=>{FramePose(Quaternion.identity);material.SetVector("_Origin",new Vector4(2,0,0,0));},valid=c=>Mathf.Abs(c.r-.5f)<.025f},
+            new Case{name="32-bit origin halves retain data precision on GPU",setup=()=>{Current(Quaternion.identity);FramePose(Quaternion.Euler(0,10,0),0xffff0001);material.SetVector("_Origin",new Vector4(1,65535,0,0));},valid=c=>c.r>.39f&&c.r<.44f},
+            new Case{name="Local hand geometry renders in front of streamed video",setup=()=>{Current(Quaternion.identity);FramePose(Quaternion.identity);material.SetVector("_Origin",new Vector4(1,0,0,0));hand.SetActive(true);},valid=c=>c.g>.9f&&c.r<.05f&&c.b<.05f}
+        };
+        foreach(var item in cases)
+        {
+            item.setup();yield return null;yield return null;
+            string error=null;try{var sample=Read();check(item.valid(sample),item.name+" sample="+sample);}catch(Exception e){error=e.ToString();}
+            if(error!=null){Cleanup();finish(error);yield break;}
+        }
+        var caps=new PhantomLab.Remote.RemoteCapabilities{leftEye=new Pose(new Vector3(-.032f,0,0),Quaternion.identity),rightEye=new Pose(new Vector3(.032f,0,0),Quaternion.identity),leftProjection=left,rightProjection=right};
+        var tracking=new PhantomLab.Remote.RemoteTracking{headTracked=true,head=new Pose(new Vector3(0,1.6f,0),Quaternion.Euler(0,25,0)),origin=7,sequence=45};
+        using(var capture=new PhantomLab.Remote.Native.NativeXrCapture(view,transform,caps,256,128,true,(source,c)=>{c.cullingMask=0;c.backgroundColor=c.name.Contains("left")?Color.red:Color.blue;}))
+        {
+            capture.Apply(tracking);
+            string failure=null;try{
+                check(Vector3.Distance(capture.First.transform.position,tracking.head.position+tracking.head.rotation*caps.leftEye.position)<.0001f&&Vector3.Distance(capture.Last.transform.position,tracking.head.position+tracking.head.rotation*caps.rightEye.position)<.0001f,"Stereo capture preserves separate tracked eye positions and IPD");
+                check(capture.First.projectionMatrix==left&&capture.Last.projectionMatrix==right,"Stereo capture preserves both asymmetric headset projections");
+                var frame=capture.FrameView();check(frame.origin==7&&frame.trackingSequence==45&&Quaternion.Angle(new Quaternion(frame.x,frame.y,frame.z,frame.w),tracking.head.rotation)<.01f,"Capture metadata identifies the rendered head pose");
+            }catch(Exception e){failure=e.ToString();}
+            if(failure!=null){Cleanup();finish(failure);yield break;}
+            yield return null;yield return null;
+            try{
+                using(var command=new UnityEngine.Rendering.CommandBuffer()){capture.Pack(command);UnityEngine.Graphics.ExecuteCommandBuffer(command);}
+                var previous=RenderTexture.active;RenderTexture.active=capture.Texture;var pixels=new Texture2D(256,128,TextureFormat.RGBA32,false,true);pixels.ReadPixels(new Rect(0,0,256,128),0,0);pixels.Apply();var l=pixels.GetPixel(64,64);var r=pixels.GetPixel(192,64);Destroy(pixels);RenderTexture.active=previous;
+                check(l.r>.9f&&l.b<.05f&&r.b>.9f&&r.r<.05f,"GPU stereo packing retains distinct left and right eye images");
+            }catch(Exception e){failure=e.ToString();}
+            if(failure!=null){Cleanup();finish(failure);yield break;}
+        }
+        Cleanup();finish(null);
+    }
+    void Cleanup(){if(view){view.targetTexture=null;Destroy(view.gameObject);}if(surface)Destroy(surface);if(hand)Destroy(hand);if(mesh)Destroy(mesh);if(material)Destroy(material);if(handMaterial)Destroy(handMaterial);if(atlas)Destroy(atlas);if(pose)Destroy(pose);if(target){target.Release();Destroy(target);}}
+}

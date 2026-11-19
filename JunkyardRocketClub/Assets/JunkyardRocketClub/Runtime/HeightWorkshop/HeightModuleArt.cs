@@ -3,7 +3,7 @@ namespace JunkyardRocketClub
 {
     public static partial class HeightModuleArt
     {
-        public static GameObject Create(RocketPartDefinition d,Transform parent,RocketPartDefinition bottle=null)
+        public static GameObject Create(RocketPartDefinition d,Transform parent,RocketPartDefinition bottle=null,Vector3 mountOffset=default)
         {
             var root=new GameObject("Visual "+d.title);root.transform.SetParent(parent,false);var t=root.transform;
             if(d.ability==ModuleAbility.Recovery){RecoveryVisual(d,root);return root;}
@@ -22,14 +22,13 @@ namespace JunkyardRocketClub
             }
             else if(d.ability==ModuleAbility.Parallel)
             {
-                WorkshopArt.Shape("Parallel crossbar",PrimitiveType.Cube,t,Vector3.zero,new Vector3(.43f,.045f,.055f),WorkshopArt.TealMat);
-                foreach(float x in new[]{-.21f,.21f})WorkshopArt.Shape("Bottle collar",PrimitiveType.Cylinder,t,new Vector3(x,0,0),new Vector3(.17f,.016f,.17f),WorkshopArt.OrangeMat);
+                ParallelRack(t,bottle,mountOffset);
             }
             else
             {
-                WorkshopArt.Shape("Connector tube",PrimitiveType.Cylinder,t,Vector3.zero,new Vector3(.09f,d.height*.5f,.09f),WorkshopArt.TealMat);
-                WorkshopArt.Shape("Upper collar",PrimitiveType.Cylinder,t,Vector3.up*d.height*.4f,new Vector3(.14f,.009f,.14f),WorkshopArt.OrangeMat);
-                WorkshopArt.Shape("Lower collar",PrimitiveType.Cylinder,t,Vector3.down*d.height*.4f,new Vector3(.14f,.009f,.14f),WorkshopArt.OrangeMat);
+                WorkshopPolishedArt.ConnectorCollar("Connector tube",t,Vector3.zero,new Vector3(.09f,d.height*.5f,.09f),WorkshopArt.TealMat);
+                WorkshopPolishedArt.ConnectorCollar("Upper collar",t,Vector3.up*d.height*.4f,new Vector3(.14f,.009f,.14f));
+                WorkshopPolishedArt.ConnectorCollar("Lower collar",t,Vector3.down*d.height*.4f,new Vector3(.14f,.009f,.14f));
                 if(d.ability==ModuleAbility.DelayValve)ValveDial(t);
                 if(d.ability==ModuleAbility.Separation)WorkshopArt.Shape("Release tab",PrimitiveType.Cube,t,new Vector3(.08f,0,0),new Vector3(.065f,.03f,.035f),WorkshopArt.OrangeMat);
             }

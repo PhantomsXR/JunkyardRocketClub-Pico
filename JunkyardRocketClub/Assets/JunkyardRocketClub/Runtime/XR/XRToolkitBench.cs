@@ -13,7 +13,7 @@ namespace JunkyardRocketClub
         {var s=NewSurface(id,size);s.TableAligned=true;s.Offset=offset;s.Rotation=Quaternion.Euler(90,0,0);Place(s);return s;}
         void Place(Surface s)
         {
-            float scale=Mathf.Clamp(S.progress.data.uiScale,1,1.5f);var p=s.Offset+s.MotionOffset;p.x*=scale;p.z*=scale;var position=Table.Layout.assemblyAnchor.position+Table.Layout.playSpaceAnchor.rotation*p;position.y=Table.Layout.materialAnchor.position.y;var rotation=Table.Layout.playSpaceAnchor.rotation*s.Rotation;var localScale=Vector3.one*.32f*scale;if(s.Transform.position!=position||s.Transform.rotation!=rotation)s.Transform.SetPositionAndRotation(position,rotation);if(s.Transform.localScale!=localScale)s.Transform.localScale=localScale;
+            float scale=PresentationScale;var p=DeskOffset(s);var position=Table.Layout.assemblyAnchor.position+Table.Layout.playSpaceAnchor.rotation*p;position.y=Table.Layout.materialAnchor.position.y;var rotation=Table.Layout.playSpaceAnchor.rotation*s.Rotation;var localScale=Vector3.one*.32f*scale;if(s.Transform.position!=position||s.Transform.rotation!=rotation)s.Transform.SetPositionAndRotation(position,rotation);if(s.Transform.localScale!=localScale)s.Transform.localScale=localScale;
         }
         Surface Tile(List<Surface> group,string id,string title,string icon,float radius,float degrees,Action action)
         {
@@ -68,7 +68,7 @@ namespace JunkyardRocketClub
         }
         void AnimateRow()
         {
-            AnimateMaterialPage();bool reduced=S.progress.data.uiReduceMotion;
+            AnimateMaterialPage();AnimateMemberInvite();bool reduced=S.progress.data.uiReduceMotion;
             if(dockEntering)
             {
                 bool done=true;for(int i=0;i<dock.Count;i++){float p=reduced?1:Mathf.Clamp01((Time.unscaledTime-dockAt-XRRadialReveal.DelayFor(i))/XRRadialReveal.TravelSeconds);RevealTile(dock[i],p);SetInputReady(dock[i],p>=1);done&=p>=1;}dockEntering=!done;
@@ -178,7 +178,7 @@ namespace JunkyardRocketClub
     public sealed class XRToolkitRing:VisualElement
     {
         public const float VisualRadius=236,InteractionRadius=262;
-        public static float TabletopRadius(float uiScale)=>InteractionRadius*.00064f*Mathf.Clamp(uiScale,1,1.5f);
+        public static float TabletopRadius(float presentationScale)=>InteractionRadius*.00064f*Mathf.Max(0,presentationScale);
         public Action<float> Rotate;public Func<bool> Available;public Func<Color> Paint,Fill;int pointer=-1;Vector2 last;public bool Dragging=>pointer>=0;
         public XRToolkitRing(){style.width=550;style.height=550;style.position=Position.Absolute;generateVisualContent+=Draw;RegisterCallback<PointerDownEvent>(e=>{if(Available?.Invoke()!=true||Dragging)return;pointer=e.pointerId;last=e.localPosition;this.CapturePointer(pointer);MarkDirtyRepaint();});RegisterCallback<PointerMoveEvent>(e=>{if(e.pointerId!=pointer)return;if(Available?.Invoke()!=true){Cancel();return;}var local=e.localPosition;if(!float.IsFinite(local.x)||!float.IsFinite(local.y)||local.x< -32||local.y< -32||local.x>582||local.y>582)return;var next=(Vector2)e.localPosition;float delta=RotationDelta(last,next);last=next;if(Mathf.Abs(delta)<28)Rotate?.Invoke(-delta);});RegisterCallback<PointerUpEvent>(e=>{if(e.pointerId==pointer)Cancel();});RegisterCallback<PointerCancelEvent>(_=>Cancel());RegisterCallback<PointerCaptureOutEvent>(_=>Cancel());RegisterCallback<DetachFromPanelEvent>(_=>Cancel());}
         public static float RotationDelta(Vector2 previous,Vector2 next)

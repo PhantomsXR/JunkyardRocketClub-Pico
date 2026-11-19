@@ -1,0 +1,51 @@
+package com.phantomlab.xrobserver.recording;
+import android.media.*;
+import java.io.IOException;
+import java.nio.*;
+
+public final class EncoderTests {
+ static void check(boolean ok,String name){if(!ok)throw new AssertionError(name);System.out.println("PASS "+name);}
+ static byte clamp(int n){return (byte)Math.max(0,Math.min(255,n));}
+ static void pixels(int uvStride,int yStride) throws Exception {
+  Image.pixelStride=uvStride;Image.lumaStride=yStride;
+  byte[] rgba=new byte[8*6*4];for(int i=0;i<rgba.length;i++)rgba[i]=(byte)(i*73+17);
+  VideoEncoder encoder=new VideoEncoder("unused.mp4",8,6);
+  encoder.frame(rgba,new float[1600]);Image image=Image.last;
+  byte[][] expected={new byte[image.planes[0].data.capacity()],new byte[image.planes[1].data.capacity()],new byte[image.planes[2].data.capacity()]};
+  for(byte[] p:expected)java.util.Arrays.fill(p,(byte)99);
+  for(int y=0;y<6;y++)for(int x=0;x<8;x++){
+   int pos=((6-1-y)*8+x)*4,r=rgba[pos]&255,g=rgba[pos+1]&255,b=rgba[pos+2]&255;
+   Image.Plane p=image.planes[0];expected[0][y*p.row+x*p.pixel]=clamp(((47*r+157*g+16*b+128)>>8)+16);
+   if((x&1)==0&&(y&1)==0){int rr=0,gg=0,bb=0;for(int dy=0;dy<2;dy++)for(int dx=0;dx<2;dx++){int at=((6-1-y-dy)*8+x+dx)*4;rr+=rgba[at]&255;gg+=rgba[at+1]&255;bb+=rgba[at+2]&255;}r=rr/4;g=gg/4;b=bb/4;
+    p=image.planes[1];expected[1][(y/2)*p.row+(x/2)*p.pixel]=clamp(((-26*r-86*g+112*b+128)>>8)+128);
+    p=image.planes[2];expected[2][(y/2)*p.row+(x/2)*p.pixel]=clamp(((112*r-102*g-10*b+128)>>8)+128);
+   }
+  }
+  for(int p=0;p<3;p++){
+   if(Image.interleaved&&p>0){for(int y=0;y<3;y++)for(int x=0;x<4;x++){int at=y*image.planes[p].row+x*image.planes[p].pixel;checkByte(image.planes[p].data.get(at)==expected[p][at]);}}
+   else for(int i=0;i<expected[p].length;i++)checkByte(image.planes[p].data.get(i)==expected[p][i]);
+   check(image.planes[p].access==3,"Plane "+p+" accessors are cached once (Y stride "+yStride+", UV stride "+uvStride+")");
+  }
+  check(true,"BT.709 colour, vertical orientation and padding match previous conversion");
+  MediaCodec.delayedAudioInput=3;encoder.finish();
+  check(MediaMuxer.last.stopped&&MediaCodec.video.released&&MediaCodec.audio.released,"Finalization drains each EOS once and releases both codecs");
+ }
+ static void checkByte(boolean ok){if(!ok)throw new AssertionError("YUV pixel or padding changed");}
+ public static void main(String[] args) throws Exception {
+  pixels(1,1);pixels(2,1);pixels(2,2);Image.interleaved=true;pixels(2,1);Image.interleaved=false;
+  VideoEncoder timed=new VideoEncoder("unused.mp4",8,6);byte[] rgba=new byte[192];float[] pcm=new float[1600];
+  timed.frameAt(rgba,pcm,0);for(int i=1;i<30;i++)timed.audioFrame(pcm);
+  timed.frameAt(rgba,pcm,30);for(int i=31;i<44;i++)timed.audioFrame(pcm);timed.frameAt(rgba,pcm,44);timed.finish();
+  check(MediaCodec.video.submitted.equals(java.util.Arrays.asList(0L,1000000L,1466666L))&&MediaCodec.video.eosTime==1500000L,"Sparse video pictures carry original timestamps and exact end time");
+  check(MediaMuxer.last.videoEnd==1500000L,"MP4 receives an explicit end timestamp instead of extending the last picture");
+  check(MediaCodec.audio.audioSamples==72000&&MediaCodec.audio.eosTime==1500000L,"Sparse video preserves the complete 1.5-second AAC timeline");
+  timed=new VideoEncoder("unused.mp4",8,6);timed.frame(rgba,pcm);timed.frame(rgba,pcm);timed.frame(rgba,pcm);timed.finish();
+  check(MediaCodec.video.submitted.equals(java.util.Arrays.asList(0L,33333L,66666L)),"Existing offline highlight export retains its 30 fps timestamps");
+  VideoEncoder encoder=new VideoEncoder("unused.mp4",8,6);MediaCodec.stallInput=true;long start=System.nanoTime();boolean failed=false;
+  try{encoder.frame(new byte[192],new float[1600]);}catch(IOException error){failed=error.getMessage().contains("timed out");}finally{MediaCodec.stallInput=false;encoder.cancel();}
+  check(failed&&(System.nanoTime()-start)<7000000000L,"Unavailable codec input fails within its deadline");
+  encoder=new VideoEncoder("unused.mp4",8,6);encoder.frame(new byte[192],new float[1600]);MediaCodec.omitEos=true;start=System.nanoTime();failed=false;
+  try{encoder.finish();}catch(IOException error){failed=error.getMessage().contains("timed out");}finally{MediaCodec.omitEos=false;}
+  check(failed&&MediaCodec.video.released&&MediaCodec.audio.released&&MediaMuxer.last.released&&(System.nanoTime()-start)<12000000000L,"Missing codec EOS fails and releases resources within its deadline");
+ }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "XRObserver.SharedCamera.Tests",
+  "references": ["XRObserver.Runtime", "XRObserver.ARFoundation", "XRObserver.FixedCamera.Sample", "XRObserver.SharedFixedCamera.Sample", "Unity.XR.ARFoundation", "Unity.XR.ARSubsystems"],
+  "optionalUnityReferences": ["TestAssemblies"],
+  "autoReferenced": false
+}

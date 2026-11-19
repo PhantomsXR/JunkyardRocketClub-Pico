@@ -1,0 +1,10 @@
+{
+  "name": "XRObserver.Editor",
+  "references": [
+    "XRObserver.Runtime"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "autoReferenced": true
+}

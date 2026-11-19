@@ -1,0 +1,116 @@
+{
+  "sample": "Shared Fixed Camera",
+  "unity": "6000.6.5f1",
+  "videoPixels": [
+    960,
+    540
+  ],
+  "sampleImportedFromPackageManager": true,
+  "projectContainsJrcAssets": false,
+  "registration": {
+    "boardMillimetres": [
+      254,
+      148
+    ],
+    "imageSizeMillimetres": [
+      130,
+      148
+    ],
+    "imageCentreMillimetres": [
+      65,
+      74
+    ],
+    "tagCentreMillimetres": [
+      192,
+      74
+    ],
+    "tagSizeMillimetres": 80,
+    "imageToReferenceMillimetres": [
+      127,
+      0,
+      0
+    ],
+    "tagFamily": "tag36h11",
+    "tagId": 7
+  },
+  "transport": "Real ObserverHost and ObserverViewer over local TCP/TLS. Both Unity scenes ran in the same Editor process.",
+  "input": "Synthetic ARSession and XRImageTracking subsystem observations, independent AR world origin, and prerecorded synthetic camera frames decoded by the existing OpenCV bridge.",
+  "motionWindowSeconds": 1.15,
+  "publishTargetHz": 20,
+  "latencyScope": "Hold delay measures from moving the AR-host sample actor to the viewer replica settling on that pose, including interpolation, in this local fixture. It is not a real-device or Wi-Fi latency measurement.",
+  "playMode": {
+    "total": 11,
+    "passed": 11,
+    "failed": 0
+  },
+  "scenarios": [
+    {
+      "orientation": "horizontal",
+      "calibrationId": "846f00dc7460915413ba344327b1551e0974d8c2b17c1f1c0b3d831cb2506146",
+      "graphicsDevice": "Metal",
+      "snapshotsDuringMotion": 23,
+      "distinctNetworkPositions": 23,
+      "distinctReplicaPositions": 3602,
+      "checksProjected": 6,
+      "maxProjectionErrorPixels": 1.458625078201294,
+      "maxHoldDelayMs": 149.7429962158203,
+      "maxSnapshotReceiptMs": 3.797499895095825,
+      "maxArRegistrationErrorMetres": 0.0,
+      "sameSerializedProfile": true,
+      "mismatchRejected": true,
+      "waitedForBothReferences": true,
+      "coveredTagHeldAlignment": true,
+      "cameraMoveReacquired": true,
+      "arTrackingLossRemovedReplica": true,
+      "arTrackingRecoveryRestoredReplica": true,
+      "renderedMovingReplica": true,
+      "overlayPng": "horizontal-shared-overlay.png"
+    },
+    {
+      "orientation": "vertical",
+      "calibrationId": "846f00dc7460915413ba344327b1551e0974d8c2b17c1f1c0b3d831cb2506146",
+      "graphicsDevice": "Metal",
+      "snapshotsDuringMotion": 23,
+      "distinctNetworkPositions": 23,
+      "distinctReplicaPositions": 3510,
+      "checksProjected": 6,
+      "maxProjectionErrorPixels": 1.1029982566833496,
+      "maxHoldDelayMs": 150.29437255859375,
+      "maxSnapshotReceiptMs": 3.2629170417785645,
+      "maxArRegistrationErrorMetres": 0.0,
+      "sameSerializedProfile": true,
+      "mismatchRejected": true,
+      "waitedForBothReferences": true,
+      "coveredTagHeldAlignment": true,
+      "cameraMoveReacquired": true,
+      "arTrackingLossRemovedReplica": true,
+      "arTrackingRecoveryRestoredReplica": true,
+      "renderedMovingReplica": true,
+      "overlayPng": "vertical-shared-overlay.png"
+    }
+  ],
+  "macosEnumeratedCameraDevices": 0,
+  "physicalDeviceEndToEndValidated": false,
+  "existingUiAndAnimationFilesUnchanged": 348,
+  "existingJrcCardHashesUnchanged": {
+    "Resources/XRShared/WorkshopCard.asset": "85a47d165c976e5de8645f20ffcd24bdd8ca9a5c7e9a9abd5133705a3765d63d",
+    "Resources/XRShared/WorkshopCardImages.asset": "9db122c1dbeab1bb12c801126cc383371ba83ba28e706b54e5ef61c714b947b2",
+    "Runtime/XR/XRWorkshopCard.cs": "1c77e6a71474d27f1c461a1ddbe8d24cbf832e113edcd702eaa969067615d4d2"
+  },
+  "applicationBuildPerformed": false,
+  "packageArchiveCreated": false,
+  "sampleSha256": {
+    "README.md": "9e7f752beb5962b133cf854b0194e241f3a1321b77474ba08682bb0992110c32",
+    "SharedCameraARHost.unity": "a0ba53fe40931822b349a94b1700fcce4d55bafbe1ed33c08ad709cb36027219",
+    "SharedCameraFixedViewer.unity": "631c7cb179f8f91b4ae38c234237bbcbf8138dd12d66f9a23ce9fc11ede1c3ee",
+    "SharedCameraReference.asset": "ea3217d42d7aafbccf06f2fa1cb5fb4b5e6b191ca230eb6f4574e67c70fdb5a8",
+    "SharedCameraImages.asset": "e5f5bba96fb30aa218c5322ff1b9ae25cc6eaeb59d2da387c11aab74041f9d64",
+    "SharedCameraCatalog.asset": "eaf619b39e982375357dcd6cf647f46df51231e25b57b16491d58fc1d789e7d7",
+    "SharedCameraHostSample.cs": "56fa08ff90ea9b92b4ba36ec3340c1e359c2318afe1305c6ebfb2cee60f1a348",
+    "SharedCameraViewerSample.cs": "ec837eced0e6e59bcb84ed60e05fc4ed96c0efcfcd95bca50811e1582c6ca984",
+    "SharedCameraImage.png": "5f1967287551be66bc66cf171128c365ce0da2c469a6be0c50f48c3d8e949e24",
+    "SharedObject.prefab": "07a736e9f65c4667fc2e62609fa066e599a7b7678a04226776772f2bbb3e6d98",
+    "SharedObject.mat": "a929116ccbd53d0109deb691cc5f42b8badef8525e47c1964172df95e32b1c32",
+    "Print/SharedImageAprilTag-254x148mm.svg": "cebaca726e50502a1ece567cba9b64d7bfb61a299fd6af1115fe62b1dbc3f3c8"
+  }
+}

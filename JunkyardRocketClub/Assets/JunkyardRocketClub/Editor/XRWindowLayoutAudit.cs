@@ -1,3 +1,4 @@
+using XRObserver.Transport;
 #if UNITY_EDITOR
 using System;
 using System.Collections.Generic;
@@ -37,7 +38,7 @@ namespace JunkyardRocketClub.Editor
             void Save()=>File.WriteAllText(Path.Combine(WindowAuditOutput,"layout-audit.json"),JsonUtility.ToJson(audit,true));
             async Task Snapshot(string id)
             {
-                ui.MobileWindows?.Refresh();ui.Refresh();await Frames(15);var surface=ui.Popup??ui.Result;if(surface==null)throw new InvalidOperationException("Audit has no surface: "+id);
+                ui.MobileWindows?.Refresh();ui.Refresh();await Frames(15);var surface=ui.Popup??ui.RoomPhaseWindow??ui.Result;if(surface==null)throw new InvalidOperationException("Audit has no surface: "+id);
                 var root=surface.Root;var page=new WindowLayoutPage{id=id,scale=s.progress.data.uiScale};audit.pages.Add(page);
                 var controls=root.Query<Button>().ToList().Where(b=>AuditVisible(root,b,out _)).ToArray();page.buttons=controls.Length;
                 foreach(var b in controls)
@@ -46,7 +47,8 @@ namespace JunkyardRocketClub.Editor
                     if(b.GetFirstAncestorOfType<ScrollView>()==null&&(full.xMin< -1||full.yMin< -1||full.xMax>root.layout.width+1||full.yMax>root.layout.height+1))page.findings.Add("outside-window: "+b.name+" "+full);
                     if(!string.IsNullOrWhiteSpace(b.text)&&b.contentRect.width>0)
                     {var measured=b.MeasureTextSize(b.text,0,VisualElement.MeasureMode.Undefined,0,VisualElement.MeasureMode.Undefined);if(measured.x>b.contentRect.width+3&&b.resolvedStyle.whiteSpace==WhiteSpace.NoWrap)page.findings.Add("button-text-clipped: "+b.name+" text="+b.text+" needs="+measured.x.ToString("F1")+" has="+b.contentRect.width.ToString("F1"));}
-                    if(Mathf.Abs(b.resolvedStyle.borderTopLeftRadius-Mathf.Min(full.width,full.height)*.5f)>1)page.findings.Add("non-capsule-button: "+b.name);
+                    float radius=b.ClassListContains("xr-list-card")||b.parent?.ClassListContains("xr-list-card")==true?12:Mathf.Min(full.width,full.height)*.5f;
+                    if(Mathf.Abs(b.resolvedStyle.borderTopLeftRadius-radius)>1)page.findings.Add("incorrect-control-corner: "+b.name);
                     if(full.width<20||full.height<18)page.findings.Add("small-visible-control: "+b.name+" "+r);
                 }
                 if(Mathf.Abs(Mathf.DeltaAngle(surface.Transform.eulerAngles.z,0))>.1f)page.findings.Add("window-roll: "+surface.Transform.eulerAngles.z);
@@ -67,6 +69,18 @@ namespace JunkyardRocketClub.Editor
                     float h=text.MeasureTextSize(text.text,text.contentRect.width,VisualElement.MeasureMode.AtMost,0,VisualElement.MeasureMode.Undefined).y;
                     if(h>text.contentRect.height+3&&r.height>=text.layout.height-1)page.findings.Add("label-height-clipped: "+text.name+" text="+text.text.Substring(0,Math.Min(36,text.text.Length))+" needs="+h.ToString("F1")+" has="+text.contentRect.height.ToString("F1"));
                 }
+                var blueprintCards=root.Query<VisualElement>(className:"blueprint-card").ToList();
+                for(int i=0;i<blueprintCards.Count;i++)for(int j=i+1;j<blueprintCards.Count;j++)
+                {
+                    var a=blueprintCards[i];var b=blueprintCards[j];if(Mathf.Abs(AuditRect(root,a).yMin-AuditRect(root,b).yMin)>2)continue;
+                    foreach(string part in new[]{"blueprint-height","blueprint-actions"})
+                    {
+                        var x=a.Q(className:part);var y=b.Q(className:part);
+                        if(x!=null&&y!=null&&Mathf.Abs(AuditRect(root,x).yMin-AuditRect(root,y).yMin)>2)page.findings.Add("unaligned-blueprint-row: "+part);
+                    }
+                }
+                var heading=root.Q(className:"heading");var title=heading?.Q<Label>();var close=heading?.Q<Button>();
+                if(title!=null&&close!=null&&Mathf.Abs(AuditRect(root,title).center.y-AuditRect(root,close).center.y)>1)page.findings.Add("unaligned-heading-controls");
                 string stem=(++index).ToString("D2")+"-"+id;CaptureUsabilityDetail(s,stem,surface.Transform.position,-surface.Transform.forward*.46f,WindowAuditOutput,60);
                 foreach(string finding in page.findings)audit.findings.Add(id+": "+finding);Save();
             }
@@ -112,7 +126,7 @@ namespace JunkyardRocketClub.Editor
             // credentials, or network messages are created by these layout fixtures.
             var friends=club.Friends;bool wasEnabled=friends.enabled;var presence=s.Tabletop.GetComponent<XRTabletopPresence>();bool presenceWasEnabled=presence&&presence.enabled;if(presence)presence.enabled=false;var net=club.gameObject.AddComponent<HeightLanSession>();net.enabled=false;friends.enabled=false;
             void Set(object target,string name,object value)=>target.GetType().GetProperty(name,BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic).SetValue(target,value);
-            var transport=(HeightLanConnection)FormatterServices.GetUninitializedObject(typeof(HeightLanConnection));
+            var transport=(ObserverTlsConnection)FormatterServices.GetUninitializedObject(typeof(ObserverTlsConnection));
             typeof(HeightLanSession).GetField("connection",BindingFlags.Instance|BindingFlags.NonPublic).SetValue(net,transport);
             typeof(HeightLanSession).GetField("hadWelcome",BindingFlags.Instance|BindingFlags.NonPublic).SetValue(net,true);Set(net,"ClientId","audit-1");Set(friends,"Network",net);
             var state=new HeightMatchSnapshot{roomId="layout-only",hostId="audit-1",phase=HeightMatchPhase.Lobby,mode=HeightMatchMode.ClassicBudget,round=1,rosterSize=4,deadline=10000};
@@ -123,10 +137,10 @@ namespace JunkyardRocketClub.Editor
             {
                 foreach(int count in new[]{2,3,4})
                 {
-                    var members=state.members;state.members=members.Take(count).ToList();state.rosterSize=count;ui.MobileWindows.Refresh();await Snapshot("friend-lobby-"+count+"-players");check(s.parts.Where(p=>p&&p.attached).SelectMany(p=>p.GetComponentsInChildren<Renderer>()).All(r=>r.forceRenderingOff),"Friend lobby hides the full-size simulation model for "+count+" players");state.members=members;
+                    var members=state.members;state.members=members.Take(count).ToList();state.rosterSize=count;ui.ShowRoomMembers();await Frames(35);ui.Refresh();
+                    check(ui.Popup==null&&!ui.MobileWindows.SharedModalOpen&&ui.Surfaces.Count(p=>p.Visible&&p.Root.name.StartsWith("room-player-")&&p.Root.name.EndsWith("-plane"))==count,"Native member tiles replace the retired member window for "+count+" players");state.members=members;
                 }
-                state.rosterSize=4;await ViewCall("ShowFriendMembers");await Snapshot("friend-members");ui.MobileWindows.CloseModal();
-                await ViewCall("ShowFriendRules");await Snapshot("friend-rules");ui.MobileWindows.CloseModal();
+                state.rosterSize=4;await ViewCall("ShowFriendRules");await Snapshot("friend-rules");ui.ClosePopover();
                 state.phase=HeightMatchPhase.Results;ui.MobileWindows.Refresh();await Snapshot("friend-round-results");
                 state.phase=HeightMatchPhase.Complete;ui.MobileWindows.Refresh();await Snapshot("friend-final-results");
                 state.phase=HeightMatchPhase.Closed;state.reason="房主已结束本次实验，单人工坊的作品和材料均保留。";ui.MobileWindows.Refresh();await Snapshot("friend-closed");

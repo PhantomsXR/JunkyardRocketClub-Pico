@@ -1,0 +1,26 @@
+{
+  "device": "RG-stationPro",
+  "endpoint": "192.168.31.87:5555",
+  "activePackage": "club.junkyardrocket.workshop",
+  "wifiIp": "192.168.31.87",
+  "macLanIp": "192.168.31.202",
+  "adbConnected": true,
+  "cameraPermissionGranted": true,
+  "xrSwapchainEyePixels": [
+    1920,
+    1200
+  ],
+  "error": "InvalidDataException: Invalid remote XR capabilities. at RemoteCapabilities.Validate / RemoteTrackingSource.TryCapabilities / RemoteClient.Negotiate",
+  "pingFromDevice": {
+    "samples": 3,
+    "packetLossPercent": 0,
+    "minMs": 9.051,
+    "averageMs": 76.401,
+    "maxMs": 173.211
+  },
+  "newQrBuildInstalled": false,
+  "stream60fpsValidated": false,
+  "diagnosedSourceCause": "XRRenderParameter.viewport is normalized; previous code rounded it to 1x1 instead of multiplying by the XR render target size.",
+  "sourceFixVerifiedInIsolatedEditor": true,
+  "deviceClockMatchesMac": true
+}

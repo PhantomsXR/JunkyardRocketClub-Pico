@@ -110,6 +110,12 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 8a57eb2cccd7b434b8a8bc77166ebca9, type: 3}
   - key: unsnap-2
     clip: {fileID: 8300000, guid: 2d5557ad7ab1242b39efc1a8e177df84, type: 3}
+  - key: unsnap-bottle
+    clip: {fileID: 8300000, guid: 7b5e7788cc0b4fd3a040a94f9af3f5e5, type: 3}
+  - key: unsnap-nozzle
+    clip: {fileID: 8300000, guid: 4359312b7ead4f768cc718698bc11bc7, type: 3}
+  - key: unsnap-fin
+    clip: {fileID: 8300000, guid: 6d35a7a51ab64f4ea0515978acfa0194, type: 3}
   - key: vent
     clip: {fileID: 8300000, guid: 53e5ce0c4568545999cbbf7a94d48bb4, type: 3}
   - key: water

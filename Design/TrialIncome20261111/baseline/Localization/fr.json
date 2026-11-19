@@ -1,0 +1,135 @@
+{
+  "code": "fr",
+  "entries": [
+    {
+      "key": "t_53229c776310",
+      "source": "遥测终端",
+      "value": "Terminal de télémétrie"
+    },
+    {
+      "key": "t_1a0a1761604b",
+      "source": "动手 · 探索 · 飞得更高",
+      "value": "Créer · Explorer · Voler plus haut"
+    },
+    {
+      "key": "t_2b8fac0ecd61",
+      "source": "实验\n探索\n更高!",
+      "value": "Expérimenter\nExplorer\nPlus haut !"
+    },
+    {
+      "key": "t_a630287a674a",
+      "source": "小小的创意\n也能飞向大大的天空!",
+      "value": "De petites idées\npour un grand ciel !"
+    },
+    {
+      "key": "t_a78eb175d8aa",
+      "source": "小瓶，大野心",
+      "value": "Petite bouteille, grande ambition"
+    },
+    {
+      "key": "t_52f3f07b492f",
+      "source": "一直，向上",
+      "value": "Toujours plus haut"
+    },
+    {
+      "key": "t_9f0f11e1c4d7",
+      "source": "相同材料，相同预算。\n你的设计能再高一点吗？",
+      "value": "Mêmes pièces, même budget.\nVotre fusée peut-elle monter plus haut ?"
+    },
+    {
+      "key": "t_49c6b7c560ea",
+      "source": "标准单瓶材料池",
+      "value": "Pièces standard à une bouteille"
+    },
+    {
+      "key": "t_746070d144b9",
+      "source": "正在保存到相册…",
+      "value": "Enregistrement dans Photos…"
+    },
+    {
+      "key": "t_d3c28a7f1b49",
+      "source": "已保存到相册。",
+      "value": "Enregistré dans Photos."
+    },
+    {
+      "key": "t_38212e53f41e",
+      "source": "未允许添加到相册。文件已保留，可用“分享文件”保存，或到系统设置允许相册添加。",
+      "value": "Accès à Photos refusé. Le fichier est conservé. Partagez-le ou autorisez l’ajout dans les réglages système."
+    },
+    {
+      "key": "t_f5e6689b7756",
+      "source": "相册保存失败，文件已保留。可以重试分享文件。",
+      "value": "Échec de l’enregistrement dans Photos. Le fichier est conservé ; essayez de le partager."
+    },
+    {
+      "key": "t_3ee875492be6",
+      "source": "正在完成视频…",
+      "value": "Finalisation de la vidéo…"
+    },
+    {
+      "key": "t_02199b336c4c",
+      "source": "快拆",
+      "value": "Démonter"
+    },
+    {
+      "key": "t_e53ed5dad6aa",
+      "source": "快拆选中部件；未选中时拆解整枚火箭。Delete / Backspace",
+      "value": "Démonter la pièce sélectionnée, ou toute la fusée sans sélection. Delete / Backspace"
+    },
+    {
+      "key": "t_8fe4942c6cbc",
+      "source": "顶部被连接器占用。先选中连接器快拆，或选择上层瓶体。",
+      "value": "Un raccord occupe le sommet. Sélectionnez-le et démontez-le, ou choisissez une bouteille supérieure."
+    },
+    {
+      "key": "t_bbd3fb277949",
+      "source": "顶部已有头锥。先选中头锥快拆，再安装连接器。",
+      "value": "Une coiffe occupe le sommet. Sélectionnez-la et démontez-la avant de poser un raccord."
+    },
+    {
+      "key": "t_6deab79c1e28",
+      "source": "位置已占用或不兼容。可点“更换”接口，或选中部件快拆。",
+      "value": "Position occupée ou incompatible. Choisissez un raccord Remplacer, ou démontez une pièce."
+    },
+    {
+      "key": "xr_notice_bottle_damaged",
+      "source": "瓶体损坏",
+      "value": "Bouteille endommagée"
+    },
+    {
+      "key": "xr_notice_part_damaged",
+      "source": "部件损坏",
+      "value": "Pièce endommagée"
+    },
+    {
+      "key": "xr_notice_blueprint_saved",
+      "source": "蓝图已保存",
+      "value": "Plan enregistré"
+    },
+    {
+      "key": "xr_notice_join_failed",
+      "source": "加入房间失败",
+      "value": "Connexion au salon échouée"
+    },
+    {
+      "key": "xr_notice_create_failed",
+      "source": "创建房间失败",
+      "value": "Création du salon échouée"
+    },
+    {
+      "key": "xr_notice_materials_full",
+      "source": "材料已满",
+      "value": "Limite de matériaux atteinte"
+    },
+    {
+      "key": "xr_notice_liquid_complete",
+      "source": "液量对照完成",
+      "value": "Comparaison terminée"
+    },
+    {
+      "key": "xr_notice_research_complete",
+      "source": "研究完成",
+      "value": "Recherche terminée"
+    }
+  ]
+}

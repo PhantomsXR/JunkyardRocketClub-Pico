@@ -1,3 +1,4 @@
+using XRObserver.Transport;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -12,8 +13,8 @@ namespace JunkyardRocketClub.Multiplayer
     public sealed partial class HeightLanSession
     {
         sealed class VoicePeer
-        {public HeightLanConnection socket;public string id;public int sequence=-1,epoch;public double opened,last,rateWindow;public int windowFrames;public HeightVoiceSendQueue outgoing;}
-        HeightLanServer voiceServer;HeightLanConnection voiceConnection;readonly List<VoicePeer> voicePeers=new();
+        {public ObserverTlsConnection socket;public string id;public int sequence=-1,epoch;public double opened,last,rateWindow;public int windowFrames;public HeightVoiceSendQueue outgoing;}
+        ObserverTlsServer voiceServer;ObserverTlsConnection voiceConnection;readonly List<VoicePeer> voicePeers=new();
         readonly Dictionary<string,int> voiceEpochs=new(),heardVoiceEpochs=new(),heardVoiceSequences=new();
         string voiceInvite;bool voiceEnabled,voiceConnecting,voiceWelcomed;int voiceSequence,voiceGeneration;double voiceRetryAt,voiceHeartbeatAt;
         public bool VoiceConnected=>voiceEnabled&&Connected&&voiceWelcomed&&voiceConnection!=null&&!voiceConnection.Closed;
@@ -37,12 +38,12 @@ namespace JunkyardRocketClub.Multiplayer
         {if(invite==voiceInvite)return;voiceInvite=invite;CloseVoiceClient();voiceRetryAt=0;}
         async Task ConnectVoice()
         {
-            voiceConnecting=true;int generation=voiceGeneration;HeightLanConnection channel=null;
+            voiceConnecting=true;int generation=voiceGeneration;ObserverTlsConnection channel=null;
             try
             {
                 // Reuse the authority address the player joined, not its advertised NIC.
                 ParseInvite(connectingAddress,out var host,out _,out _);ParseInvite(voiceInvite,out _,out int port,out string pin);
-                channel=await HeightLanConnection.Connect(host,port,pin,lifetime.Token);
+                channel=await ObserverTlsConnection.Connect(host,port,pin,lifetime.Token);
                 if(generation!=voiceGeneration||!voiceEnabled||!Connected||stopped){channel.Dispose();return;}
                 channel.ConfigureRealtime();voiceWelcomed=false;heardVoiceEpochs.Clear();heardVoiceSequences.Clear();voiceConnection=channel;voiceOutgoing=new HeightVoiceSendQueue(channel.Send,()=>Interlocked.Increment(ref voiceFramesSent));await channel.Send(JsonUtility.ToJson(new HeightVoiceMessage{type="voice-hello-v1",id=ClientId,token=ResumeToken}));VoiceError=null;
             }

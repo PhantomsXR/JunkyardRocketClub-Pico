@@ -50,13 +50,15 @@ namespace JunkyardRocketClub.Editor
             }
             try
             {
-                foreach(bool replacement in new[]{false,true})foreach(var definition in s.shop.catalog)
+                foreach(bool occupied in new[]{false,true})foreach(var definition in s.shop.catalog)
                 {
-                    Clear();await Frames(2);int quantity=definition.kind==PartKind.Fin?3:1;
-                    var row=new HighlightCase{id=definition.id,context=replacement?"replacement":"empty-install"};audit.cases.Add(row);
-                    if(replacement){ui.OpenUtility("collection-open");await Frames(3);}
+                    bool append=occupied&&definition.kind==PartKind.Fin,replacement=occupied&&!append;
+                    Clear();await Frames(2);int quantity=definition.kind==PartKind.Fin&&!append?3:1;
+                    var row=new HighlightCase{id=definition.id,context=append?"fin-append":replacement?"replacement":"empty-install"};audit.cases.Add(row);
+                    if(occupied){ui.OpenUtility("collection-open");await Frames(3);}
                     if(definition.kind!=PartKind.Bottle)s.heightWorkshop.Install(s.shop.catalog.First(d=>d.id=="B02"),1);
-                    if(replacement)s.heightWorkshop.Install(definition,quantity);await Frames(3);if(replacement)ui.ClosePopover();await Settled();
+                    if(occupied)s.heightWorkshop.Install(definition,append?3:quantity);await Frames(3);if(occupied)ui.ClosePopover();await Settled();
+                    var previous=append?Displays(definition):Array.Empty<Transform>();
                     string key=replacement&&(definition.kind==PartKind.Connector||definition.kind==PartKind.Utility)?"replace:"+graph.Nodes.First(n=>n.definitionId==definition.id).instanceId:"root";
                     control.BeginAssembly(definition,quantity);Problem(row,materials.Dispense(definition),"material could not be dispensed");var token=materials.Tokens.Single();table.Spatial.PickMaterial(token);sync.Invoke(table.Spatial,null);
                     var pickupBox=token.GetComponent<BoxCollider>();
@@ -69,7 +71,7 @@ namespace JunkyardRocketClub.Editor
                     var shown=HighlightShapes(new[]{cue.PreviewRoot});
                     if(replacement){row.meshError=HighlightError(HighlightShapes(Displays(definition)),shown);Problem(row,row.meshError<.0001f,"replacement geometry does not overlay the installed object");}
                     else
-                    {Problem(row,control.InstallAt(key),"native installation command failed");table.Spatial.ReleaseMaterial(token);materials.Clear();await Settled();row.meshError=HighlightError(HighlightShapes(Displays(definition)),shown);Problem(row,row.meshError<.0001f,"installation preview does not match the installed geometry");}
+                    {Problem(row,control.InstallAt(key),"native installation command failed");table.Spatial.ReleaseMaterial(token);materials.Clear();await Settled();row.meshError=HighlightError(HighlightShapes(Displays(definition).Except(previous)),shown);Problem(row,row.meshError<.0001f,"installation preview does not match the installed geometry");}
                     if(replacement&&cue.PreviewRoot)
                     {typeof(XRSpatialWorkbench).GetField("next",BindingFlags.Instance|BindingFlags.NonPublic).SetValue(table.Spatial,Time.unscaledTime+.08f);table.Assembly.RotateView(31);frame.rotation*=Quaternion.Euler(0,17,0);await Frames(2);row.poseError=HighlightError(HighlightShapes(Displays(definition)),HighlightShapes(new[]{cue.PreviewRoot}));Problem(row,row.poseError<.0001f,"replacement highlight lags behind moving geometry");}
                     var target=replacement?Displays(definition).FirstOrDefault()?.GetComponent<XRPartHoverTarget>():null;
@@ -83,7 +85,7 @@ namespace JunkyardRocketClub.Editor
                     }
                     row.errors=row.errors.Distinct().ToList();Save();if(!baseline)check(row.errors.Count==0,definition.id+" "+row.context+": visible geometry, preview and highlight align");
                 }
-                check(audit.cases.Select(c=>c.id).Distinct().Count()==s.shop.catalog.Length,"Every catalog part was checked in both empty-install and replacement contexts");if(!baseline)check(audit.cases.All(c=>c.errors.Count==0),"All catalog highlight audit cases pass");
+                check(audit.cases.Select(c=>c.id).Distinct().Count()==s.shop.catalog.Length,"Every catalog part was checked with an empty and an occupied bottle");if(!baseline)check(audit.cases.All(c=>c.errors.Count==0),"All catalog highlight audit cases pass");
                 if(!baseline)
                 {
                     Clear();s.heightWorkshop.Install(s.shop.catalog.First(d=>d.id=="B02"),1);s.heightWorkshop.Install(s.shop.catalog.First(d=>d.id=="U05"),1);s.heightWorkshop.Install(s.shop.catalog.First(d=>d.id=="F01"),3);await Settled();

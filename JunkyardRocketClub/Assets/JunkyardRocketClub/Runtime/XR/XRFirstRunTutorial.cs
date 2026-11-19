@@ -32,7 +32,7 @@ namespace JunkyardRocketClub
             try
             {
                 practice=new ClubProgress(Path.Combine(practiceFolder,"practice.json"),true);practice.IsolateEconomy();
-                practice.data=JsonUtility.FromJson<ClubSave>(JsonUtility.ToJson(permanent.data));
+                practice.RestoreSnapshot(JsonUtility.ToJson(permanent.data));
                 practice.data.coins=0;practice.data.best=0;practice.data.blueprint.Clear();practice.data.buildNodes.Clear();practice.data.library.Clear();practice.data.exhibits.Clear();practice.data.settled.Clear();
                 practice.data.tutorialSkipped=true;practice.data.waterRocketHelpIntroduced=true;practice.data.xrTutorialSkipped=true;
                 practice.data.owned=new System.Collections.Generic.List<string>{"B01","P01","F01"};practice.data.gasId="air";practice.data.water=0;practice.data.preparedPressure=0;practice.data.supportActive=false;practice.data.pendingMaterials=null;

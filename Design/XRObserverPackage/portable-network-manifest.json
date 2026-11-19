@@ -1,0 +1,11 @@
+{
+  "dependencies": {
+    "com.jrc.xr-observer": "file:/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Packages/com.jrc.xr-observer",
+    "com.jrc.xr-observer.tls-bouncycastle": "file:/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Packages/com.jrc.xr-observer.tls-bouncycastle",
+    "com.unity.test-framework": "1.8.0"
+  },
+  "testables": [
+    "com.jrc.xr-observer",
+    "com.jrc.xr-observer.tls-bouncycastle"
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "updated_at": "2026-11-14T17:21:43.062636+08:00",
+  "scope": "Common physical space for co-located XR players and read-only phone observation",
+  "coordinate_contract": "Each device independently localizes the same fixed physical reference. Capture frames and entities are transmitted in that common metric frame, then rendered in each receiver local tracked space. Host gameplay authority does not define another device world origin.",
+  "implemented": [
+    "Retain a stable image-established reference in the existing tracked session while world tracking is valid; do not clear localization because the image disappeared, moved or received a new native TrackableId.",
+    "Native anchor corrections update the retained session relation; real tracking/session/focus/origin loss still requires fresh localization. Rokid native anchor crash isolation remains enabled.",
+    "Authenticated XR poses carry room/reference/calibration-qualified capture frames. Head/hand/finger payloads remain in metric capture coordinates, independently of tabletop display scale.",
+    "Localized headset avatars and observer guest fallback use sender measured capture frames, never invented host seat coordinates. Unlocalized or mismatched-room/calibration peers cannot appear as localized physical avatars.",
+    "Scene presentation rebases by the rigid tracking correction while preserving local functional layout, simulation, existing UI animation state, camera and XR Origin.",
+    "Shared stage placement is tagged with the physical room/reference/calibration; host publication remains gameplay authority for stage placement, not a device-world origin.",
+    "Room changes are fenced before physical pose capture; a phone entering another observer session invalidates old localization. Same-session disconnect/reconnect can retain it.",
+    "Declared image calibration participates in compatibility identity; old/mismatched clients are rejected. Localization state transitions are logged without per-frame log spam."
+  ],
+  "verification": {
+    "core": {
+      "result": "Passed",
+      "passed": 49,
+      "failed": 0,
+      "evidence": "core-tests.xml"
+    },
+    "provider_lifecycle": {
+      "result": "Passed",
+      "passed": 4,
+      "failed": 0,
+      "evidence": "provider-tests.xml"
+    },
+    "coordinate_and_avatar_contracts": {
+      "passed": true,
+      "checks": 467,
+      "evidence": "card-checks.json"
+    },
+    "real_local_tls_network": {
+      "passed": true,
+      "checks": 54,
+      "evidence": "network-checks.json"
+    },
+    "runtime_scene_capture_and_rebase": {
+      "passed": true,
+      "checks": 75,
+      "evidence": "scene-checks.json"
+    }
+  },
+  "preserved": {
+    "headset_ui_and_animation_sources_byte_identical": [
+      "XRToolkitPartApproach.cs",
+      "XRToolkitCenteredLayout.cs",
+      "XRToolkitRoomVoice.cs",
+      "XRToolkitAvatarBuilder.cs",
+      "XRToolkitRoomMembers.cs",
+      "XRToolkitWorkshopUI.cs",
+      "XRToolkitAudio.cs",
+      "XRPalmSceneEntrance.cs",
+      "XRToolkitMaterialCategories.cs",
+      "XRToolkitWalletFeedback.cs",
+      "XRToolkitAvatars.cs",
+      "XRToolkitRokidMenu.cs",
+      "XRToolkitFreeRoom.cs",
+      "XRToolkitTutorial.cs",
+      "XRToolkitWindows.cs",
+      "XRToolkitMaterialPaging.cs",
+      "XRToolkitDocumentFilter.cs",
+      "XRToolkitMobileWindows.cs",
+      "XRToolkitMaterialTag.cs",
+      "XRToolkitRoomConnection.cs",
+      "XRToolkitAssemblyGoal.cs",
+      "XRToolkitBench.cs",
+      "XRToolkitMicroMotion.cs",
+      "XRToolkitControlSkin.cs",
+      "XRToolkitMemberVoiceTooltip.cs",
+      "XRToolkitPagerDisk.cs",
+      "XRToolkitScrollGesture.cs",
+      "XRToolkitNotifications.cs",
+      "XRToolkitModes.cs",
+      "XRTabletopSceneTransition.cs",
+      "XRToolkitRelocation.cs",
+      "XRToolkitViewFit.cs",
+      "XRToolkitPresentation.cs",
+      "XRToolkitRecycling.cs",
+      "XRToolkitAvatarPurchasing.cs",
+      "XRStartupGuide.cs",
+      "XRToolkitPagingControls.cs"
+    ],
+    "phone_ui_construction_byte_identical": true,
+    "no_new_buttons": true,
+    "no_extra_small_text": true,
+    "no_build_or_install": true
+  },
+  "validation_side_effects_restored": [
+    "JunkyardRocketClub/ProjectSettings/ProjectSettings.asset",
+    "JunkyardRocketClub/ProjectSettings/QualitySettings.asset",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Art/Fonts/ClubUIChinese.asset",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Resources/Localization/Fonts/personal-names-TMP.asset",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Resources/Localization/Fonts/zh-Hans-UI.asset"
+  ],
+  "limits": [
+    "No new app build, installation or updated two-device physical-error measurement was performed. These results establish source/Editor/network behavior only.",
+    "Rokid uses its tracked session because its native anchor poller crashed; this is not persistent native anchoring or a cross-vendor shared spatial-map service.",
+    "Undetected native SLAM drift cannot be compensated solely by retaining a session transform. All endpoints must independently localize the same fixed physical reference.",
+    "WorkshopCard2 remains declared 0.15 m wide. The user A3 print full-image dimensions/aspect ratio have not been verified or changed. True metric co-location cannot be accepted until actual print and reference calibration agree.",
+    "All participating apps must use the updated content/room compatibility revision."
+  ],
+  "source_files_changed": 27
+}

@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "checks": 475,
+  "windowStatesReviewed": 64,
+  "layoutFindings": [],
+  "regressions": {
+    "window-guide-and-fov": {
+      "passed": true,
+      "checks": 259,
+      "errors": 0
+    },
+    "menu-size": {
+      "passed": true,
+      "checks": 43,
+      "errors": 0
+    },
+    "invitation-and-room": {
+      "passed": true,
+      "checks": 87,
+      "errors": 0
+    },
+    "plane-scan": {
+      "passed": true,
+      "checks": 79,
+      "errors": 0
+    },
+    "window-alignment": {
+      "passed": true,
+      "checks": 7,
+      "errors": 0
+    }
+  },
+  "nativeInviteTapVerified": true,
+  "originalAnimationSourcesUnchanged": {
+    "Runtime/XR/XRToolkitPresentation.cs": true,
+    "Runtime/XR/XRToolkitBench.cs": true
+  },
+  "invitationBehavior": "Copies the existing LAN room invitation address; confirms on the existing member button and notification; absent when full.",
+  "newUI": "Passive direction arrow only; no new buttons or explanatory microcopy.",
+  "buildProduced": false,
+  "deviceValidation": "Editor simulations, asymmetric reference projections and native XRI pointer; no new headset installation or optical hardware verification."
+}

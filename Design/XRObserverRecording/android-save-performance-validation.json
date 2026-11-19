@@ -1,0 +1,224 @@
+{
+  "validatedAt": "2026-11-15T16:28:48.118503+08:00",
+  "passed": true,
+  "observedApp": {
+    "model": "PJX110",
+    "installedAt": "2026-11-15 16:08:02 +08:00",
+    "previousPatchPresentInInstalledApk": true,
+    "patchEvidence": [
+      "IL2CPP metadata contains SecondsWithoutProgress, finishingAt, saveInFlight, savingAt",
+      "Installed HighlightEncoder DEX contains yRow, uRow, vRow"
+    ],
+    "encoderOutputFpsSamples": [
+      7,
+      6,
+      6,
+      6,
+      6,
+      6,
+      5,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6
+    ],
+    "clip": "JRC-Observer-20261115-161156-953aa7.mp4",
+    "clipDurationMs": 26997,
+    "encoderFinishedAt": "2026-11-15 16:14:10.300 +08:00",
+    "mediaStoreId": 160,
+    "mediaStorePending": false,
+    "roughElapsedFromClipCreationSeconds": 134
+  },
+  "cause": "Encoder ran near 6 fps; fixed-30-fps gap filling repeatedly re-encoded identical pictures. Continuous progress bypassed the previous no-progress watchdog. JNI byte[] conversion emitted two warning stacks per picture. One outstanding GPU readback also serialized capture behind multi-frame readback latency.",
+  "changes": [
+    "Android uses capture timestamps for sparse video and retains every audio tick",
+    "Three independent render targets allow bounded concurrent GPU readbacks",
+    "Out-of-order GPU callbacks cannot submit backwards timestamps",
+    "Reusable signed JNI buffer replaces obsolete byte[] conversion",
+    "Convert each RGBA pixel once per 2x2 YUV block and copy padded/interleaved YUV rows in bulk",
+    "Explicit MP4 video end timestamp preserves final picture duration",
+    "Add begin/stop/complete/gallery stage logs and a total finalization deadline"
+  ],
+  "regressionChecks": [
+    "Dropped captures preserve the 45-frame video duration",
+    "Dropped captures encode three timestamped pictures while retaining all audio ticks",
+    "Successful writer removes its partial file",
+    "A 27-second timeline never generates 810 duplicate video encodes",
+    "Missing GPU callback exits saving after its deadline",
+    "Late GPU callback releases only its old target",
+    "Recording restarts and saves after a lost GPU callback",
+    "Three GPU captures remain in flight without waiting for the previous callback",
+    "Stopping waits for every in-flight readback even when callbacks arrive out of order",
+    "Out-of-order GPU callbacks finalize the recording timeline",
+    "Stalled finalization releases the recording control",
+    "Cancelled finalization cannot commit a late recording",
+    "JNI startup exception always publishes worker completion",
+    "GPU data exception cannot leave finalization pending",
+    "Gallery failure retains the completed MP4 for retry",
+    "JNI save exception returns failure and preserves the clip",
+    "Gallery deadline exits saving and retains retry state",
+    "Save retries share one running gallery write",
+    "Late gallery success completes the same clip without duplication",
+    "Empty gallery URI is not reported as a successful save",
+    "JNI signed-byte bridge preserves every RGBA bit without deprecated byte[] arguments",
+    "Timestamped video reuses its JNI buffer and forwards the original frame number",
+    "Missing pictures send only audio across JNI",
+    "Unexpected capture buffer dimensions fail before JNI",
+    "Sparse recording completes and releases the native encoder",
+    "Plane 0 accessors are cached once (Y stride 1, UV stride 1)",
+    "Plane 1 accessors are cached once (Y stride 1, UV stride 1)",
+    "Plane 2 accessors are cached once (Y stride 1, UV stride 1)",
+    "BT.709 colour, vertical orientation and padding match previous conversion",
+    "Finalization drains each EOS once and releases both codecs",
+    "Plane 0 accessors are cached once (Y stride 1, UV stride 2)",
+    "Plane 1 accessors are cached once (Y stride 1, UV stride 2)",
+    "Plane 2 accessors are cached once (Y stride 1, UV stride 2)",
+    "BT.709 colour, vertical orientation and padding match previous conversion",
+    "Finalization drains each EOS once and releases both codecs",
+    "Plane 0 accessors are cached once (Y stride 2, UV stride 2)",
+    "Plane 1 accessors are cached once (Y stride 2, UV stride 2)",
+    "Plane 2 accessors are cached once (Y stride 2, UV stride 2)",
+    "BT.709 colour, vertical orientation and padding match previous conversion",
+    "Finalization drains each EOS once and releases both codecs",
+    "Plane 0 accessors are cached once (Y stride 1, UV stride 2)",
+    "Plane 1 accessors are cached once (Y stride 1, UV stride 2)",
+    "Plane 2 accessors are cached once (Y stride 1, UV stride 2)",
+    "BT.709 colour, vertical orientation and padding match previous conversion",
+    "Finalization drains each EOS once and releases both codecs",
+    "Sparse video pictures carry original timestamps and exact end time",
+    "MP4 receives an explicit end timestamp instead of extending the last picture",
+    "Sparse video preserves the complete 1.5-second AAC timeline",
+    "Existing offline highlight export retains its 30 fps timestamps",
+    "Unavailable codec input fails within its deadline",
+    "Missing codec EOS fails and releases resources within its deadline"
+  ],
+  "previousWriterRegressionReproduced": true,
+  "compilation": {
+    "androidCSharp": true,
+    "iosCSharp": true,
+    "editorCSharp": true,
+    "androidJavaApi36": true
+  },
+  "nativeDeviceProbe": {
+    "entryPoint": "Tools/xr/observer-recording-tests/EncoderDeviceProbe.java.txt",
+    "dimensions": [
+      1280,
+      580
+    ],
+    "timelineSeconds": 3,
+    "previousDense90PicturesMs": 3274,
+    "optimizedDense90PicturesMs": 2623,
+    "optimizedSparse3PicturesMs": 634,
+    "all90DecodedPicturesMatchPreviousConversion": true,
+    "denseAndSparseDecodeWithoutErrors": true,
+    "media": {
+      "baseline": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "aac",
+            "codec_type": "audio",
+            "avg_frame_rate": "0/0",
+            "duration": "3.064000",
+            "nb_read_frames": "143"
+          },
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "avg_frame_rate": "30/1",
+            "duration": "3.000000",
+            "nb_read_frames": "90"
+          }
+        ],
+        "format": {
+          "duration": "3.064000"
+        }
+      },
+      "current-dense": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "aac",
+            "codec_type": "audio",
+            "avg_frame_rate": "0/0",
+            "duration": "3.064000",
+            "nb_read_frames": "143"
+          },
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "avg_frame_rate": "30/1",
+            "duration": "3.000000",
+            "nb_read_frames": "90"
+          }
+        ],
+        "format": {
+          "duration": "3.064000"
+        }
+      },
+      "current-sparse": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "aac",
+            "codec_type": "audio",
+            "avg_frame_rate": "0/0",
+            "duration": "3.064000",
+            "nb_read_frames": "143"
+          },
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "avg_frame_rate": "1/1",
+            "duration": "3.000000",
+            "nb_read_frames": "3"
+          }
+        ],
+        "format": {
+          "duration": "3.064000"
+        }
+      }
+    },
+    "scope": "Standalone app_process probe uses real device MediaCodec and MediaMuxer. It does not exercise the Unity GPU readback or JNI bridge."
+  },
+  "publicReferences": [
+    {
+      "url": "https://docs.unity3d.com/6000.6/Documentation/ScriptReference/Rendering.AsyncGPUReadback.html",
+      "finding": "Asynchronous readback avoids stalls but adds several frames of latency."
+    },
+    {
+      "url": "https://docs.unity3d.com/6000.6/Documentation/ScriptReference/AndroidJNI.ToSByteArray.html",
+      "finding": "Signed managed byte arrays map to Java byte arrays."
+    },
+    {
+      "url": "https://developer.android.com/reference/android/media/MediaFormat",
+      "finding": "Encoder timestamps support variable frame rate."
+    },
+    {
+      "url": "https://developer.android.com/reference/android/media/MediaMuxer",
+      "finding": "An empty EOS sample with an explicit end timestamp sets the final MP4 sample duration."
+    },
+    {
+      "url": "https://source.android.com/docs/core/graphics/arch-st",
+      "finding": "Surface-input GPU encoding is a further architectural option; the current change retains the existing render pipeline."
+    }
+  ],
+  "builtApp": false,
+  "installedApp": false,
+  "nativeCodecDeviceValidated": true,
+  "updatedUnityCaptureDeviceValidated": false,
+  "limits": "GPU/JNI lifecycle regressions use boundary fakes. The updated full Unity recording flow and its real captured fps need validation in a newly built app."
+}

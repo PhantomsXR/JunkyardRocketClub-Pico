@@ -1,0 +1,103 @@
+{
+  "updatedAt": "2026-11-14T12:40:56.823690+00:00",
+  "scope": "Rokid 与手机 ARCore 识别启动及稳定性计算性能；不改 UI、交互、动画和世界坐标协议。",
+  "implemented": [
+    "在世界追踪初始化期间准备图像服务；仅在 native session 已运行后启动，姿态接受仍要求完整追踪。",
+    "先订阅图像 Added/Updated 事件，再启用自有 ARTrackedImageManager，保留首个有效事件。",
+    "不再因 running 尚为 false 而每秒取消/重启已启用管理器的异步启动；失败而禁用的管理器保留一秒重试节流。",
+    "按图像子系统实例复用运行时图像库；子系统替换后重新创建。",
+    "每帧仍采集姿态，仅把重统计上限设为 20 Hz；原稳定时长、误差、离群点、漂移及新观测检查均保留。",
+    "补充统计次数诊断；配准后停止自有图像管理器和追踪恢复流程保持不变。"
+  ],
+  "tests": {
+    "editmode": {
+      "passed": true,
+      "total": 61,
+      "failed": 0
+    },
+    "playmode": {
+      "passed": true,
+      "total": 6,
+      "failed": 0
+    },
+    "card-editor": {
+      "passed": true,
+      "checks": 494
+    },
+    "observer-editor": {
+      "passed": true,
+      "checks": 54
+    },
+    "plane-editor": {
+      "passed": true,
+      "checks": 76,
+      "focusNote": "前两轮因 Editor 焦点条件未满足而中断；聚焦 Game 视图后的回归通过，未修改平面放置运行时逻辑。保留断言的焦点/扫描诊断。"
+    }
+  },
+  "benchmark": {
+    "fixture": "3 秒持续平面姿态翻转，不能通过稳定配准；原算法对比同一输入。",
+    "rows": [
+      {
+        "fps": 60,
+        "originalStatisticsPasses": 153,
+        "optimizedStatisticsPasses": 50,
+        "statisticsReductionPercent": 67.32,
+        "originalEditorMilliseconds": 14.325,
+        "optimizedEditorMilliseconds": 4.648
+      },
+      {
+        "fps": 90,
+        "originalStatisticsPasses": 229,
+        "optimizedStatisticsPasses": 46,
+        "statisticsReductionPercent": 79.91,
+        "originalEditorMilliseconds": 50.969,
+        "optimizedEditorMilliseconds": 9.285
+      },
+      {
+        "fps": 120,
+        "originalStatisticsPasses": 306,
+        "optimizedStatisticsPasses": 51,
+        "statisticsReductionPercent": 83.33,
+        "originalEditorMilliseconds": 64.293,
+        "optimizedEditorMilliseconds": 10.541
+      }
+    ],
+    "stationaryLockAssertionSeconds": [
+      0.45,
+      0.52
+    ],
+    "notes": "次数减少是确定性测试结果。Editor Stopwatch 是单次开发机数据，不能外推为真机识别提速或端到端延迟。"
+  },
+  "deviceValidation": {
+    "performed": false,
+    "reason": "用户暂时无法连接手机及配合双端扫描；按用户要求先完成源码和 Editor 验证。",
+    "previousRokidCapture": {
+      "firstNativeImageAfterRequestSeconds": 6.344326,
+      "subsequentStableQualificationSeconds": 0.455574,
+      "caveat": "请求到图像出现的等待包含何时真正对准整张图，不能直接视为 native detector 计算时间。"
+    },
+    "remaining": "需要后续分别测两端首次 native 图像事件、完整追踪、稳定配准耗时，确认实际收益与是否仍存在 native 识别瓶颈。"
+  },
+  "sources": [
+    {
+      "title": "Unity ARTrackedImageManager lifecycle and runtime library API",
+      "url": "https://docs.unity3d.com/Packages/com.unity.xr.arfoundation@6.1/api/UnityEngine.XR.ARFoundation.ARTrackedImageManager.html"
+    },
+    {
+      "title": "ARCore Augmented Images performance and tracking requirements",
+      "url": "https://developers.google.com/ar/develop/augmented-images"
+    }
+  ],
+  "buildInitiatedByThisWork": false,
+  "installPerformedByThisWork": false,
+  "runtimeCoordinateContractChanged": false,
+  "uiInteractionAnimationChanged": false,
+  "validationMaintenance": "修正现有网络测试的过时预期：当前 gameplay pose 通道主动排除 observer-only spatial metadata；保留对观战世界原点还原的独立断言，未更改运行时网络代码。",
+  "editorChecksPassed": true,
+  "cleanup": {
+    "editorPlaying": false,
+    "activeScene": "XRAssemblyWorkshop",
+    "fontCachesRestored": true,
+    "preloadedAssetsRestoredWithoutRevertingUserBuildProfile": true
+  }
+}

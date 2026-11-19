@@ -1,0 +1,28 @@
+fileFormatVersion: 2
+guid: 4b25b950986ac49b982b644dcbabdcad
+PluginImporter:
+  externalObjects: {}
+  serializedVersion: 3
+  iconMap: {}
+  executionOrder: {}
+  defineConstraints: []
+  isPreloaded: 0
+  isOverridable: 1
+  isExplicitlyReferenced: 0
+  validateReferences: 1
+  platformData:
+    Android:
+      enabled: 1
+      settings:
+        CPU: ARM64
+        Is16KbAligned: false
+    Editor:
+      enabled: 0
+      settings:
+        DefaultValueInitialized: true
+    Any:
+      enabled: 0
+      settings: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

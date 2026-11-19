@@ -1,0 +1,121 @@
+{
+  "unity": "6000.6.5f1",
+  "scope": "isolated Editor regression; hardware, art, reference helpers and socket IO are doubles; no player build or device validation",
+  "baseline": {
+    "scope": "original presence before fix; first 14 regression cases",
+    "passed": 7,
+    "failed": 7,
+    "failedCases": [
+      "only local player recognized card; no spectator needed",
+      "both localized still use ordinary seats",
+      "local registration lost after established",
+      "repeated registration loss and recovery does not hide or replay arrival",
+      "normal capture coordinates and scale never depend on registration",
+      "observer payload is separate and preserves appearance, head, hands and fingers",
+      "observer tracking failure does not invalidate normal capture"
+    ]
+  },
+  "fixed": {
+    "passed": 18,
+    "failed": 0,
+    "tests": [
+      {
+        "name": "neither player recognized card",
+        "passed": true,
+        "error": ""
+      },
+      {
+        "name": "only local player recognized card; no spectator needed",
+        "passed": true,
+        "error": ""
+      },
+      {
+        "name": "both localized still use ordinary seats",
+        "passed": true,
+        "error": ""
+      },
+      {
+        "name": "local registration lost after established",
+        "passed": true,
+        "error": ""
+      },
+      {
+        "name": "only remote player localized",
+        "passed": true,
+        "error": ""
+      },
+      {
+        "name": "remote registration lost",
+        "passed": true,
+        "error": ""
+      },
+      {
+        "name": "repeated registration loss and recovery does not hide or replay arrival",
+        "passed": true,
+        "error": ""
+      },
+      {
+        "name": "normal capture coordinates and scale never depend on registration",
+        "passed": true,
+        "error": ""
+      },
+      {
+        "name": "observer payload is separate and preserves appearance, head, hands and fingers",
+        "passed": true,
+        "error": ""
+      },
+      {
+        "name": "observer tracking failure does not invalidate normal capture",
+        "passed": true,
+        "error": ""
+      },
+      {
+        "name": "transport accepts tracking with mismatched legacy card metadata",
+        "passed": true,
+        "error": ""
+      },
+      {
+        "name": "outgoing gameplay transport strips observer metadata without mutating source",
+        "passed": true,
+        "error": ""
+      },
+      {
+        "name": "host relays ordinary poses independently of observer calibration",
+        "passed": true,
+        "error": ""
+      },
+      {
+        "name": "ordinary transport retains pose validation and authenticated local identity",
+        "passed": true,
+        "error": ""
+      },
+      {
+        "name": "actual member disconnect still hides avatar",
+        "passed": true,
+        "error": ""
+      },
+      {
+        "name": "actual untracked hands and head still hide",
+        "passed": true,
+        "error": ""
+      },
+      {
+        "name": "missing remote pose still hides avatar",
+        "passed": true,
+        "error": ""
+      },
+      {
+        "name": "ordinary multiplayer works without observer component",
+        "passed": true,
+        "error": ""
+      }
+    ]
+  },
+  "productionSourceSHA256": {
+    "XRTabletopPresence.cs": "c01f0d682c6fa257148f9aa2fd4dfdf3ff65939723798948c8310c14f2ad8002",
+    "XRTabletopAvatar.cs": "4e00469308e1ff24d5ccc682c3125cd631381fd73f09737daa32d865218c27a6",
+    "XRAvatarTrackingVisibility.cs": "76f02a0fed47f71a1a3b494fe29080af83d9eedc5494b76c80f76ee80f8c6b90",
+    "XRSharedPoseFrame.cs": "9b2f826a14da64d24ce873a8a5b0b3ba9e277675456bb3cd32e03a679be5b446",
+    "HeightLanTabletopPose.cs": "997bc87dc31385daa79be4193d227cc9aae46f3a598795a66fbb0a654a4108e4"
+  }
+}

@@ -12,7 +12,7 @@ namespace JunkyardRocketClub
         public bool AvatarEditing=>avatarStage!=null;
         bool CanEditMaterials=>!AvatarEditing&&Club.CanAssemble&&(!RoomMode||Club.Friends.Editing);
         bool MaterialContextVisible=>!AvatarEditing&&Club.Step==HeightStep.Assembly&&S.phase==SessionPhase.Build&&(!RoomMode||Club.Friends.AssemblySurface&&(Club.Friends.Network.State.mode!=HeightMatchMode.TeamCoop||Club.Friends.Team?.editorId==Club.Friends.Network.ClientId&&!Club.Friends.Network.State.members.Any(p=>p.team==Club.Friends.Member?.team&&p.submitted)));
-        bool RoomControlsVisible=>RoomMode&&Club.Friends.Network.State?.phase!=HeightMatchPhase.Countdown&&Club.Friends.Network.State?.phase!=HeightMatchPhase.Flying;
+        bool RoomControlsVisible=>RoomMode&&Club.Friends.Network.State?.phase!=HeightMatchPhase.Computing&&Club.Friends.Network.State?.phase!=HeightMatchPhase.Buffering&&Club.Friends.Network.State?.phase!=HeightMatchPhase.Countdown&&Club.Friends.Network.State?.phase!=HeightMatchPhase.Flying;
         bool BenchInputBlocked=>Controller.InputBlocked||WindowFocused;
         Surface walletSurface;
         bool previousRoomMode;bool modeInitialized,restoreSoloNavigation;

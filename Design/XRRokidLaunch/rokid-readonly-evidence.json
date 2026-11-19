@@ -1,0 +1,31 @@
+{
+  "device": "Rokid Station Pro",
+  "androidApi": 32,
+  "readOnlyAudit": true,
+  "xrTutorialCompleted": true,
+  "coins": 35,
+  "settledFlightCount": 0,
+  "hasFlightArchive": false,
+  "pendingRecordPresentInJson": true,
+  "pendingFlightIdEmpty": true,
+  "pendingItemCount": 0,
+  "repeatCommission": [
+    {
+      "kind": "repeat",
+      "progress": 0,
+      "physicsVersion": 0,
+      "baselinePresent": true,
+      "baselineSaved": false
+    }
+  ],
+  "installedDefinitions": [
+    "B02",
+    "P02"
+  ],
+  "savedLiquidFraction": 0.7599999904632568,
+  "savedPressureAfterAbort": 0.0,
+  "initialLaunchPressureKnown": false,
+  "rawUserSaveCommitted": false,
+  "apkInstalled": false,
+  "buildRun": false
+}

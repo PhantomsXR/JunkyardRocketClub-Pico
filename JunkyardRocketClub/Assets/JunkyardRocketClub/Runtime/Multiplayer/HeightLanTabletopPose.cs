@@ -12,6 +12,9 @@ namespace JunkyardRocketClub.Multiplayer
         readonly Dictionary<string,int> poseEpochs=new(),receivedPoseEpochs=new();
         readonly Dictionary<string,double> receivedPoseAt=new();
         bool sendingPose;
+        // Legacy clients may still attach observer metadata. It is neither a
+        // prerequisite nor authoritative placement data for ordinary player poses.
+        static XRTabletopPose GameplayPose(XRTabletopPose pose)=>pose?.space!=null?pose.WithSpatialFrame(null):pose;
         public IReadOnlyDictionary<string,XRTabletopPose> TabletopPoses=>tabletopPoses;
         public bool TryGetTabletopPose(string id,out XRTabletopPose pose)
         {pose=null;return Connected&&receivedPoseAt.TryGetValue(id,out double at)&&clock.Elapsed.TotalSeconds-at<1&&tabletopPoses.TryGetValue(id,out pose);}
@@ -29,6 +32,7 @@ namespace JunkyardRocketClub.Multiplayer
         }
         public async Task SendTabletopPose(XRTabletopPose pose)
         {
+            pose=GameplayPose(pose);
             if(!Connected||sendingPose||pose==null||!pose.Valid())return;sendingPose=true;
             try{await SafeSend(new HeightLanMessage{type=pose.MessageType,pose=pose});}finally{sendingPose=false;}
         }
@@ -36,6 +40,7 @@ namespace JunkyardRocketClub.Multiplayer
         {peer.poseSenders.Add(message.playerId);try{await Reply(peer,message);}finally{peer.poseSenders.Remove(message.playerId);}}
         void RelayTabletopPose(Peer peer,XRTabletopPose pose)
         {
+            pose=GameplayPose(pose);
             if(pose==null||!pose.Valid()||room.State.phase==HeightMatchPhase.Closed||!room.State.members.Exists(p=>p.id==peer.id&&p.connected))return;double now=clock.Elapsed.TotalSeconds;
             if(poseAt.TryGetValue(peer.id,out double last)&&now-last<.075)return;
             if(poseSequences.TryGetValue(peer.id,out int sequence)&&pose.sequence<=sequence)return;
@@ -48,10 +53,11 @@ namespace JunkyardRocketClub.Multiplayer
         }
         void ReceiveTabletopPose(HeightLanMessage m)
         {
-            if(m.pose==null||!m.pose.Valid()||State==null||State.phase==HeightMatchPhase.Closed||m.playerId==ClientId||!State.members.Exists(p=>p.id==m.playerId&&p.connected)||m.poseEpoch<0)return;
+            var pose=GameplayPose(m.pose);
+            if(pose==null||!pose.Valid()||State==null||State.phase==HeightMatchPhase.Closed||m.playerId==ClientId||!State.members.Exists(p=>p.id==m.playerId&&p.connected)||m.poseEpoch<0)return;
             receivedPoseEpochs.TryGetValue(m.playerId,out int epoch);
-            if(m.poseEpoch<epoch||m.poseEpoch==epoch&&tabletopPoses.TryGetValue(m.playerId,out var old)&&old.sequence>=m.pose.sequence)return;
-            receivedPoseEpochs[m.playerId]=m.poseEpoch;tabletopPoses[m.playerId]=m.pose;receivedPoseAt[m.playerId]=clock.Elapsed.TotalSeconds;
+            if(m.poseEpoch<epoch||m.poseEpoch==epoch&&tabletopPoses.TryGetValue(m.playerId,out var old)&&old.sequence>=pose.sequence)return;
+            receivedPoseEpochs[m.playerId]=m.poseEpoch;tabletopPoses[m.playerId]=pose;receivedPoseAt[m.playerId]=clock.Elapsed.TotalSeconds;
         }
     }
 }

@@ -1,0 +1,159 @@
+{
+  "scope": "Half per-eye dimensions, background compressed-frame feed, asynchronous Android hardware decoder; no application packaging",
+  "appBuilt": false,
+  "appInstalled": false,
+  "fullUnityHeadsetAcceptancePassed": false,
+  "configuration": {
+    "perEyeWidth": 640,
+    "perEyeHeight": 400,
+    "packedWidth": 1280,
+    "packedHeight": 400,
+    "fps": 60,
+    "bitrateMbps": 6,
+    "originalPixelFraction": 0.25
+  },
+  "liveWifiHost": {
+    "cpuFrameMs": {
+      "mean": 14.836,
+      "p50": 14.591,
+      "p95": 21.714,
+      "max": 31.787
+    },
+    "gpuPrepareMs": {
+      "mean": 3.08,
+      "p50": 2.393,
+      "p95": 7.814,
+      "max": 18.122
+    },
+    "codecMs": {
+      "mean": 2.617,
+      "p50": 2.551,
+      "p95": 3.136,
+      "max": 3.514
+    },
+    "outputWaitMs": {
+      "mean": 0.592,
+      "p50": 0.612,
+      "p95": 1.078,
+      "max": 2.87
+    },
+    "totalMs": {
+      "mean": 6.289,
+      "p50": 5.582,
+      "p95": 10.959,
+      "max": 20.557
+    },
+    "renderQueueMs": {
+      "mean": 0.053,
+      "p50": 0.048,
+      "p95": 0.074,
+      "max": 1.256
+    },
+    "gpuWaitMs": {
+      "mean": 3.028,
+      "p50": 2.338,
+      "p95": 7.752,
+      "max": 18.074
+    },
+    "gpuCommandMs": {
+      "mean": 1.955,
+      "p50": 0.896,
+      "p95": 5.885,
+      "max": 16.3
+    },
+    "samples": 1197,
+    "encodedFps": 59.795
+  },
+  "installedClient": {
+    "newDecoderInstalled": false,
+    "decodedFpsObservedRange": [
+      40.3,
+      47.4
+    ],
+    "oldTextureObservationRange": [
+      36.8,
+      43.0
+    ],
+    "oldTextureCounterLimitation": "Main-thread PTS observations, not exact render-thread texture latch count",
+    "heartbeatRttMsObservedRange": [
+      20.9,
+      114.1
+    ],
+    "rootCauseStatus": "Host encode pipeline measured at 59.8fps. Old installed client and Wi-Fi remain candidates; their contributions are not yet isolated."
+  },
+  "transportAndFeed": {
+    "passed": true,
+    "checks": 181,
+    "nativeSrtp": true,
+    "udpLoopback": true,
+    "headsetValidated": false
+  },
+  "unityLowResolution": {
+    "passed": true,
+    "unityNativeFrames": 194,
+    "checks": 250,
+    "width": 1280,
+    "height": 400,
+    "bitrateMbps": 6,
+    "noAppBuild": true,
+    "headsetValidated": false,
+    "error": {
+      "message": ""
+    }
+  },
+  "unityFullResolutionCompatibility": {
+    "passed": true,
+    "unityNativeFrames": 195,
+    "checks": 251,
+    "width": 2560,
+    "height": 800,
+    "bitrateMbps": 15,
+    "noAppBuild": true,
+    "headsetValidated": false,
+    "error": {
+      "message": ""
+    }
+  },
+  "macHardwareCodec": {
+    "passed": true,
+    "width": 1280,
+    "height": 400,
+    "bitrate": 6000000,
+    "inputFrames": 180,
+    "warmupFrames": 30,
+    "hardwareEncoded": 180,
+    "hardwareDecoded": 180,
+    "badPtsOrColors": 0,
+    "fpsIncludingDrain": 59.6246,
+    "encodeP95Ms": 18.1139,
+    "headsetValidated": false
+  },
+  "rokidNativeDecoder": {
+    "passed": true,
+    "width": 1280,
+    "height": 400,
+    "inputFrames": 202,
+    "accepted": 202,
+    "submitted": 202,
+    "decoded": 201,
+    "queueResets": 0,
+    "discardedOutputs": 1,
+    "retainedAtEnd": 1,
+    "latched": 197,
+    "poseSamples": 19,
+    "badPoses": 0,
+    "badColors": 0,
+    "decodedFps": 59.8557,
+    "queueP95Ms": 0.700625,
+    "decodeP95Ms": 23.7083,
+    "renderWaitP95Ms": 12.6584,
+    "headsetNativeDecoderValidated": true,
+    "appBuilt": false,
+    "error": ""
+  },
+  "remainingValidation": [
+    "New managed client plus native decoder inside the full Unity XR application over Wi-Fi",
+    "Use received/fed/decoded/native latched counters and queue/decode/renderWait timing to isolate residual stalls",
+    "Sustained 60fps and thermal behavior; independent decoder test is approximately 3.4 seconds and excludes Wi-Fi and compositor"
+  ]
+}

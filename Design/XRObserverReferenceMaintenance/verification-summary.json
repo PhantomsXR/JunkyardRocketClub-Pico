@@ -1,0 +1,83 @@
+{
+  "scope": "Rokid headset and Android ARCore phone maintained card alignment",
+  "implementation": [
+    "Continue reading tracked reference images after initial acquisition; do not stop owned image service at Ready.",
+    "Create native local ARAnchor through ARFoundation async API; follow rigid anchor and XR-origin corrections immediately.",
+    "Refine stable image residual in anchor-local coordinates with outlier rejection; do not low-pass rigid map corrections.",
+    "Invalidate on session/head/anchor tracking loss, session identity/origin change, focus loss and pause; reacquire a stable image after recovery.",
+    "Require a native tracked-image update after reset/resume; cached Tracking objects cannot reacquire readiness.",
+    "Fallback to visible reliable image observations when anchors are unsupported; expire readiness when no reliable source remains.",
+    "Fence async anchor creation by reference generation and remove late results; preserve caller-owned managers.",
+    "Hold headset stage placement during reference loss; hide phone aligned replicas until reference recovers.",
+    "Reapply viewer reference before render; isolate old and new application clients with a compatibility revision."
+  ],
+  "tests": {
+    "core_editmode": {
+      "result": "Passed",
+      "passed": 42,
+      "failed": 0,
+      "evidence": "core-tests.xml"
+    },
+    "arfoundation_playmode": {
+      "result": "Passed",
+      "passed": 2,
+      "failed": 0,
+      "evidence": "anchor-lifecycle-tests.xml"
+    },
+    "game_observer": {
+      "passed": true,
+      "checks": 46,
+      "evidence": "game-observer-regression.json",
+      "run_id": "maintained-reference-complete-regression-1794577592190970000"
+    },
+    "provider_isolation": {
+      "passed": true,
+      "checks": 7,
+      "evidence": "provider-checks.json"
+    },
+    "startup_and_existing_placement": {
+      "passed": true,
+      "checks": 34,
+      "evidence": "startup-regression.json"
+    }
+  },
+  "simulated_native_scenarios": [
+    "5 cm anchor/map correction moves reference and rendered replica in the same frame",
+    "Before-render correction updates replica root",
+    "Card absent with valid anchor remains aligned",
+    "Session tracking loss hides replica and requires reacquisition/new anchor",
+    "Late async native anchor creation is removed after reset",
+    "Anchor provider failure uses image fallback then expires without image",
+    "Stopped anchor subsystem invalidates and restarts on recovery",
+    "Focus/pause prevent reacquisition, including background image updates",
+    "Fresh image required after resume and session recovery",
+    "Removed image revision cannot establish readiness",
+    "Single planar flip rejected by correction stability window",
+    "Nontrivial XR-origin rotation and calibrated anchor offset preserve metric pose"
+  ],
+  "preserved": {
+    "existing_ui_layout": true,
+    "interaction": true,
+    "existing_animations": true,
+    "phone_ui_source_byte_identical_to_baseline": true,
+    "physical_card_calibration": true,
+    "legacy_strict_reference_contract": true,
+    "quest_native_qr_acquisition_path": true
+  },
+  "limits": {
+    "real_device_test_performed": false,
+    "adb_connected_devices": 0,
+    "native_provider_physical_drift_remaining_to_measure": true,
+    "anchors": "local session anchors, no cloud/persistent cross-launch anchor service",
+    "old_and_new_clients_must_not_mix": true
+  },
+  "app_build_performed": false,
+  "package_archive_generated": false,
+  "updated_at": "2026-11-13T21:47:34.588718+08:00",
+  "validation_side_effects_restored": [
+    "JunkyardRocketClub/ProjectSettings/ProjectSettings.asset",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Art/Fonts/ClubUIChinese.asset",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Resources/Localization/Fonts/personal-names-TMP.asset",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Resources/Localization/Fonts/zh-Hans-UI.asset"
+  ]
+}

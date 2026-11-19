@@ -13,7 +13,7 @@ namespace JunkyardRocketClub.Editor
 {
     public static partial class XRHologramEditor
     {
-        static async Task VerifyRoomLayout(WorkshopSession s,XRToolkitWorkshopUI ui,Action<bool,string> check,XRPokeInteractor poke,NearFarInteractor near,Action<Vector3> move,Action away)
+        static async Task VerifyRoomLayout(WorkshopSession s,XRToolkitWorkshopUI ui,Action<bool,string> check,XRPokeInteractor poke,NearFarInteractor near,Action<Vector3> move,Action away,Func<string,Task> nativeTap)
         {
             string folder=Path.GetFullPath(Path.Combine(Application.dataPath,"../../Design/XRRoomLayout"));Directory.CreateDirectory(folder);
             async Task Tap(string id)
@@ -64,7 +64,8 @@ namespace JunkyardRocketClub.Editor
             ui.Refresh();check(!ui.Buttons["primary"].enabledSelf&&ui.Buttons["primary"].style.backgroundColor.value==LaunchColour(XRUIColorRole.LaunchUnavailable),"A missing solo bottle disables the primary action and changes it to gray");
             ui.OpenUtility("friends-open");await Frames(25);await Tap("friends-host");await Frames(25);
             var create=ui.Popup;var modes=create.Root.Q("friends-create-modes");var details=create.Root.Q("friends-create-details");
-            check(!create.TableAligned&&Vector3.Distance(create.Transform.position,s.rig.view.transform.TransformPoint(Vector3.forward*.42f))<.02f,"Room creation opens in front of the user instead of on the table");
+            var assembly=s.Tabletop.Layout.assemblyAnchor.position;var towardUser=Vector3.ProjectOnPlane(s.rig.view.transform.position-assembly,Vector3.up);
+            check(!create.TableAligned&&create.Transform.position.y>=assembly.y+.2399f&&Vector3.Dot(create.Transform.position-assembly,towardUser)>0,"Room creation opens raised on the user side of the assembly area");
             check(modes!=null&&details!=null&&modes.worldBound.xMax<=details.worldBound.xMin+.5f&&modes.layout.width>150&&details.layout.width>180,"Room creation has real left-mode and right-details columns");
             check(HeightMatchModes.Choices.All(m=>create.Root.Q<Button>("friends-mode-"+m)!=null),"All six original multiplayer modes remain available");
             await Tap("friends-mode-HeightChallenge");check(create.Root.Q<Label>("friends-mode-description").text==ClubLocale.Translate(HeightMatchModes.Description(HeightMatchMode.HeightChallenge)),"Mode selection updates its real gameplay introduction");
@@ -76,8 +77,24 @@ namespace JunkyardRocketClub.Editor
             try
             {
                 await Tap("friends-create-confirm");await Until(()=>ui.RoomMode&&club.Friends.Network.Connected,"Host did not create the real room",12);var net=club.Friends.Network;var invite=new Uri(net.Invite);
+                await Until(()=>ui.Buttons.TryGetValue("room-invite",out var inviteButton)&&ui.IsReady(inviteButton),"Member invitation did not appear",8);
+                var inviteTile=ui.Surfaces.Single(p=>p.Root.Contains(ui.Buttons["room-invite"]));
+                check(inviteTile.TableAligned&&ui.Popup==null,"A room with space shows the existing invitation action beside the tabletop members");
+                await Centered(new[]{"room-player-"+net.ClientId,"room-invite"},"The member and invitation controls share the centered member row");
+                var menu=((ValueTuple<string,string,string>[])typeof(XRToolkitWorkshopUI).GetMethod("MenuEntries",BindingFlags.NonPublic|BindingFlags.Instance).Invoke(ui,null));
+                check(!menu.Any(entry=>entry.Item1=="room-invite"),"Invitation is removed from the multiplayer menu");
+                string clipboard=GUIUtility.systemCopyBuffer;
+                try
+                {
+                    if(Application.isFocused)await nativeTap("room-invite");else await Tap("room-invite");
+                    check(GUIUtility.systemCopyBuffer==net.Invite&&ui.Popup==null,"Member invitation copies the existing player-room invite without opening a window");
+                    check(inviteTile.Root.Q<Label>("room-invite-label").text==ClubLocale.Translate("已复制")&&s.Notice=="邀请地址已复制","Successful invitation immediately confirms on the existing member tile and notification");
+                }
+                finally{GUIUtility.systemCopyBuffer=clipboard;}
                 for(int i=0;i<3;i++){var peer=new GameObject("Room layout peer "+i).AddComponent<HeightLanSession>();peers.Add(peer);peer.Configure(s.shop.catalog,WorkshopAssets.Active.matchWorld);await peer.Join(HeightLanSession.MakeInvite("127.0.0.1",invite.Port,invite.AbsolutePath.Trim('/')),"玩家 "+(i+2));await Until(()=>peer.Connected,"Peer did not join",8);}
                 await Until(()=>net.State.members.Count==4&&net.State.members.All(m=>ui.Buttons.ContainsKey("room-player-"+m.id)),"Player row did not update to four peers",8);await Frames(30);
+                check(!ui.Buttons.ContainsKey("room-invite"),"A full four-player room has no invitation button");
+                string fullClipboard=GUIUtility.systemCopyBuffer;try{GUIUtility.systemCopyBuffer="full-room-invite-guard";ui.OpenUtility("room-invite");check(GUIUtility.systemCopyBuffer=="full-room-invite-guard","A stale invitation action cannot copy an invite after the room becomes full");}finally{GUIUtility.systemCopyBuffer=fullClipboard;}
                 await Centered(new[]{"primary","dock-materials","dock-menu"},"Lobby controls close the hidden material-button gap and center the remaining two buttons");
                 await Centered(net.State.members.Select(m=>"room-player-"+m.id),"Four player buttons are centered with equal spacing");
                 check(soloMaterials.All(t=>!t.gameObject.activeInHierarchy),"Single-player floating previews are suspended while the room is active");
@@ -107,7 +124,7 @@ namespace JunkyardRocketClub.Editor
                 foreach(string action in new[]{"room-rules","settings-open","room-leave"})
                 {
                     ui.OpenUtility(action);await Frames(20);var shared=ui.MobileWindows;var legacy=shared.SharedRoot.Q("friends-layer");
-                    check(ui.Popup!=null&&shared.SharedModalOpen&&!ui.Popup.Root.Q("modal-dialog").ClassListContains("mr-friends-create"),"Only the requested multiplayer dialog opens: "+action);
+                    check(ui.Popup!=null&&(action=="settings-open"?shared.SharedModalOpen:!shared.SharedModalOpen&&ui.Popup.Root.name==(action=="room-rules"?"room-match-rules":"room-match-leave")),"Only the requested multiplayer dialog opens, using native MR room dialogs: "+action);
                     for(int refresh=0;refresh<3;refresh++){shared.RefreshFriends();check(legacy.style.display.value==DisplayStyle.None,"Direct room refresh cannot expose the old member list behind "+action);await Frames(2);}
                     check(net.State.members.All(m=>!ui.IsReady(ui.Buttons["room-player-"+m.id])),"The requested dialog hides tabletop member controls: "+action);
                     ui.ClosePopover();await Frames(20);
@@ -125,8 +142,8 @@ namespace JunkyardRocketClub.Editor
                 await peers[2].LeaveRoom();await Until(()=>net.State.members.Count==3,"Departing peer did not leave",8);await Frames(15);check(survivorSurface.Offset==beforeDeparture,"A finger held on a player button freezes reflow while another player leaves");
                 heldClick.ReleaseDepth=_=>.03f;typeof(XRNearClickable).GetMethod("CheckContact",BindingFlags.NonPublic|BindingFlags.Instance).Invoke(heldClick,null);
                 using(var u=PointerUpEvent.GetPooled()){u.target=survivor;typeof(XRNearClickable).GetMethod("ProcessUpEvent",BindingFlags.NonPublic|BindingFlags.Instance).Invoke(heldClick,new object[]{u,survivor.contentRect.center,PointerId.trackedPointerIdBase});}heldClick.ContactDepth=heldDepth;heldClick.ReleaseDepth=heldRelease;
-                await Frames(30);check(ui.Buttons.Keys.Count(id=>id.StartsWith("room-player-",StringComparison.Ordinal)&&!id.EndsWith("-label",StringComparison.Ordinal))==3,"Leaving players are removed from the live member buttons");await Until(()=>ui.Surfaces.Where(p=>p.Visible&&p.Root.ClassListContains("room-player-tile")).All(p=>p.InputReady),"Player reflow did not settle",5);check(ui.Buttons["room-player-"+net.ClientId]==survivor,"Surviving player buttons move in place rather than being destroyed and rebuilt");await Centered(net.State.members.Select(m=>"room-player-"+m.id),"Three remaining players contract toward the center without leaving the departed seat empty");
-                UnityEngine.Object.DestroyImmediate(peers[2].gameObject);peers[2]=new GameObject("Room layout rejoined peer").AddComponent<HeightLanSession>();peers[2].Configure(s.shop.catalog,WorkshopAssets.Active.matchWorld);await peers[2].Join(HeightLanSession.MakeInvite("127.0.0.1",invite.Port,invite.AbsolutePath.Trim('/')),"玩家 4");await Until(()=>net.State.members.Count==4,"Fourth player did not rejoin",8);
+                await Frames(30);check(ui.Buttons.Keys.Count(id=>id.StartsWith("room-player-",StringComparison.Ordinal)&&!id.EndsWith("-label",StringComparison.Ordinal))==3,"Leaving players are removed from the live member buttons");await Until(()=>ui.Surfaces.Where(p=>p.Visible&&p.Root.ClassListContains("room-player-tile")).All(p=>p.InputReady),"Player reflow did not settle",5);check(ui.Buttons["room-player-"+net.ClientId]==survivor,"Surviving player buttons move in place rather than being destroyed and rebuilt");await Until(()=>ui.Buttons.TryGetValue("room-invite",out var returnedInvite)&&ui.IsReady(returnedInvite),"Invitation did not return when a seat became available",5);check(ui.Buttons.ContainsKey("room-invite"),"Invitation returns when a player leaves the full room");await Centered(net.State.members.Select(m=>"room-player-"+m.id).Append("room-invite"),"Remaining members and invitation contract toward the center without a vacant slot");
+                UnityEngine.Object.DestroyImmediate(peers[2].gameObject);peers[2]=new GameObject("Room layout rejoined peer").AddComponent<HeightLanSession>();peers[2].Configure(s.shop.catalog,WorkshopAssets.Active.matchWorld);await peers[2].Join(HeightLanSession.MakeInvite("127.0.0.1",invite.Port,invite.AbsolutePath.Trim('/')),"玩家 4");await Until(()=>net.State.members.Count==4&&!ui.Buttons.ContainsKey("room-invite"),"Fourth player did not rejoin or invitation stayed visible",8);check(!ui.Buttons.ContainsKey("room-invite"),"Invitation hides again after the room fills");
                 foreach(var peer in peers){await peer.SendCommand("confirm");await Until(()=>!peer.CommandPending,"Readiness did not settle",8);}
                 await Until(()=>ui.Buttons["primary"].enabledInHierarchy,"Room start action did not become available",8);check(ui.Buttons["primary"].style.backgroundColor.value==MemberColour(XRUIColorRole.LaunchReady),"An available multiplayer primary action switches from gray to red");await Tap("primary");await Until(()=>net.State.phase==HeightMatchPhase.Building,"Native host action did not start building",8);await Frames(20);
                 check(ui.Popup==null&&ui.DesktopUIVisible&&ui.IsReady(ui.Buttons["dock-menu"]),"Starting the real team match preserves native workshop controls without a room overlay");ui.ShowRoomMembers();await Until(()=>!ui.MaterialRowTransitioning&&net.State.members.All(m=>ui.IsReady(ui.Buttons["room-player-"+m.id])),"Building member entrance did not settle",8);check(ui.Popup==null&&net.State.members.All(m=>ui.IsReady(ui.Buttons["room-player-"+m.id])),"Player microphone tiles remain reachable during building without reopening a member window");

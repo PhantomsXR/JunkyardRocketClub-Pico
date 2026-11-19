@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "checks": 36,
+  "runtimeErrors": [],
+  "diagnosis": "Buffered multiplayer replay actors were instantiated and rendered directly, bypassing the live assembly teleport component.",
+  "fix": "Keep buffered rocket renderers hidden; on shared countdown reveal once at each final launch pad using the existing teleport dissolve shader and particle pool. Restore original materials before flight; late/review/cancelled actors do not replay historical arrivals.",
+  "preservedAnimationFiles": {
+    "XRToolkitBench.cs": true,
+    "XRToolkitPresentation.cs": true,
+    "XRToolkitMaterialPaging.cs": true
+  },
+  "hardwareRetested": false,
+  "playerBuild": false,
+  "partDissolveDensity": "Normalized per imported mesh for multiplayer arrival only. Existing shader default remains 145."
+}

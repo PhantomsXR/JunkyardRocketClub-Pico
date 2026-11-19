@@ -1,0 +1,52 @@
+using System;
+using System.IO;
+using System.Linq;
+using JunkyardRocketClub;
+using UnityEngine;
+
+static class NativeVideoTests
+{
+    static void Check(bool ok,string name){if(!ok)throw new Exception(name);Console.WriteLine("PASS "+name);}
+    static void Main()
+    {
+        var pixels=Enumerable.Range(0,16).Select(i=>(byte)(i*17)).ToArray();var audio=new float[1600];
+        using(var video=new HeightHighlightNativeVideo("test.mp4",2,2))
+        {
+            video.TryRawFrame(pixels,audio);var call=AndroidJavaObject.Last;
+            var bytes=call.Args[0] as sbyte[];
+            Check(call.Method=="frame"&&call.Args[0].GetType()==typeof(sbyte[])&&bytes.Select(b=>unchecked((byte)b)).SequenceEqual(pixels),"JNI signed-byte bridge preserves every RGBA bit without deprecated byte[] arguments");
+            video.TryRawFrameAt(pixels,audio,42);
+            Check(call.Method=="frameAt"&&ReferenceEquals(bytes,call.Args[0])&&(int)call.Args[2]==42,"Timestamped video reuses its JNI buffer and forwards the original frame number");
+            video.RawAudioFrame(audio);
+            Check(call.Method=="audioFrame"&&call.Args.Length==1&&ReferenceEquals(audio,call.Args[0]),"Missing pictures send only audio across JNI");
+            bool rejected=false;try{video.TryRawFrameAt(new byte[4],audio,43);}catch(ArgumentException){rejected=true;}
+            Check(rejected,"Unexpected capture buffer dimensions fail before JNI");
+            video.Complete();Check(video.Completed&&call.Method=="finish"&&call.Disposed,"Sparse recording completes and releases the native encoder");
+        }
+    }
+}
+namespace JunkyardRocketClub
+{
+    public interface IHeightHighlightAsyncVideo:IDisposable
+    {void Frame(Texture2D t,float[] a);bool TryFrame(Texture2D t,float[] a);void Complete();bool Completed{get;}}
+}
+namespace UnityEngine
+{
+    public class Texture2D{public Unity.Collections.NativeArray<T> GetRawTextureData<T>()=>default;}
+    public class AndroidJavaObject:IDisposable
+    {
+        public static AndroidJavaObject Last;public string Method;public object[] Args;public bool Disposed;
+        public AndroidJavaObject(params object[] args){Last=this;}
+        public void Call(string method,params object[] args){if(args.Any(a=>a?.GetType()==typeof(byte[])))throw new Exception("Deprecated JNI byte[] conversion");Method=method;Args=args;}
+        public void Dispose(){Disposed=true;}
+    }
+    public class AndroidJavaClass:AndroidJavaObject
+    {
+        public AndroidJavaClass(string name){}public T GetStatic<T>(string field)=>(T)(object)new AndroidJavaObject();
+        public void CallStatic(string method,params object[] args){}
+    }
+}
+namespace Unity.Collections
+{
+    public struct NativeArray<T>{public T[] ToArray()=>new T[16];}
+}

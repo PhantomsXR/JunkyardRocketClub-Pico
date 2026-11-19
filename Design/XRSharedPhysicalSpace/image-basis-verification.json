@@ -1,0 +1,118 @@
+{
+  "updated_at": "2026-11-14T20:17:49.053862+08:00",
+  "symptom": "A vertical registration image makes the observed horizontal headset scene stand vertically.",
+  "live_evidence": {
+    "headset_last_install": "2026-11-14 19:51:24",
+    "phone_last_install": "2026-11-14 19:58:03",
+    "headset_native_rotation_raw_right_handed": {
+      "x": 0.034176,
+      "y": 0.061772,
+      "z": -0.010886,
+      "w": 0.997446
+    },
+    "source_reference_rotation": {
+      "x": -0.04398513212800026,
+      "y": -0.04282006993889809,
+      "z": -0.011762693524360657,
+      "w": 0.9980447292327881
+    },
+    "source_reference_y_dot_world_up": 0.9958538943854687,
+    "source_scene_rotation": {
+      "x": 0.0,
+      "y": 0.0025594341568648815,
+      "z": 0.0,
+      "w": 0.9999967217445374
+    },
+    "source_world_space_flag": true,
+    "capture_method": "Certificate-pinned temporary read-only observer connection. Numeric source transforms only, then leave/disconnect.",
+    "evidence": [
+      "image-basis-device-evidence.log",
+      "image-basis-live-source-transforms.json"
+    ]
+  },
+  "root_cause": "The bundled Rokid native image frame uses an XY image plane (+X right, +Y image top, +Z inward). It had been passed unchanged into AR Foundation image calibration, whose Unity image frame is XZ (+X right, +Z image top, +Y outward). The resulting cross-provider reference rotation contains a 90-degree basis discrepancy. Merely making the world-origin transport explicit did not remove that upstream error.",
+  "fix": {
+    "where": "Rokid image provider record conversion, before ARTrackedImage/reference-image calibration",
+    "basis": "nativeFromARFoundation = LookRotation(native image top +Y, native outward -Z); image.rotation = native.rotation * nativeFromARFoundation",
+    "position_size_height": "Unchanged",
+    "world_origin_scene_and_viewer_math": "Unchanged",
+    "compatibility": "Calibration signature includes rokid-image-plane-xz-1, so endpoints with differing image-basis conventions cannot silently share a room/reference."
+  },
+  "replay": {
+    "input": "Real native Rokid sample and real published horizontal source scene pose; receiver image pose follows the documented ARCore/Unity image convention in an independent receiver world. This is a deterministic replay, not a new phone device measurement.",
+    "before": {
+      "passed": false,
+      "rotation_error_degrees": 89.9999847,
+      "position_error_m": 1.2987839,
+      "evidence": "image-basis-before-checks.json"
+    },
+    "after": {
+      "passed": true,
+      "cases": "Vertical recorded image, horizontal image and oblique image; horizontal original scene and genuinely tilted original scene.",
+      "rotation_errors_degrees": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "position_errors_m": [
+        3.43697138e-07,
+        3.43697138e-07,
+        5.96046448e-08,
+        5.96046448e-08,
+        1.99920052e-07,
+        1.99920052e-07
+      ],
+      "evidence": "image-basis-after-checks.json"
+    }
+  },
+  "validation": {
+    "card_native_coordinates_and_avatars": {
+      "passed": true,
+      "checks": 491
+    },
+    "real_local_tls_room_observer": {
+      "passed": true,
+      "checks": 54
+    }
+  },
+  "recognition_timing_from_same_capture": {
+    "request_to_first_provider_image_s": 6.344326,
+    "provider_image_to_stable_s": 0.455574,
+    "native_id_changes": 0,
+    "frame_gap_resets": 0,
+    "note": "Request-to-first-image includes the time before the camera may actually have been aimed at the card; it is not a measured detector compute time. This run did not exhibit native-ID churn."
+  },
+  "official_axis_reference": "https://developers.google.com/ar/reference/c/group/ar-augmented-image",
+  "preserved": {
+    "headset_ui_files_byte_identical": 34,
+    "interactions_and_original_animations": true,
+    "scene_layout": true,
+    "all_source_world_transport_and_viewer_runtime_files_byte_identical": true,
+    "project_settings_unchanged": true,
+    "build_or_install": false,
+    "editor_playing": false
+  },
+  "validation_font_side_effects_restored": [
+    "Assets/JunkyardRocketClub/Art/Fonts/ClubUIChinese.asset",
+    "Assets/JunkyardRocketClub/Resources/Localization/Fonts/personal-names-TMP.asset",
+    "Assets/JunkyardRocketClub/Resources/Localization/Fonts/zh-Hans-UI.asset"
+  ],
+  "limit": "No corrected app was built or installed. The final corrected Rokid + phone physical registration still needs validation after both endpoints are updated. No generic scene-level rotation or gravity flattening was applied.",
+  "changed_sources": [
+    {
+      "path": "Packages/com.rokid.openxr/Runtime/ARFoundation/RokidImageTrackingSubsystem.cs",
+      "sha256": "d07d8fb56b2f81732b863ffc54aa692fd02602dcd44f5e1e4b4491061f02ee63"
+    },
+    {
+      "path": "Assets/JunkyardRocketClub/Runtime/XR/XRWorkshopCard.cs",
+      "sha256": "f9d7a457ab2dab8e865ffbdcac29bc3d428ef6da1f1f52c714766a291cb43de7"
+    },
+    {
+      "path": "Assets/JunkyardRocketClub/Editor/XRWorkshopCardValidation.cs",
+      "sha256": "6545bbc843abade7fe3a16e45c10943ff551f0803ab2d23401a7cbc325f82ae2"
+    }
+  ]
+}

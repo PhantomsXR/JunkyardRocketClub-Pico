@@ -53,7 +53,12 @@ Shader "JRC/XR/Fluffy Groundcover"
 
 		HLSLINCLUDE
         #include "FluffyGroundcover.hlsl"
+		// Mobile includes GLES3, which the ASE template supports at target 3.5.
+		#if defined(SHADER_API_MOBILE)
+		#pragma target 3.5
+		#else
 		#pragma target 4.5
+		#endif
 		#pragma prefer_hlslcc gles
 		// ensure rendering platforms toggle list is visible
 
@@ -206,7 +211,7 @@ Shader "JRC/XR/Fluffy Groundcover"
 			#define SHADERPASS SHADERPASS_UNLIT
 
 			#if defined( UNITY_DOTS_INSTANCING_ENABLED )
-			#include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DOTS.hlsl"
+			#include_with_pragmas "FluffyGroundcoverDots.hlsl"
 			#endif
 			#if defined( _WRITE_RENDERING_LAYERS )
 			#include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/RenderingLayers.hlsl"
@@ -698,7 +703,7 @@ Shader "JRC/XR/Fluffy Groundcover"
 			#define SHADERPASS SHADERPASS_SHADOWCASTER
 
 			#if defined( UNITY_DOTS_INSTANCING_ENABLED )
-			#include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DOTS.hlsl"
+			#include_with_pragmas "FluffyGroundcoverDots.hlsl"
 			#endif
 			#include "Packages/com.unity.render-pipelines.core/ShaderLibrary/Color.hlsl"
 			#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
@@ -1029,7 +1034,7 @@ Shader "JRC/XR/Fluffy Groundcover"
 			#pragma fragment frag
 
 			#if defined( UNITY_DOTS_INSTANCING_ENABLED )
-			#include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DOTS.hlsl"
+			#include_with_pragmas "FluffyGroundcoverDots.hlsl"
 			#endif
 			#include "Packages/com.unity.render-pipelines.core/ShaderLibrary/Color.hlsl"
 			#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
@@ -1336,7 +1341,7 @@ Shader "JRC/XR/Fluffy Groundcover"
 			#define SHADERPASS SHADERPASS_DEPTHONLY
 
 			#if defined( UNITY_DOTS_INSTANCING_ENABLED )
-			#include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DOTS.hlsl"
+			#include_with_pragmas "FluffyGroundcoverDots.hlsl"
 			#endif
 			#if defined( _WRITE_RENDERING_LAYERS )
 			#include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/RenderingLayers.hlsl"
@@ -1644,7 +1649,7 @@ Shader "JRC/XR/Fluffy Groundcover"
 			#define SHADERPASS SHADERPASS_DEPTHONLY
 
 			#if defined( UNITY_DOTS_INSTANCING_ENABLED )
-			#include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DOTS.hlsl"
+			#include_with_pragmas "FluffyGroundcoverDots.hlsl"
 			#endif
 			#if defined( _WRITE_RENDERING_LAYERS )
 			#include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/RenderingLayers.hlsl"
@@ -1963,7 +1968,7 @@ Shader "JRC/XR/Fluffy Groundcover"
 			#define SHADERPASS SHADERPASS_DEPTHNORMALSONLY
 
 			#if defined( UNITY_DOTS_INSTANCING_ENABLED )
-			#include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DOTS.hlsl"
+			#include_with_pragmas "FluffyGroundcoverDots.hlsl"
 			#endif
 			#if defined( _WRITE_RENDERING_LAYERS )
 			#include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/RenderingLayers.hlsl"
@@ -2327,7 +2332,7 @@ Shader "JRC/XR/Fluffy Groundcover"
 			
             #if ASE_SRP_VERSION >=140007
 			#if defined( UNITY_DOTS_INSTANCING_ENABLED )
-			#include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DOTS.hlsl"
+			#include_with_pragmas "FluffyGroundcoverDots.hlsl"
 			#endif
 			#endif
 		

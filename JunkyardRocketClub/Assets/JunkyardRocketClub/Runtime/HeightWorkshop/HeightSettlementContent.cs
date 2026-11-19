@@ -17,7 +17,7 @@ namespace JunkyardRocketClub
         static string EconomySummary(FlightReport report)
         {
             int spent=(report.materials?.operating??0)+(report.materials?.propellant??0)+(report.materials?.purchasedCost??0);
-            return (report.supportFlight?"支援奖励 +":"委托奖励 +")+report.earnedCoins+" · 发射支出 −"+spent;
+            return (report.supportFlight?"支援奖励 +":"试飞收入 +")+report.earnedCoins+" · 发射支出 −"+spent;
         }
         static string RecoverySummary(FlightReport report)
         {

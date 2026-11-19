@@ -222,6 +222,7 @@ namespace JunkyardRocketClub
         {friendJoining=false;OpenFriends();friendEntryError=friendEntryError??"连接未成功，请刷新后重试。";FriendText(friendSearchStatus,friendEntryError);}
         void LeaveFriends()
         {
+            if(sharedWindowsOnly&&NativeRoomPhases&&friends.Active&&owner.XRUI?.Toolkit!=null){owner.XRUI.Toolkit.OpenNativeRoomLeave();return;}
             if(!friends.Active){CloseModal();return;}
             var body=OpenModal(friends.Network.IsHost?"结束这个好友房？":"离开这场比赛？");root.Q("modal-dialog").AddToClassList("friends-dialog");
             FriendLabel(body,friends.Network.IsHost?"你是房主，离开会结束房间。已确认轮次保留，未完成轮次不授予冠军。":"已冻结的设计继续按本轮规则结算；单人工坊蓝图和金币会恢复。","friend-copy");
@@ -229,6 +230,7 @@ namespace JunkyardRocketClub
         }
         void ShowFriendMenu()
         {
+            if(sharedWindowsOnly&&NativeRoomPhases&&friends.Active&&owner.XRUI?.Toolkit!=null){owner.XRUI.Toolkit.OpenNativeRoomMenu();return;}
             if(!friends.Active)return;var body=OpenModal("这场比赛");sharedTabletopModal=true;root.Q("modal-dialog").AddToClassList("friends-dialog");
             FriendButton(body,"查看成员","users",ShowFriendMembers,"friends-menu-members");FriendButton(body,"规则","help",ShowFriendRules,"friends-menu-rules");
             if(friends.Network.State?.phase==HeightMatchPhase.Complete)FriendButton(body,"本局数据","chart",ShowFriendMatchData,"friends-match-data");
@@ -246,6 +248,7 @@ namespace JunkyardRocketClub
         }
         void ShowFriendMatchData()
         {
+            if(sharedWindowsOnly&&NativeRoomPhases&&friends.Active&&owner.XRUI?.Toolkit!=null){owner.XRUI.Toolkit.OpenNativeRoomMatchData();return;}
             var me=friends.Member;if(me==null)return;var body=OpenModal("你的本局数据");root.Q("modal-dialog").AddToClassList("friends-dialog");
             FriendLabel(body,"三轮总高度 · "+(me.totalHeight*.1f).ToString("F1")+" m","friend-section-title");FriendLabel(body,"单轮最高 · "+(me.bestHeight*.1f).ToString("F1")+" m\n总积分 · "+me.totalPoints,"friend-copy");FriendLabel(body,"仅好友赛，不影响正式排行榜。","friend-caption");FriendButton(root.Q("modal-actions"),"返回","back",CloseModal,"modal-close");
         }
@@ -268,6 +271,7 @@ namespace JunkyardRocketClub
         }
         void ShowFriendRules()
         {
+            if(sharedWindowsOnly&&NativeRoomPhases&&friends.Active&&owner.XRUI?.Toolkit!=null){owner.XRUI.Toolkit.OpenNativeRoomRules();return;}
             var body=OpenModal("这局怎么比？");root.Q("modal-dialog").AddToClassList("friends-dialog");
             var mode=friends.Active?friends.Network.State.mode:friendCreateMode;
             FriendLabel(body,HeightMatchModes.Name(mode),"friend-section-title");FriendLabel(body,HeightMatchModes.Description(mode),"friend-copy");

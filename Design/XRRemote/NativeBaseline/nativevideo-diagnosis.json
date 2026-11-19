@@ -1,0 +1,31 @@
+{
+  "cause": "Android library generated Gradle script omitted src from java.srcDirs; NativeVideo missing from DEX",
+  "auditedApk": "JunkyardRocketClub/Library/Bee/Android/Prj/IL2CPP/Gradle/launcher/build/outputs/apk/debug/launcher-debug.apk",
+  "auditedApkSha256": "1a45c906d66aa81912fa33181e63aa8b0effd399a8f151984736c5f6769ce91e",
+  "beforeFix": {
+    "nativeVideoClassPresent": false,
+    "nativeLibraryPresent": true,
+    "nativeLibraryMatchesSourcePlugin": false
+  },
+  "gradleAndDexValidation": {
+    "passed": true,
+    "sourceSetFromPackage": true,
+    "variants": {
+      "debug": {
+        "classGenerated": true,
+        "classPresentInDex": true
+      },
+      "release": {
+        "classGenerated": true,
+        "classPresentInDex": true
+      }
+    },
+    "appBuilt": false,
+    "appInstalled": false,
+    "headsetFixValidated": false,
+    "work": "/var/folders/6w/hlv8ws1n4xv0xj8tvkhr3gf00000gn/T/phantomlab-android-bridge-4mjdufg6"
+  },
+  "appBuilt": false,
+  "appInstalled": false,
+  "headsetFixValidated": false
+}

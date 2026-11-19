@@ -1,0 +1,1952 @@
+{
+    "passed": false,
+    "error": "System.Exception: Actual descending rocket deploys visible recovery fabric for Measured trial 12 U06\n  at JunkyardRocketClub.Editor.MaterialEconomyValidation+<>c__DisplayClass17_0.<RunFlights>g__Check|2 (System.Boolean yes, System.String message) [0x00021] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/MaterialEconomyFlightValidation.cs:47 \n  at JunkyardRocketClub.Editor.MaterialEconomyValidation+<>c__DisplayClass17_1.<RunFlights>g__Fly|7 (JunkyardRocketClub.SavedDesign design) [0x0075c] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/MaterialEconomyFlightValidation.cs:99 \n  at JunkyardRocketClub.Editor.MaterialEconomyValidation.RunTrialFlights (JunkyardRocketClub.ClubProgress wallet, JunkyardRocketClub.RocketPartDefinition[] catalog, System.Func`2[T,TResult] fly, System.Action`2[T1,T2] check) [0x000ff] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/TrialIncomeValidation.cs:55 \n  at JunkyardRocketClub.Editor.MaterialEconomyValidation.RunFlights () [0x00732] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/MaterialEconomyFlightValidation.cs:103 ",
+    "checks": [
+        "Production workshop initializes for real PhysX flight checks",
+        "Production blueprint restores Measured trial 12 U06",
+        "Real preflight accepts Measured trial 12 U06",
+        "Real pad transfer completes for Measured trial 12 U06",
+        "Actual force/collision simulation finishes Measured trial 12 U06",
+        "Actual flight checks out and resolves each physical item for Measured trial 12 U06"
+    ],
+    "flights": [
+        {
+            "materials": {
+                "flightId": "5329b8dd5af0492ca3eb809f92a70ac2",
+                "operating": 1,
+                "purchasedCost": 0,
+                "support": false,
+                "gasId": "air",
+                "fill": 0.30000001192092896,
+                "pressure": 12.0,
+                "ambientGasLitres": 0.6816062331199646,
+                "propellant": 0,
+                "compression": 0,
+                "specialGas": 0,
+                "items": [
+                    {
+                        "id": "root",
+                        "definitionId": "B02",
+                        "parentId": "",
+                        "reason": "陆地回收",
+                        "state": 1,
+                        "impactSpeed": 4.853795528411865,
+                        "time": 1.5138872861862183
+                    },
+                    {
+                        "id": "core-8",
+                        "definitionId": "N01",
+                        "parentId": "root",
+                        "reason": "陆地回收",
+                        "state": 1,
+                        "impactSpeed": 4.8538312911987305,
+                        "time": 1.5138872861862183
+                    },
+                    {
+                        "id": "core-9",
+                        "definitionId": "P01",
+                        "parentId": "root",
+                        "reason": "陆地回收",
+                        "state": 1,
+                        "impactSpeed": 4.853821277618408,
+                        "time": 1.5138872861862183
+                    },
+                    {
+                        "id": "core-10",
+                        "definitionId": "F01",
+                        "parentId": "root",
+                        "reason": "陆地回收",
+                        "state": 1,
+                        "impactSpeed": 4.853800296783447,
+                        "time": 1.5138872861862183
+                    },
+                    {
+                        "id": "core-11",
+                        "definitionId": "F01",
+                        "parentId": "root",
+                        "reason": "陆地回收",
+                        "state": 1,
+                        "impactSpeed": 4.853800296783447,
+                        "time": 1.5138872861862183
+                    },
+                    {
+                        "id": "core-12",
+                        "definitionId": "F01",
+                        "parentId": "root",
+                        "reason": "陆地回收",
+                        "state": 1,
+                        "impactSpeed": 4.853797435760498,
+                        "time": 1.5138872861862183
+                    },
+                    {
+                        "id": "trial-device",
+                        "definitionId": "U06",
+                        "parentId": "root",
+                        "reason": "陆地回收",
+                        "state": 1,
+                        "impactSpeed": 4.853794574737549,
+                        "time": 1.5138872861862183
+                    }
+                ]
+            },
+            "inventoryCharged": true,
+            "supportFlight": false,
+            "approvedMaterialCost": 0,
+            "approvedPropellantCost": 0,
+            "approvedConsumableValue": 0,
+            "approvedPropellantKey": "2:air:0.3000:12.00:0.5000",
+            "flightId": "5329b8dd5af0492ca3eb809f92a70ac2",
+            "missionId": "height-club",
+            "missionTitle": "冲高挑战",
+            "liquidId": "water",
+            "completedUtc": "2026-11-11T13:32:30.8146410Z",
+            "failure": "",
+            "buildCost": 43,
+            "physicsVersion": 12,
+            "earnedCoins": 1,
+            "economyReward": {
+                "grant": 1,
+                "record": 0,
+                "milestones": 0,
+                "research": 0,
+                "contract": 0,
+                "refund": 0,
+                "contractTitle": "液量对照",
+                "contractId": "trial-water",
+                "contractProgress": 0,
+                "contractRequired": 2,
+                "previousBest": 0.0
+            },
+            "economyContractId": "trial-water",
+            "previousBestHeight": 0.0,
+            "targetHeight": 5.0,
+            "wasRecord": true,
+            "design": {
+                "name": "Measured trial 12 U06",
+                "liquid": "water",
+                "tape": "",
+                "gasId": "air",
+                "favorite": false,
+                "libraryId": "",
+                "bestHeight": 0.0,
+                "nodes": [
+                    {
+                        "instanceId": "trial-device",
+                        "definitionId": "U06",
+                        "parentId": "root",
+                        "socket": "body",
+                        "offset": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0
+                        },
+                        "radialAngle": 0.0,
+                        "delay": 0.800000011920929,
+                        "separation": 2.4000000953674316,
+                        "autoSeparate": true
+                    }
+                ],
+                "nozzleMode": 1,
+                "version": 1,
+                "preparedPressure": 12.0,
+                "saved": true,
+                "fill": 0.30000001192092896,
+                "power": 0.6499999761581421,
+                "launchAngle": 0.0,
+                "pieces": [
+                    {
+                        "id": "B02",
+                        "slot": -1,
+                        "freePose": false,
+                        "position": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0
+                        },
+                        "rotation": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0,
+                            "w": 0.0
+                        }
+                    },
+                    {
+                        "id": "N01",
+                        "slot": 100,
+                        "freePose": true,
+                        "position": {
+                            "x": 0.0,
+                            "y": 0.18000000715255737,
+                            "z": 0.0
+                        },
+                        "rotation": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0,
+                            "w": 1.0
+                        }
+                    },
+                    {
+                        "id": "P01",
+                        "slot": 101,
+                        "freePose": true,
+                        "position": {
+                            "x": 0.0,
+                            "y": -0.21000000834465027,
+                            "z": 0.0
+                        },
+                        "rotation": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0,
+                            "w": 1.0
+                        }
+                    },
+                    {
+                        "id": "F01",
+                        "slot": 10,
+                        "freePose": true,
+                        "position": {
+                            "x": 0.06700000166893005,
+                            "y": -0.09000000357627869,
+                            "z": 0.0
+                        },
+                        "rotation": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0,
+                            "w": 1.0
+                        }
+                    },
+                    {
+                        "id": "F01",
+                        "slot": 11,
+                        "freePose": true,
+                        "position": {
+                            "x": -0.033500008285045624,
+                            "y": -0.09000000357627869,
+                            "z": -0.05802370235323906
+                        },
+                        "rotation": {
+                            "x": 0.0,
+                            "y": 0.866025447845459,
+                            "z": 0.0,
+                            "w": 0.4999999701976776
+                        }
+                    },
+                    {
+                        "id": "F01",
+                        "slot": 12,
+                        "freePose": true,
+                        "position": {
+                            "x": -0.03350000083446503,
+                            "y": -0.09000000357627869,
+                            "z": 0.058023709803819656
+                        },
+                        "rotation": {
+                            "x": 0.0,
+                            "y": 0.8660253882408142,
+                            "z": 0.0,
+                            "w": -0.5000000596046448
+                        }
+                    }
+                ]
+            },
+            "designLabel": "方案 A · 试验号",
+            "focusGoalId": "trial-water",
+            "focusGoalTitle": "液量对照",
+            "comparisonType": "",
+            "liquidComparisonBaselineId": "",
+            "liquidComparisonReason": "已记录基准，再只改液量试飞",
+            "researchCompleted": [],
+            "designRewards": [],
+            "launchSpec": {
+                "gasId": "air",
+                "weather": {
+                    "version": 1,
+                    "seed": 0,
+                    "kind": 0,
+                    "temperature": 293.1499938964844,
+                    "airPressure": 101325.0,
+                    "meanWind": 0.0,
+                    "gust": 0.0,
+                    "period": 4.0,
+                    "direction": 0.0,
+                    "precipitation": 0.0,
+                    "paperAbsorption": 0.0,
+                    "paperStrength": 1.0,
+                    "tapeStrength": 1.0,
+                    "snowLoad": 0.0,
+                    "exposure": 2.0,
+                    "thermalSeconds": 24.0
+                },
+                "weatherParts": [],
+                "dryMass": 0.08999998867511749,
+                "capacityLitres": 0.5,
+                "fill": 0.30000001192092896,
+                "pressure": 12.0,
+                "drag": 0.6836000084877014,
+                "stability": 0.6152727603912354,
+                "strength": 74.0,
+                "nozzleArea": 0.000028000000384054147,
+                "finStrength": 56.0,
+                "liquidDensity": 1.0,
+                "flowEfficiency": 1.0,
+                "motorThrust": 0.0,
+                "motorDuration": 0.0,
+                "motorFuelMass": 0.0,
+                "finCount": 3,
+                "hasNozzle": true,
+                "units": [
+                    {
+                        "id": "root",
+                        "detachId": "",
+                        "capacity": 0.5,
+                        "nozzleArea": 0.000028000000384054147,
+                        "strength": 74.0,
+                        "connectionLoad": 10000.0,
+                        "startDelay": 0.0,
+                        "separationTime": -1.0,
+                        "detachedDryMass": 0.0,
+                        "detachedDrag": 0.0,
+                        "feedsRoot": false,
+                        "position": {
+                            "x": 0.0,
+                            "y": -0.21000000834465027,
+                            "z": 0.0
+                        },
+                        "liquidCenter": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0
+                        },
+                        "height": 0.36000001430511475,
+                        "detachNodeIds": []
+                    }
+                ],
+                "dryMoment": {
+                    "x": -4.3655745685100555e-11,
+                    "y": -0.0027899998240172863,
+                    "z": 5.820766091346741e-11
+                },
+                "launchImpulse": 0.0,
+                "auxiliaryThrust": 0.0,
+                "auxiliaryDuration": 0.0,
+                "baseDrag": 0.6485999822616577,
+                "flightParts": [
+                    {
+                        "id": "trial-device",
+                        "mass": 0.008999999612569809,
+                        "drag": 0.03500000014901161,
+                        "thrust": 0.0,
+                        "duration": 0.0,
+                        "noseMultiplier": 1.0,
+                        "position": {
+                            "x": 0.0,
+                            "y": -0.03999999910593033,
+                            "z": 0.0
+                        },
+                        "ability": 9
+                    }
+                ],
+                "recovery": {
+                    "partId": "trial-device",
+                    "definitionId": "U06",
+                    "cdArea": 0.054999999701976776,
+                    "inflationSeconds": 0.699999988079071
+                }
+            },
+            "launchMass": 0.2408207356929779,
+            "initialPayload": 0.0,
+            "retainedPayload": 0.0,
+            "peak": 1.2354795932769775,
+            "duration": 3.3194360733032227,
+            "poweredDuration": 0.8333336710929871,
+            "maximumAscentTilt": 0.2564086616039276,
+            "maximumHorizontalDistance": 1.9279391765594482,
+            "landingSpeed": 4.853794574737549,
+            "waterPoweredDuration": 0.7916669845581055,
+            "gasPoweredDuration": 0.05555558204650879,
+            "landed": true,
+            "completed": true,
+            "missionSucceeded": false,
+            "automaticPressure": false,
+            "samples": [
+                {
+                    "time": 0.0,
+                    "height": 0.0,
+                    "tilt": 0.0,
+                    "pressure": 12.0,
+                    "water": 0.15000000596046448,
+                    "mass": 0.2408207356929779,
+                    "gasMass": 0.0008207345963455737,
+                    "gasTemperature": 293.1499938964844,
+                    "position": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0
+                    },
+                    "velocity": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0
+                    },
+                    "angularVelocity": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0
+                    }
+                },
+                {
+                    "time": 0.0555555559694767,
+                    "height": 0.00612795352935791,
+                    "tilt": 0.0,
+                    "pressure": 10.797415733337402,
+                    "water": 0.1357208788394928,
+                    "mass": 0.22654160857200623,
+                    "gasMass": 0.0008207345963455737,
+                    "gasTemperature": 290.2340087890625,
+                    "position": {
+                        "x": 0.0000053353787734522484,
+                        "y": 0.00612795352935791,
+                        "z": 0.000003337860107421875
+                    },
+                    "velocity": {
+                        "x": 0.0001972381869563833,
+                        "y": 0.21825404465198517,
+                        "z": 0.00012444016465451568
+                    },
+                    "angularVelocity": {
+                        "x": 0.000018803326383931562,
+                        "y": 1.8971664517142273e-11,
+                        "z": -0.000029790613552904688
+                    }
+                },
+                {
+                    "time": 0.1111111119389534,
+                    "height": 0.027429819107055664,
+                    "tilt": 0.0,
+                    "pressure": 9.749845504760742,
+                    "water": 0.12216395884752274,
+                    "mass": 0.21298468112945557,
+                    "gasMass": 0.0008207345963455737,
+                    "gasTemperature": 287.5947570800781,
+                    "position": {
+                        "x": 0.00002874059646273963,
+                        "y": 0.027429819107055664,
+                        "z": 0.000017642974853515625
+                    },
+                    "velocity": {
+                        "x": 0.0005684500210918486,
+                        "y": 0.4783852696418762,
+                        "z": 0.0003582829376682639
+                    },
+                    "angularVelocity": {
+                        "x": 0.000057220779126510024,
+                        "y": -3.7704239730373956e-10,
+                        "z": -0.00009075999696506187
+                    }
+                },
+                {
+                    "time": 0.1666666865348816,
+                    "height": 0.06208503246307373,
+                    "tilt": 0.0,
+                    "pressure": 8.82918930053711,
+                    "water": 0.10927201062440872,
+                    "mass": 0.20009273290634155,
+                    "gasMass": 0.0008207345963455737,
+                    "gasTemperature": 285.1924133300781,
+                    "position": {
+                        "x": 0.00007947006815811619,
+                        "y": 0.06208503246307373,
+                        "z": 0.000050067901611328125
+                    },
+                    "velocity": {
+                        "x": 0.0011280617909505963,
+                        "y": 0.7074001431465149,
+                        "z": 0.0007102370727807283
+                    },
+                    "angularVelocity": {
+                        "x": 0.00011653819092316553,
+                        "y": -2.910765850572261e-9,
+                        "z": -0.00018506204651203007
+                    }
+                },
+                {
+                    "time": 0.22222226858139038,
+                    "height": 0.10849988460540771,
+                    "tilt": 0.0,
+                    "pressure": 8.013935089111328,
+                    "water": 0.09699669480323792,
+                    "mass": 0.18781742453575134,
+                    "gasMass": 0.0008207345963455737,
+                    "gasTemperature": 282.9955749511719,
+                    "position": {
+                        "x": 0.00016923963266890496,
+                        "y": 0.10849988460540771,
+                        "z": 0.0001068115234375
+                    },
+                    "velocity": {
+                        "x": 0.0019056607270613313,
+                        "y": 0.9091084003448486,
+                        "z": 0.0011985448654741049
+                    },
+                    "angularVelocity": {
+                        "x": 0.00019508658442646265,
+                        "y": 1.902478397042273e-9,
+                        "z": -0.0003101378388237208
+                    }
+                },
+                {
+                    "time": 0.27777785062789917,
+                    "height": 0.16527116298675537,
+                    "tilt": 0.0,
+                    "pressure": 7.287226676940918,
+                    "water": 0.0852963998913765,
+                    "mass": 0.17611712217330933,
+                    "gasMass": 0.0008207345963455737,
+                    "gasTemperature": 280.9781188964844,
+                    "position": {
+                        "x": 0.0003109033277723938,
+                        "y": 0.16527116298675537,
+                        "z": 0.00019550323486328125
+                    },
+                    "velocity": {
+                        "x": 0.002919679507613182,
+                        "y": 1.0867067575454712,
+                        "z": 0.0018344181589782238
+                    },
+                    "angularVelocity": {
+                        "x": 0.00028485292568802834,
+                        "y": 1.734113475038157e-8,
+                        "z": -0.00045328846317715943
+                    }
+                },
+                {
+                    "time": 0.33333343267440796,
+                    "height": 0.2311551570892334,
+                    "tilt": 0.0,
+                    "pressure": 6.635718822479248,
+                    "water": 0.07413513213396072,
+                    "mass": 0.16495585441589355,
+                    "gasMass": 0.0008207345963455737,
+                    "gasTemperature": 279.1188049316406,
+                    "position": {
+                        "x": 0.0005181410233490169,
+                        "y": 0.2311551570892334,
+                        "z": 0.0003256797790527344
+                    },
+                    "velocity": {
+                        "x": 0.004185926169157028,
+                        "y": 1.242911696434021,
+                        "z": 0.0026274356059730053
+                    },
+                    "angularVelocity": {
+                        "x": 0.00037134907324798405,
+                        "y": 2.9916968458110205e-8,
+                        "z": -0.0005914113135077059
+                    }
+                },
+                {
+                    "time": 0.38888901472091675,
+                    "height": 0.30504608154296875,
+                    "tilt": 0.0,
+                    "pressure": 6.048708915710449,
+                    "water": 0.06348166614770889,
+                    "mass": 0.15430238842964172,
+                    "gasMass": 0.0008207345963455737,
+                    "gasTemperature": 277.40008544921875,
+                    "position": {
+                        "x": 0.0008053382043726742,
+                        "y": 0.30504608154296875,
+                        "z": 0.0005054473876953125
+                    },
+                    "velocity": {
+                        "x": 0.005719176027923822,
+                        "y": 1.380061149597168,
+                        "z": 0.003586556762456894
+                    },
+                    "angularVelocity": {
+                        "x": 0.00043243783875368536,
+                        "y": 2.032775725524516e-8,
+                        "z": -0.0006890807999297976
+                    }
+                },
+                {
+                    "time": 0.44444459676742554,
+                    "height": 0.38595712184906006,
+                    "tilt": 0.0,
+                    "pressure": 5.5174689292907715,
+                    "water": 0.05330846458673477,
+                    "mass": 0.1441291868686676,
+                    "gasMass": 0.0008207345963455737,
+                    "gasTemperature": 275.8069763183594,
+                    "position": {
+                        "x": 0.001187482732348144,
+                        "y": 0.38595712184906006,
+                        "z": 0.0007448196411132813
+                    },
+                    "velocity": {
+                        "x": 0.007532846182584763,
+                        "y": 1.5001906156539917,
+                        "z": 0.004719929303973913
+                    },
+                    "angularVelocity": {
+                        "x": 0.00043640442891046405,
+                        "y": 4.594452107653524e-8,
+                        "z": -0.0006954246200621128
+                    }
+                },
+                {
+                    "time": 0.5000001788139343,
+                    "height": 0.473006010055542,
+                    "tilt": 0.0,
+                    "pressure": 5.03484582901001,
+                    "water": 0.0435912199318409,
+                    "mass": 0.13441194593906403,
+                    "gasMass": 0.0008207345963455737,
+                    "gasTemperature": 274.3269958496094,
+                    "position": {
+                        "x": 0.0016800191951915622,
+                        "y": 0.473006010055542,
+                        "z": 0.0010538101196289063
+                    },
+                    "velocity": {
+                        "x": 0.009637758135795593,
+                        "y": 1.6050925254821777,
+                        "z": 0.00603412976488471
+                    },
+                    "angularVelocity": {
+                        "x": 0.0003391594800632447,
+                        "y": 2.9393996570092895e-8,
+                        "z": -0.0005396146443672478
+                    }
+                },
+                {
+                    "time": 0.5555557608604431,
+                    "height": 0.5654028654098511,
+                    "tilt": 0.0,
+                    "pressure": 4.594906330108643,
+                    "water": 0.03430834040045738,
+                    "mass": 0.12512905895709991,
+                    "gasMass": 0.0008207345963455737,
+                    "gasTemperature": 272.94952392578125,
+                    "position": {
+                        "x": 0.0022986261174082756,
+                        "y": 0.5654028654098511,
+                        "z": 0.0014400482177734375
+                    },
+                    "velocity": {
+                        "x": 0.012040170840919018,
+                        "y": 1.6963640451431274,
+                        "z": 0.007532947696745396
+                    },
+                    "angularVelocity": {
+                        "x": 0.00008029929449548945,
+                        "y": 2.7127954993488856e-8,
+                        "z": -0.00012453155068214983
+                    }
+                },
+                {
+                    "time": 0.6111113429069519,
+                    "height": 0.6624410152435303,
+                    "tilt": 0.0,
+                    "pressure": 4.1926798820495605,
+                    "water": 0.02544056624174118,
+                    "mass": 0.11626128852367401,
+                    "gasMass": 0.0008207345963455737,
+                    "gasTemperature": 271.66534423828125,
+                    "position": {
+                        "x": 0.00305889337323606,
+                        "y": 0.6624410152435303,
+                        "z": 0.0019154548645019531
+                    },
+                    "velocity": {
+                        "x": 0.014738988131284714,
+                        "y": 1.7754446268081665,
+                        "z": 0.00921565666794777
+                    },
+                    "angularVelocity": {
+                        "x": -0.0004223778669256717,
+                        "y": -2.0020365809614304e-8,
+                        "z": 0.0006820321432314813
+                    }
+                },
+                {
+                    "time": 0.6666669249534607,
+                    "height": 0.7634894847869873,
+                    "tilt": 0.0,
+                    "pressure": 3.823972702026367,
+                    "water": 0.016970638185739517,
+                    "mass": 0.10779136419296265,
+                    "gasMass": 0.0008207345963455737,
+                    "gasTemperature": 270.4664001464844,
+                    "position": {
+                        "x": 0.003975875675678253,
+                        "y": 0.7634894847869873,
+                        "z": 0.0024890899658203125
+                    },
+                    "velocity": {
+                        "x": 0.01772186905145645,
+                        "y": 1.843646764755249,
+                        "z": 0.011074614711105824
+                    },
+                    "angularVelocity": {
+                        "x": -0.0012804307043552399,
+                        "y": -6.048020395610365e-8,
+                        "z": 0.002059474354609847
+                    }
+                },
+                {
+                    "time": 0.7222225069999695,
+                    "height": 0.8679862022399902,
+                    "tilt": 0.0,
+                    "pressure": 3.4852333068847656,
+                    "water": 0.008883017115294933,
+                    "mass": 0.09970374405384064,
+                    "gasMass": 0.0008207345963455737,
+                    "gasTemperature": 269.3458557128906,
+                    "position": {
+                        "x": 0.005063498392701149,
+                        "y": 0.8679862022399902,
+                        "z": 0.0031681060791015625
+                    },
+                    "velocity": {
+                        "x": 0.020959896966814995,
+                        "y": 1.9021837711334229,
+                        "z": 0.01309195440262556
+                    },
+                    "angularVelocity": {
+                        "x": -0.0026450438890606165,
+                        "y": -5.148574544477924e-8,
+                        "z": 0.004250786732882261
+                    }
+                },
+                {
+                    "time": 0.7777780890464783,
+                    "height": 0.9754340648651123,
+                    "tilt": 0.02797645516693592,
+                    "pressure": 3.1734237670898438,
+                    "water": 0.0011636564740911126,
+                    "mass": 0.09198437631130219,
+                    "gasMass": 0.0008207345963455737,
+                    "gasTemperature": 268.2976989746094,
+                    "position": {
+                        "x": 0.0063338144682347775,
+                        "y": 0.9754340648651123,
+                        "z": 0.003961086273193359
+                    },
+                    "velocity": {
+                        "x": 0.024400193244218826,
+                        "y": 1.9521918296813965,
+                        "z": 0.015235012397170067
+                    },
+                    "angularVelocity": {
+                        "x": -0.004720574710518122,
+                        "y": -1.8266005596956347e-8,
+                        "z": 0.007584139239042997
+                    }
+                },
+                {
+                    "time": 0.8333336710929871,
+                    "height": 1.0814447402954102,
+                    "tilt": 0.0656106024980545,
+                    "pressure": 0.0005566406180150807,
+                    "water": 0.0,
+                    "mass": 0.09070105850696564,
+                    "gasMass": 0.000701069482602179,
+                    "gasTemperature": 251.76023864746094,
+                    "position": {
+                        "x": 0.007795268669724464,
+                        "y": 1.0814447402954102,
+                        "z": 0.004873752593994141
+                    },
+                    "velocity": {
+                        "x": 0.02797870710492134,
+                        "y": 1.8020395040512085,
+                        "z": 0.017463969066739082
+                    },
+                    "angularVelocity": {
+                        "x": -0.0074563161469995975,
+                        "y": 1.3908158180697683e-8,
+                        "z": 0.011977560818195343
+                    }
+                },
+                {
+                    "time": 0.8888892531394958,
+                    "height": 1.1629259586334229,
+                    "tilt": 0.1203313022851944,
+                    "pressure": 0.0005566406180150807,
+                    "water": 0.0,
+                    "mass": 0.09070105850696564,
+                    "gasMass": 0.000701069482602179,
+                    "gasTemperature": 251.76023864746094,
+                    "position": {
+                        "x": 0.009438516572117805,
+                        "y": 1.1629259586334229,
+                        "z": 0.0058994293212890625
+                    },
+                    "velocity": {
+                        "x": 0.031120970845222473,
+                        "y": 1.2620471715927124,
+                        "z": 0.01942109689116478
+                    },
+                    "angularVelocity": {
+                        "x": -0.009718702174723148,
+                        "y": 4.8167798638587556e-8,
+                        "z": 0.015609899535775185
+                    }
+                },
+                {
+                    "time": 0.9444448351860046,
+                    "height": 1.2141025066375732,
+                    "tilt": 0.18557488918304443,
+                    "pressure": 0.0005566406180150807,
+                    "water": 0.0,
+                    "mass": 0.09070105850696564,
+                    "gasMass": 0.000701069482602179,
+                    "gasTemperature": 251.76023864746094,
+                    "position": {
+                        "x": 0.011216857470571995,
+                        "y": 1.2141025066375732,
+                        "z": 0.007009029388427734
+                    },
+                    "velocity": {
+                        "x": 0.03326873481273651,
+                        "y": 0.7166867852210999,
+                        "z": 0.02075939066708088
+                    },
+                    "angularVelocity": {
+                        "x": -0.01122269220650196,
+                        "y": 5.367365929487278e-8,
+                        "z": 0.01802348718047142
+                    }
+                },
+                {
+                    "time": 1.0000003576278687,
+                    "height": 1.2349894046783447,
+                    "tilt": 0.2564086616039276,
+                    "pressure": 0.0005566406180150807,
+                    "water": 0.0,
+                    "mass": 0.09070105850696564,
+                    "gasMass": 0.000701069482602179,
+                    "gasTemperature": 251.76023864746094,
+                    "position": {
+                        "x": 0.013079127296805382,
+                        "y": 1.2349894046783447,
+                        "z": 0.008171558380126953
+                    },
+                    "velocity": {
+                        "x": 0.0344996377825737,
+                        "y": 0.17155958712100983,
+                        "z": 0.021526863798499107
+                    },
+                    "angularVelocity": {
+                        "x": -0.012034826911985874,
+                        "y": 5.290416993375402e-8,
+                        "z": 0.019325846806168556
+                    }
+                },
+                {
+                    "time": 1.0555557012557983,
+                    "height": 1.2255964279174805,
+                    "tilt": 0.33102235198020935,
+                    "pressure": 0.0005566406180150807,
+                    "water": 0.0,
+                    "mass": 0.09070105850696564,
+                    "gasMass": 0.000701069482602179,
+                    "gasTemperature": 251.76023864746094,
+                    "position": {
+                        "x": 0.014988602139055729,
+                        "y": 1.2255964279174805,
+                        "z": 0.009363174438476563
+                    },
+                    "velocity": {
+                        "x": 0.03527909144759178,
+                        "y": -0.37342900037765503,
+                        "z": 0.022013291716575623
+                    },
+                    "angularVelocity": {
+                        "x": -0.012505896389484406,
+                        "y": 3.0182224719510486e-8,
+                        "z": 0.02008039690554142
+                    }
+                },
+                {
+                    "time": 1.111111044883728,
+                    "height": 1.1859312057495117,
+                    "tilt": 0.40926113724708557,
+                    "pressure": 0.0005566406180150807,
+                    "water": 0.0,
+                    "mass": 0.09070105850696564,
+                    "gasMass": 0.000701069482602179,
+                    "gasTemperature": 251.76023864746094,
+                    "position": {
+                        "x": 0.016956301406025887,
+                        "y": 1.1859312057495117,
+                        "z": 0.01059103012084961
+                    },
+                    "velocity": {
+                        "x": 0.03664425015449524,
+                        "y": -0.9182628989219666,
+                        "z": 0.022866172716021538
+                    },
+                    "angularVelocity": {
+                        "x": -0.01341172493994236,
+                        "y": 1.0669266581331271e-9,
+                        "z": 0.02152985706925392
+                    }
+                },
+                {
+                    "time": 1.1666663885116577,
+                    "height": 1.1160063743591309,
+                    "tilt": 0.49574559926986694,
+                    "pressure": 0.0005566406180150807,
+                    "water": 0.0,
+                    "mass": 0.09070105850696564,
+                    "gasMass": 0.000701069482602179,
+                    "gasTemperature": 251.76023864746094,
+                    "position": {
+                        "x": 0.019029878079891205,
+                        "y": 1.1160063743591309,
+                        "z": 0.01188516616821289
+                    },
+                    "velocity": {
+                        "x": 0.038999009877443314,
+                        "y": -1.462834358215332,
+                        "z": 0.024339092895388603
+                    },
+                    "angularVelocity": {
+                        "x": -0.015052772127091885,
+                        "y": -1.248634760031564e-7,
+                        "z": 0.024152781814336777
+                    }
+                },
+                {
+                    "time": 1.2222217321395874,
+                    "height": 1.0158398151397705,
+                    "tilt": 0.5951191186904907,
+                    "pressure": 0.0005566406180150807,
+                    "water": 0.0,
+                    "mass": 0.09070105850696564,
+                    "gasMass": 0.000701069482602179,
+                    "gasTemperature": 251.76023864746094,
+                    "position": {
+                        "x": 0.021265683695673943,
+                        "y": 1.0158398151397705,
+                        "z": 0.01328134536743164
+                    },
+                    "velocity": {
+                        "x": 0.04243384301662445,
+                        "y": -2.0070254802703857,
+                        "z": 0.026490572839975357
+                    },
+                    "angularVelocity": {
+                        "x": -0.01749511994421482,
+                        "y": -2.9057520123387803e-7,
+                        "z": 0.02805115282535553
+                    }
+                },
+                {
+                    "time": 1.277777075767517,
+                    "height": 0.8854568004608154,
+                    "tilt": 0.7124435901641846,
+                    "pressure": 0.0005566406180150807,
+                    "water": 0.0,
+                    "mass": 0.09070105850696564,
+                    "gasMass": 0.000701069482602179,
+                    "gasTemperature": 251.76023864746094,
+                    "position": {
+                        "x": 0.02372339926660061,
+                        "y": 0.8854568004608154,
+                        "z": 0.014815807342529297
+                    },
+                    "velocity": {
+                        "x": 0.04700333997607231,
+                        "y": -2.550715684890747,
+                        "z": 0.029357150197029114
+                    },
+                    "angularVelocity": {
+                        "x": -0.02077864669263363,
+                        "y": -4.996382472199912e-7,
+                        "z": 0.03328421339392662
+                    }
+                },
+                {
+                    "time": 1.3333324193954468,
+                    "height": 0.7248897552490234,
+                    "tilt": 0.8524867296218872,
+                    "pressure": 0.0005566406180150807,
+                    "water": 0.0,
+                    "mass": 0.09070105850696564,
+                    "gasMass": 0.000701069482602179,
+                    "gasTemperature": 251.76023864746094,
+                    "position": {
+                        "x": 0.02646571211516857,
+                        "y": 0.7248897552490234,
+                        "z": 0.016529083251953125
+                    },
+                    "velocity": {
+                        "x": 0.05276665836572647,
+                        "y": -3.093782663345337,
+                        "z": 0.0329786017537117
+                    },
+                    "angularVelocity": {
+                        "x": -0.02494747005403042,
+                        "y": -9.573467423251714e-7,
+                        "z": 0.03991728276014328
+                    }
+                },
+                {
+                    "time": 1.3888877630233765,
+                    "height": 0.5341774225234985,
+                    "tilt": 1.0208666324615479,
+                    "pressure": 0.0005566406180150807,
+                    "water": 0.0,
+                    "mass": 0.09070105850696564,
+                    "gasMass": 0.000701069482602179,
+                    "gasTemperature": 251.76023864746094,
+                    "position": {
+                        "x": 0.029559114947915077,
+                        "y": 0.5341774225234985,
+                        "z": 0.018464088439941406
+                    },
+                    "velocity": {
+                        "x": 0.05980366840958595,
+                        "y": -3.636098623275757,
+                        "z": 0.03740805387496948
+                    },
+                    "angularVelocity": {
+                        "x": -0.030062273144721985,
+                        "y": -0.0000016897100749702076,
+                        "z": 0.048041459172964096
+                    }
+                },
+                {
+                    "time": 1.4444431066513062,
+                    "height": 0.3133659362792969,
+                    "tilt": 1.2236534357070923,
+                    "pressure": 0.0005566406180150807,
+                    "water": 0.0,
+                    "mass": 0.09070105850696564,
+                    "gasMass": 0.000701069482602179,
+                    "gasTemperature": 251.76023864746094,
+                    "position": {
+                        "x": 0.033075492829084396,
+                        "y": 0.3133659362792969,
+                        "z": 0.02066516876220703
+                    },
+                    "velocity": {
+                        "x": 0.06822922080755234,
+                        "y": -4.177529335021973,
+                        "z": 0.04272092506289482
+                    },
+                    "angularVelocity": {
+                        "x": -0.03621121868491173,
+                        "y": -0.0000026619532036420424,
+                        "z": 0.057791002094745636
+                    }
+                },
+                {
+                    "time": 1.4999984502792358,
+                    "height": 0.06250905990600586,
+                    "tilt": 1.4675378799438477,
+                    "pressure": 0.0005566406180150807,
+                    "water": 0.0,
+                    "mass": 0.09070105850696564,
+                    "gasMass": 0.000701069482602179,
+                    "gasTemperature": 251.76023864746094,
+                    "position": {
+                        "x": 0.03709449619054794,
+                        "y": 0.06250905990600586,
+                        "z": 0.02318286895751953
+                    },
+                    "velocity": {
+                        "x": 0.07820893079042435,
+                        "y": -4.717931747436523,
+                        "z": 0.04902487248182297
+                    },
+                    "angularVelocity": {
+                        "x": -0.04352213069796562,
+                        "y": -0.000004167233782936819,
+                        "z": 0.06936271488666534
+                    }
+                },
+                {
+                    "time": 1.5555537939071655,
+                    "height": -0.044127464294433594,
+                    "tilt": 19.88644027709961,
+                    "pressure": 0.0005566406180150807,
+                    "water": 0.0,
+                    "mass": 0.09070105850696564,
+                    "gasMass": 0.000701069482602179,
+                    "gasTemperature": 251.76023864746094,
+                    "position": {
+                        "x": -0.04966173321008682,
+                        "y": -0.044127464294433594,
+                        "z": 0.02394866943359375
+                    },
+                    "velocity": {
+                        "x": -1.88497793674469,
+                        "y": -0.3923352360725403,
+                        "z": 0.0034915688447654247
+                    },
+                    "angularVelocity": {
+                        "x": -0.10663052648305893,
+                        "y": 1.0938599109649658,
+                        "z": 7.727067470550537
+                    }
+                },
+                {
+                    "time": 1.6111091375350952,
+                    "height": -0.09175598621368408,
+                    "tilt": 44.37831115722656,
+                    "pressure": 0.0005566406180150807,
+                    "water": 0.0,
+                    "mass": 0.09070105850696564,
+                    "gasMass": 0.000701069482602179,
+                    "gasTemperature": 251.76023864746094,
+                    "position": {
+                        "x": -0.1653444617986679,
+                        "y": -0.09175598621368408,
+                        "z": 0.024972915649414063
+                    },
+                    "velocity": {
+                        "x": -1.8823615312576294,
+                        "y": -0.9363178014755249,
+                        "z": 0.0034867222420871258
+                    },
+                    "angularVelocity": {
+                        "x": -0.1059214323759079,
+                        "y": 1.0865857601165771,
+                        "z": 7.675682544708252
+                    }
+                },
+                {
+                    "time": 1.666664481163025,
+                    "height": -0.1672039031982422,
+                    "tilt": 71.26072692871094,
+                    "pressure": 0.0005566406180150807,
+                    "water": 0.0,
+                    "mass": 0.09070105850696564,
+                    "gasMass": 0.000701069482602179,
+                    "gasTemperature": 251.76023864746094,
+                    "position": {
+                        "x": -0.2729264199733734,
+                        "y": -0.1672039031982422,
+                        "z": 0.02617025375366211
+                    },
+                    "velocity": {
+                        "x": -1.779051661491394,
+                        "y": -1.3084847927093506,
+                        "z": 0.0038052655290812254
+                    },
+                    "angularVelocity": {
+                        "x": 1.637495994567871,
+                        "y": -0.28222811222076416,
+                        "z": 8.573161125183105
+                    }
+                },
+                {
+                    "time": 1.7222198247909546,
+                    "height": -0.2732551097869873,
+                    "tilt": 98.65316009521484,
+                    "pressure": 0.0005566406180150807,
+                    "water": 0.0,
+                    "mass": 0.09070105850696564,
+                    "gasMass": 0.000701069482602179,
+                    "gasTemperature": 251.76023864746094,
+                    "position": {
+                        "x": -0.37296900153160095,
+                        "y": -0.2732551097869873,
+                        "z": 0.026151180267333984
+                    },
+                    "velocity": {
+                        "x": -1.7765822410583496,
+                        "y": -1.8511958122253418,
+                        "z": 0.0037999837659299374
+                    },
+                    "angularVelocity": {
+                        "x": 1.6266064643859863,
+                        "y": -0.28035128116607666,
+                        "z": 8.516148567199707
+                    }
+                },
+                {
+                    "time": 1.7777751684188843,
+                    "height": -0.40826064348220825,
+                    "tilt": 125.74148559570313,
+                    "pressure": 0.0005566406180150807,
+                    "water": 0.0,
+                    "mass": 0.09070105850696564,
+                    "gasMass": 0.000701069482602179,
+                    "gasTemperature": 251.76023864746094,
+                    "position": {
+                        "x": -0.46616238355636597,
+                        "y": -0.40826064348220825,
+                        "z": 0.02488851547241211
+                    },
+                    "velocity": {
+                        "x": -1.7741162776947021,
+                        "y": -2.393153429031372,
+                        "z": 0.0037947087548673153
+                    },
+                    "angularVelocity": {
+                        "x": 1.6157894134521484,
+                        "y": -0.278486967086792,
+                        "z": 8.459516525268555
+                    }
+                },
+                {
+                    "time": 1.833330512046814,
+                    "height": -0.5692146420478821,
+                    "tilt": 152.05642700195313,
+                    "pressure": 0.0005566406180150807,
+                    "water": 0.0,
+                    "mass": 0.09070105850696564,
+                    "gasMass": 0.000701069482602179,
+                    "gasTemperature": 251.76023864746094,
+                    "position": {
+                        "x": -0.5538479685783386,
+                        "y": -0.5692146420478821,
+                        "z": 0.02273416519165039
+                    },
+                    "velocity": {
+                        "x": -1.771653652191162,
+                        "y": -2.934358596801758,
+                        "z": 0.00378944119438529
+                    },
+                    "angularVelocity": {
+                        "x": 1.6050443649291992,
+                        "y": -0.2766350507736206,
+                        "z": 8.403261184692383
+                    }
+                },
+                {
+                    "time": 1.8888858556747437,
+                    "height": -0.7541202306747437,
+                    "tilt": 169.97439575195313,
+                    "pressure": 0.0005566406180150807,
+                    "water": 0.0,
+                    "mass": 0.09070105850696564,
+                    "gasMass": 0.000701069482602179,
+                    "gasTemperature": 251.76023864746094,
+                    "position": {
+                        "x": -0.6385125517845154,
+                        "y": -0.7541202306747437,
+                        "z": 0.020229339599609375
+                    },
+                    "velocity": {
+                        "x": -1.769194483757019,
+                        "y": -3.4748127460479736,
+                        "z": 0.003784181084483862
+                    },
+                    "angularVelocity": {
+                        "x": 1.5943708419799805,
+                        "y": -0.27479541301727295,
+                        "z": 8.347379684448242
+                    }
+                },
+                {
+                    "time": 1.9444411993026733,
+                    "height": -0.7970521450042725,
+                    "tilt": 159.0608673095703,
+                    "pressure": 0.0005566406180150807,
+                    "water": 0.0,
+                    "mass": 0.09070105850696564,
+                    "gasMass": 0.000701069482602179,
+                    "gasTemperature": 251.76023864746094,
+                    "position": {
+                        "x": -0.729301929473877,
+                        "y": -0.7970521450042725,
+                        "z": 0.023300647735595703
+                    },
+                    "velocity": {
+                        "x": -1.8249826431274414,
+                        "y": -0.0011720460606738925,
+                        "z": 0.08695055544376373
+                    },
+                    "angularVelocity": {
+                        "x": 0.14504589140415192,
+                        "y": -1.4395849704742432,
+                        "z": 4.854126930236816
+                    }
+                },
+                {
+                    "time": 1.999996542930603,
+                    "height": -0.8124129772186279,
+                    "tilt": 144.7307586669922,
+                    "pressure": 0.0005566406180150807,
+                    "water": 0.0,
+                    "mass": 0.09070105850696564,
+                    "gasMass": 0.000701069482602179,
+                    "gasTemperature": 251.76023864746094,
+                    "position": {
+                        "x": -0.8228958249092102,
+                        "y": -0.8124129772186279,
+                        "z": 0.02896881103515625
+                    },
+                    "velocity": {
+                        "x": -1.8224494457244873,
+                        "y": -0.5456975698471069,
+                        "z": 0.08682986348867416
+                    },
+                    "angularVelocity": {
+                        "x": 0.14408133924007416,
+                        "y": -1.4300117492675781,
+                        "z": 4.821846961975098
+                    }
+                },
+                {
+                    "time": 2.0555520057678223,
+                    "height": -0.8561462163925171,
+                    "tilt": 129.69503784179688,
+                    "pressure": 0.0005566406180150807,
+                    "water": 0.0,
+                    "mass": 0.09070105850696564,
+                    "gasMass": 0.000701069482602179,
+                    "gasTemperature": 251.76023864746094,
+                    "position": {
+                        "x": -0.9177107810974121,
+                        "y": -0.8561462163925171,
+                        "z": 0.03522014617919922
+                    },
+                    "velocity": {
+                        "x": -1.8199198246002197,
+                        "y": -1.0894672870635986,
+                        "z": 0.08670934289693832
+                    },
+                    "angularVelocity": {
+                        "x": 0.14312319457530975,
+                        "y": -1.4205021858215332,
+                        "z": 4.7897820472717285
+                    }
+                },
+                {
+                    "time": 2.111107349395752,
+                    "height": -0.9286632537841797,
+                    "tilt": 114.54856872558594,
+                    "pressure": 0.0005566406180150807,
+                    "water": 0.0,
+                    "mass": 0.09070105850696564,
+                    "gasMass": 0.000701069482602179,
+                    "gasTemperature": 251.76023864746094,
+                    "position": {
+                        "x": -1.014204740524292,
+                        "y": -0.9286632537841797,
+                        "z": 0.04193449020385742
+                    },
+                    "velocity": {
+                        "x": -1.8173935413360596,
+                        "y": -1.6324822902679443,
+                        "z": 0.08658898621797562
+                    },
+                    "angularVelocity": {
+                        "x": 0.14217142760753632,
+                        "y": -1.4110558032989502,
+                        "z": 4.757929801940918
+                    }
+                },
+                {
+                    "time": 2.1666626930236816,
+                    "height": -1.0271494388580322,
+                    "tilt": 97.3975601196289,
+                    "pressure": 0.0005566406180150807,
+                    "water": 0.0,
+                    "mass": 0.09070105850696564,
+                    "gasMass": 0.000701069482602179,
+                    "gasTemperature": 251.76023864746094,
+                    "position": {
+                        "x": -1.1102129220962524,
+                        "y": -1.0271494388580322,
+                        "z": 0.04576730728149414
+                    },
+                    "velocity": {
+                        "x": -1.7146450281143188,
+                        "y": -2.0786240100860596,
+                        "z": -0.016415219753980637
+                    },
+                    "angularVelocity": {
+                        "x": 0.8321657180786133,
+                        "y": -0.4464627206325531,
+                        "z": 6.275611400604248
+                    }
+                },
+                {
+                    "time": 2.2222180366516113,
+                    "height": -1.098510980606079,
+                    "tilt": 75.88258361816406,
+                    "pressure": 0.0005566406180150807,
+                    "water": 0.0,
+                    "mass": 0.09070105850696564,
+                    "gasMass": 0.000701069482602179,
+                    "gasTemperature": 251.76023864746094,
+                    "position": {
+                        "x": -1.1989012956619263,
+                        "y": -1.098510980606079,
+                        "z": 0.04569244384765625
+                    },
+                    "velocity": {
+                        "x": -1.4183813333511353,
+                        "y": 0.8035213351249695,
+                        "z": -0.03207804262638092
+                    },
+                    "angularVelocity": {
+                        "x": -0.1925455629825592,
+                        "y": -0.09798949956893921,
+                        "z": 6.0139665603637695
+                    }
+                },
+                {
+                    "time": 2.277773380279541,
+                    "height": -1.063485026359558,
+                    "tilt": 56.81196212768555,
+                    "pressure": 0.0005566406180150807,
+                    "water": 0.0,
+                    "mass": 0.09070105850696564,
+                    "gasMass": 0.000701069482602179,
+                    "gasTemperature": 251.76023864746094,
+                    "position": {
+                        "x": -1.2817213535308838,
+                        "y": -1.063485026359558,
+                        "z": 0.04393339157104492
+                    },
+                    "velocity": {
+                        "x": -1.4164124727249146,
+                        "y": 0.2578788101673126,
+                        "z": -0.03203351050615311
+                    },
+                    "angularVelocity": {
+                        "x": -0.19126513600349426,
+                        "y": -0.09733787178993225,
+                        "z": 5.973974227905273
+                    }
+                },
+                {
+                    "time": 2.3333287239074707,
+                    "height": -1.0606359243392944,
+                    "tilt": 37.867557525634766,
+                    "pressure": 0.0005566406180150807,
+                    "water": 0.0,
+                    "mass": 0.09070105850696564,
+                    "gasMass": 0.000701069482602179,
+                    "gasTemperature": 251.76023864746094,
+                    "position": {
+                        "x": -1.3672027587890625,
+                        "y": -1.0606359243392944,
+                        "z": 0.042057037353515625
+                    },
+                    "velocity": {
+                        "x": -1.414446473121643,
+                        "y": -0.2870062589645386,
+                        "z": -0.031989049166440964
+                    },
+                    "angularVelocity": {
+                        "x": -0.189993217587471,
+                        "y": -0.0966905727982521,
+                        "z": 5.934247016906738
+                    }
+                },
+                {
+                    "time": 2.3888840675354004,
+                    "height": -1.086801528930664,
+                    "tilt": 19.29306983947754,
+                    "pressure": 0.0005566406180150807,
+                    "water": 0.0,
+                    "mass": 0.09070105850696564,
+                    "gasMass": 0.000701069482602179,
+                    "gasTemperature": 251.76023864746094,
+                    "position": {
+                        "x": -1.45383882522583,
+                        "y": -1.086801528930664,
+                        "z": 0.03975200653076172
+                    },
+                    "velocity": {
+                        "x": -1.3690482378005981,
+                        "y": -0.5474639534950256,
+                        "z": -0.05130346864461899
+                    },
+                    "angularVelocity": {
+                        "x": -0.20927083492279053,
+                        "y": -0.0012222528457641602,
+                        "z": 5.592801570892334
+                    }
+                },
+                {
+                    "time": 2.44443941116333,
+                    "height": -1.0829455852508545,
+                    "tilt": 2.9893715381622314,
+                    "pressure": 0.0005566406180150807,
+                    "water": 0.0,
+                    "mass": 0.09070105850696564,
+                    "gasMass": 0.000701069482602179,
+                    "gasTemperature": 251.76023864746094,
+                    "position": {
+                        "x": -1.5310709476470947,
+                        "y": -1.0829455852508545,
+                        "z": 0.033518314361572266
+                    },
+                    "velocity": {
+                        "x": -1.2268662452697754,
+                        "y": -0.014088138937950134,
+                        "z": -0.09613248705863953
+                    },
+                    "angularVelocity": {
+                        "x": -0.4008621573448181,
+                        "y": 0.00839534867554903,
+                        "z": 5.122466087341309
+                    }
+                },
+                {
+                    "time": 2.4999947547912598,
+                    "height": -1.0842958688735962,
+                    "tilt": 13.27190113067627,
+                    "pressure": 0.0005566406180150807,
+                    "water": 0.0,
+                    "mass": 0.09070105850696564,
+                    "gasMass": 0.000701069482602179,
+                    "gasTemperature": 251.76023864746094,
+                    "position": {
+                        "x": -1.6061644554138184,
+                        "y": -1.0842958688735962,
+                        "z": 0.028587818145751953
+                    },
+                    "velocity": {
+                        "x": -1.196023941040039,
+                        "y": -0.08913518488407135,
+                        "z": -0.0730026513338089
+                    },
+                    "angularVelocity": {
+                        "x": -0.30360472202301025,
+                        "y": -0.0025867801159620285,
+                        "z": 4.983236312866211
+                    }
+                },
+                {
+                    "time": 2.5555500984191895,
+                    "height": -1.1022270917892456,
+                    "tilt": 29.377418518066406,
+                    "pressure": 0.0005566406180150807,
+                    "water": 0.0,
+                    "mass": 0.09070105850696564,
+                    "gasMass": 0.000701069482602179,
+                    "gasTemperature": 251.76023864746094,
+                    "position": {
+                        "x": -1.6803665161132813,
+                        "y": -1.1022270917892456,
+                        "z": 0.02570819854736328
+                    },
+                    "velocity": {
+                        "x": -1.161886215209961,
+                        "y": -0.2671545743942261,
+                        "z": 0.030842043459415436
+                    },
+                    "angularVelocity": {
+                        "x": 0.1353079378604889,
+                        "y": -0.0005314094596542418,
+                        "z": 5.095449924468994
+                    }
+                },
+                {
+                    "time": 2.611105442047119,
+                    "height": -1.1183953285217285,
+                    "tilt": 45.22093200683594,
+                    "pressure": 0.0005566406180150807,
+                    "water": 0.0,
+                    "mass": 0.09070105850696564,
+                    "gasMass": 0.000701069482602179,
+                    "gasTemperature": 251.76023864746094,
+                    "position": {
+                        "x": -1.7496895790100098,
+                        "y": -1.1183953285217285,
+                        "z": 0.03936576843261719
+                    },
+                    "velocity": {
+                        "x": -1.1164964437484741,
+                        "y": -0.31961485743522644,
+                        "z": 0.262825071811676
+                    },
+                    "angularVelocity": {
+                        "x": 1.2220838069915771,
+                        "y": -0.08444666862487793,
+                        "z": 5.067441463470459
+                    }
+                },
+                {
+                    "time": 2.666660785675049,
+                    "height": -1.153954267501831,
+                    "tilt": 62.66652297973633,
+                    "pressure": 0.0005566406180150807,
+                    "water": 0.0,
+                    "mass": 0.09070105850696564,
+                    "gasMass": 0.000701069482602179,
+                    "gasTemperature": 251.76023864746094,
+                    "position": {
+                        "x": -1.8164844512939453,
+                        "y": -1.153954267501831,
+                        "z": 0.05304861068725586
+                    },
+                    "velocity": {
+                        "x": -1.1327733993530273,
+                        "y": -0.47473132610321045,
+                        "z": 0.07703401893377304
+                    },
+                    "angularVelocity": {
+                        "x": 0.4006415009498596,
+                        "y": -0.000042445899453014135,
+                        "z": 5.896013259887695
+                    }
+                },
+                {
+                    "time": 2.7222161293029785,
+                    "height": -1.2068753242492676,
+                    "tilt": 82.32488250732422,
+                    "pressure": 0.0005566406180150807,
+                    "water": 0.0,
+                    "mass": 0.09070105850696564,
+                    "gasMass": 0.000701069482602179,
+                    "gasTemperature": 251.76023864746094,
+                    "position": {
+                        "x": -1.8811702728271484,
+                        "y": -1.2068753242492676,
+                        "z": 0.05573320388793945
+                    },
+                    "velocity": {
+                        "x": -1.0928705930709839,
+                        "y": -0.9633549451828003,
+                        "z": 0.03321819007396698
+                    },
+                    "angularVelocity": {
+                        "x": 0.09255087375640869,
+                        "y": 0.12643510103225708,
+                        "z": 6.296061038970947
+                    }
+                },
+                {
+                    "time": 2.777771472930908,
+                    "height": -1.2329397201538086,
+                    "tilt": 99.59093475341797,
+                    "pressure": 0.0005566406180150807,
+                    "water": 0.0,
+                    "mass": 0.09070105850696564,
+                    "gasMass": 0.000701069482602179,
+                    "gasTemperature": 251.76023864746094,
+                    "position": {
+                        "x": -1.9222232103347778,
+                        "y": -1.2329397201538086,
+                        "z": 0.056331634521484375
+                    },
+                    "velocity": {
+                        "x": -0.1371573805809021,
+                        "y": 0.5012764930725098,
+                        "z": -0.005019824951887131
+                    },
+                    "angularVelocity": {
+                        "x": -0.036035746335983276,
+                        "y": 0.0016836754512041807,
+                        "z": 1.1603941917419434
+                    }
+                },
+                {
+                    "time": 2.833326816558838,
+                    "height": -1.2220076322555542,
+                    "tilt": 101.87075805664063,
+                    "pressure": 0.0005566406180150807,
+                    "water": 0.0,
+                    "mass": 0.09070105850696564,
+                    "gasMass": 0.000701069482602179,
+                    "gasTemperature": 251.76023864746094,
+                    "position": {
+                        "x": -1.9270598888397217,
+                        "y": -1.2220076322555542,
+                        "z": 0.0569767951965332
+                    },
+                    "velocity": {
+                        "x": -0.03659404069185257,
+                        "y": 0.07544958591461182,
+                        "z": 0.03301751986145973
+                    },
+                    "angularVelocity": {
+                        "x": 0.24410966038703918,
+                        "y": -0.000003864755854010582,
+                        "z": 0.26782935857772827
+                    }
+                },
+                {
+                    "time": 2.8888821601867676,
+                    "height": -1.2299015522003174,
+                    "tilt": 100.39784240722656,
+                    "pressure": 0.0005566406180150807,
+                    "water": 0.0,
+                    "mass": 0.09070105850696564,
+                    "gasMass": 0.000701069482602179,
+                    "gasTemperature": 251.76023864746094,
+                    "position": {
+                        "x": -1.9237412214279175,
+                        "y": -1.2299015522003174,
+                        "z": 0.05720996856689453
+                    },
+                    "velocity": {
+                        "x": 0.11909159272909164,
+                        "y": -0.29688209295272827,
+                        "z": -0.008001528680324554
+                    },
+                    "angularVelocity": {
+                        "x": -0.059072621166706085,
+                        "y": 0.00028029177337884903,
+                        "z": -0.8973906636238098
+                    }
+                },
+                {
+                    "time": 2.9444375038146973,
+                    "height": -1.239095687866211,
+                    "tilt": 96.96668243408203,
+                    "pressure": 0.0005566406180150807,
+                    "water": 0.0,
+                    "mass": 0.09070105850696564,
+                    "gasMass": 0.000701069482602179,
+                    "gasTemperature": 251.76023864746094,
+                    "position": {
+                        "x": -1.9167639017105103,
+                        "y": -1.239095687866211,
+                        "z": 0.056781768798828125
+                    },
+                    "velocity": {
+                        "x": 0.11127596348524094,
+                        "y": -0.0024565309286117554,
+                        "z": -0.00603521429002285
+                    },
+                    "angularVelocity": {
+                        "x": -0.03806973621249199,
+                        "y": 0.007120474241673946,
+                        "z": -0.9691115021705627
+                    }
+                },
+                {
+                    "time": 2.999992847442627,
+                    "height": -1.2372578382492065,
+                    "tilt": 94.13590240478516,
+                    "pressure": 0.0005566406180150807,
+                    "water": 0.0,
+                    "mass": 0.09070105850696564,
+                    "gasMass": 0.000701069482602179,
+                    "gasTemperature": 251.76023864746094,
+                    "position": {
+                        "x": -1.911393404006958,
+                        "y": -1.2372578382492065,
+                        "z": 0.056416988372802734
+                    },
+                    "velocity": {
+                        "x": 0.09663499146699905,
+                        "y": 0.0043021440505981445,
+                        "z": -0.004272128455340862
+                    },
+                    "angularVelocity": {
+                        "x": -0.03075568750500679,
+                        "y": 0.004352782387286425,
+                        "z": -0.840292751789093
+                    }
+                },
+                {
+                    "time": 3.0555481910705566,
+                    "height": -1.2358100414276123,
+                    "tilt": 91.60993194580078,
+                    "pressure": 0.0005566406180150807,
+                    "water": 0.0,
+                    "mass": 0.09070105850696564,
+                    "gasMass": 0.000701069482602179,
+                    "gasTemperature": 251.76023864746094,
+                    "position": {
+                        "x": -1.9064370393753052,
+                        "y": -1.2358100414276123,
+                        "z": 0.05617475509643555
+                    },
+                    "velocity": {
+                        "x": 0.09104204922914505,
+                        "y": -0.00003440678119659424,
+                        "z": -0.0029545179568231106
+                    },
+                    "angularVelocity": {
+                        "x": -0.028547421097755432,
+                        "y": 0.0031819073483347893,
+                        "z": -0.7648569941520691
+                    }
+                },
+                {
+                    "time": 3.1111035346984863,
+                    "height": -1.23473060131073,
+                    "tilt": 89.92097473144531,
+                    "pressure": 0.0005566406180150807,
+                    "water": 0.0,
+                    "mass": 0.09070105850696564,
+                    "gasMass": 0.000701069482602179,
+                    "gasTemperature": 251.76023864746094,
+                    "position": {
+                        "x": -1.9028666019439697,
+                        "y": -1.23473060131073,
+                        "z": 0.056134700775146484
+                    },
+                    "velocity": {
+                        "x": 0.0033371932804584503,
+                        "y": -0.0061114877462387085,
+                        "z": -0.0015352948103100061
+                    },
+                    "angularVelocity": {
+                        "x": -0.013384053483605385,
+                        "y": 0.0004599606618285179,
+                        "z": -0.027606695890426636
+                    }
+                },
+                {
+                    "time": 3.166658878326416,
+                    "height": -1.2350438833236694,
+                    "tilt": 90.07182312011719,
+                    "pressure": 0.0005566406180150807,
+                    "water": 0.0,
+                    "mass": 0.09070105850696564,
+                    "gasMass": 0.000701069482602179,
+                    "gasTemperature": 251.76023864746094,
+                    "position": {
+                        "x": -1.9031826257705688,
+                        "y": -1.2350438833236694,
+                        "z": 0.056115150451660156
+                    },
+                    "velocity": {
+                        "x": -0.004031965043395758,
+                        "y": -0.00006982684135437012,
+                        "z": 0.0003014262765645981
+                    },
+                    "angularVelocity": {
+                        "x": 0.002544596791267395,
+                        "y": 0.000011247578186157625,
+                        "z": 0.034140244126319885
+                    }
+                },
+                {
+                    "time": 3.2222142219543457,
+                    "height": -1.2350541353225708,
+                    "tilt": 90.09310913085938,
+                    "pressure": 0.0005566406180150807,
+                    "water": 0.0,
+                    "mass": 0.09070105850696564,
+                    "gasMass": 0.000701069482602179,
+                    "gasTemperature": 251.76023864746094,
+                    "position": {
+                        "x": -1.9032262563705444,
+                        "y": -1.2350541353225708,
+                        "z": 0.05611848831176758
+                    },
+                    "velocity": {
+                        "x": 0.0011434319894760847,
+                        "y": -0.00007827579975128174,
+                        "z": -0.000021827552700415254
+                    },
+                    "angularVelocity": {
+                        "x": -0.00017482333350926638,
+                        "y": -0.000008406219421885908,
+                        "z": -0.009689533151686192
+                    }
+                },
+                {
+                    "time": 3.2777695655822754,
+                    "height": -1.2349953651428223,
+                    "tilt": 89.99827575683594,
+                    "pressure": 0.0005566406180150807,
+                    "water": 0.0,
+                    "mass": 0.09070105850696564,
+                    "gasMass": 0.000701069482602179,
+                    "gasTemperature": 251.76023864746094,
+                    "position": {
+                        "x": -1.903030514717102,
+                        "y": -1.2349953651428223,
+                        "z": 0.05611276626586914
+                    },
+                    "velocity": {
+                        "x": 0.0022125744726508856,
+                        "y": 0.0001961737871170044,
+                        "z": -0.0000827912735985592
+                    },
+                    "angularVelocity": {
+                        "x": -0.0008060210384428501,
+                        "y": 0.000016881918782019056,
+                        "z": -0.018664179369807243
+                    }
+                }
+            ],
+            "events": [
+                {
+                    "kind": "TARGET_HEIGHT",
+                    "partId": "",
+                    "time": 0.5138890743255615,
+                    "height": 0.5185818672180176,
+                    "distance": 0.0,
+                    "massBefore": 0.0,
+                    "massAfter": 0.0,
+                    "stabilityBefore": 0.0,
+                    "stabilityAfter": 0.0,
+                    "liquidDiscarded": 0.0
+                },
+                {
+                    "kind": "GAS_DISCHARGE_STARTED",
+                    "partId": "root",
+                    "time": 0.7916669845581055,
+                    "height": 1.0027048587799072,
+                    "distance": 0.0,
+                    "massBefore": 0.0,
+                    "massAfter": 0.0,
+                    "stabilityBefore": 0.0,
+                    "stabilityAfter": 0.0,
+                    "liquidDiscarded": 0.0
+                },
+                {
+                    "kind": "PROPULSION_ENDED",
+                    "partId": "",
+                    "time": 0.8472225666046143,
+                    "height": 1.1046571731567383,
+                    "distance": 0.0,
+                    "massBefore": 0.0,
+                    "massAfter": 0.0,
+                    "stabilityBefore": 0.0,
+                    "stabilityAfter": 0.0,
+                    "liquidDiscarded": 0.0
+                },
+                {
+                    "kind": "APOGEE",
+                    "partId": "",
+                    "time": 1.013889193534851,
+                    "height": 1.2340774536132813,
+                    "distance": 0.0,
+                    "massBefore": 0.0,
+                    "massAfter": 0.0,
+                    "stabilityBefore": 0.0,
+                    "stabilityAfter": 0.0,
+                    "liquidDiscarded": 0.0
+                },
+                {
+                    "kind": "GROUND_CONTACT",
+                    "partId": "",
+                    "time": 1.5138872861862183,
+                    "height": -0.004892587661743164,
+                    "distance": 0.0,
+                    "massBefore": 0.0,
+                    "massAfter": 0.0,
+                    "stabilityBefore": 0.0,
+                    "stabilityAfter": 0.0,
+                    "liquidDiscarded": 0.0
+                },
+                {
+                    "kind": "LANDED",
+                    "partId": "",
+                    "time": 3.3194360733032227,
+                    "height": -1.2350016832351685,
+                    "distance": 0.0,
+                    "massBefore": 0.0,
+                    "massAfter": 0.0,
+                    "stabilityBefore": 0.0,
+                    "stabilityAfter": 0.0,
+                    "liquidDiscarded": 0.0
+                }
+            ]
+        }
+    ]
+}

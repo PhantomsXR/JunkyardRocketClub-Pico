@@ -1,0 +1,19 @@
+{
+  "source": "https://npm.rokid.com/com.rokid.openxr/-/com.rokid.openxr-3.0.3.tgz",
+  "version": "3.0.3",
+  "archiveSha1": "a5f3aa0daa9102601dbfbae5250c58881fd03ce4",
+  "nativeAarSha256": "000c06f00256c3980fbde6d06462b1b7a47f98b92df4fcf02a88622c11a7d4df",
+  "nativeAarModified": false,
+  "modifiedVendorFiles": [
+    "Editor/RokidOpenxr.Editor.asmdef",
+    "Editor/RokidImageLibraryBuildProcessor.cs",
+    "Editor/DefineMacroOnImport.cs"
+  ],
+  "existingPackageVersionsChanged": false,
+  "interactionLogicChanged": false,
+  "inputActionAssetsChanged": false,
+  "layoutChanged": false,
+  "existingAnimationsChanged": false,
+  "buildRun": false,
+  "headsetValidated": false
+}

@@ -1,0 +1,9 @@
+{
+  "name": "XRObserver.Recording",
+  "rootNamespace": "XRObserver.Recording",
+  "references": [
+    "Unity.RenderPipelines.Core.Runtime",
+    "Unity.Collections"
+  ],
+  "autoReferenced": true
+}

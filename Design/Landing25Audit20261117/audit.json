@@ -1,0 +1,209 @@
+{
+  "date": "2026-11-17",
+  "status": "passed-editor-and-ledger-validation",
+  "rootCause": {
+    "observedFlights": 12,
+    "damagedRootFlights": 12,
+    "landingSpeedRange": [
+      14.082232475280762,
+      22.899166107177734
+    ],
+    "B01SafeImpactSpeed": 10.64,
+    "finding": "The recorded unprotected B01 craft repeatedly exceeds its deterministic impact tolerance. The early lightness/height job also required a completely intact land return, creating an unintended recovery requirement."
+  },
+  "change": {
+    "contract": "career-25",
+    "requirements": "Launch mass at most 350 g; reach 25 m twice without in-flight structural failure. Completed measurement still required. Landing material damage does not invalidate this height/lightness achievement.",
+    "intactReturn": false,
+    "payoutsAndPrices": "Unchanged. Broken hardware is still lost and must be replaced. Dedicated recovery commissions retain their original return requirements."
+  },
+  "physicsChanged": false,
+  "physicsVersion": 12,
+  "measuredCases": [
+    {
+      "name": "Landing25 bare",
+      "rootState": "Damaged",
+      "failure": "",
+      "peak": 34.952552795410156,
+      "mass": 0.14361779391765594,
+      "contactSpeed": 21.829774856567383,
+      "lostValue": 6,
+      "consumed": 0
+    },
+    {
+      "name": "Landing25 bare",
+      "rootState": "Damaged",
+      "failure": "",
+      "peak": 34.952552795410156,
+      "mass": 0.14361779391765594,
+      "contactSpeed": 21.829774856567383,
+      "lostValue": 6,
+      "consumed": 0
+    },
+    {
+      "name": "Landing25 U06",
+      "rootState": "Recovered",
+      "failure": "",
+      "peak": 31.756744384765625,
+      "mass": 0.15261778235435486,
+      "contactSpeed": 3.885350465774536,
+      "lostValue": 0,
+      "consumed": 0
+    },
+    {
+      "name": "Landing25 U06",
+      "rootState": "Recovered",
+      "failure": "",
+      "peak": 31.756744384765625,
+      "mass": 0.15261778235435486,
+      "contactSpeed": 3.885350465774536,
+      "lostValue": 0,
+      "consumed": 0
+    },
+    {
+      "name": "Landing25 U07",
+      "rootState": "Recovered",
+      "failure": "",
+      "peak": 29.356294631958008,
+      "mass": 0.16561779379844666,
+      "contactSpeed": 2.1202943325042725,
+      "lostValue": 0,
+      "consumed": 0
+    },
+    {
+      "name": "Landing25 U07",
+      "rootState": "Recovered",
+      "failure": "",
+      "peak": 29.356294631958008,
+      "mass": 0.16561779379844666,
+      "contactSpeed": 2.1202943325042725,
+      "lostValue": 0,
+      "consumed": 0
+    },
+    {
+      "name": "Landing25 U08",
+      "rootState": "Recovered",
+      "failure": "",
+      "peak": 33.38926315307617,
+      "mass": 0.15561778843402863,
+      "contactSpeed": 23.86087989807129,
+      "lostValue": 0,
+      "consumed": 1
+    },
+    {
+      "name": "Landing25 U08",
+      "rootState": "Recovered",
+      "failure": "",
+      "peak": 33.38926315307617,
+      "mass": 0.15561778843402863,
+      "contactSpeed": 23.86087989807129,
+      "lostValue": 0,
+      "consumed": 1
+    },
+    {
+      "name": "Landing25 starter-U06",
+      "rootState": "Recovered",
+      "failure": "",
+      "peak": 27.340412139892578,
+      "mass": 0.24201861023902893,
+      "contactSpeed": 4.496894836425781,
+      "lostValue": 0,
+      "consumed": 0
+    },
+    {
+      "name": "Landing25 starter-U06",
+      "rootState": "Recovered",
+      "failure": "",
+      "peak": 27.340412139892578,
+      "mass": 0.24201861023902893,
+      "contactSpeed": 4.496894359588623,
+      "lostValue": 0,
+      "consumed": 0
+    },
+    {
+      "name": "Landing25 excessive pres",
+      "rootState": "Damaged",
+      "failure": "BOTTLE BURST",
+      "peak": 0.0,
+      "mass": 0.14416243135929108,
+      "contactSpeed": 0.0,
+      "lostValue": 4,
+      "consumed": 0
+    }
+  ],
+  "walletCheck": {
+    "startCoins": 35,
+    "endCoins": 59,
+    "cycleIncome": 32,
+    "cycleExpenses": 8,
+    "emptyPartsEndCoins": 53
+  },
+  "boundaries": [
+    "Under 25 m rejected",
+    "Over 350 g rejected; exact 350 g accepted",
+    "In-flight burst rejected",
+    "Structural detachment rejected",
+    "Partial task and actual measurement credit survive reload",
+    "Duplicate result cannot repay rewards",
+    "Five dedicated recovery commissions continue to reject damaged returns"
+  ],
+  "validation": {
+    "actualPhysics": {
+      "passed": true,
+      "checks": 64,
+      "evidence": "Design/Landing25Audit20261117/flight-validation.json"
+    },
+    "landingAndTask": {
+      "passed": true,
+      "checks": 29,
+      "evidence": "Design/Landing25Audit20261117/landing25-validation.json"
+    },
+    "inventory": {
+      "passed": true,
+      "checks": 59,
+      "evidence": "Design/Landing25Audit20261117/inventory-validation.json"
+    },
+    "supplies": {
+      "passed": true,
+      "checks": 38,
+      "evidence": "Design/Landing25Audit20261117/supply-rules.json"
+    },
+    "economy": {
+      "passed": true,
+      "checks": 2533,
+      "evidence": "Design/Landing25Audit20261117/balance-after.json"
+    },
+    "career": {
+      "passed": true,
+      "checks": 2118,
+      "evidence": "Design/Landing25Audit20261117/journey-validation.json"
+    },
+    "trialIncome": {
+      "passed": true,
+      "checks": 3599,
+      "evidence": "Design/Landing25Audit20261117/income-validation.json"
+    },
+    "resources": {
+      "passed": true,
+      "checks": 123,
+      "evidence": "Design/Landing25Audit20261117/resource-integrity.json"
+    }
+  },
+  "presentationAndAnimationHashCount": 135,
+  "scopePreserved": [
+    "All material prices and impact tolerances",
+    "Collision, return and recovery physics",
+    "Other sixteen commission definitions",
+    "First and recurring commission budgets",
+    "Existing UI layout, buttons, entry points and animations",
+    "Personal wallet: only temporary validation wallets used"
+  ],
+  "limits": [
+    "Eleven real Editor production-PhysX flights; additional wallet/regression cases replay measured trajectories.",
+    "No physical headset or phone test and no new packaged player.",
+    "No retroactive player-save compensation or automatic replay of old settled flight receipts."
+  ],
+  "buildProduced": false,
+  "deployed": false,
+  "committed": false
+}

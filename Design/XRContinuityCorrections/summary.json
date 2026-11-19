@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "suites": [
+    {
+      "suite": "environment",
+      "passed": true,
+      "checks": 79,
+      "errors": []
+    },
+    {
+      "suite": "menu-material-consistency",
+      "passed": true,
+      "checks": 48,
+      "errors": []
+    },
+    {
+      "suite": "center-guide-and-windows",
+      "passed": true,
+      "checks": 260,
+      "errors": []
+    }
+  ],
+  "checks": 387,
+  "preservedOriginalAnimationFiles": {
+    "XRToolkitBench.cs": true,
+    "XRToolkitPresentation.cs": true,
+    "XRToolkitMaterialPaging.cs": true
+  },
+  "playerBuild": false,
+  "hardwareRetested": false,
+  "notes": [
+    "Guide arrow and requested short direction caption centered vertically, passive with no collider or input target.",
+    "First-row controls retain material-mode positions; corresponding second-row controls share authored size and depth; original reveal and paging retained.",
+    "Rain, snow and typhoon tested across all eight multiplayer phases; actual audio timeSamples and weather vertices advance during gameplay pause. Real app pause/resume retained."
+  ]
+}

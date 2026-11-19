@@ -26,12 +26,15 @@ namespace JunkyardRocketClub.Editor
         static async void RunPalmValidation()
         {
             var report=new CameraReport();WorkshopSession session=null;ClubProgress original=null;string data=null,save=null;bool existed=false;
-            string output=Path.GetFullPath(Path.Combine(Application.dataPath,"../../Design/XRMaterialSpatial/UnityPalmEntrance"));Directory.CreateDirectory(output);
+            bool planeOnly=SessionState.GetBool("JRC.XR.PlanePlacementOnly",false);SessionState.SetBool("JRC.XR.PlanePlacementOnly",false);
+            bool startupOnly=planeOnly||SessionState.GetBool("JRC.XR.StartupGuideOnly",false);SessionState.SetBool("JRC.XR.StartupGuideOnly",false);
+            string output=Path.GetFullPath(Path.Combine(Application.dataPath,planeOnly?"../../Design/XRPlanePlacement":startupOnly?"../../Design/XRStartupGuide":"../../Design/XRMaterialSpatial/UnityPalmEntrance"));Directory.CreateDirectory(output);
             void WriteReport()=>File.WriteAllText(Path.Combine(output,"acceptance.json"),JsonUtility.ToJson(report,true));
             void Check(bool value,string message){if(!value)throw new InvalidOperationException(message);report.checks.Add(message);WriteReport();}
             Application.LogCallback capture=(m,stack,type)=>{if(type==LogType.Error||type==LogType.Exception||type==LogType.Assert)report.errors.Add(m);};Application.logMessageReceived+=capture;
             try
             {
+                if(planeOnly)VerifyPlaneSelection(Check);
                 var flat=new XRPalmPlacementSample{hand=Handedness.Left,position=new Vector3(.2f,.8f,.4f),normal=Vector3.up,head=new Vector3(0,1.4f,0),open=true};
                 var hold=new XRPalmPlacementHold();hold.Advance(true,true,flat,0);for(int i=0;i<299;i++)hold.Advance(true,true,flat,.01f);
                 Check(!hold.Confirmed&&hold.Elapsed>2.98f,"A horizontal palm held for 2.99 seconds does not reveal the scene");hold.Advance(true,true,flat,.01f);Check(hold.Confirmed,"The continuous hold confirms only after a full three seconds");
@@ -49,16 +52,53 @@ namespace JunkyardRocketClub.Editor
                 Check(boot.session==null&&!UnityEngine.Object.FindAnyObjectByType<WorkshopSession>(),"Gameplay, tools and production UI are not initialized while waiting for the palm gesture");
                 Check(!boot.xrAssemblyLayout.gameObject.activeInHierarchy&&!boot.environmentInstance.activeInHierarchy&&!boot.benchInstance.activeInHierarchy,"Every authored gameplay stage and legacy environment stays inactive before confirmation");
                 Check(rig.NativeOrigin.gameObject.activeInHierarchy&&rig.NativePresentation,"Native hand tracking stays alive while the game scene is absent");
+                if(startupOnly)await VerifyStartupCoach(gate,rig,fixture,output,Check);
+                var detected=new PlacementPlaneFixture();
                 fixture.sample=new XRPalmPlacementSample{hand=Handedness.Left,position=cameraPosition+new Vector3(.42f,-.55f,.70f),normal=Vector3.up,head=cameraPosition,open=true};fixture.tracked=true;
+                if(planeOnly)
+                {
+                    detected.available=false;detected.plane=TestPlane(fixture.sample.position+Vector3.up*(.015f-.018f),1);gate.PlanePlacement.Source=detected;
+                    float scanStarted=Time.unscaledTime;await Until(()=>Time.unscaledTime-scanStarted>3.2f,"Plane scan wait",6);
+                    Check(gate.PlanePlacement.RequiresPlane&&!gate.Placed&&gate.Hold.Elapsed==0,"A capable plane provider with no detected surface cannot confirm an airborne three-second palm hold");
+                    Check(gate.StartupGuide.Scanning,"The existing startup guide animates surface search while no plane has been found");
+                    detected.available=true;fixture.sample.position+=Vector3.up*.10f;float hovering=Time.unscaledTime;await Until(()=>Time.unscaledTime-hovering>1.1f,"Plane contact wait",4);
+                    Check(gate.PlanePlacement.DetectedPlaneCount==1&&!gate.Placed&&gate.Hold.Elapsed==0,"Detected planes are visible before confirmation, and a hovering palm cannot start the hold; visible="+gate.PlanePlacement.DetectedPlaneCount+" placed="+gate.Placed+" hold="+gate.Hold.Elapsed+" appFocused="+Application.isFocused+" scanning="+gate.PlanePlacement.Scanning+" diagnostic="+gate.PlanePlacement.Diagnostic);
+                    var feedback=gate.PlanePlacement.GetComponent<XRPlacementPlaneFeedback>();
+                    var surfaceMeshes=feedback.VisualRoot.GetComponentsInChildren<MeshFilter>().Where(m=>m.name=="Detected surface grid").ToArray();var surfaceLines=feedback.VisualRoot.GetComponentsInChildren<LineRenderer>().Where(l=>l.name=="Detected horizontal plane").ToArray();
+                    var animationBlock=new MaterialPropertyBlock();surfaceLines[0].GetPropertyBlock(animationBlock);float scanAge=animationBlock.GetFloat("_ScanTime");await Frames(10);surfaceLines[0].GetPropertyBlock(animationBlock);
+                    Check(!gate.StartupGuide.Scanning&&animationBlock.GetFloat("_Opacity")>.99f&&animationBlock.GetFloat("_ScanTime")>scanAge,"Detected planes fade in and scan smoothly without restarting on each provider snapshot");
+                    Check(surfaceMeshes.Any(m=>m.sharedMesh&&m.sharedMesh.vertexCount>=3)&&surfaceLines.Any(l=>l.enabled&&l.startWidth>=.003f)&&surfaceMeshes.All(m=>!m.GetComponent<Collider>())&&surfaceLines.All(l=>!l.GetComponent<Collider>()),"Plane feedback has an OST-visible boundary and surface grid with no interaction collider");
+                    Check(!feedback.VisualRoot.IsChildOf(rig.NativeOrigin.transform)&&surfaceMeshes.All(m=>!m.GetComponent<Renderer>().forceRenderingOff)&&surfaceLines.All(l=>!l.forceRenderingOff),"Plane visuals are outside the hand-visibility hierarchy and remain renderable after hand visibility updates");
+                    Check(Resources.Load<Shader>("XRShared/PlacementPlane")?.isSupported==true,"Plane visualization shader is explicitly retained as a runtime resource");
+                    var captureRotation=view.transform.rotation;view.transform.rotation=Quaternion.LookRotation(detected.plane.pose.position-view.transform.position,Vector3.up);
+                    File.WriteAllText(Path.Combine(output,"plane-render-diagnostics.txt"),"camera="+view.transform.position+" forward="+view.transform.forward+" mask="+view.cullingMask+" plane="+detected.plane.pose.position+" nativeOrigin="+rig.NativeOrigin.transform.localToWorldMatrix+"\n"+string.Join("\n",surfaceMeshes.Select(m=>"mesh="+m.sharedMesh.bounds+" bounds="+m.GetComponent<Renderer>().bounds+" enabled="+m.GetComponent<Renderer>().enabled+" active="+m.gameObject.activeInHierarchy+" shader="+m.GetComponent<Renderer>().sharedMaterial.shader.name+" supported="+m.GetComponent<Renderer>().sharedMaterial.shader.isSupported+" colour="+m.GetComponent<Renderer>().sharedMaterial.color+" point="+view.WorldToViewportPoint(m.GetComponent<Renderer>().bounds.center)))+"\n"+string.Join("\n",ShaderUtil.GetShaderMessages(Resources.Load<Shader>("XRShared/PlacementPlane")).Select(m=>m.message)));
+                    CaptureObserver(view,Path.Combine(output,"detected-plane.png"));view.transform.rotation=captureRotation;
+                    fixture.sample.position-=Vector3.up*.10f;
+                }
                 await Until(()=>gate.Hold.Elapsed>=2.5f,"Real-time palm hold did not advance",8);
+                if(planeOnly){var feedback=gate.PlanePlacement.GetComponent<XRPlacementPlaneFeedback>();Check(feedback.ContactPlane==detected.plane.id&&feedback.HoldProgress>.8f&&feedback.HoldProgress<1,"Surface contact feedback follows the original continuous three-second hold");}
                 Check(!gate.Placed&&boot.session==null&&!boot.xrAssemblyLayout.gameObject.activeInHierarchy,"The real boot path still has no gameplay scene during the final half-second of the hold");
                 await Until(()=>gate.Placed&&boot.session&&boot.session.Tabletop&&boot.session.progress!=null,"Three-second confirmation did not initialize the game",12);await Frames(12);session=boot.session;
-                var anchor=boot.xrAssemblyLayout.playSpaceAnchor;var forward=Vector3.ProjectOnPlane(cameraRotation*Vector3.forward,Vector3.up).normalized;var expected=boot.xrAssemblyLayout.ResolvePalmPlacement(new Pose(fixture.sample.position-Vector3.up*.018f,Quaternion.LookRotation(forward))).position;
+                var anchor=boot.xrAssemblyLayout.playSpaceAnchor;var forward=Vector3.ProjectOnPlane(cameraRotation*Vector3.forward,Vector3.up).normalized;var expectedSurface=fixture.sample.position-Vector3.up*.018f;if(planeOnly)expectedSurface.y+=.015f;var expected=boot.xrAssemblyLayout.ResolvePalmPlacement(new Pose(expectedSurface,Quaternion.LookRotation(forward))).position;
                 Check(Vector3.Distance(anchor.position,expected)<.002f&&Vector3.Dot(anchor.forward,forward)>.999f,"The palm determines tabletop height and position, with scene yaw aligned to the headset rather than the offset palm");
-                Check(Vector3.Dot(anchor.up,Vector3.up)>.999f&&Mathf.Approximately(session.Tabletop.Assembly.Scale,session.Tabletop.Layout.assemblyDisplayScale),"Placement keeps the scene level and preserves the configured assembly display scale");
+                Check(Vector3.Dot(anchor.up,Vector3.up)>.999f&&Mathf.Approximately(session.Tabletop.Assembly.Scale,session.Tabletop.Layout.assemblyDisplayScale*XRDisplayPolicy.WorkspaceScale),"Placement keeps the scene level and preserves the configured device-specific assembly display scale");
                 Check(Vector3.Distance(cameraPosition,view.transform.position)<.001f&&Quaternion.Angle(cameraRotation,view.transform.rotation)<.02f&&Vector3.Distance(originPosition,rig.NativeOrigin.transform.position)<.001f&&Quaternion.Angle(originRotation,rig.NativeOrigin.transform.rotation)<.02f,"Placing the scene never translates or rotates the tracked camera or XR Origin");
                 var toolkit=session.Tabletop.Workspace.UI.Toolkit;Check(boot.xrAssemblyLayout.gameObject.activeInHierarchy&&session.Tabletop.Assembly.Active&&toolkit&&toolkit.Surfaces.Any(p=>p.Visible&&p.Document.gameObject.activeInHierarchy),"The complete assembly, miniature and native UI Toolkit initialize after confirmation");
-                Check(session.Tabletop.Workspace.Tablet.IsChildOf(anchor)&&toolkit.Surfaces.Where(p=>p.TableAligned).All(p=>Vector3.Dot(p.Transform.right,anchor.right)>.999f)&&Vector3.Distance(session.Tabletop.Board.position,boot.xrAssemblyLayout.diorama.LaunchPad.position)<.001f,"Production UI and the fixed miniature launch position follow the placed content anchor");
+                await Until(()=>!session.Tabletop.SceneTransition.Running,"The original scene reveal did not finish",4);
+                var shared=boot.xrAssemblyLayout.GetComponent<XRSharedArenaLayout>();var boardAnchor=shared?shared.BoardFor(0):boot.xrAssemblyLayout.diorama.LaunchPad;
+                Check(session.Tabletop.Workspace.Tablet.IsChildOf(anchor)&&toolkit.Surfaces.Where(p=>p.TableAligned).All(p=>Vector3.Dot(p.Transform.right,anchor.right)>.999f)&&Vector3.Distance(session.Tabletop.Board.position,boardAnchor.position)<.001f,"Production UI and the configured miniature launch position follow the placed content anchor");
+                if(startupOnly)
+                {
+                    if(planeOnly)
+                    {
+                        Check(gate.PlanePlacement.LastUsedPlane&&!gate.PlanePlacement.Scanning&&Mathf.Abs(gate.SurfacePlacement.position.y-expectedSurface.y)<.0001f,"Real startup confirms after three seconds, applies the stable plane height once, then stops scanning");
+                        await VerifyPlaneRelocation(session,fixture,detected,Check);
+                    }
+                    await Until(()=>!gate.StartupGuide.Visible,"The startup coach did not finish dismissing",3);
+                    Check(gate.StartupGuide.State==XRStartupGuide.Phase.Hidden&&!gate.GetComponentsInChildren<LineRenderer>().Any(l=>l.enabled&&l.gameObject.activeInHierarchy),"Startup graphics finish fading and the original palm progress ring hides after scene reveal");
+                    fixture.tracked=false;await Frames(10);Check(gate.Placed&&boot.Ready&&boot.xrAssemblyLayout.gameObject.activeInHierarchy,"Losing hands after startup does not hide or duplicate the placed scene");
+                    Check(report.errors.Count==0,"No runtime errors during hand-free startup, FOV fitting, placement and scene reveal");report.passed=true;return;
+                }
                 original=session.progress;data=JsonUtility.ToJson(original.data);existed=File.Exists(original.SavePath);if(existed)save=File.ReadAllText(original.SavePath);
                 session.progress=new ClubProgress(Path.Combine(Application.temporaryCachePath,"palm-placement-"+Guid.NewGuid().ToString("N")+".json"),true);session.progress.data.tutorialSkipped=true;session.progress.data.waterRocketHelpIntroduced=true;session.ClearAssembly();session.Tabletop.Workspace.Controller.CancelSelection();await Frames(6);
                 var materials=session.Tabletop.Spatial.Materials;var bottle=session.shop.catalog.First(p=>p.id=="B01");
@@ -90,7 +130,7 @@ namespace JunkyardRocketClub.Editor
             finally
             {
                 if(session&&original!=null){session.progress=original;original.data=JsonUtility.FromJson<ClubSave>(data);if(existed)File.WriteAllText(original.SavePath,save);else if(File.Exists(original.SavePath))File.Delete(original.SavePath);}
-                Application.logMessageReceived-=capture;WriteReport();busy=false;Write(new Job{id=SessionState.GetString(PalmArmed+".id","menu"),command="validate-palm-entrance"},report.passed,report.failure??string.Join("\n",report.checks));EditorApplication.isPlaying=false;
+                Application.logMessageReceived-=capture;WriteReport();busy=false;Write(new Job{id=SessionState.GetString(PalmArmed+".id","menu"),command=planeOnly?"validate-plane-placement":startupOnly?"validate-startup-guide":"validate-palm-entrance"},report.passed,report.failure??string.Join("\n",report.checks));EditorApplication.isPlaying=false;
             }
         }
     }

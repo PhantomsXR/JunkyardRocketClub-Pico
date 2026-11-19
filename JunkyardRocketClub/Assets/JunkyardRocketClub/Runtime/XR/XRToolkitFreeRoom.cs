@@ -38,7 +38,7 @@ namespace JunkyardRocketClub
                 var copy=Text(carryTip.Root,"room-carry-copy","抓起整枚火箭，放到房间中的目标位置后松手。",19);Absolute(copy,new Vector2(18,52),new Vector2(324,62));copy.style.whiteSpace=WhiteSpace.Normal;
                 var back=Button(carryTip.Root,"free-room-cancel","返回准备",()=>Table.FreeRoom.CancelPlacement());Absolute(back,new Vector2(18,124),new Vector2(140,44));
             }
-            Show(carryTip,!WindowFocused);if(carryTip.Visible){var pose=GoalPose(Mathf.Clamp(S.progress.data.uiScale,1,1.5f));carryTip.Transform.SetPositionAndRotation(pose.position,pose.rotation);carryTip.Transform.localScale=Vector3.one*.32f*.82f*Mathf.Clamp(S.progress.data.uiScale,1,1.5f);}
+            Show(carryTip,!WindowFocused);if(carryTip.Visible){var pose=GoalPose(PresentationScale);carryTip.Transform.SetPositionAndRotation(pose.position,pose.rotation);carryTip.Transform.localScale=Vector3.one*.32f*.82f*PresentationScale;}
         }
     }
 }

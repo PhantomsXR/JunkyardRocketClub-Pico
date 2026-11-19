@@ -1,0 +1,17 @@
+{
+  "tool": "built-in image_gen",
+  "prompt": "Use case: precise-object-edit. Asset type: Android adaptive app icon BACKGROUND layer. The referenced image is the edit target: the existing Junkyard Rocket Club app icon. Extract ONLY its existing blue background by removing the entire rocket, all fins, all water spray and droplets, and inpainting the areas that were occluded with a seamless continuation of the same background. Preserve the original background's smooth deep cobalt blue perimeter, cyan/turquoise luminous central halo, subtle fine texture, exact general hue distribution and radial illumination. Keep the brightest glow slightly above the center, matching the input. Square full-bleed opaque image, no transparency, no borders, no rocket or any other subject, no text or logos. Do not redesign or add elements. This is a clean background plate to go behind the existing UNCHANGED foreground rocket, not a new icon composition.",
+  "reference": "/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Art/Branding/JunkyardRocketClub-AppIcon-v1.png",
+  "output": "/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Art/Branding/JunkyardRocketClub-AdaptiveBackground-v1.png",
+  "dimensions": [
+    1254,
+    1254
+  ],
+  "opaque": true,
+  "sampledColours": 3303,
+  "existingForegroundUnchanged": true,
+  "sourceIconUnchanged": true,
+  "backgroundGuidUnchanged": true,
+  "adaptiveIconSizeReferencesVerified": 6,
+  "builtApp": false
+}

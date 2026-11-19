@@ -21,7 +21,11 @@ namespace JunkyardRocketClub
         string nativeMemberKey;Multiplayer.HeightLanSession nativeMemberNetwork;
         string MemberViewKey=>friends&&friends.Active&&friends.Network.State!=null?friends.Network.State.round.ToString()+"/"+friends.Network.State.phase:"";
         public void UseNativeMemberControls(){nativeMemberNetwork=friends.Network;nativeMemberKey=MemberViewKey;}
-        public bool SharedWindowOpen=>modalOpen||CollectionOpen||(friends&&friends.Active&&!friends.Connecting&&friends.Network.State!=null&&!friends.AssemblySurface&&!SharedRoomOverview&&(nativeMemberNetwork!=friends.Network||nativeMemberKey!=MemberViewKey));
+        public bool NativeRoomPhases {get;set;}
+        public bool SharedWindowOpen=>modalOpen||CollectionOpen||(!sharedWindowsOnly||!NativeRoomPhases||!NativeRoomPhaseVisible)&&(friends&&friends.Active&&!friends.Connecting&&friends.Network.State!=null&&!friends.AssemblySurface&&!SharedRoomOverview&&(nativeMemberNetwork!=friends.Network||nativeMemberKey!=MemberViewKey));
+        bool NativeRoomPhaseVisible=>friends&&friends.Active&&friends.Network.State!=null&&
+            (!friends.Network.Connected||Multiplayer.HeightMatchMRPhase.Native(friends.Network.State.phase));
+        public void OpenSharedRoomMenu(){ShowFriendMenu();RefreshSharedWindows();}
         bool SharedFriendLayerVisible=>!SharedModalOpen&&!SharedRoomOverview&&SharedWindowOpen;
         public void SetupSharedWindows(HeightWorkshop workshop,UIDocument host,VisualElement container)
         {
@@ -65,7 +69,11 @@ namespace JunkyardRocketClub
             }
             RefreshSharedWindows();
         }
-        public void InvokeSharedRoomInvite(){if(friends&&friends.Active)CopyFriendInvite();}
+        public bool InvokeSharedRoomInvite()
+        {
+            if(!friends||!friends.Active||!friends.Network.Connected||string.IsNullOrWhiteSpace(friends.Network.Invite))return false;
+            CopyFriendInvite();return true;
+        }
         public void InvokeSharedRoomPrimary(){if(friends&&friends.Active)FriendPrimary();RefreshSharedWindows();}
         public void OpenSharedInformation(string title,string message){Information(title,message);RefreshSharedWindows();}
         public void OpenSharedConfirmation(string title,string message,string yes,Action accepted){Confirm(title,message,yes,accepted);RefreshSharedWindows();}

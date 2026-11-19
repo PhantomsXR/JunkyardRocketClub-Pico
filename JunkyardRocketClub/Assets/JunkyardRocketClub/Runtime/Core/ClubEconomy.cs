@@ -8,11 +8,12 @@ namespace JunkyardRocketClub
     [Serializable] public sealed class ClubPurchase {public string id;public int paid;public bool refunded;}
     [Serializable] public sealed class ClubContract
     {
-        public string id,kind;public int progress;
+        public string id,kind;public int progress,measurementCoins;
         public SavedDesign baseline;public int physicsVersion;
     }
     [Serializable] public sealed class ClubContractRule
     {
+        // Budgets include measurements paid during the qualifying flights.
         public string id,title,conditions,requiredPart;public int coins,repeatCoins,flights=2;
         // Existing commissions retain their original IDs and saved progress.
         // Journey offer thresholds and flight constraints live in the rules.
@@ -34,7 +35,7 @@ namespace JunkyardRocketClub
     [Serializable] public sealed class ClubBasicTool {public string research,part;}
     [Serializable] public sealed class ClubEconomyRules
     {
-        public int version=3,flightCoins=0,roundCoins=8,winnerBonus=4,maximumCoins=100000,operatingCoins=1,supportCoins=4;
+        public int version=3,flightCoins=1,roundCoins=8,winnerBonus=4,maximumCoins=100000,operatingCoins=1,supportCoins=4;
         public ClubContractRule[] contracts=Array.Empty<ClubContractRule>();
         public ClubStoreItem[] shop=Array.Empty<ClubStoreItem>();
         public ClubBasicTool[] tools=Array.Empty<ClubBasicTool>();
@@ -48,7 +49,7 @@ namespace JunkyardRocketClub
                 var source=Resources.Load<TextAsset>("ClubEconomyRules");
                 if(!source)throw new InvalidOperationException("ClubEconomyRules.json is missing");
                 var rules=JsonUtility.FromJson<ClubEconomyRules>(source.text);
-                if(rules.version!=3||rules.flightCoins!=0||rules.operatingCoins<1||rules.supportCoins<1||rules.supplies==null||rules.supplies.gasReferenceLitres<=0||rules.supplies.compressionReference<=0||rules.supplies.includedGasSpace<=0||rules.supplies.includedAirPressure<48||rules.supplies.nitrogenCoins<0||rules.supplies.heliumCoins<0||rules.contracts.Length<4||rules.contracts.Any(c=>c.repeatCoins<1||c.repeatCoins>c.coins||c.flights<1||!float.IsFinite(c.height)||!float.IsFinite(c.unlockHeight)||c.height<0||c.unlockHeight<0||c.height>0&&(c.unlockHeight>=c.height||c.maxMass<=0||c.maxCost<1||c.maxBottles<1))||
+                if(rules.version!=3||rules.flightCoins<1||rules.flightCoins!=rules.operatingCoins||rules.supportCoins<1||rules.supplies==null||rules.supplies.gasReferenceLitres<=0||rules.supplies.compressionReference<=0||rules.supplies.includedGasSpace<=0||rules.supplies.includedAirPressure<48||rules.supplies.nitrogenCoins<0||rules.supplies.heliumCoins<0||rules.contracts.Length<4||rules.contracts.Any(c=>c.repeatCoins<=c.flights*rules.flightCoins||c.repeatCoins>c.coins||c.flights<1||!float.IsFinite(c.height)||!float.IsFinite(c.unlockHeight)||c.height<0||c.unlockHeight<0||c.height>0&&(c.unlockHeight>=c.height||c.maxMass<=0||c.maxCost<1||c.maxBottles<1))||
                     rules.shop.Any(i=>i.price<0)||rules.shop.Select(i=>i.id).Distinct().Count()!=rules.shop.Length||
                     rules.contracts.Select(i=>i.id).Distinct().Count()!=rules.contracts.Length||
                     rules.shop.Any(i=>i.kind=="preset"&&(i.includes==null||i.includes.Length==0||i.includes.Distinct().Count()!=i.includes.Length||i.includes.Any(id=>rules.Item(id)?.kind!="avatar"))))
@@ -72,6 +73,7 @@ namespace JunkyardRocketClub
             data.storeOwned??=new List<string>();data.purchases??=new List<ClubPurchase>();data.contracts??=new List<ClubContract>();data.recentContracts??=new List<string>();
             data.completedContractKinds??=new List<string>();data.completedContractKinds=data.completedContractKinds.Where(id=>ClubEconomyRules.Active.Contract(id)!=null).Distinct().ToList();
             data.contracts.RemoveAll(c=>c==null||ClubEconomyRules.Active.Contract(c.kind)==null);
+            foreach(var state in data.contracts)state.measurementCoins=PaidContractMeasurements(state);
             data.purchases.RemoveAll(p=>p==null||string.IsNullOrEmpty(p.id)||p.paid<0);
             if(data.economyVersion<2)
             {
@@ -153,8 +155,8 @@ namespace JunkyardRocketClub
             data.wishedItem=id;Save();return true;
         }
         public ClubContract SelectedContract=>data.contracts.FirstOrDefault(c=>c.id==data.activeContract);
-        public int ContractCoins(ClubContractRule rule)=>rule==null?0:data.completedContractKinds.Contains(rule.id)?rule.repeatCoins:rule.coins;
-        public string ContractPayDescription(ClubContractRule rule)=>data.completedContractKinds.Contains(rule.id)?"再次完成 +"+rule.repeatCoins+" 金币":"首次完成 +"+rule.coins+" 金币 · 以后 +"+rule.repeatCoins;
+        public int ContractCoins(ClubContractRule rule)=>ContractBonus(rule);
+        public string ContractPayDescription(ClubContractRule rule)=>data.completedContractKinds.Contains(rule.id)?"再次完成 +"+ContractCoins(rule)+" 金币":"首次完成 +"+ContractCoins(rule)+" 金币 · 以后 +"+Math.Max(0,rule.repeatCoins-rule.flights*ClubEconomyRules.Active.flightCoins);
         static bool BasicContract(string kind)=>kind=="repeat"||kind=="budget"||kind=="single";
         bool ContractEligible(ClubContractRule rule)=>data.best>=rule.unlockHeight&&(string.IsNullOrEmpty(rule.requiredPart)||data.owned.Contains(rule.requiredPart));
         public void EnsureContracts()
@@ -186,7 +188,7 @@ namespace JunkyardRocketClub
         public bool RestartContract(string id)
         {
             if(!HasPermanentWallet)return false;var state=data.contracts.FirstOrDefault(c=>c.id==id);if(state==null)return false;
-            state.baseline=null;state.progress=0;state.physicsVersion=0;Save();return true;
+            state.baseline=null;state.progress=0;state.physicsVersion=0;state.measurementCoins=0;Save();return true;
         }
         public bool RefreshContracts()
         {
@@ -219,8 +221,8 @@ namespace JunkyardRocketClub
             if(!qualifies)return false;
             if(rule.id=="repeat"||rule.id=="water")
             {
-                if(state.baseline==null){state.baseline=report.design.Copy();state.physicsVersion=report.physicsVersion;state.progress=1;return false;}
-                if(state.physicsVersion!=report.physicsVersion){state.baseline=report.design.Copy();state.physicsVersion=report.physicsVersion;state.progress=1;return false;}
+                if(state.progress<1||state.baseline?.saved!=true){state.baseline=report.design.Copy();state.physicsVersion=report.physicsVersion;state.progress=1;RecordContractMeasurement(state,report,true);return false;}
+                if(state.physicsVersion!=report.physicsVersion){state.baseline=report.design.Copy();state.physicsVersion=report.physicsVersion;state.progress=1;RecordContractMeasurement(state,report,true);return false;}
                 var baseline=state.baseline;
                 // Match the settings users can actually see and reproduce on the controls.
                 // Also normalize older saves that stored continuous slider samples.
@@ -230,9 +232,9 @@ namespace JunkyardRocketClub
                 adjusted.fill=baseline.fill;adjusted.preparedPressure=baseline.preparedPressure;
                 bool same=pressureSame&&(rule.id=="water"?waterChange>=5:waterChange==0)&&HeightBlueprintLibrary.Same(baseline,adjusted);
                 if(!same)return false;
-                state.progress=rule.flights;return true;
+                state.progress=rule.flights;RecordContractMeasurement(state,report,false);return true;
             }
-            state.progress++;return state.progress>=rule.flights;
+            state.progress++;RecordContractMeasurement(state,report,false);return state.progress>=rule.flights;
         }
         // One receipt, one save: best height, research, refunds, and the selected
         // contract commit together. The UI can only read the report's own receipt.
@@ -256,7 +258,7 @@ namespace JunkyardRocketClub
                 data.goals=HeightCareerRules.Active.milestones.Count(m=>data.best>=m.height);
                 if(HasPermanentWallet)
                 {
-                    reward.grant=ClubEconomyRules.Active.flightCoins;
+                    reward.grant=MeasurementPay(report);
                     foreach(var research in HeightCareerRules.Active.research.Where(r=>r.Meets(report)&&!data.heightResearch.Contains(r.id)))
                     {
                         data.heightResearch.Add(research.id);report.researchCompleted.Add(research.id);
@@ -270,7 +272,7 @@ namespace JunkyardRocketClub
                     if(rule!=null){reward.contractId=selected.id;reward.contractTitle=rule.title;reward.contractProgress=selected.progress;reward.contractRequired=rule.flights;}
                     if(completed)
                     {
-                        reward.contract=ContractCoins(rule);reward.contractTitle=rule.title;
+                        reward.contract=ContractBonus(rule,selected);reward.contractTitle=rule.title;
                         if(!data.completedContractKinds.Contains(rule.id))data.completedContractKinds.Add(rule.id);
                         data.contracts.Remove(selected);data.recentContracts.Add(rule.id);while(data.recentContracts.Count>2)data.recentContracts.RemoveAt(0);
                     }
@@ -279,7 +281,7 @@ namespace JunkyardRocketClub
             }
             data.settled.Add(report.flightId);report.earnedCoins=reward.Total;
             if(Save())return reward.Total;
-            data=JsonUtility.FromJson<ClubSave>(before);report.earnedCoins=0;report.economyReward=new HeightReward();return 0;
+            RestoreSnapshot(before);report.earnedCoins=0;report.economyReward=new HeightReward();LastHeightReward=report.economyReward;return 0;
         }
         public int RewardFriendRound(Multiplayer.HeightMatchSnapshot state,string memberId)
         {

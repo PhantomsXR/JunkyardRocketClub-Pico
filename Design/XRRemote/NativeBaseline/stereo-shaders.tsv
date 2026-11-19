@@ -1,0 +1,37 @@
+Shader	API	Stage	Keywords	Success	Errors
+Hidden/PhantomLabRemote/NativeXR	GLES3x	Vertex		True	
+Hidden/PhantomLabRemote/NativeXR	GLES3x	Fragment		True	
+Hidden/PhantomLabRemote/NativeXR	GLES3x	Vertex	STEREO_MULTIVIEW_ON	True	
+Hidden/PhantomLabRemote/NativeXR	GLES3x	Fragment	STEREO_MULTIVIEW_ON	True	
+Hidden/PhantomLabRemote/NativeXR	GLES3x	Vertex	STEREO_INSTANCING_ON,INSTANCING_ON	True	
+Hidden/PhantomLabRemote/NativeXR	GLES3x	Fragment	STEREO_INSTANCING_ON,INSTANCING_ON	True	
+Hidden/PhantomLabRemote/NativeXR	Vulkan	Vertex		True	
+Hidden/PhantomLabRemote/NativeXR	Vulkan	Fragment		True	
+Hidden/PhantomLabRemote/NativeXR	Vulkan	Vertex	STEREO_MULTIVIEW_ON	True	
+Hidden/PhantomLabRemote/NativeXR	Vulkan	Fragment	STEREO_MULTIVIEW_ON	True	
+Hidden/PhantomLabRemote/NativeXR	Vulkan	Vertex	STEREO_INSTANCING_ON,INSTANCING_ON	True	
+Hidden/PhantomLabRemote/NativeXR	Vulkan	Fragment	STEREO_INSTANCING_ON,INSTANCING_ON	True	
+Hidden/PhantomLabRemote/NativeXR	Metal	Vertex		True	
+Hidden/PhantomLabRemote/NativeXR	Metal	Fragment		True	
+Hidden/PhantomLabRemote/NativeXR	Metal	Vertex	STEREO_MULTIVIEW_ON	True	
+Hidden/PhantomLabRemote/NativeXR	Metal	Fragment	STEREO_MULTIVIEW_ON	True	
+Hidden/PhantomLabRemote/NativeXR	Metal	Vertex	STEREO_INSTANCING_ON,INSTANCING_ON	True	
+Hidden/PhantomLabRemote/NativeXR	Metal	Fragment	STEREO_INSTANCING_ON,INSTANCING_ON	True	
+Hidden/PhantomLabRemote/PackStereo	GLES3x	Vertex		True	
+Hidden/PhantomLabRemote/PackStereo	GLES3x	Fragment		True	
+Hidden/PhantomLabRemote/PackStereo	GLES3x	Vertex	STEREO_MULTIVIEW_ON	True	
+Hidden/PhantomLabRemote/PackStereo	GLES3x	Fragment	STEREO_MULTIVIEW_ON	True	
+Hidden/PhantomLabRemote/PackStereo	GLES3x	Vertex	STEREO_INSTANCING_ON,INSTANCING_ON	True	
+Hidden/PhantomLabRemote/PackStereo	GLES3x	Fragment	STEREO_INSTANCING_ON,INSTANCING_ON	True	
+Hidden/PhantomLabRemote/PackStereo	Vulkan	Vertex		True	
+Hidden/PhantomLabRemote/PackStereo	Vulkan	Fragment		True	
+Hidden/PhantomLabRemote/PackStereo	Vulkan	Vertex	STEREO_MULTIVIEW_ON	True	
+Hidden/PhantomLabRemote/PackStereo	Vulkan	Fragment	STEREO_MULTIVIEW_ON	True	
+Hidden/PhantomLabRemote/PackStereo	Vulkan	Vertex	STEREO_INSTANCING_ON,INSTANCING_ON	True	
+Hidden/PhantomLabRemote/PackStereo	Vulkan	Fragment	STEREO_INSTANCING_ON,INSTANCING_ON	True	
+Hidden/PhantomLabRemote/PackStereo	Metal	Vertex		True	
+Hidden/PhantomLabRemote/PackStereo	Metal	Fragment		True	
+Hidden/PhantomLabRemote/PackStereo	Metal	Vertex	STEREO_MULTIVIEW_ON	True	
+Hidden/PhantomLabRemote/PackStereo	Metal	Fragment	STEREO_MULTIVIEW_ON	True	
+Hidden/PhantomLabRemote/PackStereo	Metal	Vertex	STEREO_INSTANCING_ON,INSTANCING_ON	True	
+Hidden/PhantomLabRemote/PackStereo	Metal	Fragment	STEREO_INSTANCING_ON,INSTANCING_ON	True	

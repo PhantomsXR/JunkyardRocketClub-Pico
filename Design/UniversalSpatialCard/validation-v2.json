@@ -1,0 +1,18 @@
+{
+  "payload": "spatial-anchor:v1:001",
+  "dimensions": [
+    2100,
+    1480
+  ],
+  "leftReferenceIsExactCrop": true,
+  "registeredInApplication": false,
+  "deviceTrackingValidated": false,
+  "decodedAtWidth1050": true,
+  "decodedAtWidth700": true,
+  "arcoreImageReferenceQualityScore": 80,
+  "scoreScale": [
+    0,
+    100
+  ],
+  "imageTrackingAssessmentScope": "Dedicated left artwork crop, not the QR-bearing full card. Device tracking has not been tested."
+}

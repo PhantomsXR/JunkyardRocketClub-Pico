@@ -36,9 +36,9 @@ namespace JunkyardRocketClub.Multiplayer
         static bool Get(IntPtr context,out Job job)=>jobs.TryGetValue(context,out job)&&!job.owner.disposed;
         void Check(int error){if(error!=0)sink.Fail(error==-65570?"局域网权限未开启，请在系统设置中允许访问本地网络":"自动发现不可用（Bonjour "+error+"），可使用邀请地址");}
         void Free(IntPtr key){if(!jobs.TryGetValue(key,out var job))return;if(job.sd!=IntPtr.Zero)DNSServiceRefDeallocate(job.sd);jobs.Remove(key);owned.Remove(key);}
-        public void Browse(){if(browser!=IntPtr.Zero)return;browser=Add(new Job{key="browse"});int error=DNSServiceBrowse(out jobs[browser].sd,0,0,HeightLanDiscovery.ServiceType,"local.",browse,browser);if(error!=0){Check(error);Free(browser);browser=IntPtr.Zero;}}
+        public void Browse(){if(browser!=IntPtr.Zero)return;browser=Add(new Job{key="browse"});int error=DNSServiceBrowse(out jobs[browser].sd,0,0,sink.DnsType,"local.",browse,browser);if(error!=0){Check(error);Free(browser);browser=IntPtr.Zero;}}
         public void Publish(string name,int port,Dictionary<string,string> values)
-        {StopPublish();publisher=Add(new Job{key="publish"});byte[] txt=HeightLanDiscovery.Txt(values);int error=DNSServiceRegister(out jobs[publisher].sd,0,0,name,HeightLanDiscovery.ServiceType,"local.",null,unchecked((ushort)System.Net.IPAddress.HostToNetworkOrder((short)port)),(ushort)txt.Length,txt,register,publisher);if(error!=0){Check(error);Free(publisher);publisher=IntPtr.Zero;}}
+        {StopPublish();publisher=Add(new Job{key="publish"});byte[] txt=HeightLanDiscovery.Txt(values);int error=DNSServiceRegister(out jobs[publisher].sd,0,0,name,sink.DnsType,"local.",null,unchecked((ushort)System.Net.IPAddress.HostToNetworkOrder((short)port)),(ushort)txt.Length,txt,register,publisher);if(error!=0){Check(error);Free(publisher);publisher=IntPtr.Zero;}}
         public void StopPublish(){if(publisher!=IntPtr.Zero){Free(publisher);publisher=IntPtr.Zero;}}
         [AOT.MonoPInvokeCallback(typeof(RegisterReply))]static void OnRegister(IntPtr sd,uint flags,int error,string name,string type,string domain,IntPtr context){if(Get(context,out var job)){if(error==0)job.owner.sink.Ready();else job.owner.Check(error);}}
         [AOT.MonoPInvokeCallback(typeof(BrowseReply))]static void OnBrowse(IntPtr sd,uint flags,uint nic,int error,string name,string type,string domain,IntPtr context)

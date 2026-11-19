@@ -1,0 +1,69 @@
+Microsoft(R) Visual C# 编译器 版本 5.9.0-1.26423.113 (e34a38d2ae1fc26406a317517196e55c68ff83ab)
+版权所有(C) Microsoft Corporation。保留所有权利。
+
+PASS Recording resolution profile preserves aspect and even dimensions
+PASS Dropped captures preserve the 45-frame video duration
+PASS Dropped captures encode three timestamped pictures while retaining all audio ticks
+PASS Successful writer removes its partial file
+PASS A 27-second timeline never generates 810 duplicate video encodes
+PASS Missing GPU callback exits saving after its deadline
+PASS Late GPU callback releases only its old target
+PASS Recording restarts and saves after a lost GPU callback
+PASS Three GPU captures remain in flight without waiting for the previous callback
+PASS Stopping waits for every in-flight readback even when callbacks arrive out of order
+PASS Out-of-order GPU callbacks finalize the recording timeline
+PASS Stalled finalization releases the recording control
+PASS Cancelled finalization cannot commit a late recording
+PASS JNI startup exception always publishes worker completion
+PASS GPU data exception cannot leave finalization pending
+PASS Gallery failure retains the completed MP4 for retry
+PASS JNI save exception returns failure and preserves the clip
+PASS Gallery deadline exits saving and retains retry state
+PASS Save retries share one running gallery write
+PASS Late gallery success completes the same clip without duplication
+PASS Empty gallery URI is not reported as a successful save
+PASS Existing application output prefix is preserved by the compatibility component
+PASS Lower capture frequency avoids an unnecessary GPU readback
+PASS Standalone package records and saves without project naming or content
+Microsoft(R) Visual C# 编译器 版本 5.9.0-1.26423.113 (e34a38d2ae1fc26406a317517196e55c68ff83ab)
+版权所有(C) Microsoft Corporation。保留所有权利。
+
+PASS JNI signed-byte bridge preserves every RGBA bit without deprecated byte[] arguments
+PASS Timestamped video reuses its JNI buffer and forwards the original frame number
+PASS Missing pictures send only audio across JNI
+PASS Unexpected capture buffer dimensions fail before JNI
+PASS Sparse recording completes and releases the native encoder
+Microsoft(R) Visual C# 编译器 版本 5.9.0-1.26423.113 (e34a38d2ae1fc26406a317517196e55c68ff83ab)
+版权所有(C) Microsoft Corporation。保留所有权利。
+
+PASS Recording resolution profile preserves aspect and even dimensions
+PASS iOS gallery operation starts once
+PASS iOS gallery deadline releases saving while retaining the MP4
+PASS iOS retries coalesce with the same outstanding Photos operation
+PASS Late iOS Photos success completes the retained clip
+PASS Plane 0 accessors are cached once (Y stride 1, UV stride 1)
+PASS Plane 1 accessors are cached once (Y stride 1, UV stride 1)
+PASS Plane 2 accessors are cached once (Y stride 1, UV stride 1)
+PASS BT.709 colour, vertical orientation and padding match previous conversion
+PASS Finalization drains each EOS once and releases both codecs
+PASS Plane 0 accessors are cached once (Y stride 1, UV stride 2)
+PASS Plane 1 accessors are cached once (Y stride 1, UV stride 2)
+PASS Plane 2 accessors are cached once (Y stride 1, UV stride 2)
+PASS BT.709 colour, vertical orientation and padding match previous conversion
+PASS Finalization drains each EOS once and releases both codecs
+PASS Plane 0 accessors are cached once (Y stride 2, UV stride 2)
+PASS Plane 1 accessors are cached once (Y stride 2, UV stride 2)
+PASS Plane 2 accessors are cached once (Y stride 2, UV stride 2)
+PASS BT.709 colour, vertical orientation and padding match previous conversion
+PASS Finalization drains each EOS once and releases both codecs
+PASS Plane 0 accessors are cached once (Y stride 1, UV stride 2)
+PASS Plane 1 accessors are cached once (Y stride 1, UV stride 2)
+PASS Plane 2 accessors are cached once (Y stride 1, UV stride 2)
+PASS BT.709 colour, vertical orientation and padding match previous conversion
+PASS Finalization drains each EOS once and releases both codecs
+PASS Sparse video pictures carry original timestamps and exact end time
+PASS MP4 receives an explicit end timestamp instead of extending the last picture
+PASS Sparse video preserves the complete 1.5-second AAC timeline
+PASS Existing offline highlight export retains its 30 fps timestamps
+PASS Unavailable codec input fails within its deadline
+PASS Missing codec EOS fails and releases resources within its deadline

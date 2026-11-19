@@ -33,9 +33,10 @@ namespace JunkyardRocketClub
             if(forward.sqrMagnitude<.01f)forward=bench.Table.Layout.playSpaceAnchor.forward;
             var right=Vector3.Cross(Vector3.up,forward);
             // Capture this pose on spawn/return, never chase a moving head/hand.
+            float workspace=XRDisplayPolicy.WorkspaceScale;
             int column=slot%5;float x=column==0?0:(column%2==1?1:-1)*((column+1)/2)*.14f;
-            var point=head.position+forward*(.34f+(slot/5)*.13f)+right*(.12f+x);
-            point.y=Mathf.Max(SurfaceHeight+.17f,head.position.y-.32f)+(slot/5)*.03f;
+            var point=head.position+forward*(.34f+(slot/5)*.13f*workspace)+right*((.12f+x)*workspace);
+            point.y=Mathf.Max(SurfaceHeight+.17f*workspace,head.position.y-.32f*workspace)+(slot/5)*.03f*workspace;
             return new Pose(point,Quaternion.LookRotation(forward,Vector3.up));
         }
         int FreeSlot()
@@ -67,7 +68,7 @@ namespace JunkyardRocketClub
             token.SetHome(token.transform.position+pose.position-box.bounds.center,pose.rotation);
             token.GetComponent<Rigidbody>().mass=Mathf.Max(.005f,definition.mass*quantity);
             tokens.Add(token);places.Add(token,new Rect(slot,0,0,0));result=token;
-            bench.Table.Session.feedback.Play("snap",token.transform.position);return true;
+            bench.Table.Session.feedback.PresentXRMaterial(token.transform.position);return true;
         }
         public void Reanchor(XRSpatialPartToken token)
         {

@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "mode": "observer",
+      "passed": true,
+      "compileExit": 0
+    },
+    {
+      "mode": "quest",
+      "passed": true,
+      "compileExit": 0
+    },
+    {
+      "mode": "rokid",
+      "passed": true,
+      "compileExit": 0
+    },
+    {
+      "mode": "mixed-observer",
+      "passed": true,
+      "compileExit": 1
+    },
+    {
+      "mode": "mixed-headsets",
+      "passed": true,
+      "compileExit": 1
+    }
+  ]
+}

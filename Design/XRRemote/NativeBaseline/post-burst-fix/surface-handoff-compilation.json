@@ -1,0 +1,43 @@
+{
+  "editorCompilationPassed": true,
+  "currentConsoleErrors": 0,
+  "missingLandingMethodsNowPresent": true,
+  "androidScriptCompilation": {
+    "game": {
+      "passed": true,
+      "androidPlayerBranches": true,
+      "assembly": "Assembly-CSharp",
+      "nativeDeviceValidated": false,
+      "buildRun": false,
+      "compilerOutput": "/var/folders/6w/hlv8ws1n4xv0xj8tvkhr3gf00000gn/T/phantomlab-remote-android-compile-m6rz8zbf"
+    },
+    "remoteCore": {
+      "passed": true,
+      "androidPlayerBranches": true,
+      "assembly": "PhantomLab.Remote",
+      "nativeDeviceValidated": false,
+      "buildRun": false,
+      "compilerOutput": "/var/folders/6w/hlv8ws1n4xv0xj8tvkhr3gf00000gn/T/phantomlab-remote-android-compile-yklfrma9"
+    },
+    "remoteNative": {
+      "passed": true,
+      "androidPlayerBranches": true,
+      "assembly": "PhantomLab.Remote.Native",
+      "nativeDeviceValidated": false,
+      "buildRun": false,
+      "compilerOutput": "/var/folders/6w/hlv8ws1n4xv0xj8tvkhr3gf00000gn/T/phantomlab-remote-android-compile-wx33_umy"
+    }
+  },
+  "surfaceHandoff": {
+    "implemented": true,
+    "nativeCompiled": true,
+    "oneOutstandingSurfaceImage": true,
+    "decodedQueueBudgetMs": 50,
+    "fixedPrefillAdded": false,
+    "fullHeadsetComparisonCompleted": false,
+    "blockedBy": "Wi-Fi ADB not connected during comparison attempt"
+  },
+  "appBuilt": false,
+  "appInstalled": false,
+  "nativeSha256": "0d64573b7566bea06329b46253e550ac49820e41a3e4c77f86aab64f85893d90"
+}

@@ -5,7 +5,7 @@ namespace JunkyardRocketClub
 {
     public sealed partial class WorkshopSession
     {
-        struct PartPose { public WorkshopPart part;public RocketPartDefinition definition;public Vector3 position;public Quaternion rotation;public int slot; }
+        struct PartPose { public WorkshopPart part;public RocketPartDefinition definition;public Vector3 position;public Quaternion rotation;public int slot;public string finGroup; }
         struct LoosePose {public WorkshopPart part;public Vector3 position;public Quaternion rotation;public bool kinematic,gravity,parked;}
         sealed class DesignState
         {
@@ -23,7 +23,7 @@ namespace JunkyardRocketClub
         DesignState CaptureState()
         {
             var state=new DesignState{activeName=progress.data.heightDesignName,nozzleMode=nozzleMode,nodes=heightWorkshop?heightWorkshop.Build.Capture():null,preparedPressure=heightWorkshop?heightWorkshop.PreparedPressure:0,bottle=bottle,bottleDefinition=bottle?bottle.definition:null,tape=tape,liquid=liquid,fill=fill,power=launchPower,angle=launchAngle};
-            foreach(var p in installed)state.pieces.Add(new PartPose{part=p,definition=p.definition,position=p.assemblyPosition,rotation=p.assemblyRotation,slot=p.slot});
+            foreach(var p in installed)state.pieces.Add(new PartPose{part=p,definition=p.definition,position=p.assemblyPosition,rotation=p.assemblyRotation,slot=p.slot,finGroup=p.finGroup});
             foreach(var p in parts)if(p.workbenchLoose&&!p.attached)state.loose.Add(new LoosePose{part=p,position=p.transform.position,rotation=p.transform.rotation,kinematic=p.body.isKinematic,gravity=p.body.useGravity,parked=p.pointerParked});
             return state;
         }
@@ -55,7 +55,7 @@ namespace JunkyardRocketClub
                 {
                     bottle=state.bottle;bottle.ChangeDefinition(state.bottleDefinition);bottle.attached=true;Place(bottle,transform,buildPosition,Quaternion.identity,false);
                     foreach(var pose in state.pieces)
-                    {if(!pose.part)continue;pose.part.ChangeDefinition(pose.definition);pose.part.attached=true;pose.part.slot=pose.slot;installed.Add(pose.part);Place(pose.part,bottle.transform,pose.position,pose.rotation,true);}
+                    {if(!pose.part)continue;pose.part.ChangeDefinition(pose.definition);pose.part.attached=true;pose.part.finGroup=pose.finGroup;pose.part.slot=pose.slot;installed.Add(pose.part);Place(pose.part,bottle.transform,pose.position,pose.rotation,true);}
                     if(state.tape){reinforced=true;tape=state.tape;WorkshopPolishedArt.AppliedReinforcement(bottle.definition,bottle.transform);}
                 }
                 if(heightWorkshop){heightWorkshop.Build.Restore(state.nodes);heightWorkshop.RestorePreparation(state.preparedPressure);}

@@ -1,0 +1,17 @@
+{
+  "editorPassed": true,
+  "observerChecks": 40,
+  "providerChecks": 7,
+  "startupRegressionChecks": 34,
+  "totalChecks": 81,
+  "printedQrDecoded": true,
+  "androidDiscoveryJavaCompiled": true,
+  "buildRun": false,
+  "deviceValidated": false,
+  "restoredExistingFontAssets": 2,
+  "headsetSceneRestored": "Assets/JunkyardRocketClub/Scenes/XRAssemblyWorkshop.unity",
+  "limitations": [
+    "Quest/Rokid/phone real-card spatial precision and native QR execution require device validation",
+    "Fixed camera and stationary card; no depth occlusion"
+  ]
+}

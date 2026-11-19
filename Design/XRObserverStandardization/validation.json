@@ -1,0 +1,90 @@
+{
+  "date": "2026-11-18",
+  "scope": "Observer protocol/image delivery, synchronization, optional recording extraction",
+  "protocol": {
+    "version": 3,
+    "timestampExtension": "optional/additive; original publisher monotonic seconds; legacy protocol-3 fallback retained",
+    "obsoleteProtocolRejected": true,
+    "currentProtocolReadOnlyCommandRejected": true,
+    "existingTransportConnectOverloadPreserved": true
+  },
+  "imageDelivery": {
+    "baselineCommit": "only after all ordered writes succeed",
+    "validationFailureRetries": true,
+    "defaultImageCharactersPerBatch": 393216,
+    "fairSourceAndSurfaceRotation": true,
+    "hashOnlyInputsNeverAcknowledgedAsPixels": true,
+    "applicationUpstreamUsesStagingAndSuccessfulWriteResult": true
+  },
+  "synchronization": {
+    "poseSamplesPerEntity": 16,
+    "defaultInterpolationSeconds": 0.1,
+    "extrapolation": false,
+    "boundedEventsRetainedDuringCoalescing": true,
+    "unchangedStateDeduplication": "opt-in; existing heartbeat callbacks preserved",
+    "diagnostics": [
+      "LastSnapshotAge",
+      "PendingNetworkMessages",
+      "ReceivedSnapshots",
+      "AcceptedSnapshots"
+    ]
+  },
+  "recording": {
+    "package": "com.phantomlab.xr-observer.recording",
+    "projectComponentGuidPreserved": true,
+    "projectFilenameAndAlbumPreserved": true,
+    "codeDependenciesOnGame": false,
+    "defaultCaptureSizeLimit": [
+      1280,
+      720
+    ],
+    "defaultCaptureRate": 30,
+    "sparseTimestampedAndroidEncodingPreserved": true,
+    "iosGalleryDeadlineAndCoalescedRetry": true,
+    "sharedOfflineEncoderWrapperValidated": true,
+    "regressionChecks": 60
+  },
+  "tests": {
+    "editmode": {
+      "result": "Passed",
+      "total": "74",
+      "passed": "74",
+      "failed": "0",
+      "skipped": "0"
+    },
+    "playmode": {
+      "result": "Passed",
+      "total": "7",
+      "passed": "7",
+      "failed": "0",
+      "skipped": "0"
+    }
+  },
+  "assemblyCompilation": {
+    "checks": 10,
+    "allPassed": true,
+    "platforms": [
+      "Editor",
+      "Android",
+      "iOS"
+    ],
+    "gameSourcesPerPlatform": 375
+  },
+  "nativeChecks": {
+    "checks": 6,
+    "allPassed": true,
+    "iosSyntheticProjectLinking": "required frameworks and ARC flags; existing permission text/name retained; third-party flags untouched"
+  },
+  "protectedFiles": {
+    "checked": 348,
+    "changed": []
+  },
+  "applicationBuildPerformed": false,
+  "packageArchiveCreated": false,
+  "deviceValidationPerformed": false,
+  "limits": [
+    "Editor/codec fixtures and compile checks do not measure on-device FPS, thermal behavior or real gallery/AR tracking performance.",
+    "iOS retains fixed-rate encoding; reducing capture frequency does not yet eliminate duplicate-picture encode work.",
+    "Source clock offsets are arrival estimates, not a shared synchronized room clock."
+  ]
+}

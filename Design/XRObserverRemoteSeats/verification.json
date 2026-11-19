@@ -1,0 +1,30 @@
+{
+  "updatedAt": "2026-11-14T12:54:27.122660+00:00",
+  "passed": true,
+  "rootCause": "Gameplay pose 已独立于定位卡，但观战捕获仍依赖每名远程玩家的 pose.space；未扫描玩家的普通姿态没有这份元数据，因此在 CaptureRemoteAvatars 中被过滤。原测试还断言未扫描玩家应被排除。",
+  "fix": "从房主场景已渲染的远程虚拟席位 Avatar 捕获 Transform 和完整姿态；只给观战副本记录相对当前配准空间的帧，保持游戏姿态不变。",
+  "preserved": [
+    "定位图只负责坐标配准；保持原 source-world 世界原点和场景还原协议。",
+    "已配准玩家的独立观战来源优先；未提供或来源超时则使用房主场景的虚拟席位；保持来源去重。",
+    "身份、外观、头手和手指数据、语音活动状态仍沿用既有序列化。",
+    "断线和已无追踪数据的玩家按既有可见性规则处理。",
+    "无 UI、布局、交互或动画改动。"
+  ],
+  "tests": {
+    "card-editor": {
+      "passed": true,
+      "checks": 514
+    },
+    "network-editor": {
+      "passed": true,
+      "checks": 64
+    }
+  },
+  "sidechatFilesUnchanged": {
+    "Assets/JunkyardRocketClub/Runtime/XR/XRTabletopPresence.cs": true,
+    "Assets/JunkyardRocketClub/Runtime/Multiplayer/HeightLanTabletopPose.cs": true
+  },
+  "deviceValidationPerformed": false,
+  "buildInitiated": false,
+  "installPerformed": false
+}

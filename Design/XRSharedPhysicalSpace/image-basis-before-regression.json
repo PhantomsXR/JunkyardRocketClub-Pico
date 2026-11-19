@@ -1,0 +1,7 @@
+{
+    "id": "image-basis-before-1794658298586796000",
+    "command": "validate-workshop-card",
+    "message": "System.InvalidOperationException: Real native Rokid image basis reconstructs the original scene pose through source-world transport and the ARCore image convention\n  at JunkyardRocketClub.Editor.XRWorkshopCardValidation+<>c__DisplayClass1_0.<Run>g__Check|0 (System.Boolean ok, System.String text) [0x0001b] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/XRWorkshopCardValidation.cs:25 \n  at JunkyardRocketClub.Editor.XRWorkshopCardValidation.VerifyRokidImageBasis (JunkyardRocketClub.XRWorkshopCard card, System.Action`2[T1,T2] check) [0x00460] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/XRWorkshopCardValidation.cs:184 \n  at JunkyardRocketClub.Editor.XRWorkshopCardValidation.Run () [0x00828] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/XRWorkshopCardValidation.cs:86 \n  at JunkyardRocketClub.Editor.XRHologramEditor.Poll () [0x01308] in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Editor/XRHologramEditor.cs:133 ",
+    "passed": false,
+    "playing": false
+}

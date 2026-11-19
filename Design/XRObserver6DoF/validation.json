@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "failure": "",
+  "checks": [
+    "Authored observer scene includes handheld position input",
+    "Authored observer scene includes handheld rotation input",
+    "Handheld pose validity uses resolved controls instead of an unavailable HMD tracking-state binding",
+    "Authored camera enables position and rotation tracking",
+    "Previous HMD-only actions cannot resolve the mobile AR device",
+    "Previous bindings reproduce the fixed-camera fault",
+    "Serialized scene resolves actual HandheldARInputDevice controls",
+    "Authored scene camera follows handheld position and all rotation axes",
+    "Generated template camera follows the same handheld pose",
+    "Subsequent physical translation and rotation update the authored camera",
+    "Subsequent physical translation and rotation update the template camera",
+    "Existing HMD simulation bindings still drive the authored camera",
+    "Existing HMD simulation bindings still drive the generated camera",
+    "All scene data outside the TrackedPoseDriver block is unchanged"
+  ],
+  "builtApp": false,
+  "deviceValidated": false
+}

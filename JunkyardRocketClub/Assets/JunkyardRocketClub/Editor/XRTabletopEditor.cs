@@ -37,8 +37,6 @@ namespace JunkyardRocketClub.Editor
                 {EditorPrefs.SetBool(WorkshopPlatform.PreviewKey,SessionState.GetBool("JRC.Tabletop.OldPhone",false));SessionState.SetBool("JRC.Tabletop.Restore",false);}
             };
         }
-        [MenuItem("Junkyard Rocket Club/XR Tabletop/Open single player")]
-        [MenuItem("Junkyard Rocket Club/XR Tabletop/Open prototype")]
         public static void Open()
         {
             if(EditorApplication.isPlaying)return;
@@ -72,8 +70,6 @@ namespace JunkyardRocketClub.Editor
                 PrefabUtility.SaveAsPrefabAsset(go,Prefabs+"/XRTabletopAvatar.prefab");UnityEngine.Object.DestroyImmediate(go);
             }
         }
-        [MenuItem("Junkyard Rocket Club/XR Tabletop/Build Quest single player APK")]
-        [MenuItem("Junkyard Rocket Club/XR Tabletop/Build Quest prototype APK")]
         public static void BuildQuest()
         {
             if(EditorApplication.isPlaying)return;
@@ -89,8 +85,6 @@ namespace JunkyardRocketClub.Editor
             if(result.summary.result!=BuildResult.Succeeded)throw new InvalidOperationException("XR single-player Quest build: "+result.summary.result);
         }
         [Serializable]sealed class XRBuildRecord{public string result;public int errors;public ulong bytes;public string[] messages,diagnostics;}
-        [MenuItem("Junkyard Rocket Club/XR Tabletop/Play single player")]
-        [MenuItem("Junkyard Rocket Club/XR Tabletop/Play prototype")]
         public static void Play()
         {
             if(EditorApplication.isPlaying)return;
@@ -107,10 +101,9 @@ namespace JunkyardRocketClub.Editor
                 if(!AssetDatabase.CopyAsset("Assets/Settings/Build Profiles/Android™.asset",path))throw new InvalidOperationException("Could not copy the installed Android build profile");
                 profile=AssetDatabase.LoadAssetAtPath<BuildProfile>(path);profile.name="XR Tabletop Quest";
             }
-            profile.overrideGlobalScenes=true;profile.scenes=new[]{new EditorBuildSettingsScene(Scene,true)};profile.scriptingDefines=new[]{"JRC_XR"};var serialized=new SerializedObject(profile);var defines=serialized.FindProperty("m_HasScriptingDefines");if(defines!=null){defines.boolValue=true;serialized.ApplyModifiedPropertiesWithoutUndo();}EditorUtility.SetDirty(profile);AssetDatabase.SaveAssets();return profile;
+            profile.overrideGlobalScenes=true;profile.scenes=new[]{new EditorBuildSettingsScene(Scene,true)};profile.scriptingDefines=new[]{"JRC_XR","JRC_QUEST"};var serialized=new SerializedObject(profile);var defines=serialized.FindProperty("m_HasScriptingDefines");if(defines!=null){defines.boolValue=true;serialized.ApplyModifiedPropertiesWithoutUndo();}EditorUtility.SetDirty(profile);AssetDatabase.SaveAssets();return profile;
         }
 
-        [MenuItem("Junkyard Rocket Club/XR Tabletop/Validate Quest settings (no build)")]
         public static void ValidateQuestSettings()
         {
             var previous=BuildProfile.GetActiveBuildProfile();var r=new Report{stage="Quest settings"};
@@ -128,9 +121,7 @@ namespace JunkyardRocketClub.Editor
                 var directory=Path.GetFullPath(Path.Combine(Application.dataPath,"../../Design/XRTabletop/UnityValidation"));Directory.CreateDirectory(directory);File.WriteAllText(Path.Combine(directory,"quest-settings-validation.json"),JsonUtility.ToJson(r,true));Debug.Log("XR QUEST SETTINGS passed="+r.passed+" "+r.failure);
             }
         }
-        [MenuItem("Junkyard Rocket Club/XR Tabletop/Validate single player (no build)")]
         public static void ValidateSolo(){if(EditorApplication.isPlaying||running)return;SessionState.SetBool("JRC.XR.SoloOnly",true);Validate();}
-        [MenuItem("Junkyard Rocket Club/XR Tabletop/Validate playable loop (no build)")]
         public static void Validate()
         {
             if(EditorApplication.isPlaying||running)return;

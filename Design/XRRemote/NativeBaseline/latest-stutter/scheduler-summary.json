@@ -1,0 +1,53 @@
+{
+  "durationSeconds": 12.000143999990541,
+  "threads": [
+    {
+      "tid": 4958,
+      "name": "Unity Main Thread",
+      "cpuMs": 4909.382001205813,
+      "maxOffCpuMs": 8.555000007618219,
+      "offCpuIntervalsOver33ms": 0,
+      "note": "Off-CPU intervals indicate waiting/descheduling, not codec execution time"
+    },
+    {
+      "tid": 5040,
+      "name": "PhantomLab SRTP receive",
+      "cpuMs": 555.8859994343948,
+      "maxOffCpuMs": 54.79700001887977,
+      "offCpuIntervalsOver33ms": 53,
+      "note": "Off-CPU intervals indicate waiting/descheduling, not codec execution time"
+    },
+    {
+      "tid": 5042,
+      "name": "PhantomLab decoder feed",
+      "cpuMs": 82.15699988068081,
+      "maxOffCpuMs": 10.938999999780208,
+      "offCpuIntervalsOver33ms": 0,
+      "note": "Off-CPU intervals indicate waiting/descheduling, not codec execution time"
+    },
+    {
+      "tid": 5046,
+      "name": "NDK MediaCodec callbacks",
+      "cpuMs": 161.1910014762543,
+      "maxOffCpuMs": 145.87000000756234,
+      "offCpuIntervalsOver33ms": 33,
+      "note": "Off-CPU intervals indicate waiting/descheduling, not codec execution time"
+    },
+    {
+      "tid": 5044,
+      "name": "Native codec input",
+      "cpuMs": 33.2579993410036,
+      "maxOffCpuMs": 150.66799998749048,
+      "offCpuIntervalsOver33ms": 44,
+      "note": "Off-CPU intervals indicate waiting/descheduling, not codec execution time"
+    },
+    {
+      "tid": 5045,
+      "name": "Native codec output",
+      "cpuMs": 63.29400042886846,
+      "maxOffCpuMs": 146.48600001237355,
+      "offCpuIntervalsOver33ms": 33,
+      "note": "Off-CPU intervals indicate waiting/descheduling, not codec execution time"
+    }
+  ]
+}

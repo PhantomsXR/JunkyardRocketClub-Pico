@@ -1,0 +1,13 @@
+{
+  "name": "com.phantomlab.remote.native",
+  "version": "0.1.0",
+  "displayName": "PhantomLab Remote Native Media",
+  "unity": "6000.6",
+  "dependencies": {
+    "com.phantomlab.remote": "0.1.0"
+  },
+  "author": {
+    "name": "PhantomLab"
+  },
+  "description": "Native stereo XR streaming: per-eye FOV/IPD capture, rotational reprojection, local hand composition and tracked input over SRTP. Mac Metal/VideoToolbox and Android OpenGLES3/MediaCodec. Audio and positional reprojection are not implemented."
+}

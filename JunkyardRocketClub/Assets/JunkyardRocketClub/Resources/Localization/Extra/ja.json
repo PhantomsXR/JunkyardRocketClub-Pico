@@ -130,6 +130,61 @@
       "key": "xr_notice_research_complete",
       "source": "研究完成",
       "value": "研究が完了"
+    },
+    {
+      "key": "t_ec0aae486fba",
+      "source": "试飞收入 +",
+      "value": "試験飛行の収入 +"
+    },
+    {
+      "key": "xr_result_title",
+      "source": "飞行结算",
+      "value": "飛行結果"
+    },
+    {
+      "key": "xr_result_previous_record",
+      "source": "原纪录 {0} m · 提高 {1} m",
+      "value": "前の記録 {0} m · {1} m 更新"
+    },
+    {
+      "key": "xr_result_scroll_details",
+      "source": "向下滑看试飞分析",
+      "value": "下にスクロールして飛行分析を見る"
+    },
+    {
+      "key": "xr_result_burst_next",
+      "source": "下次先降低充气压力",
+      "value": "次回は圧力を下げて飛ばす"
+    },
+    {
+      "key": "xr_result_stock_received",
+      "source": " 已入库",
+      "value": " を在庫に追加"
+    },
+    {
+      "key": "xr_fin_placement_overlap",
+      "source": "尾翼重叠",
+      "value": "尾翼が重なっています"
+    },
+    {
+      "key": "xr_fin_placement_height",
+      "source": "超出安装高度",
+      "value": "取り付け可能な高さの範囲外"
+    },
+    {
+      "key": "xr_reward_purchased",
+      "source": "已购买",
+      "value": "購入済み"
+    },
+    {
+      "key": "xr_reward_task_complete",
+      "source": "任务完成",
+      "value": "任務完了"
+    },
+    {
+      "key": "xr_bottle_port_not_aligned",
+      "source": "未对齐",
+      "value": "位置がずれています"
     }
   ]
 }

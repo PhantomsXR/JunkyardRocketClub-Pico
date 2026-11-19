@@ -1,0 +1,359 @@
+{
+  "version": 3,
+  "flightCoins": 1,
+  "maximumCoins": 100000,
+  "contracts": [
+    {
+      "id": "repeat",
+      "title": "原样复测",
+      "conditions": "同一造法与设置，完成两次完整上升至 5 m 的试飞。",
+      "coins": 24,
+      "flights": 2,
+      "requiredPart": "",
+      "repeatCoins": 12
+    },
+    {
+      "id": "water",
+      "title": "液量对照",
+      "conditions": "保持其余设置，只改变至少 5% 液量，两次均完整上升至 5 m。",
+      "coins": 28,
+      "flights": 2,
+      "requiredPart": "",
+      "repeatCoins": 16
+    },
+    {
+      "id": "budget",
+      "title": "省料试飞",
+      "conditions": "构筑成本不超过 45，完整飞过 5 m 两次。",
+      "coins": 24,
+      "flights": 2,
+      "requiredPart": "",
+      "repeatCoins": 12
+    },
+    {
+      "id": "stable",
+      "title": "稳定试飞",
+      "conditions": "上升倾角不超过 25°，无结构失效飞过 5 m 两次。",
+      "coins": 28,
+      "flights": 2,
+      "requiredPart": "",
+      "repeatCoins": 14
+    },
+    {
+      "id": "single",
+      "title": "单瓶调校",
+      "conditions": "仅用一个瓶体，完整飞过 5 m 两次。",
+      "coins": 24,
+      "flights": 2,
+      "requiredPart": "",
+      "repeatCoins": 12
+    },
+    {
+      "id": "gas",
+      "title": "两段推进",
+      "conditions": "观察水流和气体推进，完整飞过 5 m 两次。",
+      "coins": 28,
+      "flights": 2,
+      "requiredPart": "",
+      "repeatCoins": 14
+    },
+    {
+      "id": "double",
+      "title": "双瓶协作",
+      "conditions": "两个瓶体不分离、无失效飞过 5 m 两次。",
+      "coins": 32,
+      "flights": 2,
+      "requiredPart": "J01",
+      "repeatCoins": 16
+    },
+    {
+      "id": "delay",
+      "title": "延时接力",
+      "conditions": "副瓶经延时阀在 0.7 s 后启动，完整飞过 5 m 两次。",
+      "coins": 36,
+      "flights": 2,
+      "requiredPart": "J05",
+      "repeatCoins": 20
+    },
+    {
+      "id": "recovery",
+      "title": "轻装回收",
+      "conditions": "使用彩带或降落伞飞过 5 m，无脱落、不分离，以 ≤6 m/s 在陆地着陆两次。",
+      "coins": 36,
+      "flights": 2,
+      "requiredPart": "U06",
+      "repeatCoins": 16
+    },
+    {
+      "id": "soft-landing",
+      "title": "柔和着陆",
+      "conditions": "使用回收器飞过 10 m，无脱落、不分离，以 ≤4 m/s 在陆地着陆两次。",
+      "coins": 44,
+      "flights": 2,
+      "requiredPart": "U06",
+      "repeatCoins": 20
+    },
+    {
+      "id": "heavy-recovery",
+      "title": "重载归来",
+      "conditions": "构筑预算至少 75 点，飞过 10 m，回收干重至少 160 g，以 ≤6 m/s 完整陆地回收两次。",
+      "coins": 52,
+      "flights": 2,
+      "requiredPart": "U06",
+      "repeatCoins": 24
+    },
+    {
+      "id": "quick-return",
+      "title": "快速带回",
+      "conditions": "飞过 10 m，在 7 秒内陆地着陆，结构不脱落、不分离，耐用品完整带回两次。一次性耗材正常消耗不算损坏。",
+      "coins": 28,
+      "repeatCoins": 16,
+      "flights": 2,
+      "requiredPart": ""
+    },
+    {
+      "id": "career-25",
+      "title": "轻装二十五米",
+      "conditions": "起飞质量不超过 350 g，飞过 25 m，耐用品完整陆地带回两次。",
+      "coins": 32,
+      "repeatCoins": 18,
+      "flights": 2,
+      "requiredPart": "",
+      "height": 25,
+      "unlockHeight": 10,
+      "intactReturn": true,
+      "maxMass": 0.35
+    },
+    {
+      "id": "career-50",
+      "title": "单瓶五十米",
+      "conditions": "仅用一个瓶体飞过 50 m，耐用品完整陆地带回两次。",
+      "coins": 44,
+      "repeatCoins": 24,
+      "flights": 2,
+      "requiredPart": "",
+      "height": 50,
+      "unlockHeight": 25,
+      "intactReturn": true,
+      "maxBottles": 1
+    },
+    {
+      "id": "career-65",
+      "title": "稳飞六十五米",
+      "conditions": "上升倾角不超过 25°，飞过 65 m，耐用品完整陆地带回两次。",
+      "coins": 52,
+      "repeatCoins": 28,
+      "flights": 2,
+      "requiredPart": "",
+      "height": 65,
+      "unlockHeight": 50,
+      "intactReturn": true,
+      "maxTilt": 25
+    },
+    {
+      "id": "career-80",
+      "title": "八十米回收",
+      "conditions": "使用回收器飞过 80 m，以 ≤6 m/s 完整陆地着陆两次。",
+      "coins": 60,
+      "repeatCoins": 32,
+      "flights": 2,
+      "requiredPart": "",
+      "height": 80,
+      "unlockHeight": 65,
+      "intactReturn": true,
+      "requiresRecovery": true,
+      "maxLandingSpeed": 6
+    },
+    {
+      "id": "career-100",
+      "title": "百米代表作",
+      "conditions": "使用回收器飞过 100 m，以 ≤6 m/s 完整陆地着陆两次。",
+      "coins": 72,
+      "repeatCoins": 40,
+      "flights": 2,
+      "requiredPart": "",
+      "height": 100,
+      "unlockHeight": 80,
+      "intactReturn": true,
+      "requiresRecovery": true,
+      "maxLandingSpeed": 6
+    }
+  ],
+  "shop": [
+    {
+      "id": "outfit:knight",
+      "title": "复古护甲",
+      "kind": "avatar",
+      "avatarKind": 3,
+      "target": "knight",
+      "price": 120,
+      "description": "复古护甲服装，形象外观不改变飞行。"
+    },
+    {
+      "id": "gloves:knight",
+      "title": "护甲手套",
+      "kind": "avatar",
+      "avatarKind": 4,
+      "target": "knight",
+      "price": 60,
+      "description": "搭配复古护甲的手套。"
+    },
+    {
+      "id": "accessory:fox",
+      "title": "白狐面具",
+      "kind": "avatar",
+      "avatarKind": 5,
+      "target": "fox",
+      "price": 160,
+      "description": "白狐造型，可在形象搭配中试戴。"
+    },
+    {
+      "id": "accessory:helmet",
+      "title": "骑士头盔",
+      "kind": "avatar",
+      "avatarKind": 5,
+      "target": "helmet",
+      "price": 120,
+      "description": "佩戴时自动隐藏发型。"
+    },
+    {
+      "id": "accessory:hood",
+      "title": "紫色头罩",
+      "kind": "avatar",
+      "avatarKind": 5,
+      "target": "hood",
+      "price": 90,
+      "description": "紫色头罩，适合神秘飞行员。"
+    },
+    {
+      "id": "palette:gold",
+      "title": "暖金配色",
+      "kind": "avatar",
+      "avatarKind": 6,
+      "target": "gold",
+      "price": 120,
+      "r": 0.85,
+      "g": 0.64,
+      "b": 0.24,
+      "description": "特色配色，可自由搭配服装与手套。",
+      "requiredResearch": ""
+    },
+    {
+      "id": "palette:midnight",
+      "title": "午夜蓝配色",
+      "kind": "avatar",
+      "avatarKind": 6,
+      "target": "midnight",
+      "price": 150,
+      "r": 0.2,
+      "g": 0.28,
+      "b": 0.52,
+      "description": "特色配色，可自由搭配服装与手套。",
+      "requiredResearch": ""
+    },
+    {
+      "id": "palette:sunrise",
+      "title": "晨曦配色",
+      "kind": "avatar",
+      "avatarKind": 6,
+      "target": "sunrise",
+      "price": 180,
+      "r": 0.88,
+      "g": 0.44,
+      "b": 0.35,
+      "description": "特色配色，可自由搭配服装与手套。",
+      "requiredResearch": "repeat",
+      "requiredContractKinds": 3
+    },
+    {
+      "id": "scene:dusk",
+      "title": "湖畔金色时刻",
+      "kind": "scene",
+      "target": "dusk",
+      "price": 450,
+      "description": "暖色日照与琥珀色环境光，飞行条件保持一致。",
+      "requiredResearch": ""
+    },
+    {
+      "id": "scene:cool",
+      "title": "清晨薄蓝",
+      "kind": "scene",
+      "target": "cool",
+      "price": 600,
+      "description": "清凉晨光与蓝色远景，飞行条件保持一致。",
+      "requiredResearch": "repeat",
+      "requiredContractKinds": 3
+    },
+    {
+      "id": "preset:chief",
+      "title": "工坊老船长",
+      "kind": "preset",
+      "target": "chief",
+      "price": 180,
+      "description": "完整形象套装，仅收取未拥有部件的费用，购买后可自由搭配。",
+      "includes": [
+        "outfit:knight",
+        "gloves:knight"
+      ]
+    },
+    {
+      "id": "preset:sentinel",
+      "title": "暮紫守望者",
+      "kind": "preset",
+      "target": "sentinel",
+      "price": 270,
+      "description": "完整形象套装，仅收取未拥有部件的费用，购买后可自由搭配。",
+      "includes": [
+        "outfit:knight",
+        "gloves:knight",
+        "accessory:hood"
+      ]
+    },
+    {
+      "id": "preset:fox",
+      "title": "白狐飞行员",
+      "kind": "preset",
+      "target": "fox",
+      "price": 160,
+      "description": "完整形象套装，仅收取未拥有部件的费用，购买后可自由搭配。",
+      "includes": [
+        "accessory:fox"
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "research": "repeat",
+      "part": "J01"
+    },
+    {
+      "research": "double",
+      "part": "J03"
+    },
+    {
+      "research": "water-control",
+      "part": "U01"
+    },
+    {
+      "research": "gas-helium",
+      "part": "U02"
+    },
+    {
+      "research": "stable",
+      "part": "W01"
+    }
+  ],
+  "roundCoins": 8,
+  "winnerBonus": 4,
+  "operatingCoins": 1,
+  "supportCoins": 4,
+  "supplies": {
+    "version": 2,
+    "nitrogenCoins": 1,
+    "heliumCoins": 1,
+    "includedAirPressure": 64,
+    "compressionReference": 16.8,
+    "gasReferenceLitres": 1.6764248704663212,
+    "includedGasSpace": 0.35
+  }
+}

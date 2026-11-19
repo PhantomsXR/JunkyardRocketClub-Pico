@@ -5,7 +5,14 @@ namespace JunkyardRocketClub
 {
     public sealed partial class XRToolkitWorkshopUI
     {
-        RocketPartDefinition pendingMaterial;
+        RocketPartDefinition pendingMaterial,purchasedMaterial;
+        Surface purchaseCueTag;
+        internal void ConfirmMaterialPurchase(RocketPartDefinition definition)
+        {
+            purchasedMaterial=definition;
+            // Keep the wallet counter, but let the reopened material card own the sound.
+            TickWalletFeedback(false);
+        }
         // World up keeps all reading surfaces free of head roll.
         public Quaternion UserFacingRotation(Vector3 position)
         {
@@ -37,8 +44,9 @@ namespace JunkyardRocketClub
         }
         public void PositionMaterialTag(Surface tag,VisualElement source)
         {
-            var point=source?.panel!=null?WorldPoint(source):Table.Layout.assemblyAnchor.position+Table.Layout.playSpaceAnchor.rotation*new Vector3(0,0,-.31f);
-            var bottom=point+Table.Layout.playSpaceAnchor.rotation*new Vector3(0,.065f,.045f);
+            float workspace=XRDisplayPolicy.WorkspaceScale;
+            var point=source?.panel!=null?WorldPoint(source):Table.Layout.assemblyAnchor.position+Table.Layout.playSpaceAnchor.rotation*(new Vector3(0,0,-.31f)*workspace);
+            var bottom=point+Table.Layout.playSpaceAnchor.rotation*(new Vector3(0,.065f,.045f)*workspace);
             var center=bottom+Vector3.up*(tag.Size.y*tag.Transform.lossyScale.y/1000);
             tag.Transform.SetPositionAndRotation(center,UserFacingRotation(center));
         }
@@ -47,8 +55,13 @@ namespace JunkyardRocketClub
             if(!Buttons.TryGetValue("part-"+d.id,out var item)||item.panel==null||!IsReady(item)){pendingMaterial=d;return;}
             pendingMaterial=null;
             bool quantity=d.kind==PartKind.Fin||d.kind==PartKind.Weight;var w=MaterialTag(d,quantity?204:148);
-            Text(w.Root,"material-parameters",XRMaterialCard.Parameters(d)+(S.progress.HasPermanentWallet?"\n库存 "+S.progress.StockCount(d.id)+" · 单价 "+d.price+" 金币":""),15,true).AddToClassList("tag-parameters");
-            Theme(w.Root.Q("material-parameters"),XRUIColorRole.WindowSection,1);
+            bool purchased=purchasedMaterial==d;
+            if(purchased){purchasedMaterial=null;purchaseCueTag=w;}
+            string parameters=purchased?"✓ 已购买 · 库存 "+S.progress.StockCount(d.id):
+                XRMaterialCard.Parameters(d)+(S.progress.HasPermanentWallet?"\n库存 "+S.progress.StockCount(d.id)+" · 单价 "+d.price+" 金币":"");
+            var status=Text(w.Root,"material-parameters",parameters,15,true);status.AddToClassList("tag-parameters");
+            if(purchased){themed.RemoveAll(t=>t.element==status&&t.kind==0);Theme(status,XRUIColorRole.SocketReady);}
+            Theme(status,XRUIColorRole.WindowSection,1);
             var info=Button(w.Root,"material-info","i",()=>MaterialDetails(d));info.AddToClassList("tag-info");
             if(quantity)
             {
@@ -65,6 +78,7 @@ namespace JunkyardRocketClub
         }
         void SyncMaterialTag()
         {
+            if(purchasedMaterial&&(Controller.Selected!=purchasedMaterial||!MaterialsExpanded))purchasedMaterial=null;
             if(pendingMaterial)
             {
                 if(Controller.Selected!=pendingMaterial||!MaterialsExpanded)pendingMaterial=null;
@@ -79,6 +93,14 @@ namespace JunkyardRocketClub
                 if(tag.IntroAt<0)tag.Root.style.opacity=alpha;
                 else tag.Root.style.opacity=Mathf.Min(tag.Root.resolvedStyle.opacity,alpha);
                 var source=surfaces.FirstOrDefault(s=>s.Root.Contains(tag.Source));SetInputReady(tag,tag.IntroAt<0&&source!=null&&source.InputReady&&tag.Source.enabledInHierarchy);
+            }
+            if(purchaseCueTag==null)return;
+            if(Popup!=purchaseCueTag||purchaseCueTag.Closing){purchaseCueTag=null;return;}
+            if(purchaseCueTag.Visible&&purchaseCueTag.InputReady&&SourceOpacity(purchaseCueTag.Source)>.001f)
+            {
+                var point=purchaseCueTag.Transform.position;
+                purchaseCueTag=null;
+                S.feedback.XRRewardAudio("ui-material-purchased",point);
             }
         }
         void MaterialDetails(RocketPartDefinition d)

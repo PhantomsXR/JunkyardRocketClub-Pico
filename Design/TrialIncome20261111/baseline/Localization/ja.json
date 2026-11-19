@@ -1,0 +1,135 @@
+{
+  "code": "ja",
+  "entries": [
+    {
+      "key": "t_53229c776310",
+      "source": "遥测终端",
+      "value": "テレメトリー端末"
+    },
+    {
+      "key": "t_1a0a1761604b",
+      "source": "动手 · 探索 · 飞得更高",
+      "value": "作る・探る・もっと高く"
+    },
+    {
+      "key": "t_2b8fac0ecd61",
+      "source": "实验\n探索\n更高!",
+      "value": "実験して\n探って\nもっと高く！"
+    },
+    {
+      "key": "t_a630287a674a",
+      "source": "小小的创意\n也能飞向大大的天空!",
+      "value": "小さなアイデアで\n大きな空へ！"
+    },
+    {
+      "key": "t_a78eb175d8aa",
+      "source": "小瓶，大野心",
+      "value": "小さなボトル、大きな夢"
+    },
+    {
+      "key": "t_52f3f07b492f",
+      "source": "一直，向上",
+      "value": "もっと高く"
+    },
+    {
+      "key": "t_9f0f11e1c4d7",
+      "source": "相同材料，相同预算。\n你的设计能再高一点吗？",
+      "value": "同じ材料、同じ予算。\nもっと高く飛べる？"
+    },
+    {
+      "key": "t_49c6b7c560ea",
+      "source": "标准单瓶材料池",
+      "value": "標準シングルボトル部品"
+    },
+    {
+      "key": "t_746070d144b9",
+      "source": "正在保存到相册…",
+      "value": "写真に保存中…"
+    },
+    {
+      "key": "t_d3c28a7f1b49",
+      "source": "已保存到相册。",
+      "value": "写真に保存しました。"
+    },
+    {
+      "key": "t_38212e53f41e",
+      "source": "未允许添加到相册。文件已保留，可用“分享文件”保存，或到系统设置允许相册添加。",
+      "value": "写真への追加が許可されていません。ファイルは保持されています。共有するか、システム設定で追加を許可してください。"
+    },
+    {
+      "key": "t_f5e6689b7756",
+      "source": "相册保存失败，文件已保留。可以重试分享文件。",
+      "value": "写真への保存に失敗しました。ファイルは保持されています。共有をお試しください。"
+    },
+    {
+      "key": "t_3ee875492be6",
+      "source": "正在完成视频…",
+      "value": "動画を仕上げ中…"
+    },
+    {
+      "key": "t_02199b336c4c",
+      "source": "快拆",
+      "value": "取り外す"
+    },
+    {
+      "key": "t_e53ed5dad6aa",
+      "source": "快拆选中部件；未选中时拆解整枚火箭。Delete / Backspace",
+      "value": "選択部品を外す。未選択ならロケットを分解。Delete / Backspace"
+    },
+    {
+      "key": "t_8fe4942c6cbc",
+      "source": "顶部被连接器占用。先选中连接器快拆，或选择上层瓶体。",
+      "value": "上部はジョイントで使用中です。選択して外すか、上段のボトルを選んでください。"
+    },
+    {
+      "key": "t_bbd3fb277949",
+      "source": "顶部已有头锥。先选中头锥快拆，再安装连接器。",
+      "value": "上部にノーズがあります。選択して外してからジョイントを取り付けてください。"
+    },
+    {
+      "key": "t_6deab79c1e28",
+      "source": "位置已占用或不兼容。可点“更换”接口，或选中部件快拆。",
+      "value": "使用中か非対応の位置です。「交換」の接続点を選ぶか、部品を選択して外してください。"
+    },
+    {
+      "key": "xr_notice_bottle_damaged",
+      "source": "瓶体损坏",
+      "value": "ボトルが破損"
+    },
+    {
+      "key": "xr_notice_part_damaged",
+      "source": "部件损坏",
+      "value": "パーツが破損"
+    },
+    {
+      "key": "xr_notice_blueprint_saved",
+      "source": "蓝图已保存",
+      "value": "設計図を保存しました"
+    },
+    {
+      "key": "xr_notice_join_failed",
+      "source": "加入房间失败",
+      "value": "ルームに参加できません"
+    },
+    {
+      "key": "xr_notice_create_failed",
+      "source": "创建房间失败",
+      "value": "ルームを作成できません"
+    },
+    {
+      "key": "xr_notice_materials_full",
+      "source": "材料已满",
+      "value": "素材が上限です"
+    },
+    {
+      "key": "xr_notice_liquid_complete",
+      "source": "液量对照完成",
+      "value": "液量比較が完了"
+    },
+    {
+      "key": "xr_notice_research_complete",
+      "source": "研究完成",
+      "value": "研究が完了"
+    }
+  ]
+}

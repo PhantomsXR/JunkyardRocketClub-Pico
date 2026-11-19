@@ -1,0 +1,6 @@
+camera=(0.00, 1.36, -0.35) forward=(0.43, -0.56, 0.71) mask=-1 plane=(0.42, 0.81, 0.35) nativeOrigin=1.00000	0.00000	0.00000	0.00000
+0.00000	1.00000	0.00000	0.00000
+0.00000	0.00000	1.00000	-0.35000
+0.00000	0.00000	0.00000	1.00000
+
+mesh=Center: (0.42, 0.81, 0.35), Extents: (0.60, 0.00, 0.60) bounds=Center: (0.42, 0.81, 0.35), Extents: (0.60, 0.00, 0.60) enabled=True active=True shader=JRC/XR Placement Plane supported=True colour=RGBA(0.730, 0.940, 1.000, 0.100) point=(0.50, 0.50, 0.98)

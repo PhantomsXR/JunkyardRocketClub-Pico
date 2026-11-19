@@ -9,6 +9,68 @@ namespace JunkyardRocketClub
     }
     public static partial class HeightModuleArt
     {
+        internal static Bounds ParallelRackGrabBounds=>new Bounds(Vector3.zero,new Vector3(.59f,.045f,.17f));
+
+        static void ParallelRack(Transform frame,RocketPartDefinition bottle,Vector3 mountOffset)
+        {
+            const float armHeight=.045f,armWidth=.026f;
+            var center=new Vector3(-mountOffset.x,0,-mountOffset.z);
+            float barrel=bottle?WorkshopPolishedArt.BottleRadius(bottle):.057f;
+            float Radius(float y)=>bottle?barrel*1.006f*WorkshopPolishedArt.RadiusAt(.5f+(mountOffset.y+y)/bottle.height):barrel;
+            MakeSaddle();
+
+            float armRadius=Mathf.Max(Radius(-armHeight*.5f),Radius(armHeight*.5f))+.001f;
+            foreach(float side in new[]{-1f,1f})
+            {
+                var outer=Vector3.right*(side*.16f);
+                var inner=center+Vector3.right*(side*armRadius);
+                // Allow for the inner corner of the turned support when a saved connector is offset.
+                float run=Mathf.Max(.001f,Mathf.Abs(outer.x-inner.x)-armWidth*.5f);
+                float skew=Mathf.Abs(center.z)/Mathf.Sqrt(run*run+center.z*center.z);
+                inner.x+=side*armWidth*.5f*skew;
+                var span=outer-inner;
+                var arm=WorkshopArt.Shape("Parallel side arm",PrimitiveType.Cube,frame,(outer+inner)*.5f,new Vector3(span.magnitude,armHeight,armWidth),WorkshopArt.TealMat);
+                arm.transform.localRotation=Quaternion.Euler(0,Mathf.Atan2(-span.z,span.x)*Mathf.Rad2Deg,0);
+                WorkshopPolishedArt.ConnectorCollar("Bottle collar",frame,Vector3.right*(side*.21f),new Vector3(.17f,.016f,.17f));
+            }
+
+            void MakeSaddle()
+            {
+                // Open toward the front. The metal follows the outside of the bottle around the back.
+                const int segments=48,rows=16;
+                var vertices=new Vector3[(segments+1)*(rows+1)*2];
+                var triangles=new List<int>();
+                int Index(int segment,int row)=>2*(segment*(rows+1)+row);
+                void Face(int a,int b,int c,int d)=>triangles.AddRange(new[]{a,b,c,a,c,d});
+                for(int i=0;i<=segments;i++)
+                {
+                    float angle=Mathf.Lerp(-36,216,i/(float)segments)*Mathf.Deg2Rad;
+                    var direction=new Vector3(Mathf.Cos(angle),0,Mathf.Sin(angle));
+                    for(int j=0;j<=rows;j++)
+                    {
+                        float y=Mathf.Lerp(-.020f,.020f,j/(float)rows);
+                        float bevel=Mathf.Max(0,Mathf.Abs(y)-.0175f);
+                        float radius=Radius(y);
+                        int a=Index(i,j);
+                        var at=center+Vector3.up*y;
+                        vertices[a]=at+direction*(radius+.001f+bevel);
+                        vertices[a+1]=at+direction*(radius+.012f-bevel);
+                        if(i==segments)continue;
+                        int b=Index(i+1,j);
+                        if(j==0)Face(a,a+1,b+1,b);
+                        if(j==rows){Face(a,b,b+1,a+1);continue;}
+                        int c=Index(i,j+1),d=Index(i+1,j+1);
+                        Face(a,b,d,c);Face(a+1,c+1,d+1,b+1);
+                        if(i==0)Face(a,c,c+1,a+1);
+                        if(i==segments-1)Face(b,b+1,d+1,d);
+                    }
+                }
+                var mesh=new Mesh{name="Wraparound bottle clamp",vertices=vertices,triangles=triangles.ToArray()};
+                mesh.RecalculateNormals();mesh.RecalculateBounds();
+                MeshPart("Wraparound bottle clamp",frame,mesh,WorkshopArt.TealMat);
+            }
+        }
+
         static void MeshPart(string name,Transform parent,Mesh mesh,Material material)
         {
             var owner=parent.GetComponent<HeightModuleMeshOwner>()??parent.gameObject.AddComponent<HeightModuleMeshOwner>();owner.meshes.Add(mesh);

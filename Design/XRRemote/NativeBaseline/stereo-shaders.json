@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "variants": 36,
+  "apis": [
+    "GLES3x",
+    "Vulkan",
+    "Metal"
+  ],
+  "includes": [
+    "multipass",
+    "STEREO_MULTIVIEW_ON",
+    "STEREO_INSTANCING_ON"
+  ],
+  "appBuilt": false
+}

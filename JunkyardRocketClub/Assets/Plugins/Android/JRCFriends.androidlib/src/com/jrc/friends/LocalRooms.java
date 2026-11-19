@@ -11,13 +11,14 @@ import java.nio.charset.StandardCharsets;
 import java.util.*;
 import java.util.concurrent.ConcurrentLinkedQueue;
 public final class LocalRooms {
- private static final String TYPE="_jrcparty._tcp.";
+ private final String TYPE;
  private final NsdManager manager; private final WifiManager wifi;
  private final ConcurrentLinkedQueue<String> events=new ConcurrentLinkedQueue<>();
  private final Set<String> live=new HashSet<>();private final ArrayDeque<NsdServiceInfo> pending=new ArrayDeque<>();
  private NsdManager.DiscoveryListener browser;private NsdManager.RegistrationListener publisher;private WifiManager.MulticastLock lock;
  private boolean closed,resolving;
- public LocalRooms(Context context){manager=(NsdManager)context.getSystemService(Context.NSD_SERVICE);wifi=(WifiManager)context.getApplicationContext().getSystemService(Context.WIFI_SERVICE);}
+ public LocalRooms(Context context){this(context,"_jrcparty._tcp.");}
+ public LocalRooms(Context context,String type){if(!"_jrcparty._tcp.".equals(type))throw new IllegalArgumentException("Unsupported room service");TYPE=type;manager=(NsdManager)context.getSystemService(Context.NSD_SERVICE);wifi=(WifiManager)context.getApplicationContext().getSystemService(Context.WIFI_SERVICE);}
  private void emit(JSONObject value){if(!closed&&events.size()<128)events.add(value.toString());}
  private void event(String kind,String key){try{emit(new JSONObject().put("kind",kind).put("key",key));}catch(Exception ignored){}}
  private void error(String text){try{emit(new JSONObject().put("kind","error").put("error",text));}catch(Exception ignored){}}

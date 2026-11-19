@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "failure": "",
+  "video": "",
+  "timingVideo": "",
+  "checks": [
+    "The existing host accepts a bounded image contribution from its trusted adapter",
+    "UI pixels and the read-only replica travel over the actual TLS connection",
+    "The real source manifest selects host orientation when the switch is off",
+    "The authenticated upstream can send an image-free spatial update",
+    "The first observer retains pixels across image-free network updates",
+    "A late observer receives restored imagery after upstream delta optimization",
+    "An image-free update resumes the same timed-out source stream",
+    "Both observers recover UI pixels after a temporary source gap without waiting for UI content to change",
+    "The same source can hide all of its UI",
+    "Showing unchanged UI again sends a fresh image baseline",
+    "Both observers restore pixels after UI hide/show without changing source identity",
+    "Removing a source removes its UI on both observers without touching host identity",
+    "A restarted source can reuse its UI image with a new stream identity",
+    "Stream restart reconstructs a single UI replica without duplication"
+  ],
+  "builtApp": false,
+  "deviceValidated": false
+}

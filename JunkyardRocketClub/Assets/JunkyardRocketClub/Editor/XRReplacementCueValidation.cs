@@ -56,7 +56,7 @@ namespace JunkyardRocketClub.Editor
                 check(!cue.PreviewRoot.GetComponentsInChildren<Collider>(true).Any()&&!cue.PreviewRoot.GetComponentsInChildren<Rigidbody>(true).Any()&&!cue.PreviewRoot.GetComponentsInChildren<XRBaseInteractable>(true).Any(),"Replacement highlighting creates no duplicate physics or interaction components: "+name);
                 var preview=cue.PreviewRoot;assembly.RotateView(37);table.Layout.playSpaceAnchor.rotation*=Quaternion.Euler(0,23,0);await Frames(16);await Align(token,key);
                 check(cue.PreviewRoot==preview&&MeshError(originals,preview)<.0001f,"The same highlight follows assembly and scene yaw without stale positions or rebuilding: "+name);
-                if(name=="core-Fin"||name=="child-Nozzle")CaptureUsabilityDetail(s,name,WorkshopArt.VisibleModelBounds(originals[0].gameObject).center,table.Layout.playSpaceAnchor.rotation*new Vector3(.24f,.18f,-.38f),folder,60);
+                if(name=="core-Nozzle"||name=="child-Nozzle")CaptureUsabilityDetail(s,name,WorkshopArt.VisibleModelBounds(originals[0].gameObject).center,table.Layout.playSpaceAnchor.rotation*new Vector3(.24f,.18f,-.38f),folder,60);
                 if(release)
                 {
                     near.EndManualInteraction();away();await Frames(55);check(!table.Spatial.Held&&s.parts.Count(p=>p&&p.attached&&p.definition==incoming)==quantity,"Native socket release still installs the incoming replacement: "+name);
@@ -65,22 +65,22 @@ namespace JunkyardRocketClub.Editor
             }
             try
             {
-                foreach(var kind in new[]{PartKind.Nozzle,PartKind.Nose,PartKind.Fin,PartKind.Bottle,PartKind.Weight,PartKind.Tape})
+                foreach(var kind in new[]{PartKind.Nozzle,PartKind.Nose,PartKind.Bottle,PartKind.Weight,PartKind.Tape})
                 {
                     Restore();await Frames(10);var old=s.parts.FirstOrDefault(p=>p&&p.attached&&!graph.OwnsPart(p)&&p.definition.kind==kind)?.definition;
                     if(kind==PartKind.Tape||!old){old=s.shop.catalog.First(d=>d.kind==kind);check(s.heightWorkshop.Install(old,kind==PartKind.Weight?2:1),"Prepare existing core "+kind);}
-                    if(kind==PartKind.Fin||kind==PartKind.Weight)s.heightWorkshop.MoveCore(kind,.035f);
+                    if(kind==PartKind.Weight)s.heightWorkshop.MoveCore(kind,.035f);
                     assembly.RotateView(19);await Frames(12);var incoming=s.shop.catalog.FirstOrDefault(d=>d.kind==kind&&d!=old)??old;
                     var originals=kind==PartKind.Tape?new[]{assembly.DisplayRoot.GetComponentsInChildren<XRMountedPartHandle>().Single(h=>h.Part==s.bottle).transform.Find("Reinforced seam")}:assembly.DisplayRoot.GetComponentsInChildren<XRMountedPartHandle>().Where(h=>h.Part&&h.Part.attached&&!graph.OwnsPart(h.Part)&&h.Part.definition.kind==kind).Select(h=>h.transform).ToArray();
-                    await Review("core-"+kind,incoming,"root",originals,kind==PartKind.Fin?4:kind==PartKind.Weight?3:1,kind==PartKind.Fin||kind==PartKind.Nozzle);
+                    await Review("core-"+kind,incoming,"root",originals,kind==PartKind.Weight?3:1,kind==PartKind.Nozzle);
                 }
-                foreach(var kind in new[]{PartKind.Bottle,PartKind.Nozzle,PartKind.Nose,PartKind.Fin})
+                foreach(var kind in new[]{PartKind.Bottle,PartKind.Nozzle,PartKind.Nose})
                 {
                     Restore();await Frames(10);s.heightWorkshop.RemoveCore(PartKind.Nose);var bridgeDefinition=s.shop.catalog.First(d=>d.ability==ModuleAbility.Parallel);check(graph.Add(bridgeDefinition,"root"),"Prepare parallel parent for "+kind);var bridge=graph.Nodes.First();check(graph.Add(s.bottle.definition,bridge.instanceId+"/left"),"Prepare offset child bottle for "+kind);var bottle=graph.Nodes.First(n=>graph.Definition(n).kind==PartKind.Bottle);
                     BuildNode target=bottle;
-                    if(kind!=PartKind.Bottle){var d=s.shop.catalog.First(d=>d.kind==kind);check(graph.Add(d,bottle.instanceId+"/"+(kind==PartKind.Nozzle?"bottom":kind==PartKind.Nose?"top":"body"),kind==PartKind.Fin?3:1),"Prepare existing child "+kind);target=graph.Nodes.First(n=>n.parentId==bottle.instanceId&&graph.Definition(n).kind==kind);}
+                    if(kind!=PartKind.Bottle){var d=s.shop.catalog.First(d=>d.kind==kind);check(graph.Add(d,bottle.instanceId+"/"+(kind==PartKind.Nozzle?"bottom":"top")),"Prepare existing child "+kind);target=graph.Nodes.First(n=>n.parentId==bottle.instanceId&&graph.Definition(n).kind==kind);}
                     graph.MoveNode(target.instanceId,new Vector3(0,.025f,.013f));await Frames(12);var old=graph.Definition(target);var incoming=s.shop.catalog.FirstOrDefault(d=>d.kind==kind&&d!=old)??old;var parts=graph.EditGroup(target).OrderByDescending(n=>n==target).Select(n=>graph.PartFor(n.instanceId)).ToArray();var originals=parts.Select(p=>assembly.DisplayRoot.GetComponentsInChildren<XRMountedPartHandle>().Single(h=>h.Part==p).transform).ToArray();
-                    await Review("child-"+kind,incoming,"replace:"+target.instanceId,originals,kind==PartKind.Fin?4:1);
+                    await Review("child-"+kind,incoming,"replace:"+target.instanceId,originals);
                 }
                 Restore();await Frames(10);s.heightWorkshop.RemoveCore(PartKind.Nose);var nose=s.shop.catalog.First(d=>d.kind==PartKind.Nose);control.BeginAssembly(nose,1);tray.Dispense(nose);var addition=tray.Tokens.Single();near.StartManualInteraction((IXRSelectInteractable)addition.Grab);await Frames(5);await Align(addition,"root");var empty=table.Spatial.Sockets.First(x=>x.Key=="root").GetComponent<XRAssemblySocketCue>();check(empty.GhostVisible&&empty.ReplacementCount==0&&Mathf.Abs(empty.PreviewRoot.lossyScale.x-assembly.Scale)<.0001f,"An empty attachment still previews the incoming part at the authored assembly scale");Save();
             }

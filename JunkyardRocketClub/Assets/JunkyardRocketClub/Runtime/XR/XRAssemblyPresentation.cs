@@ -9,12 +9,17 @@ namespace JunkyardRocketClub
     [DefaultExecutionOrder(300)]
     public sealed class XRAssemblyPresentation:MonoBehaviour
     {
+        static readonly int AssemblyPET=Shader.PropertyToID("_AssemblyPET");
+        static readonly int AssemblyContact=Shader.PropertyToID("_AssemblyContact");
+        static readonly int Smoothness=Shader.PropertyToID("_Smoothness");
+        MaterialPropertyBlock finishProperties;
         public Transform DisplayRoot {get;private set;}
         public int GeometryRevision {get;private set;}
         float measuredScale=.65f;int measuredFrame=-1;
         public float Scale {get{MeasureScale();return AtPad?launchScale:measuredScale;}}
         float launchScale=.15f;
         public float ViewYaw {get;private set;}
+        public bool TryGetObservationVisual(WorkshopPart part,out Transform visual)=>copies.TryGetValue(part,out visual);
         public Quaternion Rotation=>FrameRotation;
         public bool Active=>table&&(table.Session.phase==SessionPhase.Build||Mounted)&&(!table.Session.heightWorkshop.Friends.Active||table.Session.heightWorkshop.Friends.AssemblySurface||table.Session.heightWorkshop.Friends.InRoom);
         bool Mounted=>table&&(table.Session.phase==SessionPhase.Mounted||table.Session.phase==SessionPhase.Pumping);
@@ -32,7 +37,7 @@ namespace JunkyardRocketClub
         void MeasureScale()
         {
             if(measuredFrame==Time.frameCount)return;measuredFrame=Time.frameCount;
-            measuredScale=table&&table.Layout?Mathf.Clamp(table.Layout.assemblyDisplayScale,.15f,1f):.65f;
+            measuredScale=(table&&table.Layout?Mathf.Clamp(table.Layout.assemblyDisplayScale,.15f,1f):.65f)*XRDisplayPolicy.WorkspaceScale;
             // Assembly size is an authored tabletop choice, never a fit-to-bounds
             // calculation. New accessories and extra stages retain that same scale.
             launchScale=table&&table.Layout?table.Layout.FlightModelScale:.15f;
@@ -72,7 +77,7 @@ namespace JunkyardRocketClub
             var s=table.Session;var graph=s.heightWorkshop.Build;
             if(key=="root")
             {
-                if(selected.kind==PartKind.Connector||selected.kind==PartKind.Utility)yield break;
+                if(selected.kind==PartKind.Connector||selected.kind==PartKind.Utility||selected.kind==PartKind.Fin)yield break;
                 if(selected.kind==PartKind.Tape&&s.reinforced&&s.bottle&&copies.TryGetValue(s.bottle,out var bottle))
                 {var band=bottle.Find("Reinforced seam");if(band)yield return band;yield break;}
                 foreach(var part in s.parts)
@@ -87,6 +92,33 @@ namespace JunkyardRocketClub
         }
         void Restore()
         {foreach(var pair in hidden)if(pair.Key)pair.Key.forceRenderingOff=pair.Value;hidden.Clear();foreach(var pair in disabled)if(pair.Key)pair.Key.enabled=pair.Value;disabled.Clear();}
+        void ApplyAssemblyFinish(GameObject visual,Transform copy,PartKind kind,Bounds bounds)
+        {
+            if(kind!=PartKind.Bottle&&kind!=PartKind.Nozzle&&kind!=PartKind.Fin)return;
+            finishProperties??=new MaterialPropertyBlock();
+            foreach(var renderer in visual.GetComponentsInChildren<MeshRenderer>())
+            {
+                var material=renderer.sharedMaterial;
+                if(!material)continue;
+                renderer.GetPropertyBlock(finishProperties);
+                if(kind==PartKind.Bottle&&renderer.name=="PET shell"&&material.HasProperty(AssemblyPET))
+                    finishProperties.SetFloat(AssemblyPET,1);
+                else if(kind==PartKind.Bottle&&renderer.name=="Threaded neck collar"&&material.HasProperty(Smoothness))
+                    finishProperties.SetFloat(Smoothness,.34f);
+                else if(material.HasProperty(AssemblyContact)&&(kind==PartKind.Fin||renderer.name=="Grip collar"))
+                {
+                    // Express the installed contact plane in the mesh's local space so it stays with the part.
+                    var meshToCopy=copy.worldToLocalMatrix*renderer.localToWorldMatrix;
+                    const float finFalloff=.012f,nozzleFalloff=.008f;
+                    var contact=kind==PartKind.Fin?-meshToCopy.GetRow(0)/finFalloff:meshToCopy.GetRow(1)/nozzleFalloff;
+                    contact.w+=1+(kind==PartKind.Fin?bounds.min.x/finFalloff:-bounds.max.y/nozzleFalloff);
+                    finishProperties.SetVector(AssemblyContact,contact);
+                    if(kind==PartKind.Nozzle)finishProperties.SetFloat(Smoothness,.34f);
+                }
+                else continue;
+                renderer.SetPropertyBlock(finishProperties);
+            }
+        }
         // Restore before the flight presenter hides production parts in LateUpdate.
         // Otherwise a phase transition can reveal the far-away simulation for one frame.
         void Update(){if(table&&!Active)Restore();}
@@ -99,6 +131,9 @@ namespace JunkyardRocketClub
                 foreach(var r in p.GetComponentsInChildren<Renderer>(true)){if(!hidden.ContainsKey(r))hidden[r]=r.forceRenderingOff;r.forceRenderingOff=true;}
                 foreach(var c in p.GetComponentsInChildren<Collider>(true)){if(!disabled.ContainsKey(c))disabled[c]=c.enabled;c.enabled=false;}
                 var parentBottle=XRPartGeometry.ParentBottle(p,s);string key=p.definition.id+":"+parentBottle.id+(p.definition.kind==PartKind.Tape?XRPartGeometry.MountHeight(p,s).ToString("F4"):"");
+                bool parallel=p.definition.ability==ModuleAbility.Parallel;
+                if(parallel)key+=XRPartGeometry.MountOffset(p,s).ToString("F4");
+                if(p.definition.kind==PartKind.Fin)key+=XRPartGeometry.MountOffset(p,s).ToString("F4")+p.assemblyRotation.ToString("F4")+p.MountPosition.y.ToString("F4");
                 if(copies.TryGetValue(p,out var prior)&&geometryKeys.GetValueOrDefault(p)!=key)
                 {prior.gameObject.SetActive(false);Destroy(prior.gameObject);copies.Remove(p);liquids.Remove(p);GeometryRevision++;}
                 if(!copies.TryGetValue(p,out var copy))
@@ -108,7 +143,8 @@ namespace JunkyardRocketClub
                     foreach(var existing in go.GetComponentsInChildren<Collider>())existing.enabled=false;
                     // A blueprint may rebuild while this display is hidden. Fit
                     // local geometry, independent of visibility, pose and scale.
-                    var bounds=XRPartGeometry.BoundsIn(visual,copy);var collider=go.AddComponent<BoxCollider>();collider.center=bounds.center;collider.size=Vector3.Max(bounds.size+Vector3.one*.004f,Vector3.one*.025f);
+                    var bounds=parallel?HeightModuleArt.ParallelRackGrabBounds:XRPartGeometry.BoundsIn(visual,copy);ApplyAssemblyFinish(visual,copy,p.definition.kind,bounds);
+                    var collider=go.AddComponent<BoxCollider>();collider.center=bounds.center;collider.size=Vector3.Max(bounds.size+Vector3.one*.004f,Vector3.one*.025f);
                     var body=go.AddComponent<Rigidbody>();body.isKinematic=true;body.useGravity=false;
                     var pick=go.AddComponent<XRMountedPartHandle>();pick.Setup(p,table);copies[p]=copy;GeometryRevision++;
                 }

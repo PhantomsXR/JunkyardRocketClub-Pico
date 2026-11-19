@@ -1,0 +1,78 @@
+{
+  "implemented": [
+    "Per-eye headset projection and IPD capture independent of Game view",
+    "SBS H.264 hardware encoding",
+    "GPU background composition preserving local hands",
+    "Capture-only host hand exclusion",
+    "PTS-bound pose texture and once-per-frame image latch",
+    "Late rotational reprojection",
+    "Latest decoded output to Surface and bounded transport pacing",
+    "RTT and tracking-to-texture telemetry"
+  ],
+  "validation": {
+    "transport": {
+      "passed": true,
+      "checks": 176,
+      "nativeSrtp": true,
+      "udpLoopback": true,
+      "headsetValidated": false
+    },
+    "unity": {
+      "passed": true,
+      "unityNativeFrames": 183,
+      "checks": 222,
+      "noAppBuild": true,
+      "headsetValidated": false,
+      "error": {
+        "message": ""
+      }
+    },
+    "shaders": {
+      "passed": true,
+      "variants": 36,
+      "apis": [
+        "GLES3x",
+        "Vulkan",
+        "Metal"
+      ],
+      "includes": [
+        "multipass",
+        "STEREO_MULTIVIEW_ON",
+        "STEREO_INSTANCING_ON"
+      ],
+      "appBuilt": false
+    },
+    "metalHardware": {
+      "passed": true,
+      "width": 2560,
+      "height": 800,
+      "inputFrames": 180,
+      "warmupFrames": 30,
+      "hardwareEncoded": 180,
+      "hardwareDecoded": 180,
+      "badPtsOrColors": 0,
+      "fpsIncludingDrain": 59.7565,
+      "encodeP95Ms": 16.8782,
+      "headsetValidated": false
+    },
+    "androidCSharpBranches": [
+      "PhantomLab.Remote.Native",
+      "Assembly-CSharp"
+    ],
+    "nativePluginsCompiled": [
+      "macOS-arm64",
+      "Android-arm64"
+    ]
+  },
+  "appBuilt": false,
+  "headsetValidated": false,
+  "wifiLatencyMeasured": false,
+  "deviceAttempt": "192.168.31.87:5555 connection timed out",
+  "limits": [
+    "Rotational reprojection only; no depth or positional reprojection",
+    "Local hands have no remote scene depth occlusion",
+    "Native audio and adaptive bitrate are not implemented",
+    "Stable 60fps over Wi-Fi and thermal behavior still require Rokid validation"
+  ],
+  "activation": "Restart the Mac Unity Editor after native plugin update; host and headset client must use this matching implementation."
+}

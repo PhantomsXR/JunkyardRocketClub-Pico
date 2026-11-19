@@ -1,0 +1,13 @@
+{
+  "name": "PhantomLab.Remote.WebRTC",
+  "rootNamespace": "PhantomLab.Remote",
+  "references": [
+    "PhantomLab.Remote",
+    "Unity.WebRTC",
+    "Unity.InputSystem",
+    "Unity.XR.Hands",
+    "Unity.Collections",
+    "UnityEngine.UI"
+  ],
+  "autoReferenced": true
+}

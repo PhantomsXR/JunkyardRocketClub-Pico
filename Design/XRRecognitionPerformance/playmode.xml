@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="6" result="Passed" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-14 12:34:37Z" end-time="2026-11-14 12:34:37Z" duration="0.1135808">
+  <test-suite type="TestSuite" id="1015" name="jrc-maintained-reference-tests" fullname="jrc-maintained-reference-tests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-11-14 12:34:37Z" end-time="2026-11-14 12:34:37Z" duration="0.113581" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1011" name="XRObserver.ARFoundation.Tests.dll" fullname="/private/tmp/jrc-maintained-reference-tests/Library/ScriptAssemblies/XRObserver.ARFoundation.Tests.dll" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-11-14 12:34:37Z" end-time="2026-11-14 12:34:37Z" duration="0.105425" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="60182" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1012" name="XRObserver" fullname="XRObserver" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-11-14 12:34:37Z" end-time="2026-11-14 12:34:37Z" duration="0.104979" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1013" name="ARFoundation" fullname="XRObserver.ARFoundation" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-11-14 12:34:37Z" end-time="2026-11-14 12:34:37Z" duration="0.104873" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1014" name="Tests" fullname="XRObserver.ARFoundation.Tests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-11-14 12:34:37Z" end-time="2026-11-14 12:34:37Z" duration="0.104753" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1003" name="ObserverAnchorLifecycleTests" fullname="XRObserver.ARFoundation.Tests.ObserverAnchorLifecycleTests" classname="XRObserver.ARFoundation.Tests.ObserverAnchorLifecycleTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-14 12:34:37Z" end-time="2026-11-14 12:34:37Z" duration="0.073760" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1005" name="DisabledNativeRuntimeNeverStartsAnchorManager" fullname="XRObserver.ARFoundation.Tests.ObserverAnchorLifecycleTests.DisabledNativeRuntimeNeverStartsAnchorManager" methodname="DisabledNativeRuntimeNeverStartsAnchorManager" classname="XRObserver.ARFoundation.Tests.ObserverAnchorLifecycleTests" runstate="Runnable" seed="405435800" result="Passed" start-time="2026-11-14 12:34:37Z" end-time="2026-11-14 12:34:37Z" duration="0.012716" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1006" name="MaintainsNativeAnchorAndRejectsLateCreation" fullname="XRObserver.ARFoundation.Tests.ObserverAnchorLifecycleTests.MaintainsNativeAnchorAndRejectsLateCreation" methodname="MaintainsNativeAnchorAndRejectsLateCreation" classname="XRObserver.ARFoundation.Tests.ObserverAnchorLifecycleTests" runstate="Runnable" seed="1192747434" result="Passed" start-time="2026-11-14 12:34:37Z" end-time="2026-11-14 12:34:37Z" duration="0.044762" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[No Camera Floor Offset GameObject specified for XR Origin, using attached GameObject.
+No Main Camera is found for XR Origin, please assign the Camera field manually.
+No active UnityEngine.XR.ARSubsystems.XRAnchorSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+]]></output>
+              </test-case>
+              <test-case id="1004" name="SharedSessionKeepsAlignmentWithoutUnsafeNativeAnchors" fullname="XRObserver.ARFoundation.Tests.ObserverAnchorLifecycleTests.SharedSessionKeepsAlignmentWithoutUnsafeNativeAnchors" methodname="SharedSessionKeepsAlignmentWithoutUnsafeNativeAnchors" classname="XRObserver.ARFoundation.Tests.ObserverAnchorLifecycleTests" runstate="Runnable" seed="1567204012" result="Passed" start-time="2026-11-14 12:34:37Z" end-time="2026-11-14 12:34:37Z" duration="0.007183" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1007" name="ObserverImageRecoveryTests" fullname="XRObserver.ARFoundation.Tests.ObserverImageRecoveryTests" classname="XRObserver.ARFoundation.Tests.ObserverImageRecoveryTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-14 12:34:37Z" end-time="2026-11-14 12:34:37Z" duration="0.029782" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1008" name="ProviderPreparationOverlapsLocalizationWithoutAcceptingUntrackedPoses" fullname="XRObserver.ARFoundation.Tests.ObserverImageRecoveryTests.ProviderPreparationOverlapsLocalizationWithoutAcceptingUntrackedPoses" methodname="ProviderPreparationOverlapsLocalizationWithoutAcceptingUntrackedPoses" classname="XRObserver.ARFoundation.Tests.ObserverImageRecoveryTests" runstate="Runnable" seed="1251772247" result="Passed" start-time="2026-11-14 12:34:37Z" end-time="2026-11-14 12:34:37Z" duration="0.002496" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1010" name="RecoveryRequiresNativeObservationAfterResume" fullname="XRObserver.ARFoundation.Tests.ObserverImageRecoveryTests.RecoveryRequiresNativeObservationAfterResume" methodname="RecoveryRequiresNativeObservationAfterResume" classname="XRObserver.ARFoundation.Tests.ObserverImageRecoveryTests" runstate="Runnable" seed="928248977" result="Passed" start-time="2026-11-14 12:34:37Z" end-time="2026-11-14 12:34:37Z" duration="0.015372" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[No Camera Floor Offset GameObject specified for XR Origin, using attached GameObject.
+No Main Camera is found for XR Origin, please assign the Camera field manually.
+No active UnityEngine.XR.ARSubsystems.XRImageTrackingSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.ARSubsystems.XRAnchorSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+]]></output>
+              </test-case>
+              <test-case id="1009" name="SameReferenceNativeIdChurnDoesNotRestartStableAcquisition" fullname="XRObserver.ARFoundation.Tests.ObserverImageRecoveryTests.SameReferenceNativeIdChurnDoesNotRestartStableAcquisition" methodname="SameReferenceNativeIdChurnDoesNotRestartStableAcquisition" classname="XRObserver.ARFoundation.Tests.ObserverImageRecoveryTests" runstate="Runnable" seed="743955398" result="Passed" start-time="2026-11-14 12:34:37Z" end-time="2026-11-14 12:34:37Z" duration="0.009203" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[No Camera Floor Offset GameObject specified for XR Origin, using attached GameObject.
+No Main Camera is found for XR Origin, please assign the Camera field manually.
+No active UnityEngine.XR.ARSubsystems.XRImageTrackingSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+IMAGE_ID_CHURN_REGRESSION_READY_SECONDS=0.5
+Saving results to: /private/tmp/jrc-recognition-performance-playmode.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

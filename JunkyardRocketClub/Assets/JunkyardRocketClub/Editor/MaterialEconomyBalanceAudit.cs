@@ -122,9 +122,9 @@ namespace JunkyardRocketClub.Editor
                     Check(refresh.RefreshContracts()&&refresh.SelectedContract==inProgress&&inProgress.progress==1&&refresh.data.coins==money&&refresh.data.completedContractKinds.Contains("quick-return"),"Refreshing unstarted jobs preserves active progress, wallet, and first-completion history");
                     foreach(var rule in ClubEconomyRules.Active.contracts)
                     {
-                        var w=Wallet("reward-"+rule.id);Check(w.ContractCoins(rule)==rule.coins,"First completion retains discovery payout / "+rule.id);
+                        var w=Wallet("reward-"+rule.id);Check(w.ContractCoins(rule)==rule.coins-rule.flights*ClubEconomyRules.Active.flightCoins,"First completion bonus reserves measurement pay within the original total budget / "+rule.id);
                         w.data.completedContractKinds.Add(rule.id);w.Save();w=new ClubProgress(w.SavePath,true);
-                        Check(w.ContractCoins(rule)==rule.repeatCoins&&HeightExperimentGoals.Current(w).coins==w.ContractCoins(ClubEconomyRules.Active.Contract(w.SelectedContract.kind)),"Repeat payout and displayed goal survive reload / "+rule.id);
+                        Check(w.ContractCoins(rule)==rule.repeatCoins-rule.flights*ClubEconomyRules.Active.flightCoins&&HeightExperimentGoals.Current(w).coins==w.ContractCoins(ClubEconomyRules.Active.Contract(w.SelectedContract.kind)),"Repeat payout and displayed goal survive reload / "+rule.id);
                     }
                     var repeatWallet=Wallet("repeat-settlement");FlightReport prev=null;int[] receipts=new int[4];
                     for(int i=0;i<4;i++)
@@ -132,7 +132,7 @@ namespace JunkyardRocketClub.Editor
                         if(i%2==0){repeatWallet.data.contracts.Clear();repeatWallet.data.contracts.Add(new ClubContract{id="repeat-test-"+i,kind="repeat"});repeatWallet.data.activeContract="repeat-test-"+i;repeatWallet.EnsureContracts();}
                         prev=Replay(repeatWallet,measured[2],prev);receipts[i]=prev.earnedCoins;
                     }
-                    Check(receipts.SequenceEqual(new[]{0,24,0,12}),"Actual settlement pays the first repeat commission 24 and subsequent commission 12 exactly once");
+                    Check(receipts.SequenceEqual(new[]{1,23,1,11}),"Actual settlement splits the same 24 and 12 total budgets across measured flights and completion");
                     var friend=Wallet("friend");var state=new Multiplayer.HeightMatchSnapshot{roomId="audit-room",phase=Multiplayer.HeightMatchPhase.Results,round=1};
                     state.members.Add(new Multiplayer.HeightMatchMember{id="me",submitted=true,goldUsed=34,roundScore=0});
                     Check(friend.RewardFriendRound(state,"me")==0,"Submitting a zero-height friend result creates no career coins");

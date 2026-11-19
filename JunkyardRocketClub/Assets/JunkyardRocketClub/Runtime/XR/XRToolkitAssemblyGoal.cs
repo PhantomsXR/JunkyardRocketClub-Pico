@@ -42,6 +42,7 @@ namespace JunkyardRocketClub
             if(RoomMode)
             {
                 var f=Club.Friends;if(!string.IsNullOrEmpty(f.BusyError))return f.BusyError;
+                if(f.Network.State?.phase==Multiplayer.HeightMatchPhase.Computing||f.Network.State?.phase==Multiplayer.HeightMatchPhase.Buffering)return "正在准备共同发射";
                 if(f.Network.State?.phase!=Multiplayer.HeightMatchPhase.Building)return "";
                 return f.LimitedMaterials?"材料剩余 "+f.MaterialsRemaining:"预算 "+S.BuildCost+" / "+f.Budget;
             }
@@ -53,7 +54,7 @@ namespace JunkyardRocketClub
             {
                 if(Table.Spatial.Materials.IsOverRecycle(Table.Spatial.Held))return "松手回收";
                 if(Table.Spatial.Sockets.Count==0)return "先装瓶体或连接件";
-                return Table.Spatial.SocketReady?"已对齐 · 松手安装":"靠近亮色接口";
+                return Table.Spatial.BottlePlacementHint??Table.Spatial.FinPlacementHint??(Table.Spatial.SocketReady?"已对齐 · 松手安装":"靠近亮色接口");
             }
             return "";
         }
@@ -90,13 +91,14 @@ namespace JunkyardRocketClub
         Pose GoalPose(float scale)
         {
             var frame=Table.Layout.playSpaceAnchor;float radius=XRToolkitRing.TabletopRadius(scale),halfWidth=(assemblyGoal?.Size.x??320)*.32f*.82f*scale/1000;
-            var center=ringSurface.Transform.position+frame.rotation*new Vector3(-radius-.035f-halfWidth,.13f,.055f);
+            float workspace=XRDisplayPolicy.WorkspaceScale;
+            var center=ringSurface.Transform.position+frame.rotation*new Vector3(-radius-.035f*workspace-halfWidth,.13f*workspace,.055f*workspace);
             return new Pose(center,UserFacingRotation(center));
         }
         void PositionWallet()
         {
             if(walletSurface==null||!walletSurface.Visible)return;
-            float scale=Mathf.Clamp(S.progress.data.uiScale,1,1.5f);var pose=GoalPose(scale);
+            float scale=PresentationScale;var pose=GoalPose(scale);
             // Match the goal card's 18px content inset; leave a 16px gap below
             // its bottom edge. Both poses use the same facing and scale.
             var size=assemblyGoal?.Size??new Vector2(320,172);
@@ -107,7 +109,7 @@ namespace JunkyardRocketClub
         void PositionAssemblyGoal()
         {
             if(assemblyGoal==null||!assemblyGoal.Visible||!goalTether)return;
-            float scale=Mathf.Clamp(S.progress.data.uiScale,1,1.5f);assemblyGoal.Transform.localScale=Vector3.one*.32f*.82f*scale;
+            float scale=PresentationScale;assemblyGoal.Transform.localScale=Vector3.one*.32f*.82f*scale;
             var frame=Table.Layout.playSpaceAnchor;var pose=GoalPose(scale);assemblyGoal.Transform.SetPositionAndRotation(pose.position,pose.rotation);
             var anchor=ringSurface.Transform.position-frame.right*(XRToolkitRing.VisualRadius*.00064f*scale)+Vector3.up*.001f;
             var hook=assemblyGoal.Transform.TransformPoint(new Vector3((assemblyGoal.Size.x*.5f-18)/500,(18-assemblyGoal.Size.y*.5f)/500,0));

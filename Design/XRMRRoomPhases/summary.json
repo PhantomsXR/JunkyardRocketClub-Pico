@@ -1,0 +1,29 @@
+{
+  "scope": "Native MR multiplayer phase presentation and opening-time Rokid near-menu comfort policy",
+  "noBuild": true,
+  "preservedSources": {
+    "XRToolkitBench.cs": true,
+    "XRToolkitPresentation.cs": true,
+    "XRToolkitMaterialPaging.cs": true,
+    "XRToolkitPagingControls.cs": true,
+    "XRNearClickable.cs": true,
+    "XRToolkitDocumentFilter.cs": true,
+    "XRToolkitScrollGesture.cs": true
+  },
+  "checks": {
+    "verification.json": {
+      "passed": true,
+      "count": 158
+    },
+    "rokid-menu-verification.json": {
+      "passed": true,
+      "count": 43
+    },
+    "real-lan-verification.json": {
+      "passed": true,
+      "count": 20
+    }
+  },
+  "hardwareComfortVerified": false,
+  "hardwareComfortNote": "Geometric constraints and near touch are verified in Editor; actual Rokid optical comfort still requires wearing the device."
+}

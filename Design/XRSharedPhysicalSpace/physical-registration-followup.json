@@ -1,0 +1,37 @@
+{
+  "scope": "Investigation of content appearing at reference image instead of original physical placement",
+  "recorded_at": "2026-11-14T18:49:06.084660+08:00",
+  "source_pipeline": {
+    "capture": "inverse(sourceReference.rotation) * (contentWorldPosition - sourceReference.position)",
+    "viewer": "viewerReference.position + viewerReference.rotation * capturedPosition",
+    "confirmed": "Current source preserves content-to-reference offsets; moving only the reference root is not evidence of resetting content position.",
+    "not_confirmed": "No synchronized source-content/reference and receiver-reference/rendered-content measurements from this occurrence are available."
+  },
+  "device_evidence": {
+    "rokid_last_update": "2026-11-14 18:34:56",
+    "phone_last_update": "2026-11-14 18:06:23",
+    "rokid_reference_log": "18:41:31.637 Shared space held in tracked session; epoch=3; reference=(-0.0176, 1.6266, 0.0306)",
+    "calibration_signature": "581bd4d07b0391551e40156110cb4c8328cf20a28449dad9d80c8b21057833f8",
+    "phone_unity_log_available": false,
+    "end_of_readback": "Rokid Wi-Fi ADB became offline; no app installed or restarted."
+  },
+  "calibration": {
+    "preferred_image": "WorkshopCard2",
+    "declared_width_m": 0.15,
+    "declared_height_m": 0.09467681,
+    "user_previous_print_report": "A3, full page",
+    "assessment": "Physical size affects provider pose estimation, but neither a scale mismatch nor the reference-root transform alone proves the cause of this occurrence. Do not change calibration, source placement or world origin as an unverified workaround.",
+    "no_assumed_replacement_size": true
+  },
+  "remaining_evidence": [
+    "CONFIRMED BY USER: both devices observe the same physical image, held fixed throughout localization.",
+    "Actual current full image width and height, excluding paper margin",
+    "Synchronized content/reference transforms on headset and viewer"
+  ],
+  "changes": {
+    "runtime_code": false,
+    "ui_layout_interaction_animation": false,
+    "build_or_install": false
+  },
+  "acceptance": "Unresolved on physical devices. The existing generic capture/render tests do not prove this observed placement is correct. Need actual source content/reference and receiver reference/render transforms to isolate capture, transport and application."
+}

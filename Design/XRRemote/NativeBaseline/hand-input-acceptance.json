@@ -1,0 +1,35 @@
+{
+  "implemented": [
+    "Capture common XR hand gestures and native binary pinch/grip",
+    "Support non-XRController devices including Rokid button-only layouts",
+    "Use runtime interaction aim instead of assuming wrist aim",
+    "Collect each hand independently across running providers",
+    "Ignore stale hand controls after skeleton tracking loss",
+    "Log capture and receipt sequence plus gesture edges"
+  ],
+  "observedDeviceEvidence": {
+    "address": "192.168.31.87:5555",
+    "uplinkLines": 10,
+    "rightHandHad26Joints": true,
+    "pinchValuesInPreviouslyInstalledLogs": false,
+    "hostStateAtInspection": "Editor was not in Play Mode; no active host"
+  },
+  "validation": {
+    "passed": true,
+    "unityNativeFrames": 197,
+    "checks": 248,
+    "noAppBuild": true,
+    "headsetValidated": false,
+    "error": {
+      "message": ""
+    }
+  },
+  "androidCSharpBranches": [
+    "PhantomLab.Remote",
+    "PhantomLab.Remote.Native"
+  ],
+  "hardwareGestureFixValidated": false,
+  "appBuilt": false,
+  "appInstalled": false,
+  "activation": "Update the headset client and use the matching host in Unity Play Mode. Existing installed clients do not automatically receive source changes."
+}

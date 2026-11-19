@@ -1,17 +1,17 @@
 {
-    "synchronousCertificateMilliseconds": 556.6938,
+    "synchronousCertificateMilliseconds": 516.2029,
     "join": {
-        "synchronousCallMilliseconds": 3.0322,
-        "totalMilliseconds": 103.6336,
-        "maxEditorFrameGapMilliseconds": 29.274500000000003,
-        "frames": 6,
+        "synchronousCallMilliseconds": 3.0534000000000003,
+        "totalMilliseconds": 131.4949,
+        "maxEditorFrameGapMilliseconds": 82.256,
+        "frames": 5,
         "loadingVisible": true
     },
     "create": {
-        "synchronousCallMilliseconds": 1.8074000000000001,
-        "totalMilliseconds": 1062.9626,
-        "maxEditorFrameGapMilliseconds": 27.302700000000073,
-        "frames": 75,
+        "synchronousCallMilliseconds": 1.5645,
+        "totalMilliseconds": 619.2177,
+        "maxEditorFrameGapMilliseconds": 34.06030000000001,
+        "frames": 39,
         "loadingVisible": true
     },
     "passed": true,

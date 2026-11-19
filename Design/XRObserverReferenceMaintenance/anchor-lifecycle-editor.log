@@ -1,0 +1,661 @@
+Unity Editor version:    6000.6.5f1 (3ff58d469c8a)
+Branch:                  6000.6/staging
+Build type:              Release
+Batch mode:              YES
+macOS version:           Version 27.0.1 (Build 26A434)
+Darwin version:          27.0.0
+Architecture:            arm64
+Running under Rosetta:   NO
+Available memory:        16384 MB
+Date:                    2026-11-13T13:27:55Z
+VBCSCompilerPreWarmer: watching VBCSCompiler (PID 26656)
+VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 26658)
+VBCSCompiler prewarm took 2.47 ms
+[Licensing::Module] Trying to connect to existing licensing client channel...
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-nswells" at "2026-11-13T13:27:55.469003Z"
+Launching external process: /Applications/Unity/Hub/Editor/6000.6.5f1/Unity.app/Contents/Helpers/PackageManager/Server/UnityPackageManager
+
+COMMAND LINE ARGUMENTS:
+/Applications/Unity/Hub/Editor/6000.6.5f1/Unity.app/Contents/MacOS/Unity
+-batchmode
+-nographics
+-projectPath
+/private/tmp/jrc-maintained-reference-tests
+-runTests
+-testPlatform
+PlayMode
+-testResults
+/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/Design/XRObserverReferenceMaintenance/anchor-lifecycle-tests.xml
+-logFile
+/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/Design/XRObserverReferenceMaintenance/anchor-lifecycle-editor.log
+Successfully changed project path to: /private/tmp/jrc-maintained-reference-tests
+/private/tmp/jrc-maintained-reference-tests
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-remapper-allocator-initial-capacity=32768"
+    "memorysetup-temp-allocator-size-gfx=262144"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-main-allocator-mimalloc-enabled=1"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+Logging is directed to a specific file, skipping project log.
+Player connection [8484290432]  Target information:
+
+Player connection [8484290432]  * "[IP] 192.168.194.18 [Port] 55505 [Flags] 2 [Guid] 1176768046 [EditorId] 1176768046 [Version] 1048832 [Id] OSXEditor(0,NSWellsdeMac-mini.local) [Debug] 1 [PackageName] OSXEditor [ProjectName] Editor" 
+
+Player connection [8484290432]  * "[IP] 192.168.31.202 [Port] 55505 [Flags] 2 [Guid] 1176768046 [EditorId] 1176768046 [Version] 1048832 [Id] OSXEditor(0,NSWellsdeMac-mini.local) [Debug] 1 [PackageName] OSXEditor [ProjectName] Editor" 
+
+Player connection [8484290432]  * "[IP] 198.18.0.1 [Port] 55505 [Flags] 2 [Guid] 1176768046 [EditorId] 1176768046 [Version] 1048832 [Id] OSXEditor(0,NSWellsdeMac-mini.local) [Debug] 1 [PackageName] OSXEditor [ProjectName] Editor" 
+
+Player connection [8484290432] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [8484290432] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+[Package Manager] Connected to IPC stream "Upm-26655" after 0.1 seconds.
+[Licensing::Module] Licensing is not yet initialized.
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.18.3+d7ffd15
+  Session Id:              de55810bdc3f4e81b6faef5640d51a4c
+  Correlation Id:          65e764e65ce3147aedae5dc93cd0403c
+  External correlation Id: 8516781288445732843
+  Machine Id:              yj9z3VTkhW3R5Yi6WCXwEq9vOUE=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-nswells" (connect: 0.00s, validation: 0.00s, handshake: 0.25s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-nswells-notifications" at "2026-11-13T13:27:55.721511Z"
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: ewogICJzdWJzR3JvdXAiIDogInVuaXR5IGVkaXRvciIsCiAgIm5hbWVzcGFjZSIgOiAidW5pdHlfZWRpdG9yIiwKICAidHlwZSIgOiAiRURJVE9SIiwKICAidGFnIiA6ICJVbml0eVBlcnNvbmFsXXXX
+  Product: Unity Personal Version
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.00
+[Licensing::Module] Licensing Background thread has ended after 0.25s
+[Licensing::Module] Licensing is initialized (took 0.05s).
+[Licensing::Client] Successfully resolved entitlement details
+Library Redirect Path: Library/
+Initialising UDS system complete:
+  - System type: Client
+  - Resource namespace: 955b25bb46de3e9d3f1b4628ed5cec6c
+  - Shared memory size: 1073741824
+  - Command buffer id: 1052672
+  - Command buffer size: 8192
+  - Hashmap size: 4194304
+  - Service connected: false
+Launching Unity Data Store - /Applications/Unity/Hub/Editor/6000.6.5f1/Unity.app/Contents/Helpers/Unity.DataStore 
+Unity Data Store artifact dir = Library/DataStore, working dir = /private/tmp/jrc-maintained-reference-testsUnity Data Store running and initialised
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Initialize engine version: 6000.6.5f1 (3ff58d469c8a)
+[EntityIdStore] init: VM path (explicit commit), pageSize=16384, blockCount=262144, entitiesPerBlock=1024, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path /Applications/Unity/Hub/Editor/6000.6.5f1/Unity.app/Contents/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path /private/tmp/jrc-maintained-reference-tests/Assets
+Forcing GfxDevice: Null
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+NullGfxDevice:
+    Version:  NULL 1.0 [1.0]
+    Renderer: Null Device
+    Vendor:   Unity Technologies
+Initialize mono
+Mono path[0] = '/Applications/Unity/Hub/Editor/6000.6.5f1/Unity.app/Contents/Resources/Scripting/Managed'
+Mono path[1] = '/Applications/Unity/Hub/Editor/6000.6.5f1/Unity.app/Contents/Resources/Scripting/BCLExtensions/runtime/netstandard2.1'
+Mono path[2] = '/Applications/Unity/Hub/Editor/6000.6.5f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos'
+Mono config path = '/Applications/Unity/Hub/Editor/6000.6.5f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56655
+CodeReloadManager initialized
+ImportWorker Server TCP listen port: 0
+AcceleratorClientConnectionCallback - disconnected - :0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: /Applications/Unity/Hub/Editor/6000.6.5f1/PlaybackEngines/MacStandaloneSupport/UnityEditor.OSXStandalone.Extensions.dll
+[Licensing::Client] Successfully resolved entitlement details
+Register platform support module: /Applications/Unity/Hub/Editor/6000.6.5f1/PlaybackEngines/AndroidPlayer/UnityEditor.Android.Extensions.dll
+[Licensing::Client] Successfully resolved entitlement details
+Register platform support module: /Applications/Unity/Hub/Editor/6000.6.5f1/PlaybackEngines/iOSSupport/UnityEditor.iOS.Extensions.dll
+Registered in 0.002535 seconds.
+[usbmuxd] Start listen thread
+[usbmuxd] Listen thread started
+[usbmuxd] Send listen message
+Native extension for iOS target not found
+Native extension for Android target not found
+Native extension for OSXStandalone target not found
+Package Manager log level set to [2]
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:False
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  0.309 seconds
+Domain Reload Profiling: 555ms
+	BeginReloadAssembly (60ms)
+		CreateAndSetChildDomain (19ms)
+	RebuildCommonClasses (3ms)
+	RebuildNativeTypeToScriptingClass (9ms)
+	initialDomainReloadingComplete (26ms)
+	LoadAllAssembliesAndSetupDomain (149ms)
+		LoadAssemblies (41ms)
+		TypeCache.Refresh (107ms)
+			TypeCache.ScanAssembly (99ms)
+		AnalyzeDomain (0ms)
+	FinalizeReload (309ms)
+		SetupLoadedEditorAssemblies (0ms)
+			InitializePlatformSupportModulesInManaged (32ms)
+			BeforeProcessingInitializeOnLoad (46ms)
+			ProcessInitializeOnLoadAttributes (40ms)
+			ProcessInitializeOnLoadMethodAttributes (100ms)
+[Licensing::Client] Successfully resolved entitlement details
+Application.AssetDatabase Initial Refresh Start
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 29 packages:
+  Packages from [https://packages.unity.com]:
+    com.unity.xr.arfoundation@6.6.2 (location: /private/tmp/jrc-maintained-reference-tests/Library/PackageCache/com.unity.xr.arfoundation@d57b0b4d336a)
+    com.unity.inputsystem@1.19.0 (location: /private/tmp/jrc-maintained-reference-tests/Library/PackageCache/com.unity.inputsystem@21a28c3a6c83)
+    com.unity.xr.core-utils@2.6.0 (location: /private/tmp/jrc-maintained-reference-tests/Library/PackageCache/com.unity.xr.core-utils@a8b900321199)
+    com.unity.xr.management@4.7.0 (location: /private/tmp/jrc-maintained-reference-tests/Library/PackageCache/com.unity.xr.management@2ad85c7dd480)
+    com.unity.xr.legacyinputhelpers@3.0.1 (location: /private/tmp/jrc-maintained-reference-tests/Library/PackageCache/com.unity.xr.legacyinputhelpers@3f62d634f63b)
+  Built-in packages:
+    com.unity.test-framework@1.8.0 (location: /private/tmp/jrc-maintained-reference-tests/Library/PackageCache/com.unity.test-framework@80f691d4262b)
+    com.unity.ext.nunit@2.1.0 (location: /private/tmp/jrc-maintained-reference-tests/Library/PackageCache/com.unity.ext.nunit@0198eae3b53e)
+    com.unity.modules.imgui@1.0.0 (location: /private/tmp/jrc-maintained-reference-tests/Library/PackageCache/com.unity.modules.imgui)
+    com.unity.modules.jsonserialize@1.0.0 (location: /private/tmp/jrc-maintained-reference-tests/Library/PackageCache/com.unity.modules.jsonserialize)
+    com.unity.modules.uielements@1.0.0 (location: /private/tmp/jrc-maintained-reference-tests/Library/PackageCache/com.unity.modules.uielements)
+    com.unity.ugui@2.6.0 (location: /private/tmp/jrc-maintained-reference-tests/Library/PackageCache/com.unity.ugui@42f0bd825000)
+    com.unity.modules.ui@1.0.0 (location: /private/tmp/jrc-maintained-reference-tests/Library/PackageCache/com.unity.modules.ui)
+    com.unity.mathematics@1.4.0 (location: /private/tmp/jrc-maintained-reference-tests/Library/PackageCache/com.unity.mathematics@8306a64d0cd6)
+    com.unity.editorcoroutines@6.6.0 (location: /private/tmp/jrc-maintained-reference-tests/Library/PackageCache/com.unity.editorcoroutines@8cd72baa102a)
+    com.unity.modules.particlesystem@1.0.0 (location: /private/tmp/jrc-maintained-reference-tests/Library/PackageCache/com.unity.modules.particlesystem)
+    com.unity.modules.unityanalytics@1.0.0 (location: /private/tmp/jrc-maintained-reference-tests/Library/PackageCache/com.unity.modules.unityanalytics)
+    com.unity.modules.unitywebrequest@1.0.0 (location: /private/tmp/jrc-maintained-reference-tests/Library/PackageCache/com.unity.modules.unitywebrequest)
+    com.unity.modules.animation@1.0.0 (location: /private/tmp/jrc-maintained-reference-tests/Library/PackageCache/com.unity.modules.animation)
+    com.unity.modules.physics@1.0.0 (location: /private/tmp/jrc-maintained-reference-tests/Library/PackageCache/com.unity.modules.physics)
+    com.unity.modules.physics2d@1.0.0 (location: /private/tmp/jrc-maintained-reference-tests/Library/PackageCache/com.unity.modules.physics2d)
+    com.unity.modules.androidjni@1.0.0 (location: /private/tmp/jrc-maintained-reference-tests/Library/PackageCache/com.unity.modules.androidjni)
+    com.unity.modules.imageconversion@1.0.0 (location: /private/tmp/jrc-maintained-reference-tests/Library/PackageCache/com.unity.modules.imageconversion)
+    com.unity.modules.hierarchycore@1.0.0 (location: /private/tmp/jrc-maintained-reference-tests/Library/PackageCache/com.unity.modules.hierarchycore)
+    com.unity.modules.xr@1.0.0 (location: /private/tmp/jrc-maintained-reference-tests/Library/PackageCache/com.unity.modules.xr)
+    com.unity.modules.subsystems@1.0.0 (location: /private/tmp/jrc-maintained-reference-tests/Library/PackageCache/com.unity.modules.subsystems)
+    com.unity.modules.audio@1.0.0 (location: /private/tmp/jrc-maintained-reference-tests/Library/PackageCache/com.unity.modules.audio)
+    com.unity.modules.physicscore2d@1.0.0 (location: /private/tmp/jrc-maintained-reference-tests/Library/PackageCache/com.unity.modules.physicscore2d)
+  Local packages:
+    com.jrc.xr-observer@file:/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Packages/com.jrc.xr-observer (location: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Packages/com.jrc.xr-observer)
+    com.jrc.xr-observer.arfoundation@file:/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Packages/com.jrc.xr-observer.arfoundation (location: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Packages/com.jrc.xr-observer.arfoundation)
+[Subsystems] Looking for new subsystems at path /private/tmp/jrc-maintained-reference-tests/Library/PackageCache/com.unity.xr.arfoundation@d57b0b4d336a
+[Subsystems] Novel subsystem found at Library/PackageCache/com.unity.xr.arfoundation@d57b0b4d336a/Runtime/UnitySubsystemsManifest.json
+[Subsystems] Discovering subsystems at path /Applications/Unity/Hub/Editor/6000.6.5f1/Unity.app/Contents/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path /private/tmp/jrc-maintained-reference-tests/Assets
+[Subsystems] Discovering subsystems at path /private/tmp/jrc-maintained-reference-tests/Library/PackageCache/com.unity.xr.arfoundation@d57b0b4d336a
+[Subsystems] No descriptors matched for  examples in Library/PackageCache/com.unity.xr.arfoundation@d57b0b4d336a/Runtime/UnitySubsystemsManifest.json.
+[Subsystems] 1 'inputs' descriptors matched in Library/PackageCache/com.unity.xr.arfoundation@d57b0b4d336a/Runtime/UnitySubsystemsManifest.json
+[Subsystems] No descriptors matched for  displays in Library/PackageCache/com.unity.xr.arfoundation@d57b0b4d336a/Runtime/UnitySubsystemsManifest.json.
+[Subsystems] 1 'meshings' descriptors matched in Library/PackageCache/com.unity.xr.arfoundation@d57b0b4d336a/Runtime/UnitySubsystemsManifest.json
+[Package Manager] Done registering packages in 0.00 seconds
+[ScriptCompilation] Requested script compilation because: AssetDatabase observed changes in script compilation related files
+Starting: /Applications/Unity/Hub/Editor/6000.6.5f1/Unity.app/Contents/Resources/BuildPipeline/bee_backend --ipc --defer-dag-verification --dagfile="Library/Bee/200b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: /private/tmp/jrc-maintained-reference-tests
+DisplayProgressbar: Compiling Scripts
+ExitCode: 0 Duration: 0s593ms
+[           0s] Csc Library/Bee/artifacts/200b0aE.dag/XRObserver.ARFoundation.dll (+2 others) [CacheMiss 58588bd55407b32dc75b5bdb921f4ea300000000000000000000000000000006]
+[420/541    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+[529/541    0s] Csc Library/Bee/artifacts/200b0aE.dag/XRObserver.ARFoundation.dll (+2 others)
+[           0s] Csc Library/Bee/artifacts/200b0aE.dag/XRObserver.ARFoundation.dll (+2 others) [CacheWrite 58588bd55407b32dc75b5bdb921f4ea300000000000000000000000000000006]
+[           0s] Csc Library/Bee/artifacts/200b0aE.dag/XRObserver.ARFoundation.Tests.dll (+2 others) [CacheMiss 9d4e5519587c5a26523064a138fc302900000000000000000000000000000006]
+[           0s] Csc Library/Bee/artifacts/200b0aE.dag/XRObserver.ARFoundation.Editor.dll (+2 others) [CacheMiss 670770f0891ca76bd9aafbf95c4869fd00000000000000000000000000000006]
+[530/541    0s] ILPostProcess Library/Bee/artifacts/200b0aE.dag/post-processed/XRObserver.ARFoundation.dll (+pdb)
+Processing assembly Library/Bee/artifacts/200b0aE.dag/XRObserver.ARFoundation.dll, with 142 defines and 282 references
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+1 processor(s) skipped this assembly
+[531/541    0s] CopyFiles Library/ScriptAssemblies/XRObserver.ARFoundation.pdb
+[532/541    0s] CopyFiles Library/ScriptAssemblies/XRObserver.ARFoundation.dll
+[533/541    0s] Csc Library/Bee/artifacts/200b0aE.dag/XRObserver.ARFoundation.Tests.dll (+2 others)
+[           0s] Csc Library/Bee/artifacts/200b0aE.dag/XRObserver.ARFoundation.Tests.dll (+2 others) [CacheWrite 9d4e5519587c5a26523064a138fc302900000000000000000000000000000006]
+[534/541    0s] ILPostProcess Library/Bee/artifacts/200b0aE.dag/post-processed/XRObserver.ARFoundation.Tests.dll (+pdb)
+Processing assembly Library/Bee/artifacts/200b0aE.dag/XRObserver.ARFoundation.Tests.dll, with 142 defines and 281 references
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+1 processor(s) skipped this assembly
+[535/541    0s] CopyFiles Library/ScriptAssemblies/XRObserver.ARFoundation.Tests.pdb
+[536/541    0s] CopyFiles Library/ScriptAssemblies/XRObserver.ARFoundation.Tests.dll
+[537/541    0s] Csc Library/Bee/artifacts/200b0aE.dag/XRObserver.ARFoundation.Editor.dll (+2 others)
+[           0s] Csc Library/Bee/artifacts/200b0aE.dag/XRObserver.ARFoundation.Editor.dll (+2 others) [CacheWrite 670770f0891ca76bd9aafbf95c4869fd00000000000000000000000000000006]
+[538/541    0s] ILPostProcess Library/Bee/artifacts/200b0aE.dag/post-processed/XRObserver.ARFoundation.Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/200b0aE.dag/XRObserver.ARFoundation.Editor.dll, with 140 defines and 315 references
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+1 processor(s) skipped this assembly
+[539/541    0s] CopyFiles Library/ScriptAssemblies/XRObserver.ARFoundation.Editor.pdb
+[540/541    0s] CopyFiles Library/ScriptAssemblies/XRObserver.ARFoundation.Editor.dll
+*** Tundra build success (0.58 seconds), 13 items updated, 541 evaluated
+AssetDatabase: script compilation time: 0.914302s
+Begin MonoManager ReloadAssembly
+Native extension for iOS target not found
+Native extension for Android target not found
+Native extension for OSXStandalone target not found
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:False
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  0.243 seconds
+Domain Reload Profiling: 621ms
+	BeginReloadAssembly (211ms)
+		DisableScriptedObjects (23ms)
+		CreateAndSetChildDomain (123ms)
+	RebuildCommonClasses (4ms)
+	RebuildNativeTypeToScriptingClass (8ms)
+	initialDomainReloadingComplete (17ms)
+	LoadAllAssembliesAndSetupDomain (137ms)
+		LoadAssemblies (87ms)
+		TypeCache.Refresh (26ms)
+			TypeCache.ScanAssembly (21ms)
+		AnalyzeDomain (9ms)
+			BuildScriptInfoCaches (7ms)
+	FinalizeReload (244ms)
+		SetupLoadedEditorAssemblies (0ms)
+			InitializePlatformSupportModulesInManaged (8ms)
+			BeforeProcessingInitializeOnLoad (48ms)
+			ProcessInitializeOnLoadAttributes (63ms)
+			ProcessInitializeOnLoadMethodAttributes (21ms)
+		AwakeInstancesAfterBackupRestoration (9ms)
+Starting new worker id: 0 with log in /private/tmp/jrc-maintained-reference-tests/Logs/AssetImportWorkerHW0.log
+
+Asset Pipeline Refresh (id=80f877e09c32942259ff2eb877ad56f7): Total: 1.763 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=0 (actual=0, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=400 ms
+		Asset DB Callback time: managed=40 ms, native=5 ms
+		Scripting: domain reloads=1, domain reload time=388 ms, compile time=915 ms, other=11 ms
+		Project Asset Count: scripts=515, non-scripts=362
+		Asset File Changes: new=0, changed=2, moved=0, deleted=0
+		Scan Filter Count: 1
+	InvokePackagesCallback: 4.993ms
+	ApplyChangesToAssetFolders: 0.103ms
+	Scan: 87.679ms
+	Collect global state as custom dependencies: 2.803ms
+	OnSourceAssetsModified: 0.246ms
+	CategorizeScriptCompilationAssets: 5.210ms
+	ProcessAssetsWithTransientArtifactChanges: 11.088ms
+	CategorizeAssets: 6.576ms
+	CompileScripts: 915.046ms
+	ImportOutOfDateAssets: 247.243ms (244.892ms without children)
+		UnloadImportedAssets: 0.935ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.090ms
+		ImportSchedulerStart: 1.325ms
+	PostProcessAllAssets: 41.094ms
+		VCAutoAddAssetPostprocess 0.415ms
+		XRBuildSystem.XRAssetImported 0.067ms
+		MonoPostProcessAllAssets: 40.376ms
+			AssetPostprocessor.OnPostprocessAllAssets 15.882ms
+			StyleCatalogPostProcessor.OnPostprocessAllAssets 5.987ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 3.339ms
+			BuilderAssetPostprocessor.OnPostprocessAllAssets 3.149ms
+			AssetCallbacks.OnPostprocessAllAssets 1.898ms
+			SyncVS.PostprocessSyncProject 1.267ms
+			AssetChangedListener.OnPostprocessAllAssets 0.884ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 0.683ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 0.390ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 0.360ms
+			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 0.280ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 0.251ms
+			EnvironmentAssetPostprocessor.OnPostprocessAllAssets 0.219ms
+			InputActionAssetPostprocessor.OnPostprocessAllAssets 0.179ms
+			AudioMixerPostprocessor.OnPostprocessAllAssets 0.143ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.143ms
+			InputActionJsonNameModifierAssetProcessor.OnPostprocessAllAssets 0.126ms
+			AssetEvents.OnPostprocessAllAssets 0.122ms
+			TMPro_TexturePostProcessor.OnPostprocessAllAssets 0.118ms
+			ProjectSettingsPostprocessor.OnPostprocessAllAssets 0.107ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.093ms
+			SpeedTreePostProcessor.OnPostprocessAllAssets 0.070ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.066ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.060ms
+			ThemePostprocessor.OnPostprocessAllAssets 0.060ms
+			ConfigAssetsTracker.OnPostprocessAllAssets 0.053ms
+	PostAssetChangesProfiler: 1.062ms
+	UnloadStreamsBegin: 0.691ms
+	GenerateScriptTypeHashes: 0.984ms
+	GenerateScriptTypeSerializationHashes: 2.018ms
+	Untracked: 437.900ms
+
+Application.AssetDatabase Initial Refresh End
+Scanning for USB devices : 0.211ms
+Initializing Unity extensions:
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-jrc-maintained-reference-tests
+Unloading 9 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 2037 unused Assets / (1.8 MB). Loaded Objects now: 2779.
+Memory consumption went from 157.7 MB to 155.9 MB.
+Total: 4.584166 ms (FindLiveObjects: 0.157917 ms CreateObjectMapping: 0.033250 ms MarkObjects: 3.826833 ms  DeleteObjects: 0.516459 ms)
+
+[Project] Loading completed in 3.142 seconds
+	Project init time: 				2.784 seconds
+		Template init time: 		0.000 seconds
+		Package Manager init time: 		0.169 seconds
+		Asset Database init time: 		0.104 seconds
+		Global illumination init time: 	0.000 seconds
+		Assemblies load time: 			0.568 seconds
+		Unity extensions init time: 	0.003 seconds
+		Asset Database refresh time: 	1.763 seconds
+	Scene opening time: 			0.300 seconds
+##utp:{"type":"ProjectInfo","version":2,"phase":"Immediate","time":1794576478605,"processId":26655,"projectLoad":3.1415308750000004,"projectInit":2.784449541,"templateInit":0.0,"packageManagerInit":0.168969833,"assetDatabaseInit":0.103648792,"globalIlluminationInit":0.000493208,"assembliesLoad":0.568482125,"unityExtensionsInit":0.002869583,"assetDatabaseRefresh":1.763410125,"sceneOpening":0.299631333}
+##utp:{"type":"EditorInfo","version":2,"phase":"Immediate","time":1794576478605,"processId":26655,"editorVersion":"6000.6.5f1 (3ff58d469c8a)","branch":"6000.6/staging","buildType":"Release","platform":"OSX"}
+[Licensing::Client] Successfully resolved entitlement details
+Running tests for ExecutionSettings with details:
+targetPlatform = 
+playerHeartbeatTimeout = 600
+filters[0] = 
+   Filter with settings:
+   testMode = PlayMode
+   targetPlatform = 
+   testNames = null
+   groupNames = null
+   categoryNames = null
+   assemblyNames = null
+ignoreTests = {}
+featureFlags = null
+
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.TestTools.TestRunner.CommandLineTest.Executer:InitializeAndExecuteRun (string[]) (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/CommandLineTest/Executer.cs:53)
+UnityEditor.TestTools.TestRunner.CommandLineTest.TestStarter:InitializeAndExecuteRun () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/CommandLineTest/TestStarter.cs:64)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions () (at /Users/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:412)
+
+(Filename: ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/CommandLineTest/Executer.cs Line: 53)
+
+[UnityConnectServicesConfig] config is NOT valid, switching to default
+Created GICache directory at /Users/nswells/Library/Caches/com.unity3d.UnityEditor/GiCache. Took: 0.003s, timestamps: [3.142 - 3.145]
+Unloading 8 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 3000.
+Memory consumption went from 154.8 MB to 154.8 MB.
+Total: 4.884250 ms (FindLiveObjects: 0.110875 ms CreateObjectMapping: 0.016791 ms MarkObjects: 4.693958 ms  DeleteObjects: 0.012917 ms)
+
+Importing 'GUID: 3a79579cd5e984701b1aef185a27fd60 - Path: Assets/InitTestScene987597a4-1e3f-4ded-9f85-91f76bed4e50.unity' with importer (DefaultImporter)
+Imported 'GUID: 3a79579cd5e984701b1aef185a27fd60' -> (Import Result ID: '9c94545272080f086dbbaff528d9fc11') in 0.002 seconds [static dependencies only]. Details - ImportResultOutputID=38ae9f7131c78419739998308724f9cf DependenciesID=25fb794ccc094c7f05507d113082e8f5 StaticDependenciesID=c65d70df4850523ea7731a398630363e 
+Asset Pipeline Refresh (id=44e3fcba27b494c41acb819059e8e118): Total: 0.009 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Thread 0x17400b000 may have been prematurely finalized
+Reloading assemblies for play mode.
+Reloading assemblies after forced synchronous recompile.
+Begin MonoManager ReloadAssembly
+Worker ready: AssetImportWorkerHW0 0
+Native extension for iOS target not found
+Native extension for Android target not found
+Native extension for OSXStandalone target not found
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:False
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  0.319 seconds
+Domain Reload Profiling: 558ms
+	BeginReloadAssembly (139ms)
+		DisableScriptedObjects (50ms)
+		CreateAndSetChildDomain (36ms)
+	RebuildCommonClasses (4ms)
+	RebuildNativeTypeToScriptingClass (8ms)
+	initialDomainReloadingComplete (17ms)
+	LoadAllAssembliesAndSetupDomain (71ms)
+		LoadAssemblies (41ms)
+		TypeCache.Refresh (5ms)
+		AnalyzeDomain (2ms)
+	FinalizeReload (319ms)
+		SetupLoadedEditorAssemblies (0ms)
+			InitializePlatformSupportModulesInManaged (9ms)
+			BeforeProcessingInitializeOnLoad (45ms)
+			ProcessInitializeOnLoadAttributes (58ms)
+			ProcessInitializeOnLoadMethodAttributes (58ms)
+		AwakeInstancesAfterBackupRestoration (17ms)
+No restricted APIs configured; Validation skipped.
+Checking 1 assemblies for restricted APIs found 0 usage(s) in 1 ms
+
+Asset Pipeline Refresh (id=b6d27e6be80db4bdb8bf8f6779d28ca2): Total: 0.673 seconds - Initiated by StopAssetImportingV2(ForceSynchronousImport | ForceDomainReload)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=0 (actual=0, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=361 ms
+		Asset DB Callback time: managed=42 ms, native=17 ms
+		Scripting: domain reloads=1, domain reload time=251 ms, compile time=1 ms, other=0 ms
+		Project Asset Count: scripts=515, non-scripts=363
+		Asset File Changes: new=0, changed=0, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokePackagesCallback: 0.815ms
+	ApplyChangesToAssetFolders: 0.066ms
+	Collect global state as custom dependencies: 0.208ms
+	ProcessAssetsWithTransientArtifactChanges: 23.294ms
+	CategorizeAssets: 4.150ms
+	CompileScripts: 0.911ms
+	ImportOutOfDateAssets: 320.342ms (320.080ms without children)
+		CollectScriptTypesHashes: 0.052ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.080ms
+		ImportSchedulerStart: 0.102ms
+	PostProcessAllAssets: 59.326ms
+		PostProcessCallbackCreateDeferredMaterials 1.917ms
+		ShaderAssetModifiedCallback 1.139ms
+		AssemblyValidation.PostprocessAllAssets 1.038ms
+		RaytracingShaderImportPostprocess 1.020ms
+		ComputeShaderImportPostprocess 1.003ms
+		SpeedTreeImporter.PostprocessAllAssets 0.890ms
+		LocalizationDatabase.AssetDatabasePostprocessCallback 0.530ms
+		BlockShaderImporter.PostprocessAllAssets 0.483ms
+		MonoPostProcessAllAssets: 42.341ms
+			StyleCatalogPostProcessor.OnPostprocessAllAssets 6.449ms
+			AssetPostprocessor.OnPostprocessAllAssets 5.845ms
+			InputActionAssetPostprocessor.OnPostprocessAllAssets 5.082ms
+			InputActionJsonNameModifierAssetProcessor.OnPostprocessAllAssets 5.054ms
+			BuilderAssetPostprocessor.OnPostprocessAllAssets 3.505ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 2.839ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 2.207ms
+			AssetChangedListener.OnPostprocessAllAssets 2.136ms
+			AssetCallbacks.OnPostprocessAllAssets 1.557ms
+			SyncVS.PostprocessSyncProject 0.621ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 0.587ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 0.542ms
+			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 0.237ms
+			ProjectSettingsPostprocessor.OnPostprocessAllAssets 0.139ms
+			AudioMixerPostprocessor.OnPostprocessAllAssets 0.133ms
+			TMPro_TexturePostProcessor.OnPostprocessAllAssets 0.130ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.123ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 0.120ms
+			AssetEvents.OnPostprocessAllAssets 0.110ms
+			ThemePostprocessor.OnPostprocessAllAssets 0.086ms
+			SpeedTreePostProcessor.OnPostprocessAllAssets 0.084ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.071ms
+			EnvironmentAssetPostprocessor.OnPostprocessAllAssets 0.067ms
+			ConfigAssetsTracker.OnPostprocessAllAssets 0.060ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.055ms
+	PostAssetChangesProfiler: 0.866ms
+	GenerateScriptTypeHashes: 0.980ms
+	GenerateScriptTypeSerializationHashes: 1.881ms
+	Untracked: 262.070ms
+
+Loaded scene 'Temp/__Backupscenes/0.backup'
+	Deserialize:            0.449 ms
+	Integration:            13.894 ms
+	Integration of assets:  0.001 ms
+	Thread Wait Time:       0.006 ms
+	Total Operation Time:   14.350 ms
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[Licensing::Client] Successfully resolved entitlement details
+No Camera Floor Offset GameObject specified for XR Origin, using attached GameObject.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+UnityEngine.Debug:LogWarning (object,UnityEngine.Object)
+Unity.XR.CoreUtils.XROrigin:Awake () (at ./Library/PackageCache/com.unity.xr.core-utils@a8b900321199/Runtime/XROrigin.cs:527)
+UnityEngine.GameObject:Internal_AddComponentWithType (System.Type)
+UnityEngine.GameObject:AddComponent (System.Type) (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/GameObject.bindings.cs:264)
+UnityEngine.GameObject:.ctor (string,System.Type[]) (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/GameObject.bindings.cs:428)
+XRObserver.ARFoundation.Tests.ObserverAnchorLifecycleTests/<MaintainsNativeAnchorAndRejectsLateCreation>d__1:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Packages/com.jrc.xr-observer.arfoundation/Tests/Runtime/ObserverAnchorLifecycleTests.cs:42)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.TestTools.EnumerableTestMethodCommand:AdvanceEnumerator (System.Collections.IEnumerator) (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:64)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:47)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand/<ExecuteEnumerable>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:66)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<NUnit.Framework.ITestAction>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<UnityEngine.TestTools.IOuterUnityTestAction>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.RetryCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/RetryCommand.cs:37)
+UnityEngine.TestTools.RepeatCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/RepeatCommand.cs:36)
+UnityEngine.TestTools.IgnoreTestCommand/<ExecuteEnumerable>d__3:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/IgnoreTestCommand.cs:42)
+UnityEngine.TestTools.StrictCheckCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/StrictCheckCommand.cs:29)
+UnityEngine.TestTools.Utils.CoroutineRunner/<WrapEnumeratorForChecks>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/Utils/CoroutineRunner.cs:58)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: ./Library/PackageCache/com.unity.xr.core-utils@a8b900321199/Runtime/XROrigin.cs Line: 527)
+
+No Main Camera is found for XR Origin, please assign the Camera field manually.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+UnityEngine.Debug:LogWarning (object,UnityEngine.Object)
+Unity.XR.CoreUtils.XROrigin:Awake () (at ./Library/PackageCache/com.unity.xr.core-utils@a8b900321199/Runtime/XROrigin.cs:537)
+UnityEngine.GameObject:Internal_AddComponentWithType (System.Type)
+UnityEngine.GameObject:AddComponent (System.Type) (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/GameObject.bindings.cs:264)
+UnityEngine.GameObject:.ctor (string,System.Type[]) (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/GameObject.bindings.cs:428)
+XRObserver.ARFoundation.Tests.ObserverAnchorLifecycleTests/<MaintainsNativeAnchorAndRejectsLateCreation>d__1:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Packages/com.jrc.xr-observer.arfoundation/Tests/Runtime/ObserverAnchorLifecycleTests.cs:42)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.TestTools.EnumerableTestMethodCommand:AdvanceEnumerator (System.Collections.IEnumerator) (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:64)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:47)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand/<ExecuteEnumerable>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:66)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<NUnit.Framework.ITestAction>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<UnityEngine.TestTools.IOuterUnityTestAction>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.RetryCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/RetryCommand.cs:37)
+UnityEngine.TestTools.RepeatCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/RepeatCommand.cs:36)
+UnityEngine.TestTools.IgnoreTestCommand/<ExecuteEnumerable>d__3:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/IgnoreTestCommand.cs:42)
+UnityEngine.TestTools.StrictCheckCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/StrictCheckCommand.cs:29)
+UnityEngine.TestTools.Utils.CoroutineRunner/<WrapEnumeratorForChecks>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/Utils/CoroutineRunner.cs:58)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: ./Library/PackageCache/com.unity.xr.core-utils@a8b900321199/Runtime/XROrigin.cs Line: 537)
+
+No active UnityEngine.XR.ARSubsystems.XRAnchorSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:LogWarning (object)
+UnityEngine.XR.ARFoundation.SubsystemLifecycleManager`3<UnityEngine.XR.ARSubsystems.XRAnchorSubsystem, UnityEngine.XR.ARSubsystems.XRAnchorSubsystemDescriptor, UnityEngine.XR.ARSubsystems.XRAnchorSubsystem/Provider>:GetActiveSubsystemInstance () (at ./Library/PackageCache/com.unity.xr.arfoundation@d57b0b4d336a/Runtime/ARFoundation/Common/SubsystemLifecycleManager.cs:45)
+UnityEngine.XR.ARFoundation.SubsystemLifecycleManager`3<UnityEngine.XR.ARSubsystems.XRAnchorSubsystem, UnityEngine.XR.ARSubsystems.XRAnchorSubsystemDescriptor, UnityEngine.XR.ARSubsystems.XRAnchorSubsystem/Provider>:EnsureSubsystemInstanceSet () (at ./Library/PackageCache/com.unity.xr.arfoundation@d57b0b4d336a/Runtime/ARFoundation/Common/SubsystemLifecycleManager.cs:55)
+UnityEngine.XR.ARFoundation.SubsystemLifecycleManager`3<UnityEngine.XR.ARSubsystems.XRAnchorSubsystem, UnityEngine.XR.ARSubsystems.XRAnchorSubsystemDescriptor, UnityEngine.XR.ARSubsystems.XRAnchorSubsystem/Provider>:OnEnable () (at ./Library/PackageCache/com.unity.xr.arfoundation@d57b0b4d336a/Runtime/ARFoundation/Common/SubsystemLifecycleManager.cs:64)
+UnityEngine.XR.ARFoundation.ARTrackableManager`5<UnityEngine.XR.ARSubsystems.XRAnchorSubsystem, UnityEngine.XR.ARSubsystems.XRAnchorSubsystemDescriptor, UnityEngine.XR.ARSubsystems.XRAnchorSubsystem/Provider, UnityEngine.XR.ARSubsystems.XRAnchor, UnityEngine.XR.ARFoundation.ARAnchor>:OnEnable () (at ./Library/PackageCache/com.unity.xr.arfoundation@d57b0b4d336a/Runtime/ARFoundation/Common/TrackingSubsystem/ARTrackableManager.cs:99)
+UnityEngine.GameObject:Internal_AddComponentWithType (System.Type)
+UnityEngine.GameObject:AddComponent (System.Type) (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/GameObject.bindings.cs:264)
+UnityEngine.GameObject:AddComponent<UnityEngine.XR.ARFoundation.ARAnchorManager> () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/GameObject.bindings.cs:269)
+XRObserver.ARFoundation.Tests.ObserverAnchorLifecycleTests/<MaintainsNativeAnchorAndRejectsLateCreation>d__1:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Packages/com.jrc.xr-observer.arfoundation/Tests/Runtime/ObserverAnchorLifecycleTests.cs:42)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.TestTools.EnumerableTestMethodCommand:AdvanceEnumerator (System.Collections.IEnumerator) (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:64)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:47)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand/<ExecuteEnumerable>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:66)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<NUnit.Framework.ITestAction>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<UnityEngine.TestTools.IOuterUnityTestAction>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.RetryCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/RetryCommand.cs:37)
+UnityEngine.TestTools.RepeatCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/RepeatCommand.cs:36)
+UnityEngine.TestTools.IgnoreTestCommand/<ExecuteEnumerable>d__3:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/IgnoreTestCommand.cs:42)
+UnityEngine.TestTools.StrictCheckCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/StrictCheckCommand.cs:29)
+UnityEngine.TestTools.Utils.CoroutineRunner/<WrapEnumeratorForChecks>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/Utils/CoroutineRunner.cs:58)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: ./Library/PackageCache/com.unity.xr.arfoundation@d57b0b4d336a/Runtime/ARFoundation/Common/SubsystemLifecycleManager.cs Line: 45)
+
+Saving results to: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/Design/XRObserverReferenceMaintenance/anchor-lifecycle-tests.xml
+Thread 0x177e53000 may have been prematurely finalized
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Temp/__Backupscenes/0.backup'
+	Deserialize:            0.240 ms
+	Integration:            3.395 ms
+	Integration of assets:  0.001 ms
+	Thread Wait Time:       0.006 ms
+	Total Operation Time:   3.642 ms
+Unloading 1659 unused Assets / (0.5 MB). Loaded Objects now: 2942.
+Memory consumption went from 140.1 MB to 139.6 MB.
+Total: 4.568000 ms (FindLiveObjects: 0.143125 ms CreateObjectMapping: 0.028500 ms MarkObjects: 4.188459 ms  DeleteObjects: 0.156791 ms)
+
+[Licensing::Client] Successfully resolved entitlement details
+Unloading 4 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 3014.
+Memory consumption went from 148.7 MB to 148.7 MB.
+Total: 4.506708 ms (FindLiveObjects: 0.098541 ms CreateObjectMapping: 0.017167 ms MarkObjects: 4.339417 ms  DeleteObjects: 0.002333 ms)
+
+Asset Pipeline Refresh (id=de0e354172cc84922aef44088b51960e): Total: 0.006 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+DisplayProgressbar: Undo
+Test run completed. Exiting with code 0 (Ok). Run completed.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.TestTools.TestRunner.CommandLineTest.Executer:ExitApplication (UnityEditor.TestTools.TestRunner.CommandLineTest.Executer/ReturnCodes,string) (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/CommandLineTest/Executer.cs:81)
+UnityEditor.TestTools.TestRunner.CommandLineTest.Executer:ExitIfRunIsCompleted () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/CommandLineTest/Executer.cs:74)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions () (at /Users/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:412)
+
+(Filename: ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/CommandLineTest/Executer.cs Line: 81)
+
+MonoPathRemapper: Attempts to remap: 16184; Successful remaps: 30
+Serialized file version minimum: 23, current 23
+Thread 0x178c37000 may have been prematurely finalized
+Killing ADB server in 0.049664 seconds.
+Importing 'GUID: 00000000000000004000000000000000 - Path: ProjectSettings/ProjectSettings.asset' with importer (LibraryAssetImporter)
+Imported 'GUID: 00000000000000004000000000000000' -> (Import Result ID: 'ff62d1d34a59c4156072668a078ecbb6') in 0.002 seconds [static dependencies only]. Details - ImportResultOutputID=054c890a8f4b6dddbea933bc5e4b7df4 DependenciesID=712924bb387c5a0f8675c5920af34ea8 StaticDependenciesID=dcf8062d01106b030cde9a4b4226b3ef 
+Asset Pipeline Refresh (id=8af6358c6e5ce44dbae108ec8d539f9e): Total: 0.006 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+Thread 0x170c03000 may have been prematurely finalized
+Thread 0x170b77000 may have been prematurely finalized
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+[Licensing::IpcConnector] LicenseClient-nswells-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-nswells channel disconnected successfully.
+Shut down UDS service system complete
+Lingering sessions upon destruction of worker manager
+Unity Data Store service was successfully shut down
+UDS shutting down local client system
+AcceleratorClientConnectionCallback - disconnected - :0
+Cleanup mono
+CodeReloadManager destroyed
+debugger-agent: Unable to listen on 44
+[usbmuxd] Stop listen thread
+[usbmuxd] Error: 
+[usbmuxd] Listen thread exiting
+VBCSCompilerPreWarmer: requested VBCSCompiler shutdown

@@ -140,6 +140,7 @@ namespace JunkyardRocketClub
                 var instance=Object.Instantiate(def.visualPrefab,parent,false);
                 instance.name="Visual "+def.title;
                 if(def.id.Length>0&&char.IsLetter(def.id[0]))instance.transform.localScale=Vector3.Scale(instance.transform.localScale,def.visualScale);
+                if(def.kind==PartKind.Fin)WorkshopFinFinish.Apply(def,instance.transform);
                 var owner=parent.GetComponent<WorkshopPart>();
                 if(def.kind==PartKind.Bottle&&owner)
                     instance.AddComponent<WorkshopBottleLiquid>().Setup(owner,def.height/Mathf.Max(.01f,instance.transform.localScale.y),def.model=="BottleLarge"?.062f:.052f);

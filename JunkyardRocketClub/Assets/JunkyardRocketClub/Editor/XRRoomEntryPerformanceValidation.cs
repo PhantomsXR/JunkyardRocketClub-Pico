@@ -1,3 +1,4 @@
+using XRObserver.Transport;
 #if UNITY_EDITOR
 using System;
 using System.IO;
@@ -33,12 +34,12 @@ namespace JunkyardRocketClub.Editor
                 }
                 await entry;result.frames=Time.frameCount-frame;result.totalMilliseconds=timer.Elapsed.TotalMilliseconds;return result;
             }
-            HeightLanSession Peer(string name){var peer=new GameObject(name).AddComponent<HeightLanSession>();peer.Configure(s.shop.catalog,WorkshopAssets.Active.matchWorld);return peer;}
+            HeightLanSession Peer(string name){var peer=new GameObject(name).AddComponent<HeightLanSession>();peer.Configure(s.shop.catalog,WorkshopAssets.Active.matchWorld,Resources.Load<RocketWeatherLibrary>(RocketWeatherLibrary.Resource));return peer;}
             string Loopback(HeightLanSession net){var invite=new Uri(net.Invite);return HeightLanSession.MakeInvite("127.0.0.1",invite.Port,invite.AbsolutePath.Trim('/'));}
             try
             {
                 // Reproduce the old RSA work once, under an isolated Editor fixture.
-                var timer=Stopwatch.StartNew();using(var baseline=new HeightLanServer())check(baseline.CreationThreadId==Thread.CurrentThread.ManagedThreadId,"The baseline reproduces synchronous room certificate initialization on the caller thread");metrics.synchronousCertificateMilliseconds=timer.Elapsed.TotalMilliseconds;
+                var timer=Stopwatch.StartNew();using(var baseline=new ObserverTlsServer(XRObserver.Security.BouncyCastleObserverCertificate.Create))check(baseline.CreationThreadId==Thread.CurrentThread.ManagedThreadId,"The baseline reproduces synchronous room certificate initialization on the caller thread");metrics.synchronousCertificateMilliseconds=timer.Elapsed.TotalMilliseconds;
                 authority=Peer("Entry performance authority");await authority.Host("性能房主","2468");await Until(()=>authority.Connected,"Authority did not connect",12);
                 check(authority.TransportInitializedOffThread,"Both game and voice endpoints initialize off Unity's main thread before welcome");
                 metrics.join=await Measure(()=>friends.Enter(false,Loopback(authority),"性能来宾","2468"));
@@ -59,13 +60,13 @@ namespace JunkyardRocketClub.Editor
                 invalid=Peer("Wrong-password entry fixture");await invalid.Join(Loopback(host),"错误密码来宾","0000");await Until(()=>invalid.Failure!=null,"Wrong password was not rejected",10);
                 check(invalid.Failure.Contains("密码")&&host.State.members.Count==1,"Async initialization preserves password rejection and room membership");invalid.Dispose();UnityEngine.Object.Destroy(invalid.gameObject);invalid=null;
                 var endpoint=new Uri(Loopback(host));string pin=endpoint.AbsolutePath.Trim('/');pin=(pin[0]=='a'?"b":"a")+pin.Substring(1);bool rejected=false;
-                using(var timeout=new CancellationTokenSource(8000))try{using(var wrong=await HeightLanConnection.Connect("127.0.0.1",endpoint.Port,pin,timeout.Token)){} }catch(AuthenticationException){rejected=true;}
+                using(var timeout=new CancellationTokenSource(8000))try{using(var wrong=await ObserverTlsConnection.Connect("127.0.0.1",endpoint.Port,pin,timeout.Token)){} }catch(AuthenticationException){rejected=true;}
                 check(rejected&&host.Connected,"The transport still rejects the wrong full certificate pin without affecting the room");
                 cancelled=Peer("Cancelled room creation fixture");var pending=cancelled.Host("取消创建");bool duplicate=false;
                 try{await cancelled.Host("重复创建");}catch(InvalidOperationException){duplicate=true;}cancelled.Dispose();bool stopped=false;
                 try{await pending;}catch(OperationCanceledException){stopped=true;}
                 check(duplicate&&stopped&&!cancelled.IsHost,"Duplicate and cancelled asynchronous room creation cannot publish a late server");
-                using(var draining=await HeightLanServer.StartAsync(CancellationToken.None))
+                using(var draining=await ObserverTlsServer.StartAsync(XRObserver.Security.BouncyCastleObserverCertificate.Create,CancellationToken.None))
                 {
                     var clients=new[]{new TcpClient(),new TcpClient(),new TcpClient()};
                     try
@@ -84,6 +85,7 @@ namespace JunkyardRocketClub.Editor
             }
             finally
             {
+                File.WriteAllText(Path.Combine(output,"network-diagnostics.txt"),string.Join("\n\n",new[]{authority,invalid,cancelled}.Where(p=>p).Select(p=>p.Diagnostics+" failure="+p.Failure+" spectator="+p.SpectatorHost?.Failure)));
                 friends.Leave();foreach(var peer in new[]{authority,invalid,cancelled})if(peer){peer.Dispose();UnityEngine.Object.Destroy(peer.gameObject);}voice.CaptureAllowed=capture;
                 File.WriteAllText(Path.Combine(output,"metrics.json"),JsonUtility.ToJson(metrics,true));
             }

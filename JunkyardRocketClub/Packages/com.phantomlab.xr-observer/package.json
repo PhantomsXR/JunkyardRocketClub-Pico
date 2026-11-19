@@ -1,0 +1,39 @@
+{
+  "name": "com.phantomlab.xr-observer",
+  "version": "0.3.0",
+  "displayName": "PhantomLab XR Observer Core",
+  "description": "Project-independent, read-only Unity XR spectator integration. Per-project viewer content; no game dependency.",
+  "unity": "2022.3",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "com.unity.modules.animation": "1.0.0",
+    "com.unity.modules.particlesystem": "1.0.0",
+    "com.unity.modules.physics": "1.0.0",
+    "com.unity.modules.physics2d": "1.0.0",
+    "com.unity.modules.androidjni": "1.0.0",
+    "com.unity.modules.ui": "1.0.0",
+    "com.unity.modules.uielements": "1.0.0",
+    "com.unity.modules.imageconversion": "1.0.0"
+  },
+  "keywords": [
+    "xr",
+    "spectator",
+    "mixed-reality",
+    "observer"
+  ],
+  "author": {
+    "name": "PhantomLab"
+  },
+  "samples": [
+    {
+      "displayName": "Existing app integration",
+      "description": "Explicit calls from the application own connection/placement flow; no automatic host UI.",
+      "path": "Samples~/Integration"
+    },
+    {
+      "displayName": "Fixed Camera AprilTag",
+      "description": "Desktop RGB camera, single-tag calibration, and a standalone Unity overlay.",
+      "path": "Samples~/FixedCameraAprilTag"
+    }
+  ]
+}

@@ -23,7 +23,7 @@ namespace JunkyardRocketClub
         }
         (string id,string title,string icon)[] MenuEntries()
         {
-            var entries=RoomMode?new[]{("room-members","成员","users"),("room-invite","邀请","plus"),("room-rules","规则","book"),("settings-open","帮助","help"),("room-leave","离开房间","exit")}:
+            var entries=RoomMode?new[]{("room-members","成员","users"),("room-rules","规则","book"),("settings-open","帮助","help"),("room-leave","离开房间","exit")}:
                 new[]{("ranking-open","俱乐部","users"),("collection-open","蓝图","book"),("friends-open","多人","account"),("avatar-open","形象","account"),("settings-open","帮助","help"),("goal-open","目标","target"),("play-mode","模式","grid")};
             if(RoomMode&&Club.Friends.InRoom&&Club.Friends.Network.State.mode==Multiplayer.HeightMatchMode.TeamCoop)entries=entries.Concat(new[]{("room-teams","换队","users")}).ToArray();
             if(FreeRoomActive)entries=entries.Where(e=>e.Item1!="friends-open").ToArray();
@@ -37,6 +37,7 @@ namespace JunkyardRocketClub
             var entries=all.Skip(menuPage*4).Take(4).ToArray();
             for(int i=0;i<entries.Length;i++){var e=entries[i];Tile(row,e.id,e.title,e.icon,radius,(i-(entries.Length-1)*.5f)*14,()=>OpenUtility(e.id));}
             BuildRowPager("menu",menuPage,pages,delta=>{int page=Mathf.Clamp(menuPage+delta,0,pages-1);if(page==menuPage||rowChanging||rowEntering||pageSliding)return;ClosePopover();menuPage=page;RequestRow("menu",true);});
+            PrepareRokidMenuPlacement();
         }
         void RefreshRowPager(string prefix,int page,int pages)
         {

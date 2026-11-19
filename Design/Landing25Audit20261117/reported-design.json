@@ -1,0 +1,51 @@
+{
+  "name": "B01 reported landing case",
+  "liquid": "water",
+  "tape": "",
+  "gasId": "air",
+  "favorite": false,
+  "libraryId": "",
+  "bestHeight": 0.0,
+  "nodes": [],
+  "nozzleMode": 1,
+  "version": 1,
+  "preparedPressure": 61.0,
+  "saved": true,
+  "fill": 0.30000001192092896,
+  "power": 0.6499999761581421,
+  "launchAngle": 0.0,
+  "pieces": [
+    {
+      "id": "B01",
+      "slot": -1,
+      "freePose": false,
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "id": "P01",
+      "slot": 101,
+      "freePose": true,
+      "position": {
+        "x": 0.0,
+        "y": -0.17499999701976776,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      }
+    }
+  ]
+}

@@ -13,9 +13,13 @@ namespace JunkyardRocketClub
         public int sequence;
         // 0: legacy floor coordinates; 1: the sender's assembly workstation, in metres.
         public int reference;
+        public XRSharedPoseFrame space;
         public string avatarId;
         public XRAvatarRecipe appearance;
         public bool customAvatar;
+        // Observer metadata belongs to its own payload; never mutate the gameplay stream.
+        internal XRTabletopPose WithSpatialFrame(XRSharedPoseFrame frame)
+        {var copy=(XRTabletopPose)MemberwiseClone();copy.space=frame;return copy;}
         public string MessageType=>reference==1?"xr-tabletop-pose-v2":"xr-tabletop-pose-v1";
         public bool headTracked,leftTracked,rightTracked,leftController,rightController;
         public Vector3 head,left,right;
@@ -28,7 +32,7 @@ namespace JunkyardRocketClub
             bool Hand(bool tracked,bool controller,string packed,int mask)=>
                 (!controller||tracked)&&(!controller||mask==0)&&
                 (tracked||mask==0)&&XRAvatarHandCodec.Decode(packed,mask);
-            return sequence>=0&&XRAvatarCatalog.ValidId(avatarId)&&(!customAvatar||appearance!=null&&appearance.Valid())&&(reference==0||reference==1)&&Position(head)&&Position(left)&&Position(right)&&Rotation(headRotation)&&Rotation(leftRotation)&&Rotation(rightRotation)&&
+            return sequence>=0&&XRAvatarCatalog.ValidId(avatarId)&&(!customAvatar||appearance!=null&&appearance.Valid())&&(reference==0||reference==1)&&(space==null||reference==1&&space.Valid())&&Position(head)&&Position(left)&&Position(right)&&Rotation(headRotation)&&Rotation(leftRotation)&&Rotation(rightRotation)&&
                 Hand(leftTracked,leftController,leftJoints,leftJointMask)&&Hand(rightTracked,rightController,rightJoints,rightJointMask);
         }
     }
@@ -44,6 +48,7 @@ namespace JunkyardRocketClub
         public XRRoomVoice Voice {get;private set;}
         public int AvatarCount=>avatars.Count;
         public IReadOnlyDictionary<string,XRTabletopAvatar> Avatars=>avatars;
+        public Transform CaptureReference=>reference;
         public void Setup(XRTabletopWorkshop owner)
         {
             table=owner;Voice=gameObject.AddComponent<XRRoomVoice>();Voice.Setup(table);PoseSource=new XRNativeAvatarPoseSource(table.Session.rig);
@@ -54,7 +59,14 @@ namespace JunkyardRocketClub
         public XRTabletopPose Capture()
         {
             reference.SetPositionAndRotation(table.Layout.assemblyAnchor.position,table.Layout.playSpaceAnchor.rotation);
-            var pose=PoseSource.Read(reference,++sequence);if(pose!=null){pose.appearance=XRAvatarSelection.Recipe;pose.customAvatar=pose.appearance!=null;pose.avatarId=pose.customAvatar?"crew":XRAvatarSelection.Id;}return pose;
+            // Keep the existing workstation frame, regardless of card availability.
+            // The observer adapter records this frame's actual world scale separately.
+            reference.localScale=Vector3.one;
+            var pose=PoseSource.Read(reference,++sequence);if(pose!=null)
+            {
+                pose.appearance=XRAvatarSelection.Recipe;pose.customAvatar=pose.appearance!=null;pose.avatarId=pose.customAvatar?"crew":XRAvatarSelection.Id;pose.space=null;
+            }
+            return pose;
         }
         async void Send(JunkyardRocketClub.Multiplayer.HeightLanSession net)
         {sending=true;try{await net.SendTabletopPose(Capture());}finally{sending=false;}}

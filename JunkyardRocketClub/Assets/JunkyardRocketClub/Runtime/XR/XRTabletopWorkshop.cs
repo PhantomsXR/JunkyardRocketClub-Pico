@@ -88,6 +88,7 @@ namespace JunkyardRocketClub
             SceneTransition=gameObject.AddComponent<XRTabletopSceneTransition>();SceneTransition.Setup(this);
             Weather=gameObject.AddComponent<XRTabletopWeather>();Weather.Setup(this);
             Relocation=gameObject.AddComponent<XRTabletopRelocation>();Relocation.Setup(this);
+            gameObject.AddComponent<JrcWorkshopObservation>().Setup(this);
             if(!Layout.lighting){var reflection=new GameObject("Assembly PBR reflection");reflection.transform.SetParent(transform,false);reflection.transform.position=new Vector3(0,1.35f,.4f);var probe=reflection.AddComponent<WorkshopEnvironmentReflection>();probe.resolution=64;probe.size=new Vector3(4,3,4);probe.intensity=.65f;probe.startDelaySeconds=1.2f;}
         }
         public void Reveal(Transform source){foreach(var r in source.GetComponentsInChildren<Renderer>(true))if(hidden.Remove(r,out bool old))r.forceRenderingOff=old;}
@@ -163,7 +164,8 @@ namespace JunkyardRocketClub
             {
                 string name=state?.members.FirstOrDefault(p=>HeightMatchModes.ReplayKey(state,p)==item.Key)?.name??"我的火箭";
                 var arena=Layout.GetComponent<XRSharedArenaLayout>();int actualSeat=state?.members.FirstOrDefault(p=>HeightMatchModes.ReplayKey(state,p)==item.Key)?.seat??1;int padSeat=arena?Mathf.Max(0,arena.SlotForSeat(actualSeat)):slot;var origin=arena?arena.BoardFor(padSeat):Board;
-                flights.Add(new XRTabletopFlight(Session,origin,item.Key,((char)('A'+slot))+" "+name,item.Value,arena?-1:slot,arena?XRSharedArenaLayout.SeatColors[Mathf.Clamp(actualSeat-1,0,3)]:Colors[slot%Colors.Length]));slot++;
+                bool arrive=state?.phase is HeightMatchPhase.Buffering or HeightMatchPhase.Countdown;
+                flights.Add(new XRTabletopFlight(Session,origin,item.Key,((char)('A'+slot))+" "+name,item.Value,arena?-1:slot,arena?XRSharedArenaLayout.SeatColors[Mathf.Clamp(actualSeat-1,0,3)]:Colors[slot%Colors.Length],arrive));slot++;
             }
             // Every peer already buffered these same authority clips before countdown.
             // Deterministic 50 m brackets are frozen for the entire shared playback.

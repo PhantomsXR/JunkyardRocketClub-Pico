@@ -1,0 +1,105 @@
+{
+  "updated_at": "2026-11-14T19:44:56.413822+08:00",
+  "user_environment": "Both Rokid headset and Android ARCore observer reported slow recognition.",
+  "confirmed_code_defect": {
+    "description": "During acquisition, a different native TrackableId erased the stability window even if the known reference-image GUID was unchanged. Repeated native re-creation could prevent a stable pose from ever qualifying.",
+    "reproduction": "Same fixed pose, same reference-image GUID, a fresh native ID every 150ms.",
+    "before": {
+      "result": "Failed(Child)",
+      "passed": 0,
+      "failed": 1,
+      "evidence": "recognition-id-churn-before.xml"
+    },
+    "after_simulated_pose_confirmation_seconds": 0.5,
+    "not_claimed": "No current device timing trace proves that this is the sole cause of the reported latency on both devices."
+  },
+  "fix": "Retain the stable pose window for the same known reference-image GUID when its native instance ID changes. Keep original pose/angle/duration/outlier checks. Different reference images, moved poses and real tracking recovery remain separately validated.",
+  "diagnostics": {
+    "log_prefix": "[XR Image Acquisition]",
+    "records": [
+      "elapsed since acquisition request",
+      "time to provider running",
+      "first tracked or limited image time",
+      "first fully tracked pose time",
+      "stable-window status, sample count and duration",
+      "frame-gap reset count",
+      "reference epoch, last reset reason and native ID changes",
+      "fully tracked/limited image counts"
+    ],
+    "rate": "At most once per 2 seconds while waiting, plus transition to Ready. No UI changes."
+  },
+  "image_audit": {
+    "recognition_target": "Full reference image, not a QR-only decoder, on Rokid/ARCore paths.",
+    "arcoreimg_scores": {
+      "WorkshopCard": 95,
+      "WorkshopCard2": 85
+    },
+    "official_guidance": "Google recommends >=75 feature score and at least 25% of camera image for initial detection. These are not measured visibility/quality values for the actual test session.",
+    "source": "https://developers.google.com/ar/develop/augmented-images"
+  },
+  "device_evidence": {
+    "phone_last_install": "2026-11-14 18:06:23",
+    "phone_log_limit": "Available buffer did not retain the Unity first-image/pose/Ready timeline. No latest diagnostic app was installed.",
+    "rokid": "Wi-Fi ADB reconnect to 192.168.31.87:5555 timed out.",
+    "actual_end_to_end_detection_latency_measured": false
+  },
+  "validation": {
+    "core": {
+      "result": "Passed",
+      "passed": 54,
+      "failed": 0,
+      "evidence": "recognition-core-after.xml"
+    },
+    "provider_and_recovery": {
+      "result": "Passed",
+      "passed": 5,
+      "failed": 0,
+      "evidence": "recognition-provider-after.xml"
+    },
+    "application": {
+      "passed": true,
+      "checks": 479,
+      "evidence": "recognition-app-checks.json"
+    }
+  },
+  "preserved": {
+    "ui_and_interaction": true,
+    "source_world_origin_contract": true,
+    "image_size_and_assets": true,
+    "precision_thresholds": true,
+    "build_or_install": false,
+    "project_settings_unchanged": true,
+    "editor_playing": false
+  },
+  "validation_side_effects_restored": [],
+  "changed_files": [
+    {
+      "path": "Packages/com.jrc.xr-observer/CHANGELOG.md",
+      "sha256": "8966341abc560154c0c9d08606ab5ee62d360e798d0990f5d03a5312316e2cc5"
+    },
+    {
+      "path": "Packages/com.jrc.xr-observer/Runtime/ObserverReferenceSpace.cs",
+      "sha256": "83c48428bf5374f7d088f970594341ca9cdc4b9fdb8d8d6f80d18894ba414d63"
+    },
+    {
+      "path": "Packages/com.jrc.xr-observer.arfoundation/CHANGELOG.md",
+      "sha256": "6d95e5fab15b72d1a13223bd72bdc0045abd02ff3cb35be72a4fd22865722711"
+    },
+    {
+      "path": "Packages/com.jrc.xr-observer.arfoundation/Runtime/MaintainedImageObserverAlignment.cs",
+      "sha256": "d244a3efb4ebf0457b407e77dea9765f7a0360ea54a864d43e7cb4ac6f7ca7f8"
+    },
+    {
+      "path": "Packages/com.jrc.xr-observer.arfoundation/Runtime/TrackedImageObserverAlignment.cs",
+      "sha256": "0cf8ab8295d051888754a3b7220580724aaec0ec33ca433f3d16f0bc0cb4cf80"
+    },
+    {
+      "path": "Packages/com.jrc.xr-observer.arfoundation/Tests/Runtime/ObserverImageRecoveryTests.cs",
+      "sha256": "b77a4323048027059e13ebfe8c2eb4eeb4ed7444d0f581e859ca72836ca9942b"
+    },
+    {
+      "path": "Assets/JunkyardRocketClub/Runtime/XR/ObserverAdapter/JrcWorkshopReference.cs",
+      "sha256": "9562c2a31ed9766744adb888e88a4a2dfaa5fc41d8dfef9d32b1c85ba00f627a"
+    }
+  ]
+}

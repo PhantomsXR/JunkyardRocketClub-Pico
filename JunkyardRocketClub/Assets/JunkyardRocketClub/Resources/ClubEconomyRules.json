@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "flightCoins": 0,
+  "flightCoins": 1,
   "maximumCoins": 100000,
   "contracts": [
     {
@@ -114,14 +114,14 @@
     {
       "id": "career-25",
       "title": "轻装二十五米",
-      "conditions": "起飞质量不超过 350 g，飞过 25 m，耐用品完整陆地带回两次。",
+      "conditions": "起飞质量不超过 350 g，无结构失效飞过 25 m 两次。",
       "coins": 32,
       "repeatCoins": 18,
       "flights": 2,
       "requiredPart": "",
       "height": 25,
       "unlockHeight": 10,
-      "intactReturn": true,
+      "intactReturn": false,
       "maxMass": 0.35
     },
     {

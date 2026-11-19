@@ -1,0 +1,82 @@
+[
+  {
+    "platform": "Editor",
+    "assembly": "XRObserver.Runtime",
+    "sources": 31,
+    "passed": true,
+    "errors": [],
+    "log": "/private/tmp/jrc-observer-standardization-compile/Editor/XRObserver.Runtime.log"
+  },
+  {
+    "platform": "Editor",
+    "assembly": "XRObserver.Recording",
+    "sources": 3,
+    "passed": true,
+    "errors": [],
+    "log": "/private/tmp/jrc-observer-standardization-compile/Editor/XRObserver.Recording.log"
+  },
+  {
+    "platform": "Editor",
+    "assembly": "Assembly-CSharp",
+    "sources": 375,
+    "passed": true,
+    "errors": [],
+    "log": "/private/tmp/jrc-observer-standardization-compile/Editor/Assembly-CSharp.log"
+  },
+  {
+    "platform": "Editor",
+    "assembly": "XRObserver.Recording.Editor",
+    "sources": 1,
+    "passed": true,
+    "errors": [],
+    "log": "/private/tmp/jrc-observer-standardization-compile/Editor/XRObserver.Recording.Editor.log"
+  },
+  {
+    "platform": "Android",
+    "assembly": "XRObserver.Runtime",
+    "sources": 31,
+    "passed": true,
+    "errors": [],
+    "log": "/private/tmp/jrc-observer-standardization-compile/Android/XRObserver.Runtime.log"
+  },
+  {
+    "platform": "Android",
+    "assembly": "XRObserver.Recording",
+    "sources": 3,
+    "passed": true,
+    "errors": [],
+    "log": "/private/tmp/jrc-observer-standardization-compile/Android/XRObserver.Recording.log"
+  },
+  {
+    "platform": "Android",
+    "assembly": "Assembly-CSharp",
+    "sources": 375,
+    "passed": true,
+    "errors": [],
+    "log": "/private/tmp/jrc-observer-standardization-compile/Android/Assembly-CSharp.log"
+  },
+  {
+    "platform": "iOS",
+    "assembly": "XRObserver.Runtime",
+    "sources": 31,
+    "passed": true,
+    "errors": [],
+    "log": "/private/tmp/jrc-observer-standardization-compile/iOS/XRObserver.Runtime.log"
+  },
+  {
+    "platform": "iOS",
+    "assembly": "XRObserver.Recording",
+    "sources": 3,
+    "passed": true,
+    "errors": [],
+    "log": "/private/tmp/jrc-observer-standardization-compile/iOS/XRObserver.Recording.log"
+  },
+  {
+    "platform": "iOS",
+    "assembly": "Assembly-CSharp",
+    "sources": 375,
+    "passed": true,
+    "errors": [],
+    "log": "/private/tmp/jrc-observer-standardization-compile/iOS/Assembly-CSharp.log"
+  }
+]

@@ -60,3 +60,12 @@
 .xr-mobile-windows .mr-friends-create #friends-mode-choices Button { width:100%; min-width:0; min-height:44px; height:44px; margin:0 0 7px 0; }
 .xr-mobile-windows .mr-friends-create #friends-mode-description { font-size:17px; white-space:normal; margin:4px 0 24px 0; }
 .xr-mobile-windows .mr-friends-create #friends-create-password { flex-shrink:0; min-width:0; margin-top:12px; }
+
+/* Align existing content within its current columns and footer. */
+.xr-mobile-windows #height-hud #modal-actions { align-items:stretch; }
+.xr-mobile-windows #height-hud #modal-actions Button { height:auto; min-height:48px; margin-top:0; margin-bottom:0; -unity-text-align:middle-center; }
+.xr-mobile-windows #height-hud .blueprint-copy { flex-grow:1; }
+.xr-mobile-windows #height-hud .blueprint-name { min-height:40px; }
+.xr-mobile-windows #height-hud .blueprint-meta { min-height:32px; }
+.xr-mobile-windows #height-hud .blueprint-actions { margin-top:auto; align-items:stretch; }
+.xr-mobile-windows #height-hud .blueprint-actions Button { margin-top:0; margin-bottom:0; -unity-text-align:middle-center; }

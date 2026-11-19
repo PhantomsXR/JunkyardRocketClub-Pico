@@ -107,7 +107,7 @@ namespace JunkyardRocketClub
         bool MaterialTransaction(Action action)
         {
             string before=JsonUtility.ToJson(data);action();
-            if(Save())return true;data=JsonUtility.FromJson<ClubSave>(before);return false;
+            if(Save())return true;RestoreSnapshot(before);return false;
         }
         void InitializeInventory(bool legacy)
         {
@@ -169,6 +169,7 @@ namespace JunkyardRocketClub
         }
         public bool BeginMaterialFlight(FlightReport report,out string error)
         {
+            NormalizeOptionalRecords();
             error="";if(!HasPermanentWallet)return true;
             if(report?.materials==null||string.IsNullOrEmpty(report.flightId)||data.pendingMaterials!=null||data.settled.Contains(report.flightId))
             {error="材料流水未就绪，请回到装配台重试。";return false;}

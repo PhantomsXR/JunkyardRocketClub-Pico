@@ -1,0 +1,44 @@
+{
+  "before": {
+    "canvas": [
+      1254,
+      1254
+    ],
+    "alphaBounds": [
+      415,
+      392,
+      843,
+      899
+    ],
+    "subjectHeightFraction": 0.405103668261563,
+    "androidVisibleSubjectHeightFraction": 0.6076555023923444,
+    "transparentPixels": 1479295
+  },
+  "after": {
+    "canvas": [
+      1254,
+      1254
+    ],
+    "alphaBounds": [
+      351,
+      311,
+      895,
+      974
+    ],
+    "subjectHeightFraction": 0.529505582137161,
+    "androidVisibleSubjectHeightFraction": 0.7942583732057416,
+    "transparentPixels": 1416097
+  },
+  "relativeVisibleScale": 1.3070866141732282,
+  "sourceIconUnchanged": true,
+  "gradientBackgroundUnchanged": true,
+  "foregroundGuidUnchanged": true,
+  "allSixAdaptiveIconSizesUseForeground": true,
+  "builtApp": false,
+  "tool": "built-in image_gen",
+  "prompt": "Use case: precise-object-edit. Asset: existing transparent Android adaptive icon FOREGROUND layer, square canvas. Image 1 is the exact edit target: the existing transparent foreground rocket. Image 2 is the source icon for identity and relative composition reference. Make ONLY a geometric scale and placement correction to image 1: enlarge the entire existing foreground uniformly by about 1.28x around its center; keep its aspect ratio, diagonal direction, shape, cardboard texture, blue fins, bottle, orange nozzle, water spray, droplets, colours and lighting exactly the same. Do not redesign or redraw the rocket. Preserve genuine transparency outside the subject and between water spray details. Final subject including all water and droplets should occupy about 44% of the full canvas width and 52.5% of the full canvas height: approximate bounds left 27%, right 71%, top 25%, bottom 77%. Keep the composition centered slightly left of exact center, matching image 2. This padding is intentional: Android displays the central 72/108 of the layer, and the visible rocket must match the much larger rocket in the original source icon once that system crop is applied. Do not add padding beyond those exact bounds. No background, no solid colour, no shadow plate, no text, no border, no added objects. Output a square transparent PNG foreground layer only.",
+  "output": "/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Art/Branding/JunkyardRocketClub-AdaptiveForeground-v1.png",
+  "reference": "/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Assets/JunkyardRocketClub/Art/Branding/JunkyardRocketClub-AppIcon-v1.png",
+  "androidViewportReference": "https://developer.android.com/reference/android/graphics/drawable/AdaptiveIconDrawable",
+  "note": "Visible size is normalized for Android's central 72/108 layer viewport. Original source subject height is approximately 79% of icon; the corrected foreground targets the same visible proportion."
+}

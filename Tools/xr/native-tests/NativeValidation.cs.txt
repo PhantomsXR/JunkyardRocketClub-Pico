@@ -1,0 +1,98 @@
+using System;
+using System.Linq;
+using UnityEngine.InputSystem;
+using UnityEngine.XR.Hands;
+using UnityEngine.XR.Interaction.Toolkit;
+using UnityEngine.XR.Interaction.Toolkit.Inputs;
+using UnityEngine.XR.Interaction.Toolkit.Interactors;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
+using UnityEngine.XR.Interaction.Toolkit.Inputs.Readers;
+using System.Collections.Generic;
+using System.IO;
+using System.Net;
+using System.Net.Sockets;
+using System.Reflection;
+using System.Security.Cryptography.X509Certificates;
+using System.Threading.Tasks;
+using PhantomLab.Remote;
+using PhantomLab.Remote.Native;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.Rendering;
+public class NativeValidation : MonoBehaviour
+{
+ public static int EyeWidth=640,EyeHeight=400,Bitrate=6;
+ [Serializable]class TestSettings{public int eyeWidth=640,eyeHeight=400,bitrateMbps=6;}
+ [Serializable]class Offer{public int version=1,port,fps=60,trackingVersion=1,displayVersion=2;public bool stereo=true;public RemoteCapabilities views=new RemoteCapabilities{device="Native synthetic XR",eyeWidth=1280,eyeHeight=800,refreshRate=60,h264Level=51,decoderWidth=4096,decoderHeight=4096,leftEye=new Pose(new Vector3(-.032f,0,0),Quaternion.identity),rightEye=new Pose(new Vector3(.032f,0,0),Quaternion.identity),leftProjection=Matrix4x4.Perspective(50,1.6f,.05f,100),rightProjection=Matrix4x4.Perspective(50,1.6f,.05f,100)};public NativeVideoSize[] sizes=new[]{new NativeVideoSize{width=2560,height=800},new NativeVideoSize{width=1280,height=400}};}
+ [Serializable]class Configuration{public int port,width,height,trackingVersion,displayVersion;public bool stereo;public uint videoSsrc,feedbackSsrc;public string videoKey,feedbackKey;}
+ static NativeRemoteHost host;static Camera camera;static RemoteSignaling signal;static NativeTransport media;static UdpClient udp;static X509Certificate2 certificate;static Task pairing;static string error;static int frames,totalFrames,round;static long lastPts;static double began,lastHeartbeat;static bool sent;static readonly List<string> checks=new List<string>();
+ static bool running,displayDone,nativeRight,nativeRelease,timingChecked;
+ bool initialized;
+ void Update(){if(!initialized){initialized=true;Run();}if(running)Tick();}
+ public static void Run(){try{
+  if(File.Exists("native-test-settings.json")){var settings=JsonUtility.FromJson<TestSettings>(File.ReadAllText("native-test-settings.json"));EyeWidth=settings.eyeWidth;EyeHeight=settings.eyeHeight;Bitrate=settings.bitrateMbps;}
+  GraphicsSettings.defaultRenderPipeline=null;QualitySettings.renderPipeline=null;
+  NativeTrackingValidation.Run(Check);
+  camera=new GameObject("Validation camera").AddComponent<Camera>();camera.clearFlags=CameraClearFlags.SolidColor;camera.backgroundColor=Color.red;camera.cullingMask=0;camera.allowHDR=false;camera.allowMSAA=false;
+  host=new GameObject("Validation host").AddComponent<NativeRemoteHost>();host.signalingPort=0;host.width=EyeWidth;host.height=EyeHeight;host.bitrateMbps=Bitrate;certificate=XRObserver.Security.BouncyCastleObserverCertificate.Create();host.StartHosting(camera,camera.transform,certificate);host.TimingReceived+=(id,t)=>{if(!timingChecked){Check(t.Valid&&t.TotalMs>0,"Native same-frame stage timings are finite and nonnegative");Check(Math.Abs(t.gpuPrepareMs-t.renderQueueMs-t.gpuWaitMs)<.01,"GPU preparation sub-stages reconcile on native monotonic clock");timingChecked=true;}};
+  Check(typeof(NativeRemoteHost).Assembly.GetName().Name=="PhantomLab.Remote.Native","Independent native assembly");
+  foreach(var a in typeof(NativeRemoteHost).Assembly.GetReferencedAssemblies())Check(!a.Name.Contains("WebRTC")&&!a.Name.Contains("Assembly-CSharp"),"No game or WebRTC reference: "+a.Name);
+  var client=new GameObject("Validation unsupported client").AddComponent<NativeRemoteClient>();var rejected=client.Connect(camera,camera.transform,host.Invite("127.0.0.1"),host.PairingCode);Check(rejected.IsFaulted&&client.State==RemoteState.Failed,"Mac client explicitly rejects unsupported graphics backend");
+  client.Disconnect();typeof(NativeRemoteClient).GetProperty("State").SetValue(client,RemoteState.Pairing);typeof(NativeRemoteClient).GetField("signal",BindingFlags.Instance|BindingFlags.NonPublic).SetValue(client,new RemoteSignaling());typeof(NativeRemoteClient).GetMethod("Tick",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(client,null);Check(client.State==RemoteState.Pairing,"Pairing does not run presentation timeout or premature heartbeat");client.Disconnect();UnityEngine.Object.Destroy(client.gameObject);
+  new GameObject("XR display validation").AddComponent<NativeDisplayValidation>().Begin(Check,e=>{if(e!=null)error=e;displayDone=e==null;});
+  SetupGrab();StartPeer();began=EditorApplication.timeSinceStartup;running=true;
+ }catch(Exception e){Finish(e.ToString());}}
+ static XRInputModalityManager modality;static GameObject leftHandGroup,rightHandGroup,leftControllerGroup,rightControllerGroup;
+ static XRGrabInteractable grab;static InputAction select;static uint inputSequence;static bool pausedTracking,sawTimeout;static double pauseUntil,nextTracking,nextDiagnostics;
+ static void SetupGrab()
+ {
+  new GameObject("XRI manager").AddComponent<XRInteractionManager>();
+  var mode=new GameObject("Actual XRI modality fixture");mode.SetActive(false);modality=mode.AddComponent<XRInputModalityManager>();
+  GameObject Group(string name){var g=new GameObject(name);g.transform.SetParent(mode.transform,false);return g;}
+  leftHandGroup=Group("Left hand group");rightHandGroup=Group("Right hand group");leftControllerGroup=Group("Left controller group");rightControllerGroup=Group("Right controller group");
+  modality.leftHand=leftHandGroup;modality.rightHand=rightHandGroup;modality.leftController=leftControllerGroup;modality.rightController=rightControllerGroup;mode.SetActive(true);
+  var hand=new GameObject("Remote pinch interactor");hand.transform.SetParent(leftHandGroup.transform,false);hand.transform.position=new Vector3(0,1.4f,.3f);var collider=hand.AddComponent<SphereCollider>();collider.radius=.06f;collider.isTrigger=true;var body=hand.AddComponent<Rigidbody>();body.isKinematic=true;
+  var direct=hand.AddComponent<XRDirectInteractor>();direct.selectActionTrigger=XRBaseInputInteractor.InputTriggerType.State;
+  select=new InputAction("Remote hand select",InputActionType.Button,"<XRHandDevice>{LeftHand}/pinchTouched");select.Enable();direct.selectInput=new XRInputButtonReader("Pinch",null,false,XRInputButtonReader.InputSourceMode.InputAction){inputActionPerformed=select};
+  var target=GameObject.CreatePrimitive(PrimitiveType.Cube);target.name="XRI remote grab target";target.transform.position=hand.transform.position;target.transform.localScale=Vector3.one*.04f;target.AddComponent<Rigidbody>().useGravity=false;grab=target.AddComponent<XRGrabInteractable>();
+ }
+ static void SendTracking()
+ {
+  double now=EditorApplication.timeSinceStartup;if(media==null||now<nextTracking||now<pauseUntil)return;nextTracking=now+1d/60;
+  var t=nativeRight?RemoteWire.DecodeTracking(RemoteWire.Encode(NativeTrackingValidation.Captured)):new RemoteTracking();t.sequence=++inputSequence;t.origin=1;t.clientTime=now;t.headTracked=true;t.head=new Pose(new Vector3(0,1.6f,0),Quaternion.identity);
+  t.left.tracked=true;t.left.grip=new Pose(new Vector3(0,1.4f,.3f),Quaternion.identity);t.left.aim=t.left.grip;t.left.trigger=.9f;t.left.jointMask=t.left.jointTrackingMask=0x03ffffff;
+  for(int i=0;i<26;i++){t.left.joints[i]=new Pose(new Vector3(.001f*i,1.4f,.3f),Quaternion.identity);t.left.radii[i]=.005f;}
+  if(!nativeRight){t.right.tracked=t.right.controller=true;t.right.grip=Pose.identity;t.right.aim=Pose.identity;t.right.trigger=.8f;}
+  if(nativeRelease){t.right.tracked=false;t.right.trigger=t.right.squeeze=0;t.right.jointMask=t.right.jointTrackingMask=0;}
+  media.SendTracking(RemoteWire.Encode(t));
+ }
+ static bool HandsReady()=>host.TrackingFresh&&InputSystem.devices.OfType<UnityEngine.InputSystem.XR.XRHMD>().Any(h=>h.isTracked.isPressed)&&XRHandDevice.leftHand!=null&&XRHandDevice.leftHand.isTracked.isPressed&&XRHandDevice.leftHand.pinchValue.ReadValue()>.7f&&InputSystem.devices.OfType<RemoteController>().Any(d=>d.usages.Contains(UnityEngine.InputSystem.CommonUsages.RightHand)&&d.isTracked.isPressed&&d.trigger.ReadValue()>.7f);
+ static void StartPeer(){udp=new UdpClient(new IPEndPoint(IPAddress.Any,0));signal=new RemoteSignaling();signal.Message+=OnSignal;pairing=signal.Connect(RemoteInvite.Parse(host.Invite("127.0.0.1")),host.PairingCode);sent=false;inputSequence=0;nextTracking=0;lastPts=0;frames=0;lastHeartbeat=0;}
+ static void OnSignal(RemoteSignal s){if(s.type=="native-error"){error=s.payload;return;}if(s.type!="native-stream")return;try{var c=JsonUtility.FromJson<Configuration>(s.payload);Check(c.trackingVersion==1,"Tracked input negotiated");Check(c.width==EyeWidth*2&&c.height==EyeHeight&&c.stereo&&c.displayVersion==2,"Negotiated per-eye stereo atlas");media=new NativeTransport(false,Convert.FromBase64String(c.videoKey),Convert.FromBase64String(c.feedbackKey),c.videoSsrc,c.feedbackSsrc,15000000,0,udp);udp=null;media.SetPeer("127.0.0.1",c.port);}catch(Exception e){error=e.ToString();}}
+ static void Tick(){try{
+  if(error!=null)throw new Exception(error);if(round==1&&pairing==null){if(host.State==RemoteState.Failed){Check(true,"Host detects peer disconnect");StartPeer();}else if(EditorApplication.timeSinceStartup-began>40)throw new Exception("Disconnect not observed");return;}if(pairing.IsFaulted)throw pairing.Exception;
+  if(pairing.IsCompleted&&!sent){sent=true;signal.Send(new RemoteSignal{type="native-offer",payload=JsonUtility.ToJson(new Offer{port=((IPEndPoint)udp.Client.LocalEndPoint).Port})});}
+  signal.Tick();SendTracking();
+  if(EditorApplication.timeSinceStartup>nextDiagnostics){nextDiagnostics=EditorApplication.timeSinceStartup+2;Debug.Log("TRACK_DIAGNOSTICS seq="+(host.Tracking?.sequence??0)+" fresh="+host.TrackingFresh+" left="+(XRHandDevice.leftHand==null?"null":XRHandDevice.leftHand.isTracked.ReadValue()+" pinch="+XRHandDevice.leftHand.pinchValue.ReadValue())+" grab="+grab.isSelected+" hovered="+grab.isHovered+" select="+select.ReadValue<float>()+" right="+string.Join(",",InputSystem.devices.OfType<RemoteController>().Select(d=>d.name+":"+d.isTracked.ReadValue()+"/"+d.trigger.ReadValue())));}
+
+  if(host.State==RemoteState.Failed&&(round==0||media!=null))throw new Exception(host.Error);
+  if(EditorApplication.timeSinceStartup-lastHeartbeat>1&&pairing.IsCompleted){lastHeartbeat=EditorApplication.timeSinceStartup;signal.Send(new RemoteSignal{type="native-heartbeat"});}
+  if(media!=null){if(media.Error!=null)throw new Exception(media.Error);while(media.TryRead(out var f)){Check(f.ptsUs>lastPts,"Decoded access unit PTS increasing");lastPts=f.ptsUs;if(frames==0&&!nativeRight){Check(f.view!=null&&f.view.Valid,"Capture pose authenticated with access unit");Check(f.keyframe,"First frame is IDR");Check(RtpH264.Nals(f.bytes).Exists(n=>(n[0]&31)==7),"IDR contains SPS");Check(RtpH264.Nals(f.bytes).Exists(n=>(n[0]&31)==8),"IDR contains PPS");}frames++;totalFrames++;}}
+  if(frames>=60&&round==0&&!pausedTracking&&HandsReady()&&grab.isSelected){Check(leftHandGroup.activeInHierarchy&&!leftControllerGroup.activeInHierarchy&&rightControllerGroup.activeInHierarchy&&!rightHandGroup.activeInHierarchy,"Actual XRI modality activates hand/controller groups independently");Check(true,"Real XRHandDevice pinch and remote controller inputs");Check(true,"XRI grab selected by remote pinch");pausedTracking=true;pauseUntil=EditorApplication.timeSinceStartup+1.0;return;}
+  if(pausedTracking&&!sawTimeout&&EditorApplication.timeSinceStartup<pauseUntil)Debug.Log("PAUSE_DIAGNOSTICS remaining="+(pauseUntil-EditorApplication.timeSinceStartup)+" fresh="+host.TrackingFresh+" tracked="+(XRHandDevice.leftHand?.isTracked.ReadValue()??-1)+" pinch="+(XRHandDevice.leftHand?.pinchTouched.ReadValue()??-1)+" action="+select.ReadValue<float>()+" grab="+grab.isSelected);
+  if(pausedTracking&&!sawTimeout&&EditorApplication.timeSinceStartup<pauseUntil&&!host.TrackingFresh&&XRHandDevice.leftHand!=null&&!XRHandDevice.leftHand.isTracked.isPressed&&!grab.isSelected){Check(true,"Tracking timeout releases XRI grab and hand input");sawTimeout=true;}
+  if(frames>=60&&round==0&&sawTimeout&&EditorApplication.timeSinceStartup>pauseUntil&&HandsReady()&&grab.isSelected){Check(true,"Tracked hand reacquires after loss");signal.Dispose();Check(signal.RemoteAddress=="127.0.0.1","Authenticated peer address survives socket disposal");signal=null;media.Dispose();media=null;pairing=null;round=1;return;}
+  if(!nativeRight&&frames>=60&&round==1&&HandsReady()&&grab.isSelected&&displayDone){Check(true,"Fresh TLS/SRTP session streams after disconnect");Check(Shader.Find("Hidden/PhantomLabRemote/NativeXR")!=null,"Native display shader present");nativeRight=true;frames=0;return;}
+  if(nativeRight&&frames>=10&&XRHandDevice.rightHand!=null)
+  {
+   var hand=XRHandDevice.rightHand;
+   if(!nativeRelease&&hand.isTracked.isPressed&&hand.pinchTouched.isPressed&&hand.graspFirm.isPressed&&Vector3.Distance(hand.aimPosition.ReadValue(),NativeTrackingValidation.Captured.right.aim.position)<.001f){Check(rightHandGroup.activeInHierarchy&&!rightControllerGroup.activeInHierarchy,"Actual XRI modality switches from controller to hand without phantom device blocking");Check(!InputSystem.devices.OfType<RemoteController>().Any(),"Hand-only state leaves no placeholder controller devices");Check(true,"Captured Rokid right-hand gesture and aim drive host XRHandDevice over TLS/SRTP");nativeRelease=true;return;}
+   if(nativeRelease&&!hand.isTracked.isPressed&&!hand.pinchTouched.isPressed&&!hand.graspFirm.isPressed){Check(true,"Captured right-hand input releases cleanly on host");Finish(null);return;}
+  }
+  if(EditorApplication.timeSinceStartup-began>45)throw new Exception("Timed out: "+frames+" frames / "+host.State+" / "+host.Error);
+ }catch(Exception e){Finish(e.ToString());}}
+ static void Check(bool value,string message){if(!value)throw new Exception(message);checks.Add(message);}
+ static void Finish(string failure){running=false;select?.Dispose();signal?.Dispose();media?.Dispose();udp?.Dispose();if(host)host.StopHosting();certificate?.Dispose();
+  string json="{\"passed\":"+(failure==null?"true":"false")+",\"unityNativeFrames\":"+totalFrames+",\"checks\":"+checks.Count+",\"width\":"+(EyeWidth*2)+",\"height\":"+EyeHeight+",\"bitrateMbps\":"+Bitrate+",\"noAppBuild\":true,\"headsetValidated\":false,\"error\":"+JsonUtility.ToJson(new Error{message=failure})+"}";File.WriteAllText("native-results.json",json);Debug.Log(json);EditorApplication.Exit(failure==null?0:1);}
+ [Serializable]class Error{public string message;}
+}

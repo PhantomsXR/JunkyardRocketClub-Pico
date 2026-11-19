@@ -1,0 +1,111 @@
+{
+  "installedVersionConfirmed": {
+    "lastUpdateTime": "2026-11-17 21:59:37",
+    "newAsyncDecoderTelemetryPresent": true,
+    "previousOldClientAssumptionCorrected": true
+  },
+  "host": {
+    "samples": 1190,
+    "cpuFrameMs": {
+      "mean": 15.524884546218493,
+      "p95": 21.25696,
+      "max": 36.49317
+    },
+    "gpuPrepareMs": {
+      "mean": 3.3649814957983195,
+      "p95": 7.25142,
+      "max": 17.26371
+    },
+    "codecMs": {
+      "mean": 2.5295695462184864,
+      "p95": 3.15492,
+      "max": 3.4935
+    },
+    "outputWaitMs": {
+      "mean": 0.6276527058823531,
+      "p95": 1.07742,
+      "max": 19.32067
+    },
+    "totalMs": {
+      "mean": 6.522202117647061,
+      "p95": 10.5515,
+      "max": 25.74458
+    },
+    "encodedFps": 59.479353060735406
+  },
+  "confirmedDefect": {
+    "receiveQueueOldLimit": 2,
+    "nativeInputQueueOldLimit": 3,
+    "effect": "Complete dependent frames are cleared during brief bursts, requiring IDR recovery and amplifying stutter",
+    "lossFreeTelemetryWindowsWithLocalDrops": 48,
+    "example": {
+      "from": "11-17 22:05:25.324",
+      "to": "11-17 22:05:30.325",
+      "networkLossCounterDelta": 0,
+      "receiveDropsDelta": 13.0,
+      "receivedFps": 60.0,
+      "fedFps": 57.4,
+      "textureFps": 46.8
+    }
+  },
+  "fix": {
+    "maxQueuedFrames": 8,
+    "maxCaptureSpanMilliseconds": 100,
+    "fixedPlayoutDelayAdded": false,
+    "scope": [
+      "Client receive queue",
+      "Android native compressed input queue"
+    ],
+    "senderQueueUnchanged": true,
+    "dependencyRecoveryPreserved": true
+  },
+  "regression": {
+    "oldPolicy": {
+      "oldTwoFramePolicyFailsRegression": true,
+      "exitCode": 134,
+      "failure": "Unhandled exception. System.Exception: Six-frame Wi-Fi burst preserves the dependency chain without added playout wait\n   at Program.Check(Boolean ok, String name) in /private/var/folders/6w/hlv8ws1n4xv0xj8tvkhr3gf00000gn/T/phantomlab-native-transport-2nclrt2z/Program.cs:line 10\n   at Program.Main() in /private/var/folders/6w/hlv8ws1n4xv0xj8tvkhr3gf00000gn/T/phantomlab-native-transport-2nclrt2z/Program.cs:line 58\n"
+    },
+    "newPolicy": {
+      "passed": true,
+      "checks": 191,
+      "nativeSrtp": true,
+      "udpLoopback": true,
+      "headsetValidated": false
+    },
+    "androidCSharpCompilationPassed": true,
+    "androidNativePluginCompilationPassed": true,
+    "androidHarnessCompilationPassed": true
+  },
+  "newNativePluginSha256": "db92854713ab9cf078f76e231888cedcfaed67c2dd09f9f41edccdfc56fb34cd",
+  "newNativeBurstHardwareTest": {
+    "passed": true,
+    "width": 1280,
+    "height": 400,
+    "preloadedFrames": 5,
+    "inputFrames": 202,
+    "accepted": 202,
+    "submitted": 202,
+    "decoded": 201,
+    "queueResets": 0,
+    "discardedOutputs": 2,
+    "retainedAtEnd": 1,
+    "latched": 196,
+    "poseSamples": 19,
+    "badPoses": 0,
+    "badColors": 0,
+    "decodedFps": 60.0015,
+    "queueP95Ms": 0.305781,
+    "decodeP95Ms": 20.1343,
+    "renderWaitP95Ms": 9.3212,
+    "headsetNativeDecoderValidated": true,
+    "appBuilt": false,
+    "error": ""
+  },
+  "fullClientPostFixWifiAcceptancePassed": false,
+  "appBuilt": false,
+  "appInstalled": false,
+  "remaining": [
+    "Full updated-client Wi-Fi measurement; the newly fixed queues are not part of the currently installed build",
+    "Additional network jitter or render cadence issues may remain; this regression does not prove all stutter is resolved"
+  ]
+}

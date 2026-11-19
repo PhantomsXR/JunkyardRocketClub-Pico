@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "packageTests": {
+    "passed": 22,
+    "failed": 0
+  },
+  "checks": {
+    "presentation": 24,
+    "imageNetwork": 14,
+    "fourPlayerRoom": 46
+  },
+  "recording": {
+    "decodedFrames": 34,
+    "sceneOnlyFrames": 34,
+    "uiContaminatedFrames": 0
+  },
+  "protocol": 3,
+  "packageVersion": "0.3.0",
+  "builtApp": false,
+  "deviceValidated": false,
+  "limitation": "Observed UI is a read-only camera projection; physical/virtual depth occlusion is not applied to that overlay."
+}

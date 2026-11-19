@@ -29,7 +29,18 @@ namespace JunkyardRocketClub
         string AssemblyCue(RocketPartDefinition part)
         {
             if(tabletopAudio&&part.kind==PartKind.Tape&&tabletopAudio.TryCue("snap-tape",out _))return "snap-tape";
-            return part.kind==PartKind.Connector||part.kind==PartKind.Nozzle?"snap-metal":part.kind==PartKind.Fin&&(part.id=="F01"||part.id=="F02")?"snap-paper":"snap";
+            return part.kind==PartKind.Connector||part.kind==PartKind.Nozzle?"snap-metal":part.kind==PartKind.Fin&&(tabletopAudio||part.id=="F01"||part.id=="F02")?"snap-paper":"snap";
+        }
+        string DetachmentCue(RocketPartDefinition part)
+        {
+            var cue=part.kind switch
+            {
+                PartKind.Bottle=>"unsnap-bottle",
+                PartKind.Nozzle=>"unsnap-nozzle",
+                PartKind.Fin=>"unsnap-fin",
+                _=>"unsnap"
+            };
+            return tabletopAudio&&tabletopAudio.TryCue(cue,out _)?cue:"unsnap";
         }
     }
 }

@@ -1,3 +1,9 @@
+#if JRC_SPECTATOR && (JRC_XR || JRC_QUEST || JRC_ROKID)
+#error Observer and headset build macros cannot be combined. Select a single Build Profile.
+#endif
+#if JRC_QUEST && JRC_ROKID
+#error Quest and Rokid build macros cannot be combined. Select a single Build Profile.
+#endif
 using UnityEngine;
 using UnityEngine.XR;
 using UnityEngine.XR.Management;

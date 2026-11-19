@@ -1,0 +1,7 @@
+{
+    "id": "landing25-preview-before",
+    "command": "free-play-status",
+    "message": "{\n    \"playing\": false,\n    \"freePlay\": false,\n    \"simulator\": false,\n    \"placed\": false,\n    \"ready\": false,\n    \"pointAndClick\": false,\n    \"validationArmed\": false,\n    \"scene\": \"Assets/JunkyardRocketClub/Scenes/XRAssemblyWorkshop.unity\",\n    \"deviceMode\": \"Native tracking\",\n    \"mainCamera\": \"Main Camera\",\n    \"simulatorCount\": 0,\n    \"farInteractors\": 0,\n    \"pokeInteractors\": 4,\n    \"uiSurfaces\": 0,\n    \"headPosition\": {\n        \"x\": 0.0,\n        \"y\": 1.3614399433135986,\n        \"z\": -0.3499999940395355\n    }\n}",
+    "passed": true,
+    "playing": false
+}

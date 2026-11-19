@@ -1,0 +1,2006 @@
+{
+  "telemetry": [
+    {
+      "receivedFps": 0.9,
+      "fedFps": 0.3,
+      "textureFps": 0.0,
+      "decodedFps": 0.0,
+      "rtpLost": 1.0,
+      "receiveDrops": 4.0,
+      "feedRejected": 8.0,
+      "rttMs": 92.1,
+      "at": "11-17 22:00:49.949",
+      "decoder": {
+        "accepted": 8,
+        "submitted": 2,
+        "decoded": 1,
+        "discardedOutputs": 0,
+        "queueResets": 2,
+        "latched": 1,
+        "queueMs": 0.085729,
+        "decodeMs": 110.366823,
+        "renderWaitMs": 7.13276
+      }
+    },
+    {
+      "receivedFps": 60.5,
+      "fedFps": 49.3,
+      "textureFps": 43.5,
+      "decodedFps": 49.1,
+      "rtpLost": 1.0,
+      "receiveDrops": 60.0,
+      "feedRejected": 8.0,
+      "rttMs": 19.9,
+      "at": "11-17 22:00:54.956",
+      "decoder": {
+        "accepted": 255,
+        "submitted": 249,
+        "decoded": 247,
+        "discardedOutputs": 1,
+        "queueResets": 2,
+        "latched": 219,
+        "queueMs": 0.385833,
+        "decodeMs": 15.394115,
+        "renderWaitMs": 6.758073
+      }
+    },
+    {
+      "receivedFps": 59.7,
+      "fedFps": 52.1,
+      "textureFps": 45.7,
+      "decodedFps": 51.7,
+      "rtpLost": 1.0,
+      "receiveDrops": 95.0,
+      "feedRejected": 11.0,
+      "rttMs": 38.6,
+      "at": "11-17 22:00:59.963",
+      "decoder": {
+        "accepted": 516,
+        "submitted": 507,
+        "decoded": 506,
+        "discardedOutputs": 7,
+        "queueResets": 3,
+        "latched": 448,
+        "queueMs": 0.043802,
+        "decodeMs": 97.219583,
+        "renderWaitMs": 2.600052
+      }
+    },
+    {
+      "receivedFps": 56.1,
+      "fedFps": 50.5,
+      "textureFps": 42.7,
+      "decodedFps": 50.5,
+      "rtpLost": 1.0,
+      "receiveDrops": 123.0,
+      "feedRejected": 11.0,
+      "rttMs": 23.0,
+      "at": "11-17 22:01:04.972",
+      "decoder": {
+        "accepted": 769,
+        "submitted": 760,
+        "decoded": 759,
+        "discardedOutputs": 16,
+        "queueResets": 3,
+        "latched": 662,
+        "queueMs": 0.072656,
+        "decodeMs": 39.264479,
+        "renderWaitMs": 1.511459
+      }
+    },
+    {
+      "receivedFps": 58.3,
+      "fedFps": 53.9,
+      "textureFps": 42.9,
+      "decodedFps": 53.1,
+      "rtpLost": 4.0,
+      "receiveDrops": 143.0,
+      "feedRejected": 13.0,
+      "rttMs": 30.2,
+      "at": "11-17 22:01:09.981",
+      "decoder": {
+        "accepted": 1039,
+        "submitted": 1026,
+        "decoded": 1025,
+        "discardedOutputs": 24,
+        "queueResets": 4,
+        "latched": 877,
+        "queueMs": 0.041511,
+        "decodeMs": 23.169531,
+        "renderWaitMs": 12.538229
+      }
+    },
+    {
+      "receivedFps": 60.0,
+      "fedFps": 49.4,
+      "textureFps": 44.4,
+      "decodedFps": 49.4,
+      "rtpLost": 4.0,
+      "receiveDrops": 196.0,
+      "feedRejected": 13.0,
+      "rttMs": 23.1,
+      "at": "11-17 22:01:14.984",
+      "decoder": {
+        "accepted": 1286,
+        "submitted": 1274,
+        "decoded": 1272,
+        "discardedOutputs": 25,
+        "queueResets": 4,
+        "latched": 1099,
+        "queueMs": 0.062709,
+        "decodeMs": 16.309062,
+        "renderWaitMs": 2.059427
+      }
+    },
+    {
+      "receivedFps": 50.7,
+      "fedFps": 43.1,
+      "textureFps": 38.5,
+      "decodedFps": 42.7,
+      "rtpLost": 13.0,
+      "receiveDrops": 231.0,
+      "feedRejected": 16.0,
+      "rttMs": 12.1,
+      "at": "11-17 22:01:19.993",
+      "decoder": {
+        "accepted": 1502,
+        "submitted": 1487,
+        "decoded": 1486,
+        "discardedOutputs": 28,
+        "queueResets": 5,
+        "latched": 1292,
+        "queueMs": 0.062604,
+        "decodeMs": 15.536093,
+        "renderWaitMs": 1.991355
+      }
+    },
+    {
+      "receivedFps": 58.2,
+      "fedFps": 53.2,
+      "textureFps": 45.4,
+      "decodedFps": 53.0,
+      "rtpLost": 21.0,
+      "receiveDrops": 256.0,
+      "feedRejected": 16.0,
+      "rttMs": 23.5,
+      "at": "11-17 22:01:25.014",
+      "decoder": {
+        "accepted": 1769,
+        "submitted": 1754,
+        "decoded": 1752,
+        "discardedOutputs": 34,
+        "queueResets": 5,
+        "latched": 1520,
+        "queueMs": 0.059427,
+        "decodeMs": 22.949479,
+        "renderWaitMs": 4.05698
+      }
+    },
+    {
+      "receivedFps": 59.0,
+      "fedFps": 50.8,
+      "textureFps": 43.4,
+      "decodedFps": 51.0,
+      "rtpLost": 21.0,
+      "receiveDrops": 297.0,
+      "feedRejected": 16.0,
+      "rttMs": 22.3,
+      "at": "11-17 22:01:30.017",
+      "decoder": {
+        "accepted": 2023,
+        "submitted": 2008,
+        "decoded": 2007,
+        "discardedOutputs": 43,
+        "queueResets": 5,
+        "latched": 1737,
+        "queueMs": 0.057292,
+        "decodeMs": 14.262292,
+        "renderWaitMs": 1.572552
+      }
+    },
+    {
+      "receivedFps": 56.3,
+      "fedFps": 52.3,
+      "textureFps": 46.5,
+      "decodedFps": 51.7,
+      "rtpLost": 39.0,
+      "receiveDrops": 314.0,
+      "feedRejected": 19.0,
+      "rttMs": 31.9,
+      "at": "11-17 22:01:35.024",
+      "decoder": {
+        "accepted": 2285,
+        "submitted": 2267,
+        "decoded": 2266,
+        "discardedOutputs": 48,
+        "queueResets": 6,
+        "latched": 1970,
+        "queueMs": 0.056354,
+        "decodeMs": 30.307396,
+        "renderWaitMs": 3.191146
+      }
+    },
+    {
+      "receivedFps": 60.3,
+      "fedFps": 51.7,
+      "textureFps": 45.5,
+      "decodedFps": 51.1,
+      "rtpLost": 39.0,
+      "receiveDrops": 354.0,
+      "feedRejected": 22.0,
+      "rttMs": 22.0,
+      "at": "11-17 22:01:40.031",
+      "decoder": {
+        "accepted": 2544,
+        "submitted": 2523,
+        "decoded": 2522,
+        "discardedOutputs": 50,
+        "queueResets": 7,
+        "latched": 2198,
+        "queueMs": 0.070833,
+        "decodeMs": 20.597969,
+        "renderWaitMs": 7.439584
+      }
+    },
+    {
+      "receivedFps": 59.1,
+      "fedFps": 50.3,
+      "textureFps": 45.5,
+      "decodedFps": 50.3,
+      "rtpLost": 39.0,
+      "receiveDrops": 398.0,
+      "feedRejected": 22.0,
+      "rttMs": 22.6,
+      "at": "11-17 22:01:45.040",
+      "decoder": {
+        "accepted": 2796,
+        "submitted": 2775,
+        "decoded": 2774,
+        "discardedOutputs": 53,
+        "queueResets": 7,
+        "latched": 2426,
+        "queueMs": 0.07125,
+        "decodeMs": 12.825677,
+        "renderWaitMs": 5.334271
+      }
+    },
+    {
+      "receivedFps": 60.8,
+      "fedFps": 55.2,
+      "textureFps": 45.8,
+      "decodedFps": 55.2,
+      "rtpLost": 39.0,
+      "receiveDrops": 426.0,
+      "feedRejected": 22.0,
+      "rttMs": 22.5,
+      "at": "11-17 22:01:50.041",
+      "decoder": {
+        "accepted": 3072,
+        "submitted": 3051,
+        "decoded": 3050,
+        "discardedOutputs": 71,
+        "queueResets": 7,
+        "latched": 2655,
+        "queueMs": 0.04375,
+        "decodeMs": 18.80224,
+        "renderWaitMs": 5.416146
+      }
+    },
+    {
+      "receivedFps": 58.9,
+      "fedFps": 52.9,
+      "textureFps": 42.2,
+      "decodedFps": 52.3,
+      "rtpLost": 43.0,
+      "receiveDrops": 453.0,
+      "feedRejected": 25.0,
+      "rttMs": 21.5,
+      "at": "11-17 22:01:55.047",
+      "decoder": {
+        "accepted": 3337,
+        "submitted": 3313,
+        "decoded": 3312,
+        "discardedOutputs": 78,
+        "queueResets": 8,
+        "latched": 2866,
+        "queueMs": 0.264791,
+        "decodeMs": 19.145261,
+        "renderWaitMs": 8.104062
+      }
+    },
+    {
+      "receivedFps": 59.8,
+      "fedFps": 52.2,
+      "textureFps": 43.4,
+      "decodedFps": 51.0,
+      "rtpLost": 43.0,
+      "receiveDrops": 484.0,
+      "feedRejected": 32.0,
+      "rttMs": 76.3,
+      "at": "11-17 22:02:00.047",
+      "decoder": {
+        "accepted": 3598,
+        "submitted": 3568,
+        "decoded": 3567,
+        "discardedOutputs": 80,
+        "queueResets": 10,
+        "latched": 3083,
+        "queueMs": 0.052344,
+        "decodeMs": 13.171927,
+        "renderWaitMs": 1.786875
+      }
+    },
+    {
+      "receivedFps": 59.3,
+      "fedFps": 54.9,
+      "textureFps": 45.4,
+      "decodedFps": 54.9,
+      "rtpLost": 43.0,
+      "receiveDrops": 506.0,
+      "feedRejected": 32.0,
+      "rttMs": 34.8,
+      "at": "11-17 22:02:05.052",
+      "decoder": {
+        "accepted": 3873,
+        "submitted": 3843,
+        "decoded": 3842,
+        "discardedOutputs": 90,
+        "queueResets": 10,
+        "latched": 3310,
+        "queueMs": 0.037136,
+        "decodeMs": 22.074114,
+        "renderWaitMs": 4.111198
+      }
+    },
+    {
+      "receivedFps": 59.3,
+      "fedFps": 56.5,
+      "textureFps": 47.7,
+      "decodedFps": 56.3,
+      "rtpLost": 43.0,
+      "receiveDrops": 520.0,
+      "feedRejected": 32.0,
+      "rttMs": 23.2,
+      "at": "11-17 22:02:10.058",
+      "decoder": {
+        "accepted": 4156,
+        "submitted": 4126,
+        "decoded": 4124,
+        "discardedOutputs": 101,
+        "queueResets": 10,
+        "latched": 3549,
+        "queueMs": 0.109218,
+        "decodeMs": 24.582657,
+        "renderWaitMs": 1.535729
+      }
+    },
+    {
+      "receivedFps": 59.1,
+      "fedFps": 57.1,
+      "textureFps": 45.7,
+      "decodedFps": 56.1,
+      "rtpLost": 43.0,
+      "receiveDrops": 525.0,
+      "feedRejected": 37.0,
+      "rttMs": 25.0,
+      "at": "11-17 22:02:15.065",
+      "decoder": {
+        "accepted": 4442,
+        "submitted": 4406,
+        "decoded": 4405,
+        "discardedOutputs": 112,
+        "queueResets": 12,
+        "latched": 3778,
+        "queueMs": 0.051042,
+        "decodeMs": 12.939792,
+        "renderWaitMs": 2.124948
+      }
+    },
+    {
+      "receivedFps": 59.0,
+      "fedFps": 55.6,
+      "textureFps": 46.2,
+      "decodedFps": 55.6,
+      "rtpLost": 46.0,
+      "receiveDrops": 542.0,
+      "feedRejected": 37.0,
+      "rttMs": 32.7,
+      "at": "11-17 22:02:20.067",
+      "decoder": {
+        "accepted": 4720,
+        "submitted": 4684,
+        "decoded": 4683,
+        "discardedOutputs": 120,
+        "queueResets": 12,
+        "latched": 4009,
+        "queueMs": 0.09375,
+        "decodeMs": 18.113594,
+        "renderWaitMs": 4.743333
+      }
+    },
+    {
+      "receivedFps": 59.7,
+      "fedFps": 54.3,
+      "textureFps": 42.9,
+      "decodedFps": 53.7,
+      "rtpLost": 46.0,
+      "receiveDrops": 565.0,
+      "feedRejected": 41.0,
+      "rttMs": 23.7,
+      "at": "11-17 22:02:25.078",
+      "decoder": {
+        "accepted": 4992,
+        "submitted": 4953,
+        "decoded": 4952,
+        "discardedOutputs": 130,
+        "queueResets": 13,
+        "latched": 4224,
+        "queueMs": 0.041875,
+        "decodeMs": 23.344323,
+        "renderWaitMs": 7.536511
+      }
+    },
+    {
+      "receivedFps": 59.3,
+      "fedFps": 54.5,
+      "textureFps": 46.3,
+      "decodedFps": 53.9,
+      "rtpLost": 46.0,
+      "receiveDrops": 585.0,
+      "feedRejected": 45.0,
+      "rttMs": 24.1,
+      "at": "11-17 22:02:30.088",
+      "decoder": {
+        "accepted": 5265,
+        "submitted": 5223,
+        "decoded": 5222,
+        "discardedOutputs": 136,
+        "queueResets": 14,
+        "latched": 4456,
+        "queueMs": 0.051041,
+        "decodeMs": 18.149792,
+        "renderWaitMs": 6.962865
+      }
+    },
+    {
+      "receivedFps": 60.7,
+      "fedFps": 54.1,
+      "textureFps": 45.3,
+      "decodedFps": 54.1,
+      "rtpLost": 46.0,
+      "receiveDrops": 618.0,
+      "feedRejected": 45.0,
+      "rttMs": 58.3,
+      "at": "11-17 22:02:35.097",
+      "decoder": {
+        "accepted": 5536,
+        "submitted": 5494,
+        "decoded": 5493,
+        "discardedOutputs": 146,
+        "queueResets": 14,
+        "latched": 4683,
+        "queueMs": 0.053385,
+        "decodeMs": 5.439688,
+        "renderWaitMs": 5.393281
+      }
+    },
+    {
+      "receivedFps": 59.9,
+      "fedFps": 55.7,
+      "textureFps": 46.0,
+      "decodedFps": 55.7,
+      "rtpLost": 46.0,
+      "receiveDrops": 639.0,
+      "feedRejected": 45.0,
+      "rttMs": 34.6,
+      "at": "11-17 22:02:40.103",
+      "decoder": {
+        "accepted": 5815,
+        "submitted": 5773,
+        "decoded": 5772,
+        "discardedOutputs": 157,
+        "queueResets": 14,
+        "latched": 4913,
+        "queueMs": 0.101562,
+        "decodeMs": 21.375625,
+        "renderWaitMs": 2.85849
+      }
+    },
+    {
+      "receivedFps": 60.1,
+      "fedFps": 53.7,
+      "textureFps": 46.5,
+      "decodedFps": 53.1,
+      "rtpLost": 46.0,
+      "receiveDrops": 668.0,
+      "feedRejected": 48.0,
+      "rttMs": 21.7,
+      "at": "11-17 22:02:45.109",
+      "decoder": {
+        "accepted": 6084,
+        "submitted": 6039,
+        "decoded": 6038,
+        "discardedOutputs": 164,
+        "queueResets": 15,
+        "latched": 5146,
+        "queueMs": 0.056718,
+        "decodeMs": 22.988698,
+        "renderWaitMs": 0.703959
+      }
+    },
+    {
+      "receivedFps": 59.8,
+      "fedFps": 56.0,
+      "textureFps": 45.8,
+      "decodedFps": 55.4,
+      "rtpLost": 46.0,
+      "receiveDrops": 685.0,
+      "feedRejected": 50.0,
+      "rttMs": 31.3,
+      "at": "11-17 22:02:50.114",
+      "decoder": {
+        "accepted": 6364,
+        "submitted": 6316,
+        "decoded": 6315,
+        "discardedOutputs": 173,
+        "queueResets": 16,
+        "latched": 5375,
+        "queueMs": 0.051771,
+        "decodeMs": 35.207761,
+        "renderWaitMs": 5.563281
+      }
+    },
+    {
+      "receivedFps": 59.8,
+      "fedFps": 55.2,
+      "textureFps": 46.2,
+      "decodedFps": 55.2,
+      "rtpLost": 46.0,
+      "receiveDrops": 708.0,
+      "feedRejected": 50.0,
+      "rttMs": 22.7,
+      "at": "11-17 22:02:55.117",
+      "decoder": {
+        "accepted": 6640,
+        "submitted": 6592,
+        "decoded": 6591,
+        "discardedOutputs": 184,
+        "queueResets": 16,
+        "latched": 5606,
+        "queueMs": 0.272709,
+        "decodeMs": 20.044635,
+        "renderWaitMs": 6.176042
+      }
+    },
+    {
+      "receivedFps": 59.7,
+      "fedFps": 48.3,
+      "textureFps": 41.9,
+      "decodedFps": 48.3,
+      "rtpLost": 46.0,
+      "receiveDrops": 765.0,
+      "feedRejected": 50.0,
+      "rttMs": 21.8,
+      "at": "11-17 22:03:00.125",
+      "decoder": {
+        "accepted": 6882,
+        "submitted": 6834,
+        "decoded": 6833,
+        "discardedOutputs": 186,
+        "queueResets": 16,
+        "latched": 5816,
+        "queueMs": 0.053906,
+        "decodeMs": 16.650573,
+        "renderWaitMs": 5.942917
+      }
+    },
+    {
+      "receivedFps": 59.5,
+      "fedFps": 55.6,
+      "textureFps": 47.2,
+      "decodedFps": 55.6,
+      "rtpLost": 46.0,
+      "receiveDrops": 785.0,
+      "feedRejected": 50.0,
+      "rttMs": 22.6,
+      "at": "11-17 22:03:05.130",
+      "decoder": {
+        "accepted": 7160,
+        "submitted": 7112,
+        "decoded": 7111,
+        "discardedOutputs": 192,
+        "queueResets": 16,
+        "latched": 6052,
+        "queueMs": 0.054896,
+        "decodeMs": 8.95901,
+        "renderWaitMs": 5.196927
+      }
+    },
+    {
+      "receivedFps": 57.9,
+      "fedFps": 52.7,
+      "textureFps": 44.1,
+      "decodedFps": 51.5,
+      "rtpLost": 55.0,
+      "receiveDrops": 806.0,
+      "feedRejected": 55.0,
+      "rttMs": 66.7,
+      "at": "11-17 22:03:10.140",
+      "decoder": {
+        "accepted": 7424,
+        "submitted": 7370,
+        "decoded": 7369,
+        "discardedOutputs": 199,
+        "queueResets": 18,
+        "latched": 6273,
+        "queueMs": 0.070886,
+        "decodeMs": 29.377604,
+        "renderWaitMs": 2.95526
+      }
+    },
+    {
+      "receivedFps": 59.7,
+      "fedFps": 52.7,
+      "textureFps": 44.3,
+      "decodedFps": 52.7,
+      "rtpLost": 55.0,
+      "receiveDrops": 841.0,
+      "feedRejected": 55.0,
+      "rttMs": 35.4,
+      "at": "11-17 22:03:15.146",
+      "decoder": {
+        "accepted": 7688,
+        "submitted": 7634,
+        "decoded": 7633,
+        "discardedOutputs": 202,
+        "queueResets": 18,
+        "latched": 6495,
+        "queueMs": 0.04849,
+        "decodeMs": 33.254687,
+        "renderWaitMs": 3.184844
+      }
+    },
+    {
+      "receivedFps": 59.7,
+      "fedFps": 54.3,
+      "textureFps": 45.7,
+      "decodedFps": 54.3,
+      "rtpLost": 55.0,
+      "receiveDrops": 868.0,
+      "feedRejected": 55.0,
+      "rttMs": 22.4,
+      "at": "11-17 22:03:20.154",
+      "decoder": {
+        "accepted": 7960,
+        "submitted": 7906,
+        "decoded": 7905,
+        "discardedOutputs": 213,
+        "queueResets": 18,
+        "latched": 6724,
+        "queueMs": 0.060468,
+        "decodeMs": 4.977396,
+        "renderWaitMs": 5.193438
+      }
+    },
+    {
+      "receivedFps": 58.5,
+      "fedFps": 55.1,
+      "textureFps": 45.7,
+      "decodedFps": 55.1,
+      "rtpLost": 55.0,
+      "receiveDrops": 885.0,
+      "feedRejected": 55.0,
+      "rttMs": 22.6,
+      "at": "11-17 22:03:25.161",
+      "decoder": {
+        "accepted": 8236,
+        "submitted": 8182,
+        "decoded": 8181,
+        "discardedOutputs": 229,
+        "queueResets": 18,
+        "latched": 6953,
+        "queueMs": 0.055104,
+        "decodeMs": 26.461511,
+        "renderWaitMs": 5.303698
+      }
+    },
+    {
+      "receivedFps": 60.5,
+      "fedFps": 53.3,
+      "textureFps": 43.5,
+      "decodedFps": 53.3,
+      "rtpLost": 55.0,
+      "receiveDrops": 921.0,
+      "feedRejected": 55.0,
+      "rttMs": 22.6,
+      "at": "11-17 22:03:30.167",
+      "decoder": {
+        "accepted": 8503,
+        "submitted": 8449,
+        "decoded": 8448,
+        "discardedOutputs": 238,
+        "queueResets": 18,
+        "latched": 7171,
+        "queueMs": 0.06323,
+        "decodeMs": 33.505989,
+        "renderWaitMs": 2.576667
+      }
+    },
+    {
+      "receivedFps": 60.0,
+      "fedFps": 56.6,
+      "textureFps": 46.2,
+      "decodedFps": 56.6,
+      "rtpLost": 55.0,
+      "receiveDrops": 938.0,
+      "feedRejected": 55.0,
+      "rttMs": 32.7,
+      "at": "11-17 22:03:35.168",
+      "decoder": {
+        "accepted": 8786,
+        "submitted": 8732,
+        "decoded": 8731,
+        "discardedOutputs": 250,
+        "queueResets": 18,
+        "latched": 7402,
+        "queueMs": 0.07677,
+        "decodeMs": 101.894167,
+        "renderWaitMs": 1.729635
+      }
+    },
+    {
+      "receivedFps": 59.8,
+      "fedFps": 55.2,
+      "textureFps": 44.8,
+      "decodedFps": 54.0,
+      "rtpLost": 55.0,
+      "receiveDrops": 955.0,
+      "feedRejected": 62.0,
+      "rttMs": 32.5,
+      "at": "11-17 22:03:40.169",
+      "decoder": {
+        "accepted": 9062,
+        "submitted": 9002,
+        "decoded": 9001,
+        "discardedOutputs": 258,
+        "queueResets": 20,
+        "latched": 7626,
+        "queueMs": 0.083125,
+        "decodeMs": 24.469688,
+        "renderWaitMs": 5.1025
+      }
+    },
+    {
+      "receivedFps": 59.9,
+      "fedFps": 55.3,
+      "textureFps": 47.3,
+      "decodedFps": 55.1,
+      "rtpLost": 55.0,
+      "receiveDrops": 978.0,
+      "feedRejected": 62.0,
+      "rttMs": 54.6,
+      "at": "11-17 22:03:45.178",
+      "decoder": {
+        "accepted": 9339,
+        "submitted": 9279,
+        "decoded": 9277,
+        "discardedOutputs": 267,
+        "queueResets": 20,
+        "latched": 7863,
+        "queueMs": 0.589063,
+        "decodeMs": 4.642552,
+        "renderWaitMs": 4.633594
+      }
+    },
+    {
+      "receivedFps": 59.7,
+      "fedFps": 54.9,
+      "textureFps": 47.7,
+      "decodedFps": 55.1,
+      "rtpLost": 55.0,
+      "receiveDrops": 1002.0,
+      "feedRejected": 62.0,
+      "rttMs": 14.0,
+      "at": "11-17 22:03:50.189",
+      "decoder": {
+        "accepted": 9614,
+        "submitted": 9554,
+        "decoded": 9553,
+        "discardedOutputs": 274,
+        "queueResets": 20,
+        "latched": 8102,
+        "queueMs": 0.29151,
+        "decodeMs": 19.751928,
+        "renderWaitMs": 9.7325
+      }
+    },
+    {
+      "receivedFps": 59.2,
+      "fedFps": 55.6,
+      "textureFps": 46.8,
+      "decodedFps": 55.6,
+      "rtpLost": 55.0,
+      "receiveDrops": 1020.0,
+      "feedRejected": 62.0,
+      "rttMs": 25.8,
+      "at": "11-17 22:03:55.192",
+      "decoder": {
+        "accepted": 9892,
+        "submitted": 9832,
+        "decoded": 9831,
+        "discardedOutputs": 284,
+        "queueResets": 20,
+        "latched": 8336,
+        "queueMs": 0.086614,
+        "decodeMs": 18.461979,
+        "renderWaitMs": 1.628542
+      }
+    },
+    {
+      "receivedFps": 59.9,
+      "fedFps": 55.1,
+      "textureFps": 46.1,
+      "decodedFps": 55.1,
+      "rtpLost": 55.0,
+      "receiveDrops": 1044.0,
+      "feedRejected": 62.0,
+      "rttMs": 20.4,
+      "at": "11-17 22:04:00.200",
+      "decoder": {
+        "accepted": 10168,
+        "submitted": 10108,
+        "decoded": 10107,
+        "discardedOutputs": 293,
+        "queueResets": 20,
+        "latched": 8567,
+        "queueMs": 0.074688,
+        "decodeMs": 25.202135,
+        "renderWaitMs": 6.736667
+      }
+    },
+    {
+      "receivedFps": 59.5,
+      "fedFps": 57.1,
+      "textureFps": 45.5,
+      "decodedFps": 56.5,
+      "rtpLost": 55.0,
+      "receiveDrops": 1052.0,
+      "feedRejected": 66.0,
+      "rttMs": 31.2,
+      "at": "11-17 22:04:05.206",
+      "decoder": {
+        "accepted": 10454,
+        "submitted": 10391,
+        "decoded": 10390,
+        "discardedOutputs": 307,
+        "queueResets": 21,
+        "latched": 8795,
+        "queueMs": 0.031666,
+        "decodeMs": 18.813906,
+        "renderWaitMs": 4.91099
+      }
+    },
+    {
+      "receivedFps": 59.7,
+      "fedFps": 56.1,
+      "textureFps": 45.7,
+      "decodedFps": 55.5,
+      "rtpLost": 55.0,
+      "receiveDrops": 1067.0,
+      "feedRejected": 69.0,
+      "rttMs": 123.2,
+      "at": "11-17 22:04:10.213",
+      "decoder": {
+        "accepted": 10735,
+        "submitted": 10669,
+        "decoded": 10668,
+        "discardedOutputs": 315,
+        "queueResets": 22,
+        "latched": 9024,
+        "queueMs": 0.068073,
+        "decodeMs": 17.129844,
+        "renderWaitMs": 4.803697
+      }
+    },
+    {
+      "receivedFps": 59.3,
+      "fedFps": 48.7,
+      "textureFps": 43.5,
+      "decodedFps": 48.7,
+      "rtpLost": 55.0,
+      "receiveDrops": 1120.0,
+      "feedRejected": 69.0,
+      "rttMs": 22.2,
+      "at": "11-17 22:04:15.223",
+      "decoder": {
+        "accepted": 10979,
+        "submitted": 10913,
+        "decoded": 10912,
+        "discardedOutputs": 321,
+        "queueResets": 22,
+        "latched": 9242,
+        "queueMs": 0.072812,
+        "decodeMs": 11.55099,
+        "renderWaitMs": 6.209843
+      }
+    },
+    {
+      "receivedFps": 58.5,
+      "fedFps": 49.5,
+      "textureFps": 42.1,
+      "decodedFps": 49.5,
+      "rtpLost": 55.0,
+      "receiveDrops": 1165.0,
+      "feedRejected": 69.0,
+      "rttMs": 37.0,
+      "at": "11-17 22:04:20.234",
+      "decoder": {
+        "accepted": 11227,
+        "submitted": 11161,
+        "decoded": 11160,
+        "discardedOutputs": 323,
+        "queueResets": 22,
+        "latched": 9453,
+        "queueMs": 0.065417,
+        "decodeMs": 15.431302,
+        "renderWaitMs": 9.623073
+      }
+    },
+    {
+      "receivedFps": 60.5,
+      "fedFps": 57.1,
+      "textureFps": 47.1,
+      "decodedFps": 57.1,
+      "rtpLost": 55.0,
+      "receiveDrops": 1182.0,
+      "feedRejected": 69.0,
+      "rttMs": 24.0,
+      "at": "11-17 22:04:25.242",
+      "decoder": {
+        "accepted": 11513,
+        "submitted": 11447,
+        "decoded": 11446,
+        "discardedOutputs": 328,
+        "queueResets": 22,
+        "latched": 9689,
+        "queueMs": 0.046718,
+        "decodeMs": 18.346146,
+        "renderWaitMs": 1.462604
+      }
+    },
+    {
+      "receivedFps": 59.3,
+      "fedFps": 51.9,
+      "textureFps": 44.4,
+      "decodedFps": 51.9,
+      "rtpLost": 55.0,
+      "receiveDrops": 1219.0,
+      "feedRejected": 69.0,
+      "rttMs": 21.2,
+      "at": "11-17 22:04:30.247",
+      "decoder": {
+        "accepted": 11773,
+        "submitted": 11707,
+        "decoded": 11706,
+        "discardedOutputs": 332,
+        "queueResets": 22,
+        "latched": 9911,
+        "queueMs": 0.0625,
+        "decodeMs": 10.435364,
+        "renderWaitMs": 6.077969
+      }
+    },
+    {
+      "receivedFps": 56.0,
+      "fedFps": 49.4,
+      "textureFps": 41.6,
+      "decodedFps": 49.2,
+      "rtpLost": 55.0,
+      "receiveDrops": 1252.0,
+      "feedRejected": 69.0,
+      "rttMs": 32.0,
+      "at": "11-17 22:04:35.248",
+      "decoder": {
+        "accepted": 12020,
+        "submitted": 11954,
+        "decoded": 11952,
+        "discardedOutputs": 341,
+        "queueResets": 22,
+        "latched": 10119,
+        "queueMs": 0.06625,
+        "decodeMs": 22.196823,
+        "renderWaitMs": 4.473802
+      }
+    },
+    {
+      "receivedFps": 59.9,
+      "fedFps": 52.9,
+      "textureFps": 45.3,
+      "decodedFps": 53.1,
+      "rtpLost": 55.0,
+      "receiveDrops": 1287.0,
+      "feedRejected": 69.0,
+      "rttMs": 28.0,
+      "at": "11-17 22:04:40.260",
+      "decoder": {
+        "accepted": 12285,
+        "submitted": 12219,
+        "decoded": 12218,
+        "discardedOutputs": 348,
+        "queueResets": 22,
+        "latched": 10346,
+        "queueMs": 0.042552,
+        "decodeMs": 30.692968,
+        "renderWaitMs": 6.134844
+      }
+    },
+    {
+      "receivedFps": 59.8,
+      "fedFps": 55.2,
+      "textureFps": 44.8,
+      "decodedFps": 55.2,
+      "rtpLost": 55.0,
+      "receiveDrops": 1310.0,
+      "feedRejected": 69.0,
+      "rttMs": 90.3,
+      "at": "11-17 22:04:45.264",
+      "decoder": {
+        "accepted": 12561,
+        "submitted": 12495,
+        "decoded": 12494,
+        "discardedOutputs": 358,
+        "queueResets": 22,
+        "latched": 10570,
+        "queueMs": 0.047813,
+        "decodeMs": 18.350781,
+        "renderWaitMs": 2.797031
+      }
+    },
+    {
+      "receivedFps": 59.7,
+      "fedFps": 53.3,
+      "textureFps": 43.9,
+      "decodedFps": 53.3,
+      "rtpLost": 55.0,
+      "receiveDrops": 1342.0,
+      "feedRejected": 69.0,
+      "rttMs": 23.8,
+      "at": "11-17 22:04:50.272",
+      "decoder": {
+        "accepted": 12828,
+        "submitted": 12762,
+        "decoded": 12761,
+        "discardedOutputs": 368,
+        "queueResets": 22,
+        "latched": 10790,
+        "queueMs": 0.064896,
+        "decodeMs": 4.136042,
+        "renderWaitMs": 1.557656
+      }
+    },
+    {
+      "receivedFps": 57.3,
+      "fedFps": 55.1,
+      "textureFps": 44.9,
+      "decodedFps": 55.1,
+      "rtpLost": 67.0,
+      "receiveDrops": 1353.0,
+      "feedRejected": 69.0,
+      "rttMs": 32.3,
+      "at": "11-17 22:04:55.279",
+      "decoder": {
+        "accepted": 13104,
+        "submitted": 13038,
+        "decoded": 13037,
+        "discardedOutputs": 380,
+        "queueResets": 22,
+        "latched": 11015,
+        "queueMs": 0.332604,
+        "decodeMs": 10.888854,
+        "renderWaitMs": 3.223125
+      }
+    },
+    {
+      "receivedFps": 48.2,
+      "fedFps": 41.8,
+      "textureFps": 35.0,
+      "decodedFps": 40.6,
+      "rtpLost": 67.0,
+      "receiveDrops": 1376.0,
+      "feedRejected": 78.0,
+      "rttMs": 113.2,
+      "at": "11-17 22:05:00.279",
+      "decoder": {
+        "accepted": 13313,
+        "submitted": 13241,
+        "decoded": 13240,
+        "discardedOutputs": 384,
+        "queueResets": 24,
+        "latched": 11190,
+        "queueMs": 0.057083,
+        "decodeMs": 13.062709,
+        "renderWaitMs": 6.038645
+      }
+    },
+    {
+      "receivedFps": 59.1,
+      "fedFps": 56.1,
+      "textureFps": 47.5,
+      "decodedFps": 56.1,
+      "rtpLost": 67.0,
+      "receiveDrops": 1391.0,
+      "feedRejected": 78.0,
+      "rttMs": 32.8,
+      "at": "11-17 22:05:05.289",
+      "decoder": {
+        "accepted": 13594,
+        "submitted": 13522,
+        "decoded": 13521,
+        "discardedOutputs": 395,
+        "queueResets": 24,
+        "latched": 11428,
+        "queueMs": 0.051719,
+        "decodeMs": 17.354219,
+        "renderWaitMs": 2.233333
+      }
+    },
+    {
+      "receivedFps": 60.2,
+      "fedFps": 55.8,
+      "textureFps": 46.5,
+      "decodedFps": 55.8,
+      "rtpLost": 67.0,
+      "receiveDrops": 1413.0,
+      "feedRejected": 78.0,
+      "rttMs": 21.7,
+      "at": "11-17 22:05:10.301",
+      "decoder": {
+        "accepted": 13874,
+        "submitted": 13802,
+        "decoded": 13801,
+        "discardedOutputs": 403,
+        "queueResets": 24,
+        "latched": 11661,
+        "queueMs": 0.043646,
+        "decodeMs": 19.043073,
+        "renderWaitMs": 7.156979
+      }
+    },
+    {
+      "receivedFps": 59.6,
+      "fedFps": 54.6,
+      "textureFps": 47.0,
+      "decodedFps": 54.6,
+      "rtpLost": 67.0,
+      "receiveDrops": 1438.0,
+      "feedRejected": 78.0,
+      "rttMs": 24.8,
+      "at": "11-17 22:05:15.301",
+      "decoder": {
+        "accepted": 14147,
+        "submitted": 14075,
+        "decoded": 14074,
+        "discardedOutputs": 405,
+        "queueResets": 24,
+        "latched": 11896,
+        "queueMs": 0.066094,
+        "decodeMs": 4.238073,
+        "renderWaitMs": 4.899062
+      }
+    },
+    {
+      "receivedFps": 58.6,
+      "fedFps": 50.6,
+      "textureFps": 43.9,
+      "decodedFps": 50.6,
+      "rtpLost": 68.0,
+      "receiveDrops": 1478.0,
+      "feedRejected": 78.0,
+      "rttMs": 77.8,
+      "at": "11-17 22:05:20.316",
+      "decoder": {
+        "accepted": 14401,
+        "submitted": 14329,
+        "decoded": 14328,
+        "discardedOutputs": 411,
+        "queueResets": 24,
+        "latched": 12116,
+        "queueMs": 0.061719,
+        "decodeMs": 25.442031,
+        "renderWaitMs": 1.871562
+      }
+    },
+    {
+      "receivedFps": 59.9,
+      "fedFps": 54.9,
+      "textureFps": 46.1,
+      "decodedFps": 53.7,
+      "rtpLost": 68.0,
+      "receiveDrops": 1498.0,
+      "feedRejected": 83.0,
+      "rttMs": 24.1,
+      "at": "11-17 22:05:25.324",
+      "decoder": {
+        "accepted": 14676,
+        "submitted": 14598,
+        "decoded": 14597,
+        "discardedOutputs": 420,
+        "queueResets": 26,
+        "latched": 12347,
+        "queueMs": 0.341979,
+        "decodeMs": 18.424323,
+        "renderWaitMs": 6.725261
+      }
+    },
+    {
+      "receivedFps": 60.0,
+      "fedFps": 57.4,
+      "textureFps": 46.8,
+      "decodedFps": 57.2,
+      "rtpLost": 68.0,
+      "receiveDrops": 1511.0,
+      "feedRejected": 83.0,
+      "rttMs": 31.7,
+      "at": "11-17 22:05:30.325",
+      "decoder": {
+        "accepted": 14963,
+        "submitted": 14885,
+        "decoded": 14883,
+        "discardedOutputs": 424,
+        "queueResets": 26,
+        "latched": 12581,
+        "queueMs": 0.040208,
+        "decodeMs": 23.983906,
+        "renderWaitMs": 0.942032
+      }
+    },
+    {
+      "receivedFps": 59.5,
+      "fedFps": 57.1,
+      "textureFps": 47.9,
+      "decodedFps": 57.3,
+      "rtpLost": 68.0,
+      "receiveDrops": 1523.0,
+      "feedRejected": 83.0,
+      "rttMs": 21.9,
+      "at": "11-17 22:05:35.337",
+      "decoder": {
+        "accepted": 15249,
+        "submitted": 15171,
+        "decoded": 15170,
+        "discardedOutputs": 434,
+        "queueResets": 26,
+        "latched": 12821,
+        "queueMs": 0.297708,
+        "decodeMs": 22.174688,
+        "renderWaitMs": 3.910052
+      }
+    }
+  ],
+  "networkLossFreeWindowsWithLocalDrops": [
+    {
+      "from": "11-17 22:00:49.949",
+      "to": "11-17 22:00:54.956",
+      "networkLossCounterDelta": 0,
+      "receiveDropsDelta": 56.0,
+      "receivedFps": 60.5,
+      "fedFps": 49.3,
+      "textureFps": 43.5
+    },
+    {
+      "from": "11-17 22:00:54.956",
+      "to": "11-17 22:00:59.963",
+      "networkLossCounterDelta": 0,
+      "receiveDropsDelta": 35.0,
+      "receivedFps": 59.7,
+      "fedFps": 52.1,
+      "textureFps": 45.7
+    },
+    {
+      "from": "11-17 22:00:59.963",
+      "to": "11-17 22:01:04.972",
+      "networkLossCounterDelta": 0,
+      "receiveDropsDelta": 28.0,
+      "receivedFps": 56.1,
+      "fedFps": 50.5,
+      "textureFps": 42.7
+    },
+    {
+      "from": "11-17 22:01:09.981",
+      "to": "11-17 22:01:14.984",
+      "networkLossCounterDelta": 0,
+      "receiveDropsDelta": 53.0,
+      "receivedFps": 60.0,
+      "fedFps": 49.4,
+      "textureFps": 44.4
+    },
+    {
+      "from": "11-17 22:01:25.014",
+      "to": "11-17 22:01:30.017",
+      "networkLossCounterDelta": 0,
+      "receiveDropsDelta": 41.0,
+      "receivedFps": 59.0,
+      "fedFps": 50.8,
+      "textureFps": 43.4
+    },
+    {
+      "from": "11-17 22:01:35.024",
+      "to": "11-17 22:01:40.031",
+      "networkLossCounterDelta": 0,
+      "receiveDropsDelta": 40.0,
+      "receivedFps": 60.3,
+      "fedFps": 51.7,
+      "textureFps": 45.5
+    },
+    {
+      "from": "11-17 22:01:40.031",
+      "to": "11-17 22:01:45.040",
+      "networkLossCounterDelta": 0,
+      "receiveDropsDelta": 44.0,
+      "receivedFps": 59.1,
+      "fedFps": 50.3,
+      "textureFps": 45.5
+    },
+    {
+      "from": "11-17 22:01:45.040",
+      "to": "11-17 22:01:50.041",
+      "networkLossCounterDelta": 0,
+      "receiveDropsDelta": 28.0,
+      "receivedFps": 60.8,
+      "fedFps": 55.2,
+      "textureFps": 45.8
+    },
+    {
+      "from": "11-17 22:01:55.047",
+      "to": "11-17 22:02:00.047",
+      "networkLossCounterDelta": 0,
+      "receiveDropsDelta": 31.0,
+      "receivedFps": 59.8,
+      "fedFps": 52.2,
+      "textureFps": 43.4
+    },
+    {
+      "from": "11-17 22:02:00.047",
+      "to": "11-17 22:02:05.052",
+      "networkLossCounterDelta": 0,
+      "receiveDropsDelta": 22.0,
+      "receivedFps": 59.3,
+      "fedFps": 54.9,
+      "textureFps": 45.4
+    },
+    {
+      "from": "11-17 22:02:05.052",
+      "to": "11-17 22:02:10.058",
+      "networkLossCounterDelta": 0,
+      "receiveDropsDelta": 14.0,
+      "receivedFps": 59.3,
+      "fedFps": 56.5,
+      "textureFps": 47.7
+    },
+    {
+      "from": "11-17 22:02:10.058",
+      "to": "11-17 22:02:15.065",
+      "networkLossCounterDelta": 0,
+      "receiveDropsDelta": 5.0,
+      "receivedFps": 59.1,
+      "fedFps": 57.1,
+      "textureFps": 45.7
+    },
+    {
+      "from": "11-17 22:02:20.067",
+      "to": "11-17 22:02:25.078",
+      "networkLossCounterDelta": 0,
+      "receiveDropsDelta": 23.0,
+      "receivedFps": 59.7,
+      "fedFps": 54.3,
+      "textureFps": 42.9
+    },
+    {
+      "from": "11-17 22:02:25.078",
+      "to": "11-17 22:02:30.088",
+      "networkLossCounterDelta": 0,
+      "receiveDropsDelta": 20.0,
+      "receivedFps": 59.3,
+      "fedFps": 54.5,
+      "textureFps": 46.3
+    },
+    {
+      "from": "11-17 22:02:30.088",
+      "to": "11-17 22:02:35.097",
+      "networkLossCounterDelta": 0,
+      "receiveDropsDelta": 33.0,
+      "receivedFps": 60.7,
+      "fedFps": 54.1,
+      "textureFps": 45.3
+    },
+    {
+      "from": "11-17 22:02:35.097",
+      "to": "11-17 22:02:40.103",
+      "networkLossCounterDelta": 0,
+      "receiveDropsDelta": 21.0,
+      "receivedFps": 59.9,
+      "fedFps": 55.7,
+      "textureFps": 46.0
+    },
+    {
+      "from": "11-17 22:02:40.103",
+      "to": "11-17 22:02:45.109",
+      "networkLossCounterDelta": 0,
+      "receiveDropsDelta": 29.0,
+      "receivedFps": 60.1,
+      "fedFps": 53.7,
+      "textureFps": 46.5
+    },
+    {
+      "from": "11-17 22:02:45.109",
+      "to": "11-17 22:02:50.114",
+      "networkLossCounterDelta": 0,
+      "receiveDropsDelta": 17.0,
+      "receivedFps": 59.8,
+      "fedFps": 56.0,
+      "textureFps": 45.8
+    },
+    {
+      "from": "11-17 22:02:50.114",
+      "to": "11-17 22:02:55.117",
+      "networkLossCounterDelta": 0,
+      "receiveDropsDelta": 23.0,
+      "receivedFps": 59.8,
+      "fedFps": 55.2,
+      "textureFps": 46.2
+    },
+    {
+      "from": "11-17 22:02:55.117",
+      "to": "11-17 22:03:00.125",
+      "networkLossCounterDelta": 0,
+      "receiveDropsDelta": 57.0,
+      "receivedFps": 59.7,
+      "fedFps": 48.3,
+      "textureFps": 41.9
+    },
+    {
+      "from": "11-17 22:03:00.125",
+      "to": "11-17 22:03:05.130",
+      "networkLossCounterDelta": 0,
+      "receiveDropsDelta": 20.0,
+      "receivedFps": 59.5,
+      "fedFps": 55.6,
+      "textureFps": 47.2
+    },
+    {
+      "from": "11-17 22:03:10.140",
+      "to": "11-17 22:03:15.146",
+      "networkLossCounterDelta": 0,
+      "receiveDropsDelta": 35.0,
+      "receivedFps": 59.7,
+      "fedFps": 52.7,
+      "textureFps": 44.3
+    },
+    {
+      "from": "11-17 22:03:15.146",
+      "to": "11-17 22:03:20.154",
+      "networkLossCounterDelta": 0,
+      "receiveDropsDelta": 27.0,
+      "receivedFps": 59.7,
+      "fedFps": 54.3,
+      "textureFps": 45.7
+    },
+    {
+      "from": "11-17 22:03:20.154",
+      "to": "11-17 22:03:25.161",
+      "networkLossCounterDelta": 0,
+      "receiveDropsDelta": 17.0,
+      "receivedFps": 58.5,
+      "fedFps": 55.1,
+      "textureFps": 45.7
+    },
+    {
+      "from": "11-17 22:03:25.161",
+      "to": "11-17 22:03:30.167",
+      "networkLossCounterDelta": 0,
+      "receiveDropsDelta": 36.0,
+      "receivedFps": 60.5,
+      "fedFps": 53.3,
+      "textureFps": 43.5
+    },
+    {
+      "from": "11-17 22:03:30.167",
+      "to": "11-17 22:03:35.168",
+      "networkLossCounterDelta": 0,
+      "receiveDropsDelta": 17.0,
+      "receivedFps": 60.0,
+      "fedFps": 56.6,
+      "textureFps": 46.2
+    },
+    {
+      "from": "11-17 22:03:35.168",
+      "to": "11-17 22:03:40.169",
+      "networkLossCounterDelta": 0,
+      "receiveDropsDelta": 17.0,
+      "receivedFps": 59.8,
+      "fedFps": 55.2,
+      "textureFps": 44.8
+    },
+    {
+      "from": "11-17 22:03:40.169",
+      "to": "11-17 22:03:45.178",
+      "networkLossCounterDelta": 0,
+      "receiveDropsDelta": 23.0,
+      "receivedFps": 59.9,
+      "fedFps": 55.3,
+      "textureFps": 47.3
+    },
+    {
+      "from": "11-17 22:03:45.178",
+      "to": "11-17 22:03:50.189",
+      "networkLossCounterDelta": 0,
+      "receiveDropsDelta": 24.0,
+      "receivedFps": 59.7,
+      "fedFps": 54.9,
+      "textureFps": 47.7
+    },
+    {
+      "from": "11-17 22:03:50.189",
+      "to": "11-17 22:03:55.192",
+      "networkLossCounterDelta": 0,
+      "receiveDropsDelta": 18.0,
+      "receivedFps": 59.2,
+      "fedFps": 55.6,
+      "textureFps": 46.8
+    },
+    {
+      "from": "11-17 22:03:55.192",
+      "to": "11-17 22:04:00.200",
+      "networkLossCounterDelta": 0,
+      "receiveDropsDelta": 24.0,
+      "receivedFps": 59.9,
+      "fedFps": 55.1,
+      "textureFps": 46.1
+    },
+    {
+      "from": "11-17 22:04:00.200",
+      "to": "11-17 22:04:05.206",
+      "networkLossCounterDelta": 0,
+      "receiveDropsDelta": 8.0,
+      "receivedFps": 59.5,
+      "fedFps": 57.1,
+      "textureFps": 45.5
+    },
+    {
+      "from": "11-17 22:04:05.206",
+      "to": "11-17 22:04:10.213",
+      "networkLossCounterDelta": 0,
+      "receiveDropsDelta": 15.0,
+      "receivedFps": 59.7,
+      "fedFps": 56.1,
+      "textureFps": 45.7
+    },
+    {
+      "from": "11-17 22:04:10.213",
+      "to": "11-17 22:04:15.223",
+      "networkLossCounterDelta": 0,
+      "receiveDropsDelta": 53.0,
+      "receivedFps": 59.3,
+      "fedFps": 48.7,
+      "textureFps": 43.5
+    },
+    {
+      "from": "11-17 22:04:15.223",
+      "to": "11-17 22:04:20.234",
+      "networkLossCounterDelta": 0,
+      "receiveDropsDelta": 45.0,
+      "receivedFps": 58.5,
+      "fedFps": 49.5,
+      "textureFps": 42.1
+    },
+    {
+      "from": "11-17 22:04:20.234",
+      "to": "11-17 22:04:25.242",
+      "networkLossCounterDelta": 0,
+      "receiveDropsDelta": 17.0,
+      "receivedFps": 60.5,
+      "fedFps": 57.1,
+      "textureFps": 47.1
+    },
+    {
+      "from": "11-17 22:04:25.242",
+      "to": "11-17 22:04:30.247",
+      "networkLossCounterDelta": 0,
+      "receiveDropsDelta": 37.0,
+      "receivedFps": 59.3,
+      "fedFps": 51.9,
+      "textureFps": 44.4
+    },
+    {
+      "from": "11-17 22:04:30.247",
+      "to": "11-17 22:04:35.248",
+      "networkLossCounterDelta": 0,
+      "receiveDropsDelta": 33.0,
+      "receivedFps": 56.0,
+      "fedFps": 49.4,
+      "textureFps": 41.6
+    },
+    {
+      "from": "11-17 22:04:35.248",
+      "to": "11-17 22:04:40.260",
+      "networkLossCounterDelta": 0,
+      "receiveDropsDelta": 35.0,
+      "receivedFps": 59.9,
+      "fedFps": 52.9,
+      "textureFps": 45.3
+    },
+    {
+      "from": "11-17 22:04:40.260",
+      "to": "11-17 22:04:45.264",
+      "networkLossCounterDelta": 0,
+      "receiveDropsDelta": 23.0,
+      "receivedFps": 59.8,
+      "fedFps": 55.2,
+      "textureFps": 44.8
+    },
+    {
+      "from": "11-17 22:04:45.264",
+      "to": "11-17 22:04:50.272",
+      "networkLossCounterDelta": 0,
+      "receiveDropsDelta": 32.0,
+      "receivedFps": 59.7,
+      "fedFps": 53.3,
+      "textureFps": 43.9
+    },
+    {
+      "from": "11-17 22:04:55.279",
+      "to": "11-17 22:05:00.279",
+      "networkLossCounterDelta": 0,
+      "receiveDropsDelta": 23.0,
+      "receivedFps": 48.2,
+      "fedFps": 41.8,
+      "textureFps": 35.0
+    },
+    {
+      "from": "11-17 22:05:00.279",
+      "to": "11-17 22:05:05.289",
+      "networkLossCounterDelta": 0,
+      "receiveDropsDelta": 15.0,
+      "receivedFps": 59.1,
+      "fedFps": 56.1,
+      "textureFps": 47.5
+    },
+    {
+      "from": "11-17 22:05:05.289",
+      "to": "11-17 22:05:10.301",
+      "networkLossCounterDelta": 0,
+      "receiveDropsDelta": 22.0,
+      "receivedFps": 60.2,
+      "fedFps": 55.8,
+      "textureFps": 46.5
+    },
+    {
+      "from": "11-17 22:05:10.301",
+      "to": "11-17 22:05:15.301",
+      "networkLossCounterDelta": 0,
+      "receiveDropsDelta": 25.0,
+      "receivedFps": 59.6,
+      "fedFps": 54.6,
+      "textureFps": 47.0
+    },
+    {
+      "from": "11-17 22:05:20.316",
+      "to": "11-17 22:05:25.324",
+      "networkLossCounterDelta": 0,
+      "receiveDropsDelta": 20.0,
+      "receivedFps": 59.9,
+      "fedFps": 54.9,
+      "textureFps": 46.1
+    },
+    {
+      "from": "11-17 22:05:25.324",
+      "to": "11-17 22:05:30.325",
+      "networkLossCounterDelta": 0,
+      "receiveDropsDelta": 13.0,
+      "receivedFps": 60.0,
+      "fedFps": 57.4,
+      "textureFps": 46.8
+    },
+    {
+      "from": "11-17 22:05:30.325",
+      "to": "11-17 22:05:35.337",
+      "networkLossCounterDelta": 0,
+      "receiveDropsDelta": 12.0,
+      "receivedFps": 59.5,
+      "fedFps": 57.1,
+      "textureFps": 47.9
+    }
+  ],
+  "nativeResetEvidence": [
+    {
+      "at": "11-17 22:00:49.949",
+      "acceptedMinusSubmitted": 6,
+      "queueResets": 2
+    },
+    {
+      "at": "11-17 22:00:54.956",
+      "acceptedMinusSubmitted": 6,
+      "queueResets": 2
+    },
+    {
+      "at": "11-17 22:00:59.963",
+      "acceptedMinusSubmitted": 9,
+      "queueResets": 3
+    },
+    {
+      "at": "11-17 22:01:04.972",
+      "acceptedMinusSubmitted": 9,
+      "queueResets": 3
+    },
+    {
+      "at": "11-17 22:01:09.981",
+      "acceptedMinusSubmitted": 13,
+      "queueResets": 4
+    },
+    {
+      "at": "11-17 22:01:14.984",
+      "acceptedMinusSubmitted": 12,
+      "queueResets": 4
+    },
+    {
+      "at": "11-17 22:01:19.993",
+      "acceptedMinusSubmitted": 15,
+      "queueResets": 5
+    },
+    {
+      "at": "11-17 22:01:25.014",
+      "acceptedMinusSubmitted": 15,
+      "queueResets": 5
+    },
+    {
+      "at": "11-17 22:01:30.017",
+      "acceptedMinusSubmitted": 15,
+      "queueResets": 5
+    },
+    {
+      "at": "11-17 22:01:35.024",
+      "acceptedMinusSubmitted": 18,
+      "queueResets": 6
+    },
+    {
+      "at": "11-17 22:01:40.031",
+      "acceptedMinusSubmitted": 21,
+      "queueResets": 7
+    },
+    {
+      "at": "11-17 22:01:45.040",
+      "acceptedMinusSubmitted": 21,
+      "queueResets": 7
+    },
+    {
+      "at": "11-17 22:01:50.041",
+      "acceptedMinusSubmitted": 21,
+      "queueResets": 7
+    },
+    {
+      "at": "11-17 22:01:55.047",
+      "acceptedMinusSubmitted": 24,
+      "queueResets": 8
+    },
+    {
+      "at": "11-17 22:02:00.047",
+      "acceptedMinusSubmitted": 30,
+      "queueResets": 10
+    },
+    {
+      "at": "11-17 22:02:05.052",
+      "acceptedMinusSubmitted": 30,
+      "queueResets": 10
+    },
+    {
+      "at": "11-17 22:02:10.058",
+      "acceptedMinusSubmitted": 30,
+      "queueResets": 10
+    },
+    {
+      "at": "11-17 22:02:15.065",
+      "acceptedMinusSubmitted": 36,
+      "queueResets": 12
+    },
+    {
+      "at": "11-17 22:02:20.067",
+      "acceptedMinusSubmitted": 36,
+      "queueResets": 12
+    },
+    {
+      "at": "11-17 22:02:25.078",
+      "acceptedMinusSubmitted": 39,
+      "queueResets": 13
+    },
+    {
+      "at": "11-17 22:02:30.088",
+      "acceptedMinusSubmitted": 42,
+      "queueResets": 14
+    },
+    {
+      "at": "11-17 22:02:35.097",
+      "acceptedMinusSubmitted": 42,
+      "queueResets": 14
+    },
+    {
+      "at": "11-17 22:02:40.103",
+      "acceptedMinusSubmitted": 42,
+      "queueResets": 14
+    },
+    {
+      "at": "11-17 22:02:45.109",
+      "acceptedMinusSubmitted": 45,
+      "queueResets": 15
+    },
+    {
+      "at": "11-17 22:02:50.114",
+      "acceptedMinusSubmitted": 48,
+      "queueResets": 16
+    },
+    {
+      "at": "11-17 22:02:55.117",
+      "acceptedMinusSubmitted": 48,
+      "queueResets": 16
+    },
+    {
+      "at": "11-17 22:03:00.125",
+      "acceptedMinusSubmitted": 48,
+      "queueResets": 16
+    },
+    {
+      "at": "11-17 22:03:05.130",
+      "acceptedMinusSubmitted": 48,
+      "queueResets": 16
+    },
+    {
+      "at": "11-17 22:03:10.140",
+      "acceptedMinusSubmitted": 54,
+      "queueResets": 18
+    },
+    {
+      "at": "11-17 22:03:15.146",
+      "acceptedMinusSubmitted": 54,
+      "queueResets": 18
+    },
+    {
+      "at": "11-17 22:03:20.154",
+      "acceptedMinusSubmitted": 54,
+      "queueResets": 18
+    },
+    {
+      "at": "11-17 22:03:25.161",
+      "acceptedMinusSubmitted": 54,
+      "queueResets": 18
+    },
+    {
+      "at": "11-17 22:03:30.167",
+      "acceptedMinusSubmitted": 54,
+      "queueResets": 18
+    },
+    {
+      "at": "11-17 22:03:35.168",
+      "acceptedMinusSubmitted": 54,
+      "queueResets": 18
+    },
+    {
+      "at": "11-17 22:03:40.169",
+      "acceptedMinusSubmitted": 60,
+      "queueResets": 20
+    },
+    {
+      "at": "11-17 22:03:45.178",
+      "acceptedMinusSubmitted": 60,
+      "queueResets": 20
+    },
+    {
+      "at": "11-17 22:03:50.189",
+      "acceptedMinusSubmitted": 60,
+      "queueResets": 20
+    },
+    {
+      "at": "11-17 22:03:55.192",
+      "acceptedMinusSubmitted": 60,
+      "queueResets": 20
+    },
+    {
+      "at": "11-17 22:04:00.200",
+      "acceptedMinusSubmitted": 60,
+      "queueResets": 20
+    },
+    {
+      "at": "11-17 22:04:05.206",
+      "acceptedMinusSubmitted": 63,
+      "queueResets": 21
+    },
+    {
+      "at": "11-17 22:04:10.213",
+      "acceptedMinusSubmitted": 66,
+      "queueResets": 22
+    },
+    {
+      "at": "11-17 22:04:15.223",
+      "acceptedMinusSubmitted": 66,
+      "queueResets": 22
+    },
+    {
+      "at": "11-17 22:04:20.234",
+      "acceptedMinusSubmitted": 66,
+      "queueResets": 22
+    },
+    {
+      "at": "11-17 22:04:25.242",
+      "acceptedMinusSubmitted": 66,
+      "queueResets": 22
+    },
+    {
+      "at": "11-17 22:04:30.247",
+      "acceptedMinusSubmitted": 66,
+      "queueResets": 22
+    },
+    {
+      "at": "11-17 22:04:35.248",
+      "acceptedMinusSubmitted": 66,
+      "queueResets": 22
+    },
+    {
+      "at": "11-17 22:04:40.260",
+      "acceptedMinusSubmitted": 66,
+      "queueResets": 22
+    },
+    {
+      "at": "11-17 22:04:45.264",
+      "acceptedMinusSubmitted": 66,
+      "queueResets": 22
+    },
+    {
+      "at": "11-17 22:04:50.272",
+      "acceptedMinusSubmitted": 66,
+      "queueResets": 22
+    },
+    {
+      "at": "11-17 22:04:55.279",
+      "acceptedMinusSubmitted": 66,
+      "queueResets": 22
+    },
+    {
+      "at": "11-17 22:05:00.279",
+      "acceptedMinusSubmitted": 72,
+      "queueResets": 24
+    },
+    {
+      "at": "11-17 22:05:05.289",
+      "acceptedMinusSubmitted": 72,
+      "queueResets": 24
+    },
+    {
+      "at": "11-17 22:05:10.301",
+      "acceptedMinusSubmitted": 72,
+      "queueResets": 24
+    },
+    {
+      "at": "11-17 22:05:15.301",
+      "acceptedMinusSubmitted": 72,
+      "queueResets": 24
+    },
+    {
+      "at": "11-17 22:05:20.316",
+      "acceptedMinusSubmitted": 72,
+      "queueResets": 24
+    },
+    {
+      "at": "11-17 22:05:25.324",
+      "acceptedMinusSubmitted": 78,
+      "queueResets": 26
+    },
+    {
+      "at": "11-17 22:05:30.325",
+      "acceptedMinusSubmitted": 78,
+      "queueResets": 26
+    },
+    {
+      "at": "11-17 22:05:35.337",
+      "acceptedMinusSubmitted": 78,
+      "queueResets": 26
+    }
+  ]
+}

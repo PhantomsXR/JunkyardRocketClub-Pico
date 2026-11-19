@@ -1,0 +1,99 @@
+{
+  "updated_at": "2026-11-14T15:57:05.225626+08:00",
+  "scope": [
+    "Rokid native anchor crash",
+    "Plane visibility and continuous palm contact placement",
+    "Physical source-world alignment on ARCore observer",
+    "Phone joining overlay readability and camera visibility"
+  ],
+  "findings": [
+    {
+      "issue": "Rokid crash",
+      "evidence": "rokid-crash.log",
+      "finding": "Two native SIGSEGVs in compareAnchorArray/anchorAcquireChanges on stationPro 3.30.003; started after ARAnchorManager began polling.",
+      "change": "JRC Rokid gates native anchor manager creation. ARCore keeps native anchors. Rokid uses reliable continued image tracking and invalidates/reacquires when reference reliability is lost."
+    },
+    {
+      "issue": "Invisible planes",
+      "evidence": "detected-plane.png",
+      "finding": "The local hand visual controller force-hid unclassified renderers under XR Origin, including plane feedback.",
+      "change": "Owned world-space visual root outside the hand hierarchy, retained resource shader, white 3 mm boundaries and translucent 8 cm grid. No colliders/input targets."
+    },
+    {
+      "issue": "Airborne placement",
+      "finding": "Old code accepted a horizontal palm anywhere and only corrected height at final confirmation.",
+      "change": "When a plane provider is available, require stable polygon containment and near-surface contact for the full original 3 seconds. Missing/lost/different plane resets the hold. Unsupported/failed/permission-denied provider retains the original fallback."
+    },
+    {
+      "issue": "World facing the card",
+      "finding": "The saved card-direction override canceled the host content orientation and changed physical co-location.",
+      "change": "Phone MR no longer loads/offers this override; reusable Viewer defaults to physical mapping. Full reference-local entity offsets, rotations and metric scale are preserved."
+    },
+    {
+      "issue": "Slow registration",
+      "change": "Stationary-image tracking requested; bounded robust 0.45 s acquisition on Rokid/phone replaces stricter/repeatedly resetting acquisition. Native detector speed has not been measured on the updated app."
+    },
+    {
+      "issue": "Phone overlay",
+      "change": "Existing controls arranged into a responsive side/bottom join form; connected view hides the form and retains status, disconnect and recording. Explicit high contrast text/inputs and thin scrollbar; no new buttons/help text."
+    }
+  ],
+  "validation": {
+    "core": {
+      "result": "Passed",
+      "passed": 42,
+      "failed": 0,
+      "evidence": "core-tests.xml"
+    },
+    "native_anchor_lifecycle": {
+      "result": "Passed",
+      "passed": 3,
+      "failed": 0,
+      "evidence": "anchor-tests.xml"
+    },
+    "card_and_physical_pose": {
+      "passed": true,
+      "checks": 429,
+      "evidence": "card-checks.json"
+    },
+    "phone_integration": {
+      "passed": true,
+      "checks": 50,
+      "evidence": "phone-checks.json"
+    },
+    "plane_startup_and_relocation": {
+      "passed": true,
+      "checks": 71,
+      "evidence": "plane-checks.json"
+    }
+  },
+  "visual_review": [
+    "detected-plane.png",
+    "phone-join.png",
+    "phone-connected.png"
+  ],
+  "preserved": [
+    "Headset gameplay UI layout",
+    "Existing placement reveal and UI animation implementations",
+    "Unity XR interactions and tracked camera/origin",
+    "MR tabletop and Meadow world visuals",
+    "Read-only observer and non-player-seat networking"
+  ],
+  "source_files_changed": 24,
+  "validation_side_effects_restored": [
+    "JunkyardRocketClub/ProjectSettings/ProjectSettings.asset",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Art/Fonts/ClubUIChinese.asset",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Resources/Localization/Fonts/personal-names-TMP.asset",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Resources/Localization/Fonts/zh-Hans-UI.asset"
+  ],
+  "limits": [
+    "No application build or installation performed. Native crash mitigation and new detector latency still require a later Rokid/ARCore device build/test.",
+    "Rokid native anchor polling remains intentionally disabled until a corrected vendor runtime can be validated. This is image-based fallback, not persistent native anchoring.",
+    "Synthetic/editor camera backgrounds in previews are not real device passthrough.",
+    "The connected preview predates only the final shortening of its wait caption and scrollbar styling."
+  ],
+  "wifi_adb_user_authorized": true,
+  "app_build_performed": false,
+  "new_buttons_added": false,
+  "extra_small_text_added": false
+}

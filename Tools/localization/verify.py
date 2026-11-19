@@ -36,7 +36,12 @@ for code in CODES:
         draft = json.loads((ROOT / 'Tools/localization/drafts' / (code + '.json')).read_text())
         check(set(draft) == set(expected), code + ': draft uses stable keys')
     extra = json.loads((RESOURCES / 'Localization/Extra' / (code + '.json')).read_text())['entries']
-    check(len(extra) == len(json.loads((ROOT / 'Tools/localization/world-labels.json').read_text())) and all(e['value'].strip() for e in extra), code + ': world and additional display captions')
+    world_labels = json.loads((ROOT / 'Tools/localization/world-labels.json').read_text())
+    by_source = {e['source']: e['value'] for e in extra}
+    check(len(extra) == len(by_source) == len({e['key'] for e in extra}) and all(e['value'].strip() for e in extra), code + ': unique nonempty additional captions')
+    world_codes = ['en', 'zh-Hant', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR', 'it', 'ru', 'id']
+    check(all(by_source.get(source) == (source if code == 'zh-Hans' else values[world_codes.index(code)])
+              for source, values in world_labels.items()), code + ': required world captions match authored translations')
 
 # The cloud material pool is a subset. Compare shared fields, not pool limits or ordering.
 cloud = json.loads((ROOT / 'Backend/leaderboards/development.json').read_text())

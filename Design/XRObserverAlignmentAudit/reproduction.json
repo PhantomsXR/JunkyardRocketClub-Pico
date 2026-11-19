@@ -1,0 +1,70 @@
+{
+    "auditCompleted": true,
+    "productionCodeChanged": false,
+    "nativeDeviceTested": false,
+    "results": [
+        {
+            "scenario": "independent_worlds_correct_without_extra_rotation",
+            "positionErrorMetres": 0.0,
+            "rotationErrorDegrees": 0.0,
+            "reproduced": true,
+            "note": "Different SLAM origins alone are handled by reference-local pose transport."
+        },
+        {
+            "scenario": "card_direction_switch_breaks_physical_registration",
+            "positionErrorMetres": 0.8544003963470459,
+            "rotationErrorDegrees": 60.000003814697266,
+            "reproduced": true,
+            "note": "Explicit switch rotates positions and rotations around the reference; this is a deterministic offset, not SLAM drift."
+        },
+        {
+            "scenario": "switch_off_restores_physical_registration",
+            "positionErrorMetres": 0.0,
+            "rotationErrorDegrees": 0.0,
+            "reproduced": true,
+            "note": "The default phone setting is off unless a saved user preference enables it."
+        },
+        {
+            "scenario": "five_centimetre_position_correction_is_not_applied",
+            "positionErrorMetres": 0.050000011920928955,
+            "rotationErrorDegrees": 0.0,
+            "reproduced": true,
+            "note": "Isolated position correction, not a measured phone drift value."
+        },
+        {
+            "scenario": "three_degree_reference_refinement_is_not_applied",
+            "positionErrorMetres": 0.044731177389621735,
+            "rotationErrorDegrees": 2.999704599380493,
+            "reproduced": true,
+            "note": "An isolated 3 degree reference refinement causes centimetres of error at tabletop distance."
+        },
+        {
+            "scenario": "reference_correction_ignored_after_ready",
+            "positionErrorMetres": 0.26536932587623596,
+            "rotationErrorDegrees": 3.999955654144287,
+            "reproduced": true,
+            "note": "Real production provider base Update returns when Ready; reference stores a fixed world Pose and no anchor follows this correction."
+        },
+        {
+            "scenario": "later_stable_observation_cannot_correct_locked_pose",
+            "positionErrorMetres": 0.26536932587623596,
+            "rotationErrorDegrees": 3.999955654144287,
+            "reproduced": true,
+            "note": "Even submitting repeated corrected poses is ignored until ResetReference."
+        },
+        {
+            "scenario": "reset_and_reacquire_removes_correction_error",
+            "positionErrorMetres": 0.0,
+            "rotationErrorDegrees": 0.0,
+            "reproduced": true,
+            "note": "Reacquiring proves the stale world reference causes the synthetic drift; no network or mesh changes are needed."
+        },
+        {
+            "scenario": "relocalization_state_is_not_a_reference_reset",
+            "positionErrorMetres": 0.11640043556690216,
+            "rotationErrorDegrees": 2.999704599380493,
+            "reproduced": true,
+            "note": "No session tracking-loss/recovery handler in phone app invalidates Ready. Simulation represents a changed reference map after recovery, not a measured Android device error."
+        }
+    ]
+}

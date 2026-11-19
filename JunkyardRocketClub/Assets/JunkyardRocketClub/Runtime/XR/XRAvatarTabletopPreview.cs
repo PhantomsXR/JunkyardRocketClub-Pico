@@ -25,7 +25,7 @@ namespace JunkyardRocketClub
             presentationRenderers=avatar.GetComponentsInChildren<Renderer>(true);foreach(var renderer in presentationRenderers){renderer.forceRenderingOff=false;var appearance=new MaterialPropertyBlock();renderer.GetPropertyBlock(appearance);appearance.SetFloat("_SpawnProgress",1);renderer.SetPropertyBlock(appearance);}
             Place();
         }
-        void Place(){if(!table||!table.Layout)return;const float scale=.22f;transform.localScale=Vector3.one*scale;transform.SetPositionAndRotation(table.Layout.assemblyAnchor.position-Vector3.up*(.92f*scale),table.Layout.playSpaceAnchor.rotation*Quaternion.Euler(0,180+yaw,0));}
+        void Place(){if(!table||!table.Layout)return;float scale=.22f*XRDisplayPolicy.WorkspaceScale;transform.localScale=Vector3.one*scale;transform.SetPositionAndRotation(table.Layout.assemblyAnchor.position-Vector3.up*(.92f*scale),table.Layout.playSpaceAnchor.rotation*Quaternion.Euler(0,180+yaw,0));}
         public void Dismiss(){exitAt=Time.unscaledTime;introducing=false;}
         void LateUpdate()
         {

@@ -1,0 +1,329 @@
+#if UNITY_EDITOR
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
+using PhantomLab.Remote;
+using RemoteSettings=PhantomLab.Remote.RemoteSettings;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.XR.Hands;
+using Unity.WebRTC;
+
+public sealed class RemoteValidation : MonoBehaviour
+{
+    [Serializable]public sealed class Report
+    {
+        public bool passed,headsetValidated=false,buildRun=false;
+        public string unity,graphics,pipeline,error,encoder,decoder;
+        public string[] portablePackages;
+        public uint encodedFrames,decodedFrames;
+        public int downstreamAudioBlocks,upstreamAudioBlocks;
+        public uint downstreamAudioPackets,upstreamAudioPackets;
+        public ulong downstreamAudioSamples,upstreamAudioSamples;
+        public double encodedFps,decodedFps;
+        public int eyeSize,measurementSeconds;
+        public double averageEncodedFps,averageDecodedFps;
+        public uint packedFrames;
+        public int decodedWidth,decodedHeight;
+        public double gameToneEnergy,returnedVoiceEnergy;
+        public List<string> checks=new List<string>();
+    }
+    readonly Report report=new Report();
+    RemoteHost host;RemoteClient client;SyntheticTracking source;
+    System.Security.Cryptography.X509Certificates.X509Certificate2 certificate;
+    Tone down,up;
+    void Check(bool value,string text){if(!value)throw new Exception(text);report.checks.Add(text);Debug.Log("REMOTE_CHECK "+text);}
+    async Task Until(Func<bool> condition,string text,double seconds=30)
+    {double deadline=Time.realtimeSinceStartupAsDouble+seconds;while(!condition()){if(Time.realtimeSinceStartupAsDouble>deadline)throw new TimeoutException(text+"; host="+host?.Peer?.Error+"; client="+client?.Peer?.Error);await Task.Yield();}}
+    async Task Delay(double seconds){double end=Time.realtimeSinceStartupAsDouble+seconds;while(Time.realtimeSinceStartupAsDouble<end)await Task.Yield();}
+    async Task<(uint count,long time)> VideoCounter(RemotePeer peer,bool send)
+    {
+        var operation=peer.Connection.GetStats();await Until(()=>operation.IsDone,"Video measurement stats");using var stats=operation.Value;
+        foreach(var value in stats.Stats.Values)
+        {if(send&&value is RTCOutboundRTPStreamStats o&&o.kind=="video")return(o.framesEncoded,o.Timestamp);if(!send&&value is RTCInboundRTPStreamStats i&&i.kind=="video")return(i.framesDecoded,i.Timestamp);}
+        throw new Exception("Missing video counters.");
+    }
+    async void Start()
+    {
+        try
+        {
+            report.unity=Application.unityVersion;report.graphics=SystemInfo.graphicsDeviceType.ToString();
+            WebRTC.ConfigureNativeLogging(false,NativeLoggingSeverity.Warning);
+            report.pipeline=UnityEngine.Rendering.GraphicsSettings.currentRenderPipeline?UnityEngine.Rendering.GraphicsSettings.currentRenderPipeline.name:"Built-in";
+            PackageNames();Protocol();QrProtocol();await MetadataPrecision();
+            certificate=XRObserver.Security.BouncyCastleObserverCertificate.Create();
+            await Security();
+            var root=new GameObject("Host tracking origin").transform;
+            var camera=new GameObject("Host source",typeof(Camera),typeof(AudioListener)).GetComponent<Camera>();camera.transform.SetParent(root,false);camera.clearFlags=CameraClearFlags.SolidColor;camera.backgroundColor=Color.green;
+            camera.cullingMask=~(1<<31);
+            int Argument(string name,int fallback){var a=Environment.GetCommandLineArgs();int i=Array.IndexOf(a,name);return i>=0&&i+1<a.Length?int.Parse(a[i+1]):fallback;}
+            report.eyeSize=Argument("-phantomlabRemoteEyeSize",512);report.measurementSeconds=Argument("-phantomlabRemoteDuration",2);
+            host=new GameObject("Actual remote host").AddComponent<RemoteHost>();host.settings=new RemoteSettings{eyeWidth=report.eyeSize,eyeHeight=report.eyeSize,bitrateMbps=30,signalingPort=0,gameAudio=true};
+            down=new Tone(440);up=new Tone(660);host.OutgoingAudioFactory=()=>down.Track;
+            host.ConfigureCaptureCamera=(from,to)=>to.backgroundColor=to.name.Contains("left")?Color.red:Color.blue;
+            host.StartHosting(camera,root,certificate);
+            host.settings.signalingPort=host.Port;
+            var clientRoot=new GameObject("Client tracking origin").transform;
+            var clientCamera=new GameObject("Client camera",typeof(Camera)).GetComponent<Camera>();clientCamera.transform.SetParent(clientRoot,false);clientCamera.depth=-10;
+            clientCamera.clearFlags=CameraClearFlags.SolidColor;clientCamera.backgroundColor=Color.black;
+            clientCamera.gameObject.layer=31;clientCamera.cullingMask=1<<31;
+            var clientTarget=new RenderTexture(512,512,24);clientTarget.Create();clientCamera.targetTexture=clientTarget;
+            var cameras=new List<TestQrCamera>();
+            var panel=new GameObject("Actual QR pairing client").AddComponent<RemotePairingPanel>();
+            panel.ClientFactory=go=>go.AddComponent<RemoteClient>();panel.xrCamera=clientCamera;panel.trackingOrigin=clientRoot;panel.microphoneEnabled=false;
+            panel.showCameraPreview=true;
+            panel.CameraFactory=()=>{var c=new TestQrCamera();cameras.Add(c);return c;};
+            await Until(()=>panel.Client!=null&&cameras.Count>0,"QR pairing camera starts automatically");
+            panel.SendMessage("OnApplicationFocus",false);panel.SendMessage("OnApplicationPause",true);
+            panel.SendMessage("OnApplicationFocus",true);await Delay(.1);
+            Check(cameras.Count==1&&cameras[0].disposed,"Focus changes cannot restart the pairing camera while the app is paused");
+            panel.SendMessage("OnApplicationPause",false);await Until(()=>cameras.Count==2,"Pairing camera resumes after app resume");
+            client=(RemoteClient)panel.Client;source=new SyntheticTracking();client.TrackingFactory=(c,o)=>source;client.OutgoingAudioFactory=()=>up.Track;
+            int videoCount=0;Texture decoded=null;client.VideoReceived+=texture=>{videoCount++;decoded=texture;};
+            cameras.Last().frame=new RemoteQrFrame{pixels=Enumerable.Repeat((byte)255,64*48).ToArray(),width=64,height=48,format=RemoteQrPixelFormat.Luminance};
+            await Until(()=>FindAnyObjectByType<RemoteCameraPreview>().GetComponent<UnityEngine.UI.RawImage>().texture!=null,"Native luminance frame reaches the headset preview");
+            await Delay(.2);
+            var cameraImage=FindAnyObjectByType<RemoteCameraPreview>().GetComponent<UnityEngine.UI.RawImage>();
+            var cameraShot=Readback(clientTarget);File.WriteAllBytes(Path.Combine(Application.dataPath,"../camera-preview.png"),cameraShot.EncodeToPNG());
+            Check(cameraShot.GetPixel(256,256).r>.8f&&cameraShot.GetPixel(256,256).g>.8f,"Actual world-space camera preview renders grayscale as visible RGB");Destroy(cameraShot);
+            Check(Mathf.Abs(cameraImage.rectTransform.rect.width/cameraImage.rectTransform.rect.height-4f/3)<.001f,"Camera preview preserves the native frame aspect ratio");
+            var transparentRgba=new byte[64*48*4];for(int i=0;i<64*48;i++)transparentRgba[i*4+1]=255;
+            cameras.Last().frame=new RemoteQrFrame{pixels=transparentRgba,width=64,height=48,format=RemoteQrPixelFormat.RGBA32};
+            await Until(()=>((Texture2D)cameraImage.texture).GetPixel(0,0).g>.8f&&((Texture2D)cameraImage.texture).GetPixel(0,0).r<.1f,"RGBA camera frame uploaded");
+            Check(((Texture2D)cameraImage.texture).GetPixel(0,0).a>.99f,"Native camera frames remain visible when the native alpha channel is unset");
+            var pairingPreview=Readback(clientTarget);File.WriteAllBytes(Path.Combine(Application.dataPath,"../pairing-status.png"),pairingPreview.EncodeToPNG());Destroy(pairingPreview);
+            source.invalidCapabilities=true;
+            cameras.Last().frame=QrFrame(RemoteQrInvite.Create(host.Invite("127.0.0.1"),host.PairingCode).ToString());
+            await Until(()=>FindObjectsByType<UnityEngine.UI.Text>(FindObjectsSortMode.None).Any(t=>t.text.Contains("XR capability negotiation failed")),"Capability failure returns to pairing UI without an abandoned coroutine");
+            Check(client.Peer==null,"Invalid device capabilities release the failed client session");
+            source.invalidCapabilities=false;
+            await Until(()=>cameras.Count>=3&&host.Peer&&host.Peer.State==RemoteState.Pairing,"Camera and host recover after capability failure",15);
+            cameras.Last().frame=QrFrame(RemoteQrInvite.Create(host.Invite("127.0.0.1"),host.PairingCode).ToString());
+            host.Peer.Audio+=track=>track.onReceived+=(data,channels,rate)=>{if(data.Any(x=>Mathf.Abs(x)>.001f))Interlocked.Increment(ref report.upstreamAudioBlocks);};
+            await Until(()=>client.Peer!=null,"Camera QR decoded and pairing initiated");
+            client.Peer.Audio+=track=>track.onReceived+=(data,channels,rate)=>{if(data.Any(x=>Mathf.Abs(x)>.001f))Interlocked.Increment(ref report.downstreamAudioBlocks);};
+            await Until(()=>host.Peer.State==RemoteState.Connected&&client.Peer.State==RemoteState.Connected,"Actual TLS/ICE/DTLS connection");
+            Check(cameras.All(c=>c.disposed),"Scanning releases the camera before native WebRTC streaming");
+            Check(!cameraImage.enabled&&cameraImage.texture==null,"Pairing releases and hides the local camera preview before streaming");
+            Check(!FindObjectsByType<UnityEngine.UI.Button>(FindObjectsSortMode.None).Any(),"QR pairing has no keypad or hand-click dependency");
+            down.Start();up.Start();
+            Check(true,"Pinned TLS pairing and real WebRTC connection on Mac/Metal");
+            await Until(()=>host.TrackingFresh,"Tracked pose delivered");
+            Check(Vector3.Distance(host.Tracking.head.position,new Vector3(0,1.6f,0))<.001f,"Head pose travels over DataChannel");
+            await Until(()=>InputSystem.devices.OfType<RemoteController>().Any(c=>c.trigger.ReadValue()>.7f),"Virtual controller input");
+            Check(true,"Remote controller state reaches real Input System device");
+            await Until(()=>decoded!=null,"H.264 decoded texture",45);
+            var hostStats=host.gameObject.AddComponent<RemoteStats>();hostStats.peer=host.Peer;
+            var clientStats=client.gameObject.AddComponent<RemoteStats>();clientStats.peer=client.Peer;
+            await Until(()=>hostStats.EncodedFrames>30&&clientStats.DecodedFrames>30,"Encoded and decoded frame counters",45);
+            await Delay(1);var encodedStart=await VideoCounter(host.Peer,true);var decodedStart=await VideoCounter(client.Peer,false);
+            await Delay(report.measurementSeconds);
+            var encodedEnd=await VideoCounter(host.Peer,true);var decodedEnd=await VideoCounter(client.Peer,false);
+            report.averageEncodedFps=(encodedEnd.count-encodedStart.count)*1000000d/(encodedEnd.time-encodedStart.time);report.averageDecodedFps=(decodedEnd.count-decodedStart.count)*1000000d/(decodedEnd.time-decodedStart.time);
+            report.encoder=hostStats.Encoder;report.decoder=clientStats.Decoder;report.encodedFrames=hostStats.EncodedFrames;report.decodedFrames=clientStats.DecodedFrames;report.encodedFps=hostStats.EncodedFps;report.decodedFps=clientStats.DecodedFps;
+            Check(true,"Actual H.264 video traverses native encoder, RTP and native decoder");
+            File.WriteAllText(Path.Combine(Application.dataPath,"../host-sdp.txt"),host.Peer.Connection.LocalDescription.sdp);
+            File.WriteAllText(Path.Combine(Application.dataPath,"../client-sdp.txt"),client.Peer.Connection.LocalDescription.sdp);
+            var hs=host.Peer.Connection.GetStats();await Until(()=>hs.IsDone,"Host audio stats");
+            using(var statsReport=hs.Value)foreach(var value in statsReport.Stats.Values)if(value is RTCInboundRTPStreamStats a&&a.kind=="audio"){report.upstreamAudioPackets=a.packetsReceived;report.upstreamAudioSamples=a.totalSamplesReceived;}
+            var cs=client.Peer.Connection.GetStats();await Until(()=>cs.IsDone,"Client audio stats");
+            using(var statsReport=cs.Value)foreach(var value in statsReport.Stats.Values)if(value is RTCInboundRTPStreamStats a&&a.kind=="audio"){report.downstreamAudioPackets=a.packetsReceived;report.downstreamAudioSamples=a.totalSamplesReceived;}
+            Check(report.upstreamAudioPackets>10&&report.downstreamAudioPackets>10,"Opus audio packets travel in both directions");
+            // Exercise the actual listener capture and DSP mix-minus, not just
+            // synthetic track factories. Mute only the client's local playback
+            // in this shared process so it cannot feed the host listener.
+            foreach(var playback in client.GetComponentsInChildren<AudioSource>())playback.volume=0;
+            var gameTone=new GameObject("Game audio tone").AddComponent<AudioSource>();gameTone.spatialBlend=0;gameTone.loop=true;
+            var gameClip=AudioClip.Create("Game test tone",48000,1,48000,false);var gameSamples=new float[48000];
+            for(int i=0;i<gameSamples.Length;i++)gameSamples[i]=(float)(.1*Math.Sin(2*Math.PI*440*i/48000));gameClip.SetData(gameSamples,0);gameTone.clip=gameClip;gameTone.Play();
+            var tap=camera.gameObject.AddComponent<RemoteGameAudio>();tap.VoiceReference=host.GetComponentInChildren<RemoteAudioReference>();var gameTrack=tap.Prepare();
+            var audioSender=host.Peer.Connection.GetSenders().First(s=>s.Track.Kind==TrackKind.Audio);Check(audioSender.ReplaceTrack(gameTrack),"Game listener audio can replace the synthetic test source");
+            double Energy(float[] data,int channels,int rate,int frequency)
+            {double real=0,imaginary=0;int n=data.Length/channels;for(int i=0;i<n;i++){double angle=2*Math.PI*frequency*i/rate;real+=data[i*channels]*Math.Cos(angle);imaginary+=data[i*channels]*Math.Sin(angle);}return(real*real+imaginary*imaginary)/(n*n);}
+            AudioReadEventHandler measure=(data,channels,rate)=>{report.gameToneEnergy+=Energy(data,channels,rate,440);report.returnedVoiceEnergy+=Energy(data,channels,rate,660);};
+            var incoming=client.Peer.Connection.GetReceivers().Select(r=>r.Track).OfType<AudioStreamTrack>().First();incoming.onReceived+=measure;await Delay(1);incoming.onReceived-=measure;
+            tap.Detach();audioSender.ReplaceTrack(down.Track);gameTrack.Dispose();Destroy(tap);gameTone.Stop();Destroy(gameTone.gameObject);Destroy(gameClip);
+            foreach(var playback in client.GetComponentsInChildren<AudioSource>())playback.volume=1;
+            Check(report.gameToneEnergy>.00001&&report.gameToneEnergy>report.returnedVoiceEnergy*4,"Actual game mix reaches the client while incoming voice is excluded from the return mix");
+            var pixels=Readback(decoded);var left=pixels.GetPixel(pixels.width/4,pixels.height/2);var right=pixels.GetPixel(pixels.width*3/4,pixels.height/2);
+            report.decodedWidth=pixels.width;report.decodedHeight=pixels.height;
+            File.WriteAllBytes(Path.Combine(Application.dataPath,"../decoded-stereo.png"),pixels.EncodeToPNG());Debug.Log("REMOTE_COLORS "+left+" "+right);
+            Check(left.r>left.b+.3f&&right.b>right.r+.3f,"Left/right eye packing survives actual H.264 transmission");
+            ushort id=0,checksum=0;
+            for(int i=0;i<32;i++){bool bit=pixels.GetPixel(Mathf.FloorToInt((i+.5f)*pixels.width/32),Mathf.FloorToInt(pixels.height*RemoteStreamDescription.From(host.NegotiatedSettings).HeaderFraction*.5f)).r>.5f;if(bit){if(i<16)id|=(ushort)(1<<i);else checksum|=(ushort)(1<<(i-16));}}
+            Check(RemoteWire.MarkerChecksum(id)==checksum,"In-video frame marker survives actual H.264 transmission");
+            var shown=Readback(clientTarget);File.WriteAllBytes(Path.Combine(Application.dataPath,"../client-display.png"),shown.EncodeToPNG());
+            Check(shown.GetPixel(256,256).r>.6f,"Client reprojection shader displays the matching left eye");Destroy(shown);
+            int fullWidth=decoded.width;var sender=host.Peer.Connection.GetSenders().First(s=>s.Track.Kind==TrackKind.Video);var parameters=sender.GetParameters();
+            foreach(var encoding in parameters.encodings)encoding.scaleResolutionDownBy=2;
+            Check(sender.SetParameters(parameters).errorType==RTCErrorType.None,"Encoder accepts adaptive resolution change");
+            await Until(()=>decoded&&decoded.width<fullWidth,"Adaptive decoder resize",20);await Delay(.3);
+            shown=Readback(clientTarget);Check(shown.GetPixel(256,256).r>.6f,"Frame association remains valid after decoder resolution changes");Destroy(shown);
+            Destroy(pixels);
+            // Test native hand joints as well as controller snapshots.
+            source.hands=true;await Until(()=>host.Tracking.left.jointMask!=0,"Hand snapshot");
+            var subsystems=new List<XRHandSubsystem>();SubsystemManager.GetSubsystems(subsystems);
+            Check(subsystems.OfType<RemoteHandSubsystem>().Any(s=>s.running&&s.leftHand.isTracked&&s.leftHand.GetJoint(XRHandJointID.IndexTip).TryGetPose(out _)),"Remote joints update a real XR Hands subsystem");
+            await Until(()=>XRHandDevice.leftHand!=null&&XRHandDevice.leftHand.isTracked.isPressed&&XRHandDevice.leftHand.pinchValue.ReadValue()>.7f,"XR Hand input device and pinch");
+            Check(true,"Remote pinch reaches the standard XRHandDevice used by XRI");
+            source.enabled=false;await Delay(.5);
+            Check(!host.TrackingFresh&&InputSystem.devices.OfType<RemoteController>().All(c=>!c.isTracked.isPressed&&c.trigger.ReadValue()==0),"Tracking timeout releases all remote controller input");
+            var cleared=Readback(host.Capture.Texture);Check(cleared.GetPixel(256,256).maxColorComponent<.01f,"Tracking timeout clears stale video");Destroy(cleared);
+            string invite=host.Invite("127.0.0.1"),pairingCode=host.PairingCode;
+            down.Dispose();up.Dispose();client.Disconnect();
+            await Until(()=>host.Peer&&host.Peer.State==RemoteState.Pairing&&host.Capabilities==null,"Host resumes listening after disconnect",12);
+            Check(host.Invite("127.0.0.1")==invite&&host.PairingCode==pairingCode,"Host recovery preserves its trusted invite and pairing code");
+            down=new Tone(440);up=new Tone(660);source.enabled=true;source.hands=false;int oldVideoCount=videoCount;
+            await client.Connect(clientCamera,clientRoot,invite,pairingCode);down.Start();up.Start();
+            await Until(()=>host.Peer.State==RemoteState.Connected&&client.Peer.State==RemoteState.Connected&&host.TrackingFresh&&videoCount>oldVideoCount,"Recovered client receives a new video track",45);
+            Check(true,"A disconnected client can re-pair and resume actual video");
+            down.Dispose();up.Dispose();client.Disconnect();Destroy(panel.gameObject);await Delay(.1);host.StopHosting();await Delay(.1);
+            Check(cameras.All(c=>c.disposed),"All pairing camera adapters are disposed after reconnect and teardown");
+            Check(!InputSystem.devices.Any(d=>d is RemoteController),"Disconnect removes package-owned input devices");
+            Check(!FindObjectsByType<Camera>(FindObjectsSortMode.None).Any(c=>c.name.StartsWith("Remote ")),"Disconnect removes both capture cameras");
+            report.passed=true;
+        }
+        catch(Exception e){report.packedFrames=host?.Capture?.FrameCount??0;report.error=e.ToString();Debug.LogException(e);}
+        finally
+        {
+            down?.Dispose();up?.Dispose();if(client)client.Disconnect();if(host)host.StopHosting();certificate?.Dispose();
+            File.WriteAllText(Path.Combine(Application.dataPath,"../results.json"),JsonUtility.ToJson(report,true));EditorApplication.Exit(report.passed?0:1);
+        }
+    }
+    void PackageNames()
+    {
+        Check(typeof(RemoteHost).Assembly.GetName().Name=="PhantomLab.Remote.WebRTC","Remote public assembly uses the reusable PhantomLab name");
+        Check(!typeof(RemoteHost).Assembly.GetReferencedAssemblies().Any(a=>a.Name=="Assembly-CSharp"||a.Name.StartsWith("XRObserver")),"Remote package has no game or Observer assembly dependency");
+        Check(Shader.Find("Hidden/PhantomLabRemote/DisplayStereo")&&Shader.Find("Hidden/PhantomLabRemote/PackStereo"),"Renamed Remote shaders resolve by their portable names");
+        if(Array.IndexOf(Environment.GetCommandLineArgs(),"-phantomlabAllExtensions")<0)return;
+        report.portablePackages=UnityEditor.PackageManager.PackageInfo.GetAllRegisteredPackages().Select(p=>p.name).Where(n=>n.StartsWith("com.phantomlab.")).OrderBy(n=>n).ToArray();
+        Check(report.portablePackages.SequenceEqual(new[]{"com.phantomlab.remote","com.phantomlab.xr-observer","com.phantomlab.xr-observer.arfoundation","com.phantomlab.xr-observer.tls-bouncycastle"}),"All four PhantomLab packages resolve in an independent project");
+        Check(new HashSet<string>(Directory.GetFiles(Application.dataPath,"*.cs",SearchOption.AllDirectories).Select(Path.GetFileName)).SetEquals(new[]{"RemoteValidation.cs","RemoteValidationEditor.cs"}),"Portable validation project contains only its test fixture scripts");
+    }
+    async Task MetadataPrecision()
+    {
+        var go=new GameObject("Metadata precision camera",typeof(Camera));var camera=go.GetComponent<Camera>();
+        camera.gameObject.layer=30;camera.cullingMask=1<<30;camera.clearFlags=CameraClearFlags.SolidColor;camera.backgroundColor=Color.black;
+        var target=new RenderTexture(256,256,24);target.Create();camera.targetTexture=target;
+        var display=go.AddComponent<RemoteStereoDisplay>();display.Prepare(camera);
+        var projection=Matrix4x4.Perspective(70,1,.05f,100);display.UpdateViews(Pose.identity,projection,Pose.identity,projection);display.SetHeaderFraction(.25f);
+        var video=new Texture2D(256,64,TextureFormat.RGBA32,false,true){filterMode=FilterMode.Point};var pixels=new Color32[256*64];
+        var material=go.GetComponentInChildren<MeshRenderer>().sharedMaterial;
+        var metadata=(Texture2D)material.GetTexture("_Metadata");
+        try
+        {
+            foreach(uint id in new uint[]{2049,4097,32769,65535,65536,65537,131071})
+            {
+                ushort marker=(ushort)id,checksum=RemoteWire.MarkerChecksum(marker);
+                for(int y=0;y<64;y++)for(int x=0;x<256;x++)
+                {
+                    int bit=x/8;bool value=bit<16?(marker&(1<<bit))!=0:(checksum&(1<<(bit-16)))!=0;
+                    pixels[y*256+x]=y<16?(value?new Color32(255,255,255,255):new Color32(0,0,0,255)):
+                        x<128?new Color32(255,0,0,255):new Color32(0,0,255,255);
+                }
+                video.SetPixels32(pixels);video.Apply(false,false);display.SetVideo(video);
+                display.Put(new RemoteFrame{id=id,origin=1,leftRotationProjection=projection*Matrix4x4.Scale(new Vector3(1,1,-1)),rightRotationProjection=projection*Matrix4x4.Scale(new Vector3(1,1,-1))});
+                await Delay(.08);var shown=Readback(target);bool visible=shown.GetPixel(128,128).r>.8f;Destroy(shown);
+                Check(visible,"GPU frame metadata remains exact at frame ID "+id);
+            }
+            // Reproduce the precision loss of a mobile half-precision sampler.
+            var reduced=new Texture2D(9,128,TextureFormat.RGBAHalf,false,true){filterMode=FilterMode.Point};
+            reduced.SetPixels(metadata.GetPixels());reduced.Apply(false,false);material.SetTexture("_Metadata",reduced);
+            await Delay(.08);var invalid=Readback(target);Check(invalid.GetPixel(128,128).r<.01f,"Half-precision metadata reproduces the invalid-frame black output");Destroy(invalid);
+            material.SetTexture("_Metadata",metadata);Destroy(reduced);
+            await Delay(.08);var restored=Readback(target);Check(restored.GetPixel(128,128).r>.8f,"Full-precision metadata restores the correctly matched frame");Destroy(restored);
+        }
+        finally{camera.targetTexture=null;Destroy(go);Destroy(video);target.Release();Destroy(target);}
+    }
+    sealed class TestQrCamera : IRemoteQrCamera
+    {
+        public RemoteQrFrame frame;public bool disposed;
+        public void Start(){}
+        public bool TryTakeFrame(out RemoteQrFrame value){value=frame;frame=default;return value.pixels!=null;}
+        public void Dispose(){disposed=true;}
+    }
+    static RemoteQrFrame QrFrame(string payload)
+    {
+        var image=RemoteQrCode.Encode(payload);var bytes=image.GetRawTextureData<byte>().ToArray();
+        var result=new RemoteQrFrame{pixels=bytes,width=image.width,height=image.height,format=RemoteQrPixelFormat.RGBA32};Destroy(image);return result;
+    }
+    void QrProtocol()
+    {
+        long now=DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+        var invite=new RemoteQrInvite(new RemoteInvite("192.168.31.202",47771,new string('a',64)),"012345",now+300);
+        string payload=invite.ToString();var frame=QrFrame(payload);
+        Check(RemoteQrCode.Decode(frame)==payload,"Actual QR image encodes and decodes the complete pinned pairing payload");
+        int count=frame.width*frame.height;var y=new byte[count];
+        // Native camera returns top-down pixels, unlike Unity's texture buffer. Flip and rotate 90 degrees.
+        for(int row=0;row<frame.height;row++)for(int col=0;col<frame.width;col++)y[col*frame.height+row]=frame.pixels[((frame.height-1-row)*frame.width+col)*4];
+        Check(RemoteQrCode.Decode(new RemoteQrFrame{pixels=y,width=frame.height,height=frame.width,format=RemoteQrPixelFormat.Luminance})==payload,"Top-down rotated native luminance frames decode without hand alignment");
+        var restored=RemoteQrInvite.Parse(payload,now);
+        Check(restored.host.ToString()==invite.host.ToString()&&restored.code=="012345","QR parsing preserves TLS pin, address and leading-zero code");
+        bool Reject(string value){try{RemoteQrInvite.Parse(value,now);return false;}catch(FormatException){return true;}}
+        Check(Reject(new RemoteQrInvite(invite.host,"012345",now-1).ToString())&&Reject(payload.Replace("012345","12x345"))&&Reject(payload.Replace("/pair/v1","/v1")),"Expired, malformed and ordinary discovery invites cannot trigger QR pairing");
+        Check(RemoteTrackingSource.EyePixelSize(new Rect(0,0,1,1),1920,1200)==new Vector2Int(1920,1200)&&
+              RemoteTrackingSource.EyePixelSize(new Rect(.5f,0,.5f,1),3840,1200)==new Vector2Int(1920,1200),"XR normalized viewports produce correct texture-array and side-by-side eye pixel sizes");
+    }
+    static Texture2D Readback(Texture input)
+    {
+        var rt=RenderTexture.GetTemporary(input.width,input.height,0,RenderTextureFormat.ARGB32,RenderTextureReadWrite.Linear);Graphics.Blit(input,rt);
+        var previous=RenderTexture.active;RenderTexture.active=rt;var t=new Texture2D(input.width,input.height,TextureFormat.RGBA32,false,true);t.ReadPixels(new Rect(0,0,input.width,input.height),0,0);t.Apply();RenderTexture.active=previous;RenderTexture.ReleaseTemporary(rt);return t;
+    }
+    void Protocol()
+    {
+        Check(RemoteWire.Newer(1,uint.MaxValue)&&!RemoteWire.Newer(uint.MaxValue,1),"Tracking sequences handle wrap and reject old state");
+        var tracking=new SyntheticTracking().Capture();var bytes=RemoteWire.Encode(tracking);var restored=RemoteWire.DecodeTracking(bytes);
+        Check(restored.left.trigger==.8f&&restored.headTracked,"Tracking packet round trip");
+        bool rejects=false;try{RemoteWire.DecodeTracking(bytes.Take(bytes.Length-1).ToArray());}catch(IOException){rejects=true;}Check(rejects,"Truncated tracking is rejected");
+        tracking.head.position=new Vector3(float.NaN,0,0);rejects=false;try{RemoteWire.DecodeTracking(RemoteWire.Encode(tracking));}catch(InvalidDataException){rejects=true;}Check(rejects,"Non-finite pose is rejected");
+        var frame=new RemoteFrame{id=18,origin=2,leftRotationProjection=Matrix4x4.identity,rightRotationProjection=Matrix4x4.identity};
+        Check(RemoteWire.DecodeFrame(RemoteWire.Encode(frame)).id==18,"Frame metadata round trip");
+        rejects=false;try{RemoteInvite.Parse("http://127.0.0.1:5/v1#"+new string('a',64));}catch(FormatException){rejects=true;}Check(rejects,"Invites reject other schemes");
+        var caps=SyntheticTracking.Capabilities();caps.leftProjection.m02=.15f;caps.rightProjection.m02=-.12f;caps.Validate();Check(true,"Asymmetric per-eye projections are accepted");
+        caps.h264Level=31;caps.decoderWidth=1920;caps.decoderHeight=1088;var constrained=RemoteStreamDescription.Select(new RemoteSettings(),caps);
+        int blocks=((constrained.eyeWidth*2+15)/16)*((constrained.eyeHeight+RemoteWire.HeaderHeight+15)/16);
+        Check(blocks*60<=108000&&constrained.h264Level==31,"Negotiation reduces stereo resolution to respect decoder level at 60fps");
+    }
+    async Task Security()
+    {
+        using var server=new RemoteSignaling();server.Listen(certificate,"123456",0);
+        using var wrongPin=new RemoteSignaling();bool rejected=false;
+        try{await wrongPin.Connect(new RemoteInvite("127.0.0.1",server.Port,new string('a',64)),"123456");}catch{rejected=true;}
+        Check(rejected,"TLS rejects a mismatched certificate fingerprint");
+        using var wrongCode=new RemoteSignaling();rejected=false;
+        try{await wrongCode.Connect(new RemoteInvite("127.0.0.1",server.Port,RemoteInvite.Fingerprint(certificate)),"999999");}catch{rejected=true;}
+        Check(rejected,"Pairing rejects an incorrect six-digit code");
+        using var valid=new RemoteSignaling();await valid.Connect(new RemoteInvite("127.0.0.1",server.Port,RemoteInvite.Fingerprint(certificate)),"123456");
+        Check(valid.Connected,"A valid client can connect after rejected pairing attempts");
+    }
+    public sealed class SyntheticTracking : IRemoteTrackingSource
+    {
+        uint sequence;public bool enabled=true,hands,invalidCapabilities;
+        public static RemoteCapabilities Capabilities()=>new RemoteCapabilities{device="Synthetic test XR",eyeWidth=512,eyeHeight=512,refreshRate=60,h264Level=51,decoderWidth=4096,decoderHeight=4096,
+            leftEye=new Pose(new Vector3(-.032f,0,0),Quaternion.identity),rightEye=new Pose(new Vector3(.032f,0,0),Quaternion.identity),leftProjection=Matrix4x4.Perspective(70,1,.05f,100),rightProjection=Matrix4x4.Perspective(70,1,.05f,100)};
+        public bool TryCapabilities(bool optical,out RemoteCapabilities caps){if(invalidCapabilities)throw new InvalidDataException("Invalid test device capabilities.");caps=Capabilities();return true;}
+        public bool TryViews(out Pose left,out Matrix4x4 lp,out Pose right,out Matrix4x4 rp,out Vector2Int size,out float refresh)
+        {var c=Capabilities();left=c.leftEye;right=c.rightEye;lp=c.leftProjection;rp=c.rightProjection;size=new Vector2Int(512,512);refresh=60;return true;}
+        public RemoteTracking Capture()
+        {
+            var t=new RemoteTracking{sequence=++sequence,origin=1,clientTime=Time.realtimeSinceStartupAsDouble,headTracked=enabled,head=new Pose(new Vector3(0,1.6f,0),Quaternion.identity)};
+            if(!enabled)return t;
+            t.left.tracked=true;t.left.controller=!hands;t.left.trigger=.8f;t.left.grip=Pose.identity;t.left.aim=Pose.identity;
+            if(hands){t.left.jointMask=t.left.jointTrackingMask=0x03ffffff;for(int i=0;i<26;i++){t.left.joints[i]=new Pose(new Vector3(.001f*i,1.4f,.3f),Quaternion.identity);t.left.radii[i]=.005f;}}
+            return t;
+        }
+        public void Dispose(){}
+    }
+    sealed class Tone : IDisposable
+    {
+        public readonly AudioStreamTrack Track=new AudioStreamTrack();Thread thread;volatile bool stop;readonly int frequency;
+        public Tone(int frequency){this.frequency=frequency;}
+        public void Start(){thread=new Thread(()=>{var buffer=new float[480];int sample=0;while(!stop){for(int i=0;i<buffer.Length;i++)buffer[i]=(float)(.1*Math.Sin(2*Math.PI*frequency*(sample++)/48000));Track.SetData(buffer,1,48000);Thread.Sleep(10);}}){IsBackground=true};thread.Start();}
+        public void Dispose(){stop=true;thread?.Join(2000);}
+    }
+}
+#endif

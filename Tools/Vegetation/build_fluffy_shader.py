@@ -9,7 +9,20 @@ root=Path(__file__).resolve().parents[2]/'JunkyardRocketClub/Assets'
 source=root/'Stylized Trees Pack/Shared/Shaders/Foliage.shader'
 target=root/'JunkyardRocketClub/Resources/XRLaunchPark/FluffyGroundcover.shader'
 s=source.read_text().replace('Shader "Growth/Foliage"','Shader "JRC/XR/Fluffy Groundcover"').replace('AlphaToMask Off','AlphaToMask On')
+# Preserve the GLES3-compatible mobile target even if a vendor update restores 4.5.
+if '#if defined(SHADER_API_MOBILE)' not in s:
+    directive='\t\t#pragma target 4.5'
+    assert s.count(directive)==1, 'Foliage target block changed; review mobile compatibility.'
+    s=s.replace(directive, '\n'.join((
+        '\t\t// Mobile includes GLES3, which the ASE template supports at target 3.5.',
+        '\t\t#if defined(SHADER_API_MOBILE)', '\t\t#pragma target 3.5',
+        '\t\t#else', directive, '\t\t#endif')), 1)
+assert '#pragma target 3.5' in s
 s=s.replace('HLSLINCLUDE','HLSLINCLUDE\n        #include "FluffyGroundcover.hlsl"',1)
+# The stock DOTS pragma include can raise GLES3 variants back to target 4.5.
+s,n=re.subn(r'#include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DOTS.hlsl"',
+            '#include_with_pragmas "FluffyGroundcoverDots.hlsl"',s);assert n==7,n
+
 # Wind UV belongs to the shared scene wind, not the per-material constant buffer.
 # Keeping this undeclared material property in the vendor CBUFFER breaks URP's
 # GPU Resident Drawer. The project include declares it once as a global instead.

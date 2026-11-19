@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "cards": [
+    {
+      "image": "WorkshopCard2.png",
+      "payload": "jrc-tabletop-card-v1",
+      "physicalWidthMetres": 0.15,
+      "physicalHeightMetres": 0.0946768060836502,
+      "sourcePixels": [
+        1578,
+        996
+      ],
+      "qrCentrePixels": [
+        1308.250732421875,
+        515.5218505859375
+      ],
+      "qrCentreNormalized": [
+        0.8290562309390843,
+        0.5175922194637926
+      ],
+      "qrYawDegrees": 0.16630559786785465,
+      "qrCodedWidthMetres": 0.0315114061434904
+    },
+    {
+      "image": "WorkshopCard.png",
+      "payload": "jrc-tabletop-card-v1",
+      "physicalWidthMetres": 0.24,
+      "physicalHeightMetres": 0.18,
+      "sourcePixels": [
+        2400,
+        1800
+      ],
+      "qrCentrePixels": [
+        1600.5,
+        899.5
+      ],
+      "qrCentreNormalized": [
+        0.666875,
+        0.49972222222222223
+      ],
+      "qrYawDegrees": 0.0,
+      "qrCodedWidthMetres": 0.1201
+    }
+  ],
+  "screenUsage": "Display the complete card without stretching. New card full width: 150 mm; legacy: 240 mm. The QR square alone is not the physical image width.",
+  "reference": "Preserve jrc-tabletop-card-v1 origin/axes: QR centre minus 40 mm along reference X. Apply per-image QR-centre and orientation calibration.",
+  "builtApp": false,
+  "deviceValidated": false
+}

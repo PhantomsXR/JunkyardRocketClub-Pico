@@ -37,27 +37,42 @@ namespace JunkyardRocketClub
             var parent=node!=null&&node.parentId!="root"?graph.Nodes.FirstOrDefault(n=>n.instanceId==node.parentId):null;
             return parent!=null?graph.Definition(parent):session.bottle.definition;
         }
-        public static GameObject CreateMounted(RocketPartDefinition definition,RocketPartDefinition bottle,Transform parent,float mountHeight=0)
+        public static GameObject CreateMounted(RocketPartDefinition definition,RocketPartDefinition bottle,Transform parent,Vector3 mountOffset=default)
         {
-            if(definition.kind==PartKind.Tape)return WorkshopPolishedArt.Reinforcement(bottle,parent,mountHeight);
-            if(definition.ability==ModuleAbility.FinExtension||definition.ability==ModuleAbility.Fairing)return HeightModuleArt.Create(definition,parent,bottle);
-            return Create(definition,parent);
+            if(definition.kind==PartKind.Tape)return WorkshopPolishedArt.Reinforcement(bottle,parent,mountOffset.y);
+            if(definition.ability is ModuleAbility.FinExtension or ModuleAbility.Fairing or ModuleAbility.Parallel)
+                return HeightModuleArt.Create(definition,parent,bottle,mountOffset);
+            var visual=Create(definition,parent);
+            if(definition.kind==PartKind.Nozzle&&bottle&&bottle.kind==PartKind.Bottle)
+                WorkshopPolishedArt.FitNozzleInlet(visual.transform,definition,bottle);
+            if(definition.kind==PartKind.Bottle&&bottle&&bottle.kind==PartKind.Connector&&bottle.ability!=ModuleAbility.Parallel)
+                WorkshopPolishedArt.FitSerialBottleFoot(visual.transform,definition,bottle);
+            return visual;
         }
         public static GameObject CreateRecorded(RocketPartDefinition definition,Multiplayer.HeightMatchTrack track,RocketPartDefinition[] catalog,Transform parent)
         {
             var bottle=catalog.FirstOrDefault(d=>d.id==track.parentDefinitionId);
             if(!bottle)return Create(definition,parent); // Compatible with older clips without attachment context.
-            var visual=CreateMounted(definition,bottle,parent,track.mountHeight);
+            var visual=CreateMounted(definition,bottle,parent,Vector3.up*track.mountHeight);
             if(definition.kind==PartKind.Fin)visual.transform.localPosition+=Vector3.right*(WorkshopPolishedArt.BottleRadius(bottle)-track.mountRadius-.001f);
             return visual;
         }
         public static GameObject CreateMounted(WorkshopPart part,WorkshopSession session,Transform parent)
-        {var visual=CreateMounted(part.definition,ParentBottle(part,session),parent,MountHeight(part,session));FitMountedFin(visual,part,session);return visual;}
-        public static float MountHeight(WorkshopPart part,WorkshopSession session)
+        {
+            var host=ParentBottle(part,session);
+            var mount=MountOffset(part,session);
+            var visual=CreateMounted(part.definition,host,parent,mount);
+            FitMountedFin(visual,part,session);
+            if(part.definition.kind==PartKind.Fin&&part.assemblyPosition==part.MountPosition)
+                WorkshopFinFinish.FitSeat(visual.transform,host,new Pose(mount,part.assemblyRotation));
+            return visual;
+        }
+        public static float MountHeight(WorkshopPart part,WorkshopSession session)=>MountOffset(part,session).y;
+        internal static Vector3 MountOffset(WorkshopPart part,WorkshopSession session)
         {
             var graph=session.heightWorkshop.Build;var node=graph.Nodes.FirstOrDefault(n=>n.instanceId==graph.PartId(part));
             var parent=node!=null&&node.parentId!="root"?graph.Nodes.FirstOrDefault(n=>n.instanceId==node.parentId):null;
-            return part.assemblyPosition.y-(parent!=null?graph.Position(parent).y:0);
+            return part.assemblyPosition-(parent!=null?graph.Position(parent):Vector3.zero);
         }
         public static RocketPartDefinition SocketParent(WorkshopSession session,string key)
         {
@@ -72,12 +87,13 @@ namespace JunkyardRocketClub
             var bottle=SocketParent(session,key);if(!bottle)return Create(definition,parent);
             var controller=session.Tabletop.Workspace.Controller;var poses=controller.PreviewPoses(key);var first=controller.TargetLocalPose(key);var inverse=Quaternion.Inverse(first.rotation);
             var root=new GameObject("Mounted group preview · "+definition.id);root.transform.SetParent(parent,false);
-            var node=controller.TargetNode(key);float parentHeight=node!=null&&node.parentId!="root"?session.heightWorkshop.Build.Position(session.heightWorkshop.Build.Nodes.First(n=>n.instanceId==node.parentId)).y:0;
+            var node=controller.TargetNode(key);
+            var parentPosition=node!=null&&node.parentId!="root"?session.heightWorkshop.Build.Position(session.heightWorkshop.Build.Nodes.First(n=>n.instanceId==node.parentId)):Vector3.zero;
             foreach(var pose in poses)
             {
                 var member=new GameObject("Preview member");member.transform.SetParent(root.transform,false);member.transform.SetLocalPositionAndRotation(inverse*(pose.position-first.position),inverse*pose.rotation);
-                var visual=CreateMounted(definition,bottle,member.transform,pose.position.y-parentHeight);
-                if(definition.kind==PartKind.Fin){float radius=WorkshopPolishedArt.BottleRadius(bottle),mount=node==null?.067f:radius+.004f;visual.transform.localPosition+=Vector3.right*(radius-mount-.001f);}
+                var visual=CreateMounted(definition,bottle,member.transform,pose.position-parentPosition);
+                if(definition.kind==PartKind.Fin)visual.transform.localPosition+=FinFitOffset(bottle,node!=null);
             }
             return root;
         }
@@ -89,6 +105,7 @@ namespace JunkyardRocketClub
             {
                 var recovery=mesh.GetComponentInParent<HeightRecoveryVisual>();
                 if(recovery&&recovery.Expanded&&mesh.transform.IsChildOf(recovery.Expanded))continue;
+                if(mesh.TryGetComponent<WorkshopOwnedMesh>(out var owned)&&owned.AssemblyTrim)continue;
                 if(!mesh.sharedMesh||mesh.GetComponent<TMP_Text>()||mesh.GetComponentInParent<TMP_Text>())continue;
                 var bounds=mesh.sharedMesh.bounds;
                 for(int x=-1;x<=1;x+=2)for(int y=-1;y<=1;y+=2)for(int z=-1;z<=1;z+=2)
@@ -127,8 +144,12 @@ namespace JunkyardRocketClub
             var parent=session.bottle.definition;
             if(node!=null&&node.parentId!="root")
             {var ancestor=graph.Nodes.FirstOrDefault(n=>n.instanceId==node.parentId);if(ancestor!=null)parent=session.shop.catalog.First(d=>d.id==ancestor.definitionId);}
-            float radius=WorkshopPolishedArt.BottleRadius(parent),mount=node!=null?radius+.004f:.067f;
-            visual.transform.localPosition+=Vector3.right*(radius-mount-.001f);
+            visual.transform.localPosition+=FinFitOffset(parent,node!=null);
+        }
+        internal static Vector3 FinFitOffset(RocketPartDefinition bottle,bool graphMount)
+        {
+            float radius=WorkshopPolishedArt.BottleRadius(bottle);
+            return Vector3.right*(radius-(graphMount?radius+.004f:.067f)-.001f);
         }
     }
 }

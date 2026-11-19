@@ -1,3 +1,4 @@
+using XRObserver.Transport;
 #if UNITY_EDITOR
 using System;
 using System.IO;
@@ -100,7 +101,7 @@ namespace JunkyardRocketClub.Editor
                 check(metrics.sendDrops==0&&metrics.relayDrops==0&&metrics.sequenceGaps==0,"Two real authenticated TLS peers exchange all 120 burst-captured voice frames without sender or relay drops");
                 await Until(()=>voice.Speakers.TryGetValue(guest.ClientId,out var speaker)&&speaker.RenderedSamples>0&&speaker.PeakOutput>.05f,"Actual Unity DSP did not render remote voice",5);
                 check(!voice.MicrophoneRunning&&host.Connected&&guest.Connected,"Remote audio reaches actual Unity DSP while gameplay stays connected and no real microphone is opened");
-                var channel=(HeightLanConnection)typeof(HeightLanSession).GetField("voiceConnection",BindingFlags.NonPublic|BindingFlags.Instance).GetValue(guest);string id=guest.ClientId;channel.Dispose();await Until(()=>!guest.VoiceConnected,"Voice channel did not disconnect",4);await Until(()=>guest.VoiceConnected,"Voice reconnect did not finish",12);
+                var channel=(ObserverTlsConnection)typeof(HeightLanSession).GetField("voiceConnection",BindingFlags.NonPublic|BindingFlags.Instance).GetValue(guest);string id=guest.ClientId;channel.Dispose();await Until(()=>!guest.VoiceConnected,"Voice channel did not disconnect",4);await Until(()=>guest.VoiceConnected,"Voice reconnect did not finish",12);
                 int before=host.VoiceFramesReceived;for(int i=0;i<4;i++)await guest.SendVoiceFrame(VoiceTone(i));await Until(()=>host.VoiceFramesReceived>=before+4,"Reconnected voice epoch did not deliver",5);
                 check(guest.ClientId==id&&guest.Connected,"Voice-only reconnect preserves player identity and the game session");voice.MuteUser(id,true);check(voice.Speakers[id].BufferedSamples==0,"Existing member mute still clears queued remote speech immediately");voice.MuteUser(id,false);
             }

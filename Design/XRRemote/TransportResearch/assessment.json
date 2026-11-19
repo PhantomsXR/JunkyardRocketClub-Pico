@@ -1,0 +1,116 @@
+{
+  "dateLocal": "2026-11-17 Asia/Shanghai",
+  "status": "research completed; alternative backend proposed, not implemented or benchmarked",
+  "recommendation": {
+    "replaceUnityWebRtcIntegration": true,
+    "prototype": "Native VideoToolbox + H.264 + RTP/SRTP + MediaCodec Surface + Unity GPU texture",
+    "webRtcProtocolExcludedByEvidence": false,
+    "defaultBackendReplacementRequiresDeviceComparison": true,
+    "codecOrder": [
+      "H.264 low-delay hardware baseline",
+      "HEVC hardware after supported-size-and-rate and latency measurements"
+    ],
+    "package": "com.phantomlab.remote"
+  },
+  "projectFindings": [
+    {
+      "fact": "Current dependency is com.unity.webrtc 3.0.0",
+      "source": "JunkyardRocketClub/Packages/com.phantomlab.remote/package.json"
+    },
+    {
+      "fact": "Unity package declares deprecation upstream",
+      "source": "https://github.com/Unity-Technologies/com.unity.webrtc"
+    },
+    {
+      "fact": "The Unity VideoStreamTrack.OnVideoReceived callback supplies Texture on first frame/resize, without the PTS of each current decoded texture frame",
+      "source": "/private/tmp/jrc-remote-dependencies/package/Runtime/Scripts/VideoStreamTrack.cs"
+    },
+    {
+      "fact": "Current display derives ID/CRC from compressed video pixels and compares independent DataChannel metadata; failure outputs black",
+      "source": "JunkyardRocketClub/Packages/com.phantomlab.remote/Runtime/Resources/RemoteDisplayStereo.shader"
+    },
+    {
+      "fact": "Current codec negotiation queries maximum width/height and level, not the supported width-height-frame-rate combination",
+      "source": "JunkyardRocketClub/Packages/com.phantomlab.remote/Runtime/RemoteCodecSupport.cs"
+    },
+    {
+      "fact": "Optimized Frame Pacing is already disabled (androidUseSwappy: 0); the documented Unity WebRTC setting is already satisfied",
+      "source": "JunkyardRocketClub/ProjectSettings/ProjectSettings.asset"
+    },
+    {
+      "fact": "Current Mac host was stopped with no RemoteHost during the latest black-screen inspection; that snapshot does not establish the earlier black-screen root cause",
+      "source": "Unity Pipeline read-only live inspection"
+    },
+    {
+      "fact": "Latest installed device app update observed at 16:02:14; logs include streaming and a subsequent return to camera scanning",
+      "source": "/private/tmp/phantomlab-rokid-black.log"
+    }
+  ],
+  "design": {
+    "capture": "Unity Metal RenderTexture / shared pixel buffer; avoid CPU image readback",
+    "encode": "VideoToolbox hardware H.264, realtime / low-delay mode, no B-frame reordering; verify selected encoder capabilities",
+    "transport": "RTP/SRTP with bounded jitter/reassembly, feedback, rate control, loss recovery within deadline and keyframe requests",
+    "decode": "MediaCodec hardware Surface output; enable low latency only if advertised; preserve presentation timestamps",
+    "graphicsInterop": "Implement and measure the actual Unity Android graphics backend texture handoff; Surface output alone does not prove zero-copy to Unity",
+    "framePoseAssociation": "Frame-level timestamp/ID bound to encoded access unit and decoded output, rather than image-pixel markers",
+    "audioInputPairing": "Retain native FOV/tracking/input and QR/TLS pairing; keep Opus audio and account for A/V sync and echo processing",
+    "shortMetadataGap": "Bounded hold of the last correctly matched frame; real tracking loss and disconnect still release input and invalidate stale imagery"
+  },
+  "alternatives": [
+    {
+      "name": "Native libwebrtc integration",
+      "assessment": "Viable alternate: frame timestamps are exposed natively; retains mature congestion control and encrypted transport; still needs Unity graphics bridge"
+    },
+    {
+      "name": "Sunshine / Moonlight",
+      "assessment": "Useful 2D game-streaming baseline and implementation reference; not a ready-made Unity RenderTexture/OpenXR FOV/hand-tracking package"
+    },
+    {
+      "name": "ALVR",
+      "assessment": "Official compatibility table excludes macOS server; useful XR design reference"
+    },
+    {
+      "name": "CloudXR",
+      "assessment": "Current runtime requires x86 Windows/Linux with NVIDIA graphics/NVENC; unsuitable for the current Apple Silicon host"
+    },
+    {
+      "name": "Unity Render Streaming",
+      "assessment": "Depends on Unity WebRTC; not an independent replacement for its native codec/graphics integration"
+    },
+    {
+      "name": "GStreamer",
+      "assessment": "Candidate maintained RTP/jitter/codec plumbing; still requires native Unity graphics interop and platform packaging"
+    }
+  ],
+  "validationBeforeMigration": [
+    "Monoscopic native video first, without pose gating",
+    "Measure encode, network, decode, GPU texture handoff and XR presentation separately",
+    "Compare equal resolution/frame-rate/bitrate over the actual Wi-Fi",
+    "Track p50/p95/p99 frame interval and end-to-end latency, dropped and black frames, queue depth and codec implementation",
+    "Then add stereo native FOV and timestamp-bound reprojection",
+    "Exercise loss, reordering, reconnect, input release, bidirectional audio and 30-minute thermal behavior"
+  ],
+  "deviceHEVCSupportVerified": false,
+  "deviceCapabilityRead": "Wi-Fi ADB reconnection timed out during optional vendor codec XML inspection; no HEVC conclusion drawn",
+  "sources": [
+    "https://github.com/Unity-Technologies/com.unity.webrtc",
+    "https://raw.githubusercontent.com/Unity-Technologies/com.unity.webrtc/main/Documentation~/requirements.md",
+    "https://developer.apple.com/videos/play/wwdc2021/10158/",
+    "https://developer.apple.com/documentation/videotoolbox/kvtvideoencoderspecification_enablelowlatencyratecontrol",
+    "https://developer.android.com/about/versions/11/features#low-latency-media-decoding",
+    "https://developer.android.com/reference/android/media/MediaCodecInfo.VideoCapabilities#areSizeAndRateSupported(int,int,double)",
+    "https://developer.android.com/reference/android/media/MediaCodec.BufferInfo",
+    "https://developer.android.com/reference/android/graphics/SurfaceTexture#getTimestamp()",
+    "https://webrtc.googlesource.com/src/+/refs/heads/main/api/video/video_frame.h",
+    "https://www.rfc-editor.org/info/rfc6184/",
+    "https://origin.gstreamer.freedesktop.org/documentation/applemedia/vtenc_h264_hw.html",
+    "https://github.com/alvr-org/ALVR",
+    "https://docs.nvidia.com/cloudxr-sdk/latest/requirement/runtime_req.html",
+    "https://github.com/moonlight-stream/moonlight-android",
+    "https://github.com/SunshineStream/Sunshine",
+    "https://raw.githubusercontent.com/Unity-Technologies/UnityRenderStreaming/main/com.unity.renderstreaming/package.json"
+  ],
+  "runtimeCodeChangedDuringResearch": false,
+  "buildRun": false,
+  "newBackendValidated": false
+}

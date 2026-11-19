@@ -43,7 +43,7 @@ namespace JunkyardRocketClub
             string text=(raw??"").Trim();
             // Classify the producer's canonical message before localization, so
             // changing interface language cannot turn damage into a short success.
-            attention=new[]{"损坏","失败","不足","无法","不能","已满","危险","爆裂","未找回","缺少"}.Any(text.Contains)||new[]{"fail","damage","danger","burst"}.Any(word=>text.IndexOf(word,StringComparison.OrdinalIgnoreCase)>=0);
+            attention=(!string.IsNullOrEmpty(S.LastLaunchBlockReason)&&text==S.LastLaunchBlockReason)||new[]{"损坏","失败","不足","无法","不能","已满","危险","爆裂","未找回","缺少"}.Any(text.Contains)||new[]{"fail","damage","danger","burst"}.Any(word=>text.IndexOf(word,StringComparison.OrdinalIgnoreCase)>=0);
             if(text.Contains("瓶体")&&text.Contains("损坏"))return "瓶体损坏";
             if(text.Contains("损坏"))return "部件损坏";
             if(text.Contains("蓝图")&&text.Contains("保存"))return "蓝图已保存";
@@ -99,7 +99,7 @@ namespace JunkyardRocketClub
 
         void PositionNotification()
         {
-            float uiScale=Mathf.Clamp(S.progress.data.uiScale,1,1.5f),scale=.32f*.82f*uiScale;
+            float uiScale=PresentationScale,scale=.32f*.82f*uiScale;
             var pose=GoalPose(uiScale);float goalHeight=assemblyGoal?.Size.y??172;
             var offset=Vector3.up*((goalHeight*.5f+notificationSurface.Size.y*.5f+16)*scale/500);
             notificationSurface.Transform.localScale=Vector3.one*scale;

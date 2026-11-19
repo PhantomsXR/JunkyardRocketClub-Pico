@@ -1,0 +1,11 @@
+{
+  "name": "PhantomLab.Remote",
+  "rootNamespace": "PhantomLab.Remote",
+  "references": [
+    "Unity.InputSystem",
+    "Unity.XR.Hands",
+    "Unity.Collections",
+    "UnityEngine.UI"
+  ],
+  "autoReferenced": true
+}

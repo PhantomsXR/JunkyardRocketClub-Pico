@@ -1,0 +1,56 @@
+{
+  "passed": true,
+  "failure": "",
+  "video": "/Users/nswells/Library/Application Support/JunkyardRocketClub/Junkyard Rocket Club/Highlights/JRC-Observer-20261113-171702-46b022.mp4",
+  "timingVideo": "/private/tmp/JRC-Observer-timing-042a3fbde6d140929a7d247e6d9e7758.mp4",
+  "checks": [
+    "Capture resolution fits 720p budget and preserves wide aspect ratio with even dimensions",
+    "Portrait recording keeps portrait aspect ratio",
+    "Small camera output is not upscaled",
+    "Stereo game audio is downmixed to mono without modifying the audio output",
+    "Missing audio becomes silence without shifting sample time",
+    "44.1kHz game audio resamples to 48kHz for the native video encoder",
+    "Background MP4 encoder opens successfully",
+    "Dropped capture intervals hold the previous frame and preserve 45-frame / 1.5-second wall-clock duration",
+    "Observer recorder registers the camera capture hook",
+    "UI remains visible in the displayed image throughout recording",
+    "Stop waits for in-flight GPU capture without blocking the render loop",
+    "Live URP recording finalizes and commits a playable MP4",
+    "Recording releases the camera capture hook after stopping",
+    "Successful recording leaves no partial video file",
+    "Disabling the observer camera requests graceful recording finalization",
+    "Observer recording can restart and survive camera disable/enable",
+    "Decoded every sustained-capture video frame: scene colour present and visible magenta UI absent",
+    "Decoded timing fixture: 45 H.264 frames and AAC audio span exactly 1.5 seconds",
+    "Android and iOS non-Editor C# branches compile",
+    "Android encoder and scoped-storage gallery Java compile against API 36"
+  ],
+  "media": {
+    "video": {
+      "duration": "1.233333",
+      "dimensions": [
+        960,
+        540
+      ],
+      "frames": 37,
+      "sceneOnlyFrames": 37,
+      "uiContaminatedFrames": 0,
+      "video": "H264",
+      "audio": "AAC 48kHz mono"
+    },
+    "timingVideo": {
+      "duration": "1.500000",
+      "dimensions": [
+        64,
+        64
+      ],
+      "frames": 45,
+      "sceneOnlyFrames": 45,
+      "uiContaminatedFrames": 0,
+      "video": "H264",
+      "audio": "AAC 48kHz mono"
+    }
+  },
+  "builtApp": false,
+  "deviceValidated": false
+}

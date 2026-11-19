@@ -1,0 +1,150 @@
+--- Assets/JunkyardRocketClub/Runtime/XR/ObserverAdapter/JrcWorkshopObservation.cs (before)
++++ Assets/JunkyardRocketClub/Runtime/XR/ObserverAdapter/JrcWorkshopObservation.cs (after)
+@@ -89,8 +89,8 @@
+                 var pose=presence.Capture();var frame=presence.CaptureReference;
+                 pose=CapturePhysicalPose(pose,frame);
+                 AddAvatar(reference,"avatar",member,pose,frame,presence.Voice&&!presence.Voice.Muted&&presence.Voice.LocalSpeaking);
+-                // A guest's authenticated pose can carry its own physical frame.
+-                // Never substitute the host's seat placement for localization.
++                // Capture remote virtual seats as they appear in this scene.
++                // A localized guest's independent source takes priority below.
+                 if(connection.IsHost)CaptureRemoteAvatars(reference);
+             }
+             var toolkit=table.Workspace?.UI?.Toolkit;
+@@ -124,10 +124,12 @@
+             foreach(var remote in connection.State.members.Where(m=>m.id!=connection.ClientId&&m.connected&&!connection.HasSpectatorAvatar(m.id)))
+                 if(presence.Avatars.TryGetValue(remote.id,out var avatar)&&avatar&&avatar.Fresh)
+                 {
+-                    var pose=avatar.Target;var frame=pose.space;
+-                    if(frame?.Matches(connection.State.roomId,tracker.referenceId,tracker.CalibrationId)!=true)continue;
+-                    var measured=frame.ToWorld(tracker.Alignment.Pose);
+-                    entities.Add(new ObserverEntityState{id="avatar-"+remote.id,visualKey=JrcObserverContent.AvatarKey,position=Quaternion.Inverse(reference.rotation)*(measured.position-reference.position),rotation=Quaternion.Inverse(reference.rotation)*measured.rotation,scale=frame.scale,variant=pose.avatarId,payload=JsonUtility.ToJson(new JrcObservedAvatar{id=remote.id,name=remote.name,seat=remote.seat,pose=pose,speaking=presence.Voice&&presence.Voice.IsSpeaking(remote.id)})});
++                    // The ordinary gameplay pose is workstation-local and does
++                    // not require image registration. Its rendered transform is
++                    // authoritative for this host scene's virtual remote seat.
++                    // Attach observer metadata to a copy, never to gameplay data.
++                    var pose=CapturePhysicalPose(avatar.Target,avatar.transform);
++                    AddAvatar(reference,"avatar-"+remote.id,remote,pose,avatar.transform,presence.Voice&&presence.Voice.IsSpeaking(remote.id));
+                 }
+         }
+         void OnDestroy(){if(table&&table.Effects)table.Effects.Observed-=Effect;if(publisher)publisher.sceneSource=null;if(tracker)tracker.Request(false);}
+--- Assets/JunkyardRocketClub/Editor/XRWorkshopCardValidation.cs (before)
++++ Assets/JunkyardRocketClub/Editor/XRWorkshopCardValidation.cs (after)
+@@ -240,7 +240,7 @@
+                 var joints=new Vector3[26];XRAvatarHand.Neutral(true,joints);string packed=XRAvatarHandCodec.Encode(joints,XRAvatarHandCodec.AllJoints);
+                 for(int i=1;i<4;i++)
+                 {
+-                    var avatar=new GameObject("Player "+i).AddComponent<XRTabletopAvatar>();avatar.enabled=false;avatar.transform.SetParent(root.transform,false);avatar.transform.SetPositionAndRotation(new Vector3(i,.7f,-i),Quaternion.Euler(0,i*90,0));avatar.SetConnected(true);
++                    var avatar=new GameObject("Player "+i).AddComponent<XRTabletopAvatar>();avatar.enabled=false;avatar.transform.SetParent(root.transform,false);avatar.transform.SetPositionAndRotation(new Vector3(i,.7f,-i),Quaternion.Euler(0,i*90,0));avatar.transform.localScale=Vector3.one*(.5f+i*.1f);avatar.SetConnected(true);
+                     avatar.Apply(new XRTabletopPose{avatarId="crew",reference=1,headTracked=true,leftTracked=true,rightTracked=true,head=new Vector3(0,.5f,0),left=new Vector3(-.2f,.2f,.1f),right=new Vector3(.2f,.2f,.1f),leftJoints=packed,rightJoints=packed,leftJointMask=XRAvatarHandCodec.AllJoints,rightJointMask=XRAvatarHandCodec.AllJoints});avatars.Add("player-"+i,avatar);
+                 }
+                 var source=root.AddComponent<JrcWorkshopObservation>();source.enabled=false;
+@@ -251,34 +251,59 @@
+                 typeof(JrcWorkshopObservation).GetField("tracker",BindingFlags.Instance|BindingFlags.NonPublic).SetValue(source,tracker);
+                 typeof(JrcWorkshopObservation).GetProperty("PhysicalRoomId").GetSetMethod(true).Invoke(source,new object[]{state.roomId});
+                 void Capture(){entities.Clear();capture.Invoke(source,new object[]{reference});}
+-                Capture();check(entities.Count==0,"Unlocalized guests are not rendered at invented host seat positions in a physical observer");
+-                int index=0;foreach(var avatar in avatars.Values)avatar.Target.space=new XRSharedPoseFrame{roomId=state.roomId,referenceId=tracker.referenceId,calibrationId=tracker.CalibrationId,origin=new Vector3(++index*.25f,.7f,-index*.4f),rotation=Quaternion.Euler(0,index*15,0)};
+-                Capture();check(entities.Count==3,"Authenticated guest poses supply all three measured physical frames even without a separate observer stream");
++                Capture();check(entities.Count==3,"All three unlocalized remote guests are captured from the host scene's existing virtual seats");
++                check(avatars.Values.All(a=>a.Target.space==null),"Observer capture never adds physical-registration metadata to ordinary gameplay poses");
+                 var value=JsonUtility.FromJson<JrcObservedAvatar>(entities[0].payload);
+-                check(value.Valid()&&value.pose.leftJointMask==XRAvatarHandCodec.AllJoints&&value.pose.rightJointMask==XRAvatarHandCodec.AllJoints,"The physical pose path retains identity, head, hands and all finger joints");
+-                var reconstructed=reference.position+reference.rotation*entities[0].position;
+-                check(Vector3.Distance(reconstructed,value.pose.space.ToWorld(reference).position)<.00001f&&Vector3.Distance(reconstructed,avatars[value.id].transform.position)>.01f,"Observed guests use their shared physical frame instead of the host's seat placement");
++                check(value.Valid()&&value.pose.leftJointMask==XRAvatarHandCodec.AllJoints&&value.pose.rightJointMask==XRAvatarHandCodec.AllJoints&&value.pose.leftJoints==packed&&value.pose.rightJoints==packed,"Virtual-seat observation retains identity, head, hands and packed finger joints");
++                foreach(var entity in entities)
++                {
++                    var payload=JsonUtility.FromJson<JrcObservedAvatar>(entity.payload);var displayed=avatars[payload.id].transform;
++                    check(Vector3.Distance(reference.position+reference.rotation*entity.position,displayed.position)<.00001f&&Quaternion.Angle(reference.rotation*entity.rotation,displayed.rotation)<.08f&&(entity.scale-displayed.lossyScale).sqrMagnitude<.000001f,"Observed remote avatar matches its rendered host scene position, rotation and scale: "+payload.id);
++                    check(Vector3.Distance(payload.pose.space.ToWorld(reference).position,displayed.position)<.00001f,"Observer-only metadata describes the rendered scene frame without requiring a guest card scan: "+payload.id);
++                }
++                // Both coordinate capture modes must carry the same virtual seats.
+                 entities.Clear();capture.Invoke(source,new object[]{Pose.identity});
+-                var worldEntity=entities.First(e=>JsonUtility.FromJson<JrcObservedAvatar>(e.payload).id==value.id);
+-                check(Vector3.Distance(worldEntity.position,value.pose.space.ToWorld(reference).position)<.00001f,"Production guest capture emits its measured source-world position when the publisher requests world coordinates");
+-                var worldFrame=new ObserverSnapshot{sourceId=value.id,streamId="world",referenceId=XRWorkshopCard.ReferenceId,physicalReference=true,sourceWorldSpace=true,worldOriginPosition=Quaternion.Inverse(reference.rotation)*(-reference.position),worldOriginRotation=Quaternion.Inverse(reference.rotation),entities=new[]{worldEntity}};
+-                check(JrcObserverContent.Valid(worldFrame,Array.Empty<RocketPartDefinition>(),false),"Authenticated source-world avatar validation maps through the transmitted world origin before checking shared physical coordinates");
++                var worldEntities=entities.ToArray();
++                var worldFrame=new ObserverSnapshot{sourceId="host",streamId="world",referenceId=XRWorkshopCard.ReferenceId,physicalReference=true,sourceWorldSpace=true,worldOriginPosition=Quaternion.Inverse(reference.rotation)*(-reference.position),worldOriginRotation=Quaternion.Inverse(reference.rotation),entities=worldEntities};
++                check(JrcObserverContent.Valid(worldFrame,Array.Empty<RocketPartDefinition>(),true),"The host's source-world snapshot accepts all unlocalized virtual-seat avatars");
++                var viewer=root.AddComponent<ObserverViewer>();viewer.enabled=false;viewer.catalog=catalog;viewer.VisualFactory=new CardTestVisualFactory();viewer.mode=ObserverViewMode.AlignedMixedReality;viewer.requireSourceWorld=true;
++                var phone=root.AddComponent<ExternalObserverAlignment>();phone.enabled=false;phone.referenceId=tracker.referenceId;phone.Alignment.MinimumSeconds=0;
++                var between=new Pose(new Vector3(-3,.2f,2),Quaternion.Euler(0,-71,0));var phoneReference=ObserverReferenceMaintenance.Compose(between,reference);
++                for(int i=0;i<4;i++)phone.Alignment.Observe(phoneReference,i*.1f);
++                viewer.alignment=phone;viewer.Prepare();viewer.World.InterpolationSeconds=0;
++                var decoded=JsonUtility.FromJson<ObserverSnapshot>(JsonUtility.ToJson(worldFrame));
++                ((Dictionary<string,ObserverSnapshot>)viewer.Snapshots)[decoded.sourceId]=decoded;typeof(ObserverViewer).GetField("primarySource",BindingFlags.NonPublic|BindingFlags.Instance).SetValue(viewer,decoded.sourceId);
++                typeof(ObserverViewer).GetMethod("Present",BindingFlags.NonPublic|BindingFlags.Instance).Invoke(viewer,null);viewer.World.Tick(Time.unscaledTime);
++                check(viewer.World.Count==3,"The phone viewer restores all three remote seats from the host's serialized scene snapshot");
++                var restored=viewer.World.SourceFrame("host");
++                foreach(var entity in decoded.entities)
++                {
++                    var payload=JsonUtility.FromJson<JrcObservedAvatar>(entity.payload);var observed=restored.Find(entity.id);var displayed=avatars[payload.id].transform;
++                    check(observed&&Vector3.Distance(observed.position,between.position+between.rotation*displayed.position)<.00001f&&Quaternion.Angle(observed.rotation,between.rotation*displayed.rotation)<.08f,"Phone registration preserves each remote seat instead of placing it on the card: "+payload.id);
++                    foreach(var joint in new[]{payload.pose.head,payload.pose.left,payload.pose.right})
++                        check(Vector3.Distance(observed.TransformPoint(joint),between.position+between.rotation*displayed.TransformPoint(joint))<.00001f,"Head and hand points keep the host scene's orientation and scale: "+payload.id);
++                }
+                 Capture();
+-                var upstream=new ObserverSnapshot{sourceId=value.id,streamId="one",referenceId=XRWorkshopCard.ReferenceId,physicalReference=true,entities=new[]{new ObserverEntityState{id="avatar",visualKey=JrcObserverContent.AvatarKey,position=value.pose.space.origin,rotation=value.pose.space.rotation,scale=value.pose.space.scale,payload=entities[0].payload}}};
+-                check(JrcObserverContent.Valid(upstream,Array.Empty<RocketPartDefinition>(),false)&&host.SubmitSource(upstream),"An authenticated guest's own full source remains valid");
+-                Capture();check(entities.Count==2&&!entities.Any(e=>JsonUtility.FromJson<JrcObservedAvatar>(e.payload).id==value.id),"A full guest source replaces its fallback instead of showing two avatars");
+-                host.sourceTimeout=-1;Capture();check(entities.Count==3,"A stalled observer stream can use the guest's authenticated physical pose frame");host.sourceTimeout=1.5f;host.RemoveSource(value.id);
++                var upstream=new ObserverSnapshot{sourceId=value.id,streamId="one",referenceId=XRWorkshopCard.ReferenceId,physicalReference=true,entities=new[]{new ObserverEntityState{id="avatar",visualKey=JrcObserverContent.AvatarKey,position=value.pose.space.origin,rotation=value.pose.space.rotation,scale=value.pose.space.scale,payload=JsonUtility.ToJson(value)}}};
++                check(JrcObserverContent.Valid(upstream,Array.Empty<RocketPartDefinition>(),false)&&host.SubmitSource(upstream),"A localized guest's independently authenticated source remains valid");
++                Capture();check(entities.Count==2&&!entities.Any(e=>JsonUtility.FromJson<JrcObservedAvatar>(e.payload).id==value.id),"A full guest source replaces its virtual-seat fallback instead of showing two avatars");
++                host.sourceTimeout=-1;Capture();check(entities.Count==3,"A stalled independent source falls back to the still-present remote virtual seat");host.sourceTimeout=1.5f;host.RemoveSource(value.id);
++                avatars[value.id].Target.space=new XRSharedPoseFrame{roomId="stale-room",referenceId=tracker.referenceId,calibrationId="stale-calibration",origin=Vector3.one};Capture();
++                check(entities.Count==3&&JsonUtility.FromJson<JrcObservedAvatar>(entities.First(e=>JsonUtility.FromJson<JrcObservedAvatar>(e.payload).id==value.id).payload).pose.space.roomId==state.roomId,"Stale optional gameplay metadata cannot hide or relocate a rendered virtual seat");
++                check(avatars[value.id].Target.space.roomId=="stale-room","Replacing observer metadata does not mutate the gameplay pose or its previous metadata");avatars[value.id].Target.space=null;
+                 state.members[3].connected=false;Capture();check(entities.Count==2,"Disconnected members are removed from the observed room");
+-                avatars[value.id].Target.space.roomId="another-room";Capture();check(entities.Count==1,"A pose from another physical room cannot become an observed avatar");avatars[value.id].Target.space.roomId=state.roomId;
+-                avatars[value.id].Target.space.calibrationId="another-calibration";Capture();check(entities.Count==1,"A mismatched physical calibration cannot be treated as localized");avatars[value.id].Target.space.calibrationId=tracker.CalibrationId;
++                avatars["player-2"].ClearPose();Capture();check(entities.Count==1,"An avatar with no current tracked pose is excluded without hiding other seats");
+                 upstream.entities[0].payload=JsonUtility.ToJson(new JrcObservedAvatar{id="someone-else",name="Spoof",seat=2,pose=value.pose});
+                 check(!JrcObserverContent.Valid(upstream,Array.Empty<RocketPartDefinition>(),false),"Untrusted guest frames cannot impersonate another player");
++                value.pose.space.calibrationId="another-calibration";upstream.entities[0].payload=JsonUtility.ToJson(value);
++                check(!JrcObserverContent.Valid(upstream,Array.Empty<RocketPartDefinition>(),false),"An independent source with incompatible physical calibration is still rejected");
++                tracker.ResetReference();Capture();check(entities.Count==0,"The host still needs a valid observer registration to publish physically aligned scene content");
+             }
+             finally{if(root.GetComponent<XRTabletopPresence>() is XRTabletopPresence presence)((Dictionary<string,XRTabletopAvatar>)presence.Avatars).Clear();UnityEngine.Object.DestroyImmediate(root);UnityEngine.Object.DestroyImmediate(catalog);}
+         }
+         sealed class CardTestVisualFactory:IObserverVisualFactory
+         {
+-            public bool Knows(string key)=>key=="test-object";
++            public bool Knows(string key)=>key=="test-object"||key==JrcObserverContent.AvatarKey;
+             public ObserverVisualInstance Create(ObserverEntityState state,Transform parent){var root=new GameObject(state.id).transform;root.SetParent(parent,false);return new ObserverVisualInstance{Root=root};}
+         }
+         static void VerifySelection(XRWorkshopCard card,ObserverImageReference[] references,Action<bool,string> check)
+--- Assets/JunkyardRocketClub/Editor/XRSharedObserverValidation.cs (before)
++++ Assets/JunkyardRocketClub/Editor/XRSharedObserverValidation.cs (after)
+@@ -132,6 +132,29 @@
+                 var restored=phone.Viewer.World.SourceFrame(host.ClientId);var known=restored.Find("Observed · bottle");Check(known&&Vector3.Distance(known.position,sample[0].position)<.001f&&Vector3.Distance(restored.position,Vector3.zero)<.001f,"Package MR restores the headset world origin and its original scene positions, rather than placing content on the image");
+                 host.SpectatorPublisher.Emit("APOGEE",phone.Tracker.Alignment.Pose.position+Vector3.up*.3f,Quaternion.identity,"record");await Until(()=>phone.Visual.Effects.RecordCount==1,"Visual event",5);
+                 Check(phone.Visual.Effects.RecordCount==1,"The Package event channel triggers existing record confetti");await Frames(15);Check(phone.Visual.Effects.RecordCount==1,"Repeated event snapshots do not replay a one-shot effect");
++                // The host scene is also the observation source for remote
++                // virtual seats whose users have never registered a card.
++                var neutralJoints=new Vector3[26];XRAvatarHand.Neutral(true,neutralJoints);var packedJoints=XRAvatarHandCodec.Encode(neutralJoints,XRAvatarHandCodec.AllJoints);
++                var hostScene=sources[0];var originals=hostScene.entities;var seatAvatars=new List<ObserverEntityState>();
++                foreach(var member in host.State.members)
++                {
++                    var turn=Quaternion.Euler(0,-90*(member.seat-1),0);var origin=new Vector3(.2f*(member.seat-1),.7f,-.2f*(member.seat-1));
++                    var gameplay=new XRTabletopPose{avatarId="crew",reference=1,headTracked=true,leftTracked=true,rightTracked=true,head=new Vector3(0,.5f,0),left=new Vector3(-.2f,.2f,.1f),right=new Vector3(.2f,.2f,.1f),leftJoints=packedJoints,rightJoints=packedJoints,leftJointMask=XRAvatarHandCodec.AllJoints,rightJointMask=XRAvatarHandCodec.AllJoints};
++                    var observed=JsonUtility.FromJson<XRTabletopPose>(JsonUtility.ToJson(gameplay));observed.space=XRSharedPoseFrame.Capture(host.State.roomId,XRWorkshopCard.ReferenceId,card.CalibrationSignature(),phone.Tracker.Alignment.Pose,new Pose(origin,turn),Vector3.one*.7f);
++                    seatAvatars.Add(new ObserverEntityState{id="virtual-seat-"+member.id,visualKey=JrcObserverContent.AvatarKey,position=origin,rotation=turn,scale=Vector3.one*.7f,variant="crew",payload=JsonUtility.ToJson(new JrcObservedAvatar{id=member.id,name=member.name,seat=member.seat,pose=observed})});
++                    Check(gameplay.space==null,"Host scene observation leaves the unlocalized gameplay pose unchanged: "+member.seat);
++                }
++                hostScene.entities=originals.Concat(seatAvatars).ToArray();
++                Check(JrcObserverContent.Valid(host.SpectatorPublisher.Capture(),catalog,true),"The host scene snapshot accepts its own avatar and three remote virtual-seat avatars");
++                await Until(()=>phone.Visual.GetComponentsInChildren<XRTabletopAvatar>(true).Count(a=>a.Fresh)==4,"Four observed seat avatars",15);
++                var observedAvatars=phone.Visual.GetComponentsInChildren<XRTabletopAvatar>(true);
++                Check(observedAvatars.Length==4&&phone.Visual.PartCount==17,"The real Package viewer and avatar factory display all four room members alongside the existing scene");
++                foreach(var entity in seatAvatars)
++                {
++                    var restoredAvatar=observedAvatars.Single(a=>Vector3.Distance(a.transform.position,entity.position)<.001f);
++                    Check(restoredAvatar.Target.leftJointMask==XRAvatarHandCodec.AllJoints&&restoredAvatar.Target.rightJointMask==XRAvatarHandCodec.AllJoints&&Quaternion.Angle(restoredAvatar.transform.rotation,entity.rotation)<.1f&&(restoredAvatar.transform.lossyScale-entity.scale).sqrMagnitude<.00001f,"Actual observed avatar keeps its seat pose, scale and finger synchronization: "+entity.id);
++                }
++                hostScene.entities=originals;await Until(()=>phone.Visual.PartCount==13,"Observed avatar cleanup",6);
+                 var malformed=host.SpectatorPublisher.Capture();malformed.entities[0]=JsonUtility.FromJson<ObserverEntityState>(JsonUtility.ToJson(sample[0]));malformed.entities[0].position.x=float.NaN;Check(!malformed.Valid(),"Non-finite generic snapshots are rejected");
+                 malformed=host.SpectatorPublisher.Capture();malformed.entities[0]=JsonUtility.FromJson<ObserverEntityState>(JsonUtility.ToJson(sample[0]));malformed.entities[1]=JsonUtility.FromJson<ObserverEntityState>(JsonUtility.ToJson(sample[0]));Check(!malformed.Valid(),"Duplicate entity identifiers are rejected");
+                 var physicalPose=new XRTabletopPose{avatarId="crew",reference=1,sequence=70,headTracked=true,head=new Vector3(.1f,.6f,.3f),space=new XRSharedPoseFrame{roomId=host.State.roomId,referenceId=XRWorkshopCard.ReferenceId,calibrationId=card.CalibrationSignature(),origin=new Vector3(1,.7f,-.3f),rotation=Quaternion.Euler(0,73,0)}};

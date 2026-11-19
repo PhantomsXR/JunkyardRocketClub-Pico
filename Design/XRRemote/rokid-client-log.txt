@@ -1,0 +1,634 @@
+11-17 14:16:24.518 15097 15097 V Unity   : Context Type: GameActivity
+11-17 14:16:24.519 15097 15097 D Unity   : CommandLine:  
+11-17 14:16:24.534 15097 15121 I Unity   : UnityApplication::CreateInstance
+11-17 14:16:24.534 15097 15121 I Unity   : GameActivity Package Version '4.4.0'
+11-17 14:16:24.536 15097 15121 I Unity   : Starting Game Loop
+11-17 14:16:24.550 15097 15097 I Unity   : resumeUnity
+11-17 14:16:24.553 15097 15121 I Unity   : Handle cmd APP_CMD_START(11)
+11-17 14:16:24.554 15097 15097 I Unity   : onResume
+11-17 14:16:24.554 15097 15121 I Unity   : Handle cmd APP_CMD_RESUME(12)
+11-17 14:16:24.565 15097 15121 I Unity   : Handle cmd APP_CMD_WINDOW_INSETS_CHANGED(17)
+11-17 14:16:24.571 15097 15121 I Unity   : Handle cmd APP_CMD_WINDOW_INSETS_CHANGED(17)
+11-17 14:16:24.572 15097 15121 I Unity   : Handle cmd APP_CMD_CONTENT_RECT_CHANGED(5)
+11-17 14:16:24.575 15097 15121 I Unity   : Handle cmd APP_CMD_INIT_WINDOW(1)
+11-17 14:16:24.581 15097 15121 I Unity   : MemoryManager: Using 'Dynamic Heap' Allocator.
+11-17 14:16:24.581 15097 15121 I Unity   : Mimalloc is enabled and will override the Dynamic Heap and Dual Thread (Main and MainThread) allocators.
+11-17 14:16:24.581 15097 15121 D Unity   : [UnityMemory] Configuration Parameters - Can be set up in boot.config
+11-17 14:16:24.581 15097 15121 D Unity   :     "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+11-17 14:16:24.581 15097 15121 D Unity   :     "memorysetup-temp-allocator-size-cloud-worker=32768"
+11-17 14:16:24.581 15097 15121 D Unity   :     "memorysetup-temp-allocator-size-audio-worker=65536"
+11-17 14:16:24.581 15097 15121 D Unity   :     "memorysetup-temp-allocator-size-preload-manager=262144"
+11-17 14:16:24.581 15097 15121 D Unity   :     "memorysetup-remapper-allocator-initial-capacity=32768"
+11-17 14:16:24.581 15097 15121 D Unity   :     "memorysetup-temp-allocator-size-gfx=262144"
+11-17 14:16:24.581 15097 15121 D Unity   :     "memorysetup-allocator-temp-initial-block-size-main=262144"
+11-17 14:16:24.581 15097 15121 D Unity   :     "memorysetup-allocator-temp-initial-block-size-worker=262144"
+11-17 14:16:24.581 15097 15121 D Unity   :     "memorysetup-temp-allocator-size-background-worker=32768"
+11-17 14:16:24.581 15097 15121 D Unity   :     "memorysetup-temp-allocator-size-job-worker=262144"
+11-17 14:16:24.581 15097 15121 D Unity   :     "memorysetup-bucket-allocator-granularity=16"
+11-17 14:16:24.581 15097 15121 D Unity   :     "memorysetup-bucket-allocator-bucket-count=8"
+11-17 14:16:24.581 15097 15121 D Unity   :     "memorysetup-bucket-allocator-block-size=4194304"
+11-17 14:16:24.581 15097 15121 D Unity   :     "memorysetup-bucket-allocator-block-count=1"
+11-17 14:16:24.581 15097 15121 D Unity   :     "memorysetup-main-allocator-block-size=16777216"
+11-17 14:16:24.581 15097 15121 D Unity   :     "memorysetup-thread-allocator-block-size=16777216"
+11-17 14:16:24.581 15097 15121 D Unity   :     "memorysetup-main-allocator-mimalloc-enabled=1"
+11-17 14:16:24.581 15097 15121 D Unity   :     "memorysetup-gfx-main-allocator-block-size=16777216"
+11-17 14:16:24.581 15097 15121 D Unity   :     "memorysetup-gfx-thread-allocator-block-size=16777216"
+11-17 14:16:24.581 15097 15121 D Unity   :     "memorysetup-cache-allocator-block-size=4194304"
+11-17 14:16:24.581 15097 15121 D Unity   :     "memorysetup-typetree-allocator-block-size=2097152"
+11-17 14:16:24.581 15097 15121 D Unity   :     "memorysetup-profiler-bucket-allocator-granularity=16"
+11-17 14:16:24.581 15097 15121 D Unity   :     "memorysetup-profiler-bucket-allocator-bucket-count=8"
+11-17 14:16:24.581 15097 15121 D Unity   :     "memorysetup-profiler-bucket-allocator-block-size=4194304"
+11-17 14:16:24.581 15097 15121 D Unity   :     "memorysetup-profiler-bucket-allocator-block-count=1"
+11-17 14:16:24.581 15097 15121 D Unity   :     "memorysetup-profiler-allocator-block-size=16777216"
+11-17 14:16:24.581 15097 15121 D Unity   :     "memorysetup-profiler-editor-allocator-block-size=1048576"
+11-17 14:16:24.581 15097 15121 D Unity   :     "memorysetup-temp-allocator-size-main=4194304"
+11-17 14:16:24.581 15097 15121 D Unity   :     "memorysetup-job-temp-allocator-block-size=2097152"
+11-17 14:16:24.581 15097 15121 D Unity   :     "memorysetup-job-temp-allocator-block-size-background=1048576"
+11-17 14:16:24.581 15097 15121 D Unity   :     "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+11-17 14:16:24.595 15097 15121 D Unity   : Enabling Unity systrace
+11-17 14:16:24.595 15097 15121 D Unity   : Starting Unity systrace
+11-17 14:16:24.598 15097 15097 I Unity   : windowFocusChanged: true
+11-17 14:16:24.610 15097 15121 D Unity   : [VFS] Mount /data/app/~~hMBdzotDbFfyDdLrLZU9aw==/club.junkyardrocket.workshop-Jodbw_vNE7c4_7M4aIQG_A==/base.apk
+11-17 14:16:24.611 15097 15121 D Unity   : Loading player data from /data/app/~~hMBdzotDbFfyDdLrLZU9aw==/club.junkyardrocket.workshop-Jodbw_vNE7c4_7M4aIQG_A==/base.apk/assets/bin/Data/data.unity3d
+11-17 14:16:24.615 15097 15121 E Unity   : java.lang.ClassNotFoundException: Didn't find class "com.google.android.play.core.assetpacks.AssetPackManager" on path: DexPathList[[zip file "/data/app/~~hMBdzotDbFfyDdLrLZU9aw==/club.junkyardrocket.workshop-Jodbw_vNE7c4_7M4aIQG_A==/base.apk"],nativeLibraryDirectories=[/data/app/~~hMBdzotDbFfyDdLrLZU9aw==/club.junkyardrocket.workshop-Jodbw_vNE7c4_7M4aIQG_A==/lib/arm64, /data/app/~~hMBdzotDbFfyDdLrLZU9aw==/club.junkyardrocket.workshop-Jodbw_vNE7c4_7M4aIQG_A==/base.apk!/lib/arm64-v8a, /system/lib64, /system_ext/lib64]]
+11-17 14:16:24.624 15097 15121 I Unity   : SystemInfo CPU = ARM64 FP ASIMD AES, Cores = 8, Memory = 11234mb
+11-17 14:16:24.624 15097 15121 I Unity   : SystemInfo ARM big.LITTLE configuration: 4 big (mask: 0xf0), 4 little (mask: 0xf)
+11-17 14:16:24.624 15097 15121 I Unity   : ApplicationInfo 'club.junkyardrocket.workshop', Version '0.1.0', Min API Level '32', Target API Level '36'
+11-17 14:16:24.624 15097 15121 I Unity   : Built from '6000.6/staging' branch, Version '6000.6.5f1 (3ff58d469c8a)', Build type 'Development', Scripting Backend 'il2cpp', CPU 'arm64-v8a', Stripping 'Enabled'
+11-17 14:16:24.624 15097 15121 I Unity   : Device Model 'Rokid RG-stationPro', OS 'Android OS 12 (API 32)'
+11-17 14:16:24.625 15097 15121 D Unity   : Determine if il2cpp resources need to be extracted:
+11-17 14:16:24.625 15097 15121 D Unity   :     il2cpp resources are up to date, not extracting
+11-17 14:16:24.742 15097 15121 D Unity   : CodeReloadManager initialized
+11-17 14:16:24.742 15097 15121 D Unity   : InitializeScriptEngine OK (0x736b191e80)
+11-17 14:16:24.742 15097 15121 D Unity   : [EGL] Attaching window :0xb4000075212e16d0
+11-17 14:16:24.742 15097 15121 D Unity   : Found 1 interfaces on host :
+11-17 14:16:24.742 15097 15121 D Unity   :  0) 192.168.31.87
+11-17 14:16:24.742 15097 15121 D Unity   : 
+11-17 14:16:24.743 15097 15121 D Unity   : Player connection [493959003312]  Target information:
+11-17 14:16:24.743 15097 15121 D Unity   : 
+11-17 14:16:24.743 15097 15121 D Unity   : Player connection [493959003312]  * "[IP] 192.168.31.87 [Port] 55000 [Flags] 2 [Guid] 715650267 [EditorId] 1110903569 [Version] 1048832 [Id] AndroidPlayer(11,Rokid_RG-stationPro@192.168.31.87) [Debug] 0 [PackageName] AndroidPlayer [ProjectName] JRC" 
+11-17 14:16:24.743 15097 15121 D Unity   : 
+11-17 14:16:24.743 15097 15121 D Unity   : Player connection [493959003312] Started UDP target info broadcast (1) on [225.0.0.222:54997].
+11-17 14:16:24.743 15097 15121 D Unity   : 
+11-17 14:16:24.757 15097 15121 D Unity   : Input System module state changed to: Initialized.
+11-17 14:16:24.762 15097 15121 D Unity   : [Physics::Module] Initialized fallback backend.
+11-17 14:16:24.762 15097 15121 D Unity   : [Physics::Module] Id: 0xdecafbad
+11-17 14:16:24.763 15097 15121 D Unity   : Loading player data from assets/bin/Data/data.unity3d
+11-17 14:16:24.768 15097 15121 D Unity   : PlayerInitEngineNoGraphics OK
+11-17 14:16:24.768 15097 15121 I Unity   : Company Name: JunkyardRocketClub
+11-17 14:16:24.768 15097 15121 I Unity   : Product Name: JRC
+11-17 14:16:24.768 15097 15121 D Unity   : AndroidGraphics::Startup window =  0xb4000075212e16d0
+11-17 14:16:24.768 15097 15121 D Unity   : [EGL] Attaching window :0xb4000075212e16d0
+11-17 14:16:24.771 15097 15121 D Unity   : [Subsystems] Discovering subsystems at path /data/app/~~hMBdzotDbFfyDdLrLZU9aw==/club.junkyardrocket.workshop-Jodbw_vNE7c4_7M4aIQG_A==/base.apk/assets/bin/Data/UnitySubsystems
+11-17 14:16:24.771 15097 15121 D Unity   : [Subsystems] No descriptors matched for  examples in /data/app/~~hMBdzotDbFfyDdLrLZU9aw==/club.junkyardrocket.workshop-Jodbw_vNE7c4_7M4aIQG_A==/base.apk/assets/bin/Data/UnitySubsystems/UnityARCore/UnitySubsystemsManifest.json.
+11-17 14:16:24.771 15097 15121 D Unity   : [Subsystems] 1 'inputs' descriptors matched in /data/app/~~hMBdzotDbFfyDdLrLZU9aw==/club.junkyardrocket.workshop-Jodbw_vNE7c4_7M4aIQG_A==/base.apk/assets/bin/Data/UnitySubsystems/UnityARCore/UnitySubsystemsManifest.json
+11-17 14:16:24.771 15097 15121 D Unity   : [Subsystems] No descriptors matched for  displays in /data/app/~~hMBdzotDbFfyDdLrLZU9aw==/club.junkyardrocket.workshop-Jodbw_vNE7c4_7M4aIQG_A==/base.apk/assets/bin/Data/UnitySubsystems/UnityARCore/UnitySubsystemsManifest.json.
+11-17 14:16:24.771 15097 15121 D Unity   : [Subsystems] No descriptors matched for  meshings in /data/app/~~hMBdzotDbFfyDdLrLZU9aw==/club.junkyardrocket.workshop-Jodbw_vNE7c4_7M4aIQG_A==/base.apk/assets/bin/Data/UnitySubsystems/UnityARCore/UnitySubsystemsManifest.json.
+11-17 14:16:24.771 15097 15121 D Unity   : [Subsystems] No descriptors matched for  examples in /data/app/~~hMBdzotDbFfyDdLrLZU9aw==/club.junkyardrocket.workshop-Jodbw_vNE7c4_7M4aIQG_A==/base.apk/assets/bin/Data/UnitySubsystems/UnityOpenXR/UnitySubsystemsManifest.json.
+11-17 14:16:24.771 15097 15121 D Unity   : [Subsystems] 1 'inputs' descriptors matched in /data/app/~~hMBdzotDbFfyDdLrLZU9aw==/club.junkyardrocket.workshop-Jodbw_vNE7c4_7M4aIQG_A==/base.apk/assets/bin/Data/UnitySubsystems/UnityOpenXR/UnitySubsystemsManifest.json
+11-17 14:16:24.771 15097 15121 D Unity   : [Subsystems] 1 'displays' descriptors matched in /data/app/~~hMBdzotDbFfyDdLrLZU9aw==/club.junkyardrocket.workshop-Jodbw_vNE7c4_7M4aIQG_A==/base.apk/assets/bin/Data/UnitySubsystems/UnityOpenXR/UnitySubsystemsManifest.json
+11-17 14:16:24.771 15097 15121 D Unity   : [Subsystems] No descriptors matched for  meshings in /data/app/~~hMBdzotDbFfyDdLrLZU9aw==/club.junkyardrocket.workshop-Jodbw_vNE7c4_7M4aIQG_A==/base.apk/assets/bin/Data/UnitySubsystems/UnityOpenXR/UnitySubsystemsManifest.json.
+11-17 14:16:24.771 15097 15121 D Unity   : [Subsystems] No descriptors matched for  examples in /data/app/~~hMBdzotDbFfyDdLrLZU9aw==/club.junkyardrocket.workshop-Jodbw_vNE7c4_7M4aIQG_A==/base.apk/assets/bin/Data/UnitySubsystems/libUnityARFoundationMeta/UnitySubsystemsManifest.json.
+11-17 14:16:24.771 15097 15121 D Unity   : [Subsystems] No descriptors matched for  inputs in /data/app/~~hMBdzotDbFfyDdLrLZU9aw==/club.junkyardrocket.workshop-Jodbw_vNE7c4_7M4aIQG_A==/base.apk/assets/bin/Data/UnitySubsystems/libUnityARFoundationMeta/UnitySubsystemsManifest.json.
+11-17 14:16:24.771 15097 15121 D Unity   : [Subsystems] No descriptors matched for  displays in /data/app/~~hMBdzotDbFfyDdLrLZU9aw==/club.junkyardrocket.workshop-Jodbw_vNE7c4_7M4aIQG_A==/base.apk/assets/bin/Data/UnitySubsystems/libUnityARFoundationMeta/UnitySubsystemsManifest.json.
+11-17 14:16:24.771 15097 15121 D Unity   : [Subsystems] 1 'meshings' descriptors matched in /data/app/~~hMBdzotDbFfyDdLrLZU9aw==/club.junkyardrocket.workshop-Jodbw_vNE7c4_7M4aIQG_A==/base.apk/assets/bin/Data/UnitySubsystems/libUnityARFoundationMeta/UnitySubsystemsManifest.json
+11-17 14:16:24.771 15097 15121 D Unity   : GfxDevice: creating device client; kGfxThreadingModeThreaded
+11-17 14:16:24.778 15097 15121 D Unity   : [Vulkan init] extensions: count=11
+11-17 14:16:24.778 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_EXT_debug_report [enabled=0, external=0]
+11-17 14:16:24.778 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_EXT_debug_utils [enabled=1, external=0]
+11-17 14:16:24.778 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_EXT_swapchain_colorspace [enabled=1, external=0]
+11-17 14:16:24.778 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_android_surface [enabled=1, external=0]
+11-17 14:16:24.778 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_device_group_creation [enabled=0, external=0]
+11-17 14:16:24.778 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_external_fence_capabilities [enabled=1, external=0]
+11-17 14:16:24.778 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_external_memory_capabilities [enabled=1, external=0]
+11-17 14:16:24.778 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_external_semaphore_capabilities [enabled=1, external=0]
+11-17 14:16:24.778 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_get_physical_device_properties2 [enabled=1, external=0]
+11-17 14:16:24.778 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_get_surface_capabilities2 [enabled=0, external=0]
+11-17 14:16:24.778 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_surface [enabled=1, external=0]
+11-17 14:16:24.783 15097 15121 I Unity   : [XR] [493959003312] [14:16:24.783][Info   ] Available Layers: (0)
+11-17 14:16:25.001 15097 15121 D Unity   : [Vulkan init] SelectPhysicalDevice requestedDeviceIndex=-1 xrDevice=0x0
+11-17 14:16:25.001 15097 15121 D Unity   : [Vulkan init] Physical Device 0xb4000073b12df8f0 [0]: "Adreno (TM) 650" deviceType=1 vendorID=5143 deviceID=6050002
+11-17 14:16:25.001 15097 15121 D Unity   : [VULKAN] Android Device Info:
+11-17 14:16:25.001 15097 15121 D Unity   : {"Vendor": "Qualcomm","Device Name": "Adreno (TM) 650","Brand": "Rokid","Product Name": "stationPro","Android OS Version": "12","Vulkan API Version": "Variant: 0 major.minor.patch:1.1.128","Driver Version": "2150531072"}
+11-17 14:16:25.001 15097 15121 D Unity   : Vulkan detection: 2
+11-17 14:16:25.001 15097 15121 D Unity   : [Vulkan init] extensions: count=11
+11-17 14:16:25.001 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_EXT_debug_report [enabled=0, external=0]
+11-17 14:16:25.001 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_EXT_debug_utils [enabled=1, external=0]
+11-17 14:16:25.001 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_EXT_swapchain_colorspace [enabled=1, external=0]
+11-17 14:16:25.001 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_android_surface [enabled=1, external=0]
+11-17 14:16:25.001 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_device_group_creation [enabled=0, external=0]
+11-17 14:16:25.001 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_external_fence_capabilities [enabled=1, external=0]
+11-17 14:16:25.001 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_external_memory_capabilities [enabled=1, external=0]
+11-17 14:16:25.001 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_external_semaphore_capabilities [enabled=1, external=0]
+11-17 14:16:25.001 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_get_physical_device_properties2 [enabled=1, external=0]
+11-17 14:16:25.001 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_get_surface_capabilities2 [enabled=0, external=0]
+11-17 14:16:25.001 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_surface [enabled=1, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] SelectPhysicalDevice requestedDeviceIndex=-1 xrDevice=0x0
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] Physical Device 0xb4000073b12dea70 [0]: "Adreno (TM) 650" deviceType=1 vendorID=5143 deviceID=6050002
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] Selected physical device 0xb4000073b12dea70
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] Graphics queue count=1
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: count=94
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_ANDROID_external_memory_android_hardware_buffer [enabled=1, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_EXT_astc_decode_mode [enabled=1, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_EXT_blend_operation_advanced [enabled=0, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_EXT_custom_border_color [enabled=0, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_EXT_depth_clip_enable [enabled=0, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_EXT_descriptor_indexing [enabled=0, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_EXT_device_fault [enabled=0, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_EXT_device_memory_report [enabled=0, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_EXT_extended_dynamic_state [enabled=0, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_EXT_filter_cubic [enabled=0, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_EXT_fragment_density_map [enabled=0, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_EXT_fragment_density_map2 [enabled=0, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_EXT_global_priority [enabled=0, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_EXT_global_priority_query [enabled=0, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_EXT_hdr_metadata [enabled=1, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_EXT_host_query_reset [enabled=0, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_EXT_image_robustness [enabled=0, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_EXT_index_type_uint8 [enabled=0, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_EXT_line_rasterization [enabled=0, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_EXT_pipeline_creation_cache_control [enabled=0, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_EXT_pipeline_creation_feedback [enabled=0, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_EXT_primitive_topology_list_restart [enabled=0, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_EXT_private_data [enabled=0, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_EXT_provoking_vertex [enabled=0, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_EXT_queue_family_foreign [enabled=1, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_EXT_robustness2 [enabled=0, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_EXT_sample_locations [enabled=0, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_EXT_sampler_filter_minmax [enabled=0, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_EXT_scalar_block_layout [enabled=1, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_EXT_separate_stencil_usage [enabled=0, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_EXT_shader_atomic_float [enabled=0, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_EXT_shader_demote_to_helper_invocation [enabled=1, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_EXT_subgroup_size_control [enabled=0, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_EXT_texture_compression_astc_hdr [enabled=1, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_EXT_transform_feedback [enabled=0, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_EXT_vertex_attribute_divisor [enabled=0, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_EXT_vertex_input_dynamic_state [enabled=1, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_GOOGLE_display_timing [enabled=1, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_IMG_filter_cubic [enabled=0, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_16bit_storage [enabled=1, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_bind_memory2 [enabled=1, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_buffer_device_address [enabled=0, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_copy_commands2 [enabled=0, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_create_renderpass2 [enabled=1, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_dedicated_allocation [enabled=1, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_depth_stencil_resolve [enabled=1, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_descriptor_update_template [enabled=1, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_device_group [enabled=0, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_draw_indirect_count [enabled=0, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_driver_properties [enabled=1, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_external_fence [enabled=1, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_external_fence_fd [enabled=1, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_external_memory [enabled=1, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_external_memory_fd [enabled=1, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_external_semaphore [enabled=1, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_external_semaphore_fd [enabled=1, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_fragment_shading_rate [enabled=1, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_get_memory_requirements2 [enabled=1, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_image_format_list [enabled=1, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_imageless_framebuffer [enabled=0, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_incremental_present [enabled=0, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_maintenance1 [enabled=1, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_maintenance2 [enabled=1, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_maintenance3 [enabled=0, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_multiview [enabled=1, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_pipeline_executable_properties [enabled=0, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_push_descriptor [enabled=0, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_relaxed_block_layout [enabled=0, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_sampler_mirror_clamp_to_edge [enabled=1, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_sampler_ycbcr_conversion [enabled=1, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_separate_depth_stencil_layouts [enabled=0, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_shader_draw_parameters [enabled=0, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_shader_float16_int8 [enabled=1, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_shader_float_controls [enabled=0, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_shader_non_semantic_info [enabled=1, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_shader_subgroup_extended_types [enabled=0, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_shader_terminate_invocation [enabled=0, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_shared_presentable_image [enabled=0, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_spirv_1_4 [enabled=0, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_storage_buffer_storage_class [enabled=1, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_swapchain [enabled=1, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_synchronization2 [enabled=0, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_timeline_semaphore [enabled=0, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_uniform_buffer_standard_layout [enabled=0, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_variable_pointers [enabled=0, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_KHR_vulkan_memory_model [enabled=0, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_QCOM_fragment_density_map_offset [enabled=0, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_QCOM_multiview_per_view_render_areas [enabled=0, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_QCOM_multiview_per_view_viewports [enabled=0, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_QCOM_render_pass_shader_resolve [enabled=1, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_QCOM_render_pass_store_ops [enabled=1, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_QCOM_render_pass_transform [enabled=0, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_QCOM_rotated_copy_commands [enabled=0, external=0]
+11-17 14:16:25.004 15097 15121 D Unity   : [Vulkan init] extensions: name=VK_QCOM_tile_properties [enabled=1, external=0]
+11-17 14:16:25.005 15097 15121 D Unity   : Vulkan API version 1.1.0 (1.1.128 supported by driver, 1.1.0 requested)
+11-17 14:16:25.005 15097 15121 D Unity   : Vulkan vendor=[Qualcomm] id=[5143]
+11-17 14:16:25.005 15097 15121 D Unity   : Vulkan renderer=[Adreno (TM) 650] id=[6050002]
+11-17 14:16:25.005 15097 15121 D Unity   : Vulkan device type 1
+11-17 14:16:25.005 15097 15121 D Unity   : Vulkan driverversion=[512.744.0 (0x802e8000)] uint=[-2144436224]
+11-17 14:16:25.005 15097 15121 D Unity   : Vulkan driverLibraryString=[Qualcomm Technologies Inc. Adreno Vulkan Driver (8), Driver Build: 1512a13cdb, Ie6042f96c2, 1694596864
+11-17 14:16:25.005 15097 15121 D Unity   : Date: 09/13/23
+11-17 14:16:25.005 15097 15121 D Unity   : Compiler Version: E031.42.23.01
+11-17 14:16:25.005 15097 15121 D Unity   : Driver Branch: 
+11-17 14:16:25.005 15097 15121 D Unity   : ]
+11-17 14:16:25.006 15097 15121 D Unity   : VK use pretransform: 1
+11-17 14:16:25.010 15097 15121 D Unity   : [XR] EGL successfully loaded.
+11-17 14:16:25.011 15097 15121 D Unity   : [XR] kUnityGfxDeviceEventInitialize: egl display: 0 context: 0 config: 0
+11-17 14:16:25.014 15097 15121 D Unity   : Vulkan PSO: Cache data successfully loaded [size=1178547,path=/storage/emulated/0/Android/data/club.junkyardrocket.workshop/cache/vulkan_pso_cache.bin]
+11-17 14:16:25.016 15097 15121 D Unity   : [EGL] Attaching window :0x0
+11-17 14:16:25.016 15097 15121 D Unity   : AndroidDisplayManagerVulkan::AttachWindow(0xb4000075212e16d0, 0)
+11-17 14:16:25.017 15097 15121 D Unity   : InitializeOrResetSwapChain 1920x1080 hdr=0 samples=4
+11-17 14:16:25.022 15097 15121 D Unity   : AndroidDisplayManagerVulkan::AttachWindow(0xb4000075212e16d0, 0)
+11-17 14:16:25.022 15097 15121 D Unity   : Initialize engine version: 6000.6.5f1 (3ff58d469c8a)
+11-17 14:16:25.022 15097 15121 D Unity   : [EntityIdStore] init: VM path (explicit commit), pageSize=4096, blockCount=1048576, entitiesPerBlock=256, slots reserved=4294967296 bytes
+11-17 14:16:25.127 15097 15121 D Unity   : [Physics::Module] Selected backend (deferred post-plugins).
+11-17 14:16:25.128 15097 15121 D Unity   : [Physics::Module] Name: PhysX
+11-17 14:16:25.128 15097 15121 D Unity   : [Physics::Module] Id: 0xf2b8ea05
+11-17 14:16:25.128 15097 15121 D Unity   : [Physics::Module] SDK Version: 4.1.2
+11-17 14:16:25.128 15097 15121 D Unity   : [Physics::Module] Integration Version: 1.0.0
+11-17 14:16:25.128 15097 15121 D Unity   : [Physics::Module] Threading Mode: Multi-Threaded
+11-17 14:16:25.329 15097 15121 I Unity   : XRGeneral Settings awakening...
+11-17 14:16:25.329 15097 15121 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-17 14:16:25.329 15097 15121 I Unity   : UnityEngine.XR.Management.XRGeneralSettings:Awake()
+11-17 14:16:25.329 15097 15121 I Unity   : 
+11-17 14:16:25.363 15097 15121 I Unity   : RK-ARFoundation: Register XRAnchorSubsystemDescriptor.Create done
+11-17 14:16:25.363 15097 15121 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-17 14:16:25.363 15097 15121 I Unity   : UnityEngine.XR.OpenXR.Features.RokidAnchorSubsystem:RegisterDescriptor()
+11-17 14:16:25.363 15097 15121 I Unity   : 
+11-17 14:16:25.364 15097 15121 I Unity   : RK-ARFoundation: Register XRCameraSubsystemCinfo done
+11-17 14:16:25.364 15097 15121 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-17 14:16:25.364 15097 15121 I Unity   : UnityEngine.XR.OpenXR.Features.RokidCameraSubsystem:RegisterDescriptor()
+11-17 14:16:25.364 15097 15121 I Unity   : 
+11-17 14:16:25.364 15097 15121 I Unity   : RK-ARFoundation: Register XRImageTrackingSubsystemDescriptor.Create done
+11-17 14:16:25.364 15097 15121 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-17 14:16:25.364 15097 15121 I Unity   : UnityEngine.XR.OpenXR.Features.RokidImageTrackingSubsystem:RegisterDescriptor()
+11-17 14:16:25.364 15097 15121 I Unity   : 
+11-17 14:16:25.364 15097 15121 I Unity   : RK-ARFoundation: Register XRPlaneSubsystemDescriptor.Create done
+11-17 14:16:25.364 15097 15121 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-17 14:16:25.364 15097 15121 I Unity   : UnityEngine.XR.OpenXR.Features.RokidPlaneSubsystem:RegisterDescriptor()
+11-17 14:16:25.364 15097 15121 I Unity   : 
+11-17 14:16:25.365 15097 15121 I Unity   : RK-ARFoundation: Register XRRaycastSubsystemDescriptor.Create done
+11-17 14:16:25.365 15097 15121 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-17 14:16:25.365 15097 15121 I Unity   : UnityEngine.XR.OpenXR.Features.RokidRaycastSubsystem:RegisterDescriptor()
+11-17 14:16:25.365 15097 15121 I Unity   : 
+11-17 14:16:25.365 15097 15121 I Unity   : RK-ARFoundation: Register XRSessionSubsystemDescriptor.Create done
+11-17 14:16:25.365 15097 15121 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-17 14:16:25.365 15097 15121 I Unity   : UnityEngine.XR.OpenXR.Features.RokidSessionSubsystem:RegisterDescriptor()
+11-17 14:16:25.365 15097 15121 I Unity   : 
+11-17 14:16:25.430 15097 15121 D Unity   : [Subsystems] OpenXR XR Plugin successfully registered Provider for OpenXR Display
+11-17 14:16:25.430 15097 15121 D Unity   : [Subsystems] OpenXR XR Plugin successfully registered Provider for OpenXR Input
+11-17 14:16:25.430 15097 15121 D Unity   : [Subsystems] OpenXR XR Plugin successfully registered Provider for OpenXR Display
+11-17 14:16:25.434 15097 15121 I Unity   : Loading OpenXR loader library at path: openxr_loader
+11-17 14:16:25.434 15097 15121 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-17 14:16:25.434 15097 15121 I Unity   : UnityEngine.XR.OpenXR.OpenXRLoaderBase:LoadOpenXRSymbols()
+11-17 14:16:25.434 15097 15121 I Unity   : UnityEngine.XR.OpenXR.OpenXRLoaderBase:InitializeInternal()
+11-17 14:16:25.434 15097 15121 I Unity   : UnityEngine.XR.OpenXR.OpenXRLoaderBase:Initialize()
+11-17 14:16:25.434 15097 15121 I Unity   : UnityEngine.XR.Management.XRManagerSettings:InitializeLoaderSync()
+11-17 14:16:25.434 15097 15121 I Unity   : 
+11-17 14:16:25.722 15097 15121 D Unity   : [Subsystems] Loading plugin UnityOpenXR for subsystem OpenXR Display...
+11-17 14:16:25.725 15097 15121 I Unity   : [XR] [493959003312] [14:16:25.725][Info   ] Available Layers: (0)
+11-17 14:16:25.928 15097 15121 I Unity   : RK-Openxr: Rokid Openxr Support OnInstanceCreate
+11-17 14:16:25.928 15097 15121 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-17 14:16:25.928 15097 15121 I Unity   : UnityEngine.XR.OpenXR.Features.RokidFeature:OnInstanceCreate(UInt64)
+11-17 14:16:25.928 15097 15121 I Unity   : UnityEngine.XR.OpenXR.Features.OpenXRFeature:ReceiveNativeEvent(NativeEvent, UInt64)
+11-17 14:16:25.928 15097 15121 I Unity   : UnityEngine.XR.OpenXR.OpenXRLoaderBase:ReceiveNativeEvent(NativeEvent, UInt64)
+11-17 14:16:25.928 15097 15121 I Unity   : UnityEngine.IntegratedSubsystemDescriptor`1:Create()
+11-17 14:16:25.928 15097 15121 I Unity   : UnityEngine.XR.Management.XRLoaderHelper:CreateSubsystem(List`1, String)
+11-17 14:16:25.928 15097 15121 I Unity   : UnityEngine.XR.OpenXR.OpenXRLoaderBase:CreateSubsystems()
+11-17 14:16:25.928 15097 15121 I Unity   : UnityEngine.XR.OpenXR.OpenXRLoaderBase:InitializeInternal()
+11-17 14:16:25.928 15097 15121 I Unity   : UnityEngine.XR.OpenXR.OpenXRLoaderBase:Initialize()
+11-17 14:16:25.928 15097 15121 I Unity   : UnityEngine.XR.Management.XRManagerSettings:InitializeLoaderSync()
+11-17 14:16:25.928 15097 15121 I Unity   : 
+11-17 14:16:25.930 15097 15121 I Unity   : RK-Openxr: Rokid Openxr Support OnSystemChange
+11-17 14:16:25.930 15097 15121 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-17 14:16:25.930 15097 15121 I Unity   : UnityEngine.XR.OpenXR.Features.RokidFeature:OnSystemChange(UInt64)
+11-17 14:16:25.930 15097 15121 I Unity   : UnityEngine.XR.OpenXR.Features.OpenXRFeature:ReceiveNativeEvent(NativeEvent, UInt64)
+11-17 14:16:25.930 15097 15121 I Unity   : UnityEngine.XR.OpenXR.OpenXRLoaderBase:ReceiveNativeEvent(NativeEvent, UInt64)
+11-17 14:16:25.930 15097 15121 I Unity   : UnityEngine.IntegratedSubsystemDescriptor`1:Create()
+11-17 14:16:25.930 15097 15121 I Unity   : UnityEngine.XR.Management.XRLoaderHelper:CreateSubsystem(List`1, String)
+11-17 14:16:25.930 15097 15121 I Unity   : UnityEngine.XR.OpenXR.OpenXRLoaderBase:CreateSubsystems()
+11-17 14:16:25.930 15097 15121 I Unity   : UnityEngine.XR.OpenXR.OpenXRLoaderBase:InitializeInternal()
+11-17 14:16:25.930 15097 15121 I Unity   : UnityEngine.XR.OpenXR.OpenXRLoaderBase:Initialize()
+11-17 14:16:25.930 15097 15121 I Unity   : UnityEngine.XR.Management.XRManagerSettings:InitializeLoaderSync()
+11-17 14:16:25.930 15097 15121 I Unity   : 
+11-17 14:16:25.931 15097 15121 D Unity   : [Subsystems] Loading plugin UnityOpenXR for subsystem OpenXR Input...
+11-17 14:16:25.933 15097 15121 D Unity   : PlayerInitEngineGraphics OK
+11-17 14:16:25.945 15097 15121 I Unity   :     HasWindow = 1, HasFocus = 0
+11-17 14:16:25.945 15097 15121 I Unity   : Handle cmd APP_CMD_WINDOW_RESIZED(3)
+11-17 14:16:25.945 15097 15121 D Unity   : NativeWindow resized 1920x1080
+11-17 14:16:25.945 15097 15121 I Unity   : Handle cmd APP_CMD_WINDOW_REDRAW_NEEDED(4)
+11-17 14:16:25.945 15097 15121 I Unity   : Handle cmd APP_CMD_GAINED_FOCUS(7)
+11-17 14:16:25.945 15097 15121 I Unity   : Handle cmd APP_CMD_WINDOW_INSETS_CHANGED(17)
+11-17 14:16:25.946 15097 15121 D Unity   : InitializeOrResetSwapChain 1920x1080 hdr=0 samples=4
+11-17 14:16:25.982 15097 15121 I Unity   : RK-ARFoundation-Feature: OnSessionCreate
+11-17 14:16:25.982 15097 15121 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-17 14:16:25.982 15097 15121 I Unity   : UnityEngine.XR.OpenXR.Features.RokidARFoundationFeature:OnSessionCreate(UInt64)
+11-17 14:16:25.982 15097 15121 I Unity   : UnityEngine.XR.OpenXR.Features.OpenXRFeature:ReceiveNativeEvent(NativeEvent, UInt64)
+11-17 14:16:25.982 15097 15121 I Unity   : UnityEngine.XR.OpenXR.OpenXRLoaderBase:ReceiveNativeEvent(NativeEvent, UInt64)
+11-17 14:16:25.982 15097 15121 I Unity   : UnityEngine.XR.OpenXR.OpenXRLoaderBase:Internal_CreateSessionIfNeeded()
+11-17 14:16:25.982 15097 15121 I Unity   : UnityEngine.XR.OpenXR.OpenXRLoaderBase:StartInternal()
+11-17 14:16:25.982 15097 15121 I Unity   : UnityEngine.XR.OpenXR.OpenXRLoaderBase:Start()
+11-17 14:16:25.982 15097 15121 I Unity   : 
+11-17 14:16:25.989 15097 15121 I Unity   : RK-Openxr: Rokid Openxr Support OnSessionCreate
+11-17 14:16:25.989 15097 15121 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-17 14:16:25.989 15097 15121 I Unity   : UnityEngine.XR.OpenXR.Features.RokidFeature:OnSessionCreate(UInt64)
+11-17 14:16:25.989 15097 15121 I Unity   : UnityEngine.XR.OpenXR.Features.OpenXRFeature:ReceiveNativeEvent(NativeEvent, UInt64)
+11-17 14:16:25.989 15097 15121 I Unity   : UnityEngine.XR.OpenXR.OpenXRLoaderBase:ReceiveNativeEvent(NativeEvent, UInt64)
+11-17 14:16:25.989 15097 15121 I Unity   : UnityEngine.XR.OpenXR.OpenXRLoaderBase:Internal_CreateSessionIfNeeded()
+11-17 14:16:25.989 15097 15121 I Unity   : UnityEngine.XR.OpenXR.OpenXRLoaderBase:StartInternal()
+11-17 14:16:25.989 15097 15121 I Unity   : UnityEngine.XR.OpenXR.OpenXRLoaderBase:Start()
+11-17 14:16:25.989 15097 15121 I Unity   : 
+11-17 14:16:25.999 15097 15121 D Unity   : Using NDK Choreographer.
+11-17 14:16:26.049 15097 15121 D Unity   : Stopping Unity systrace
+11-17 14:16:26.087 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.087][Info   ] OpenXRSession::HandleSessionStateChangedEvent: state XR_SESSION_STATE_UNKNOWN->XR_SESSION_STATE_IDLE session=-5476376645156741472 time=0
+11-17 14:16:26.088 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.088][Info   ] OpenXRSession::HandleSessionStateChangedEvent: state XR_SESSION_STATE_IDLE->XR_SESSION_STATE_READY session=-5476376645156741472 time=0
+11-17 14:16:26.117 15097 15121 I Unity   : RK-Openxr: Rokid Openxr Support OnAppSpaceChange
+11-17 14:16:26.117 15097 15121 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-17 14:16:26.117 15097 15121 I Unity   : UnityEngine.XR.OpenXR.Features.RokidFeature:OnAppSpaceChange(UInt64)
+11-17 14:16:26.117 15097 15121 I Unity   : UnityEngine.XR.OpenXR.Features.OpenXRFeature:ReceiveNativeEvent(NativeEvent, UInt64)
+11-17 14:16:26.117 15097 15121 I Unity   : UnityEngine.XR.OpenXR.OpenXRLoaderBase:ReceiveNativeEvent(NativeEvent, UInt64)
+11-17 14:16:26.117 15097 15121 I Unity   : UnityEngine.XR.OpenXR.OpenXRLoaderBase:StartInternal()
+11-17 14:16:26.117 15097 15121 I Unity   : UnityEngine.XR.OpenXR.OpenXRLoaderBase:ReceiveNativeEvent(NativeEvent, UInt64)
+11-17 14:16:26.117 15097 15121 I Unity   : UnityEngine.XR.OpenXR.OpenXRLoaderBase:Internal_PumpMessageLoop()
+11-17 14:16:26.117 15097 15121 I Unity   : UnityEngine.BeforeRenderHelper:Invoke()
+11-17 14:16:26.117 15097 15121 I Unity   : 
+11-17 14:16:26.120 15097 15121 I Unity   : RK-ARFoundation-Feature: OnSubsystemStart
+11-17 14:16:26.120 15097 15121 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-17 14:16:26.120 15097 15121 I Unity   : UnityEngine.XR.OpenXR.Features.OpenXRFeature:ReceiveLoaderEvent(OpenXRLoaderBase, LoaderEvent)
+11-17 14:16:26.120 15097 15121 I Unity   : UnityEngine.XR.OpenXR.OpenXRLoaderBase:StartInternal()
+11-17 14:16:26.120 15097 15121 I Unity   : UnityEngine.XR.OpenXR.OpenXRLoaderBase:ReceiveNativeEvent(NativeEvent, UInt64)
+11-17 14:16:26.120 15097 15121 I Unity   : UnityEngine.XR.OpenXR.OpenXRLoaderBase:Internal_PumpMessageLoop()
+11-17 14:16:26.120 15097 15121 I Unity   : UnityEngine.BeforeRenderHelper:Invoke()
+11-17 14:16:26.120 15097 15121 I Unity   : 
+11-17 14:16:26.329 15097 15121 I Unity   : Shader 'Hidden/Universal Render Pipeline/PaniniProjection' is not supported or has been stripped from the build (in 'PaniniProjection'). PostProcessing render passes will not execute.
+11-17 14:16:26.329 15097 15121 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-17 14:16:26.329 15097 15121 I Unity   : UnityEngine.Rendering.Universal.PostProcessUtils:LoadShader(Shader, String, LogType)
+11-17 14:16:26.329 15097 15121 I Unity   : UnityEngine.Rendering.Universal.PaniniProjectionPostProcessPass:.ctor(Shader)
+11-17 14:16:26.329 15097 15121 I Unity   : UnityEngine.Rendering.Universal.PostProcess:.ctor(PostProcessData)
+11-17 14:16:26.329 15097 15121 I Unity   : UnityEngine.Rendering.Universal.UniversalRenderer:.ctor(UniversalRendererData)
+11-17 14:16:26.329 15097 15121 I Unity   : UnityEngine.Rendering.Universal.UniversalRendererData:Create()
+11-17 14:16:26.329 15097 15121 I Unity   : UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset:CreateRenderers()
+11-17 14:16:26.329 15097 15121 I Unity   : UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset:CreatePipeline()
+11-17 14:16:26.329 15097 15121 I Unity   : UnityEngine.Rendering.RenderPipelineAsset:InternalCreatePipeline()
+11-17 14:16:26.329 15097 15121 I Unity   : UnityEngine.Rendering.RenderPipelineManager:TryPrepareRenderPipeline(RenderPipelineAsset)
+11-17 14:16:26.329 15097 15121 I Unity   : UnityEngine.Rendering.RenderPipelineManager:DoRenderLoop_Internal(RenderPipelineAsset, IntPtr, Object)
+11-17 14:16:26.329 15097 15121 I Unity   : 
+11-17 14:16:26.342 15097 15121 D Unity   : InitializeOrResetSwapChain 1920x1080 hdr=0 samples=4
+11-17 14:16:26.392 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.392][Info   ] OpenXRSession::HandleSessionStateChangedEvent: state XR_SESSION_STATE_READY->XR_SESSION_STATE_SYNCHRONIZED session=-5476376645156741472 time=0
+11-17 14:16:26.392 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.392][Info   ] OpenXRSession::HandleSessionStateChangedEvent: state XR_SESSION_STATE_SYNCHRONIZED->XR_SESSION_STATE_VISIBLE session=-5476376645156741472 time=0
+11-17 14:16:26.392 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.392][Info   ] OpenXRSession::HandleSessionStateChangedEvent: state XR_SESSION_STATE_VISIBLE->XR_SESSION_STATE_FOCUSED session=-5476376645156741472 time=0
+11-17 14:16:26.393 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.393][Info   ] 
+11-17 14:16:26.393 15097 15121 I Unity   : 
+11-17 14:16:26.393 15097 15121 I Unity   : ==== Start Unity OpenXR Diagnostic Report ====
+11-17 14:16:26.393 15097 15121 I Unity   : 
+11-17 14:16:26.393 15097 15121 I Unity   : 
+11-17 14:16:26.393 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.393][Info   ] ==== Report Reason: System Startup Completed ====
+11-17 14:16:26.393 15097 15121 I Unity   : 
+11-17 14:16:26.393 15097 15121 I Unity   : 
+11-17 14:16:26.393 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.393][Info   ] ==== OpenXR Settings ====
+11-17 14:16:26.393 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.393][Info   ] 
+11-17 14:16:26.393 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.393][Info   ] Symmetric Projection: True
+11-17 14:16:26.393 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.393][Info   ] Stereo Rendering Mode: SinglePassInstanced
+11-17 14:16:26.393 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.393][Info   ] Latency Optimization: PrioritizeInputPolling
+11-17 14:16:26.393 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.393][Info   ] Color Submission Modes: kRenderTextureFormatGroup8888
+11-17 14:16:26.393 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.393][Info   ] Depth Submission Mode: None
+11-17 14:16:26.393 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.393][Info   ] Space Warp Motion Vector Texture Format: RGBA16f
+11-17 14:16:26.393 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.393][Info   ] Optimize Buffer Discards: True
+11-17 14:16:26.393 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.393][Info   ] Multiview Render Regions Optimization Mode: None
+11-17 14:16:26.393 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.393][Info   ] Use OpenXR Predicted Time: True
+11-17 14:16:26.393 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.393][Info   ] Foveated Rendering API: SRPFoveation
+11-17 14:16:26.393 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.393][Info   ] 
+11-17 14:16:26.393 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.393][Info   ] ==== OpenXR Provider Info ====
+11-17 14:16:26.393 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.393][Info   ] 
+11-17 14:16:26.393 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.393][Info   ] Provider Version: ecb5f4e-dirty
+11-17 14:16:26.393 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.393][Info   ] App: JRC #1521753221
+11-17 14:16:26.393 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.393][Info   ] Engine: 6000.6.5f1 #90199041
+11-17 14:16:26.393 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.393][Info   ] 
+11-17 14:16:26.393 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.393][Info   ] ==== Vulkan ====
+11-17 14:16:26.393 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.393][Info   ] 
+11-17 14:16:26.393 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.393][Info   ] Depth Support Available: Yes
+11-17 14:16:26.393 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.393][Info   ] 
+11-17 14:16:26.393 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.393][Info   ] Enable: XR_KHR_vulkan_enable2
+11-17 14:16:26.393 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.393][Info   ] 
+11-17 14:16:26.393 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.393][Info   ] ==== OpenXR Runtime Info ====
+11-17 14:16:26.393 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.393][Info   ] 
+11-17 14:16:26.393 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.393][Info   ] Available Runtime Extensions: (33)
+11-17 14:16:26.393 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.393][Info   ]   XR_KHR_android_create_instance: Version=3
+11-17 14:16:26.393 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.393][Info   ]   XR_KHR_android_thread_settings: Version=5
+11-17 14:16:26.393 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.393][Info   ]   XR_KHR_android_surface_swapchain: Version=4
+11-17 14:16:26.393 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.393][Info   ]   XR_KHR_binding_modification: Version=1
+11-17 14:16:26.393 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.393][Info   ]   XR_KHR_composition_layer_cube: Version=8
+11-17 14:16:26.393 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.393][Info   ]   XR_KHR_composition_layer_cylinder: Version=4
+11-17 14:16:26.393 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.393][Info   ]   XR_KHR_composition_layer_depth: Version=6
+11-17 14:16:26.393 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.393][Info   ]   XR_KHR_composition_layer_equirect: Version=3
+11-17 14:16:26.393 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.393][Info   ]   XR_KHR_composition_layer_equirect2: Version=1
+11-17 14:16:26.393 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.393][Info   ]   XR_KHR_convert_timespec_time: Version=1
+11-17 14:16:26.393 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.393][Info   ]   XR_KHR_loader_init: Version=1
+11-17 14:16:26.393 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.393][Info   ]   XR_KHR_loader_init_android: Version=1
+11-17 14:16:26.393 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.393][Info   ]   XR_KHR_opengl_es_enable: Version=8
+11-17 14:16:26.393 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.393][Info   ]   XR_KHR_swapchain_usage_input_attachment_bit: Version=3
+11-17 14:16:26.393 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.393][Info   ]   XR_KHR_vulkan_enable: Version=8
+11-17 14:16:26.393 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.393][Info   ]   XR_KHR_vulkan_enable2: Version=2
+11-17 14:16:26.393 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.393][Info   ]   XR_EXT_dpad_binding: Version=1
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ]   XR_EXT_eye_gaze_interaction: Version=2
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ]   XR_EXT_hand_interaction: Version=1
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ]   XR_EXT_hand_tracking: Version=4
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ]   XR_EXT_hp_mixed_reality_controller: Version=1
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ]   XR_EXT_samsung_odyssey_controller: Version=1
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ]   XR_FB_display_refresh_rate: Version=1
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ]   XR_EXT_plane_detection: Version=1
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ]   XR_ML_ml2_controller_interaction: Version=1
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ]   XR_MND_headless: Version=2
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ]   XR_MND_swapchain_usage_input_attachment_bit: Version=2
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ]   XR_EXTX_overlay: Version=5
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ]   XR_MNDX_ball_on_a_stick_controller: Version=1
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ]   XR_MNDX_force_feedback_curl: Version=1
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ]   XR_MNDX_hydra: Version=1
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ]   XR_MNDX_system_buttons: Version=1
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ]   XR_EXT_debug_utils: Version=5
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ] 
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ] Available Layers: (0)
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ] 
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ] Runtime Name: Rokid OpenXR Runtime
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ] Runtime Version: 1.0.0
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ] 
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ] Form factor: XR_FORM_FACTOR_HEAD_MOUNTED_DISPLAY
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ] 
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ] Runtime extensions enabled: (6)
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ]   XR_EXT_hand_interaction: Version=1
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ]   XR_EXT_hand_tracking: Version=4
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ]   XR_KHR_android_create_instance: Version=3
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ]   XR_KHR_composition_layer_depth: Version=6
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ]   XR_KHR_vulkan_enable2: Version=2
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ]   XR_KHR_android_thread_settings: Version=5
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ] 
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ] Available Reference Spaces: (3)
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ]   XR_REFERENCE_SPACE_TYPE_VIEW
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ]   XR_REFERENCE_SPACE_TYPE_LOCAL
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ]   XR_REFERENCE_SPACE_TYPE_STAGE
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ] 
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ] Instance Id  : 0x1131f3a0
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ] System Id    : 0x1
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ] Session Id   : 0xd12fdea0
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ] 
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ] Available View Configuration Types: (1)
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ]   XR_VIEW_CONFIGURATION_TYPE_PRIMARY_STEREO (Selected): FovMutable=False
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ]     [0]: Recommended: Width=1920, Height=1200, SampleCount=1
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ]     [0]:     Maximum: Width=3840, Height=2400, SampleCount=1
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ]     [1]: Recommended: Width=1920, Height=1200, SampleCount=1
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ]     [1]:     Maximum: Width=3840, Height=2400, SampleCount=1
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ] 
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ] Skip Present To Main Screen: Yes
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ] 
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ] Available Environment Blend Modes: (1)
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ]   XR_ENVIRONMENT_BLEND_MODE_OPAQUE (Selected)
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ] 
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ] Features requested to be enabled: (6)
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ]   Hand Interaction Profile: Version=0.0.1, Company="Unity", Extensions="XR_EXT_hand_interaction"
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ]   Rokid ARFoundation Support: Version=0.0.1, Company="Rokid"
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ]   Rokid Controller Profile: Version=0.0.1, Company="Rokid"
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ]   Rokid HandTracking Profile: Version=0.0.1, Company="Rokid", Extensions="XR_EXT_hand_interaction"
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ]   Rokid Openxr Support: Version=0.0.1, Company="Rokid"
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ]   Hand Tracking Subsystem: Version=0.0.1, Company="Unity", Extensions="XR_EXT_hand_tracking"
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ] 
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ] Requested feature extensions not supported by runtime: (0)
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ] 
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ] System Properties: Name="Monado: Android Sensors", VendorId=42
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ] System Graphics Properties: MaxWidth=16384, MaxHeight=16384, MaxLayers=16
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ] System Tracking Properties: OrientationTracking=True, PositionTracking=True
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ] 
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ] ==== OpenXR API Spec Version ====
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ] 
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ] XrInstance Created with OpenXR API Version: 1.0.34
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ] 
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ] ==== OpenXR Input ====
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ] 
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ] Action Sets (3): 
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ]   handinteraction: ActionCount=13
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ]   rokidcontroller: ActionCount=11
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ]   rokihandtracking: ActionCount=3
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ] 
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ] 
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ] ==== OpenXR Swapchain Details ====
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ] 
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ] Render Mode: Single Pass Instanced
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ] Latency Optimization: Prioritize Input Polling
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ] Color Submission Mode: RGBA, 8 bits per channel (LDR)
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ] Depth Submission Mode: None
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ] 
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ] Swapchain Format Preferences: 
+11-17 14:16:26.394 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ]    kRenderTextureFormatGroup8888
+11-17 14:16:26.395 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.394][Info   ] Swapchain Formats: 
+11-17 14:16:26.395 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.395][Info   ]    VK_FORMAT_R16G16B16A16_SFLOAT
+11-17 14:16:26.395 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.395][Info   ] [c:VK_FORMAT_R8G8B8A8_SRGB]
+11-17 14:16:26.395 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.395][Info   ]    VK_FORMAT_R8G8B8A8_UNORM
+11-17 14:16:26.395 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.395][Info   ]    VK_FORMAT_R5G6B5_UNORM_PACK16
+11-17 14:16:26.395 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.395][Info   ]    VK_FORMAT_D32_SFLOAT
+11-17 14:16:26.395 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.395][Info   ]    VK_FORMAT_D16_UNORM
+11-17 14:16:26.395 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.395][Info   ]    VK_FORMAT_X8_D24_UNORM_PACK32
+11-17 14:16:26.395 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.395][Info   ]    VK_FORMAT_D24_UNORM_S8_UINT
+11-17 14:16:26.395 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.395][Info   ]    VK_FORMAT_D32_SFLOAT_S8_UINT
+11-17 14:16:26.395 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.395][Info   ]    VK_FORMAT_S8_UINT
+11-17 14:16:26.395 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.395][Info   ] Swapchain Views: (2)
+11-17 14:16:26.395 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.395][Info   ]   [0]: Width=1920, Height=1200, SampleCount=1
+11-17 14:16:26.395 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.395][Info   ] 
+11-17 14:16:26.395 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.395][Info   ] ==== Last 20 Events ====
+11-17 14:16:26.395 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.395][Info   ] XrEventDataSessionStateChanged: XR_SESSION_STATE_UNKNOWN->XR_SESSION_STATE_IDLE
+11-17 14:16:26.395 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.395][Info   ] XrEventDataSessionStateChanged: XR_SESSION_STATE_IDLE->XR_SESSION_STATE_READY
+11-17 14:16:26.395 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.395][Info   ] XrEventDataSessionStateChanged: XR_SESSION_STATE_READY->XR_SESSION_STATE_SYNCHRONIZED
+11-17 14:16:26.395 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.395][Info   ] XrEventDataSessionStateChanged: XR_SESSION_STATE_SYNCHRONIZED->XR_SESSION_STATE_VISIBLE
+11-17 14:16:26.395 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.395][Info   ] XrEventDataSessionStateChanged: XR_SESSION_STATE_VISIBLE->XR_SESSION_STATE_FOCUSED
+11-17 14:16:26.395 15097 15121 I Unity   : [XR] [493959003312] [14:16:26.395][Info   ] 
+11-17 14:16:26.395 15097 15121 I Unity   : 
+11-17 14:16:26.395 15097 15121 I Unity   : ==== End Unity OpenXR Diagnostic Report ====
+11-17 14:16:26.395 15097 15121 I Unity   : 
+11-17 14:16:26.395 15097 15121 I Unity   : 
+11-17 14:16:26.398 15097 15161 D Unity   : RequestCreateTexture
+11-17 14:16:26.398 15097 15121 D Unity   : SetupRenderTextureFromXRRequest (id: 1 col: 0xb4000074a16d4a60 d: 0x0 sr: 0x0)
+11-17 14:16:26.398 15097 15121 D Unity   : RenderTexture::Create (id: 1)
+11-17 14:16:26.435 15097 15161 D Unity   : RequestCreateTexture
+11-17 14:16:26.436 15097 15121 D Unity   : SetupRenderTextureFromXRRequest (id: 2 col: 0xb4000074a16e9f10 d: 0x0 sr: 0x0)
+11-17 14:16:26.436 15097 15121 D Unity   : RenderTexture::Create (id: 2)
+11-17 14:16:26.447 15097 15161 D Unity   : RequestCreateTexture
+11-17 14:16:26.447 15097 15121 D Unity   : SetupRenderTextureFromXRRequest (id: 3 col: 0xb4000074a1611820 d: 0x0 sr: 0x0)
+11-17 14:16:26.447 15097 15121 D Unity   : RenderTexture::Create (id: 3)
+11-17 14:16:26.458 15097 15161 D Unity   : RequestCreateTexture
+11-17 14:16:26.458 15097 15121 D Unity   : SetupRenderTextureFromXRRequest (id: 4 col: 0xb4000074a161b7b0 d: 0x0 sr: 0x0)
+11-17 14:16:26.458 15097 15121 D Unity   : RenderTexture::Create (id: 4)
+11-17 14:16:26.469 15097 15161 D Unity   : RequestCreateTexture
+11-17 14:16:26.469 15097 15121 D Unity   : SetupRenderTextureFromXRRequest (id: 5 col: 0xb4000074a1615480 d: 0x0 sr: 0x0)
+11-17 14:16:26.469 15097 15121 D Unity   : RenderTexture::Create (id: 5)
+11-17 14:16:26.480 15097 15161 D Unity   : RequestCreateTexture
+11-17 14:16:26.481 15097 15121 D Unity   : SetupRenderTextureFromXRRequest (id: 6 col: 0xb4000074a1626cd0 d: 0x0 sr: 0x0)
+11-17 14:16:26.481 15097 15121 D Unity   : RenderTexture::Create (id: 6)
+11-17 14:16:30.566 15097 15121 D Unity   : UnloadTime: 0.696250 ms
+11-17 14:16:30.570 15097 15121 D Unity   : UUID: 8997d93094fdbf0a => b306499d40822fb4e496c6fe71528e90
+11-17 14:16:30.828 15097 15121 D Unity   : Failed to load native plugin: Unable to lookup library path for '_burst_0_0'.
+11-17 14:21:21.944 15097 15097 I Unity   : onPause
+11-17 14:21:21.954 15097 15121 I Unity   : Handle cmd APP_CMD_PAUSE(14)
+11-17 14:21:21.981 15097 15097 I Unity   : windowFocusChanged: false
+11-17 14:21:21.982 15097 15121 I Unity   : Handle cmd APP_CMD_LOST_FOCUS(8)
+11-17 14:21:22.014 15097 15121 I Unity   : Handle cmd APP_CMD_TERM_WINDOW(2)
+11-17 14:21:22.037 15097 15121 D Unity   : Vulkan PSO: Pipeline cache has not changed skipping save handle[612f0090]
+11-17 14:21:22.047 15097 15173 D Unity   : ChoreographerNDK: Ignoring event, since Choreographer is disabled
+11-17 14:21:22.049 15097 15121 D Unity   : AndroidDisplayManagerVulkan::AttachWindow(0x0, 0)
+11-17 14:21:22.050 15097 15097 D Unity   : PersistentUnitySurface.preserveContent: com.unity3d.player.UnityPlayerGameActivity$GameActivitySurfaceView{1ec4f37 VFE...... .F....I. 0,0-1920,1080 #7f080125 app:id/unitySurfaceView aid=1073741824}
+11-17 14:21:22.054 15097 15097 D Unity   : PersistentUnitySurface.PlaceholderView.Copy: com.unity3d.player.UnityPlayerGameActivity$GameActivitySurfaceView{1ec4f37 VFE...... .F....I. 0,0-1920,1080 #7f080125 app:id/unitySurfaceView aid=1073741824} Width 1920  Height 1080
+11-17 14:21:22.063 15097 15211 D Unity   : PixelCopy finished: 3
+11-17 14:21:22.064 15097 15097 I Unity   : Surface destroyed while running without focus - pausing Unity
+11-17 14:21:22.066 15097 15097 I Unity   : pauseUnity
+11-17 14:21:22.083 15097 15121 I Unity   : Handle cmd APP_CMD_LOW_MEMORY(10)
+11-17 14:21:22.086 15097 15121 I Unity   : Handle cmd APP_CMD_STOP(15)
+11-17 14:21:22.089 15097 15121 I Unity   : Handle cmd APP_CMD_SAVE_STATE(13)
+11-17 14:21:45.736 15097 15097 I Unity   : resumeUnity
+11-17 14:21:45.739 15097 15121 I Unity   : Handle cmd APP_CMD_START(11)
+11-17 14:21:45.739 15097 15097 I Unity   : onNewIntent
+11-17 14:21:45.740 15097 15097 I Unity   : onResume
+11-17 14:21:45.740 15097 15121 I Unity   : Handle cmd APP_CMD_RESUME(12)
+11-17 14:21:45.753 15097 15121 I Unity   : Handle cmd APP_CMD_INIT_WINDOW(1)
+11-17 14:21:45.754 15097 15121 D Unity   : AndroidDisplayManagerVulkan::AttachWindow(0xb400007521374520, 0)
+11-17 14:21:45.756 15097 15121 D Unity   : InitializeOrResetSwapChain 1920x1080 hdr=0 samples=4
+11-17 14:21:45.760 15097 15121 I Unity   :     HasWindow = 1, HasFocus = 0
+11-17 14:21:45.761 15097 15121 I Unity   : Handle cmd APP_CMD_WINDOW_REDRAW_NEEDED(4)
+11-17 14:21:45.770 15097 15121 D Unity   : Found 1 interfaces on host Rokid_RG-stationPro@192.168.31.87:
+11-17 14:21:45.770 15097 15121 D Unity   :  0) 192.168.31.87
+11-17 14:21:45.770 15097 15121 D Unity   : 
+11-17 14:21:45.773 15097 15121 D Unity   : Player connection [493959003312]  Target information:
+11-17 14:21:45.773 15097 15121 D Unity   : 
+11-17 14:21:45.773 15097 15121 D Unity   : Player connection [493959003312]  * "[IP] 192.168.31.87 [Port] 55000 [Flags] 2 [Guid] 715650267 [EditorId] 1110903569 [Version] 1048832 [Id] AndroidPlayer(11,Rokid_RG-stationPro@192.168.31.87) [Debug] 0 [PackageName] AndroidPlayer [ProjectName] JRC" 
+11-17 14:21:45.773 15097 15121 D Unity   : 
+11-17 14:21:45.773 15097 15121 D Unity   : Player connection [493959003312] Started UDP target info broadcast (1) on [225.0.0.222:54997].
+11-17 14:21:45.773 15097 15121 D Unity   : 
+11-17 14:21:45.773 15097 15121 D Unity   : Player connection [493959003312] Started UDP target info broadcast (1) on [225.0.0.222:54997].
+11-17 14:21:45.773 15097 15121 D Unity   : 
+11-17 14:21:45.774 15097 15097 I Unity   : windowFocusChanged: true
+11-17 14:21:45.777 15097 15121 I Unity   : Handle cmd APP_CMD_GAINED_FOCUS(7)
+11-17 14:21:45.970 15097 15161 D Unity   : RequestCreateTexture
+11-17 14:21:45.970 15097 15121 D Unity   : SetupRenderTextureFromXRRequest (id: 7 col: 0xb4000074a16e9f10 d: 0x0 sr: 0x0)
+11-17 14:21:45.970 15097 15121 D Unity   : RenderTexture::Create (id: 7)
+11-17 14:21:45.974 15097 15161 D Unity   : RequestCreateTexture
+11-17 14:21:45.974 15097 15121 D Unity   : SetupRenderTextureFromXRRequest (id: 8 col: 0xb4000074a16f83a0 d: 0x0 sr: 0x0)
+11-17 14:21:45.974 15097 15121 D Unity   : RenderTexture::Create (id: 8)
+11-17 14:21:45.985 15097 15161 D Unity   : RequestCreateTexture
+11-17 14:21:45.985 15097 15121 D Unity   : SetupRenderTextureFromXRRequest (id: 9 col: 0xb4000074a1719eb0 d: 0x0 sr: 0x0)
+11-17 14:21:45.985 15097 15121 D Unity   : RenderTexture::Create (id: 9)
+11-17 14:21:45.996 15097 15161 D Unity   : RequestCreateTexture
+11-17 14:21:45.996 15097 15121 D Unity   : SetupRenderTextureFromXRRequest (id: 10 col: 0xb4000074a174d210 d: 0x0 sr: 0x0)
+11-17 14:21:45.996 15097 15121 D Unity   : RenderTexture::Create (id: 10)
+11-17 14:21:46.007 15097 15161 D Unity   : RequestCreateTexture
+11-17 14:21:46.007 15097 15121 D Unity   : SetupRenderTextureFromXRRequest (id: 11 col: 0xb4000074a1796fb0 d: 0x0 sr: 0x0)
+11-17 14:21:46.007 15097 15121 D Unity   : RenderTexture::Create (id: 11)
+11-17 14:21:46.018 15097 15161 D Unity   : RequestCreateTexture
+11-17 14:21:46.018 15097 15121 D Unity   : SetupRenderTextureFromXRRequest (id: 12 col: 0xb4000074a1721320 d: 0x0 sr: 0x0)
+11-17 14:21:46.018 15097 15121 D Unity   : RenderTexture::Create (id: 12)
+11-17 14:25:09.895 15097 15121 E Unity   : InvalidDataException: Invalid remote XR capabilities.
+11-17 14:25:09.895 15097 15121 E Unity   :   at JrcRemote.RemoteCapabilities.Validate () [0x00000] in <00000000000000000000000000000000>:0 
+11-17 14:25:09.895 15097 15121 E Unity   :   at JrcRemote.RemoteTrackingSource.TryCapabilities (System.Boolean optical, JrcRemote.RemoteCapabilities& caps) [0x00000] in <00000000000000000000000000000000>:0 
+11-17 14:25:09.895 15097 15121 E Unity   :   at JrcRemote.RemoteClient+<Negotiate>d__34.MoveNext () [0x00000] in <00000000000000000000000000000000>:0 
+11-17 14:25:09.895 15097 15121 E Unity   :   at UnityEngine.SetupCoroutine.InvokeMoveNext (System.Collections.IEnumerator enumerator, System.IntPtr returnValueAddress) [0x00000] in <00000000000000000000000000000000>:0 
+11-17 14:25:09.895 15097 15121 E Unity   :   at JrcRemote.RemoteSignaling.Tick () [0x00000] in <00000000000000000000000000000000>:0 
+11-17 14:25:09.895 15097 15121 E Unity   :   at JrcRemote.RemotePeer.Update () [0x00000] in <00000000000000000000000000000000>:0 
+11-17 14:25:09.895 15097 15121 E Unity   : JrcRemote.RemoteSignaling:Tick()
+11-17 14:25:09.895 15097 15121 E Unity   : JrcRemote.RemotePeer:Update()
+11-17 14:25:09.895 15097 15121 E Unity   : 

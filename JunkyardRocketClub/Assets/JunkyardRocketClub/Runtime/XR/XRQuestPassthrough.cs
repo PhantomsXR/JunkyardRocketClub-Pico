@@ -8,7 +8,7 @@ namespace JunkyardRocketClub
     [DisallowMultipleComponent] public sealed class XRQuestPassthrough:MonoBehaviour
     {
         public bool Requested {get;private set;}
-        public bool Available=>XRSettings.isDeviceActive&&OpenXRRuntime.IsExtensionEnabled("XR_FB_passthrough");
+        public bool Available=>!XRDisplayPolicy.OpticalSeeThrough&&XRSettings.isDeviceActive&&OpenXRRuntime.IsExtensionEnabled("XR_FB_passthrough");
         public bool Running=>manager&&manager.enabled&&manager.subsystem!=null&&manager.subsystem.running;
         ARCameraManager manager;GameObject ownedSession;
         public static void Apply(Camera camera,bool requested)

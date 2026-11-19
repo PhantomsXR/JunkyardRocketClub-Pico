@@ -1,0 +1,172 @@
+Activity Resolver Table:
+  Schemes:
+      unitydl:
+        ccc938 club.junkyardrocket.workshop/com.unity3d.player.UnityPlayerGameActivity filter e564e76
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "unitydl"
+          Authority: "com.unityplayeraccounts.8cce2e85-f8f6-46b1-93e1-c7678efd2e35": -1
+
+  Non-Data Actions:
+      android.intent.action.MAIN:
+        ccc938 club.junkyardrocket.workshop/com.unity3d.player.UnityPlayerGameActivity filter 5d0ed11
+          Action: "android.intent.action.MAIN"
+          Category: "android.intent.category.LAUNCHER"
+
+Domain verification status:
+
+Permissions:
+  Permission [club.junkyardrocket.workshop.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION] (a069577):
+    sourcePackage=club.junkyardrocket.workshop
+    uid=10139 gids=[] type=0 prot=signature
+    perm=PermissionInfo{76215e4 club.junkyardrocket.workshop.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION}
+
+Registered ContentProviders:
+  club.junkyardrocket.workshop/androidx.startup.InitializationProvider:
+    Provider{9c6fa4d club.junkyardrocket.workshop/androidx.startup.InitializationProvider}
+  club.junkyardrocket.workshop/com.jrc.HighlightShare:
+    Provider{e8a3902 club.junkyardrocket.workshop/com.jrc.HighlightShare}
+
+ContentProvider Authorities:
+  [club.junkyardrocket.workshop.androidx-startup]:
+    Provider{9c6fa4d club.junkyardrocket.workshop/androidx.startup.InitializationProvider}
+      applicationInfo=ApplicationInfo{7c51213 club.junkyardrocket.workshop isUxrApp=false}
+  [club.junkyardrocket.workshop.jrc.highlights]:
+    Provider{e8a3902 club.junkyardrocket.workshop/com.jrc.HighlightShare}
+      applicationInfo=ApplicationInfo{81cac50 club.junkyardrocket.workshop isUxrApp=false}
+
+Key Set Manager:
+  [club.junkyardrocket.workshop]
+      Signing KeySets: 22
+
+Packages:
+  Package [club.junkyardrocket.workshop] (9cbd083):
+    userId=10139
+    pkg=Package{695ee49 club.junkyardrocket.workshop}
+    codePath=/data/app/~~JmFHTXrwuxDL5V_7uXnoGQ==/club.junkyardrocket.workshop-o14t2H_4jMbmJH-eQ5xR-A==
+    resourcePath=/data/app/~~JmFHTXrwuxDL5V_7uXnoGQ==/club.junkyardrocket.workshop-o14t2H_4jMbmJH-eQ5xR-A==
+    legacyNativeLibraryDir=/data/app/~~JmFHTXrwuxDL5V_7uXnoGQ==/club.junkyardrocket.workshop-o14t2H_4jMbmJH-eQ5xR-A==/lib
+    extractNativeLibs=true
+    primaryCpuAbi=arm64-v8a
+    secondaryCpuAbi=null
+    cpuAbiOverride=null
+    versionCode=1 minSdk=32 targetSdk=36
+    minExtensionVersions=[]
+    versionName=0.1.0
+    usesNonSdkApi=false
+    splits=[base]
+    apkSigningVersion=2
+    applicationInfo=PackageImpl{695ee49 club.junkyardrocket.workshop}
+    flags=[ DEBUGGABLE HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP ]
+    privateFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PRIVATE_FLAG_REQUEST_LEGACY_EXTERNAL_STORAGE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    forceQueryable=false
+    dataDir=/data/user/0/club.junkyardrocket.workshop
+    supportsScreens=[small, medium, large, xlarge, resizeable, anyDensity]
+    usesOptionalLibraries:
+      com.rokid.sdk.st2.gesture
+    timeStamp=2026-11-17 22:13:10
+    firstInstallTime=2026-11-10 20:27:29
+    lastUpdateTime=2026-11-17 22:13:11
+    signatures=PackageSignatures{cc96a39 version:2, signatures:[b5540d61], past signatures:[]}
+    installPermissionsFixed=true
+    pkgFlags=[ DEBUGGABLE HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP ]
+    declared permissions:
+      club.junkyardrocket.workshop.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: prot=signature, INSTALLED
+    requested permissions:
+      android.permission.INTERNET
+      android.permission.ACCESS_NETWORK_STATE
+      android.permission.RECORD_AUDIO
+      android.permission.MODIFY_AUDIO_SETTINGS
+      android.permission.BLUETOOTH
+      android.permission.READ_EXTERNAL_STORAGE
+      android.permission.WRITE_EXTERNAL_STORAGE
+      android.permission.CAMERA
+      android.permission.VIBRATE
+      android.permission.WRITE_SETTINGS
+      android.permission.ACCESS_WIFI_STATE
+      android.permission.CHANGE_WIFI_MULTICAST_STATE
+      android.permission.ACCESS_LOCAL_NETWORK
+      club.junkyardrocket.workshop.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+    install permissions:
+      android.permission.MODIFY_AUDIO_SETTINGS: granted=true
+      android.permission.BLUETOOTH: granted=true
+      android.permission.CHANGE_WIFI_MULTICAST_STATE: granted=true
+      android.permission.INTERNET: granted=true
+      android.permission.ACCESS_NETWORK_STATE: granted=true
+      club.junkyardrocket.workshop.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      android.permission.VIBRATE: granted=true
+      android.permission.ACCESS_WIFI_STATE: granted=true
+    User 0: ceDataInode=84307 installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false
+      gids=[3002, 3003]
+      runtime permissions:
+        android.permission.READ_EXTERNAL_STORAGE: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_INSTALLER_EXEMPT]
+        android.permission.CAMERA: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.WRITE_EXTERNAL_STORAGE: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_INSTALLER_EXEMPT]
+        android.permission.RECORD_AUDIO: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+
+Queries:
+  system apps queryable: false
+  queries via package name:
+  queries via intent:
+  queryable via interaction:
+    User 0:
+      [com.android.wallpaperbackup,com.qualcomm.qti.xrvd.service,com.android.providers.settings,com.rokid.Naboo,com.rokid.glass.kaleido,com.android.server.telecom,android,com.android.settings,com.rokid.sysconfig,com.rokid.glass.bluetoothSettings,vendor.qti.qesdk.sysservice,com.rokid.os.voice,com.qualcomm.qti.services.secureui,com.rokid.glass.logoshow,com.rokid.os.master.opm,com.android.dynsystem,com.qti.diagservices,com.android.keychain,com.rokid.os.master.screenstream,com.qti.snapdragon.qdcm_ff,com.rokid.glass.gus,com.rokid.BootUp,com.rokid.vgateway,com.rokid.glass.ota,com.android.localtransport,com.android.location.fused,com.android.inputdevices,com.rokid.xrservice,com.rokid.os.master.projector,com.rokid.input,com.rokid.os.master.appstore,com.rokid.glass.er.assistserver]:
+        club.junkyardrocket.workshop
+  queryable via uses-library:
+
+Package Changes:
+  Sequence number=14
+  User 0:
+    seq=13, package=club.junkyardrocket.workshop
+
+
+Dexopt state:
+  [club.junkyardrocket.workshop]
+    path: /data/app/~~JmFHTXrwuxDL5V_7uXnoGQ==/club.junkyardrocket.workshop-o14t2H_4jMbmJH-eQ5xR-A==/base.apk
+      arm64: [status=run-from-apk] [reason=unknown]
+
+
+Compiler stats:
+  [club.junkyardrocket.workshop]
+     base.apk - 211
+Snapshot statistics
+   Unrecorded-hits: 2279  Cork-level: 0
+   Summary stats               TotBlds     TotUsed     TotCork     BigBlds    ShortLvd     TotTime     MaxTime
+          0:37         now           0           0           0           0           0           0           0
+          1:37        0:37           0           0           0           0           0           0           0
+          2:37        1:37           5        1777           0           0           0           1           0
+          3:37        2:37           2        2689           0           0           0           0           0
+          4:37        3:37           8       13806           0           0           1           1           1
+          5:37        4:37           0           0           0           0           0           0           0
+         11:42        5:37           5        7810           0           0           1           1           0
+         12:42       11:42           0           0           0           0           0           0           0
+         13:42       12:42           0           0           0           0           0           0           0
+         14:42       13:42           0           0           0           0           0           0           0
+   144:10:24:08         now         479      867705           0           0          49         196           6
+
+   Build times                  <= 1ms      <= 2ms      <= 5ms     <= 10ms     <= 20ms     <= 50ms    <= 100ms     > 100ms
+          0:37         now           0           0           0           0           0           0           0           0
+          1:37        0:37           0           0           0           0           0           0           0           0
+          2:37        1:37           5           0           0           0           0           0           0           0
+          3:37        2:37           2           0           0           0           0           0           0           0
+          4:37        3:37           8           0           0           0           0           0           0           0
+          5:37        4:37           0           0           0           0           0           0           0           0
+         11:42        5:37           5           0           0           0           0           0           0           0
+         12:42       11:42           0           0           0           0           0           0           0           0
+         13:42       12:42           0           0           0           0           0           0           0           0
+         14:42       13:42           0           0           0           0           0           0           0           0
+   144:10:24:08         now         465           5           8           1           0           0           0           0
+
+   Use counters                   <= 1        <= 2        <= 5       <= 10       <= 20       <= 50      <= 100       > 100
+          0:37         now           0           0           0           0           0           0           0           0
+          1:37        0:37           0           0           0           0           0           0           0           0
+          2:37        1:37           0           0           0           0           0           0           2           3
+          3:37        2:37           0           0           0           0           0           0           0           2
+          4:37        3:37           1           0           0           0           0           1           0           6
+          5:37        4:37           0           0           0           0           0           0           0           0
+         11:42        5:37           0           0           1           0           0           0           1           3
+         12:42       11:42           0           0           0           0           0           0           0           0
+         13:42       12:42           0           0           0           0           0           0           0           0
+         14:42       13:42           0           0           0           0           0           0           0           0
+   144:10:24:08         now          38           1           9          16           9          60          43         302

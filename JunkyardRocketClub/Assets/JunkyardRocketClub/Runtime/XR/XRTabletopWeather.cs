@@ -20,7 +20,7 @@ namespace JunkyardRocketClub
         readonly Vector3[] vertices=new Vector3[Capacity*4];readonly Color32[] colors=new Color32[Capacity*4];
         readonly Vector2[] uv=new Vector2[Capacity*4];readonly int[] indices=new int[Capacity*6];
         XRTabletopWorkshop table;XRSharedArenaLayout arena;Mesh mesh;MeshRenderer rain;Material material;AudioClip rainClip;
-        int soloRound,soloSeed;bool completed,wasMultiplayer,wasRanked,wasFree,paused,focused=true;float clock,amount;string visualHash;RocketWeatherSnapshot solo,source;
+        int soloRound,soloSeed;bool completed,wasMultiplayer,wasRanked,wasFree,paused,focused=true,rainPaused;float clock,amount;string visualHash;RocketWeatherSnapshot solo,source;
         public void Setup(XRTabletopWorkshop owner)
         {
             table=owner;profiles=Resources.Load<RocketWeatherLibrary>(RocketWeatherLibrary.Resource);arena=table.Layout.GetComponent<XRSharedArenaLayout>();
@@ -30,7 +30,7 @@ namespace JunkyardRocketClub
             material=new Material(Shader.Find("JRC/XR/Weather"));rain.sharedMaterial=material;
             for(int i=0;i<Capacity;i++){int v=i*4,t=i*6;uv[v]=Vector2.zero;uv[v+1]=Vector2.right;uv[v+2]=Vector2.one;uv[v+3]=Vector2.up;indices[t]=v;indices[t+1]=v+1;indices[t+2]=v+2;indices[t+3]=v;indices[t+4]=v+2;indices[t+5]=v+3;}
             mesh.vertices=vertices;mesh.colors32=colors;mesh.uv=uv;mesh.triangles=indices;
-            var audio=new GameObject("Miniature rain · speech ducked");audio.transform.SetParent(table.Layout.playSpaceAnchor,false);RainAudio=audio.AddComponent<AudioSource>();RainAudio.playOnAwake=false;RainAudio.loop=true;RainAudio.volume=0;RainAudio.spatialBlend=.6f;RainAudio.minDistance=.3f;RainAudio.maxDistance=3;RainAudio.dopplerLevel=0;RainAudio.priority=225;
+            var audio=new GameObject("Miniature rain · speech ducked");audio.transform.SetParent(table.Layout.playSpaceAnchor,false);RainAudio=audio.AddComponent<AudioSource>();RainAudio.playOnAwake=false;RainAudio.loop=true;RainAudio.volume=0;RainAudio.spatialBlend=.6f;RainAudio.minDistance=.3f;RainAudio.maxDistance=3;RainAudio.dopplerLevel=0;RainAudio.priority=225;RainAudio.ignoreListenerPause=true;
             rainClip=Resources.Load<AudioClip>("XRLaunchPark/Audio/MeadowRain");RainAudio.clip=rainClip;
         }
         void SetSolo(int round){solo=profiles.Draw(unchecked(soloSeed+round*719));Set(solo);}
@@ -51,8 +51,11 @@ namespace JunkyardRocketClub
                 if(completed&&s.phase==SessionPhase.Build){completed=false;SetSolo(++soloRound);}
             }
             wasRanked=ranked;wasFree=free;s.ActiveWeather=Current;
-            bool suspend=paused||!focused||s.IsPaused;float dt=suspend?0:Time.unscaledDeltaTime;clock+=dt;
-            var shared=friends.Network?.State;if(multiplayer&&shared!=null&&!suspend)clock=(float)(shared.phase==HeightMatchPhase.Flying||shared.phase==HeightMatchPhase.Results||shared.phase==HeightMatchPhase.Complete?friends.FlightTime:shared.phase==HeightMatchPhase.Countdown?0:System.Math.Max(0,friends.Network.ServerNow-shared.weatherAt));
+            bool suspend=paused||(!focused&&!(Application.isEditor&&Application.runInBackground))||s.IsPaused;float dt=suspend?0:Time.unscaledDeltaTime;clock+=dt;
+            // Artwork follows the continuous shared room clock in EVERY phase.
+            // FlightTime is zero outside flight and a countdown freezes at zero;
+            // neither is an environment clock. Rocket physics keeps its own clock.
+            var shared=friends.Network?.State;if(multiplayer&&shared!=null&&!suspend)clock=(float)System.Math.Max(0,friends.Network.ServerNow-shared.weatherAt);
             // The physical flight uses its own elapsed clock. This clock affects artwork only.
             LocalWind=Current!=null&&Current.kind!=RocketWeatherKind.Clear?Current.Wind(Vector3.zero,clock):Vector3.zero;
             float wet=Current!=null&&(Current.kind==RocketWeatherKind.Rain||Current.kind==RocketWeatherKind.Typhoon)?Current.precipitation:0;
@@ -67,8 +70,10 @@ namespace JunkyardRocketClub
             var mix=s.feedback.RoomMix;float speech=mix?mix.AmbienceGain:1;
             float goal=suspend||s.progress?.data.xrAmbienceMuted==true?0:s.feedback.soundVolume*speech*(s.phase==SessionPhase.Countdown?.45f:1)*Wet*(Current?.kind==RocketWeatherKind.Typhoon?.20f:.12f);
             RainAudio.volume=free?0:Mathf.MoveTowards(RainAudio.volume,goal,Time.unscaledDeltaTime*.25f);RainAudio.transform.position=Center;
-            if(suspend&&RainAudio.isPlaying)RainAudio.Pause();else if(!suspend&&goal>0&&RainAudio.clip&&RainAudio.enabled&&RainAudio.gameObject.activeInHierarchy&&!RainAudio.isPlaying)RainAudio.Play();
-            else if(goal==0&&RainAudio.volume==0&&RainAudio.isPlaying)RainAudio.Stop();
+            if(suspend&&RainAudio.isPlaying){RainAudio.Pause();rainPaused=true;}
+            else if(!suspend&&goal>0&&RainAudio.clip&&RainAudio.enabled&&RainAudio.gameObject.activeInHierarchy)
+            {if(rainPaused){RainAudio.UnPause();rainPaused=false;}if(!RainAudio.isPlaying)RainAudio.Play();}
+            else if(goal==0&&RainAudio.volume==0&&!suspend){RainAudio.Stop();rainPaused=false;}
         }
         Vector3 Center=>table.FreeRoom&&table.FreeRoom.Active?table.Layout.assemblyAnchor.position:arena?arena.Center:table.Diorama.Root.position;
         void Draw(int count,bool snow,bool reduced)

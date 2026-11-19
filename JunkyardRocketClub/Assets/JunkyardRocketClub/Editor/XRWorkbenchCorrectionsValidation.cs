@@ -26,14 +26,15 @@ namespace JunkyardRocketClub.Editor
             void Reset(RocketPartDefinition bottle){control.CancelSelection();tray.Clear();s.ClearAssembly();club.Install(bottle,1);}
             void Install(RocketPartDefinition bottle,RocketPartDefinition d,string key,int quantity)
             {
+                var previous=d.kind==PartKind.Fin?s.parts.Where(p=>p&&p.attached&&p.definition==d).ToHashSet():null;
                 control.BeginAssembly(d,quantity);var expected=control.PreviewPoses(key);var node=control.TargetNode(key);
                 bool available=control.Targets().Any(t=>t.key==key);bool installed=available&&control.InstallAt(key);
                 var actual=new List<Pose>();
                 if(installed)
                 {
-                    if(node!=null)actual.AddRange(graph.Nodes.Where(n=>n.parentId==node.parentId&&graph.Definition(n)==d).Select(n=>new Pose(graph.PartFor(n.instanceId).MountPosition,graph.PartFor(n.instanceId).assemblyRotation)));
+                    if(node!=null)actual.AddRange(graph.Nodes.Where(n=>n.parentId==node.parentId&&graph.Definition(n)==d).Select(n=>graph.PartFor(n.instanceId)).Where(p=>previous==null||!previous.Contains(p)).Select(p=>new Pose(p.MountPosition,p.assemblyRotation)));
                     else if(d.kind==PartKind.Tape){var seam=s.bottle.transform.Find("Reinforced seam");if(seam)actual.Add(new Pose(seam.localPosition,seam.localRotation));}
-                    else actual.AddRange(s.parts.Where(p=>p&&p.attached&&!graph.OwnsPart(p)&&p.definition==d).Select(p=>new Pose(p.MountPosition,p.assemblyRotation)));
+                    else actual.AddRange(s.parts.Where(p=>p&&p.attached&&!graph.OwnsPart(p)&&p.definition==d&&(previous==null||!previous.Contains(p))).Select(p=>new Pose(p.MountPosition,p.assemblyRotation)));
                 }
                 float positionError=0,rotationError=0;
                 foreach(var pose in expected)
@@ -63,7 +64,7 @@ namespace JunkyardRocketClub.Editor
                     if(d.kind==PartKind.Fin)graph.Add(extension,parent.instanceId+"/body");
                     Install(bottle,d,parent.instanceId+"/"+port,d.kind==PartKind.Fin?3:1);await Frames(1);
                     var mounted=graph.Nodes.First(n=>n.parentId==parent.instanceId&&graph.Definition(n)==d);graph.MoveNode(mounted.instanceId,Vector3.up*.013f);
-                    Install(bottle,d,"replace:"+mounted.instanceId,d.kind==PartKind.Fin?3:1);await Frames(1);
+                    Install(bottle,d,d.kind==PartKind.Fin?parent.instanceId+"/body":"replace:"+mounted.instanceId,1);await Frames(1);
                 }
                 foreach(var connector in s.shop.catalog.Where(d=>d.kind==PartKind.Connector))
                 foreach(string port in connector.ability==ModuleAbility.Parallel?new[]{"left","right"}:new[]{"upper"})
@@ -86,19 +87,24 @@ namespace JunkyardRocketClub.Editor
             Restore();await Frames(15);var finDefinition=s.parts.First(p=>p&&p.attached&&p.definition.kind==PartKind.Fin).definition;
             var mounted=table.Assembly.DisplayRoot.GetComponentsInChildren<XRMountedPartHandle>().First(h=>h.Part&&h.Part.definition.kind==PartKind.Fin);
             check(!mounted.IsHoverableBy((IXRHoverInteractor)poke)&&!mounted.IsSelectableBy((IXRSelectInteractor)poke)&&!ui.PopoverOpen,"A fingertip touching a mounted part cannot open a popup before the grab gesture");
-            foreach(int quantity in new[]{2,4})
+            foreach(int quantity in new[]{2,1})
             {
-            Restore();await Frames(8);control.BeginAssembly(finDefinition,quantity);check(tray.Dispense(finDefinition),"A "+quantity+"-fin bundle is ready for real native socket release");var pair=tray.Tokens.Single();
+            Restore();club.Install(finDefinition,4-quantity);await Frames(8);var previous=s.parts.Where(p=>p&&p.attached&&p.definition==finDefinition).ToArray();
+            control.BeginAssembly(finDefinition,quantity);
+            // Before the grip drives the angle, the default pose points into a free gap.
+            var localPort=control.TargetLocalPose("root").position;
+            check(tray.Dispense(finDefinition),"A "+quantity+"-fin pickup is ready for real native socket release");var pair=tray.Tokens.Single();
             near.StartManualInteraction((IXRSelectInteractable)pair.Grab);await Frames(5);
             check(pair.Grab.isSelected&&table.Spatial.Held==pair,"The native grip remains held while moving the "+quantity+"-fin bundle");
-            var port=control.Targets().First(t=>t.key=="root").position;
-            for(int i=0;i<3;i++){move(poke.GetAttachTransform(null).position+port-pair.transform.position);await Frames(5);}
+            localPort.y=-s.bottle.definition.height*.25f;
+            var port=table.Assembly.Map(s.bottle.transform.TransformPoint(localPort));
+            for(int i=0;i<4;i++){move(poke.GetAttachTransform(null).position+port-pair.transform.position);await Frames(5);}
+            check(table.Spatial.SocketReady&&table.Spatial.LockedTarget=="root","The held fin group reaches a valid height on the main bottle");
             File.WriteAllText(Path.Combine(folder,"native-bundle-snap-"+quantity+".txt"),"token="+pair.transform.position+" target="+port+" held="+(table.Spatial.Held==pair)+" selected="+pair.Grab.isSelected+" ready="+table.Spatial.SocketReady+" slots="+tray.Count+" sockets="+string.Join(",",table.Spatial.Sockets.Select(x=>x.Key+":"+x.transform.position)));
-            near.EndManualInteraction();away();
-            await Frames(50);
+            near.EndManualInteraction();await Frames(18);away();await Frames(32);
             File.AppendAllText(Path.Combine(folder,"native-bundle-snap-"+quantity+".txt"),"\nafter: token="+(pair?pair.transform.position.ToString():"consumed")+" held="+(table.Spatial.Held==pair)+" released="+(pair&&pair.ReleasedForSocket)+" selected="+(pair&&pair.Grab.isSelected)+" count="+tray.Count+" fins="+s.parts.Count(p=>p&&p.attached&&p.definition.kind==PartKind.Fin)+" notice="+s.Notice+" sockets="+string.Join(",",table.Spatial.Sockets.Select(x=>x.Key+" hover="+x.interactablesHovered.Count+" enabled="+x.enabled+" canHover="+(pair&&x.CanHover((IXRHoverInteractable)pair.Grab)))));
-            await Until(()=>s.parts.Count(p=>p&&p.attached&&p.definition.kind==PartKind.Fin)==quantity&&table.Spatial.Held==null,"Native socket did not receive the "+quantity+"-fin bundle",8);
-            check(s.parts.Count(p=>p&&p.attached&&p.definition.kind==PartKind.Fin)==quantity&&tray.Count==3,"Native socket installs exactly "+quantity+" selected fins and returns the original three together");
+            await Until(()=>s.parts.Count(p=>p&&p.attached&&p.definition.kind==PartKind.Fin)==4&&table.Spatial.Held==null,"Native socket did not receive the "+quantity+"-fin pickup",8);
+            check(previous.All(p=>p.attached)&&tray.Count==0,"Native socket adds "+quantity+" selected fins and keeps the original batch");
             }
             Restore();await Frames(8);club.RemoveCore(PartKind.Fin);var parallel=s.shop.catalog.First(d=>d.ability==ModuleAbility.Parallel);
             club.Build.Add(parallel,"root");var bridge=club.Build.Nodes.First(n=>club.Build.Definition(n)==parallel);club.Build.Add(s.bottle.definition,bridge.instanceId+"/left");

@@ -35,7 +35,7 @@ namespace JunkyardRocketClub.Multiplayer
         readonly ConcurrentQueue<Event> events=new ConcurrentQueue<Event>();readonly ConcurrentQueue<string> errors=new ConcurrentQueue<string>();
         readonly ConcurrentDictionary<IntPtr,Op> own=new ConcurrentDictionary<IntPtr,Op>();readonly HashSet<string> services=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         readonly HeightLanDiscovery sink;Op publisher;volatile bool disposed;bool browsing;
-        const string Suffix="._jrcparty._tcp.local";
+        string Suffix=>"."+sink.DnsType+".local";
         public HeightWindowsDns(HeightLanDiscovery target){sink=target;}
 #if UNITY_EDITOR
         static HeightWindowsDns(){UnityEditor.AssemblyReloadEvents.beforeAssemblyReload+=()=>{foreach(var owner in ops.Values.Select(o=>o.owner).Distinct().ToArray())owner.Dispose();var until=DateTime.UtcNow.AddSeconds(1);while(!ops.IsEmpty&&DateTime.UtcNow<until)Thread.Sleep(5);};}
@@ -48,7 +48,7 @@ namespace JunkyardRocketClub.Multiplayer
         void Enqueue(Event e){if(!disposed&&events.Count<128)events.Enqueue(e);}
         public void Browse()
         {
-            if(browsing)return;browsing=true;var op=New(Kind.Browse,"browse");op.query=Marshal.StringToHGlobalUni("_jrcparty._tcp.local");
+            if(browsing)return;browsing=true;var op=New(Kind.Browse,"browse");op.query=Marshal.StringToHGlobalUni(sink.DnsType+".local");
             var q=new Query{version=1,name=op.query,callback=Marshal.GetFunctionPointerForDelegate(browseCallback),context=op.id};uint status=DnsServiceBrowse(RequestBuffer(op,q),ref op.cancel);if(!Pending(status)){Free(op);Fail(status);}
         }
         void Resolve(string name)
@@ -64,7 +64,7 @@ namespace JunkyardRocketClub.Multiplayer
                 for(int i=0;i<64&&at!=IntPtr.Zero;i++)
                 {
                     var next=Marshal.ReadIntPtr(at);ushort type=unchecked((ushort)Marshal.ReadInt16(at,IntPtr.Size*2));
-                    if(type==12){string name=Marshal.PtrToStringUni(Marshal.ReadIntPtr(at,offset));if(name!=null&&name.Length<=240&&name.TrimEnd('.').EndsWith(Suffix,StringComparison.OrdinalIgnoreCase))op.owner.Enqueue(new Event{key=name,remove=Marshal.ReadInt32(at,IntPtr.Size*2+8)==0});}
+                    if(type==12){string name=Marshal.PtrToStringUni(Marshal.ReadIntPtr(at,offset));if(name!=null&&name.Length<=240&&name.TrimEnd('.').EndsWith(op.owner.Suffix,StringComparison.OrdinalIgnoreCase))op.owner.Enqueue(new Event{key=name,remove=Marshal.ReadInt32(at,IntPtr.Size*2+8)==0});}
                     if(next==at)break;at=next;
                 }
             }

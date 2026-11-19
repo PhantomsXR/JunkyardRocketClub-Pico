@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 namespace JunkyardRocketClub
 {
@@ -74,6 +75,44 @@ namespace JunkyardRocketClub
             BeginDesignEdit();int token=0;while(installed.Exists(p=>p.slot==token))token++;
             part.attached=true;part.slot=part.definition.kind==PartKind.Nose?100:part.definition.kind==PartKind.Nozzle?101:token;installed.Add(part);
             Place(part,bottle.transform,pose.position,pose.rotation,true);SaveBlueprint();RefreshUI();feedback.Play("snap",part.transform.position);return true;
+        }
+        internal bool AppendCoreFins(List<BlueprintPart> fins)
+        {
+            if(!CanEdit||!heightWorkshop||!heightWorkshop.CanAssemble||!bottle||fins.Count==0)return false;
+            var definitions=fins.Select(fin=>System.Array.Find(shop.catalog,d=>d.id==fin.id)).ToArray();
+            if(definitions.Any(d=>!d||d.kind!=PartKind.Fin||(heightWorkshop.Rankings&&!heightWorkshop.Rankings.Allows(d))||
+                (heightWorkshop.Friends&&!heightWorkshop.Friends.Allows(d))))return false;
+
+            var design=CaptureDesign();
+            foreach(var fin in fins)
+            {
+                int slot=0;
+                while(design.pieces.Any(p=>p.slot==slot))slot++;
+                fin.slot=slot;
+                design.pieces.Add(fin);
+            }
+            if(!ValidateDesign(design)||(heightWorkshop.Friends&&!heightWorkshop.Friends.CheckMaterials(design)))return false;
+
+            BeginDesignEdit();
+            for(int i=0;i<fins.Count;i++)
+            {
+                var fin=fins[i];
+                var definition=definitions[i];
+                var part=parts.Find(p=>!p.attached&&!p.IsHeld&&p.definition==definition)??WorkshopPart.Spawn(definition,this,buildPosition);
+                part.attached=true;
+                part.slot=fin.slot;
+                part.finGroup=fin.finGroup;
+                installed.Add(part);
+                Place(part,bottle.transform,fin.position,fin.rotation,true);
+                part.ResetPresentation();
+                feedback.AssemblyAudio(definition,part.transform.position);
+                part.SnapFeedback();
+            }
+            Notify("已安装 "+ClubText.Part(definitions[0])+" · 尾翼自动吸附，可上下拖动");
+            heightWorkshop.Build.RefreshFinExtension("root");
+            RefreshUI();
+            SaveBlueprint();
+            return true;
         }
     }
 }

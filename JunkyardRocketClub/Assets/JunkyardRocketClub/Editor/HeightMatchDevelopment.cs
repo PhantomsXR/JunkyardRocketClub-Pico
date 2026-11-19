@@ -1,3 +1,4 @@
+using XRObserver.Transport;
 #if UNITY_EDITOR
 using System;
 using System.Collections.Generic;
@@ -80,16 +81,16 @@ namespace JunkyardRocketClub.Editor
         }
         static async Task TransportChecks()
         {
-            using(var server=new HeightLanServer())
+            using(var server=new ObserverTlsServer(XRObserver.Security.BouncyCastleObserverCertificate.Create))
             using(var timeout=new CancellationTokenSource(TimeSpan.FromSeconds(15)))
-            using(var client=await HeightLanConnection.Connect("127.0.0.1",server.Port,server.Fingerprint,timeout.Token))
+            using(var client=await ObserverTlsConnection.Connect("127.0.0.1",server.Port,server.Fingerprint,timeout.Token))
             {
-                HeightLanConnection peer=null;while(!server.TryAccept(out peer)){timeout.Token.ThrowIfCancellationRequested();await Task.Yield();}
+                ObserverTlsConnection peer=null;while(!server.TryAccept(out peer)){timeout.Token.ThrowIfCancellationRequested();await Task.Yield();}
                 using(peer)
                 {
                     await client.Send("{\"kind\":\"hello\"}");string text=null;while(!peer.TryReceive(out text)){timeout.Token.ThrowIfCancellationRequested();await Task.Yield();}Check(text=="{\"kind\":\"hello\"}","Actual pinned TLS socket carries client packet");
                     await peer.Send("{\"kind\":\"reply\"}");while(!client.TryReceive(out text)){timeout.Token.ThrowIfCancellationRequested();await Task.Yield();}Check(text=="{\"kind\":\"reply\"}","Actual pinned TLS socket carries server reply");
-                    try{using(var bad=await HeightLanConnection.Connect("127.0.0.1",server.Port,new string('0',64),timeout.Token)){Check(false,"Wrong room certificate rejected");}}
+                    try{using(var bad=await ObserverTlsConnection.Connect("127.0.0.1",server.Port,new string('0',64),timeout.Token)){Check(false,"Wrong room certificate rejected");}}
                     catch(System.Security.Authentication.AuthenticationException){Check(true,"Wrong room certificate rejected");}
                 }
             }

@@ -1,0 +1,477 @@
+{
+  "date": "2026-11-17",
+  "environment": "Actual Unity Editor XRAssemblyWorkshop scene, Mac Metal host, Rokid connected over Wi-Fi",
+  "resolution": "2560x800 SBS, 60fps target, 15Mbps",
+  "method": "Same connected session; six 18-second intervals with 3-second warmup and 15-second measured window per interval; same-frame native monotonic timings",
+  "samples": 5338,
+  "stageDefinitions": {
+    "gpuPrepareMs": "Native submission to VTCompressionSessionEncodeFrame call; includes render dispatch, GPU completion and completion callback scheduling",
+    "codecMs": "VT encode call to Annex-B output queued by callback; includes callback delivery and packaging",
+    "outputWaitMs": "Encoded output queued to native read by sender; excludes later network transmission",
+    "gpuCommandMs": "Metal GPUStartTime to GPUEndTime for the entire containing command buffer, not an extra additive stage"
+  },
+  "before": {
+    "samples": 1772,
+    "cpuFrameMs": {
+      "mean": 15.349,
+      "p50": 14.854,
+      "p95": 22.244,
+      "max": 309.24
+    },
+    "gpuPrepareMs": {
+      "mean": 12.094,
+      "p50": 12.34,
+      "p95": 20.593,
+      "max": 30.79
+    },
+    "codecMs": {
+      "mean": 6.47,
+      "p50": 6.204,
+      "p95": 8.159,
+      "max": 11.274
+    },
+    "outputWaitMs": {
+      "mean": 8.685,
+      "p50": 8.47,
+      "p95": 15.61,
+      "max": 302.764
+    },
+    "totalMs": {
+      "mean": 27.249,
+      "p50": 26.186,
+      "p95": 38.776,
+      "max": 325.287
+    },
+    "renderQueueMs": {
+      "mean": 0.056,
+      "p50": 0.053,
+      "p95": 0.078,
+      "max": 0.139
+    },
+    "gpuWaitMs": {
+      "mean": 12.038,
+      "p50": 12.286,
+      "p95": 20.534,
+      "max": 30.709
+    },
+    "gpuCommandMs": {
+      "mean": 2.9,
+      "p50": 1.466,
+      "p95": 9.245,
+      "max": 18.357
+    }
+  },
+  "after": {
+    "samples": 1777,
+    "cpuFrameMs": {
+      "mean": 16.329,
+      "p50": 16.115,
+      "p95": 23.479,
+      "max": 272.408
+    },
+    "gpuPrepareMs": {
+      "mean": 3.695,
+      "p50": 3.493,
+      "p95": 8.087,
+      "max": 18.73
+    },
+    "codecMs": {
+      "mean": 6.877,
+      "p50": 6.73,
+      "p95": 8.427,
+      "max": 10.102
+    },
+    "outputWaitMs": {
+      "mean": 0.582,
+      "p50": 0.589,
+      "p95": 1.082,
+      "max": 2.212
+    },
+    "totalMs": {
+      "mean": 11.154,
+      "p50": 10.8,
+      "p95": 15.059,
+      "max": 25.951
+    },
+    "renderQueueMs": {
+      "mean": 0.054,
+      "p50": 0.051,
+      "p95": 0.08,
+      "max": 0.141
+    },
+    "gpuWaitMs": {
+      "mean": 3.641,
+      "p50": 3.441,
+      "p95": 8.024,
+      "max": 18.662
+    },
+    "gpuCommandMs": {
+      "mean": 2.776,
+      "p50": 2.203,
+      "p95": 5.886,
+      "max": 17.878
+    }
+  },
+  "meanTotalReductionPercent": 59.07,
+  "modes": {
+    "control": {
+      "samples": 876,
+      "cpuFrameMs": {
+        "mean": 16.026,
+        "p50": 15.525,
+        "p95": 23.008,
+        "max": 309.24
+      },
+      "gpuPrepareMs": {
+        "mean": 12.457,
+        "p50": 12.684,
+        "p95": 20.965,
+        "max": 30.79
+      },
+      "codecMs": {
+        "mean": 6.482,
+        "p50": 6.199,
+        "p95": 8.242,
+        "max": 10.788
+      },
+      "outputWaitMs": {
+        "mean": 9.248,
+        "p50": 8.808,
+        "p95": 15.861,
+        "max": 302.764
+      },
+      "totalMs": {
+        "mean": 28.187,
+        "p50": 27.125,
+        "p95": 39.241,
+        "max": 325.287
+      },
+      "renderQueueMs": {
+        "mean": 0.056,
+        "p50": 0.053,
+        "p95": 0.078,
+        "max": 0.12
+      },
+      "gpuWaitMs": {
+        "mean": 12.401,
+        "p50": 12.63,
+        "p95": 20.908,
+        "max": 30.709
+      },
+      "gpuCommandMs": {
+        "mean": 2.917,
+        "p50": 1.468,
+        "p95": 9.368,
+        "max": 18.357
+      },
+      "encodedFps": 58.441
+    },
+    "worker": {
+      "samples": 895,
+      "cpuFrameMs": {
+        "mean": 15.343,
+        "p50": 15.956,
+        "p95": 21.493,
+        "max": 38.299
+      },
+      "gpuPrepareMs": {
+        "mean": 12.607,
+        "p50": 13.32,
+        "p95": 20.1,
+        "max": 35.357
+      },
+      "codecMs": {
+        "mean": 6.399,
+        "p50": 6.244,
+        "p95": 7.639,
+        "max": 8.5
+      },
+      "outputWaitMs": {
+        "mean": 0.565,
+        "p50": 0.576,
+        "p95": 1.088,
+        "max": 1.916
+      },
+      "totalMs": {
+        "mean": 19.571,
+        "p50": 20.155,
+        "p95": 27.365,
+        "max": 41.717
+      },
+      "renderQueueMs": {
+        "mean": 0.056,
+        "p50": 0.052,
+        "p95": 0.081,
+        "max": 0.243
+      },
+      "gpuWaitMs": {
+        "mean": 12.551,
+        "p50": 13.268,
+        "p95": 20.048,
+        "max": 35.291
+      },
+      "gpuCommandMs": {
+        "mean": 2.353,
+        "p50": 1.455,
+        "p95": 7.694,
+        "max": 14.127
+      },
+      "encodedFps": 59.665
+    },
+    "commit": {
+      "samples": 894,
+      "cpuFrameMs": {
+        "mean": 16.124,
+        "p50": 16.379,
+        "p95": 22.207,
+        "max": 41.344
+      },
+      "gpuPrepareMs": {
+        "mean": 3.307,
+        "p50": 3.149,
+        "p95": 6.443,
+        "max": 15.178
+      },
+      "codecMs": {
+        "mean": 7.416,
+        "p50": 7.453,
+        "p95": 9.161,
+        "max": 14.599
+      },
+      "outputWaitMs": {
+        "mean": 5.204,
+        "p50": 3.533,
+        "p95": 15.169,
+        "max": 26.392
+      },
+      "totalMs": {
+        "mean": 15.927,
+        "p50": 14.601,
+        "p95": 25.571,
+        "max": 39.505
+      },
+      "renderQueueMs": {
+        "mean": 0.056,
+        "p50": 0.051,
+        "p95": 0.084,
+        "max": 0.118
+      },
+      "gpuWaitMs": {
+        "mean": 3.251,
+        "p50": 3.101,
+        "p95": 6.385,
+        "max": 15.127
+      },
+      "gpuCommandMs": {
+        "mean": 2.445,
+        "p50": 2.122,
+        "p95": 4.995,
+        "max": 13.572
+      },
+      "encodedFps": 59.644
+    },
+    "optimized": {
+      "samples": 879,
+      "cpuFrameMs": {
+        "mean": 16.537,
+        "p50": 16.191,
+        "p95": 23.625,
+        "max": 272.408
+      },
+      "gpuPrepareMs": {
+        "mean": 3.769,
+        "p50": 3.548,
+        "p95": 8.354,
+        "max": 18.73
+      },
+      "codecMs": {
+        "mean": 6.809,
+        "p50": 6.653,
+        "p95": 8.338,
+        "max": 10.102
+      },
+      "outputWaitMs": {
+        "mean": 0.571,
+        "p50": 0.563,
+        "p95": 1.085,
+        "max": 2.212
+      },
+      "totalMs": {
+        "mean": 11.148,
+        "p50": 10.742,
+        "p95": 14.986,
+        "max": 25.951
+      },
+      "renderQueueMs": {
+        "mean": 0.054,
+        "p50": 0.051,
+        "p95": 0.078,
+        "max": 0.141
+      },
+      "gpuWaitMs": {
+        "mean": 3.715,
+        "p50": 3.483,
+        "p95": 8.307,
+        "max": 18.662
+      },
+      "gpuCommandMs": {
+        "mean": 2.834,
+        "p50": 2.203,
+        "p95": 6.272,
+        "max": 17.878
+      },
+      "encodedFps": 58.583
+    },
+    "optimized-repeat": {
+      "samples": 898,
+      "cpuFrameMs": {
+        "mean": 16.125,
+        "p50": 15.954,
+        "p95": 22.957,
+        "max": 36.492
+      },
+      "gpuPrepareMs": {
+        "mean": 3.623,
+        "p50": 3.429,
+        "p95": 7.809,
+        "max": 16.796
+      },
+      "codecMs": {
+        "mean": 6.944,
+        "p50": 6.818,
+        "p95": 8.454,
+        "max": 9.798
+      },
+      "outputWaitMs": {
+        "mean": 0.592,
+        "p50": 0.608,
+        "p95": 1.078,
+        "max": 1.135
+      },
+      "totalMs": {
+        "mean": 11.159,
+        "p50": 10.823,
+        "p95": 15.059,
+        "max": 24.122
+      },
+      "renderQueueMs": {
+        "mean": 0.055,
+        "p50": 0.051,
+        "p95": 0.082,
+        "max": 0.126
+      },
+      "gpuWaitMs": {
+        "mean": 3.568,
+        "p50": 3.374,
+        "p95": 7.728,
+        "max": 16.741
+      },
+      "gpuCommandMs": {
+        "mean": 2.719,
+        "p50": 2.185,
+        "p95": 5.706,
+        "max": 16.201
+      },
+      "encodedFps": 59.857
+    },
+    "control-repeat": {
+      "samples": 896,
+      "cpuFrameMs": {
+        "mean": 14.687,
+        "p50": 14.417,
+        "p95": 21.814,
+        "max": 32.07
+      },
+      "gpuPrepareMs": {
+        "mean": 11.738,
+        "p50": 11.917,
+        "p95": 20.025,
+        "max": 29.267
+      },
+      "codecMs": {
+        "mean": 6.458,
+        "p50": 6.211,
+        "p95": 8.099,
+        "max": 11.274
+      },
+      "outputWaitMs": {
+        "mean": 8.135,
+        "p50": 8.145,
+        "p95": 15.483,
+        "max": 26.429
+      },
+      "totalMs": {
+        "mean": 26.331,
+        "p50": 25.418,
+        "p95": 38.118,
+        "max": 48.269
+      },
+      "renderQueueMs": {
+        "mean": 0.056,
+        "p50": 0.053,
+        "p95": 0.078,
+        "max": 0.139
+      },
+      "gpuWaitMs": {
+        "mean": 11.682,
+        "p50": 11.861,
+        "p95": 19.973,
+        "max": 29.221
+      },
+      "gpuCommandMs": {
+        "mean": 2.884,
+        "p50": 1.463,
+        "p95": 9.085,
+        "max": 17.957
+      },
+      "encodedFps": 59.754
+    }
+  },
+  "optimizations": [
+    "Commit the Unity Metal command buffer after GPU stereo packing/IOSurface staging event instead of waiting for later frame submission",
+    "Drain native encoded output and enqueue SRTP frames on a dedicated managed thread instead of once per main-thread Update",
+    "Join output worker before disposing transport/encoder; bounded telemetry queue; concurrent frame-pose lookup"
+  ],
+  "validation": {
+    "nativeUnity": {
+      "passed": true,
+      "unityNativeFrames": 196,
+      "checks": 252,
+      "noAppBuild": true,
+      "headsetValidated": false,
+      "error": {
+        "message": ""
+      }
+    },
+    "transport": {
+      "passed": true,
+      "checks": 176,
+      "nativeSrtp": true,
+      "udpLoopback": true,
+      "headsetValidated": false
+    },
+    "androidCSharpCompile": true,
+    "nativePluginsCompiled": [
+      "macOS arm64",
+      "Android arm64"
+    ]
+  },
+  "appBuilt": false,
+  "appInstalled": false,
+  "finalMode": {
+    "workerDrain": true,
+    "earlyCommit": true
+  },
+  "limits": [
+    "These intervals do not include capture camera CPU work preceding submission, network/decode or XR compositor/display scanout",
+    "Rokid still reports roughly 31-36 texture updates/s and 37-44 decoded frames/s; host latency improvement does not establish stable end-to-end 60fps",
+    "Application heartbeat RTT includes endpoint scheduling and is not a pure Wi-Fi ping measurement",
+    "Existing device logs cannot separate RTP frame loss, decoder input queueing and hardware decode time"
+  ],
+  "clientTelemetryWindow": "Device log captured through 21:14:38 Asia/Shanghai during the A/B session; later wireless ADB reads timed out. Do not treat that earlier window as a fresh post-test measurement.",
+  "references": [
+    "https://developer.apple.com/documentation/metal/mtlcommandbuffer/gpustarttime",
+    "https://developer.apple.com/documentation/metal/mtlcommandbuffer/addcompletedhandler(_:)"
+  ],
+  "telemetryAvailability": "Latest Android log read timed out; residual client figures refer to captured A/B-period samples, not a later fresh sample."
+}

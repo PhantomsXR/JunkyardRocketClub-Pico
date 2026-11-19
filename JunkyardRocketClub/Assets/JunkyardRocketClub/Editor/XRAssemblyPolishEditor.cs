@@ -13,7 +13,6 @@ namespace JunkyardRocketClub.Editor
     public static partial class XRHologramEditor
     {
         const string FinishFolder="Assets/JunkyardRocketClub/Resources/XRAssembly/Finishes";
-        [MenuItem("Junkyard Rocket Club/XR Hologram/Refine authored workshop (no build)")]
         public static void PolishAssemblyScene()
         {
             if(EditorApplication.isPlaying)throw new InvalidOperationException("Leave Play Mode before refining the authored scene.");

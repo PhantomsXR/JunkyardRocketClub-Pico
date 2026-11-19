@@ -1,0 +1,36 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Collections.Generic;
+using UnityEditor;
+using UnityEditor.iOS.Xcode;
+using XRObserver.Recording.Editor;
+static class IOSLinkTests
+{
+ static void Check(bool value,string message){if(!value)throw new Exception(message);Console.WriteLine("PASS "+message);}
+ static void Main(string[] args)
+ {
+  string root=args[0];Directory.CreateDirectory(Path.Combine(root,"Unity-iPhone.xcodeproj"));
+  var project=new PBXProject();project.ReadFromString(@"{archiveVersion=1;classes={};objectVersion=56;objects={
+AAAAAAAAAAAAAAAAAAAAAAAA={isa=PBXProject;buildConfigurationList=DDDDDDDDDDDDDDDDDDDDDDDD;compatibilityVersion=""Xcode 14.0"";developmentRegion=en;knownRegions=(en,Base);mainGroup=BBBBBBBBBBBBBBBBBBBBBBBB;productRefGroup=CCCCCCCCCCCCCCCCCCCCCCCC;projectDirPath="""";projectRoot="""";targets=();};
+BBBBBBBBBBBBBBBBBBBBBBBB={isa=PBXGroup;children=(CCCCCCCCCCCCCCCCCCCCCCCC);sourceTree=""<group>"";};
+CCCCCCCCCCCCCCCCCCCCCCCC={isa=PBXGroup;children=();name=Products;sourceTree=""<group>"";};
+DDDDDDDDDDDDDDDDDDDDDDDD={isa=XCConfigurationList;buildConfigurations=(EEEEEEEEEEEEEEEEEEEEEEEE,FFFFFFFFFFFFFFFFFFFFFFFF);defaultConfigurationIsVisible=0;defaultConfigurationName=Release;};
+EEEEEEEEEEEEEEEEEEEEEEEE={isa=XCBuildConfiguration;buildSettings={};name=Debug;};
+FFFFFFFFFFFFFFFFFFFFFFFF={isa=XCBuildConfiguration;buildSettings={};name=Release;};};rootObject=AAAAAAAAAAAAAAAAAAAAAAAA;}");
+  project.AddTarget("Unity-iPhone","app","com.apple.product-type.application");string target=project.AddTarget("UnityFramework","framework","com.apple.product-type.framework");project.AddSourcesBuildPhase(target);project.AddFrameworksBuildPhase(target);
+  string[] sources={"ObserverVideo.mm","ObserverPhotos.mm","ThirdParty.mm"};
+  foreach(string name in sources)
+  {string relative="Libraries/Plugins/iOS/"+name;Directory.CreateDirectory(Path.GetDirectoryName(Path.Combine(root,relative)));File.WriteAllText(Path.Combine(root,relative),"");string guid=project.AddFile(relative,relative,PBXSourceTree.Source);project.AddFileToBuild(target,guid);project.SetCompileFlagsForFile(target,guid,new List<string>{"-fno-objc-arc","-DKEEP"});}
+  project.WriteToFile(Path.Combine(root,"Unity-iPhone.xcodeproj/project.pbxproj"));
+  var info=new PlistDocument();info.root.SetString("NSPhotoLibraryAddUsageDescription","保留项目已有相册文案");info.root.SetString("CFBundleDisplayName","JRC");info.WriteToFile(Path.Combine(root,"Info.plist"));
+  ObserverRecordingIOSLink.Link(BuildTarget.iOS,root);ObserverRecordingIOSLink.Link(BuildTarget.iOS,root);
+  project.ReadFromFile(PBXProject.GetPBXProjectPath(root));
+  foreach(string name in sources)
+  {string guid=project.FindFileGuidByProjectPath("Libraries/Plugins/iOS/"+name);var flags=project.GetCompileFlagsForFile(target,guid);Check(flags.Contains("-DKEEP")&&(name=="ThirdParty.mm"?flags.Contains("-fno-objc-arc")&&!flags.Contains("-fobjc-arc"):flags.Contains("-fobjc-arc")&&!flags.Contains("-fno-objc-arc")),name+" compile flags are scoped correctly");}
+  foreach(string name in new[]{"AVFoundation.framework","CoreMedia.framework","CoreVideo.framework","AudioToolbox.framework","Photos.framework"})Check(project.ContainsFramework(target,name),name+" linked");
+  info.ReadFromFile(Path.Combine(root,"Info.plist"));Check(info.root.values["NSPhotoLibraryAddUsageDescription"].AsString()=="保留项目已有相册文案"&&info.root.values["CFBundleDisplayName"].AsString()=="JRC","Existing application permission text and display name remain intact");
+ }
+}
+namespace UnityEditor{public enum BuildTarget{iOS,StandaloneOSX}}
+namespace UnityEditor.Callbacks{public sealed class PostProcessBuildAttribute:Attribute{public PostProcessBuildAttribute(int order){}}}

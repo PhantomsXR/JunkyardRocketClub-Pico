@@ -54,7 +54,12 @@ Shader "Growth/Surface"
 		
 
 		HLSLINCLUDE
+		// Mobile includes GLES3, which the ASE template supports at target 3.5.
+		#if defined(SHADER_API_MOBILE)
+		#pragma target 3.5
+		#else
 		#pragma target 4.5
+		#endif
 		#pragma prefer_hlslcc gles
 		// ensure rendering platforms toggle list is visible
 

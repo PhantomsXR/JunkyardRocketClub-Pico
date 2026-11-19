@@ -1,0 +1,170 @@
+{
+  "openCv": "4.14.0",
+  "syntheticLens": {
+    "rmsPixels": 0.17563595237381377,
+    "maximumRelativeFocalError": 0.0020123416927773086
+  },
+  "sameIdAmbiguityRejected": true,
+  "scenarios": [
+    {
+      "orientation": "horizontal",
+      "intendedPhysicalMount": "Plane flat, camera diagonally above",
+      "first": {
+        "frame": 8,
+        "state": "locked",
+        "markerRmsPixels": 0.21662635817592304,
+        "maxCheckPointErrorPixels": 1.1464735454233277
+      },
+      "occluded": {
+        "frame": 36,
+        "state": "tag_hidden",
+        "markerRmsPixels": 0.21662635817592304,
+        "maxCheckPointErrorPixels": 1.1464735454233277
+      },
+      "relocked": {
+        "frame": 71,
+        "state": "locked",
+        "markerRmsPixels": 0.24144587256826558,
+        "maxCheckPointErrorPixels": 0.34345252189542436
+      },
+      "referencePointsInUnity": [
+        [
+          0.0,
+          0.0005,
+          0.0
+        ],
+        [
+          -0.115,
+          0.0005,
+          0.045
+        ],
+        [
+          0.115,
+          0.0005,
+          -0.065
+        ],
+        [
+          0.084,
+          0.028,
+          0.05
+        ]
+      ],
+      "unity": {
+        "firstMaxProjectionErrorPixels": 1.146474838256836,
+        "movedMaxProjectionErrorPixels": 0.34345543384552,
+        "firstDisplayedLockSeconds": 0.2939999579999997,
+        "holdsDuringOcclusion": true,
+        "invalidatesAndRelocks": true,
+        "checksActualRender": true,
+        "observerReferenceReady": true,
+        "graphicsDevice": "Metal"
+      },
+      "render": "horizontal-overlay.png"
+    },
+    {
+      "orientation": "vertical",
+      "intendedPhysicalMount": "Plane upright, camera oblique and slightly above",
+      "first": {
+        "frame": 8,
+        "state": "locked",
+        "markerRmsPixels": 0.23919555092843764,
+        "maxCheckPointErrorPixels": 0.5383765081001662
+      },
+      "occluded": {
+        "frame": 36,
+        "state": "tag_hidden",
+        "markerRmsPixels": 0.23919555092843764,
+        "maxCheckPointErrorPixels": 0.5383765081001662
+      },
+      "relocked": {
+        "frame": 71,
+        "state": "locked",
+        "markerRmsPixels": 0.2511986973682386,
+        "maxCheckPointErrorPixels": 0.7597425930773234
+      },
+      "referencePointsInUnity": [
+        [
+          0.0,
+          0.0005,
+          0.0
+        ],
+        [
+          -0.115,
+          0.0005,
+          0.045
+        ],
+        [
+          0.115,
+          0.0005,
+          -0.065
+        ],
+        [
+          0.084,
+          0.028,
+          0.05
+        ]
+      ],
+      "unity": {
+        "firstMaxProjectionErrorPixels": 0.5382824540138245,
+        "movedMaxProjectionErrorPixels": 0.7596968412399292,
+        "firstDisplayedLockSeconds": 0.27628079200000055,
+        "holdsDuringOcclusion": true,
+        "invalidatesAndRelocks": true,
+        "checksActualRender": true,
+        "observerReferenceReady": true,
+        "graphicsDevice": "Metal"
+      },
+      "render": "vertical-overlay.png"
+    }
+  ],
+  "scope": "Single-marker fixed RGB sample imported through Unity Package Manager in a project without JRC assets",
+  "input": "Synthetic images and video with synthetic lens distortion. Pose and reprojection numbers are not physical camera accuracy.",
+  "imagePixels": [
+    960,
+    540
+  ],
+  "renderPipeline": "Built-in",
+  "unityVersion": "6000.6.5f1",
+  "tag": {
+    "family": "tag36h11",
+    "id": 7,
+    "measuredEdgeMetres": 0.08
+  },
+  "playMode": {
+    "total": 2,
+    "passed": 2,
+    "failed": 0
+  },
+  "editMode": {
+    "total": 80,
+    "passed": 80,
+    "failed": 0
+  },
+  "physicalCamera": {
+    "detected": false,
+    "verified": false,
+    "method": [
+      "macOS system_profiler",
+      "FFmpeg AVFoundation device list"
+    ]
+  },
+  "protectedFilesUnchanged": 348,
+  "jrcCardHashesUnchanged": {
+    "Resources/XRShared/WorkshopCard.asset": "85a47d165c976e5de8645f20ffcd24bdd8ca9a5c7e9a9abd5133705a3765d63d",
+    "Resources/XRShared/WorkshopCardImages.asset": "9db122c1dbeab1bb12c801126cc383371ba83ba28e706b54e5ef61c714b947b2",
+    "Runtime/XR/XRWorkshopCard.cs": "1c77e6a71474d27f1c461a1ddbe8d24cbf832e113edcd702eaa969067615d4d2"
+  },
+  "applicationBuildPerformed": false,
+  "packageArchiveCreated": false,
+  "sampleFileSha256": {
+    "FixedCameraAprilTag.unity": "c7d505875ba955a343695004e57f5e1bf9d526327a6931897e7a27fcd10fe46f",
+    "AprilTagReference.asset": "8bbd504c1a0e45ddb089079e17f6b5f3f2127af6eddfe8f8ae22157bc20ee0dc",
+    "AprilTag-36h11-7-80mm.svg": "f2ee7d2a671652dc5eb491fe5be983827f413cbde41d14737687cb16d315bc35",
+    "FixedCameraAprilTagSample.cs": "a8350df2d3ddbc6593419dff0492748d8919ede20d3802b5b53ff201351ed426",
+    "FixedCameraFeed.cs": "1ef7eaca23e312bebab0fbcf8441fb520fb1510de2e4f501980eb504ed2b2060",
+    "FixedCameraBackground.shader": "9dda30d736df51c5e3f261b1b6065dae0cb4d50ad2bab752a2b89f7d2b0cca33",
+    "FixedCameraOverlay.shader": "cd5ccecf1d7336b19a55d7e5272df03926f2c75b176078256aa00bb8ac8b40c7",
+    "Tools/fixed_camera.py": "5e29ad0469f24014d09f681781d502c13357f00bba5702d408ebc1d36a40ee1f",
+    "README.md": "11eed837bc16d39951e237686f1338a5d429f3fbd99d818fed06e595a7ca5b72"
+  }
+}

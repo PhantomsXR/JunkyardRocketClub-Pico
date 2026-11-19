@@ -1,0 +1,17 @@
+{
+    "passed": true,
+    "buildRun": false,
+    "headsetValidated": false,
+    "unity": "6000.6.5f1",
+    "error": "",
+    "checks": [
+        "Remote runtime compiles as an independent package assembly",
+        "Remote core has no game or Observer assembly dependency",
+        "Streaming shader is available: Hidden/JRCRemote/PackStereo",
+        "Streaming shader is available: Hidden/JRCRemote/DisplayStereo",
+        "Dedicated Rokid Remote client scene exists",
+        "Dedicated client profile contains only its client scene",
+        "Client profile retains Rokid loader selection and isolated role",
+        "Existing FOV logic can read opt-in remote asymmetric projections"
+    ]
+}

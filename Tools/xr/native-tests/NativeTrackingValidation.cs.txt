@@ -1,0 +1,94 @@
+using System;
+using System.Collections.Generic;
+using PhantomLab.Remote;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
+using UnityEngine.InputSystem.LowLevel;
+using UnityEngine.XR.Hands;
+using UnityEngine.XR.Hands.ProviderImplementation;
+
+public sealed class CaptureFixtureSubsystem : XRHandSubsystem
+{
+    public void Submit(RemoteTracking tracking){((RemoteHandProvider)provider).Tracking=tracking;TryUpdateHands(UpdateType.Dynamic);}
+}
+public static class NativeTrackingValidation
+{
+    public static RemoteTracking Captured {get;private set;}
+    static CaptureFixtureSubsystem Create(string id,bool common=false)
+    {
+        XRHandSubsystemDescriptor.Register(new XRHandSubsystemDescriptor.Cinfo{id=id,providerType=typeof(RemoteHandProvider),subsystemTypeOverride=typeof(CaptureFixtureSubsystem),supportsAimPose=common,supportsGripPose=common,supportsPinchValue=common,supportsGraspValue=common});
+        var descriptors=new List<XRHandSubsystemDescriptor>();SubsystemManager.GetSubsystemDescriptors(descriptors);
+        foreach(var d in descriptors)if(d.id==id){var s=(CaptureFixtureSubsystem)d.Create();s.Start();return s;}
+        throw new Exception("Fixture descriptor missing");
+    }
+    static RemoteTracking Skeleton(bool left,bool right,float gap=.2f)
+    {
+        var t=new RemoteTracking();
+        void Hand(RemoteHand h,bool tracked,float x){h.tracked=tracked;h.grip=new Pose(new Vector3(x,1.4f,.3f),Quaternion.identity);h.aim=h.grip;h.jointMask=tracked?0x03ffffffu:0;for(int i=0;i<26;i++)h.joints[i]=h.grip;h.joints[XRHandJointID.ThumbTip.ToIndex()]=new Pose(h.grip.position+Vector3.right*gap,Quaternion.identity);}
+        Hand(t.left,left,-.2f);Hand(t.right,right,.2f);return t;
+    }
+    static void Controls(InputDevice device,bool tracked,bool pressed,Pose pose)
+    {
+        using(var snapshot=StateEvent.From(device,out var e))
+        {
+            device.GetChildControl<ButtonControl>("devicePose/isTracked").WriteValueIntoEvent(tracked?1f:0f,e);
+            device.GetChildControl<IntegerControl>("devicePose/trackingState").WriteValueIntoEvent(tracked?3:0,e);
+            device.GetChildControl<Vector3Control>("devicePose/position").WriteValueIntoEvent(pose.position,e);
+            device.GetChildControl<QuaternionControl>("devicePose/rotation").WriteValueIntoEvent(pose.rotation,e);
+            device.GetChildControl<ButtonControl>("TriggerButton").WriteValueIntoEvent(pressed?1f:0f,e);
+            device.GetChildControl<ButtonControl>("GripButton").WriteValueIntoEvent(pressed?1f:0f,e);
+            InputSystem.QueueEvent(e);
+        }
+        InputSystem.Update();
+    }
+    public static void Run(Action<bool,string> check)
+    {
+        var oldFocus=InputSystem.settings.editorInputBehaviorInPlayMode;InputSystem.settings.editorInputBehaviorInPlayMode=InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
+        var camera=new GameObject("Capture fixture camera").AddComponent<Camera>();camera.enabled=false;
+        CaptureFixtureSubsystem idle=null,left=null,right=null,common=null;InputDevice device=null;RemoteTracking pressedSnapshot=null;
+        try
+        {
+            idle=Create("Capture.Idle");idle.Submit(new RemoteTracking());
+            left=Create("Capture.Left");left.Submit(Skeleton(true,false));
+            right=Create("Capture.Right");right.Submit(Skeleton(false,true));
+            InputSystem.RegisterLayout(@"{""name"":""CaptureRokidHand"",""controls"":[{""name"":""devicePose"",""layout"":""Pose"",""offset"":4},{""name"":""TriggerButton"",""layout"":""Button"",""offset"":0},{""name"":""GripButton"",""layout"":""Button"",""offset"":1}]}");
+            device=InputSystem.AddDevice("CaptureRokidHand");InputSystem.SetDeviceUsage(device,UnityEngine.InputSystem.CommonUsages.RightHand);
+            var aim=new Pose(new Vector3(.25f,1.2f,.8f),Quaternion.Euler(0,35,0));Controls(device,true,true,aim);
+            using(var source=new RemoteTrackingSource(camera,camera.transform))
+            {
+                var captured=source.Capture();
+                Debug.Log("CAPTURE_DIAG device="+device.name+" enabled="+device.enabled+" tracked="+device.GetChildControl<ButtonControl>("devicePose/isTracked").ReadValue()+" trigger="+device.GetChildControl<ButtonControl>("TriggerButton").ReadValue()+" result="+captured.right.trigger+"/"+captured.right.squeeze+" aim="+captured.right.aim.position+" usages="+string.Join(",",device.usages));
+                check(captured.left.tracked&&captured.right.tracked&&captured.left.jointMask==0x03ffffff&&captured.right.jointMask==0x03ffffff,"Capture skips idle provider and combines independent left/right providers");
+                check(!(device is UnityEngine.InputSystem.XR.XRController)&&captured.right.trigger==1&&captured.right.squeeze==1,"Rokid binary pinch/grip captured from a non-XRController device");
+                check(Vector3.Distance(captured.right.aim.position,aim.position)<.001f&&Quaternion.Angle(captured.right.aim.rotation,aim.rotation)<.01f,"Rokid devicePose preserved as interaction aim instead of wrist");
+                var decoded=RemoteWire.DecodeTracking(RemoteWire.Encode(captured));pressedSnapshot=decoded;pressedSnapshot.headTracked=true;Captured=decoded;check(decoded.right.trigger==1&&Vector3.Distance(decoded.right.aim.position,aim.position)<.001f,"Native gesture and aim survive tracking wire serialization");
+                // Joint distance suggests a pinch, but the runtime explicitly released it.
+                right.Submit(Skeleton(false,true,.005f));Controls(device,true,false,aim);captured=source.Capture();
+                check(captured.right.trigger==0&&captured.right.squeeze==0,"Runtime release overrides joint-distance heuristic and clears both gestures");
+                Controls(device,false,true,aim);captured=source.Capture();check(captured.right.trigger>.9f&&captured.right.aim.position!=aim.position,"Untracked native actions ignored; valid skeleton retains geometric fallback");
+                right.Submit(new RemoteTracking());Controls(device,true,true,aim);captured=source.Capture();
+                check(!captured.right.tracked&&captured.right.trigger==0&&captured.right.jointMask==0,"Lost skeleton cannot replay a stale native pinch");
+            }
+            InputSystem.RemoveDevice(device);device=null;
+            InputSystem.RegisterLayout(@"{""name"":""CaptureRokidButtons"",""controls"":[{""name"":""TriggerButton"",""layout"":""Button"",""offset"":0},{""name"":""GripButton"",""layout"":""Button"",""offset"":1}]}");
+            device=InputSystem.AddDevice("CaptureRokidButtons");InputSystem.SetDeviceUsage(device,UnityEngine.InputSystem.CommonUsages.RightHand);right.Submit(Skeleton(false,true,.2f));
+            using(var source=new RemoteTrackingSource(camera,camera.transform))
+            {
+                using(var state=StateEvent.From(device,out var e)){device.GetChildControl<ButtonControl>("TriggerButton").WriteValueIntoEvent(1f,e);device.GetChildControl<ButtonControl>("GripButton").WriteValueIntoEvent(1f,e);InputSystem.QueueEvent(e);}InputSystem.Update();
+                var captured=source.Capture();check(captured.right.trigger==1&&captured.right.squeeze==1,"Rokid button-only layout uses the matching tracked skeleton as authority");
+                right.Submit(Skeleton(false,true,.005f));using(var state=StateEvent.From(device,out var e)){device.GetChildControl<ButtonControl>("TriggerButton").WriteValueIntoEvent(0f,e);device.GetChildControl<ButtonControl>("GripButton").WriteValueIntoEvent(0f,e);InputSystem.QueueEvent(e);}InputSystem.Update();
+                captured=source.Capture();check(captured.right.trigger==0&&captured.right.squeeze==0,"Rokid button-only layout releases despite close finger joints");
+            }
+            InputSystem.RemoveDevice(device);device=null;left.Stop();left.Destroy();left=null;right.Stop();right.Destroy();right=null;idle.Stop();idle.Destroy();idle=null;
+            common=Create("Capture.Common",true);var native=Skeleton(false,true,.2f);native.right.trigger=.95f;native.right.squeeze=.8f;native.right.aim=aim;common.Submit(native);
+            using(var source=new RemoteTrackingSource(camera,camera.transform)){var captured=source.Capture();check(captured.right.trigger>.9f&&captured.right.squeeze>.7f&&Vector3.Distance(captured.right.aim.position,aim.position)<.001f,"XR common gestures preserve runtime pinch, grip and aim without controller assumptions");}
+        }
+        finally
+        {
+            if(device!=null&&device.added)InputSystem.RemoveDevice(device);
+            foreach(var s in new[]{idle,left,right,common})if(s!=null){s.Stop();s.Destroy();}
+            InputSystem.RemoveLayout("CaptureRokidHand");InputSystem.RemoveLayout("CaptureRokidButtons");UnityEngine.Object.Destroy(camera.gameObject);InputSystem.settings.editorInputBehaviorInPlayMode=oldFocus;
+        }
+    }
+}

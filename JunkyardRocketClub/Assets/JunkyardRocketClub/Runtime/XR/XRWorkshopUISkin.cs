@@ -12,7 +12,7 @@ namespace JunkyardRocketClub
         int paletteRevision=int.MinValue,libraryRevision=int.MinValue;
         bool previousContrast,previousTransparency,previousMotion;
         public XRUIColorPaletteLibrary PaletteLibrary=>paletteLibrary;
-        public XRUIColorPalette ActivePalette=>paletteLibrary&&paletteLibrary.Active?paletteLibrary.Active:fallbackPalette;
+        public XRUIColorPalette ActivePalette=>XRDisplayPolicy.Palette(paletteLibrary&&paletteLibrary.Active?paletteLibrary.Active:fallbackPalette);
         bool ReducedTransparency=>S.progress!=null&&S.progress.data.uiReduceTransparency;
         bool Opaque=>HighContrast||ReducedTransparency||ActivePalette&&ActivePalette.solidSurfaces;
         Color ColorFor(XRUIColorRole role)=>role==XRUIColorRole.PressureSafe||role==XRUIColorRole.PressureWarning||role==XRUIColorRole.PressureDanger||(int)role>=(int)XRUIColorRole.WindowSurface?ActivePalette.Resolve(role,HighContrast,ReducedTransparency):MinimalColor(role);

@@ -1,0 +1,21 @@
+{
+  "scope": "Multiplayer phase dialog presentation; no changes to the existing ring layout or animation sources",
+  "results": {
+    "dialogs-verification.json": {
+      "passed": true,
+      "count": 173
+    },
+    "dialogs-member-verification.json": {
+      "passed": true,
+      "count": 85
+    },
+    "dialogs-real-lan-verification.json": {
+      "passed": true,
+      "count": 20
+    }
+  },
+  "opticalVACVerified": false,
+  "opticalValidationNote": "Functional Editor tests do not establish vergence-accommodation comfort. Rokid Max Pro optical focal plane is not verified; further comfort parameter changes are paused.",
+  "tabletopMorePanelPositionChanged": false,
+  "noBuild": true
+}

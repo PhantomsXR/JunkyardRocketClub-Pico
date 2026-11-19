@@ -1,0 +1,42 @@
+{
+  "decodedPayload": "spatial-anchor:v1:001",
+  "pixels": [
+    2100,
+    1480
+  ],
+  "qrCornersPixels": [
+    [
+      [
+        1470.0,
+        490.0
+      ],
+      [
+        1969.0,
+        490.0
+      ],
+      [
+        1969.0,
+        989.0
+      ],
+      [
+        1470.0,
+        989.0
+      ]
+    ]
+  ],
+  "registeredInProject": false,
+  "deviceTrackingValidated": false,
+  "decodedAtWidth1050": true,
+  "decodedAtWidth700": true,
+  "arcoreImageReferenceQualityScore": 100,
+  "arcoreFullCardQualityScore": 20,
+  "scoreScale": [
+    0,
+    100
+  ],
+  "imageReferenceIsExactCardCrop": true,
+  "referenceImageRegistrationUsesLeftCrop": true,
+  "initialArtworkScore": 15,
+  "finalArtworkScore": 100,
+  "note": "The QR decoder checks passed at widths 2100, 1050 and 700 pixels. ARCore image quality is assessed on the dedicated left reference crop; the full card is unsuitable as a natural-image reference because of the sharp repeating QR pattern. A high reference score does not replace device tracking tests."
+}

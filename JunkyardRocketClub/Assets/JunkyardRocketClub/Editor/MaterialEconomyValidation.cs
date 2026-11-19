@@ -12,13 +12,13 @@ namespace JunkyardRocketClub.Editor
     {
         [Serializable] sealed class Result {public bool passed;public string error;public List<string> checks=new List<string>();}
         static string Request=>Path.GetFullPath("Library/MaterialEconomyRequest.json");
-        static string Folder=>Path.GetFullPath(SessionState.GetBool("JRC.CareerAudit",false)?"../Design/CareerAudit20261110":"../Design/SuppliesV1");
+        static string Folder=>Path.GetFullPath(SessionState.GetBool("JRC.Landing25",false)?"../Design/Landing25Audit20261117":SessionState.GetBool("JRC.TrialIncome",false)?"../Design/TrialIncome20261111":SessionState.GetBool("JRC.CareerAudit",false)?"../Design/CareerAudit20261110":"../Design/SuppliesV1");
         static MaterialEconomyValidation(){EditorApplication.update+=Poll;EditorApplication.playModeStateChanged+=PlayState;}
         static void Poll()
         {
             if(EditorApplication.isCompiling||EditorApplication.isUpdating||!File.Exists(Request))return;
             string command=File.ReadAllText(Request).Trim();File.Delete(Request);
-            if(command=="career-regression")RunCareerRegression();else if(command=="career-ledger")RunCareerLedger();else if(command=="career-probe"||command=="career-refine"||command=="career"){SessionState.SetBool("JRC.CareerAudit",true);SessionState.SetBool("JRC.CareerAudit.Probe",command!="career");SessionState.SetBool("JRC.CareerAudit.Refine",command=="career-refine");StartFlights();}else if(command=="supply-rules")SuppliesRules();else if(command=="rules")Rules();else if(command=="flight")StartFlights();else if(command=="pad-stress"){SessionState.SetBool("JRC.Supplies.PadStress",true);StartFlights();}else if(command=="balance-before"||command=="balance")AuditBalance(command=="balance");
+            if(command=="landing25-ledger")RunLanding25Ledger();else if(command=="landing25-regression")RunLanding25Regression();else if(command=="landing25"){SessionState.SetBool("JRC.Landing25",true);StartFlights();}else if(command=="trial-ledger")RunTrialLedger();else if(command=="trial-regression")RunTrialRegression();else if(command=="trial-flight"){SessionState.SetBool("JRC.TrialIncome",true);StartFlights();}else if(command=="career-regression")RunCareerRegression();else if(command=="career-ledger")RunCareerLedger();else if(command=="career-probe"||command=="career-refine"||command=="career"){SessionState.SetBool("JRC.CareerAudit",true);SessionState.SetBool("JRC.CareerAudit.Probe",command!="career");SessionState.SetBool("JRC.CareerAudit.Refine",command=="career-refine");StartFlights();}else if(command=="supply-rules")SuppliesRules();else if(command=="rules")Rules();else if(command=="flight")StartFlights();else if(command=="pad-stress"){SessionState.SetBool("JRC.Supplies.PadStress",true);StartFlights();}else if(command=="balance-before"||command=="balance")AuditBalance(command=="balance");
         }
         [MenuItem("Junkyard Rocket Club/Validation/Materials V3 inventory rules (no build)")]
         public static void Rules()
@@ -48,7 +48,7 @@ namespace JunkyardRocketClub.Editor
                 {wallet.data.contracts.Clear();wallet.data.contracts.Add(new ClubContract{id="fixture-"+kind,kind=kind});wallet.data.activeContract="fixture-"+kind;wallet.EnsureContracts();}
                 Check(catalog.Length==47&&catalog.Select(d=>d.id).Distinct().Count()==47,"Forty-five existing materials plus two consumables keep distinct stable IDs");
                 Check(ClubMaterialCatalog.All.All(d=>d.price>0&&D(d.id).price==d.price),"Catalog and inventory share positive physical unit prices");
-                Check(ClubEconomyRules.Active.flightCoins==0&&ClubEconomyRules.Active.operatingCoins==1,"Ordinary flights pay one operating coin and mint no baseline gold");
+                Check(ClubEconomyRules.Active.flightCoins==ClubEconomyRules.Active.operatingCoins&&ClubEconomyRules.Active.operatingCoins==1,"Valid measured flights can recover at most their one paid operating coin");
                 Check(D("B09").capacity==D("B04").capacity&&D("B09").mass>D("B04").mass&&D("B09").strength>D("B04").strength,"Thick bottle trades extra mass for strength at equal volume");
                 Check(D("B10").mass<D("B02").mass&&D("B10").strength<D("B02").strength,"Ultralight bottle sacrifices pressure tolerance");
                 Check(D("F07").finArea>D("F01").finArea&&D("F07").drag>D("F01").drag,"Foam fins trade greater stabilizing area for greater drag");
@@ -65,12 +65,12 @@ namespace JunkyardRocketClub.Editor
                 Check(quote.materials==0&&quote.Total==1&&balance==fresh.data.coins,"Quoting or cancelling an affordable flight does not spend cash or material");
                 Start(fresh,first);Check(fresh.data.coins==34&&fresh.StockCount("B02")==0&&fresh.StockCount("F01")==0,"Takeoff charges one operating coin and checks out each physical instance");
                 Check(!fresh.BeginMaterialFlight(first,out _)&&fresh.data.coins==34,"A duplicate launch cannot charge twice");
-                Recover(first);Check(fresh.SettleEconomy(first,catalog)==0&&fresh.data.coins==34&&fresh.StockCount("B02")==1&&fresh.StockCount("F01")==3,"Complete recovery returns stock without a cash refund or baseline reward");
+                Recover(first);Check(fresh.SettleEconomy(first,catalog)==1&&fresh.data.coins==35&&fresh.StockCount("B02")==1&&fresh.StockCount("F01")==3,"Complete measured recovery returns stock and offsets exactly the operating fee");
                 Check(fresh.SelectedContract.progress==1,"A qualifying paid flight advances the selected commission");
                 balance=fresh.data.coins;int stock=fresh.StockCount("B02");Check(fresh.SettleEconomy(first,catalog)==0&&fresh.data.coins==balance&&fresh.StockCount("B02")==stock,"Repeated settlement duplicates neither gold nor material returns");
                 var second=Flight();Start(fresh,second);Recover(second);second.CaptureClubComparison(first,catalog);
-                Check(fresh.SettleEconomy(second,catalog)==24&&fresh.data.coins==57&&fresh.Owns(D("J01")),"Two recovered paid repeats earn 24 commission coins, net 22 after operating costs");
-                Check(first.economyReward.contract==0&&second.economyReward.contract==24,"Each archived report keeps its own income receipt");
+                Check(fresh.SettleEconomy(second,catalog)==23&&fresh.data.coins==57&&fresh.Owns(D("J01")),"Two recovered repeats earn 24 total including measurement pay, net 22 after operating costs");
+                Check(first.economyReward.contract==0&&second.economyReward.contract==22,"Each archived report keeps its own income receipt");
                 var purchase=Wallet("purchase");Check(purchase.Buy(D("B02"))&&purchase.StockCount("B02")==2&&purchase.data.coins==30,"Buying a known starter material purchases another physical copy");
                 Check(purchase.Buy(D("B02"))&&purchase.StockCount("B02")==3&&purchase.data.coins==25,"A later purchase buys another item instead of returning a permanent-license no-op");
                 Check(!purchase.BuyMaterial("B02",-1)&&!purchase.BuyMaterial("B02",100)&&!purchase.BuyMaterial("unknown",1),"Invalid quantities and material IDs cannot change stock");
@@ -80,7 +80,7 @@ namespace JunkyardRocketClub.Editor
                 var replacement=Flight();var bill=crash.QuoteMaterials(replacement.materials);
                 Check(bill.materials==5&&bill.Total==6,"Repair quote charges only the missing bottle plus one operating coin");
                 Check(!crash.BeginMaterialFlight(replacement,out _)&&crash.data.coins==34,"Unapproved replacement purchases cannot launch silently");
-                Start(crash,replacement);Recover(replacement);crash.SettleEconomy(replacement,catalog);Check(crash.data.coins==28,"Replacing a lost bottle costs its unit price once, without rebuilding the whole rocket");
+                Start(crash,replacement);Recover(replacement);crash.SettleEconomy(replacement,catalog);Check(crash.data.coins==29,"Replacing a lost bottle costs its unit price once, without rebuilding the whole rocket");
                 var forgery=Wallet("forged");var forged=Flight();Start(forgery,forged);Recover(forged);forged.materials.items[0].definitionId="B09";
                 Check(forgery.SettleEconomy(forged,catalog)==0&&forgery.StockCount("B09")==0&&forgery.data.pendingMaterials!=null,"A changed manifest cannot mint expensive replacement stock");
                 var interrupted=Wallet("interrupted");var inAir=Flight();Start(interrupted,inAir);

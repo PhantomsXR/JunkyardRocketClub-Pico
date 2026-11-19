@@ -1,0 +1,32 @@
+{
+  "Assets/JunkyardRocketClub/Editor/XRSharedObserverValidation.cs": {
+    "before": "65bc427b2367cda2c1155f2e80b3312331aed9582732ff8ebed51759052e3cb2",
+    "after": "f9c55d96496243fa1d1f9bb7e3318c8a0daee4374a885c6c6162ac679131512d"
+  },
+  "Assets/JunkyardRocketClub/Editor/XRWorkshopCardValidation.cs": {
+    "before": "7a6741ee03b2e29ea318a258fffad7e3087606f06661bf04103f1d6fcc4299f3",
+    "after": "c6d98c6f14be6d6b28d5082a4829f0b71194de9347f6b60e822c0e68f81891fa"
+  },
+  "Assets/JunkyardRocketClub/Runtime/Multiplayer/HeightLanSession.cs": {
+    "before": "38e94dff76c4d441d71f0324eff7b4924023926db4712577d6ea2ae090a8480b",
+    "after": "23b3c5c67ffb286d91730e1b9f8f158c1153a7361d8a23442fe583f8e2eef34f"
+  },
+  "Assets/JunkyardRocketClub/Runtime/XR/ObserverAdapter/JrcObserverContent.cs": {
+    "before": "43748afc7d3c5d5f5c799d6487aed0bd292466d7e5683b61700150e827f2d2d5",
+    "after": "52a6e42215aaea217880de8a7364b2cb2991e23d1b60905bf3fefd45bf45199e"
+  },
+  "Assets/JunkyardRocketClub/Runtime/XR/ObserverAdapter/JrcObserverFixtureSource.cs": {
+    "before": "3b0429ae2b812e7632e506c506889b761c35883f48cb8fc290c014dd81d160ba",
+    "after": "294489fc01d4c0d03d3f593a714950453cea2d958a7ba5f340c3c1bfae7609bb"
+  },
+  "Assets/JunkyardRocketClub/Runtime/XR/ObserverAdapter/JrcWorkshopObservation.cs": {
+    "before": "6c7af3d4a68fba5db7b4044170e893fb8af21bc2e1716a771d2e39ab41ceb3f2",
+    "after": "c083733264cbe3ff4f52ff4e47e462f2a017c8b11201ed591d38afd04ae1ff6d"
+  },
+  "Assets/JunkyardRocketClub/Runtime/Multiplayer/HeightLanWorkstationScenes.cs": {
+    "after": "b7ce6f113086602e02a28a16f31ebd362b667cc9ebc3549213b5e4c60d51d4c1"
+  },
+  "Assets/JunkyardRocketClub/Runtime/XR/ObserverAdapter/JrcRemoteWorkstations.cs": {
+    "after": "95f4f61f02af48815ce492f8a535c20da8352ef393de6b2a0a0addacd1699c2a"
+  }
+}

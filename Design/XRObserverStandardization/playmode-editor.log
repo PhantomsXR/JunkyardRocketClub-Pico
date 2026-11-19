@@ -1,0 +1,1032 @@
+Unity Editor version:    6000.6.5f1 (3ff58d469c8a)
+Branch:                  6000.6/staging
+Build type:              Release
+Batch mode:              YES
+macOS version:           Version 27.0.1 (Build 26A434)
+Darwin version:          27.0.0
+Architecture:            arm64
+Running under Rosetta:   NO
+Available memory:        16384 MB
+Date:                    2026-11-19T05:55:08Z
+VBCSCompilerPreWarmer: watching VBCSCompiler (PID 50894)
+VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 50896)
+VBCSCompiler prewarm took 2.79 ms
+[Licensing::Module] Trying to connect to existing licensing client channel...
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-nswells" at "2026-11-19T05:55:08.767625Z"
+Launching external process: /Applications/Unity/Hub/Editor/6000.6.5f1/Unity.app/Contents/Helpers/PackageManager/Server/UnityPackageManager
+
+COMMAND LINE ARGUMENTS:
+/Applications/Unity/Hub/Editor/6000.6.5f1/Unity.app/Contents/MacOS/Unity
+-batchmode
+-nographics
+-projectPath
+/private/tmp/jrc-observer-standardization-tests
+-runTests
+-testPlatform
+PlayMode
+-testResults
+/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/Design/XRObserverStandardization/playmode-tests.xml
+-logFile
+/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/Design/XRObserverStandardization/playmode-editor.log
+-job-worker-count
+2
+-background-job-worker-count
+2
+Successfully changed project path to: /private/tmp/jrc-observer-standardization-tests
+/private/tmp/jrc-observer-standardization-tests
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-remapper-allocator-initial-capacity=32768"
+    "memorysetup-temp-allocator-size-gfx=262144"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-main-allocator-mimalloc-enabled=1"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+Logging is directed to a specific file, skipping project log.
+Player connection [8484290432]  Target information:
+
+Player connection [8484290432]  * "[IP] 192.168.194.18 [Port] 55505 [Flags] 2 [Guid] 3000558428 [EditorId] 3000558428 [Version] 1048832 [Id] OSXEditor(0,NSWellsdeMac-mini.local) [Debug] 1 [PackageName] OSXEditor [ProjectName] Editor" 
+
+Player connection [8484290432]  * "[IP] 192.168.31.202 [Port] 55505 [Flags] 2 [Guid] 3000558428 [EditorId] 3000558428 [Version] 1048832 [Id] OSXEditor(0,NSWellsdeMac-mini.local) [Debug] 1 [PackageName] OSXEditor [ProjectName] Editor" 
+
+Player connection [8484290432]  * "[IP] 198.18.0.1 [Port] 55505 [Flags] 2 [Guid] 3000558428 [EditorId] 3000558428 [Version] 1048832 [Id] OSXEditor(0,NSWellsdeMac-mini.local) [Debug] 1 [PackageName] OSXEditor [ProjectName] Editor" 
+
+Player connection [8484290432] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [8484290432] Host joined alternative multi-casting on [225.0.0.222:34997]...
+JobSystem: Creating JobQueue using job-worker-count value 2
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+[Package Manager] Connected to IPC stream "Upm-50893" after 0.1 seconds.
+[Licensing::Module] Licensing is not yet initialized.
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.18.3+d7ffd15
+  Session Id:              674fefa3f39643d7b7fe055d4b365a09
+  Correlation Id:          596151c0c16b3f6a9d337b7fa55fd684
+  External correlation Id: 7295705128643711654
+  Machine Id:              yj9z3VTkhW3R5Yi6WCXwEq9vOUE=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-nswells" (connect: 0.00s, validation: 0.00s, handshake: 0.28s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-nswells-notifications" at "2026-11-19T05:55:09.0485Z"
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: ewogICJzdWJzR3JvdXAiIDogInVuaXR5IGVkaXRvciIsCiAgIm5hbWVzcGFjZSIgOiAidW5pdHlfZWRpdG9yIiwKICAidHlwZSIgOiAiRURJVE9SIiwKICAidGFnIiA6ICJVbml0eVBlcnNvbmFsXXXX
+  Product: Unity Personal Version
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.00
+[Licensing::Module] Licensing Background thread has ended after 0.28s
+[Licensing::Module] Licensing is initialized (took 0.05s).
+[Licensing::Client] Successfully resolved entitlement details
+Library Redirect Path: Library/
+Initialising UDS system complete:
+  - System type: Client
+  - Resource namespace: 0cca1f1d08bafaa67dec6765c20d9a7a
+  - Shared memory size: 1073741824
+  - Command buffer id: 1052672
+  - Command buffer size: 8192
+  - Hashmap size: 4194304
+  - Service connected: false
+Launching Unity Data Store - /Applications/Unity/Hub/Editor/6000.6.5f1/Unity.app/Contents/Helpers/Unity.DataStore 
+Unity Data Store artifact dir = Library/DataStore, working dir = /private/tmp/jrc-observer-standardization-testsUnity Data Store running and initialised
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Initialize engine version: 6000.6.5f1 (3ff58d469c8a)
+[EntityIdStore] init: VM path (explicit commit), pageSize=16384, blockCount=262144, entitiesPerBlock=1024, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path /Applications/Unity/Hub/Editor/6000.6.5f1/Unity.app/Contents/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path /private/tmp/jrc-observer-standardization-tests/Assets
+Forcing GfxDevice: Null
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+NullGfxDevice:
+    Version:  NULL 1.0 [1.0]
+    Renderer: Null Device
+    Vendor:   Unity Technologies
+Initialize mono
+Mono path[0] = '/Applications/Unity/Hub/Editor/6000.6.5f1/Unity.app/Contents/Resources/Scripting/Managed'
+Mono path[1] = '/Applications/Unity/Hub/Editor/6000.6.5f1/Unity.app/Contents/Resources/Scripting/BCLExtensions/runtime/netstandard2.1'
+Mono path[2] = '/Applications/Unity/Hub/Editor/6000.6.5f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos'
+Mono config path = '/Applications/Unity/Hub/Editor/6000.6.5f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56893
+CodeReloadManager initialized
+ImportWorker Server TCP listen port: 0
+AcceleratorClientConnectionCallback - disconnected - :0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: /Applications/Unity/Hub/Editor/6000.6.5f1/PlaybackEngines/MacStandaloneSupport/UnityEditor.OSXStandalone.Extensions.dll
+[Licensing::Client] Successfully resolved entitlement details
+Register platform support module: /Applications/Unity/Hub/Editor/6000.6.5f1/PlaybackEngines/AndroidPlayer/UnityEditor.Android.Extensions.dll
+[Licensing::Client] Successfully resolved entitlement details
+Register platform support module: /Applications/Unity/Hub/Editor/6000.6.5f1/PlaybackEngines/iOSSupport/UnityEditor.iOS.Extensions.dll
+Registered in 0.002926 seconds.
+[usbmuxd] Start listen thread
+[usbmuxd] Listen thread started
+[usbmuxd] Send listen message
+Native extension for iOS target not found
+Native extension for Android target not found
+Native extension for OSXStandalone target not found
+Package Manager log level set to [2]
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:False
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  0.334 seconds
+Domain Reload Profiling: 599ms
+	BeginReloadAssembly (60ms)
+		CreateAndSetChildDomain (17ms)
+	RebuildCommonClasses (3ms)
+	RebuildNativeTypeToScriptingClass (10ms)
+	initialDomainReloadingComplete (33ms)
+	LoadAllAssembliesAndSetupDomain (159ms)
+		LoadAssemblies (44ms)
+		TypeCache.Refresh (115ms)
+			TypeCache.ScanAssembly (107ms)
+		AnalyzeDomain (0ms)
+	FinalizeReload (335ms)
+		SetupLoadedEditorAssemblies (0ms)
+			InitializePlatformSupportModulesInManaged (35ms)
+			BeforeProcessingInitializeOnLoad (49ms)
+			ProcessInitializeOnLoadAttributes (42ms)
+			ProcessInitializeOnLoadMethodAttributes (107ms)
+[Licensing::Client] Successfully resolved entitlement details
+Application.AssetDatabase Initial Refresh Start
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 37 packages:
+  Built-in packages:
+    com.unity.modules.jsonserialize@1.0.0 (location: /private/tmp/jrc-observer-standardization-tests/Library/PackageCache/com.unity.modules.jsonserialize)
+    com.unity.modules.imgui@1.0.0 (location: /private/tmp/jrc-observer-standardization-tests/Library/PackageCache/com.unity.modules.imgui)
+    com.unity.modules.uielements@1.0.0 (location: /private/tmp/jrc-observer-standardization-tests/Library/PackageCache/com.unity.modules.uielements)
+    com.unity.modules.unitywebrequest@1.0.0 (location: /private/tmp/jrc-observer-standardization-tests/Library/PackageCache/com.unity.modules.unitywebrequest)
+    com.unity.modules.unityanalytics@1.0.0 (location: /private/tmp/jrc-observer-standardization-tests/Library/PackageCache/com.unity.modules.unityanalytics)
+    com.unity.modules.ui@1.0.0 (location: /private/tmp/jrc-observer-standardization-tests/Library/PackageCache/com.unity.modules.ui)
+    com.unity.modules.particlesystem@1.0.0 (location: /private/tmp/jrc-observer-standardization-tests/Library/PackageCache/com.unity.modules.particlesystem)
+    com.unity.modules.physics@1.0.0 (location: /private/tmp/jrc-observer-standardization-tests/Library/PackageCache/com.unity.modules.physics)
+    com.unity.modules.physics2d@1.0.0 (location: /private/tmp/jrc-observer-standardization-tests/Library/PackageCache/com.unity.modules.physics2d)
+    com.unity.modules.audio@1.0.0 (location: /private/tmp/jrc-observer-standardization-tests/Library/PackageCache/com.unity.modules.audio)
+    com.unity.modules.xr@1.0.0 (location: /private/tmp/jrc-observer-standardization-tests/Library/PackageCache/com.unity.modules.xr)
+    com.unity.modules.subsystems@1.0.0 (location: /private/tmp/jrc-observer-standardization-tests/Library/PackageCache/com.unity.modules.subsystems)
+    com.unity.modules.imageconversion@1.0.0 (location: /private/tmp/jrc-observer-standardization-tests/Library/PackageCache/com.unity.modules.imageconversion)
+    com.unity.modules.androidjni@1.0.0 (location: /private/tmp/jrc-observer-standardization-tests/Library/PackageCache/com.unity.modules.androidjni)
+    com.unity.modules.animation@1.0.0 (location: /private/tmp/jrc-observer-standardization-tests/Library/PackageCache/com.unity.modules.animation)
+    com.unity.modules.physicscore2d@1.0.0 (location: /private/tmp/jrc-observer-standardization-tests/Library/PackageCache/com.unity.modules.physicscore2d)
+    com.unity.modules.hierarchycore@1.0.0 (location: /private/tmp/jrc-observer-standardization-tests/Library/PackageCache/com.unity.modules.hierarchycore)
+  Local packages:
+    com.unity.test-framework@file:/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b (location: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b)
+    com.unity.ext.nunit@file:/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.ext.nunit@0198eae3b53e (location: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.ext.nunit@0198eae3b53e)
+    com.phantomlab.xr-observer.arfoundation@file:/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Packages/com.phantomlab.xr-observer.arfoundation (location: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Packages/com.phantomlab.xr-observer.arfoundation)
+    com.unity.inputsystem@file:/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.inputsystem@21a28c3a6c83 (location: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.inputsystem@21a28c3a6c83)
+    com.unity.xr.arfoundation@file:/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.xr.arfoundation@d57b0b4d336a (location: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.xr.arfoundation@d57b0b4d336a)
+    com.unity.mathematics@file:/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.mathematics@8306a64d0cd6 (location: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.mathematics@8306a64d0cd6)
+    com.unity.ugui@file:/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.ugui@42f0bd825000 (location: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.ugui@42f0bd825000)
+    com.unity.xr.management@file:/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.xr.management@2ad85c7dd480 (location: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.xr.management@2ad85c7dd480)
+    com.unity.xr.legacyinputhelpers@file:/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.xr.legacyinputhelpers@3f62d634f63b (location: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.xr.legacyinputhelpers@3f62d634f63b)
+    com.unity.xr.core-utils@file:/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.xr.core-utils@a8b900321199 (location: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.xr.core-utils@a8b900321199)
+    com.unity.editorcoroutines@file:/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.editorcoroutines@8cd72baa102a (location: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.editorcoroutines@8cd72baa102a)
+    com.phantomlab.xr-observer@file:/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Packages/com.phantomlab.xr-observer (location: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Packages/com.phantomlab.xr-observer)
+    com.phantomlab.xr-observer.recording@file:/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Packages/com.phantomlab.xr-observer.recording (location: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Packages/com.phantomlab.xr-observer.recording)
+    com.unity.collections@file:/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.collections@10fff0607388 (location: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.collections@10fff0607388)
+    com.unity.test-framework.performance@file:/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework.performance@54c5bd86aedb (location: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework.performance@54c5bd86aedb)
+    com.unity.nuget.mono-cecil@file:/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.nuget.mono-cecil@ecb9724e46ff (location: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.nuget.mono-cecil@ecb9724e46ff)
+    com.unity.burst@file:/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.burst@626e66ab421b (location: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.burst@626e66ab421b)
+    com.unity.render-pipelines.core@file:/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.render-pipelines.core@285af6b8c83f (location: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.render-pipelines.core@285af6b8c83f)
+    com.unity.profiling.core@file:/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.profiling.core@8a49f7027d06 (location: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.profiling.core@8a49f7027d06)
+    com.phantomlab.xr-observer.tls-bouncycastle@file:/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Packages/com.phantomlab.xr-observer.tls-bouncycastle (location: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Packages/com.phantomlab.xr-observer.tls-bouncycastle)
+[Subsystems] Looking for new subsystems at path /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.xr.arfoundation@d57b0b4d336a
+[Subsystems] Novel subsystem found at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.xr.arfoundation@d57b0b4d336a/Runtime/UnitySubsystemsManifest.json
+[Subsystems] Discovering subsystems at path /Applications/Unity/Hub/Editor/6000.6.5f1/Unity.app/Contents/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path /private/tmp/jrc-observer-standardization-tests/Assets
+[Subsystems] Discovering subsystems at path /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.xr.arfoundation@d57b0b4d336a
+[Subsystems] No descriptors matched for  examples in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.xr.arfoundation@d57b0b4d336a/Runtime/UnitySubsystemsManifest.json.
+[Subsystems] 1 'inputs' descriptors matched in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.xr.arfoundation@d57b0b4d336a/Runtime/UnitySubsystemsManifest.json
+[Subsystems] No descriptors matched for  displays in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.xr.arfoundation@d57b0b4d336a/Runtime/UnitySubsystemsManifest.json.
+[Subsystems] 1 'meshings' descriptors matched in /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.xr.arfoundation@d57b0b4d336a/Runtime/UnitySubsystemsManifest.json
+[Package Manager] Done registering packages in 0.01 seconds
+[Package Manager] Done resolving packages in 5.02 seconds
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 37 packages:
+  Built-in packages:
+    com.unity.modules.jsonserialize@1.0.0 (location: /private/tmp/jrc-observer-standardization-tests/Library/PackageCache/com.unity.modules.jsonserialize)
+    com.unity.modules.imgui@1.0.0 (location: /private/tmp/jrc-observer-standardization-tests/Library/PackageCache/com.unity.modules.imgui)
+    com.unity.modules.uielements@1.0.0 (location: /private/tmp/jrc-observer-standardization-tests/Library/PackageCache/com.unity.modules.uielements)
+    com.unity.modules.unitywebrequest@1.0.0 (location: /private/tmp/jrc-observer-standardization-tests/Library/PackageCache/com.unity.modules.unitywebrequest)
+    com.unity.modules.unityanalytics@1.0.0 (location: /private/tmp/jrc-observer-standardization-tests/Library/PackageCache/com.unity.modules.unityanalytics)
+    com.unity.modules.ui@1.0.0 (location: /private/tmp/jrc-observer-standardization-tests/Library/PackageCache/com.unity.modules.ui)
+    com.unity.modules.particlesystem@1.0.0 (location: /private/tmp/jrc-observer-standardization-tests/Library/PackageCache/com.unity.modules.particlesystem)
+    com.unity.modules.physics@1.0.0 (location: /private/tmp/jrc-observer-standardization-tests/Library/PackageCache/com.unity.modules.physics)
+    com.unity.modules.physics2d@1.0.0 (location: /private/tmp/jrc-observer-standardization-tests/Library/PackageCache/com.unity.modules.physics2d)
+    com.unity.modules.audio@1.0.0 (location: /private/tmp/jrc-observer-standardization-tests/Library/PackageCache/com.unity.modules.audio)
+    com.unity.modules.xr@1.0.0 (location: /private/tmp/jrc-observer-standardization-tests/Library/PackageCache/com.unity.modules.xr)
+    com.unity.modules.subsystems@1.0.0 (location: /private/tmp/jrc-observer-standardization-tests/Library/PackageCache/com.unity.modules.subsystems)
+    com.unity.modules.imageconversion@1.0.0 (location: /private/tmp/jrc-observer-standardization-tests/Library/PackageCache/com.unity.modules.imageconversion)
+    com.unity.modules.androidjni@1.0.0 (location: /private/tmp/jrc-observer-standardization-tests/Library/PackageCache/com.unity.modules.androidjni)
+    com.unity.modules.animation@1.0.0 (location: /private/tmp/jrc-observer-standardization-tests/Library/PackageCache/com.unity.modules.animation)
+    com.unity.modules.physicscore2d@1.0.0 (location: /private/tmp/jrc-observer-standardization-tests/Library/PackageCache/com.unity.modules.physicscore2d)
+    com.unity.modules.hierarchycore@1.0.0 (location: /private/tmp/jrc-observer-standardization-tests/Library/PackageCache/com.unity.modules.hierarchycore)
+  Local packages:
+    com.unity.test-framework@file:/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b (location: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b)
+    com.unity.ext.nunit@file:/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.ext.nunit@0198eae3b53e (location: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.ext.nunit@0198eae3b53e)
+    com.phantomlab.xr-observer.arfoundation@file:/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Packages/com.phantomlab.xr-observer.arfoundation (location: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Packages/com.phantomlab.xr-observer.arfoundation)
+    com.unity.inputsystem@file:/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.inputsystem@21a28c3a6c83 (location: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.inputsystem@21a28c3a6c83)
+    com.unity.xr.arfoundation@file:/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.xr.arfoundation@d57b0b4d336a (location: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.xr.arfoundation@d57b0b4d336a)
+    com.unity.mathematics@file:/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.mathematics@8306a64d0cd6 (location: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.mathematics@8306a64d0cd6)
+    com.unity.ugui@file:/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.ugui@42f0bd825000 (location: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.ugui@42f0bd825000)
+    com.unity.xr.management@file:/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.xr.management@2ad85c7dd480 (location: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.xr.management@2ad85c7dd480)
+    com.unity.xr.legacyinputhelpers@file:/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.xr.legacyinputhelpers@3f62d634f63b (location: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.xr.legacyinputhelpers@3f62d634f63b)
+    com.unity.xr.core-utils@file:/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.xr.core-utils@a8b900321199 (location: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.xr.core-utils@a8b900321199)
+    com.unity.editorcoroutines@file:/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.editorcoroutines@8cd72baa102a (location: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.editorcoroutines@8cd72baa102a)
+    com.phantomlab.xr-observer@file:/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Packages/com.phantomlab.xr-observer (location: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Packages/com.phantomlab.xr-observer)
+    com.phantomlab.xr-observer.recording@file:/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Packages/com.phantomlab.xr-observer.recording (location: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Packages/com.phantomlab.xr-observer.recording)
+    com.unity.collections@file:/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.collections@10fff0607388 (location: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.collections@10fff0607388)
+    com.unity.test-framework.performance@file:/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework.performance@54c5bd86aedb (location: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework.performance@54c5bd86aedb)
+    com.unity.nuget.mono-cecil@file:/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.nuget.mono-cecil@ecb9724e46ff (location: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.nuget.mono-cecil@ecb9724e46ff)
+    com.unity.burst@file:/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.burst@626e66ab421b (location: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.burst@626e66ab421b)
+    com.unity.render-pipelines.core@file:/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.render-pipelines.core@285af6b8c83f (location: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.render-pipelines.core@285af6b8c83f)
+    com.unity.profiling.core@file:/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.profiling.core@8a49f7027d06 (location: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.profiling.core@8a49f7027d06)
+    com.phantomlab.xr-observer.tls-bouncycastle@file:/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Packages/com.phantomlab.xr-observer.tls-bouncycastle (location: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Packages/com.phantomlab.xr-observer.tls-bouncycastle)
+[Subsystems] Looking for new subsystems at path /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.xr.arfoundation@d57b0b4d336a
+[Subsystems] Looking for invalid subsystems at path /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.xr.arfoundation@d57b0b4d336a/Runtime/UnitySubsystemsManifest.json
+[Subsystems] No new subsystems found in resolved package list.
+[Package Manager] Done registering packages in 0.00 seconds
+[ScriptCompilation] Requested script compilation because: AssetDatabase observed changes in script compilation related files
+Starting: /Applications/Unity/Hub/Editor/6000.6.5f1/Unity.app/Contents/Resources/BuildPipeline/bee_backend --ipc --defer-dag-verification --dagfile="Library/Bee/200b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: /private/tmp/jrc-observer-standardization-tests
+DisplayProgressbar: Compiling Scripts
+Starting: /Applications/Unity/Hub/Editor/6000.6.5f1/Unity.app/Contents/Resources/Scripting/DotNetSdk/dotnet "/Applications/Unity/Hub/Editor/6000.6.5f1/Unity.app/Contents/Resources/BuildPipeline/ScriptCompilationBuildProgram.exe" "Library/Bee/200b0aE.dag.json" "Library/Bee/200b0aE-inputdata.json" "Library/Bee/buildprogram0.traceevents"
+ExitCode: 4 Duration: 0s116ms
+WorkingDir: /private/tmp/jrc-observer-standardization-tests
+Rebuilding DAG because FileSignature timestamp changed: Library/Bee/200b0aE-inputdata.json
+*** Tundra requires additional run (0.10 seconds), 0 items updated, 0 evaluated
+ExitCode: 0 Duration: 0s912ms
+Starting: /Applications/Unity/Hub/Editor/6000.6.5f1/Unity.app/Contents/Resources/BuildPipeline/bee_backend --ipc --defer-dag-verification --dagfile="Library/Bee/200b0aE.dag" --continue-on-failure --dagfilejson="Library/Bee/200b0aE.dag.json" --profile="Library/Bee/backend2.traceevents" ScriptAssemblies
+WorkingDir: /private/tmp/jrc-observer-standardization-tests
+warn: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Assembly unityeditor.ios.extensions.xcode has duplicate hint path. Ignoring "/Applications/Unity/Hub/Editor/6000.6.5f1/PlaybackEngines/iOSSupport/UnityEditor.iOS.Extensions.Xcode.dll" in favor of "/Applications/Unity/Hub/Editor/6000.6.5f1/PlaybackEngines/MacStandaloneSupport/UnityEditor.iOS.Extensions.Xcode.dll"
+warn: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Assembly system.runtime.interopservices.windowsruntime has duplicate hint path. Ignoring "/Applications/Unity/Hub/Editor/6000.6.5f1/Unity.app/Contents/Resources/Scripting/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Runtime.InteropServices.WindowsRuntime.dll" in favor of "/Applications/Unity/Hub/Editor/6000.6.5f1/Unity.app/Contents/Resources/Scripting/NetStandard/Extensions/2.0.0/System.Runtime.InteropServices.WindowsRuntime.dll"
+warn: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Assembly system.componentmodel.composition has duplicate hint path. Ignoring "/Applications/Unity/Hub/Editor/6000.6.5f1/Unity.app/Contents/Resources/Scripting/UnityReferenceAssemblies/unity-4.8-api/System.ComponentModel.Composition.dll" in favor of "/Applications/Unity/Hub/Editor/6000.6.5f1/Unity.app/Contents/Resources/Scripting/NetStandard/compat/2.1.0/shims/netfx/System.ComponentModel.Composition.dll"
+ExitCode: 0 Duration: 0s857ms
+Finished compiling graph: 848 nodes, 16602 flattened edges (14030 ToBuild, 138 ToUse), maximum node priority 924
+[442/845    0s] WriteText Library/Bee/artifacts/200b0aE.dag/Assembly-CSharp.rsp2
+[443/845    0s] WriteText Library/Bee/artifacts/200b0aE.dag/Assembly-CSharp.rsp
+[444/845    0s] WriteText Library/Bee/artifacts/200b0aE.dag/Assembly-CSharp.UnityAdditionalFile.txt
+[445/845    0s] WriteText Library/Bee/artifacts/200b0aE.dag/Assembly-CSharp.dll.mvfrm.rsp
+[599/845    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/Unity.InternalAPIEngineBridge.ObjectDispatcher.Runtime.ref.dll_785A4FCF84B4A538.mvfrm
+[600/845    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/Unity.Rendering.LightTransport.Editor.ref.dll_B243E984A9C458BA.mvfrm
+[601/845    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.UI.Analytics.ref.dll_EB7E26C292B13811.mvfrm
+[602/845    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.XR.LegacyInputHelpers.ref.dll_4FD78BAE77B2E289.mvfrm
+[603/845    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.SpatialTracking.ref.dll_19754CF7735CAD7C.mvfrm
+[604/845    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/Unity.XR.Simulation.Editor.ref.dll_4C388BF9727FDB22.mvfrm
+[605/845    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/Unity.InputSystem.ForUI.ref.dll_AAF6E30B590FA4FC.mvfrm
+[606/845    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/Unity.XR.ARFoundation.Editor.ref.dll_87C7C20913D1F4D5.mvfrm
+[607/845    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/Unity.XR.ARFoundation.VisualScripting.Editor.ref.dll_584C27FE7093CD9C.mvfrm
+[608/845    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+[609/845    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/Unity.TextMeshPro.Editor.ref.dll_C5B7873C632B963A.mvfrm
+[610/845    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/Unity.XR.ARFoundation.InternalUtils.Editor.ref.dll_0DC6AF809ED91A3F.mvfrm
+[611/845    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/Unity.RenderPipelines.Core.Editor.Shared.ref.dll_0A54E06D0D53005C.mvfrm
+[613/845    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/Unity.XR.ARSubsystems.Editor.ref.dll_0F115BBD718B4044.mvfrm
+[614/845    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/Unity.SurfaceCache.Runtime.ref.dll_96E4BBDC476B6091.mvfrm
+[617/845    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/Unity.Collections.Tests.CoreCLR.ProtectedJobNested.ref.dll_063398E05395DA92.mvfrm
+[623/845    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/Unity.Collections.Tests.CoreCLR.PrivateJobNested.ref.dll_30F171C952B0592D.mvfrm
+[626/845    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/Unity.RenderPipelines.Core.Runtime.Shared.ref.dll_B2C8007ACBA256CB.mvfrm
+[661/845    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/Unity.Collections.Tests.CoreCLR.InternalJobNestedPrivate.ref.dll_F7703ED216827DB8.mvfrm
+[837/845    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/Unity.RenderPipelines.Core.ShaderLibrary.ref.dll_8EDD8A7C38E993CC.mvfrm
+[838/845    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/Unity.Collections.Editor.ref.dll_94629FB7B2A83F68.mvfrm
+[839/845    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/Unity.Collections.Tests.CoreCLR.PublicJobPrivateGeneric.ref.dll_1E443986404FFC22.mvfrm
+[840/845    0s] MovedFromExtractor-Combine Library/Bee/artifacts/200b0aE.dag/Assembly-CSharp.dll.mvfrm
+[841/845    0s] Csc Library/Bee/artifacts/200b0aE.dag/Assembly-CSharp.dll (+2 others)
+[842/845    0s] ILPostProcess Library/Bee/artifacts/200b0aE.dag/post-processed/Assembly-CSharp.dll (+pdb)
+Processing assembly Library/Bee/artifacts/200b0aE.dag/Assembly-CSharp.dll, with 142 defines and 333 references
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+1 processor(s) skipped this assembly
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+[843/845    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp.dll
+[844/845    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp.pdb
+*** Tundra build success (0.84 seconds), 31 items updated, 845 evaluated
+AssetDatabase: script compilation time: 2.231878s
+Begin MonoManager ReloadAssembly
+Total cache size 268915754
+Total cache size after purge 268424870, took 00:00:00.1043644
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+Importing 'GUID: 9d47034d43546477fa77a77677d052f5 - Path: Assets/ObserverIntegrationSample' with importer (DefaultImporter)
+Imported 'GUID: 9d47034d43546477fa77a77677d052f5' -> (Import Result ID: '4ff8f23ed25cb3af309d6b5678a9f5c4') in 0.006 seconds [static dependencies only]. Details - ImportResultOutputID=3ae7eb161071551fa1baa32a6ab1d570 DependenciesID=1cddc6540a804ca46378c95c0900ee14 StaticDependenciesID=924c8b2c101a5b5db9f8ef2556c840b0 
+Refreshing native plugins compatible for Editor in 4.30 ms, found 1 plugins.
+Native extension for iOS target not found
+Native extension for Android target not found
+Native extension for OSXStandalone target not found
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:False
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  0.301 seconds
+Domain Reload Profiling: 676ms
+	BeginReloadAssembly (121ms)
+		DisableScriptedObjects (8ms)
+		CreateAndSetChildDomain (39ms)
+	RebuildCommonClasses (5ms)
+	RebuildNativeTypeToScriptingClass (9ms)
+	initialDomainReloadingComplete (23ms)
+	LoadAllAssembliesAndSetupDomain (216ms)
+		LoadAssemblies (126ms)
+		TypeCache.Refresh (50ms)
+			TypeCache.ScanAssembly (43ms)
+		AnalyzeDomain (18ms)
+			BuildScriptInfoCaches (16ms)
+	FinalizeReload (302ms)
+		SetupLoadedEditorAssemblies (0ms)
+			InitializePlatformSupportModulesInManaged (9ms)
+			BeforeProcessingInitializeOnLoad (49ms)
+			ProcessInitializeOnLoadAttributes (95ms)
+			ProcessInitializeOnLoadMethodAttributes (30ms)
+		AwakeInstancesAfterBackupRestoration (10ms)
+Starting new worker id: 0 with log in /private/tmp/jrc-observer-standardization-tests/Logs/AssetImportWorkerHW0.log
+
+Asset Pipeline Refresh (id=63a8d17517ee44b379cccbfce1284ec9): Total: 8.324 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=1 (actual=1, local cache=0, cache server=0)
+		Asset DB Process Time: managed=1 ms, native=596 ms
+		Asset DB Callback time: managed=48 ms, native=5036 ms
+		Scripting: domain reloads=1, domain reload time=388 ms, compile time=2233 ms, other=19 ms
+		Project Asset Count: scripts=763, non-scripts=942
+		Asset File Changes: new=3, changed=3, moved=0, deleted=0
+		Scan Filter Count: 1
+	InvokePackagesCallback: 5039.310ms
+	ApplyChangesToAssetFolders: 0.245ms
+	Scan: 167.280ms
+	Collect global state as custom dependencies: 3.037ms
+	OnSourceAssetsModified: 0.244ms
+	CategorizeScriptCompilationAssets: 8.945ms
+	ProcessAssetsWithTransientArtifactChanges: 18.726ms
+	CategorizeAssets: 11.451ms
+	CompileScripts: 2232.620ms
+	ImportOutOfDateAssets: 318.026ms (308.007ms without children)
+		ImportManagerImport: 7.211ms (1.426ms without children)
+		UnloadImportedAssets: 1.350ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.175ms
+		ImportSchedulerStart: 1.281ms
+	PostProcessAllAssets: 47.920ms
+		VCAutoAddAssetPostprocess 0.367ms
+		XRBuildSystem.XRAssetImported 0.079ms
+		MonoPostProcessAllAssets: 47.244ms
+			AssetPostprocessor.OnPostprocessAllAssets 21.738ms
+			StyleCatalogPostProcessor.OnPostprocessAllAssets 7.339ms
+			AssetCallbacks.OnPostprocessAllAssets 3.302ms
+			BuilderAssetPostprocessor.OnPostprocessAllAssets 3.140ms
+			SyncVS.PostprocessSyncProject 1.457ms
+			AssetChangedListener.OnPostprocessAllAssets 0.936ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 0.860ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 0.689ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 0.482ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 0.443ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 0.271ms
+			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 0.260ms
+			EnvironmentAssetPostprocessor.OnPostprocessAllAssets 0.225ms
+			InputActionAssetPostprocessor.OnPostprocessAllAssets 0.184ms
+			InputActionJsonNameModifierAssetProcessor.OnPostprocessAllAssets 0.178ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.155ms
+			AssetEvents.OnPostprocessAllAssets 0.153ms
+			TMPro_TexturePostProcessor.OnPostprocessAllAssets 0.140ms
+			AudioMixerPostprocessor.OnPostprocessAllAssets 0.136ms
+			ProjectSettingsPostprocessor.OnPostprocessAllAssets 0.133ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.108ms
+			SpeedTreePostProcessor.OnPostprocessAllAssets 0.104ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.067ms
+			ConfigAssetsTracker.OnPostprocessAllAssets 0.066ms
+			ThemePostprocessor.OnPostprocessAllAssets 0.061ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.054ms
+	PostAssetChangesProfiler: 1.602ms
+	UnloadStreamsBegin: 2.998ms
+	PersistCurrentRevisions: 0.079ms
+	GenerateScriptTypeHashes: 1.022ms
+	GenerateScriptTypeSerializationHashes: 2.081ms
+	Untracked: 470.028ms
+
+Application.AssetDatabase Initial Refresh End
+Shader Hidden/ChartRasterizerHardware is not supported: GPU does not support conservative rasterization
+Shader Hidden/ChartRasterizerHardware is not supported: GPU does not support conservative rasterization
+Scanning for USB devices : 0.265ms
+Initializing Unity extensions:
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-Observer Package Tests
+Unloading 58 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 3052 unused Assets / (2.3 MB). Loaded Objects now: 3762.
+Memory consumption went from 175.2 MB to 172.9 MB.
+Total: 5.137709 ms (FindLiveObjects: 0.230583 ms CreateObjectMapping: 0.045250 ms MarkObjects: 3.968917 ms  DeleteObjects: 0.834625 ms)
+
+[Project] Loading completed in 9.785 seconds
+	Project init time: 				9.399 seconds
+		Template init time: 		0.000 seconds
+		Package Manager init time: 		0.181 seconds
+		Asset Database init time: 		0.083 seconds
+		Global illumination init time: 	0.000 seconds
+		Assemblies load time: 			0.614 seconds
+		Unity extensions init time: 	0.005 seconds
+		Asset Database refresh time: 	8.324 seconds
+	Scene opening time: 			0.318 seconds
+##utp:{"type":"ProjectInfo","version":2,"phase":"Immediate","time":1795067718546,"processId":50893,"projectLoad":9.784665125,"projectInit":9.398989333,"templateInit":0.0,"packageManagerInit":0.181419709,"assetDatabaseInit":0.082832084,"globalIlluminationInit":0.000478667,"assembliesLoad":0.614437916,"unityExtensionsInit":0.004619959,"assetDatabaseRefresh":8.323946917,"sceneOpening":0.318387375}
+##utp:{"type":"EditorInfo","version":2,"phase":"Immediate","time":1795067718546,"processId":50893,"editorVersion":"6000.6.5f1 (3ff58d469c8a)","branch":"6000.6/staging","buildType":"Release","platform":"OSX"}
+[Licensing::Client] Successfully resolved entitlement details
+Running tests for ExecutionSettings with details:
+targetPlatform = 
+playerHeartbeatTimeout = 600
+filters[0] = 
+   Filter with settings:
+   testMode = PlayMode
+   targetPlatform = 
+   testNames = null
+   groupNames = null
+   categoryNames = null
+   assemblyNames = null
+ignoreTests = {}
+featureFlags = null
+
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.TestTools.TestRunner.CommandLineTest.Executer:InitializeAndExecuteRun (string[]) (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/CommandLineTest/Executer.cs:53)
+UnityEditor.TestTools.TestRunner.CommandLineTest.TestStarter:InitializeAndExecuteRun () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/CommandLineTest/TestStarter.cs:64)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions () (at /Users/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:412)
+
+(Filename: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/CommandLineTest/Executer.cs Line: 53)
+
+[UnityConnectServicesConfig] config is NOT valid, switching to default
+Created GICache directory at /Users/nswells/Library/Caches/com.unity3d.UnityEditor/GiCache. Took: 0.003s, timestamps: [9.786 - 9.789]
+Unloading 8 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 3980.
+Memory consumption went from 167.9 MB to 167.9 MB.
+Total: 6.202250 ms (FindLiveObjects: 0.150833 ms CreateObjectMapping: 0.026542 ms MarkObjects: 5.949250 ms  DeleteObjects: 0.010166 ms)
+
+Importing 'GUID: 2f9005a8c9146436690a0d7d81f22fba - Path: Assets/InitTestScened150702c-e370-4be0-8541-8156fb368de5.unity' with importer (DefaultImporter)
+Imported 'GUID: 2f9005a8c9146436690a0d7d81f22fba' -> (Import Result ID: '1961594b2f35a3d0349a91031a07fa74') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=9fc775de49502ec9b6ee942b762b3a5b DependenciesID=5ca529d71d385e7a0c4d7bcf478b2b7f StaticDependenciesID=fdfd167b8bcb68b33bc214002250d102 
+Asset Pipeline Refresh (id=9de821c87bc0f4bf49cdf8e0008c7f78): Total: 0.013 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Client] Successfully resolved entitlement details
+Executing IPrebuildSetup for: Unity.PerformanceTesting.Editor.TestRunBuilder.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.TestTools.TestRunner.TestRun.Tasks.BuildActionTaskBase`1/<ExecuteMethods>d__8<UnityEngine.TestTools.IPrebuildSetup>:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/TestRun/Tasks/BuildActionTaskBase.cs:48)
+UnityEditor.TestTools.TestRunner.TestRun.Tasks.BuildActionTaskBase`1/<Execute>d__7<UnityEngine.TestTools.IPrebuildSetup>:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/TestRun/Tasks/BuildActionTaskBase.cs:34)
+UnityEditor.TestTools.TestRunner.TestRun.TestJobRunner:ExecuteStep () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/TestRun/TestJobRunner.cs:194)
+UnityEditor.TestTools.TestRunner.TestRun.TestJobRunner:ExecuteCallback () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/TestRun/TestJobRunner.cs:129)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions () (at /Users/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:412)
+
+(Filename: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/TestRun/Tasks/BuildActionTaskBase.cs Line: 48)
+
+Thread 0x16c23f000 may have been prematurely finalized
+Reloading assemblies for play mode.
+Reloading assemblies after forced synchronous recompile.
+Begin MonoManager ReloadAssembly
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+Worker ready: AssetImportWorkerHW0 0
+Native extension for iOS target not found
+Native extension for Android target not found
+Native extension for OSXStandalone target not found
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:False
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  0.391 seconds
+Domain Reload Profiling: 630ms
+	BeginReloadAssembly (114ms)
+		DisableScriptedObjects (35ms)
+		CreateAndSetChildDomain (28ms)
+	RebuildCommonClasses (5ms)
+	RebuildNativeTypeToScriptingClass (8ms)
+	initialDomainReloadingComplete (23ms)
+	LoadAllAssembliesAndSetupDomain (88ms)
+		LoadAssemblies (44ms)
+		TypeCache.Refresh (4ms)
+		AnalyzeDomain (3ms)
+	FinalizeReload (391ms)
+		SetupLoadedEditorAssemblies (0ms)
+			InitializePlatformSupportModulesInManaged (9ms)
+			BeforeProcessingInitializeOnLoad (50ms)
+			ProcessInitializeOnLoadAttributes (83ms)
+			ProcessInitializeOnLoadMethodAttributes (77ms)
+		AwakeInstancesAfterBackupRestoration (19ms)
+No restricted APIs configured; Validation skipped.
+Checking 7 assemblies for restricted APIs found 0 usage(s) in 1 ms
+
+Asset Pipeline Refresh (id=487566edf169d444888c30c875c9b5bb): Total: 0.790 seconds - Initiated by StopAssetImportingV2(ForceSynchronousImport | ForceDomainReload)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=0 (actual=0, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=454 ms
+		Asset DB Callback time: managed=54 ms, native=29 ms
+		Scripting: domain reloads=1, domain reload time=250 ms, compile time=1 ms, other=0 ms
+		Project Asset Count: scripts=763, non-scripts=943
+		Asset File Changes: new=0, changed=0, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokePackagesCallback: 3.181ms
+	ApplyChangesToAssetFolders: 0.098ms
+	Collect global state as custom dependencies: 0.232ms
+	ProcessAssetsWithTransientArtifactChanges: 36.735ms
+	CategorizeAssets: 9.332ms
+	CompileScripts: 0.892ms
+	ImportOutOfDateAssets: 393.291ms (392.931ms without children)
+		CollectScriptTypesHashes: 0.050ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.145ms
+		ImportSchedulerStart: 0.129ms
+	PostProcessAllAssets: 81.379ms
+		PostProcessCallbackCreateDeferredMaterials 3.169ms
+		AssemblyValidation.PostprocessAllAssets 2.889ms
+		ShaderAssetModifiedCallback 1.870ms
+		ComputeShaderImportPostprocess 1.705ms
+		RaytracingShaderImportPostprocess 1.669ms
+		SpeedTreeImporter.PostprocessAllAssets 1.467ms
+		LocalizationDatabase.AssetDatabasePostprocessCallback 0.839ms
+		BlockShaderImporter.PostprocessAllAssets 0.829ms
+		XRBuildSystem.XRAssetImported 0.069ms
+		MonoPostProcessAllAssets: 53.828ms
+			AssetPostprocessor.OnPostprocessAllAssets 7.864ms
+			InputActionJsonNameModifierAssetProcessor.OnPostprocessAllAssets 7.544ms
+			InputActionAssetPostprocessor.OnPostprocessAllAssets 7.541ms
+			StyleCatalogPostProcessor.OnPostprocessAllAssets 5.104ms
+			AssetChangedListener.OnPostprocessAllAssets 4.856ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 4.486ms
+			BuilderAssetPostprocessor.OnPostprocessAllAssets 3.349ms
+			AssetCallbacks.OnPostprocessAllAssets 2.164ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 0.885ms
+			SyncVS.PostprocessSyncProject 0.705ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 0.701ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 0.676ms
+			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 0.214ms
+			ProjectSettingsPostprocessor.OnPostprocessAllAssets 0.180ms
+			AudioMixerPostprocessor.OnPostprocessAllAssets 0.129ms
+			TMPro_TexturePostProcessor.OnPostprocessAllAssets 0.125ms
+			SpeedTreePostProcessor.OnPostprocessAllAssets 0.116ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 0.114ms
+			ThemePostprocessor.OnPostprocessAllAssets 0.112ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.107ms
+			AssetEvents.OnPostprocessAllAssets 0.097ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.089ms
+			EnvironmentAssetPostprocessor.OnPostprocessAllAssets 0.082ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.053ms
+			ConfigAssetsTracker.OnPostprocessAllAssets 0.051ms
+	PostAssetChangesProfiler: 0.952ms
+	GenerateScriptTypeHashes: 0.953ms
+	GenerateScriptTypeSerializationHashes: 1.807ms
+	Untracked: 262.335ms
+
+Loaded scene 'Temp/__Backupscenes/0.backup'
+	Deserialize:            0.504 ms
+	Integration:            23.805 ms
+	Integration of assets:  0.001 ms
+	Thread Wait Time:       0.004 ms
+	Total Operation Time:   24.314 ms
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[Licensing::Client] Successfully resolved entitlement details
+No Camera Floor Offset GameObject specified for XR Origin, using attached GameObject.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+UnityEngine.Debug:LogWarning (object,UnityEngine.Object)
+Unity.XR.CoreUtils.XROrigin:Awake () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.xr.core-utils@a8b900321199/Runtime/XROrigin.cs:527)
+UnityEngine.GameObject:Internal_AddComponentWithType (System.Type)
+UnityEngine.GameObject:AddComponent (System.Type) (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/GameObject.bindings.cs:264)
+UnityEngine.GameObject:.ctor (string,System.Type[]) (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/GameObject.bindings.cs:428)
+XRObserver.ARFoundation.Tests.ObserverAnchorLifecycleTests/<MaintainsNativeAnchorAndRejectsLateCreation>d__3:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Packages/com.phantomlab.xr-observer.arfoundation/Tests/Runtime/ObserverAnchorLifecycleTests.cs:72)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.TestTools.EnumerableTestMethodCommand:AdvanceEnumerator (System.Collections.IEnumerator) (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:64)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerable>d__2:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:47)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand/<ExecuteEnumerable>d__4:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:66)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<NUnit.Framework.ITestAction>:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<UnityEngine.TestTools.IOuterUnityTestAction>:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.RetryCommand/<ExecuteEnumerable>d__2:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/RetryCommand.cs:37)
+UnityEngine.TestTools.RepeatCommand/<ExecuteEnumerable>d__2:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/RepeatCommand.cs:36)
+UnityEngine.TestTools.IgnoreTestCommand/<ExecuteEnumerable>d__3:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/IgnoreTestCommand.cs:42)
+UnityEngine.TestTools.StrictCheckCommand/<ExecuteEnumerable>d__2:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/StrictCheckCommand.cs:29)
+UnityEngine.TestTools.Utils.CoroutineRunner/<WrapEnumeratorForChecks>d__8:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/Utils/CoroutineRunner.cs:58)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.xr.core-utils@a8b900321199/Runtime/XROrigin.cs Line: 527)
+
+No Main Camera is found for XR Origin, please assign the Camera field manually.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+UnityEngine.Debug:LogWarning (object,UnityEngine.Object)
+Unity.XR.CoreUtils.XROrigin:Awake () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.xr.core-utils@a8b900321199/Runtime/XROrigin.cs:537)
+UnityEngine.GameObject:Internal_AddComponentWithType (System.Type)
+UnityEngine.GameObject:AddComponent (System.Type) (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/GameObject.bindings.cs:264)
+UnityEngine.GameObject:.ctor (string,System.Type[]) (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/GameObject.bindings.cs:428)
+XRObserver.ARFoundation.Tests.ObserverAnchorLifecycleTests/<MaintainsNativeAnchorAndRejectsLateCreation>d__3:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Packages/com.phantomlab.xr-observer.arfoundation/Tests/Runtime/ObserverAnchorLifecycleTests.cs:72)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.TestTools.EnumerableTestMethodCommand:AdvanceEnumerator (System.Collections.IEnumerator) (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:64)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerable>d__2:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:47)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand/<ExecuteEnumerable>d__4:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:66)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<NUnit.Framework.ITestAction>:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<UnityEngine.TestTools.IOuterUnityTestAction>:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.RetryCommand/<ExecuteEnumerable>d__2:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/RetryCommand.cs:37)
+UnityEngine.TestTools.RepeatCommand/<ExecuteEnumerable>d__2:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/RepeatCommand.cs:36)
+UnityEngine.TestTools.IgnoreTestCommand/<ExecuteEnumerable>d__3:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/IgnoreTestCommand.cs:42)
+UnityEngine.TestTools.StrictCheckCommand/<ExecuteEnumerable>d__2:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/StrictCheckCommand.cs:29)
+UnityEngine.TestTools.Utils.CoroutineRunner/<WrapEnumeratorForChecks>d__8:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/Utils/CoroutineRunner.cs:58)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.xr.core-utils@a8b900321199/Runtime/XROrigin.cs Line: 537)
+
+No active UnityEngine.XR.ARSubsystems.XRAnchorSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:LogWarning (object)
+UnityEngine.XR.ARFoundation.SubsystemLifecycleManager`3<UnityEngine.XR.ARSubsystems.XRAnchorSubsystem, UnityEngine.XR.ARSubsystems.XRAnchorSubsystemDescriptor, UnityEngine.XR.ARSubsystems.XRAnchorSubsystem/Provider>:GetActiveSubsystemInstance () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.xr.arfoundation@d57b0b4d336a/Runtime/ARFoundation/Common/SubsystemLifecycleManager.cs:45)
+UnityEngine.XR.ARFoundation.SubsystemLifecycleManager`3<UnityEngine.XR.ARSubsystems.XRAnchorSubsystem, UnityEngine.XR.ARSubsystems.XRAnchorSubsystemDescriptor, UnityEngine.XR.ARSubsystems.XRAnchorSubsystem/Provider>:EnsureSubsystemInstanceSet () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.xr.arfoundation@d57b0b4d336a/Runtime/ARFoundation/Common/SubsystemLifecycleManager.cs:55)
+UnityEngine.XR.ARFoundation.SubsystemLifecycleManager`3<UnityEngine.XR.ARSubsystems.XRAnchorSubsystem, UnityEngine.XR.ARSubsystems.XRAnchorSubsystemDescriptor, UnityEngine.XR.ARSubsystems.XRAnchorSubsystem/Provider>:OnEnable () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.xr.arfoundation@d57b0b4d336a/Runtime/ARFoundation/Common/SubsystemLifecycleManager.cs:64)
+UnityEngine.XR.ARFoundation.ARTrackableManager`5<UnityEngine.XR.ARSubsystems.XRAnchorSubsystem, UnityEngine.XR.ARSubsystems.XRAnchorSubsystemDescriptor, UnityEngine.XR.ARSubsystems.XRAnchorSubsystem/Provider, UnityEngine.XR.ARSubsystems.XRAnchor, UnityEngine.XR.ARFoundation.ARAnchor>:OnEnable () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.xr.arfoundation@d57b0b4d336a/Runtime/ARFoundation/Common/TrackingSubsystem/ARTrackableManager.cs:99)
+UnityEngine.GameObject:Internal_AddComponentWithType (System.Type)
+UnityEngine.GameObject:AddComponent (System.Type) (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/GameObject.bindings.cs:264)
+UnityEngine.GameObject:AddComponent<UnityEngine.XR.ARFoundation.ARAnchorManager> () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/GameObject.bindings.cs:269)
+XRObserver.ARFoundation.Tests.ObserverAnchorLifecycleTests/<MaintainsNativeAnchorAndRejectsLateCreation>d__3:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Packages/com.phantomlab.xr-observer.arfoundation/Tests/Runtime/ObserverAnchorLifecycleTests.cs:72)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.TestTools.EnumerableTestMethodCommand:AdvanceEnumerator (System.Collections.IEnumerator) (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:64)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerable>d__2:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:47)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand/<ExecuteEnumerable>d__4:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:66)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<NUnit.Framework.ITestAction>:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<UnityEngine.TestTools.IOuterUnityTestAction>:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.RetryCommand/<ExecuteEnumerable>d__2:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/RetryCommand.cs:37)
+UnityEngine.TestTools.RepeatCommand/<ExecuteEnumerable>d__2:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/RepeatCommand.cs:36)
+UnityEngine.TestTools.IgnoreTestCommand/<ExecuteEnumerable>d__3:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/IgnoreTestCommand.cs:42)
+UnityEngine.TestTools.StrictCheckCommand/<ExecuteEnumerable>d__2:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/StrictCheckCommand.cs:29)
+UnityEngine.TestTools.Utils.CoroutineRunner/<WrapEnumeratorForChecks>d__8:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/Utils/CoroutineRunner.cs:58)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.xr.arfoundation@d57b0b4d336a/Runtime/ARFoundation/Common/SubsystemLifecycleManager.cs Line: 45)
+
+No Camera Floor Offset GameObject specified for XR Origin, using attached GameObject.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+UnityEngine.Debug:LogWarning (object,UnityEngine.Object)
+Unity.XR.CoreUtils.XROrigin:Awake () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.xr.core-utils@a8b900321199/Runtime/XROrigin.cs:527)
+UnityEngine.GameObject:Internal_AddComponentWithType (System.Type)
+UnityEngine.GameObject:AddComponent (System.Type) (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/GameObject.bindings.cs:264)
+UnityEngine.GameObject:.ctor (string,System.Type[]) (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/GameObject.bindings.cs:428)
+XRObserver.ARFoundation.Tests.ObserverImageRecoveryTests/<RecoveryRequiresNativeObservationAfterResume>d__3:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Packages/com.phantomlab.xr-observer.arfoundation/Tests/Runtime/ObserverImageRecoveryTests.cs:139)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.TestTools.EnumerableTestMethodCommand:AdvanceEnumerator (System.Collections.IEnumerator) (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:64)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerable>d__2:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:47)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand/<ExecuteEnumerable>d__4:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:66)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<NUnit.Framework.ITestAction>:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<UnityEngine.TestTools.IOuterUnityTestAction>:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.RetryCommand/<ExecuteEnumerable>d__2:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/RetryCommand.cs:37)
+UnityEngine.TestTools.RepeatCommand/<ExecuteEnumerable>d__2:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/RepeatCommand.cs:36)
+UnityEngine.TestTools.IgnoreTestCommand/<ExecuteEnumerable>d__3:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/IgnoreTestCommand.cs:42)
+UnityEngine.TestTools.StrictCheckCommand/<ExecuteEnumerable>d__2:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/StrictCheckCommand.cs:29)
+UnityEngine.TestTools.Utils.CoroutineRunner/<WrapEnumeratorForChecks>d__8:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/Utils/CoroutineRunner.cs:58)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.xr.core-utils@a8b900321199/Runtime/XROrigin.cs Line: 527)
+
+No Main Camera is found for XR Origin, please assign the Camera field manually.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+UnityEngine.Debug:LogWarning (object,UnityEngine.Object)
+Unity.XR.CoreUtils.XROrigin:Awake () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.xr.core-utils@a8b900321199/Runtime/XROrigin.cs:537)
+UnityEngine.GameObject:Internal_AddComponentWithType (System.Type)
+UnityEngine.GameObject:AddComponent (System.Type) (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/GameObject.bindings.cs:264)
+UnityEngine.GameObject:.ctor (string,System.Type[]) (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/GameObject.bindings.cs:428)
+XRObserver.ARFoundation.Tests.ObserverImageRecoveryTests/<RecoveryRequiresNativeObservationAfterResume>d__3:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Packages/com.phantomlab.xr-observer.arfoundation/Tests/Runtime/ObserverImageRecoveryTests.cs:139)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.TestTools.EnumerableTestMethodCommand:AdvanceEnumerator (System.Collections.IEnumerator) (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:64)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerable>d__2:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:47)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand/<ExecuteEnumerable>d__4:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:66)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<NUnit.Framework.ITestAction>:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<UnityEngine.TestTools.IOuterUnityTestAction>:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.RetryCommand/<ExecuteEnumerable>d__2:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/RetryCommand.cs:37)
+UnityEngine.TestTools.RepeatCommand/<ExecuteEnumerable>d__2:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/RepeatCommand.cs:36)
+UnityEngine.TestTools.IgnoreTestCommand/<ExecuteEnumerable>d__3:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/IgnoreTestCommand.cs:42)
+UnityEngine.TestTools.StrictCheckCommand/<ExecuteEnumerable>d__2:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/StrictCheckCommand.cs:29)
+UnityEngine.TestTools.Utils.CoroutineRunner/<WrapEnumeratorForChecks>d__8:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/Utils/CoroutineRunner.cs:58)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.xr.core-utils@a8b900321199/Runtime/XROrigin.cs Line: 537)
+
+No active UnityEngine.XR.ARSubsystems.XRImageTrackingSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:LogWarning (object)
+UnityEngine.XR.ARFoundation.SubsystemLifecycleManager`3<UnityEngine.XR.ARSubsystems.XRImageTrackingSubsystem, UnityEngine.XR.ARSubsystems.XRImageTrackingSubsystemDescriptor, UnityEngine.XR.ARSubsystems.XRImageTrackingSubsystem/Provider>:GetActiveSubsystemInstance () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.xr.arfoundation@d57b0b4d336a/Runtime/ARFoundation/Common/SubsystemLifecycleManager.cs:45)
+UnityEngine.XR.ARFoundation.SubsystemLifecycleManager`3<UnityEngine.XR.ARSubsystems.XRImageTrackingSubsystem, UnityEngine.XR.ARSubsystems.XRImageTrackingSubsystemDescriptor, UnityEngine.XR.ARSubsystems.XRImageTrackingSubsystem/Provider>:EnsureSubsystemInstanceSet () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.xr.arfoundation@d57b0b4d336a/Runtime/ARFoundation/Common/SubsystemLifecycleManager.cs:55)
+UnityEngine.XR.ARFoundation.SubsystemLifecycleManager`3<UnityEngine.XR.ARSubsystems.XRImageTrackingSubsystem, UnityEngine.XR.ARSubsystems.XRImageTrackingSubsystemDescriptor, UnityEngine.XR.ARSubsystems.XRImageTrackingSubsystem/Provider>:OnEnable () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.xr.arfoundation@d57b0b4d336a/Runtime/ARFoundation/Common/SubsystemLifecycleManager.cs:64)
+UnityEngine.XR.ARFoundation.ARTrackableManager`5<UnityEngine.XR.ARSubsystems.XRImageTrackingSubsystem, UnityEngine.XR.ARSubsystems.XRImageTrackingSubsystemDescriptor, UnityEngine.XR.ARSubsystems.XRImageTrackingSubsystem/Provider, UnityEngine.XR.ARSubsystems.XRTrackedImage, UnityEngine.XR.ARFoundation.ARTrackedImage>:OnEnable () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.xr.arfoundation@d57b0b4d336a/Runtime/ARFoundation/Common/TrackingSubsystem/ARTrackableManager.cs:99)
+UnityEngine.GameObject:Internal_AddComponentWithType (System.Type)
+UnityEngine.GameObject:AddComponent (System.Type) (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/GameObject.bindings.cs:264)
+UnityEngine.GameObject:AddComponent<UnityEngine.XR.ARFoundation.ARTrackedImageManager> () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/GameObject.bindings.cs:269)
+XRObserver.ARFoundation.Tests.ObserverImageRecoveryTests/<RecoveryRequiresNativeObservationAfterResume>d__3:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Packages/com.phantomlab.xr-observer.arfoundation/Tests/Runtime/ObserverImageRecoveryTests.cs:142)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.TestTools.EnumerableTestMethodCommand:AdvanceEnumerator (System.Collections.IEnumerator) (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:64)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerable>d__2:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:47)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand/<ExecuteEnumerable>d__4:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:66)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<NUnit.Framework.ITestAction>:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<UnityEngine.TestTools.IOuterUnityTestAction>:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.RetryCommand/<ExecuteEnumerable>d__2:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/RetryCommand.cs:37)
+UnityEngine.TestTools.RepeatCommand/<ExecuteEnumerable>d__2:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/RepeatCommand.cs:36)
+UnityEngine.TestTools.IgnoreTestCommand/<ExecuteEnumerable>d__3:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/IgnoreTestCommand.cs:42)
+UnityEngine.TestTools.StrictCheckCommand/<ExecuteEnumerable>d__2:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/StrictCheckCommand.cs:29)
+UnityEngine.TestTools.Utils.CoroutineRunner/<WrapEnumeratorForChecks>d__8:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/Utils/CoroutineRunner.cs:58)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.xr.arfoundation@d57b0b4d336a/Runtime/ARFoundation/Common/SubsystemLifecycleManager.cs Line: 45)
+
+No active UnityEngine.XR.ARSubsystems.XRAnchorSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:LogWarning (object)
+UnityEngine.XR.ARFoundation.SubsystemLifecycleManager`3<UnityEngine.XR.ARSubsystems.XRAnchorSubsystem, UnityEngine.XR.ARSubsystems.XRAnchorSubsystemDescriptor, UnityEngine.XR.ARSubsystems.XRAnchorSubsystem/Provider>:GetActiveSubsystemInstance () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.xr.arfoundation@d57b0b4d336a/Runtime/ARFoundation/Common/SubsystemLifecycleManager.cs:45)
+UnityEngine.XR.ARFoundation.SubsystemLifecycleManager`3<UnityEngine.XR.ARSubsystems.XRAnchorSubsystem, UnityEngine.XR.ARSubsystems.XRAnchorSubsystemDescriptor, UnityEngine.XR.ARSubsystems.XRAnchorSubsystem/Provider>:EnsureSubsystemInstanceSet () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.xr.arfoundation@d57b0b4d336a/Runtime/ARFoundation/Common/SubsystemLifecycleManager.cs:55)
+UnityEngine.XR.ARFoundation.SubsystemLifecycleManager`3<UnityEngine.XR.ARSubsystems.XRAnchorSubsystem, UnityEngine.XR.ARSubsystems.XRAnchorSubsystemDescriptor, UnityEngine.XR.ARSubsystems.XRAnchorSubsystem/Provider>:OnEnable () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.xr.arfoundation@d57b0b4d336a/Runtime/ARFoundation/Common/SubsystemLifecycleManager.cs:64)
+UnityEngine.XR.ARFoundation.ARTrackableManager`5<UnityEngine.XR.ARSubsystems.XRAnchorSubsystem, UnityEngine.XR.ARSubsystems.XRAnchorSubsystemDescriptor, UnityEngine.XR.ARSubsystems.XRAnchorSubsystem/Provider, UnityEngine.XR.ARSubsystems.XRAnchor, UnityEngine.XR.ARFoundation.ARAnchor>:OnEnable () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.xr.arfoundation@d57b0b4d336a/Runtime/ARFoundation/Common/TrackingSubsystem/ARTrackableManager.cs:99)
+UnityEngine.GameObject:Internal_AddComponentWithType (System.Type)
+UnityEngine.GameObject:AddComponent (System.Type) (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/GameObject.bindings.cs:264)
+UnityEngine.GameObject:AddComponent<UnityEngine.XR.ARFoundation.ARAnchorManager> () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/GameObject.bindings.cs:269)
+XRObserver.ARFoundation.Tests.ObserverImageRecoveryTests/<RecoveryRequiresNativeObservationAfterResume>d__3:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Packages/com.phantomlab.xr-observer.arfoundation/Tests/Runtime/ObserverImageRecoveryTests.cs:152)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.TestTools.EnumerableTestMethodCommand:AdvanceEnumerator (System.Collections.IEnumerator) (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:64)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerable>d__2:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:47)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand/<ExecuteEnumerable>d__4:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:66)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<NUnit.Framework.ITestAction>:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<UnityEngine.TestTools.IOuterUnityTestAction>:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.RetryCommand/<ExecuteEnumerable>d__2:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/RetryCommand.cs:37)
+UnityEngine.TestTools.RepeatCommand/<ExecuteEnumerable>d__2:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/RepeatCommand.cs:36)
+UnityEngine.TestTools.IgnoreTestCommand/<ExecuteEnumerable>d__3:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/IgnoreTestCommand.cs:42)
+UnityEngine.TestTools.StrictCheckCommand/<ExecuteEnumerable>d__2:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/StrictCheckCommand.cs:29)
+UnityEngine.TestTools.Utils.CoroutineRunner/<WrapEnumeratorForChecks>d__8:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/Utils/CoroutineRunner.cs:58)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.xr.arfoundation@d57b0b4d336a/Runtime/ARFoundation/Common/SubsystemLifecycleManager.cs Line: 45)
+
+No Camera Floor Offset GameObject specified for XR Origin, using attached GameObject.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+UnityEngine.Debug:LogWarning (object,UnityEngine.Object)
+Unity.XR.CoreUtils.XROrigin:Awake () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.xr.core-utils@a8b900321199/Runtime/XROrigin.cs:527)
+UnityEngine.GameObject:Internal_AddComponentWithType (System.Type)
+UnityEngine.GameObject:AddComponent (System.Type) (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/GameObject.bindings.cs:264)
+UnityEngine.GameObject:.ctor (string,System.Type[]) (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/GameObject.bindings.cs:428)
+XRObserver.ARFoundation.Tests.ObserverImageRecoveryTests/<SameReferenceNativeIdChurnDoesNotRestartStableAcquisition>d__2:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Packages/com.phantomlab.xr-observer.arfoundation/Tests/Runtime/ObserverImageRecoveryTests.cs:67)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.TestTools.EnumerableTestMethodCommand:AdvanceEnumerator (System.Collections.IEnumerator) (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:64)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerable>d__2:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:47)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand/<ExecuteEnumerable>d__4:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:66)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<NUnit.Framework.ITestAction>:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<UnityEngine.TestTools.IOuterUnityTestAction>:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.RetryCommand/<ExecuteEnumerable>d__2:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/RetryCommand.cs:37)
+UnityEngine.TestTools.RepeatCommand/<ExecuteEnumerable>d__2:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/RepeatCommand.cs:36)
+UnityEngine.TestTools.IgnoreTestCommand/<ExecuteEnumerable>d__3:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/IgnoreTestCommand.cs:42)
+UnityEngine.TestTools.StrictCheckCommand/<ExecuteEnumerable>d__2:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/StrictCheckCommand.cs:29)
+UnityEngine.TestTools.Utils.CoroutineRunner/<WrapEnumeratorForChecks>d__8:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/Utils/CoroutineRunner.cs:58)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.xr.core-utils@a8b900321199/Runtime/XROrigin.cs Line: 527)
+
+No Main Camera is found for XR Origin, please assign the Camera field manually.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+UnityEngine.Debug:LogWarning (object,UnityEngine.Object)
+Unity.XR.CoreUtils.XROrigin:Awake () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.xr.core-utils@a8b900321199/Runtime/XROrigin.cs:537)
+UnityEngine.GameObject:Internal_AddComponentWithType (System.Type)
+UnityEngine.GameObject:AddComponent (System.Type) (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/GameObject.bindings.cs:264)
+UnityEngine.GameObject:.ctor (string,System.Type[]) (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/GameObject.bindings.cs:428)
+XRObserver.ARFoundation.Tests.ObserverImageRecoveryTests/<SameReferenceNativeIdChurnDoesNotRestartStableAcquisition>d__2:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Packages/com.phantomlab.xr-observer.arfoundation/Tests/Runtime/ObserverImageRecoveryTests.cs:67)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.TestTools.EnumerableTestMethodCommand:AdvanceEnumerator (System.Collections.IEnumerator) (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:64)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerable>d__2:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:47)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand/<ExecuteEnumerable>d__4:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:66)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<NUnit.Framework.ITestAction>:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<UnityEngine.TestTools.IOuterUnityTestAction>:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.RetryCommand/<ExecuteEnumerable>d__2:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/RetryCommand.cs:37)
+UnityEngine.TestTools.RepeatCommand/<ExecuteEnumerable>d__2:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/RepeatCommand.cs:36)
+UnityEngine.TestTools.IgnoreTestCommand/<ExecuteEnumerable>d__3:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/IgnoreTestCommand.cs:42)
+UnityEngine.TestTools.StrictCheckCommand/<ExecuteEnumerable>d__2:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/StrictCheckCommand.cs:29)
+UnityEngine.TestTools.Utils.CoroutineRunner/<WrapEnumeratorForChecks>d__8:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/Utils/CoroutineRunner.cs:58)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.xr.core-utils@a8b900321199/Runtime/XROrigin.cs Line: 537)
+
+No active UnityEngine.XR.ARSubsystems.XRImageTrackingSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:LogWarning (object)
+UnityEngine.XR.ARFoundation.SubsystemLifecycleManager`3<UnityEngine.XR.ARSubsystems.XRImageTrackingSubsystem, UnityEngine.XR.ARSubsystems.XRImageTrackingSubsystemDescriptor, UnityEngine.XR.ARSubsystems.XRImageTrackingSubsystem/Provider>:GetActiveSubsystemInstance () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.xr.arfoundation@d57b0b4d336a/Runtime/ARFoundation/Common/SubsystemLifecycleManager.cs:45)
+UnityEngine.XR.ARFoundation.SubsystemLifecycleManager`3<UnityEngine.XR.ARSubsystems.XRImageTrackingSubsystem, UnityEngine.XR.ARSubsystems.XRImageTrackingSubsystemDescriptor, UnityEngine.XR.ARSubsystems.XRImageTrackingSubsystem/Provider>:EnsureSubsystemInstanceSet () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.xr.arfoundation@d57b0b4d336a/Runtime/ARFoundation/Common/SubsystemLifecycleManager.cs:55)
+UnityEngine.XR.ARFoundation.SubsystemLifecycleManager`3<UnityEngine.XR.ARSubsystems.XRImageTrackingSubsystem, UnityEngine.XR.ARSubsystems.XRImageTrackingSubsystemDescriptor, UnityEngine.XR.ARSubsystems.XRImageTrackingSubsystem/Provider>:OnEnable () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.xr.arfoundation@d57b0b4d336a/Runtime/ARFoundation/Common/SubsystemLifecycleManager.cs:64)
+UnityEngine.XR.ARFoundation.ARTrackableManager`5<UnityEngine.XR.ARSubsystems.XRImageTrackingSubsystem, UnityEngine.XR.ARSubsystems.XRImageTrackingSubsystemDescriptor, UnityEngine.XR.ARSubsystems.XRImageTrackingSubsystem/Provider, UnityEngine.XR.ARSubsystems.XRTrackedImage, UnityEngine.XR.ARFoundation.ARTrackedImage>:OnEnable () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.xr.arfoundation@d57b0b4d336a/Runtime/ARFoundation/Common/TrackingSubsystem/ARTrackableManager.cs:99)
+UnityEngine.GameObject:Internal_AddComponentWithType (System.Type)
+UnityEngine.GameObject:AddComponent (System.Type) (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/GameObject.bindings.cs:264)
+UnityEngine.GameObject:AddComponent<UnityEngine.XR.ARFoundation.ARTrackedImageManager> () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/GameObject.bindings.cs:269)
+XRObserver.ARFoundation.Tests.ObserverImageRecoveryTests/<SameReferenceNativeIdChurnDoesNotRestartStableAcquisition>d__2:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Packages/com.phantomlab.xr-observer.arfoundation/Tests/Runtime/ObserverImageRecoveryTests.cs:71)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.TestTools.EnumerableTestMethodCommand:AdvanceEnumerator (System.Collections.IEnumerator) (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:64)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerable>d__2:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:47)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand/<ExecuteEnumerable>d__4:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:66)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<NUnit.Framework.ITestAction>:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<UnityEngine.TestTools.IOuterUnityTestAction>:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.RetryCommand/<ExecuteEnumerable>d__2:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/RetryCommand.cs:37)
+UnityEngine.TestTools.RepeatCommand/<ExecuteEnumerable>d__2:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/RepeatCommand.cs:36)
+UnityEngine.TestTools.IgnoreTestCommand/<ExecuteEnumerable>d__3:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/IgnoreTestCommand.cs:42)
+UnityEngine.TestTools.StrictCheckCommand/<ExecuteEnumerable>d__2:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/StrictCheckCommand.cs:29)
+UnityEngine.TestTools.Utils.CoroutineRunner/<WrapEnumeratorForChecks>d__8:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/Utils/CoroutineRunner.cs:58)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.xr.arfoundation@d57b0b4d336a/Runtime/ARFoundation/Common/SubsystemLifecycleManager.cs Line: 45)
+
+IMAGE_ID_CHURN_REGRESSION_READY_SECONDS=0.5
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+XRObserver.ARFoundation.Tests.ObserverImageRecoveryTests/<SameReferenceNativeIdChurnDoesNotRestartStableAcquisition>d__2:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Packages/com.phantomlab.xr-observer.arfoundation/Tests/Runtime/ObserverImageRecoveryTests.cs:89)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.TestTools.EnumerableTestMethodCommand:AdvanceEnumerator (System.Collections.IEnumerator) (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:64)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerable>d__2:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:47)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand/<ExecuteEnumerable>d__4:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:66)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<NUnit.Framework.ITestAction>:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<UnityEngine.TestTools.IOuterUnityTestAction>:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.RetryCommand/<ExecuteEnumerable>d__2:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/RetryCommand.cs:37)
+UnityEngine.TestTools.RepeatCommand/<ExecuteEnumerable>d__2:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/RepeatCommand.cs:36)
+UnityEngine.TestTools.IgnoreTestCommand/<ExecuteEnumerable>d__3:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/IgnoreTestCommand.cs:42)
+UnityEngine.TestTools.StrictCheckCommand/<ExecuteEnumerable>d__2:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/NUnitExtensions/Commands/StrictCheckCommand.cs:29)
+UnityEngine.TestTools.Utils.CoroutineRunner/<WrapEnumeratorForChecks>d__8:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEngine.TestRunner/Utils/CoroutineRunner.cs:58)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Packages/com.phantomlab.xr-observer.arfoundation/Tests/Runtime/ObserverImageRecoveryTests.cs Line: 89)
+
+Saving results to: /Users/nswells/Library/Application Support/PhantomLab/Observer Package Tests/TestResults.xml
+Saving results to: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/Design/XRObserverStandardization/playmode-tests.xml
+Thread 0x16c507000 may have been prematurely finalized
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Temp/__Backupscenes/0.backup'
+	Deserialize:            0.235 ms
+	Integration:            4.089 ms
+	Integration of assets:  0.001 ms
+	Thread Wait Time:       0.008 ms
+	Total Operation Time:   4.333 ms
+Unloading 2400 unused Assets / (0.6 MB). Loaded Objects now: 3922.
+Memory consumption went from 141.9 MB to 141.3 MB.
+Total: 5.949209 ms (FindLiveObjects: 0.192500 ms CreateObjectMapping: 0.041292 ms MarkObjects: 5.456000 ms  DeleteObjects: 0.200375 ms)
+
+Executing IPostBuildCleanup for: Unity.PerformanceTesting.Editor.TestRunBuilder.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.TestTools.TestRunner.TestRun.Tasks.BuildActionTaskBase`1/<ExecuteMethods>d__8<UnityEngine.TestTools.IPostBuildCleanup>:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/TestRun/Tasks/BuildActionTaskBase.cs:48)
+UnityEditor.TestTools.TestRunner.TestRun.Tasks.BuildActionTaskBase`1/<Execute>d__7<UnityEngine.TestTools.IPostBuildCleanup>:MoveNext () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/TestRun/Tasks/BuildActionTaskBase.cs:34)
+UnityEditor.TestTools.TestRunner.TestRun.TestJobRunner:ExecuteStep () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/TestRun/TestJobRunner.cs:194)
+UnityEditor.TestTools.TestRunner.TestRun.TestJobRunner:ExecuteCallback () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/TestRun/TestJobRunner.cs:129)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions () (at /Users/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:412)
+
+(Filename: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/TestRun/Tasks/BuildActionTaskBase.cs Line: 48)
+
+Unloading 4 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 3994.
+Memory consumption went from 149.7 MB to 149.7 MB.
+Total: 5.413167 ms (FindLiveObjects: 0.113166 ms CreateObjectMapping: 0.020667 ms MarkObjects: 5.208042 ms  DeleteObjects: 0.011833 ms)
+
+Asset Pipeline Refresh (id=085506b6445bd436991bd1735386e1db): Total: 0.009 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+DisplayProgressbar: Undo
+Test run completed. Exiting with code 0 (Ok). Run completed.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.TestTools.TestRunner.CommandLineTest.Executer:ExitApplication (UnityEditor.TestTools.TestRunner.CommandLineTest.Executer/ReturnCodes,string) (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/CommandLineTest/Executer.cs:81)
+UnityEditor.TestTools.TestRunner.CommandLineTest.Executer:ExitIfRunIsCompleted () (at /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/CommandLineTest/Executer.cs:74)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions () (at /Users/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:412)
+
+(Filename: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/CommandLineTest/Executer.cs Line: 81)
+
+MonoPathRemapper: Attempts to remap: 20623; Successful remaps: 420
+Serialized file version minimum: 23, current 23
+Killing ADB server in 0.050525 seconds.
+Importing 'GUID: 00000000000000004000000000000000 - Path: ProjectSettings/ProjectSettings.asset' with importer (LibraryAssetImporter)
+Imported 'GUID: 00000000000000004000000000000000' -> (Import Result ID: '0b0ead628728299ca81be7b57fa22005') in 0.002 seconds [static dependencies only]. Details - ImportResultOutputID=054c890a8f4b6dddbea933bc5e4b7df4 DependenciesID=bdc1da42dca9682123b0a66d814afdef StaticDependenciesID=a03c00c9adb0f93856244ea2385adcf3 
+Thread 0x17d347000 may have been prematurely finalized
+Asset Pipeline Refresh (id=343642f241b0d495b8afa2564a74f565): Total: 0.006 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+Thread 0x16c69f000 may have been prematurely finalized
+Thread 0x16c72b000 may have been prematurely finalized
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+[Licensing::IpcConnector] LicenseClient-nswells-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-nswells channel disconnected successfully.
+Lingering sessions upon destruction of worker manager
+Shut down UDS service system complete
+Unity Data Store service was successfully shut down
+UDS shutting down local client system
+AcceleratorClientConnectionCallback - disconnected - :0
+Cleanup mono
+CodeReloadManager destroyed
+debugger-agent: Unable to listen on 44
+[usbmuxd] Stop listen thread
+[usbmuxd] Error: 
+[usbmuxd] Listen thread exiting
+VBCSCompilerPreWarmer: requested VBCSCompiler shutdown

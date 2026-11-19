@@ -1,6 +1,6 @@
 Shader "JunkyardRocketClub/Polished PET"
 {
- Properties { _GlassTint("PET transmission tint",Color)=(.93,.98,1,1) _GlassOpacity("Wall density",Range(0,1))=.025 _GlassSmoothness("Polished PET",Range(0,1))=.88 _EdgeOpacity("Edge thickness",Range(0,1))=.85 _Dissolve("Breakup",Range(0,1))=0 _NormalMap("Moulding normal",2D)="bump"{} _NormalScale("Moulding strength",Range(0,1))=.12 }
+ Properties { _GlassTint("PET transmission tint",Color)=(.93,.98,1,1) _GlassOpacity("Wall density",Range(0,1))=.025 _GlassSmoothness("Polished PET",Range(0,1))=.88 _EdgeOpacity("Edge thickness",Range(0,1))=.85 _Dissolve("Breakup",Range(0,1))=0 _NormalMap("Moulding normal",2D)="bump"{} _NormalScale("Moulding strength",Range(0,1))=.12 [HideInInspector] _AssemblyPET("XR assembly PET finish",Float)=0 }
  SubShader
  {
   Tags {"RenderPipeline"="UniversalPipeline" "RenderType"="Transparent" "Queue"="Transparent+100"}
@@ -28,11 +28,11 @@ Shader "JunkyardRocketClub/Polished PET"
    #include "ClubAtmosphere.hlsl"
    TEXTURE2D(_NormalMap);SAMPLER(sampler_NormalMap);
    CBUFFER_START(UnityPerMaterial)
-   half4 _GlassTint;half _GlassOpacity,_GlassSmoothness,_EdgeOpacity,_Dissolve,_NormalScale;
+   half4 _GlassTint;half _GlassOpacity,_GlassSmoothness,_EdgeOpacity,_Dissolve,_NormalScale,_AssemblyPET;
    CBUFFER_END
    struct A{float4 positionOS:POSITION;float3 normalOS:NORMAL;float4 tangentOS:TANGENT;float2 uv:TEXCOORD0;UNITY_VERTEX_INPUT_INSTANCE_ID};
-   struct V{float4 positionCS:SV_POSITION;float3 positionWS:TEXCOORD0;half3 normalWS:TEXCOORD1;half4 tangentWS:TEXCOORD2;float2 uv:TEXCOORD3;half fog:TEXCOORD4;UNITY_VERTEX_OUTPUT_STEREO};
-   V Vert(A a){V v=(V)0;UNITY_SETUP_INSTANCE_ID(a);UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(v);VertexPositionInputs p=GetVertexPositionInputs(a.positionOS.xyz);v.positionCS=p.positionCS;v.positionWS=p.positionWS;v.normalWS=TransformObjectToWorldNormal(a.normalOS);v.tangentWS=half4(TransformObjectToWorldDir(a.tangentOS.xyz),a.tangentOS.w*GetOddNegativeScale());v.uv=a.uv;v.fog=ComputeFogFactor(p.positionCS.z);return v;}
+   struct V{float4 positionCS:SV_POSITION;float3 positionWS:TEXCOORD0;half3 normalWS:TEXCOORD1;half4 tangentWS:TEXCOORD2;float2 uv:TEXCOORD3;half fog:TEXCOORD4;half heightOS:TEXCOORD5;UNITY_VERTEX_OUTPUT_STEREO};
+   V Vert(A a){V v=(V)0;UNITY_SETUP_INSTANCE_ID(a);UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(v);VertexPositionInputs p=GetVertexPositionInputs(a.positionOS.xyz);v.positionCS=p.positionCS;v.positionWS=p.positionWS;v.normalWS=TransformObjectToWorldNormal(a.normalOS);v.tangentWS=half4(TransformObjectToWorldDir(a.tangentOS.xyz),a.tangentOS.w*GetOddNegativeScale());v.uv=a.uv;v.fog=ComputeFogFactor(p.positionCS.z);v.heightOS=a.positionOS.y;return v;}
    half4 Frag(V v):SV_Target
    {
     UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(v);
@@ -41,9 +41,28 @@ Shader "JunkyardRocketClub/Polished PET"
     half NoV=saturate(dot(n,view));
     half fresnel=.04h+.96h*pow(1-NoV,5);
     half alpha=saturate(_GlassOpacity+(1-_GlassOpacity)*fresnel*_EdgeOpacity);
+    half rim=0,neck=0,smoothness=_GlassSmoothness;
+    half3 tint=_GlassTint.rgb;
+    UNITY_BRANCH if(_AssemblyPET>.5h)
+    {
+     // The smooth shell defines coverage. Normal-map detail stays in the reflections.
+     rim=pow(1-saturate(dot(normalize(v.normalWS),view)),2.1h);
+     neck=1-smoothstep(-.455h,-.37h,v.heightOS);
+     alpha=saturate(alpha+.025h+(1-alpha)*(.42h*rim+.12h*neck));
+     tint*=lerp(half3(.59h,.76h,.78h),half3(.36h,.52h,.54h),neck);
+     smoothness=min(smoothness,.76h);
+    }
     InputData input=(InputData)0;input.positionWS=v.positionWS;input.positionCS=v.positionCS;input.normalWS=n;input.viewDirectionWS=view;input.shadowCoord=TransformWorldToShadowCoord(v.positionWS);input.bakedGI=SampleSH(n);input.shadowMask=1;input.normalizedScreenSpaceUV=GetNormalizedScreenSpaceUV(v.positionCS);
-    SurfaceData wall=(SurfaceData)0;wall.albedo=_GlassTint.rgb;wall.smoothness=_GlassSmoothness;wall.occlusion=1;wall.alpha=alpha;wall.normalTS=half3(0,0,1);
+    SurfaceData wall=(SurfaceData)0;wall.albedo=tint;wall.smoothness=smoothness;wall.occlusion=1;wall.alpha=alpha;wall.normalTS=half3(0,0,1);
     half4 color=UniversalFragmentPBR(input,wall);
+    UNITY_BRANCH if(_AssemblyPET>.5h)
+    {
+     // Roll off concentrated highlights before adding the faint grazing reflection.
+     half peak=max(color.r,max(color.g,color.b));
+     half excess=max(peak-.24h,0);
+     color.rgb*=min(1,(.24h+excess/(1+2.4h*excess))/max(peak,.001h));
+     color.rgb+=rim*half3(.043h,.075h,.09h)*(1-.45h*neck);
+    }
     color.rgb=ClubAtmospherePremultiplied(color.rgb,alpha,v.positionWS,v.fog);
     // Fade both premultiplied reflection and coverage together during existing transitions.
     return half4(color.rgb,alpha)*(1-_Dissolve);

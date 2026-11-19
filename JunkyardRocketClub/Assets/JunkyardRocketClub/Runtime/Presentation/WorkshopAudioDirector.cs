@@ -55,13 +55,13 @@ namespace JunkyardRocketClub
             string key=AssemblyCue(part);
             Play(key,position,hand);
         }
-        void PlayFeedbackAudio(string key,Vector3 position,float pitch)
+        void PlayFeedbackAudio(string key,Vector3 position,float pitch,float? gainOverride=null)
         {
             if(lastAudio.TryGetValue(key,out float at)&&Time.unscaledTime-at<.055f)return;
             var clip=AudioVariation(key);if(!clip)return;
             lastAudio[key]=Time.unscaledTime;LastFeedbackAt=Time.unscaledTime;LastAudioClip=clip.name;AudioEventCount++;
             bool ui=key=="tap"||key=="count"||key=="fail"||key.StartsWith("ui-",StringComparison.Ordinal);
-            float gain=key.StartsWith("ui-",StringComparison.Ordinal)?.16f:key=="tap"?.24f:key=="count"?.55f:key=="record"?.62f:key=="fail"?.38f:.70f;
+            float gain=gainOverride??(key.StartsWith("ui-",StringComparison.Ordinal)?.16f:key=="tap"?.24f:key=="count"?.55f:key=="record"?.62f:key=="fail"?.38f:.70f);
             var source=celebration;
             if(key=="record")celebrationGain=gain;
             else
@@ -70,7 +70,7 @@ namespace JunkyardRocketClub
                 source=voices[index];voiceGains[index]=gain;
             }
             source.Stop();source.clip=clip;source.transform.position=position;source.spatialBlend=key=="record"||ui?0:.45f;
-            source.minDistance=spatialAssemblyFlush?.18f:2;source.maxDistance=spatialAssemblyFlush?4:35;if(spatialAssemblyFlush)source.spatialBlend=1;
+            source.minDistance=spatialAssemblyFlush?.28f:2;source.maxDistance=spatialAssemblyFlush?4:35;if(spatialAssemblyFlush)source.spatialBlend=1;
             source.priority=key=="record"?24:ui?40:96;source.pitch=key=="count"?pitch:pitch*(.98f+(float)audioRandom.NextDouble()*.04f);
             source.volume=soundVolume*gain;source.Play();
         }

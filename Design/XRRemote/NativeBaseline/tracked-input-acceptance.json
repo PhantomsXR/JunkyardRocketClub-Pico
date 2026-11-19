@@ -1,0 +1,48 @@
+{
+  "phase": "native mono video plus XR tracking/input",
+  "appBuilt": false,
+  "appInstalled": false,
+  "headsetHandsValidated": false,
+  "transport": {
+    "passed": true,
+    "checks": 174,
+    "nativeSrtp": true,
+    "udpLoopback": true,
+    "headsetValidated": false
+  },
+  "unityIntegration": {
+    "passed": true,
+    "unityNativeFrames": 184,
+    "checks": 209,
+    "noAppBuild": true,
+    "headsetValidated": false,
+    "error": {
+      "message": ""
+    },
+    "verified": [
+      "head and controller tracking flags",
+      "encrypted head and full hand snapshots",
+      "standard XRHandDevice pinch values",
+      "real XRI selection from remote pinch",
+      "tracking timeout cancels selection and clears gesture state",
+      "hand reacquisition can select again",
+      "fresh TLS/SRTP session after reconnect",
+      "authenticated signaling peer address retained after socket close"
+    ]
+  },
+  "sourceHashes": {
+    "JunkyardRocketClub/Packages/com.phantomlab.remote/Runtime/RemoteInput.cs": "814381c1afc54987bdaed2b60d6c12c9a6d2fc6526fabd6b92c947504221fafa",
+    "JunkyardRocketClub/Packages/com.phantomlab.remote/Runtime/RemoteSignaling.cs": "70fec9969bca7954a2c3ab34b49385cd329dd94757fca358d30f3da708a47d29",
+    "JunkyardRocketClub/Packages/com.phantomlab.remote.native/Runtime/NativeTransport.cs": "a927e02160aab9949555285049e77b9194eab1e6a2d7aef501d9ca3bacdaa5b2",
+    "JunkyardRocketClub/Packages/com.phantomlab.remote.native/Runtime/TrackingPackets.cs": "af62214fd45ca975d78bf303b3539caca4c487d7961f699ddcdc86fd7fc186fb",
+    "JunkyardRocketClub/Packages/com.phantomlab.remote.native/Runtime/NativeRemoteHost.cs": "69bb0caab703288aae1b93d94cc5c754b99a8713da368cd6c3bf77830bda7dbb",
+    "JunkyardRocketClub/Packages/com.phantomlab.remote.native/Runtime/NativeRemoteClient.cs": "eccae35072841ebe13c5d4a7f40d7091b2724101089c24b36584a247a3b60bf4",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/XR/RemoteAdapter/JrcRemoteWorkshopHost.cs": "c8c82625827bee37699411cff5507ef5d07636c23a1895353328913cad647711"
+  },
+  "compilation": {
+    "unityEditor": true,
+    "nativeAndroidBranches": true,
+    "coreAndroidBranches": true,
+    "gameAndroidBranches": true
+  }
+}

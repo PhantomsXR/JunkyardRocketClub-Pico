@@ -1,0 +1,149 @@
+Activity Resolver Table:
+  Schemes:
+      unitydl:
+        9213990 club.junkyardrocket.workshop/com.unity3d.player.UnityPlayerGameActivity filter c3d528e
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "unitydl"
+          Authority: "com.unityplayeraccounts.8cce2e85-f8f6-46b1-93e1-c7678efd2e35": -1
+
+  Non-Data Actions:
+      android.intent.action.MAIN:
+        9213990 club.junkyardrocket.workshop/com.unity3d.player.UnityPlayerGameActivity filter 80f9289
+          Action: "android.intent.action.MAIN"
+          Category: "android.intent.category.LAUNCHER"
+
+Domain verification status:
+
+Permissions:
+  Permission [club.junkyardrocket.workshop.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION] (caa55ec):
+    sourcePackage=club.junkyardrocket.workshop
+    uid=10139 gids=[] type=0 prot=signature
+    perm=PermissionInfo{b3cadb5 club.junkyardrocket.workshop.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION}
+
+Registered ContentProviders:
+  club.junkyardrocket.workshop/androidx.startup.InitializationProvider:
+    Provider{4c14c4a club.junkyardrocket.workshop/androidx.startup.InitializationProvider}
+  club.junkyardrocket.workshop/com.jrc.HighlightShare:
+    Provider{6c837bb club.junkyardrocket.workshop/com.jrc.HighlightShare}
+
+ContentProvider Authorities:
+  [club.junkyardrocket.workshop.androidx-startup]:
+    Provider{4c14c4a club.junkyardrocket.workshop/androidx.startup.InitializationProvider}
+      applicationInfo=ApplicationInfo{9dce4d8 club.junkyardrocket.workshop isUxrApp=false}
+  [club.junkyardrocket.workshop.jrc.highlights]:
+    Provider{6c837bb club.junkyardrocket.workshop/com.jrc.HighlightShare}
+      applicationInfo=ApplicationInfo{7d77031 club.junkyardrocket.workshop isUxrApp=false}
+
+Key Set Manager:
+  [club.junkyardrocket.workshop]
+      Signing KeySets: 22
+
+Packages:
+  Package [club.junkyardrocket.workshop] (1cfe316):
+    userId=10139
+    pkg=Package{5b89497 club.junkyardrocket.workshop}
+    codePath=/data/app/~~XsVWZ020KKPUv3ASzAyXzA==/club.junkyardrocket.workshop-Rj-eVAlZv0Eq5EFUeIIdVQ==
+    resourcePath=/data/app/~~XsVWZ020KKPUv3ASzAyXzA==/club.junkyardrocket.workshop-Rj-eVAlZv0Eq5EFUeIIdVQ==
+    legacyNativeLibraryDir=/data/app/~~XsVWZ020KKPUv3ASzAyXzA==/club.junkyardrocket.workshop-Rj-eVAlZv0Eq5EFUeIIdVQ==/lib
+    extractNativeLibs=true
+    primaryCpuAbi=arm64-v8a
+    secondaryCpuAbi=null
+    cpuAbiOverride=null
+    versionCode=1 minSdk=32 targetSdk=36
+    minExtensionVersions=[]
+    versionName=0.1.0
+    usesNonSdkApi=false
+    splits=[base]
+    apkSigningVersion=2
+    applicationInfo=PackageImpl{5b89497 club.junkyardrocket.workshop}
+    flags=[ DEBUGGABLE HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP ]
+    privateFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PRIVATE_FLAG_REQUEST_LEGACY_EXTERNAL_STORAGE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    forceQueryable=false
+    dataDir=/data/user/0/club.junkyardrocket.workshop
+    supportsScreens=[small, medium, large, xlarge, resizeable, anyDensity]
+    usesOptionalLibraries:
+      com.rokid.sdk.st2.gesture
+    timeStamp=2026-11-17 22:33:01
+    firstInstallTime=2026-11-10 20:27:29
+    lastUpdateTime=2026-11-17 22:33:02
+    signatures=PackageSignatures{a77684 version:2, signatures:[b5540d61], past signatures:[]}
+    installPermissionsFixed=true
+    pkgFlags=[ DEBUGGABLE HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP ]
+    declared permissions:
+      club.junkyardrocket.workshop.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: prot=signature, INSTALLED
+    requested permissions:
+      android.permission.INTERNET
+      android.permission.ACCESS_NETWORK_STATE
+      android.permission.RECORD_AUDIO
+      android.permission.MODIFY_AUDIO_SETTINGS
+      android.permission.BLUETOOTH
+      android.permission.READ_EXTERNAL_STORAGE
+      android.permission.WRITE_EXTERNAL_STORAGE
+      android.permission.CAMERA
+      android.permission.VIBRATE
+      android.permission.WRITE_SETTINGS
+      android.permission.ACCESS_WIFI_STATE
+      android.permission.CHANGE_WIFI_MULTICAST_STATE
+      android.permission.ACCESS_LOCAL_NETWORK
+      club.junkyardrocket.workshop.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+    install permissions:
+      android.permission.MODIFY_AUDIO_SETTINGS: granted=true
+      android.permission.BLUETOOTH: granted=true
+      android.permission.CHANGE_WIFI_MULTICAST_STATE: granted=true
+      android.permission.INTERNET: granted=true
+      android.permission.ACCESS_NETWORK_STATE: granted=true
+      club.junkyardrocket.workshop.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      android.permission.VIBRATE: granted=true
+      android.permission.ACCESS_WIFI_STATE: granted=true
+    User 0: ceDataInode=84307 installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false
+      gids=[3002, 3003]
+      runtime permissions:
+        android.permission.READ_EXTERNAL_STORAGE: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_INSTALLER_EXEMPT]
+        android.permission.CAMERA: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.WRITE_EXTERNAL_STORAGE: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_INSTALLER_EXEMPT]
+        android.permission.RECORD_AUDIO: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+
+Queries:
+  system apps queryable: false
+  queries via package name:
+  queries via intent:
+  queryable via interaction:
+    User 0:
+      [com.rokid.vgateway,com.qti.snapdragon.qdcm_ff,com.rokid.glass.bluetoothSettings,com.rokid.glass.kaleido,com.android.keychain,com.android.location.fused,com.rokid.sysconfig,com.qualcomm.qti.xrvd.service,com.rokid.os.master.appstore,com.rokid.xrservice,com.qualcomm.qti.services.secureui,com.rokid.os.master.screenstream,com.rokid.glass.ota,vendor.qti.qesdk.sysservice,com.rokid.os.master.projector,android,com.rokid.Naboo,com.qti.diagservices,com.rokid.input,com.android.settings,com.rokid.BootUp,com.android.server.telecom,com.rokid.os.master.opm,com.rokid.glass.er.assistserver,com.rokid.os.voice,com.android.dynsystem,com.android.wallpaperbackup,com.android.providers.settings,com.rokid.glass.logoshow,com.rokid.glass.gus,com.android.inputdevices,com.android.localtransport]:
+        club.junkyardrocket.workshop
+  queryable via uses-library:
+
+Package Changes:
+  Sequence number=0
+
+
+Dexopt state:
+  [club.junkyardrocket.workshop]
+    path: /data/app/~~XsVWZ020KKPUv3ASzAyXzA==/club.junkyardrocket.workshop-Rj-eVAlZv0Eq5EFUeIIdVQ==/base.apk
+      arm64: [status=run-from-apk] [reason=unknown]
+
+
+Compiler stats:
+  [club.junkyardrocket.workshop]
+     base.apk - 211
+Snapshot statistics
+   Unrecorded-hits: 3066  Cork-level: 0
+   Summary stats               TotBlds     TotUsed     TotCork     BigBlds    ShortLvd     TotTime     MaxTime
+          0:28         now           0           0           0           0           0           0           0
+          1:28        0:28           1        1031           0           0           0           0           0
+          2:23        1:28          71       33620           0           0           6          26           3
+          2:23         now          72       34651           0           0           6          26           3
+
+   Build times                  <= 1ms      <= 2ms      <= 5ms     <= 10ms     <= 20ms     <= 50ms    <= 100ms     > 100ms
+          0:28         now           0           0           0           0           0           0           0           0
+          1:28        0:28           1           0           0           0           0           0           0           0
+          2:23        1:28          69           0           2           0           0           0           0           0
+          2:23         now          70           0           2           0           0           0           0           0
+
+   Use counters                   <= 1        <= 2        <= 5       <= 10       <= 20       <= 50      <= 100       > 100
+          0:28         now           0           0           0           0           0           0           0           0
+          1:28        0:28           0           0           0           0           0           0           0           1
+          2:23        1:28           4           0           1           4           4          15          15          27
+          2:23         now           4           0           1           4           4          15          15          28

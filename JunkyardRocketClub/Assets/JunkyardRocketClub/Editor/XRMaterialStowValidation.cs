@@ -80,9 +80,10 @@ namespace JunkyardRocketClub.Editor
             // Ordinary socket selection remains possible after adding toss gestures.
             foreach(var part in s.parts.Where(p=>p.attached&&p.definition.kind==PartKind.Fin).ToArray())s.Detach(part,true);
             await Grip(held);await Until(()=>bench.Sockets.Any(socket=>bench.CanPlace(held,socket.Key)),"No fin socket",5);var socket=bench.Sockets.First(socket=>bench.CanPlace(held,socket.Key));
+            int audioCues=s.feedback.AudioEventCount,assemblyCues=s.feedback.SpatialAssemblyCount;
             for(int n=0;n<50&&!bench.SocketReady;n++){move(poke.GetAttachTransform(null).position+(socket.transform.position-held.transform.position)*.45f);await Frames(3);}
-            check(bench.SocketReady,"A held group still reaches the native socket");await Frames(8);int readyCues=bench.ReadyFeedbackCount,assemblyCues=s.feedback.SpatialAssemblyCount;
-            var feedbackPoint=socket.GetComponent<XRAssemblySocketCue>().FeedbackPoint;await Frames(15);check(bench.ReadyFeedbackCount==readyCues,"A steady native hand inside the socket does not repeat readiness sounds");
+            check(bench.SocketReady,"A held group still reaches the native socket");await Frames(8);
+            var feedbackPoint=socket.GetComponent<XRAssemblySocketCue>().FeedbackPoint;await Frames(15);check(s.feedback.AudioEventCount==audioCues,"Moving into the socket and holding the preview stay quiet");
             await Release();await Until(()=>s.parts.Count(p=>p.attached&&p.definition.id==fin.id)==3,"Socket release was incorrectly stowed",5);
             check(s.feedback.SpatialAssemblyCount==assemblyCues+1&&Vector3.Distance(s.feedback.LastSpatialAssemblyPoint,feedbackPoint)<.003f,"A real native three-fin socket release emits one success cue at the displayed interface");
             check(!held||!held.Stowing,"Socket release installs the full group instead of stowing it");

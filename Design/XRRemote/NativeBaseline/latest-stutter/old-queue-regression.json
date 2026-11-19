@@ -1,0 +1,5 @@
+{
+  "oldTwoFramePolicyFailsRegression": true,
+  "exitCode": 134,
+  "failure": "Unhandled exception. System.Exception: Six-frame Wi-Fi burst preserves the dependency chain without added playout wait\n   at Program.Check(Boolean ok, String name) in /private/var/folders/6w/hlv8ws1n4xv0xj8tvkhr3gf00000gn/T/phantomlab-native-transport-2nclrt2z/Program.cs:line 10\n   at Program.Main() in /private/var/folders/6w/hlv8ws1n4xv0xj8tvkhr3gf00000gn/T/phantomlab-native-transport-2nclrt2z/Program.cs:line 58\n"
+}

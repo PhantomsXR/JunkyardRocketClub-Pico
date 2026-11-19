@@ -9,7 +9,7 @@ namespace JunkyardRocketClub.Multiplayer
         [Serializable]sealed class Event{public string kind,key,address,error,v,room,name,pin,sig;public int port;}
         readonly HeightLanDiscovery sink;AndroidJavaObject native;
         public HeightAndroidDns(HeightLanDiscovery target)
-        {sink=target;using(var player=new AndroidJavaClass("com.unity3d.player.UnityPlayer"))using(var activity=player.GetStatic<AndroidJavaObject>("currentActivity"))native=new AndroidJavaObject("com.jrc.friends.LocalRooms",activity);}
+        {sink=target;using(var player=new AndroidJavaClass("com.unity3d.player.UnityPlayer"))using(var activity=player.GetStatic<AndroidJavaObject>("currentActivity"))native=new AndroidJavaObject("com.jrc.friends.LocalRooms",activity,target.DnsType+".");}
         public void Browse(){try{native.Call("browse");}catch(AndroidJavaException){sink.Fail("无法搜索局域网，请检查网络与本地网络权限");}}
         public void Publish(string name,int port,Dictionary<string,string> v){try{native.Call("publish",name,port,v["room"],v["name"],v["pin"],v["sig"]);}catch(AndroidJavaException){sink.Fail("房间自动发现发布失败，仍可使用邀请地址");}}
         public void StopPublish()=>native?.Call("stopPublish");

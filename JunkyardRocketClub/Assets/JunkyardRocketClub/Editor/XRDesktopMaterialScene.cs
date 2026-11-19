@@ -9,7 +9,6 @@ namespace JunkyardRocketClub.Editor
 {
     public static partial class XRHologramEditor
     {
-        [MenuItem("Junkyard Rocket Club/XR Hologram/Apply desktop materials and remove projector (no build)")]
         public static void ApplyDesktopMaterialScene()
         {
             if(EditorApplication.isPlaying)throw new InvalidOperationException("Stop Play Mode before updating the authored scene.");

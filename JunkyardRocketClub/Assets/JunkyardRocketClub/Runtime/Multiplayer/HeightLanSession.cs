@@ -1,3 +1,4 @@
+using XRObserver.Transport;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -18,17 +19,18 @@ namespace JunkyardRocketClub.Multiplayer
         public string type,version,id,token,ownerKey,name,error,action,runId,playerId,clip,password,voiceInvite;
         public int sequence,round,matchIndex,poseEpoch,expectedRevision=-1;public double clientTime;public SavedDesign design;public HeightMatchSnapshot state;
         public XRTabletopPose pose;
+        public int spectatorViewers;public XRObserver.ObserverSnapshot spectatorSource;public JrcObserverWorkstation spectatorWorkstation;public bool spectatorVirtualWorkstation;public SharedTabletopAnchor tabletopAnchor;
     }
     // All Room/JsonUtility/Unity work is delivered on Unity's main thread by Update.
     // The socket layer only frames bytes, encrypts via TLS and queues bounded packets.
     public sealed partial class HeightLanSession:MonoBehaviour,IDisposable
     {
-        sealed class Peer {public HeightLanConnection socket;public string id,token,replayRun;public bool sending;public double opened;public int poseEpoch;public readonly HashSet<string> poseSenders=new();}
+        sealed class Peer {public ObserverTlsConnection socket;public string id,token,replayRun;public bool sending;public double opened;public int poseEpoch;public readonly HashSet<string> poseSenders=new(),workstationSenders=new();public double workstationAt=-100;public string workstationStream;public int workstationSequence=-1;}
         readonly Stopwatch clock=Stopwatch.StartNew();
         readonly List<Peer> peers=new List<Peer>();readonly Dictionary<string,string> credentials=new Dictionary<string,string>();
         readonly Dictionary<string,HeightMatchReplay> clips=new Dictionary<string,HeightMatchReplay>();
         readonly Dictionary<string,string> encoded=new Dictionary<string,string>();
-        HeightLanServer server;HeightLanConnection connection;HeightMatchRoom room;HeightLanDiscovery advertisement;bool advertising,suspended;
+        ObserverTlsServer server;ObserverTlsConnection connection;HeightMatchRoom room;HeightLanDiscovery advertisement;bool advertising,suspended;
         RocketPartDefinition[] catalog;HeightVerificationWorld world;CancellationTokenSource lifetime,computation;
         string signature,ownerKey,ownerId,connectingAddress,displayName,processingRun,encodedRun,passwordHash,joiningPassword,advertisedAddress;
         bool startingHost;public bool TransportInitializedOffThread {get;private set;}public double HostSetupMilliseconds {get;private set;}
@@ -52,7 +54,7 @@ namespace JunkyardRocketClub.Multiplayer
             if(lifetime!=null)throw new InvalidOperationException("Session already configured");catalog=parts;world=environment;weatherLibrary=weather;lifetime=new CancellationTokenSource();
             signature=CompatibilitySignature(environment);
         }
-        public static string CompatibilitySignature(JunkyardRocketClub.Verification.HeightVerificationWorld environment)=>HeightMatchRules.Hash(HeightMatchRules.Version+"/ui-seats-v1/room-password-v1/scene-themes-v1/weather-model-1/"+RocketWeatherLibraryCompatibility()+"/"+Application.unityVersion+"/"+FlightReport.CurrentPhysicsVersion+"/"+HeightMatchRules.Hash(Resources.Load<TextAsset>("HeightParts").text)+"/"+environment.contentHash);
+        public static string CompatibilitySignature(JunkyardRocketClub.Verification.HeightVerificationWorld environment)=>HeightMatchRules.Hash(HeightMatchRules.Version+"/ui-seats-v1/room-password-v1/scene-themes-v1/weather-model-1/xr-observer-package-v3/shared-physical-space-1/source-world-origin-1/virtual-workstation-1/headset-workstations-1/"+RocketWeatherLibraryCompatibility()+"/"+XRWorkshopCard.CurrentCalibrationSignature()+"/"+Application.unityVersion+"/"+FlightReport.CurrentPhysicsVersion+"/"+HeightMatchRules.Hash(Resources.Load<TextAsset>("HeightParts").text)+"/"+environment.contentHash);
         static string RocketWeatherLibraryCompatibility(){var library=Resources.Load<RocketWeatherLibrary>(RocketWeatherLibrary.Resource);return library?library.Signature:"standard";}
         public string DiscoveryError=>advertisement?.Error;
         static string Secret(){var data=new byte[32];using(var r=RandomNumberGenerator.Create())r.GetBytes(data);return Convert.ToBase64String(data);}
@@ -64,12 +66,12 @@ namespace JunkyardRocketClub.Multiplayer
             displayName=name;ownerId=Guid.NewGuid().ToString("N");ownerKey=Secret();room=new HeightMatchRoom(catalog,()=>clock.Elapsed.TotalSeconds,mode,weatherLibrary);if(!room.Join(ownerId,name,out var nameError))throw new ArgumentException(nameError);
             passwordHash=string.IsNullOrEmpty(password)?null:HeightMatchRules.Hash(room.State.roomId+"/"+password);
             startingHost=true;var timer=Stopwatch.StartNew();int mainThread=Thread.CurrentThread.ManagedThreadId;
-            var control=HeightLanServer.StartAsync(lifetime.Token);var voice=HeightLanServer.StartAsync(lifetime.Token);var address=Task.Run(LocalAddress,lifetime.Token);
+            var spectator=StartSpectatorHosting(name,password);var control=ObserverTlsServer.StartAsync(XRObserver.Security.BouncyCastleObserverCertificate.Create,lifetime.Token);var voice=ObserverTlsServer.StartAsync(XRObserver.Security.BouncyCastleObserverCertificate.Create,lifetime.Token);var address=Task.Run(LocalAddress,lifetime.Token);
             try
             {
                 // Both endpoints are ready before the first welcome; joining a peer
                 // never generates another certificate or enumerates NICs in Update.
-                await Task.WhenAll(control,voice,address);lifetime.Token.ThrowIfCancellationRequested();
+                await Task.WhenAll(control,voice,address,spectator);lifetime.Token.ThrowIfCancellationRequested();
                 if(stopped)throw new OperationCanceledException();
                 server=control.Result;voiceServer=voice.Result;advertisedAddress=address.Result;
                 TransportInitializedOffThread=server.CreationThreadId!=mainThread&&voiceServer.CreationThreadId!=mainThread;
@@ -113,7 +115,7 @@ namespace JunkyardRocketClub.Multiplayer
             if(connecting||stopped)return;connecting=true;hadWelcome=false;Failure=null;
             try
             {
-                ParseInvite(connectingAddress,out var host,out var port,out var pin);connection=await HeightLanConnection.Connect(host,port,pin,lifetime.Token);
+                ParseInvite(connectingAddress,out var host,out var port,out var pin);connection=await ObserverTlsConnection.Connect(host,port,pin,lifetime.Token);
                 // A fast authority can reject hello before this await resumes.
                 // Never erase an error already delivered by HandleClient.
                 await connection.Send(Json(new HeightLanMessage{type="hello",version=signature,name=displayName,id=ClientId,token=ResumeToken,ownerKey=server!=null?ownerKey:null,password=joiningPassword,clientTime=clock.Elapsed.TotalSeconds}));
@@ -139,14 +141,14 @@ namespace JunkyardRocketClub.Multiplayer
                 {
                     if(peer.id==null&&now-peer.opened>10)peer.socket.Dispose();
                     int n=0;while(n++<8&&peer.socket.TryReceive(out var text))HandleServer(peer,text);
-                    if(peer.socket.Closed){Trace("Server peer closed "+(peer.id==null?"hello":peer.id.Substring(0,4))+" "+peer.socket.Error);peers.Remove(peer);if(peer.id!=null&&!peers.Any(p=>p.id==peer.id))room.Disconnect(peer.id);}
+                    if(peer.socket.Closed){Trace("Server peer closed "+(peer.id==null?"hello":peer.id.Substring(0,4))+" "+peer.socket.Error);peers.Remove(peer);if(peer.id!=null&&!peers.Any(p=>p.id==peer.id)){room.Disconnect(peer.id);SpectatorHost?.RemoveSource(peer.id);}}
                 }
                 room.Heartbeat(ownerId);room.Tick();
                 if(advertisement==null)advertisement=new HeightLanDiscovery(signature);
                 bool announce=!suspended&&room.State.phase==HeightMatchPhase.Lobby&&room.State.members.Count<4;
                 if(announce&&!advertising){advertisement.Publish(displayName,room.State.roomId,server.Port,server.Fingerprint,HasPassword,room.State.mode);advertising=true;}
                 else if(!announce&&advertising){advertisement.StopPublish();advertising=false;}
-                advertisement.Tick();
+                advertisement.Tick();TickSpectatorBridge();
                 foreach(var peer in peers.Where(p=>p.id!=null&&!room.State.members.Any(m=>m.id==p.id&&m.connected)).ToArray())peer.socket.Dispose();
                 if(room.State.phase==HeightMatchPhase.Computing&&processingRun!=room.State.runId){processingRun=room.State.runId;_ = Compute(processingRun);}
                 if(room.State.phase==HeightMatchPhase.Closed)computation?.Cancel();
@@ -164,7 +166,7 @@ namespace JunkyardRocketClub.Multiplayer
                 if(connection.Closed&&!hadWelcome&&Failure==null){Failure="房间连接已关闭，请检查邀请地址后重试";Changed?.Invoke();}
                 if(hadWelcome&&now>=heartbeatAt&&!connection.Closed){heartbeatAt=now+2;_ = SafeSend(new HeightLanMessage{type="heartbeat",clientTime=now});}
             }
-            TickVoice(now);
+            PruneWorkstationScenes();TickVoice(now);
             if((connection==null||connection.Closed)&&ClientId!=null&&State!=null&&State.phase!=HeightMatchPhase.Closed)
             {
                 if(disconnectedAt<0){disconnectedAt=now;Trace("Client connection closed: "+connection?.Error);}
@@ -190,13 +192,16 @@ namespace JunkyardRocketClub.Multiplayer
                     }
                     foreach(var old in peers.Where(p=>p.id==id&&p!=peer).ToArray()){old.id=null;old.socket.Dispose();}
                     Trace("Server welcome "+id.Substring(0,4)+" "+room.State.phase);peer.id=id;peer.token=token;credentials[id]=token;room.Heartbeat(id);ResetPeerPose(peer);
-                    _ = Reply(peer,new HeightLanMessage{type="welcome",id=id,token=token,state=room.Snapshot(peer.id),clientTime=m.clientTime,voiceInvite=VoiceEndpoint()});return;
+                    _ = Reply(peer,new HeightLanMessage{type="welcome",id=id,token=token,state=room.Snapshot(peer.id),clientTime=m.clientTime,spectatorViewers=SpectatorViewerCount,tabletopAnchor=SharedTabletopAnchor,voiceInvite=VoiceEndpoint()});return;
                 }
-                if(m.type=="xr-tabletop-pose-v1"||m.type=="xr-tabletop-pose-v2"){RelayTabletopPose(peer,m.pose);}
-                else if(m.type=="heartbeat"){room.Heartbeat(peer.id);_ = Reply(peer,new HeightLanMessage{type="state",state=room.Snapshot(peer.id),clientTime=m.clientTime});}
+                if(m.type=="xr-shared-tabletop-v2"){AcceptSharedTabletopAnchor(peer,m.tabletopAnchor);}
+                else if(m.type=="xr-workstation-scene-v1"){RelayWorkstationScene(peer,m);}
+                else if(m.type=="xr-observer-source-v2"){AcceptSpectatorContribution(peer,m.spectatorSource,m.spectatorVirtualWorkstation?m.spectatorWorkstation:null);}
+                else if(m.type=="xr-tabletop-pose-v1"||m.type=="xr-tabletop-pose-v2"){RelayTabletopPose(peer,m.pose);}
+                else if(m.type=="heartbeat"){room.Heartbeat(peer.id);_ = Reply(peer,new HeightLanMessage{type="state",state=room.Snapshot(peer.id),spectatorViewers=SpectatorViewerCount,clientTime=m.clientTime});}
                 else if(m.type=="command")
                 {
-                    bool ok=room.Command(peer.id,m.sequence,m.action,m.round,m.design,out var error,m.expectedRevision,m.matchIndex);_ = Reply(peer,new HeightLanMessage{type=ok?"ack":"error",sequence=m.sequence,error=error,state=room.Snapshot(peer.id)});
+                    bool ok=room.Command(peer.id,m.sequence,m.action,m.round,m.design,out var error,m.expectedRevision,m.matchIndex);_ = Reply(peer,new HeightLanMessage{type=ok?"ack":"error",sequence=m.sequence,error=error,state=room.Snapshot(peer.id),spectatorViewers=SpectatorViewerCount,tabletopAnchor=SharedTabletopAnchor});
                 }
                 else if(m.type=="leave"){room.Disconnect(peer.id,true);peer.id=null;peer.socket.Dispose();}
                 else throw new InvalidDataException();
@@ -222,7 +227,7 @@ namespace JunkyardRocketClub.Multiplayer
             bool sendClips=snapshot.phase>=HeightMatchPhase.Buffering&&snapshot.phase<=HeightMatchPhase.Complete&&peer.replayRun!=snapshot.runId&&payload.Length>0;
             try
             {
-                await peer.socket.Send(Json(new HeightLanMessage{type="state",state=snapshot}));
+                await peer.socket.Send(Json(new HeightLanMessage{type="state",state=snapshot,spectatorViewers=SpectatorViewerCount,tabletopAnchor=SharedTabletopAnchor}));
                 if(sendClips)
                 {
                     foreach(var item in payload)await peer.socket.Send(Json(new HeightLanMessage{type="replay",runId=snapshot.runId,round=snapshot.round,playerId=item.Key,clip=item.Value}));
@@ -259,6 +264,7 @@ namespace JunkyardRocketClub.Multiplayer
             try
             {
                 lastServerPacket=clock.Elapsed.TotalSeconds;var m=JsonUtility.FromJson<HeightLanMessage>(text);
+                if(m.type=="xr-workstation-scene-v1"){ReceiveWorkstationScene(m);return;}
                 if(m.type=="xr-tabletop-pose-v1"||m.type=="xr-tabletop-pose-v2"){ReceiveTabletopPose(m);return;}
                 if(m.type=="error"){if(m.sequence==0||m.sequence==pendingCommand?.sequence){CommandPending=false;pendingCommand=null;Failure=m.error;}ApplySnapshot(m.state);Changed?.Invoke();return;}
                 if(m.type=="ack"&&m.sequence==pendingCommand?.sequence){CommandPending=false;pendingCommand=null;Failure=null;}
@@ -266,6 +272,8 @@ namespace JunkyardRocketClub.Multiplayer
                 if((m.type=="welcome"||m.type=="state"||m.type=="ack")&&m.state!=null&&!string.IsNullOrEmpty(m.state.roomId))
                 {
                     if(!ApplySnapshot(m.state,m.clientTime))return;
+                    spectatorViewers=Mathf.Clamp(m.spectatorViewers,0,2);
+                    if(m.tabletopAnchor?.Matches(State.roomId,XRWorkshopCard.ReferenceId,SpatialCalibration)==true&&m.tabletopAnchor.playerId==State.hostId)SharedTabletopAnchor=m.tabletopAnchor;
                 }
                 if(m.type=="replay"&&State!=null&&!string.IsNullOrEmpty(m.runId)&&m.runId==State.runId&&m.round==State.round)
                 {
@@ -280,12 +288,12 @@ namespace JunkyardRocketClub.Multiplayer
         string sentAckRun;
         async Task SafeSend(HeightLanMessage m){try{if(connection!=null)await connection.Send(Json(m));}catch(IOException){}catch(ObjectDisposedException){}}
         void OnApplicationPause(bool pause)
-        {suspended=pause;if(pause&&advertising){advertisement?.StopPublish();advertising=false;}if(room!=null){if(pause)room.Disconnect(ownerId);else{room.Resume(ownerId);room.Tick();}}}
+        {suspended=pause;if(SpectatorHost)SpectatorHost.Suspended=pause;if(pause&&advertising){advertisement?.StopPublish();advertising=false;}if(room!=null){if(pause)room.Disconnect(ownerId);else{room.Resume(ownerId);room.Tick();}}}
         public async Task LeaveRoom()
         {try{if(Connected)await SafeSend(new HeightLanMessage{type="leave"});}finally{Dispose();}}
         public void Dispose()
         {
-            if(stopped)return;stopped=true;DisposeVoice();joiningPassword=passwordHash=null;advertisement?.Dispose();advertisement=null;lifetime?.Cancel();computation?.Cancel();connection?.Dispose();server?.Dispose();foreach(var p in peers)p.socket.Dispose();peers.Clear();
+            if(stopped)return;stopped=true;ClearWorkstationScenes();DisposeVoice();joiningPassword=passwordHash=null;advertisement?.Dispose();advertisement=null;DisposeSpectatorBridge();lifetime?.Cancel();computation?.Cancel();connection?.Dispose();server?.Dispose();foreach(var p in peers)p.socket.Dispose();peers.Clear();
             tabletopPoses.Clear();receivedPoseAt.Clear();receivedPoseEpochs.Clear();poseAt.Clear();poseSequences.Clear();poseEpochs.Clear();
             // Async simulation owns its cancellation cleanup; do not dispose its token source early.
         }

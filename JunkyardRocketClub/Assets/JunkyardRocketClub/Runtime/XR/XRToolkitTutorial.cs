@@ -80,7 +80,7 @@ namespace JunkyardRocketClub
         void PositionTutorial()
         {
             if(!TutorialPractice||tutorialTip==null||!tutorialTip.Visible)return;
-            float scale=Mathf.Clamp(S.progress.data.uiScale,1,1.5f);var pose=GoalPose(scale);tutorialTip.Transform.localScale=Vector3.one*.32f*.82f*scale;tutorialTip.Transform.SetPositionAndRotation(pose.position,pose.rotation);
+            float scale=PresentationScale;var pose=GoalPose(scale);tutorialTip.Transform.localScale=Vector3.one*.32f*.82f*scale;tutorialTip.Transform.SetPositionAndRotation(pose.position,pose.rotation);
             var target=TutorialTarget();var highlight=target as Button;if(highlight!=tutorialHighlight){ClearTutorialHighlight();tutorialHighlight=highlight;tutorialHighlight?.AddToClassList("tutorial-target");}
             var point=Table.Layout.assemblyAnchor.position;
             if(target is XRToolkitArc arc)

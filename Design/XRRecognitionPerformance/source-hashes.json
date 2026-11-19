@@ -1,0 +1,38 @@
+{
+  "Assets/JunkyardRocketClub/Editor/XRPalmEntranceValidation.cs": {
+    "before": "d60dd2c90dcf9f51d4be6eee31ed3ae83e8d71fc2b2db5ebd9cfc4c544212aeb",
+    "after": "97fd83dc1b9ba478da153b029c27b11ec53fc35e3afa5014c69c0b9b96189e9e"
+  },
+  "Assets/JunkyardRocketClub/Editor/XRSharedObserverValidation.cs": {
+    "before": "f4e48cf37af95f405d2577fe082bb8695c83eda20ec72bf2845cff16c98ee330",
+    "after": "ddac7f9d97cad777ce349ff51c6bf3ebaeb24cf30c42914456e875a936efbbf5"
+  },
+  "Assets/JunkyardRocketClub/Editor/XRWorkshopCardValidation.cs": {
+    "before": "6545bbc843abade7fe3a16e45c10943ff551f0803ab2d23401a7cbc325f82ae2",
+    "after": "949fad239a7d7c82418e8a79c0ba2063ff6412b925dddfdf8040fd184f468fdc"
+  },
+  "Assets/JunkyardRocketClub/Runtime/XR/ObserverAdapter/JrcWorkshopReference.cs": {
+    "before": "9562c2a31ed9766744adb888e88a4a2dfaa5fc41d8dfef9d32b1c85ba00f627a",
+    "after": "181a3525e8f2c497e2ac02a0fe9cc32237e93dc99bdd58e5afc5c2abf553b025"
+  },
+  "Packages/com.jrc.xr-observer/Runtime/ObserverReferenceSpace.cs": {
+    "before": "83c48428bf5374f7d088f970594341ca9cdc4b9fdb8d8d6f80d18894ba414d63",
+    "after": "a6e6e2947df783361844c2c4a9da887ba4477cd46d346d8114d808b714b48346"
+  },
+  "Packages/com.jrc.xr-observer/Tests/Editor/ObserverCoreTests.cs": {
+    "before": "9d0c0b45c198056dc20bf929bf547edd65d137ea43a3a42e76a4e8f8f127af18",
+    "after": "b8dcd309b3f7572d358f55e4a569b57fd6b21dafe62c5d2ad239f4bf2ad58ee9"
+  },
+  "Packages/com.jrc.xr-observer.arfoundation/Runtime/MaintainedImageObserverAlignment.cs": {
+    "before": "d244a3efb4ebf0457b407e77dea9765f7a0360ea54a864d43e7cb4ac6f7ca7f8",
+    "after": "ce0b190a546bbc4ba4a35457bf4358fe0c96fee863e4277353a20ca0ebd1fea2"
+  },
+  "Packages/com.jrc.xr-observer.arfoundation/Tests/Runtime/ObserverImageRecoveryTests.cs": {
+    "before": "b77a4323048027059e13ebfe8c2eb4eeb4ed7444d0f581e859ca72836ca9942b",
+    "after": "2b2270c5b4c04d203399cff0cf6185d55486d5e8137d52a4c6b7f7f98853e031"
+  },
+  "Packages/com.jrc.xr-observer.arfoundation/Tests/Runtime/TestMaintainedImageAlignment.cs": {
+    "before": "01f18f6d37ba14513209d5850b9744b26b6cc5677f94374789b1555481fb10f2",
+    "after": "e1b6f170a95202101d1e9fbc6b1fd996e656e6cf5944a72c37715e47f2d70eb1"
+  }
+}

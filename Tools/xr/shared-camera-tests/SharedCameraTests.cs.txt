@@ -1,0 +1,423 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using NUnit.Framework;
+using Unity.Collections;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+using UnityEngine.XR.ARFoundation;
+using UnityEngine.XR.ARSubsystems;
+using XRObserver;
+using XRObserver.Samples.FixedCamera;
+using XRObserver.Samples.SharedFixedCamera;
+using XRObserver.Transport;
+using Object = UnityEngine.Object;
+
+public sealed class SharedCameraFixtureSession : XRSessionSubsystem
+{
+    public sealed class Fixture : Provider
+    {
+        public static bool Tracking;
+        readonly Guid id = Guid.NewGuid();
+        public override TrackingState trackingState => Tracking ? TrackingState.Tracking : TrackingState.None;
+        public override Guid sessionId => id;
+        public override void Start() { }
+        public override void Stop() { }
+        public override void Destroy() { }
+    }
+}
+
+public sealed class SharedCameraFixtureImages : XRImageTrackingSubsystem
+{
+    public sealed class Fixture : Provider
+    {
+        public static XRReferenceImage Image;
+        public static Pose ImageInArWorld;
+        public static bool Visible;
+        bool added;
+
+        public override RuntimeReferenceImageLibrary CreateRuntimeLibrary(XRReferenceImageLibrary library) => new Library(library);
+        public override RuntimeReferenceImageLibrary imageLibrary { set { } }
+        public override void Start() { }
+        public override void Stop() { }
+        public override void Destroy() { }
+        public override TrackableChanges<XRTrackedImage> GetChanges(XRTrackedImage value, Allocator allocator)
+        {
+            if (!Visible) return new TrackableChanges<XRTrackedImage>(0, 0, 0, allocator);
+            var image = new XRTrackedImage(new TrackableId(3, 7), Image.guid, ImageInArWorld,
+                Image.size, TrackingState.Tracking, IntPtr.Zero);
+            var changes = new TrackableChanges<XRTrackedImage>(added ? 0 : 1, added ? 1 : 0, 0, allocator);
+            var target = added ? changes.updated : changes.added;
+            target[0] = image;
+            added = true;
+            return changes;
+        }
+    }
+
+    sealed class Library : RuntimeReferenceImageLibrary
+    {
+        readonly XRReferenceImageLibrary source;
+        public Library(XRReferenceImageLibrary source) => this.source = source;
+        public override int count => source ? source.count : 0;
+        protected override XRReferenceImage GetReferenceImageAt(int index) => source[index];
+    }
+}
+
+public sealed class SharedCameraTests
+{
+    const BindingFlags Internal = BindingFlags.NonPublic | BindingFlags.Instance;
+    static readonly Pose ArReference = new Pose(new Vector3(4.2f, .9f, -2.8f), Quaternion.Euler(29, 117, -16));
+    static readonly Vector3[] CheckPoints =
+    {
+        new Vector3(0, .0005f, 0), new Vector3(-.115f, .0005f, .045f),
+        new Vector3(.115f, .0005f, -.065f), new Vector3(.084f, .028f, .05f)
+    };
+
+    [Serializable] sealed class Expected
+    {
+        public int width, height;
+        public Vector2[] expectedFirst, expectedMoved;
+    }
+
+    [Serializable] sealed class Result
+    {
+        public string orientation, calibrationId, graphicsDevice;
+        public int snapshotsDuringMotion, distinctNetworkPositions, distinctReplicaPositions, checksProjected;
+        public float maxProjectionErrorPixels, maxHoldDelayMs, maxSnapshotReceiptMs, maxArRegistrationErrorMetres;
+        public bool sameSerializedProfile, mismatchRejected, waitedForBothReferences, coveredTagHeldAlignment,
+            cameraMoveReacquired, arTrackingLossRemovedReplica, arTrackingRecoveryRestoredReplica, renderedMovingReplica;
+    }
+
+    [UnityTest] public IEnumerator Horizontal() => Exercise("horizontal");
+    [UnityTest] public IEnumerator Vertical() => Exercise("vertical");
+
+    static IEnumerator WaitFor(Func<bool> condition, string description, double seconds = 6)
+    {
+        double deadline = Time.realtimeSinceStartupAsDouble + seconds;
+        while (!condition() && Time.realtimeSinceStartupAsDouble < deadline) yield return null;
+        Assert.That(condition(), Is.True, description);
+    }
+
+    static string AssetPath(string name, string type) =>
+        AssetDatabase.GUIDToAssetPath(AssetDatabase.FindAssets($"{name} t:{type}").Single());
+
+    static T In<T>(Scene scene) where T : Component =>
+        scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<T>(true)).Single();
+
+    static IEnumerator Exercise(string orientation)
+    {
+        Application.runInBackground = true;
+        Assert.That(SystemInfo.graphicsDeviceType, Is.Not.EqualTo(GraphicsDeviceType.Null));
+        string fixtures = Environment.GetEnvironmentVariable("XROBS_SHARED_FIXTURES");
+        string python = Environment.GetEnvironmentVariable("XROBS_FIXED_PYTHON");
+        string hostScenePath = AssetPath("SharedCameraARHost", "SceneAsset");
+        string viewerScenePath = AssetPath("SharedCameraFixedViewer", "SceneAsset");
+        Assert.That(hostScenePath, Does.StartWith("Assets/Samples/"));
+        Assert.That(viewerScenePath, Does.StartWith("Assets/Samples/"));
+        string coreScenePath = AssetPath("FixedCameraAprilTag", "SceneAsset");
+        string helper = Path.GetFullPath(Path.Combine(Path.GetDirectoryName(coreScenePath), "Tools/fixed_camera.py"));
+        string model = Path.Combine(fixtures, "intrinsics.json");
+        string video = Path.Combine(fixtures, orientation + ".avi");
+        var expected = JsonUtility.FromJson<Expected>(File.ReadAllText(Path.Combine(fixtures, orientation + "-expected.json")));
+        var result = new Result { orientation = orientation, graphicsDevice = SystemInfo.graphicsDeviceType.ToString() };
+        var session = CreateSession(orientation);
+        var images = CreateImageProvider(orientation);
+        Process bridge = null;
+        Scene hostScene = default, viewerScene = default;
+        AsyncOperation unloadHost = null, unloadViewer = null;
+        GameObject incompatible = null;
+        ObserverReferenceProfile incompatibleProfile = null;
+        SharedCameraHostSample host = null;
+        SharedCameraViewerSample client = null;
+        Camera camera = null;
+        RenderTexture render = null;
+        try
+        {
+            SharedCameraFixtureSession.Fixture.Tracking = false;
+            SharedCameraFixtureImages.Fixture.Visible = false;
+            session.Start();
+            yield return EditorSceneManager.LoadSceneAsyncInPlayMode(hostScenePath, new LoadSceneParameters(LoadSceneMode.Additive));
+            hostScene = SceneManager.GetSceneByPath(hostScenePath);
+            host = In<SharedCameraHostSample>(hostScene);
+            host.Animate = false;
+            foreach (var root in hostScene.GetRootGameObjects())
+            {
+                var sessionBehaviour = root.GetComponent<ARSession>();
+                if (sessionBehaviour) sessionBehaviour.enabled = false;
+            }
+            In<ARCameraManager>(hostScene).gameObject.SetActive(false);
+            ConnectImageFixture(host, images);
+
+            yield return EditorSceneManager.LoadSceneAsyncInPlayMode(viewerScenePath, new LoadSceneParameters(LoadSceneMode.Additive));
+            viewerScene = SceneManager.GetSceneByPath(viewerScenePath);
+            client = In<SharedCameraViewerSample>(viewerScene);
+            var viewer = client.Viewer;
+            var fixedCamera = In<FixedCameraAprilTagSample>(viewerScene);
+            camera = In<Camera>(viewerScene);
+            render = new RenderTexture(expected.width, expected.height, 24, RenderTextureFormat.ARGB32);
+            Assert.That(render.Create(), Is.True);
+            camera.targetTexture = render;
+
+            yield return WaitFor(() => host.Host.Listening, "The sample AR host opens its TLS endpoint");
+            var address = ObserverInvite.Parse(host.Host.Invite);
+            var invite = ObserverInvite.Create("127.0.0.1", address.Port, address.Pin);
+            var connect = client.ConnectAsync(invite);
+            yield return WaitFor(() => connect.IsCompleted, "The fixed camera requests a TLS handshake");
+            connect.GetAwaiter().GetResult();
+            yield return WaitFor(() => viewer.Connected && viewer.WaitingForReference, "The paired viewer waits for calibration");
+            Assert.That(viewer.World.Count, Is.Zero);
+            Assert.That(host.Alignment.Ready, Is.False);
+            Assert.That(fixedCamera.Alignment.Ready, Is.False);
+            result.waitedForBothReferences = true;
+
+            var profile = host.Alignment.observations.ReferenceProfile;
+            Assert.That(fixedCamera.Alignment.ReferenceProfile, Is.SameAs(profile));
+            Assert.That(host.Host.catalog, Is.SameAs(viewer.catalog));
+            Assert.That(profile.TryGetIdentity(out var identity), Is.True);
+            Assert.That(fixedCamera.Alignment.ReferenceIdentity.Matches(identity), Is.True);
+            result.sameSerializedProfile = true;
+            result.calibrationId = identity.calibrationId;
+
+            incompatible = new GameObject("Wrong profile fixture");
+            var other = incompatible.AddComponent<ObserverViewer>();
+            other.catalog = viewer.catalog;
+            other.mode = ObserverViewMode.AlignedMixedReality;
+            other.alignment = incompatible.AddComponent<TransformObserverAlignment>();
+            Assert.That(profile.TryGetMarker(ObserverMarkerKind.AprilTag, "tag36h11:7", out var marker), Is.True);
+            incompatibleProfile = ObserverReferenceProfile.Create(identity.referenceId, "incompatible", marker);
+            other.alignment.SetReferenceProfile(incompatibleProfile);
+            var wrong = other.Connect(invite);
+            yield return WaitFor(() => wrong.IsCompleted && other.CompatibilityFailureCode != null, "Profile mismatch reported");
+            Assert.That(other.CompatibilityFailureCode, Is.EqualTo(ObserverCompatibility.CalibrationMismatch));
+            Assert.That(other.Connected, Is.False);
+            result.mismatchRejected = true;
+
+            // Actual ARTrackedImageManager receives a synthetic native reference pose.
+            // 127 mm comes from the independently measured print layout.
+            SharedCameraFixtureImages.Fixture.ImageInArWorld = new Pose(
+                ArReference.position + ArReference.rotation * new Vector3(-.127f, 0, 0), ArReference.rotation);
+            SharedCameraFixtureSession.Fixture.Tracking = true;
+            SharedCameraFixtureImages.Fixture.Visible = true;
+            yield return WaitFor(() => host.Alignment.Ready && host.Alignment.observations.SelectedObservationRevision > 0,
+                $"The AR image reaches a stable registration ({host.Alignment.AcquisitionStage})");
+            result.maxArRegistrationErrorMetres = Vector3.Distance(host.Alignment.Alignment.Pose.position, ArReference.position);
+            Assert.That(result.maxArRegistrationErrorMetres, Is.LessThan(.00001f));
+            Assert.That(Quaternion.Angle(host.Alignment.Alignment.Pose.rotation, ArReference.rotation), Is.LessThan(.06f));
+            Assert.That(viewer.World.Count, Is.Zero, "AR-ready without a valid fixed camera pose");
+
+            bridge = Process.Start(new ProcessStartInfo(python,
+                $"\"{helper}\" serve --video \"{video}\" --intrinsics \"{model}\"")
+            {
+                UseShellExecute = false, RedirectStandardOutput = true, RedirectStandardError = true
+            });
+            Assert.That(bridge.StandardOutput.ReadLine() ?? bridge.StandardError.ReadToEnd(), Does.Contain("Fixed camera ready"));
+
+            string source = host.Host.publisher.SourceId;
+            Transform Replica()
+            {
+                if (!viewer.World || viewer.World.Count != 1) return null;
+                var frame = viewer.World.SourceFrame(source);
+                return frame && frame.childCount == 1 && frame.GetChild(0).gameObject.activeInHierarchy ? frame.GetChild(0) : null;
+            }
+            yield return WaitFor(() => fixedCamera.IsCalibrated && fixedCamera.Alignment.Ready && Replica(), "Both endpoints localize");
+            Assert.That(viewer.Snapshots[source].ReferenceIdentity.Matches(identity), Is.True);
+
+            var wirePositions = new HashSet<Vector3>();
+            var replicaPositions = new HashSet<Vector3>();
+            var inverse = Quaternion.Inverse(ArReference.rotation);
+            bool motion = false;
+            void Observe(ObserverSnapshot snapshot)
+            {
+                if (!motion || snapshot.sourceId != source || !snapshot.physicalReference) return;
+                Assert.That(snapshot.ReferenceIdentity.Matches(identity), Is.True);
+                Assert.That(snapshot.sourceWorldSpace, Is.True);
+                Assert.That(snapshot.hasCaptureTime, Is.True);
+                result.snapshotsDuringMotion++;
+                wirePositions.Add(snapshot.entities[0].position);
+                result.maxSnapshotReceiptMs = Mathf.Max(result.maxSnapshotReceiptMs,
+                    (float)((Time.realtimeSinceStartupAsDouble - snapshot.captureTime) * 1000));
+                var inReference = inverse * (snapshot.entities[0].position - ArReference.position);
+                Assert.That(inReference.y, Is.EqualTo(.045f).Within(.001f));
+            }
+            viewer.SnapshotReceived += Observe;
+
+            // Allow the first motion pose to reach the publisher before measuring.
+            host.SetActorPoseInReference(new Vector3(0, .045f, 0), Quaternion.identity);
+            yield return null;
+            yield return null;
+            double motionStart = Time.realtimeSinceStartupAsDouble;
+            motion = true;
+            while (Time.realtimeSinceStartupAsDouble - motionStart < 1.15)
+            {
+                float elapsed = (float)(Time.realtimeSinceStartupAsDouble - motionStart);
+                host.SetActorPoseInReference(new Vector3(.1f * Mathf.Sin(elapsed * 4), .045f, .04f * Mathf.Sin(elapsed * 3)),
+                    Quaternion.Euler(0, elapsed * 40, 0));
+                if (Replica()) replicaPositions.Add(Replica().position);
+                yield return null;
+            }
+            motion = false;
+            viewer.SnapshotReceived -= Observe;
+            result.distinctNetworkPositions = wirePositions.Count;
+            result.distinctReplicaPositions = replicaPositions.Count;
+            Assert.That(result.snapshotsDuringMotion, Is.GreaterThanOrEqualTo(12));
+            Assert.That(wirePositions.Count, Is.GreaterThanOrEqualTo(10));
+            Assert.That(replicaPositions.Count, Is.GreaterThanOrEqualTo(10));
+
+            IEnumerator Probe(int index, Vector2[] projections, string png = null)
+            {
+                var position = CheckPoints[index];
+                var rotation = Quaternion.Euler(6, index * 31, -9);
+                double start = Time.realtimeSinceStartupAsDouble;
+                host.SetActorPoseInReference(position, rotation);
+                yield return WaitFor(() => Replica() &&
+                    Vector3.Distance(Replica().position, position) < .0006f &&
+                    Quaternion.Angle(Replica().rotation, rotation) < .09f,
+                    "Read-only replica reaches the shared position and orientation via TLS");
+                result.maxHoldDelayMs = Mathf.Max(result.maxHoldDelayMs, (float)((Time.realtimeSinceStartupAsDouble - start) * 1000));
+                Assert.That(Vector3.Distance(Replica().lossyScale, new Vector3(.025f, .056f, .025f)), Is.LessThan(.00001f));
+                var viewport = camera.WorldToViewportPoint(Replica().position);
+                var pixel = new Vector2(viewport.x * expected.width - .5f, (1 - viewport.y) * expected.height - .5f);
+                float error = Vector2.Distance(projections[index], pixel);
+                Assert.That(error, Is.LessThan(3), $"Projected replica centre at checkpoint {index}");
+                result.maxProjectionErrorPixels = Mathf.Max(result.maxProjectionErrorPixels, error);
+                result.checksProjected++;
+                VerifyRendered(camera, render, projections[index], png);
+            }
+
+            yield return Probe(1, expected.expectedFirst);
+            yield return Probe(2, expected.expectedFirst);
+            yield return Probe(3, expected.expectedFirst, Path.Combine(fixtures, orientation + "-shared-overlay.png"));
+            result.renderedMovingReplica = true;
+
+            yield return WaitFor(() => fixedCamera.State == "tag_hidden" && fixedCamera.IsCalibrated && Replica(),
+                "Covering the tag keeps the fixed optical camera registered", 8);
+            result.coveredTagHeldAlignment = true;
+            yield return WaitFor(() => !fixedCamera.IsCalibrated && viewer.World.Count == 0,
+                "Moving the fixed camera clears the live replica while the camera reacquires", 7);
+            Assert.That(viewer.Connected, Is.True);
+            yield return WaitFor(() => fixedCamera.IsCalibrated && fixedCamera.Alignment.Ready && Replica(),
+                "The running session restores the replica after camera recalibration");
+            yield return Probe(1, expected.expectedMoved);
+            yield return Probe(3, expected.expectedMoved);
+            result.cameraMoveReacquired = true;
+
+            SharedCameraFixtureSession.Fixture.Tracking = false;
+            yield return WaitFor(() => !host.Alignment.Ready && viewer.WaitingForReference && viewer.World.Count == 0,
+                "AR tracking loss stops publishing a physical pose");
+            Assert.That(fixedCamera.IsCalibrated && viewer.Connected, Is.True);
+            result.arTrackingLossRemovedReplica = true;
+            SharedCameraFixtureSession.Fixture.Tracking = true;
+            yield return WaitFor(() => host.Alignment.Ready && Replica(), "Fresh AR tracking restores the live replica");
+            yield return Probe(2, expected.expectedMoved);
+            result.arTrackingRecoveryRestoredReplica = true;
+            Assert.That(result.maxHoldDelayMs, Is.LessThan(600), "Settled local overlay is live");
+            File.WriteAllText(Path.Combine(fixtures, orientation + "-shared-result.json"), JsonUtility.ToJson(result, true) + "\n");
+        }
+        finally
+        {
+            if (client) client.enabled = false;
+            if (host) host.enabled = false;
+            if (camera) camera.targetTexture = null;
+            if (render) { render.Release(); Object.Destroy(render); }
+            if (incompatible) Object.Destroy(incompatible);
+            if (incompatibleProfile) Object.Destroy(incompatibleProfile);
+            if (bridge != null)
+            {
+                if (!bridge.HasExited) { bridge.Kill(); bridge.WaitForExit(2000); }
+                bridge.Dispose();
+            }
+
+            var reader = host ? host.Alignment.observations : null;
+            if (reader && reader.imageManager) reader.imageManager.enabled = false;
+            images.Destroy();
+            session.Destroy();
+            if (viewerScene.IsValid() && viewerScene.isLoaded) unloadViewer = SceneManager.UnloadSceneAsync(viewerScene);
+            if (hostScene.IsValid() && hostScene.isLoaded) unloadHost = SceneManager.UnloadSceneAsync(hostScene);
+        }
+        if (unloadViewer != null) yield return unloadViewer;
+        if (unloadHost != null) yield return unloadHost;
+    }
+
+    static XRSessionSubsystem CreateSession(string orientation)
+    {
+        var id = "shared-camera-fixture-session-" + orientation;
+        XRSessionSubsystemDescriptor.Register(new XRSessionSubsystemDescriptor.Cinfo
+        {
+            id = id, providerType = typeof(SharedCameraFixtureSession.Fixture),
+            subsystemTypeOverride = typeof(SharedCameraFixtureSession)
+        });
+        var descriptors = new List<XRSessionSubsystemDescriptor>();
+        SubsystemManager.GetSubsystemDescriptors(descriptors);
+        return descriptors.Single(descriptor => descriptor.id == id).Create();
+    }
+
+    static XRImageTrackingSubsystem CreateImageProvider(string orientation)
+    {
+        var id = "shared-camera-fixture-images-" + orientation;
+        XRImageTrackingSubsystemDescriptor.Register(new XRImageTrackingSubsystemDescriptor.Cinfo
+        {
+            id = id, providerType = typeof(SharedCameraFixtureImages.Fixture),
+            subsystemTypeOverride = typeof(SharedCameraFixtureImages)
+        });
+        var descriptors = new List<XRImageTrackingSubsystemDescriptor>();
+        SubsystemManager.GetSubsystemDescriptors(descriptors);
+        return descriptors.Single(descriptor => descriptor.id == id).Create();
+    }
+
+    static void ConnectImageFixture(SharedCameraHostSample host, XRImageTrackingSubsystem images)
+    {
+        var manager = host.Alignment.observations.imageManager;
+        var library = (XRReferenceImageLibrary)new SerializedObject(manager)
+            .FindProperty("m_SerializedLibrary").objectReferenceValue;
+        Assert.That(library.count, Is.EqualTo(1));
+        Assert.That(library[0].size, Is.EqualTo(new Vector2(.13f, .148f)));
+        SharedCameraFixtureImages.Fixture.Image = library[0];
+        manager.enabled = true;
+        typeof(ARTrackedImageManager).BaseType.BaseType.GetProperty("subsystem").GetSetMethod(true)
+            .Invoke(manager, new object[] { images });
+        manager.referenceLibrary = library;
+        images.Start();
+        typeof(XRObserver.ARFoundation.MaintainedImageObserverAlignment).GetMethod("OnApplicationFocus", Internal)
+            .Invoke(host.Alignment, new object[] { true });
+    }
+
+    static void VerifyRendered(Camera camera, RenderTexture render, Vector2 point, string png)
+    {
+        camera.Render();
+        var previous = RenderTexture.active;
+        RenderTexture.active = render;
+        var image = new Texture2D(render.width, render.height, TextureFormat.RGB24, false);
+        try
+        {
+            image.ReadPixels(new Rect(0, 0, image.width, image.height), 0, 0);
+            image.Apply();
+            var pixels = image.GetPixels32();
+            int x0 = Mathf.RoundToInt(point.x), y0 = Mathf.RoundToInt(point.y);
+            bool orange = false;
+            for (int y = y0 - 3; y <= y0 + 3; y++)
+                for (int x = x0 - 3; x <= x0 + 3; x++)
+                {
+                    var pixel = pixels[(image.height - 1 - y) * image.width + x];
+                    orange |= pixel.r > 200 && pixel.g > 80 && pixel.g < 185 && pixel.b < 85;
+                }
+
+            Assert.That(orange, Is.True, "The projected network replica renders its orange material");
+            var background = pixels[15 * image.width + 16];
+            Assert.That(background.r, Is.InRange(30, 180), "The independent camera input renders behind the replica");
+            if (png != null) File.WriteAllBytes(png, image.EncodeToPNG());
+        }
+        finally
+        {
+            RenderTexture.active = previous;
+            Object.Destroy(image);
+        }
+    }
+}

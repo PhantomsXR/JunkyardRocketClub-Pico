@@ -38,10 +38,14 @@ namespace JunkyardRocketClub
         readonly Vector3[] initialOffsets,detachPositions,detachWorld;readonly bool[] detached;
         readonly HashSet<FlightEvent> cues=new HashSet<FlightEvent>();readonly int rootIndex;readonly float modelScale,trajectoryScale,launchRootOffset,recordToBeat;
         readonly HashSet<int> burstParts=new HashSet<int>();readonly float[] burstHideAt;
-        Vector3 currentSource;float lastTime=-1;bool contactShown;
+        Vector3 currentSource;float lastTime=-1;bool contactShown,launchSplashShown;
         XRRecordedFlightAudio audio;public XRRecordedFlightAudio RecordedAudio=>audio;
-        readonly ParticleSystem jet;readonly int nozzleIndex;
+        readonly ParticleSystem jet,gasJet,launchSplash;readonly LineRenderer waterStream;readonly int nozzleIndex;
         readonly XRFlightAirflow airflow;readonly XRApogeeLabel apogee;
+        readonly XRLaunchArrival arrival;
+        public bool ArrivalPending=>arrival?.Pending==true;
+        public bool Arriving=>arrival?.Active==true;
+        public float ArrivalDissolve=>arrival?.Dissolve??0;
         public XRFlightAirflow Airflow=>airflow;public XRApogeeLabel ApogeeLabel=>apogee;
         public float JetRate {get;private set;}
         public Transform PresentationRoot=>root;
@@ -57,7 +61,7 @@ namespace JunkyardRocketClub
             get{var p=parts[rootIndex].position;float y=float.PositiveInfinity;for(int i=0;i<parts.Length;i++)if(!detached[i])y=Mathf.Min(y,Bottom(i));p.y=y;return p;}
         }
         float Bottom(int i){var m=parts[i].localToWorldMatrix;var e=geometry[i].extents;return parts[i].TransformPoint(geometry[i].center).y-Mathf.Abs(m.m10)*e.x-Mathf.Abs(m.m11)*e.y-Mathf.Abs(m.m12)*e.z;}
-        public XRTabletopFlight(WorkshopSession session,Transform board,string id,string name,HeightMatchReplay clip,int slot,Color color)
+        public XRTabletopFlight(WorkshopSession session,Transform board,string id,string name,HeightMatchReplay clip,int slot,Color color,bool prepareArrival=false)
         {
             this.session=session;this.board=board;Id=id;Name=name;Clip=clip;recordToBeat=id=="solo"?session.progress.BestForWeather(session.ActiveWeather):float.PositiveInfinity;
             modelScale=session.Tabletop.Layout.FlightModelScale;trajectoryScale=session.Tabletop.Layout.FlightDistanceScale;
@@ -77,6 +81,7 @@ namespace JunkyardRocketClub
                 foreach(var c in go.GetComponentsInChildren<Collider>())UnityEngine.Object.Destroy(c);
                 initialOffsets[i]=Quaternion.Inverse(origin.rotation)*(first.poses[i].position-origin.position);
             }
+            if(prepareArrival)arrival=new XRLaunchArrival(session.Tabletop,root,id);
             // Establish the launch datum once. Recomputing this from a turning rocket
             // every frame shifts its centre of mass and changes the apparent trajectory.
             float initialBottom=float.PositiveInfinity;
@@ -88,15 +93,20 @@ namespace JunkyardRocketClub
             }
             launchRootOffset=-initialBottom*modelScale;
             nozzleIndex=Array.FindIndex(clip.tracks,track=>session.shop.catalog.First(d=>d.id==track.definitionId).kind==PartKind.Nozzle);
-            jet=session.Tabletop.Effects.CreateJet(root);
+            jet=session.Tabletop.Effects.CreateNozzleParticles(root,true);
+            gasJet=session.Tabletop.Effects.CreateNozzleParticles(root,false);
+            launchSplash=session.Tabletop.Effects.CreateLaunchSplash(root);
+            waterStream=session.Tabletop.Effects.CreateWaterStream(root);
             airflow=new XRFlightAirflow(root,geometry[rootIndex],modelScale);
             var label=new GameObject("Apogee height · "+id);label.transform.SetParent(root,false);apogee=label.AddComponent<XRApogeeLabel>();apogee.Setup(session.Tabletop,session.rig.view,color);
             if(Id!="solo")audio=new XRRecordedFlightAudio(root,session.feedback);
         }
+        public IReadOnlyList<Transform> ObservationParts=>parts;
+        public float ObservationLiquid(int index)=>liquids[index]?liquids[index].VisibleFraction:0;
         public float FitRange()=>Mathf.Max(50,Mathf.Ceil(Clip.peak/50)*50);
         public void PresentBurst(int index,bool wholeRocket)
         {
-            if(!burstParts.Add(index))return;session.Tabletop.Effects.Emit("BURST",parts[index].position);
+            if(!burstParts.Add(index))return;session.Tabletop.Effects.Emit("BURST",parts[index].position,source:Id);
             for(int i=0;i<parts.Length;i++)if(wholeRocket||i==index)burstHideAt[i]=Time.unscaledTime+.08f;
         }
         public Vector3 SimulationPoint(Vector3 absolute)=>parts[rootIndex].position+board.TransformVector((absolute-Clip.origin-currentSource)*trajectoryScale);
@@ -115,6 +125,7 @@ namespace JunkyardRocketClub
             var f=Clip.frames[lo];var n=Clip.frames[Mathf.Min(lo+1,Clip.frames.Count-1)];float u=Mathf.InverseLerp(f.time,n.time,t);
             var source=Vector3.Lerp(f.poses[rootIndex].position,n.poses[rootIndex].position,u);var rotation=Quaternion.Slerp(f.poses[rootIndex].rotation,n.poses[rootIndex].rotation,u);currentSource=source;
             if(t<lastTime-.1f){Array.Clear(detached,0,detached.Length);cues.Clear();burstParts.Clear();contactShown=false;audio?.Rewind();for(int i=0;i<parts.Length;i++)burstHideAt[i]=float.PositiveInfinity;}
+            if(t<=.001f&&lastTime>.001f)launchSplashShown=false;
             bool seek=lastTime>=0&&(t<lastTime-.1f||t-lastTime>.6f||review&&!playing&&Mathf.Abs(t-lastTime)>.0001f);if(seek){airflow.Clear();apogee.Hide();}
             var groundOrigin=board.position+board.TransformVector(source*trajectoryScale+Vector3.up*launchRootOffset);
             var burst=Clip.events.FirstOrDefault(e=>e.kind=="BOTTLE_BURST");bool burstHidden=burst!=null&&t>=burst.time+.16f;
@@ -155,13 +166,9 @@ namespace JunkyardRocketClub
             bool reachedPeak=false;foreach(var e in Clip.events)if(e.kind=="APOGEE"&&e.time<=t+.001f){reachedPeak=true;break;}
             airflow.Tick(parts[rootIndex].TransformPoint(geometry[rootIndex].center),board.TransformDirection(velocity),view,t,running&&!seek&&!burstHidden&&!reachedPeak&&parts[rootIndex].gameObject.activeSelf,session.progress.data.uiReduceMotion);
             float water=Mathf.Lerp(f.waterThrust,n.waterThrust,u),gas=Mathf.Lerp(f.gasThrust,n.gasThrust,u);
-            JetRate=running&&!burstHidden&&(water>.001f||gas>.001f)?session.progress.data.uiReduceMotion?24:water>.001f?Mathf.Lerp(60,160,Mathf.Clamp01(water/12)):40:0;
-            int nozzle=nozzleIndex>=0&&!detached[nozzleIndex]?nozzleIndex:rootIndex;
-            jet.transform.SetPositionAndRotation(parts[nozzle].TransformPoint(new Vector3(geometry[nozzle].center.x,geometry[nozzle].min.y,geometry[nozzle].center.z)),Quaternion.LookRotation(-parts[nozzle].up));
-            var emission=jet.emission;emission.rateOverTime=JetRate;
-            var main=jet.main;float visualScale=modelScale/.15f,energy=Mathf.Sqrt(Mathf.Clamp01((water+gas)/12));main.startSpeed=water>.001f?new ParticleSystem.MinMaxCurve(Mathf.Lerp(.25f,.45f,energy)*visualScale,Mathf.Lerp(.5f,.95f,energy)*visualScale):new ParticleSystem.MinMaxCurve(Mathf.Lerp(.1f,.18f,energy)*visualScale,Mathf.Lerp(.2f,.40f,energy)*visualScale);main.startSize=new ParticleSystem.MinMaxCurve(.0015f*visualScale,.003f*visualScale);
-            if(JetRate>0&&!jet.isPlaying)jet.Play();else if(JetRate<=0&&jet.isPlaying)jet.Stop(true,ParticleSystemStopBehavior.StopEmitting);
-            if(t<lastTime-.1f||review&&!playing)jet.Clear();
+            bool ruptured=burst!=null&&t>=burst.time;
+            RenderNozzle(water,gas,running&&!ruptured&&t<contactTime,seek||session.IsPaused||review&&!playing||ruptured,
+                t>0&&t>lastTime&&t<=.18f);
             bool audible=Id!="solo"||review;
             if(audible&&audio==null)audio=new XRRecordedFlightAudio(root,session.feedback);
             audio?.Tick(water,gas,audible&&running&&t<Clip.duration,jet.transform.position,session.IsPaused||review&&!playing||!audible);
@@ -184,20 +191,113 @@ namespace JunkyardRocketClub
                         var a=Clip.frames[at];var b=Clip.frames[Mathf.Min(at+1,Clip.frames.Count-1)];
                         var peakSource=Vector3.Lerp(a.poses[rootIndex].position,b.poses[rootIndex].position,Mathf.InverseLerp(a.time,b.time,e.time));
                         var peakPoint=board.position+board.TransformVector(peakSource*trajectoryScale+Vector3.up*launchRootOffset);
-                        session.Tabletop.Effects.Emit("APOGEE",peakPoint,record);apogee.Show(peakPoint,e.height,record);airflow.Clear();
+                        session.Tabletop.Effects.Emit("APOGEE",peakPoint,record,Id);apogee.Show(peakPoint,e.height,record);airflow.Clear();
                     }
                     else if(e.kind=="BOTTLE_BURST"||e.kind=="TANK_BURST"){int at=Array.FindIndex(Clip.tracks,p=>p.id==e.partId||p.partId==e.partId||p.definitionId==e.partId);PresentBurst(at>=0?at:rootIndex,e.kind=="BOTTLE_BURST");}
-                    else if(!contactShown&&(e.kind=="GROUND_CONTACT"||e.kind=="WATER_CONTACT"||e.kind=="LANDED")){contactShown=true;var point=parts[rootIndex].position;point.y=Surface(point)+.002f;session.Tabletop.Effects.EmitContact(point,e.kind=="WATER_CONTACT");}
+                    else if(!contactShown&&(e.kind=="GROUND_CONTACT"||e.kind=="WATER_CONTACT"||e.kind=="LANDED")){contactShown=true;var point=parts[rootIndex].position;point.y=Surface(point)+.002f;session.Tabletop.Effects.EmitContact(point,e.kind=="WATER_CONTACT",Id);}
                 }
             }
+            var network=session.heightWorkshop.Friends.Network;
+            arrival?.Render(network?.State,network?network.ServerNow:0,review,board.position+board.up*.06f);
             lastTime=t;
+        }
+        void RenderNozzle(float water,float gas,bool running,bool clear,bool atLiftoff)
+        {
+            int nozzle=nozzleIndex>=0?nozzleIndex:rootIndex;
+            var part=parts[nozzle];
+            var bounds=geometry[nozzle];
+            var outlet=part.TransformPoint(new Vector3(bounds.center.x,bounds.min.y,bounds.center.z));
+            var direction=-part.up;
+            var nozzleRotation=Quaternion.LookRotation(direction);
+            jet.transform.SetPositionAndRotation(outlet,nozzleRotation);
+            gasJet.transform.SetPositionAndRotation(outlet,nozzleRotation);
+            running&=part.gameObject.activeSelf&&!detached[nozzle];
+            bool spraying=running&&water>.001f;
+            bool venting=running&&!spraying&&gas>.001f;
+            bool reduced=session.progress.data.uiReduceMotion;
+            float energy=Mathf.Sqrt(Mathf.Clamp01((water+gas)/12));
+            float scale=modelScale/.15f;
+            if(clear)ClearNozzleParticles();
+
+            float length=spraying?Mathf.Lerp(.009f,.016f,energy)*scale*(reduced?.72f:1):0;
+            if(length>0&&direction.y<-.05f)
+                length=Mathf.Min(length,Mathf.Max(0,outlet.y-Surface(outlet))/-direction.y);
+            waterStream.enabled=length>.001f*scale;
+            if(waterStream.enabled)
+            {
+                waterStream.widthMultiplier=Mathf.Lerp(.0034f,.0054f,energy)*scale*(reduced?.8f:1);
+                for(int i=0;i<waterStream.positionCount;i++)
+                    waterStream.SetPosition(i,outlet+direction*(length*i/(waterStream.positionCount-1)));
+            }
+
+            float waterRate=spraying?(reduced?24:Mathf.Lerp(102,174,energy)):0;
+            float gasRate=venting?(reduced?16:Mathf.Lerp(23,40,energy)):0;
+            JetRate=waterRate+gasRate;
+            if(spraying)
+            {
+                // Break up the core at its tapered end. The droplets keep moving
+                // in world space when the nozzle transitions to gas.
+                var shape=jet.shape;
+                shape.position=Vector3.forward*(length*.76f);
+                shape.radius=.0015f*scale;
+                var main=jet.main;
+                main.startSize=new ParticleSystem.MinMaxCurve(.0048f*scale,.0078f*scale);
+                main.startSpeed=new ParticleSystem.MinMaxCurve(Mathf.Lerp(.21f,.34f,energy)*scale,Mathf.Lerp(.39f,.61f,energy)*scale);
+                if(atLiftoff&&!clear&&!launchSplashShown)TryLaunchSplash(outlet,direction,energy,scale);
+            }
+            if(venting)
+            {
+                var shape=gasJet.shape;shape.radius=.002f*scale;
+                var main=gasJet.main;
+                main.startSize=new ParticleSystem.MinMaxCurve(.009f*scale,.015f*scale);
+                main.startSpeed=new ParticleSystem.MinMaxCurve(Mathf.Lerp(.085f,.125f,energy)*scale,Mathf.Lerp(.16f,.22f,energy)*scale);
+            }
+            SetEmission(jet,waterRate);
+            SetEmission(gasJet,gasRate,reduced?2:4,clearOnStop:true);
+        }
+        static void SetEmission(ParticleSystem particles,float rate,int firstPuff=0,bool clearOnStop=false)
+        {
+            var emission=particles.emission;emission.rateOverTime=rate;
+            if(rate>0&&!particles.isEmitting)
+            {particles.Play();if(firstPuff>0)particles.Emit(firstPuff);}
+            else if(rate<=0&&(particles.isEmitting||clearOnStop&&particles.particleCount>0))
+                particles.Stop(true,clearOnStop?ParticleSystemStopBehavior.StopEmittingAndClear:ParticleSystemStopBehavior.StopEmitting);
+        }
+        void TryLaunchSplash(Vector3 outlet,Vector3 direction,float energy,float scale)
+        {
+            var table=session.Tabletop;
+            if(table.FreeRoom&&table.FreeRoom.Active)return; // Free MR has no miniature pad.
+            var up=board.up;
+            float incidence=-Vector3.Dot(direction,up);
+            if(incidence<.35f)return;
+            float height=Vector3.Dot(outlet-board.position,up);
+            float distance=Mathf.Max(0,height)/incidence;
+            if(height<-.006f*scale||distance>.055f*scale)return;
+            var offset=Vector3.ProjectOnPlane(outlet+direction*distance-board.position,up);
+            var arena=table.Layout.GetComponent<XRSharedArenaLayout>();
+            float radius=arena?arena.LaunchHaloRadius:.066f*table.Layout.LandscapeDisplayScale;
+            if(offset.sqrMagnitude>=radius*radius)return;
+            launchSplashShown=true;
+            table.Effects.PlayLaunchSplash(launchSplash,board.position+offset+up*(.002f*scale),up,board.right,energy,scale);
+        }
+        void ClearNozzleParticles()
+        {
+            static void Clear(ParticleSystem particles)
+            {
+                if(!particles.isStopped||particles.particleCount>0)
+                    particles.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);
+            }
+            Clear(jet);Clear(gasJet);Clear(launchSplash);
         }
         public void Inspect(Transform detail,float time)
         {
             airflow.Clear();apogee.Hide();
+            waterStream.enabled=false;
+            ClearNozzleParticles();
+            JetRate=0;
             var f=Clip.At(Mathf.Clamp(time,0,Clip.duration));var origin=f.poses[rootIndex];
             for(int i=0;i<parts.Length;i++){var p=f.poses[i];parts[i].gameObject.SetActive(p.visible);parts[i].SetPositionAndRotation(detail.position+detail.rotation*(p.position-origin.position),detail.rotation*p.rotation);parts[i].localScale=Vector3.one;}
         }
-        public void Dispose(){airflow?.Dispose();audio?.Dispose();if(root){root.gameObject.SetActive(false);UnityEngine.Object.Destroy(root.gameObject);}}
+        public void Dispose(){arrival?.Dispose();airflow?.Dispose();audio?.Dispose();if(root){root.gameObject.SetActive(false);UnityEngine.Object.Destroy(root.gameObject);}}
     }
 }

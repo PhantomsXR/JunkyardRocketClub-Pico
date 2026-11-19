@@ -1,0 +1,30 @@
+{
+  "verifiedAtUtc": "2026-11-17T05:56:56.531498+00:00",
+  "compilation": {
+    "success": true,
+    "result": {
+      "status": "completed",
+      "failed": false,
+      "errors": [],
+      "compilationFailed": false
+    }
+  },
+  "projectMetadata": {
+    "success": true,
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": {
+        "unity": "6000.6.5f1",
+        "coreAssembly": "JRC.Remote",
+        "coreHasGameDependency": false,
+        "clientScene": true,
+        "clientProfile": true,
+        "playing": false
+      }
+    }
+  },
+  "buildRun": false,
+  "headsetValidated": false
+}

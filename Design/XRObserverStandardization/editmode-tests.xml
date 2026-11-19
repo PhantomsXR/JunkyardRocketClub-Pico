@@ -1,0 +1,537 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="80" result="Passed" total="80" passed="80" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:48Z" duration="0.2468627">
+  <test-suite type="TestSuite" id="1000" name="Observer Package Tests" fullname="Observer Package Tests" runstate="Runnable" testcasecount="80" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:48Z" duration="0.246863" total="80" passed="80" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1094" name="XRObserver.Tests.dll" fullname="/private/tmp/jrc-observer-standardization-tests/Library/ScriptAssemblies/XRObserver.Tests.dll" runstate="Runnable" testcasecount="80" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:48Z" duration="0.243297" total="80" passed="80" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="50797" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1095" name="XRObserver" fullname="XRObserver" runstate="Runnable" testcasecount="80" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:48Z" duration="0.243005" total="80" passed="80" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1096" name="Tests" fullname="XRObserver.Tests" runstate="Runnable" testcasecount="80" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:48Z" duration="0.242815" total="80" passed="80" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1005" name="ObserverCalibrationTests" fullname="XRObserver.Tests.ObserverCalibrationTests" classname="XRObserver.Tests.ObserverCalibrationTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.026765" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1008" name="ChangedDimensionsPoseAndRevisionsChangeFingerprint" fullname="XRObserver.Tests.ObserverCalibrationTests.ChangedDimensionsPoseAndRevisionsChangeFingerprint" methodname="ChangedDimensionsPoseAndRevisionsChangeFingerprint" classname="XRObserver.Tests.ObserverCalibrationTests" runstate="Runnable" seed="733450497" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.008506" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1006" name="FingerprintIsStableAcrossMarkerOrderQuaternionSignAndLocale" fullname="XRObserver.Tests.ObserverCalibrationTests.FingerprintIsStableAcrossMarkerOrderQuaternionSignAndLocale" methodname="FingerprintIsStableAcrossMarkerOrderQuaternionSignAndLocale" classname="XRObserver.Tests.ObserverCalibrationTests" runstate="Runnable" seed="80510771" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.001152" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1007" name="FingerprintMatchesTheStableWireEncoding" fullname="XRObserver.Tests.ObserverCalibrationTests.FingerprintMatchesTheStableWireEncoding" methodname="FingerprintMatchesTheStableWireEncoding" classname="XRObserver.Tests.ObserverCalibrationTests" runstate="Runnable" seed="978304595" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.001683" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1010" name="ImageAndNamedQrReconstructTheSameReference" fullname="XRObserver.Tests.ObserverCalibrationTests.ImageAndNamedQrReconstructTheSameReference" methodname="ImageAndNamedQrReconstructTheSameReference" classname="XRObserver.Tests.ObserverCalibrationTests" runstate="Runnable" seed="1145339946" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.003800" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1011" name="PublisherRenewsStreamWhenRegistrationChangesAndRelayPreservesIdentity" fullname="XRObserver.Tests.ObserverCalibrationTests.PublisherRenewsStreamWhenRegistrationChangesAndRelayPreservesIdentity" methodname="PublisherRenewsStreamWhenRegistrationChangesAndRelayPreservesIdentity" classname="XRObserver.Tests.ObserverCalibrationTests" runstate="Runnable" seed="744766220" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.004552" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1009" name="RejectsBadSizesRotationsAndDuplicateMarkers" fullname="XRObserver.Tests.ObserverCalibrationTests.RejectsBadSizesRotationsAndDuplicateMarkers" methodname="RejectsBadSizesRotationsAndDuplicateMarkers" classname="XRObserver.Tests.ObserverCalibrationTests" runstate="Runnable" seed="567965262" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.000703" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1012" name="ObserverCoreTests" fullname="XRObserver.Tests.ObserverCoreTests" classname="XRObserver.Tests.ObserverCoreTests" runstate="Runnable" testcasecount="43" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.186227" total="43" passed="43" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1049" name="EachDeviceRestoresItsOwnWorldOriginInOnePhysicalSpace" fullname="XRObserver.Tests.ObserverCoreTests.EachDeviceRestoresItsOwnWorldOriginInOnePhysicalSpace" methodname="EachDeviceRestoresItsOwnWorldOriginInOnePhysicalSpace" classname="XRObserver.Tests.ObserverCoreTests" runstate="Runnable" seed="1652303630" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.003643" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1053" name="EffectsAreNotReplayedForLateJoinOrRepeatedFrames" fullname="XRObserver.Tests.ObserverCoreTests.EffectsAreNotReplayedForLateJoinOrRepeatedFrames" methodname="EffectsAreNotReplayedForLateJoinOrRepeatedFrames" classname="XRObserver.Tests.ObserverCoreTests" runstate="Runnable" seed="1160001769" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.000849" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1057" name="ImageDeltasPreservePoseAndRestorePixelsForLateObservers" fullname="XRObserver.Tests.ObserverCoreTests.ImageDeltasPreservePoseAndRestorePixelsForLateObservers" methodname="ImageDeltasPreservePoseAndRestorePixelsForLateObservers" classname="XRObserver.Tests.ObserverCoreTests" runstate="Runnable" seed="1804983290" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.002539" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1058" name="ImageHeadersAndSourceRotationAreValidatedBeforeRendering" fullname="XRObserver.Tests.ObserverCoreTests.ImageHeadersAndSourceRotationAreValidatedBeforeRendering" methodname="ImageHeadersAndSourceRotationAreValidatedBeforeRendering" classname="XRObserver.Tests.ObserverCoreTests" runstate="Runnable" seed="1344795711" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.000156" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1048" name="InvalidSourceWorldOriginIsRejected" fullname="XRObserver.Tests.ObserverCoreTests.InvalidSourceWorldOriginIsRejected" methodname="InvalidSourceWorldOriginIsRejected" classname="XRObserver.Tests.ObserverCoreTests" runstate="Runnable" seed="395609204" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.000053" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1043" name="InviteRejectsPublicAndUnpinnedAddresses" fullname="XRObserver.Tests.ObserverCoreTests.InviteRejectsPublicAndUnpinnedAddresses" methodname="InviteRejectsPublicAndUnpinnedAddresses" classname="XRObserver.Tests.ObserverCoreTests" runstate="Runnable" seed="1231001193" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.002302" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1059" name="JsonRoundTripsAbsentImagesAndImageDeltas" fullname="XRObserver.Tests.ObserverCoreTests.JsonRoundTripsAbsentImagesAndImageDeltas" methodname="JsonRoundTripsAbsentImagesAndImageDeltas" classname="XRObserver.Tests.ObserverCoreTests" runstate="Runnable" seed="60906439" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.000381" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1016" name="ProtocolAllowsMirroredVisuals" fullname="XRObserver.Tests.ObserverCoreTests.ProtocolAllowsMirroredVisuals" methodname="ProtocolAllowsMirroredVisuals" classname="XRObserver.Tests.ObserverCoreTests" runstate="Runnable" seed="60784670" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.000053" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1013" name="ProtocolAllowsNullOptionalPayloadAndVariant" fullname="XRObserver.Tests.ObserverCoreTests.ProtocolAllowsNullOptionalPayloadAndVariant" methodname="ProtocolAllowsNullOptionalPayloadAndVariant" classname="XRObserver.Tests.ObserverCoreTests" runstate="Runnable" seed="73551779" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.000044" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1020" name="ProtocolKeepsEntityPathsButProtectsSourceDelimiter" fullname="XRObserver.Tests.ObserverCoreTests.ProtocolKeepsEntityPathsButProtectsSourceDelimiter" methodname="ProtocolKeepsEntityPathsButProtectsSourceDelimiter" classname="XRObserver.Tests.ObserverCoreTests" runstate="Runnable" seed="360550050" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.000041" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1019" name="ProtocolRejectsDuplicateEffects" fullname="XRObserver.Tests.ObserverCoreTests.ProtocolRejectsDuplicateEffects" methodname="ProtocolRejectsDuplicateEffects" classname="XRObserver.Tests.ObserverCoreTests" runstate="Runnable" seed="1912981066" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.000089" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1017" name="ProtocolRejectsDuplicateEntities" fullname="XRObserver.Tests.ObserverCoreTests.ProtocolRejectsDuplicateEntities" methodname="ProtocolRejectsDuplicateEntities" classname="XRObserver.Tests.ObserverCoreTests" runstate="Runnable" seed="699449108" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.000042" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1014" name="ProtocolRejectsNonFiniteAndZeroScale" fullname="XRObserver.Tests.ObserverCoreTests.ProtocolRejectsNonFiniteAndZeroScale" methodname="ProtocolRejectsNonFiniteAndZeroScale" classname="XRObserver.Tests.ObserverCoreTests" runstate="Runnable" seed="830454298" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.000045" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1018" name="ProtocolRejectsOversizedPayload" fullname="XRObserver.Tests.ObserverCoreTests.ProtocolRejectsOversizedPayload" methodname="ProtocolRejectsOversizedPayload" classname="XRObserver.Tests.ObserverCoreTests" runstate="Runnable" seed="1696070399" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.000042" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1015" name="ProtocolValidatesOptionalContentOrientationAndPreservesItAcrossImageDelta" fullname="XRObserver.Tests.ObserverCoreTests.ProtocolValidatesOptionalContentOrientationAndPreservesItAcrossImageDelta" methodname="ProtocolValidatesOptionalContentOrientationAndPreservesItAcrossImageDelta" classname="XRObserver.Tests.ObserverCoreTests" runstate="Runnable" seed="384536866" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.000136" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1052" name="ReplicaDoesNotRebuildForAnimatedPayloadButDoesForVariant" fullname="XRObserver.Tests.ObserverCoreTests.ReplicaDoesNotRebuildForAnimatedPayloadButDoesForVariant" methodname="ReplicaDoesNotRebuildForAnimatedPayloadButDoesForVariant" classname="XRObserver.Tests.ObserverCoreTests" runstate="Runnable" seed="1911093249" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.000186" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1050" name="ReplicaLifecycleAndMonotonicSequence" fullname="XRObserver.Tests.ObserverCoreTests.ReplicaLifecycleAndMonotonicSequence" methodname="ReplicaLifecycleAndMonotonicSequence" classname="XRObserver.Tests.ObserverCoreTests" runstate="Runnable" seed="1167580924" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.000159" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1051" name="ReplicaStreamResetAndUnknownVisuals" fullname="XRObserver.Tests.ObserverCoreTests.ReplicaStreamResetAndUnknownVisuals" methodname="ReplicaStreamResetAndUnknownVisuals" classname="XRObserver.Tests.ObserverCoreTests" runstate="Runnable" seed="2129287669" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.000131" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1033" name="RobustReferenceCannotBridgeTrackingGapsOrCountDuplicateTimestamps" fullname="XRObserver.Tests.ObserverCoreTests.RobustReferenceCannotBridgeTrackingGapsOrCountDuplicateTimestamps" methodname="RobustReferenceCannotBridgeTrackingGapsOrCountDuplicateTimestamps" classname="XRObserver.Tests.ObserverCoreTests" runstate="Runnable" seed="1091740825" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.001534" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1032" name="RobustReferenceCannotLockOnTheCurrentOutlier" fullname="XRObserver.Tests.ObserverCoreTests.RobustReferenceCannotLockOnTheCurrentOutlier" methodname="RobustReferenceCannotLockOnTheCurrentOutlier" classname="XRObserver.Tests.ObserverCoreTests" runstate="Runnable" seed="2143295074" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.000147" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1025" name="RobustReferenceLocksAnAverageOfStationaryImageJitter" fullname="XRObserver.Tests.ObserverCoreTests.RobustReferenceLocksAnAverageOfStationaryImageJitter" methodname="RobustReferenceLocksAnAverageOfStationaryImageJitter" classname="XRObserver.Tests.ObserverCoreTests" runstate="Runnable" seed="276147257" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.000293" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1026" name="RobustReferenceRejectsAnIsolatedSpikeWithoutRestartingTheWholeWindow" fullname="XRObserver.Tests.ObserverCoreTests.RobustReferenceRejectsAnIsolatedSpikeWithoutRestartingTheWholeWindow" methodname="RobustReferenceRejectsAnIsolatedSpikeWithoutRestartingTheWholeWindow" classname="XRObserver.Tests.ObserverCoreTests" runstate="Runnable" seed="1106218346" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.000128" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1029" name="RobustReferenceRejectsFastMotionAndSlowDrift" fullname="XRObserver.Tests.ObserverCoreTests.RobustReferenceRejectsFastMotionAndSlowDrift" classname="XRObserver.Tests.ObserverCoreTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.001173" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1027" name="RobustReferenceRejectsFastMotionAndSlowDrift(0.02f)" fullname="XRObserver.Tests.ObserverCoreTests.RobustReferenceRejectsFastMotionAndSlowDrift(0.02f)" methodname="RobustReferenceRejectsFastMotionAndSlowDrift" classname="XRObserver.Tests.ObserverCoreTests" runstate="Runnable" seed="1840767213" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.000297" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1028" name="RobustReferenceRejectsFastMotionAndSlowDrift(0.005f)" fullname="XRObserver.Tests.ObserverCoreTests.RobustReferenceRejectsFastMotionAndSlowDrift(0.005f)" methodname="RobustReferenceRejectsFastMotionAndSlowDrift" classname="XRObserver.Tests.ObserverCoreTests" runstate="Runnable" seed="416420192" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.000176" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="1030" name="RobustReferenceRejectsPersistentPlanarFlips" fullname="XRObserver.Tests.ObserverCoreTests.RobustReferenceRejectsPersistentPlanarFlips" methodname="RobustReferenceRejectsPersistentPlanarFlips" classname="XRObserver.Tests.ObserverCoreTests" runstate="Runnable" seed="929729738" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.000309" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1031" name="RobustReferenceRejectsSteadyRotation" fullname="XRObserver.Tests.ObserverCoreTests.RobustReferenceRejectsSteadyRotation" methodname="RobustReferenceRejectsSteadyRotation" classname="XRObserver.Tests.ObserverCoreTests" runstate="Runnable" seed="95037906" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.000310" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1047" name="SourceWorldOriginAndSceneSurviveRegistrationAndImageTransfer" fullname="XRObserver.Tests.ObserverCoreTests.SourceWorldOriginAndSceneSurviveRegistrationAndImageTransfer" classname="XRObserver.Tests.ObserverCoreTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.004936" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1044" name="SourceWorldOriginAndSceneSurviveRegistrationAndImageTransfer(0)" fullname="XRObserver.Tests.ObserverCoreTests.SourceWorldOriginAndSceneSurviveRegistrationAndImageTransfer(0)" methodname="SourceWorldOriginAndSceneSurviveRegistrationAndImageTransfer" classname="XRObserver.Tests.ObserverCoreTests" runstate="Runnable" seed="1674485284" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.004033" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1045" name="SourceWorldOriginAndSceneSurviveRegistrationAndImageTransfer(90)" fullname="XRObserver.Tests.ObserverCoreTests.SourceWorldOriginAndSceneSurviveRegistrationAndImageTransfer(90)" methodname="SourceWorldOriginAndSceneSurviveRegistrationAndImageTransfer" classname="XRObserver.Tests.ObserverCoreTests" runstate="Runnable" seed="1014314472" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.000362" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1046" name="SourceWorldOriginAndSceneSurviveRegistrationAndImageTransfer(37)" fullname="XRObserver.Tests.ObserverCoreTests.SourceWorldOriginAndSceneSurviveRegistrationAndImageTransfer(37)" methodname="SourceWorldOriginAndSceneSurviveRegistrationAndImageTransfer" classname="XRObserver.Tests.ObserverCoreTests" runstate="Runnable" seed="2087272688" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.000256" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="1024" name="StableReferencePreservesMetricCoordinatesAndLocks" fullname="XRObserver.Tests.ObserverCoreTests.StableReferencePreservesMetricCoordinatesAndLocks" methodname="StableReferencePreservesMetricCoordinatesAndLocks" classname="XRObserver.Tests.ObserverCoreTests" runstate="Runnable" seed="1015657534" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.000240" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1022" name="StableReferenceRejectsMovement" fullname="XRObserver.Tests.ObserverCoreTests.StableReferenceRejectsMovement" methodname="StableReferenceRejectsMovement" classname="XRObserver.Tests.ObserverCoreTests" runstate="Runnable" seed="531309930" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.000083" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1021" name="StableReferenceRequiresDuration" fullname="XRObserver.Tests.ObserverCoreTests.StableReferenceRequiresDuration" methodname="StableReferenceRequiresDuration" classname="XRObserver.Tests.ObserverCoreTests" runstate="Runnable" seed="127020975" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.000061" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1023" name="StableReferenceSupportsVerticalMarkersUnlessTabletopRequested" fullname="XRObserver.Tests.ObserverCoreTests.StableReferenceSupportsVerticalMarkersUnlessTabletopRequested" methodname="StableReferenceSupportsVerticalMarkersUnlessTabletopRequested" classname="XRObserver.Tests.ObserverCoreTests" runstate="Runnable" seed="1378072526" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.000091" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1054" name="StaleAndRemovedSourcesHideAndCleanReplicas" fullname="XRObserver.Tests.ObserverCoreTests.StaleAndRemovedSourcesHideAndCleanReplicas" methodname="StaleAndRemovedSourcesHideAndCleanReplicas" classname="XRObserver.Tests.ObserverCoreTests" runstate="Runnable" seed="689615381" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.000344" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1037" name="ThrottledWindowKeepsEverySampleAndOriginalLockAccuracy" fullname="XRObserver.Tests.ObserverCoreTests.ThrottledWindowKeepsEverySampleAndOriginalLockAccuracy" classname="XRObserver.Tests.ObserverCoreTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.001748" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1034" name="ThrottledWindowKeepsEverySampleAndOriginalLockAccuracy(60)" fullname="XRObserver.Tests.ObserverCoreTests.ThrottledWindowKeepsEverySampleAndOriginalLockAccuracy(60)" methodname="ThrottledWindowKeepsEverySampleAndOriginalLockAccuracy" classname="XRObserver.Tests.ObserverCoreTests" runstate="Runnable" seed="527444936" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.000607" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1035" name="ThrottledWindowKeepsEverySampleAndOriginalLockAccuracy(90)" fullname="XRObserver.Tests.ObserverCoreTests.ThrottledWindowKeepsEverySampleAndOriginalLockAccuracy(90)" methodname="ThrottledWindowKeepsEverySampleAndOriginalLockAccuracy" classname="XRObserver.Tests.ObserverCoreTests" runstate="Runnable" seed="256296173" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.000145" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1036" name="ThrottledWindowKeepsEverySampleAndOriginalLockAccuracy(120)" fullname="XRObserver.Tests.ObserverCoreTests.ThrottledWindowKeepsEverySampleAndOriginalLockAccuracy(120)" methodname="ThrottledWindowKeepsEverySampleAndOriginalLockAccuracy" classname="XRObserver.Tests.ObserverCoreTests" runstate="Runnable" seed="1489269510" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.000209" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="1042" name="ThrottledWindowPreservesCurrentOutlierGapAndTimeResetChecks" fullname="XRObserver.Tests.ObserverCoreTests.ThrottledWindowPreservesCurrentOutlierGapAndTimeResetChecks" methodname="ThrottledWindowPreservesCurrentOutlierGapAndTimeResetChecks" classname="XRObserver.Tests.ObserverCoreTests" runstate="Runnable" seed="702408818" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.000371" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1041" name="ThrottledWindowReducesStatisticsWorkWithoutAcceptingPersistentFlips" fullname="XRObserver.Tests.ObserverCoreTests.ThrottledWindowReducesStatisticsWorkWithoutAcceptingPersistentFlips" classname="XRObserver.Tests.ObserverCoreTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.149866" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1038" name="ThrottledWindowReducesStatisticsWorkWithoutAcceptingPersistentFlips(60)" fullname="XRObserver.Tests.ObserverCoreTests.ThrottledWindowReducesStatisticsWorkWithoutAcceptingPersistentFlips(60)" methodname="ThrottledWindowReducesStatisticsWorkWithoutAcceptingPersistentFlips" classname="XRObserver.Tests.ObserverCoreTests" runstate="Runnable" seed="1022199967" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.020495" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[IMAGE_WINDOW_PERFORMANCE fps=60 originalPasses=153 limitedPasses=50 editorOriginalMs=14.236 editorLimitedMs=4.604
+]]></output>
+              </test-case>
+              <test-case id="1039" name="ThrottledWindowReducesStatisticsWorkWithoutAcceptingPersistentFlips(90)" fullname="XRObserver.Tests.ObserverCoreTests.ThrottledWindowReducesStatisticsWorkWithoutAcceptingPersistentFlips(90)" methodname="ThrottledWindowReducesStatisticsWorkWithoutAcceptingPersistentFlips" classname="XRObserver.Tests.ObserverCoreTests" runstate="Runnable" seed="36966321" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.055005" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[IMAGE_WINDOW_PERFORMANCE fps=90 originalPasses=229 limitedPasses=46 editorOriginalMs=45.421 editorLimitedMs=9.087
+]]></output>
+              </test-case>
+              <test-case id="1040" name="ThrottledWindowReducesStatisticsWorkWithoutAcceptingPersistentFlips(120)" fullname="XRObserver.Tests.ObserverCoreTests.ThrottledWindowReducesStatisticsWorkWithoutAcceptingPersistentFlips(120)" methodname="ThrottledWindowReducesStatisticsWorkWithoutAcceptingPersistentFlips" classname="XRObserver.Tests.ObserverCoreTests" runstate="Runnable" seed="600326452" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.073511" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[IMAGE_WINDOW_PERFORMANCE fps=120 originalPasses=306 limitedPasses=51 editorOriginalMs=62.368 editorLimitedMs=10.491
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-case id="1055" name="VisualCatalogRejectsGameplayPhysicsBeforeInstantiation" fullname="XRObserver.Tests.ObserverCoreTests.VisualCatalogRejectsGameplayPhysicsBeforeInstantiation" methodname="VisualCatalogRejectsGameplayPhysicsBeforeInstantiation" classname="XRObserver.Tests.ObserverCoreTests" runstate="Runnable" seed="525893332" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.001687" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1056" name="VisualCatalogSignatureIsProjectAndRevisionSpecific" fullname="XRObserver.Tests.ObserverCoreTests.VisualCatalogSignatureIsProjectAndRevisionSpecific" methodname="VisualCatalogSignatureIsProjectAndRevisionSpecific" classname="XRObserver.Tests.ObserverCoreTests" runstate="Runnable" seed="1790080397" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.000480" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1060" name="ObserverReferenceMaintenanceTests" fullname="XRObserver.Tests.ObserverReferenceMaintenanceTests" classname="XRObserver.Tests.ObserverReferenceMaintenanceTests" runstate="Runnable" testcasecount="18" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.005110" total="18" passed="18" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1066" name="AcquisitionCannotAccumulateAcrossTrackingLoss" fullname="XRObserver.Tests.ObserverReferenceMaintenanceTests.AcquisitionCannotAccumulateAcrossTrackingLoss" methodname="AcquisitionCannotAccumulateAcrossTrackingLoss" classname="XRObserver.Tests.ObserverReferenceMaintenanceTests" runstate="Runnable" seed="972178464" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.000377" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1062" name="AnchorMapCorrectionAppliesImmediatelyWithoutImageOrDamping" fullname="XRObserver.Tests.ObserverReferenceMaintenanceTests.AnchorMapCorrectionAppliesImmediatelyWithoutImageOrDamping" methodname="AnchorMapCorrectionAppliesImmediatelyWithoutImageOrDamping" classname="XRObserver.Tests.ObserverReferenceMaintenanceTests" runstate="Runnable" seed="323929536" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.000399" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1063" name="AnchorPreservesReferenceOutsideCardView" fullname="XRObserver.Tests.ObserverReferenceMaintenanceTests.AnchorPreservesReferenceOutsideCardView" methodname="AnchorPreservesReferenceOutsideCardView" classname="XRObserver.Tests.ObserverReferenceMaintenanceTests" runstate="Runnable" seed="862869585" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.000128" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1067" name="AnchorTrackingLossRequiresFreshImageAcquisition" fullname="XRObserver.Tests.ObserverReferenceMaintenanceTests.AnchorTrackingLossRequiresFreshImageAcquisition" methodname="AnchorTrackingLossRequiresFreshImageAcquisition" classname="XRObserver.Tests.ObserverReferenceMaintenanceTests" runstate="Runnable" seed="622955693" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.000097" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1069" name="FiveCentimetreMapRefinementNoLongerRemainsFrozen" fullname="XRObserver.Tests.ObserverReferenceMaintenanceTests.FiveCentimetreMapRefinementNoLongerRemainsFrozen" methodname="FiveCentimetreMapRefinementNoLongerRemainsFrozen" classname="XRObserver.Tests.ObserverReferenceMaintenanceTests" runstate="Runnable" seed="1328458079" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.000246" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1061" name="KeepsOriginalLockContractForUnmaintainedProviders" fullname="XRObserver.Tests.ObserverReferenceMaintenanceTests.KeepsOriginalLockContractForUnmaintainedProviders" methodname="KeepsOriginalLockContractForUnmaintainedProviders" classname="XRObserver.Tests.ObserverReferenceMaintenanceTests" runstate="Runnable" seed="1496958636" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.000122" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1064" name="NoAnchorFallbackExpiresWhenImageIsLost" fullname="XRObserver.Tests.ObserverReferenceMaintenanceTests.NoAnchorFallbackExpiresWhenImageIsLost" methodname="NoAnchorFallbackExpiresWhenImageIsLost" classname="XRObserver.Tests.ObserverReferenceMaintenanceTests" runstate="Runnable" seed="1117654297" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.000070" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1072" name="ReappearingOrMovedCardCannotDragAnEstablishedSharedWorld" fullname="XRObserver.Tests.ObserverReferenceMaintenanceTests.ReappearingOrMovedCardCannotDragAnEstablishedSharedWorld" methodname="ReappearingOrMovedCardCannotDragAnEstablishedSharedWorld" classname="XRObserver.Tests.ObserverReferenceMaintenanceTests" runstate="Runnable" seed="261944044" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.000289" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1078" name="RigOriginChangeFollowsAnchorWithCalibratedOffset" fullname="XRObserver.Tests.ObserverReferenceMaintenanceTests.RigOriginChangeFollowsAnchorWithCalibratedOffset" methodname="RigOriginChangeFollowsAnchorWithCalibratedOffset" classname="XRObserver.Tests.ObserverReferenceMaintenanceTests" runstate="Runnable" seed="56217133" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.000187" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1077" name="SessionFallbackRetainsABeforeRenderAnchorCorrection" fullname="XRObserver.Tests.ObserverReferenceMaintenanceTests.SessionFallbackRetainsABeforeRenderAnchorCorrection" methodname="SessionFallbackRetainsABeforeRenderAnchorCorrection" classname="XRObserver.Tests.ObserverReferenceMaintenanceTests" runstate="Runnable" seed="699999176" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.000123" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1075" name="SessionFallbackRetainsTheLastNativeAnchorCorrection" fullname="XRObserver.Tests.ObserverReferenceMaintenanceTests.SessionFallbackRetainsTheLastNativeAnchorCorrection" methodname="SessionFallbackRetainsTheLastNativeAnchorCorrection" classname="XRObserver.Tests.ObserverReferenceMaintenanceTests" runstate="Runnable" seed="460121674" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.000143" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1065" name="SessionLossInvalidatesEvenAnOtherwiseTrackingAnchor" fullname="XRObserver.Tests.ObserverReferenceMaintenanceTests.SessionLossInvalidatesEvenAnOtherwiseTrackingAnchor" methodname="SessionLossInvalidatesEvenAnOtherwiseTrackingAnchor" classname="XRObserver.Tests.ObserverReferenceMaintenanceTests" runstate="Runnable" seed="1595173330" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.000077" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1076" name="SharedModeCannotClaimAlignmentWithoutATrackingFrame" fullname="XRObserver.Tests.ObserverReferenceMaintenanceTests.SharedModeCannotClaimAlignmentWithoutATrackingFrame" methodname="SharedModeCannotClaimAlignmentWithoutATrackingFrame" classname="XRObserver.Tests.ObserverReferenceMaintenanceTests" runstate="Runnable" seed="86946019" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.000050" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1073" name="SharedSpaceFollowsTheTrackedSessionCoordinateTransform" fullname="XRObserver.Tests.ObserverReferenceMaintenanceTests.SharedSpaceFollowsTheTrackedSessionCoordinateTransform" methodname="SharedSpaceFollowsTheTrackedSessionCoordinateTransform" classname="XRObserver.Tests.ObserverReferenceMaintenanceTests" runstate="Runnable" seed="508081504" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.000130" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1074" name="SharedSpaceStillInvalidatesOnActualWorldTrackingLoss" fullname="XRObserver.Tests.ObserverReferenceMaintenanceTests.SharedSpaceStillInvalidatesOnActualWorldTrackingLoss" methodname="SharedSpaceStillInvalidatesOnActualWorldTrackingLoss" classname="XRObserver.Tests.ObserverReferenceMaintenanceTests" runstate="Runnable" seed="1559453921" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.000108" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1071" name="SharedSpaceSurvivesAFullMinuteWithoutVisibleImageOrNativeAnchor" fullname="XRObserver.Tests.ObserverReferenceMaintenanceTests.SharedSpaceSurvivesAFullMinuteWithoutVisibleImageOrNativeAnchor" methodname="SharedSpaceSurvivesAFullMinuteWithoutVisibleImageOrNativeAnchor" classname="XRObserver.Tests.ObserverReferenceMaintenanceTests" runstate="Runnable" seed="976879596" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.000416" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1070" name="SinglePlanarFlipCannotMoveAReadyReference" fullname="XRObserver.Tests.ObserverReferenceMaintenanceTests.SinglePlanarFlipCannotMoveAReadyReference" methodname="SinglePlanarFlipCannotMoveAReadyReference" classname="XRObserver.Tests.ObserverReferenceMaintenanceTests" runstate="Runnable" seed="996484103" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.000226" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1068" name="StableVisibleCardRefinesTheAnchorResidual" fullname="XRObserver.Tests.ObserverReferenceMaintenanceTests.StableVisibleCardRefinesTheAnchorResidual" methodname="StableVisibleCardRefinesTheAnchorResidual" classname="XRObserver.Tests.ObserverReferenceMaintenanceTests" runstate="Runnable" seed="1302816030" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.000265" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1079" name="ObserverSnapshotBatchTests" fullname="XRObserver.Tests.ObserverSnapshotBatchTests" classname="XRObserver.Tests.ObserverSnapshotBatchTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:48Z" duration="0.019550" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1085" name="ChangingFirstImagesCannotStarveOtherSourcesOrSurfaces" fullname="XRObserver.Tests.ObserverSnapshotBatchTests.ChangingFirstImagesCannotStarveOtherSourcesOrSurfaces" methodname="ChangingFirstImagesCannotStarveOtherSourcesOrSurfaces" classname="XRObserver.Tests.ObserverSnapshotBatchTests" runstate="Runnable" seed="121973428" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.003460" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1083" name="HashOnlyUpstreamNeverAcknowledgesMissingPixels" fullname="XRObserver.Tests.ObserverSnapshotBatchTests.HashOnlyUpstreamNeverAcknowledgesMissingPixels" methodname="HashOnlyUpstreamNeverAcknowledgesMissingPixels" classname="XRObserver.Tests.ObserverSnapshotBatchTests" runstate="Runnable" seed="2102161493" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.000518" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1082" name="ImageBudgetDefersPixelsAndEventuallySendsEverySurface" fullname="XRObserver.Tests.ObserverSnapshotBatchTests.ImageBudgetDefersPixelsAndEventuallySendsEverySurface" methodname="ImageBudgetDefersPixelsAndEventuallySendsEverySurface" classname="XRObserver.Tests.ObserverSnapshotBatchTests" runstate="Runnable" seed="1512780947" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:47Z" duration="0.000274" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1081" name="OversizedLaterSourceRollsBackAllStagedImages" fullname="XRObserver.Tests.ObserverSnapshotBatchTests.OversizedLaterSourceRollsBackAllStagedImages" methodname="OversizedLaterSourceRollsBackAllStagedImages" classname="XRObserver.Tests.ObserverSnapshotBatchTests" runstate="Runnable" seed="1614911946" result="Passed" start-time="2026-11-19 05:54:47Z" end-time="2026-11-19 05:54:48Z" duration="0.014106" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1080" name="PreparedButUnsentBatchDoesNotConsumeImages" fullname="XRObserver.Tests.ObserverSnapshotBatchTests.PreparedButUnsentBatchDoesNotConsumeImages" methodname="PreparedButUnsentBatchDoesNotConsumeImages" classname="XRObserver.Tests.ObserverSnapshotBatchTests" runstate="Runnable" seed="1297098224" result="Passed" start-time="2026-11-19 05:54:48Z" end-time="2026-11-19 05:54:48Z" duration="0.000320" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1084" name="StreamReplacementRequiresFreshPixelsWithoutClearingLiveCacheEarly" fullname="XRObserver.Tests.ObserverSnapshotBatchTests.StreamReplacementRequiresFreshPixelsWithoutClearingLiveCacheEarly" methodname="StreamReplacementRequiresFreshPixelsWithoutClearingLiveCacheEarly" classname="XRObserver.Tests.ObserverSnapshotBatchTests" runstate="Runnable" seed="858872739" result="Passed" start-time="2026-11-19 05:54:48Z" end-time="2026-11-19 05:54:48Z" duration="0.000140" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1086" name="ObserverSynchronizationTests" fullname="XRObserver.Tests.ObserverSynchronizationTests" classname="XRObserver.Tests.ObserverSynchronizationTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-11-19 05:54:48Z" end-time="2026-11-19 05:54:48Z" duration="0.004145" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1091" name="CoalescingKeepsOneShotEventsWithoutReplayingDuplicates" fullname="XRObserver.Tests.ObserverSynchronizationTests.CoalescingKeepsOneShotEventsWithoutReplayingDuplicates" methodname="CoalescingKeepsOneShotEventsWithoutReplayingDuplicates" classname="XRObserver.Tests.ObserverSynchronizationTests" runstate="Runnable" seed="1942266772" result="Passed" start-time="2026-11-19 05:54:48Z" end-time="2026-11-19 05:54:48Z" duration="0.002251" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1093" name="ExistingBindersKeepRepeatedPayloadHeartbeatsByDefault" fullname="XRObserver.Tests.ObserverSynchronizationTests.ExistingBindersKeepRepeatedPayloadHeartbeatsByDefault" methodname="ExistingBindersKeepRepeatedPayloadHeartbeatsByDefault" classname="XRObserver.Tests.ObserverSynchronizationTests" runstate="Runnable" seed="502626646" result="Passed" start-time="2026-11-19 05:54:48Z" end-time="2026-11-19 05:54:48Z" duration="0.000153" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1092" name="LegacyUntimestampedSnapshotsKeepExistingInterpolation" fullname="XRObserver.Tests.ObserverSynchronizationTests.LegacyUntimestampedSnapshotsKeepExistingInterpolation" methodname="LegacyUntimestampedSnapshotsKeepExistingInterpolation" classname="XRObserver.Tests.ObserverSynchronizationTests" runstate="Runnable" seed="309808338" result="Passed" start-time="2026-11-19 05:54:48Z" end-time="2026-11-19 05:54:48Z" duration="0.000467" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1088" name="PoseBufferSamplesCaptureTimeAndNeverExtrapolates" fullname="XRObserver.Tests.ObserverSynchronizationTests.PoseBufferSamplesCaptureTimeAndNeverExtrapolates" methodname="PoseBufferSamplesCaptureTimeAndNeverExtrapolates" classname="XRObserver.Tests.ObserverSynchronizationTests" runstate="Runnable" seed="629686256" result="Passed" start-time="2026-11-19 05:54:48Z" end-time="2026-11-19 05:54:48Z" duration="0.000251" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1089" name="ReplicaUsesSourceClockDespiteVariableArrivalDelay" fullname="XRObserver.Tests.ObserverSynchronizationTests.ReplicaUsesSourceClockDespiteVariableArrivalDelay" methodname="ReplicaUsesSourceClockDespiteVariableArrivalDelay" classname="XRObserver.Tests.ObserverSynchronizationTests" runstate="Runnable" seed="790099264" result="Passed" start-time="2026-11-19 05:54:48Z" end-time="2026-11-19 05:54:48Z" duration="0.000174" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1087" name="TimestampIsOptionalValidatedAndPreservedByImageTransfer" fullname="XRObserver.Tests.ObserverSynchronizationTests.TimestampIsOptionalValidatedAndPreservedByImageTransfer" methodname="TimestampIsOptionalValidatedAndPreservedByImageTransfer" classname="XRObserver.Tests.ObserverSynchronizationTests" runstate="Runnable" seed="777231451" result="Passed" start-time="2026-11-19 05:54:48Z" end-time="2026-11-19 05:54:48Z" duration="0.000107" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1090" name="UnchangedStateAndVisibilityAreAppliedOnce" fullname="XRObserver.Tests.ObserverSynchronizationTests.UnchangedStateAndVisibilityAreAppliedOnce" methodname="UnchangedStateAndVisibilityAreAppliedOnce" classname="XRObserver.Tests.ObserverSynchronizationTests" runstate="Runnable" seed="291187125" result="Passed" start-time="2026-11-19 05:54:48Z" end-time="2026-11-19 05:54:48Z" duration="0.000145" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: /Users/nswells/Library/Application Support/PhantomLab/Observer Package Tests/TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

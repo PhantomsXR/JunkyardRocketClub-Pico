@@ -1,3 +1,4 @@
+using XRObserver.Transport;
 #if UNITY_EDITOR
 using System;
 using System.IO;
@@ -39,13 +40,13 @@ namespace JunkyardRocketClub.Editor
                 check(presence.Voice.Speakers.Count==3&&presence.Voice.Speakers.Values.All(v=>v.Source&&v.Source.clip&&v.Source.loop)&&!presence.Voice.Speakers.ContainsKey(host.ClientId),"XR creates three streaming positional remote speakers and no local voice monitor");
                 await Until(()=>presence.Voice.Speakers.Values.All(v=>v.RenderedSamples>0&&v.PeakOutput>.05f),"Voice DSP did not produce decoded audio",5);check(true,"All remote voice sources produce non-silent decoded samples through the actual Unity audio DSP callback");
                 check(sessions.All(n=>n.Connected)&&presence.Avatars.Values.All(a=>a.Fresh),"Simultaneous voice traffic keeps the gameplay and head/hand pose channels live");
-                var peer=peers[0];string sender=peer.ClientId,claimed=peers[1].ClientId;var channel=(HeightLanConnection)typeof(HeightLanSession).GetField("voiceConnection",BindingFlags.NonPublic|BindingFlags.Instance).GetValue(peer);
+                var peer=peers[0];string sender=peer.ClientId,claimed=peers[1].ClientId;var channel=(ObserverTlsConnection)typeof(HeightLanSession).GetField("voiceConnection",BindingFlags.NonPublic|BindingFlags.Instance).GetValue(peer);
                 var seqField=typeof(HeightLanSession).GetField("voiceSequence",BindingFlags.NonPublic|BindingFlags.Instance);int sequence=(int)seqField.GetValue(peer)+1;seqField.SetValue(peer,sequence);int before=seen[0].GetValueOrDefault(sender),otherBefore=seen[0].GetValueOrDefault(claimed);
                 await channel.Send(JsonUtility.ToJson(new HeightVoiceMessage{type="voice-frame-v1",id=claimed,sequence=sequence,epoch=int.MaxValue,audio=Convert.ToBase64String(encoded)}));await Until(()=>seen[0].GetValueOrDefault(sender)>before,"Voice spoof fixture did not arrive");
                 check(seen[0].GetValueOrDefault(claimed)==otherBefore,"The relay binds voice identity and epoch to the authenticated connection rather than a claimed player ID");
                 before=seen[0].GetValueOrDefault(sender);await channel.Send(JsonUtility.ToJson(new HeightVoiceMessage{type="voice-frame-v1",sequence=sequence,audio=Convert.ToBase64String(encoded)}));await channel.Send(JsonUtility.ToJson(new HeightVoiceMessage{type="voice-frame-v1",sequence=sequence+1,audio="bad"}));await Task.Delay(200);
                 check(seen[0].GetValueOrDefault(sender)==before&&sessions.All(n=>n.VoiceConnected),"Duplicate and malformed microphone frames are ignored without disconnecting valid room members");
-                var endpoint=new Uri((string)typeof(HeightLanSession).GetField("voiceInvite",BindingFlags.NonPublic|BindingFlags.Instance).GetValue(peer));using(var unauthorized=await HeightLanConnection.Connect("127.0.0.1",endpoint.Port,endpoint.AbsolutePath.Trim('/'),CancellationToken.None))
+                var endpoint=new Uri((string)typeof(HeightLanSession).GetField("voiceInvite",BindingFlags.NonPublic|BindingFlags.Instance).GetValue(peer));using(var unauthorized=await ObserverTlsConnection.Connect("127.0.0.1",endpoint.Port,endpoint.AbsolutePath.Trim('/'),CancellationToken.None))
                 {await unauthorized.Send(JsonUtility.ToJson(new HeightVoiceMessage{type="voice-hello-v1",id=sender,token="wrong-token"}));await Until(()=>unauthorized.Closed,"Invalid voice credential was not rejected");}
                 check(sessions.All(n=>n.VoiceConnected&&n.Connected),"A voice connection with invalid room credentials is rejected without affecting authenticated players");
                 if(ui.WindowFocused)await tap("room-panel-voice");else {if(!ui.MenuExpanded)await tap("dock-menu");await tap("voice-open");}await Frames(8);

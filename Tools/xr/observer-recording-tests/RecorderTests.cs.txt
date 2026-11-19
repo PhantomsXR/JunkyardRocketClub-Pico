@@ -1,0 +1,208 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Threading;
+using System.Diagnostics;
+using JunkyardRocketClub;
+using XRObserver.Recording;
+using UnityEngine;
+using UnityEngine.Rendering;
+
+// The production recorder runs unchanged; only Unity/JNI/GPU/codec boundaries are fakes.
+static class RecorderTests
+{
+    static void Check(bool ok,string name){if(!ok)throw new Exception(name);Console.WriteLine("PASS "+name);}
+    static object Get(object o,string name)=>o.GetType().GetField(name,BindingFlags.NonPublic|BindingFlags.Instance).GetValue(o);
+    static void Call(object o,string name)=>o.GetType().GetMethod(name,BindingFlags.NonPublic|BindingFlags.Instance).Invoke(o,null);
+    static void Until(Func<bool> condition){var clock=Stopwatch.StartNew();while(!condition()){if(clock.Elapsed.TotalSeconds>5)throw new Exception("Worker timeout");Thread.Sleep(1);}}
+    static XRObserverRecording Start()
+    {
+        var recorder=new XRObserverRecording();recorder.Begin(new Camera());
+        Until(()=>((XRObserverRecording.Writer)Get(recorder,"writer")).Ready);Call(recorder,"Update");return recorder;
+    }
+    static void Saved(ObserverRecorder recorder)
+    {
+        Until(()=>{Call(recorder,"Update");Call(recorder,"LateUpdate");return recorder.State==XRObserverRecording.Phase.Saved;});
+    }
+    static void Main(string[] args)
+    {
+        Application.persistentDataPath=args[0];
+        Directory.CreateDirectory(Application.persistentDataPath);
+        var size=ObserverRecorder.CaptureSize(1920,1080,360,640);
+        Check(size.x==640&&size.y==360,"Recording resolution profile preserves aspect and even dimensions");
+#if UNITY_IOS
+        var ios=Start();var iosCommands=new CommandBuffer();CameraCaptureBridge.Action(default,iosCommands);iosCommands.Callback(new AsyncGPUReadbackRequest());ios.Stop();
+        Until(()=>{Call(ios,"Update");return ios.State==ObserverRecorder.Phase.Saving;});
+        Check(ObserverPhotoLibrary.Calls==1,"iOS gallery operation starts once");
+        Time.realtimeSinceStartupAsDouble+=61;Call(ios,"Update");
+        Check(ios.State==ObserverRecorder.Phase.Failed&&ios.SavePending&&ios.Error==ObserverRecorder.RecordingError.GalleryTimeout,"iOS gallery deadline releases saving while retaining the MP4");
+        ios.Save();ios.Save();Check(ObserverPhotoLibrary.Calls==1,"iOS retries coalesce with the same outstanding Photos operation");
+        ObserverPhotoLibrary.Callback(new ObserverPhotoLibrary.Result{Saved=true});Call(ios,"LateUpdate");
+        Check(ios.State==ObserverRecorder.Phase.Saved&&!ios.SavePending,"Late iOS Photos success completes the retained clip");
+        return;
+#else
+        var path=Path.Combine(Application.persistentDataPath,"timing.mp4");
+        var writer=new XRObserverRecording.Writer(path,2,2,new XRObserverRecording.AudioTimeline());
+        Until(()=>writer.Ready);writer.Enqueue(0,new byte[16]);writer.Enqueue(30,new byte[16]);writer.Finish(44);Until(()=>writer.Done);
+        Check(writer.Error==null&&writer.Frames==45&&File.Exists(path),"Dropped captures preserve the 45-frame video duration");
+        var encoded=ObserverNativeVideo.Outputs[Path.ChangeExtension(path,"partial.mp4")];
+        Check(encoded.Pictures.SequenceEqual(new[]{0,30,44})&&encoded.AudioFrames==45,"Dropped captures encode three timestamped pictures while retaining all audio ticks");
+        Check(!File.Exists(Path.ChangeExtension(path,"partial.mp4")),"Successful writer removes its partial file");
+
+        path=Path.Combine(Application.persistentDataPath,"slow-phone.mp4");
+        writer=new XRObserverRecording.Writer(path,2,2,new XRObserverRecording.AudioTimeline());
+        Until(()=>writer.Ready);writer.Enqueue(0,new byte[16]);writer.Enqueue(804,new byte[16]);writer.Finish(809);Until(()=>writer.Done);
+        encoded=ObserverNativeVideo.Outputs[Path.ChangeExtension(path,"partial.mp4")];
+        Check(writer.Error==null&&writer.Frames==810&&encoded.Pictures.SequenceEqual(new[]{0,804,809})&&encoded.AudioFrames==810,"A 27-second timeline never generates 810 duplicate video encodes");
+
+        var recorder=Start();var commands=new CommandBuffer();CameraCaptureBridge.Action(default,commands);
+        var oldCallback=commands.Callback;var oldTarget=(RenderTexture)Get(recorder,"target");
+        recorder.Stop();Time.realtimeSinceStartupAsDouble+=11;Call(recorder,"Update");
+        Check(recorder.State==XRObserverRecording.Phase.Failed&&!recorder.Busy,"Missing GPU callback exits saving after its deadline");
+        recorder.Begin(new Camera());Until(()=>((XRObserverRecording.Writer)Get(recorder,"writer")).Ready);Call(recorder,"Update");
+        var newTarget=(RenderTexture)Get(recorder,"target");var nextCommands=new CommandBuffer();CameraCaptureBridge.Action(default,nextCommands);
+        oldCallback(new AsyncGPUReadbackRequest());
+        Check(oldTarget.Released&&!newTarget.Released&&(bool)Get(recorder,"pending"),"Late GPU callback releases only its old target");
+        nextCommands.Callback(new AsyncGPUReadbackRequest());recorder.Stop();Saved(recorder);
+        Check(recorder.State==XRObserverRecording.Phase.Saved&&File.Exists(recorder.LastPath),"Recording restarts and saves after a lost GPU callback");
+
+        recorder=Start();var reads=new CommandBuffer[4];
+        for(int i=0;i<reads.Length;i++){Time.unscaledTimeAsDouble+=.034;reads[i]=new CommandBuffer();CameraCaptureBridge.Action(default,reads[i]);}
+        Check(reads.Take(3).All(c=>c.Callback!=null)&&reads[3].Callback==null,"Three GPU captures remain in flight without waiting for the previous callback");
+        recorder.Stop();reads[1].Callback(new AsyncGPUReadbackRequest());reads[0].Callback(new AsyncGPUReadbackRequest());
+        Check((bool)Get(recorder,"pending"),"Stopping waits for every in-flight readback even when callbacks arrive out of order");
+        reads[2].Callback(new AsyncGPUReadbackRequest());Saved(recorder);
+        Check(recorder.State==XRObserverRecording.Phase.Saved,"Out-of-order GPU callbacks finalize the recording timeline");
+
+        ObserverNativeVideo.Completing=false;ObserverNativeVideo.BlockComplete=new ManualResetEventSlim(false);
+        recorder=Start();commands=new CommandBuffer();CameraCaptureBridge.Action(default,commands);commands.Callback(new AsyncGPUReadbackRequest());
+        writer=(XRObserverRecording.Writer)Get(recorder,"writer");recorder.Stop();Until(()=>ObserverNativeVideo.Completing);
+        typeof(XRObserverRecording.Writer).GetField("progress",BindingFlags.Instance|BindingFlags.NonPublic).SetValue(writer,Stopwatch.GetTimestamp()-46L*Stopwatch.Frequency);
+        Call(recorder,"Update");
+        Check(recorder.State==XRObserverRecording.Phase.Failed&&!recorder.Busy,"Stalled finalization releases the recording control");
+        ObserverNativeVideo.BlockComplete.Set();
+        Until(()=>writer.Done);
+        ObserverNativeVideo.BlockComplete.Dispose();ObserverNativeVideo.BlockComplete=null;
+        Check(!File.Exists(writer.Path),"Cancelled finalization cannot commit a late recording");
+
+        AndroidJNI.ThrowAttach=true;writer=new XRObserverRecording.Writer(Path.Combine(Application.persistentDataPath,"jni.mp4"),2,2,new XRObserverRecording.AudioTimeline());Until(()=>writer.Done);AndroidJNI.ThrowAttach=false;
+        Check(writer.Error!=null&&!writer.Ready,"JNI startup exception always publishes worker completion");
+
+        recorder=Start();commands=new CommandBuffer();CameraCaptureBridge.Action(default,commands);commands.Callback(new AsyncGPUReadbackRequest{ThrowData=true});
+        Until(()=>{Call(recorder,"Update");return recorder.State==XRObserverRecording.Phase.Failed;});
+        Check(!recorder.Busy,"GPU data exception cannot leave finalization pending");
+
+        // Keep a completed clip available while exercising save failures and retries.
+        AndroidJavaClass.Behavior=()=>throw new IOException("Gallery unavailable");
+        recorder=Start();commands=new CommandBuffer();CameraCaptureBridge.Action(default,commands);commands.Callback(new AsyncGPUReadbackRequest());recorder.Stop();
+        Until(()=>{Call(recorder,"Update");Call(recorder,"LateUpdate");return recorder.State==XRObserverRecording.Phase.Failed;});
+        var clip=recorder.LastPath;
+        Check(recorder.SavePending&&File.Exists(clip),"Gallery failure retains the completed MP4 for retry");
+        AndroidJNI.ThrowAttach=true;recorder.Save();Until(()=>{Call(recorder,"LateUpdate");return recorder.State==XRObserverRecording.Phase.Failed;});AndroidJNI.ThrowAttach=false;
+        Check(recorder.SavePending&&recorder.LastPath==clip,"JNI save exception returns failure and preserves the clip");
+
+        using var blocked=new ManualResetEventSlim(false);int calls=0;
+        AndroidJavaClass.Behavior=()=>{Interlocked.Increment(ref calls);blocked.Wait();return "content://media/video/42";};
+        recorder.Save();Until(()=>calls==1);Time.realtimeSinceStartupAsDouble+=61;Call(recorder,"Update");
+        Check(recorder.State==XRObserverRecording.Phase.Failed&&recorder.SavePending&&!recorder.Busy,"Gallery deadline exits saving and retains retry state");
+        recorder.Save();recorder.Save();Check(calls==1,"Save retries share one running gallery write");
+        blocked.Set();Saved(recorder);
+        Check(!recorder.SavePending&&recorder.LastPath==clip,"Late gallery success completes the same clip without duplication");
+        AndroidJavaClass.Behavior=()=>null;
+        typeof(ObserverRecorder).GetProperty("SavePending").SetValue(recorder,true);recorder.Save();
+        Until(()=>{Call(recorder,"LateUpdate");return recorder.State==XRObserverRecording.Phase.Failed;});
+        Check(recorder.SavePending,"Empty gallery URI is not reported as a successful save");
+        Check(Path.GetFileName(clip).StartsWith("JRC-Observer-"),"Existing application output prefix is preserved by the compatibility component");
+        AndroidJavaClass.Behavior=()=>"content://media/video/1";
+        var standalone=new ObserverRecorder{captureFramesPerSecond=15};standalone.Begin(new Camera());Until(()=>((ObserverRecorder.Writer)Get(standalone,"writer")).Ready);Call(standalone,"Update");
+        var one=new CommandBuffer();CameraCaptureBridge.Action(default,one);one.Callback(new AsyncGPUReadbackRequest());
+        Time.unscaledTimeAsDouble+=.034;var skipped=new CommandBuffer();CameraCaptureBridge.Action(default,skipped);
+        Check(skipped.Callback==null&&standalone.CapturesQueued==1,"Lower capture frequency avoids an unnecessary GPU readback");
+        Time.unscaledTimeAsDouble+=.034;var two=new CommandBuffer();CameraCaptureBridge.Action(default,two);two.Callback(new AsyncGPUReadbackRequest());standalone.Stop();Saved(standalone);
+        Check(Path.GetFileName(standalone.LastPath).StartsWith("XR-Observer-")&&standalone.Error==ObserverRecorder.RecordingError.None,"Standalone package records and saves without project naming or content");
+#endif
+    }
+}
+namespace UnityEngine
+{
+    public class Object {public static implicit operator bool(Object o)=>o!=null;public static void Destroy(Object o){}}
+    public class MonoBehaviour:Object{}
+    public class DisallowMultipleComponent:Attribute{}
+    public class Camera:Object{public int pixelWidth=2,pixelHeight=2;}
+    public struct Vector2Int{public int x,y;public Vector2Int(int a,int b){x=a;y=b;}}
+    public class RenderTexture:Object
+    {
+        public bool Released;public string name;public int antiAliasing;public bool useDynamicScale;
+        public RenderTexture(int w,int h,int d,RenderTextureFormat f,RenderTextureReadWrite r){}
+        public bool Create()=>true;public void Release(){Released=true;}
+    }
+    public enum RenderTextureFormat{ARGB32} public enum RenderTextureReadWrite{sRGB} public enum TextureFormat{RGBA32}
+    public static class Time{public static double unscaledTimeAsDouble,realtimeSinceStartupAsDouble;public static float unscaledTime;}
+    public static class SystemInfo{public static bool supportsAsyncGPUReadback=true;}
+    public static class AudioSettings{public static int outputSampleRate=48000;}
+    public static class Application{public static string persistentDataPath=Path.Combine(Path.GetTempPath(),"recorder-tests-"+Guid.NewGuid());}
+    public static class Debug{public static void LogWarning(object s){}public static void Log(object s){}}
+    public static class AndroidJNI
+    {
+        public static bool ThrowAttach;
+        public static int AttachCurrentThread(){if(ThrowAttach)throw new IOException("JNI unavailable");return 0;}
+        public static int DetachCurrentThread()=>0;
+    }
+    public class AndroidJavaObject:IDisposable{public void Dispose(){}}
+    public class AndroidJavaClass:AndroidJavaObject
+    {
+        public static Func<string> Behavior=()=>"content://media/video/1";
+        public AndroidJavaClass(string s){}public T GetStatic<T>(string s)=>(T)(object)new AndroidJavaObject();
+        public T CallStatic<T>(string method,params object[] args)=>(T)(object)Behavior();
+    }
+}
+namespace Unity.Collections
+{
+    public struct NativeArray<T>{public void CopyTo(T[] buffer){Array.Clear(buffer,0,buffer.Length);}}
+}
+namespace UnityEngine.Rendering
+{
+    public struct RenderTargetIdentifier{}
+    public struct AsyncGPUReadbackRequest
+    {
+        public bool hasError,ThrowData;
+        public Unity.Collections.NativeArray<T> GetData<T>(){if(ThrowData)throw new IOException("GPU read failed");return default;}
+    }
+    public class CommandBuffer
+    {
+        public Action<AsyncGPUReadbackRequest> Callback;
+        public void Blit(RenderTargetIdentifier s,RenderTexture t){}
+        public void RequestAsyncReadback(RenderTexture t,int mip,TextureFormat format,Action<AsyncGPUReadbackRequest> callback){Callback=callback;}
+    }
+    public static class CameraCaptureBridge
+    {
+        public static Action<RenderTargetIdentifier,CommandBuffer> Action;
+        public static void AddCaptureAction(Camera c,Action<RenderTargetIdentifier,CommandBuffer> a){Action=a;}
+        public static void RemoveCaptureAction(Camera c,Action<RenderTargetIdentifier,CommandBuffer> a){if(Action==a)Action=null;}
+    }
+}
+namespace XRObserver.Recording
+{
+    public class ObserverNativeVideo:IDisposable
+    {
+        public class Stats{public readonly System.Collections.Generic.List<int> Pictures=new();public int AudioFrames;}
+        public static readonly System.Collections.Concurrent.ConcurrentDictionary<string,Stats> Outputs=new();readonly Stats stats=new();
+        public static ManualResetEventSlim BlockComplete;public static volatile bool Completing;
+        readonly string path;public ObserverNativeVideo(string p,int w,int h){path=p;Outputs[p]=stats;File.WriteAllBytes(p,new byte[]{1});}
+        public bool TryRawFrame(byte[] rgba,float[] audio){stats.Pictures.Add(stats.AudioFrames);stats.AudioFrames++;return true;}
+        public bool TryRawFrameAt(byte[] rgba,float[] audio,int frame){stats.Pictures.Add(frame);stats.AudioFrames++;return true;}
+        public void RawAudioFrame(float[] audio){stats.AudioFrames++;}
+        public void Complete(){Completing=true;BlockComplete?.Wait();}public bool Completed=>true;public void Dispose(){}public void Cancel(){if(File.Exists(path))File.Delete(path);}
+    }
+}
+
+namespace XRObserver.Recording
+{
+    public static class ObserverPhotoLibrary
+    {
+        public sealed class Result{public bool Saved;public string detail,status;}
+        public static int Calls;public static Action<Result> Callback;
+        public static void Save(string path,Action<Result> callback){Calls++;Callback=callback;}
+    }
+}

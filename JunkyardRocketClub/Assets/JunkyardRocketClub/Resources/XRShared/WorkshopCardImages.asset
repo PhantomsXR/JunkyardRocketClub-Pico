@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 848409ee8ba454f42a5ddff137688a27, type: 3}
+  m_Name: WorkshopCardImages
+  m_EditorClassIdentifier: Unity.XR.ARSubsystems::UnityEngine.XR.ARSubsystems.XRReferenceImageLibrary
+  m_GuidLow: 5228332978652610854
+  m_GuidHigh: 11508829207498853804
+  m_DataStore:
+    m_Storage: []
+  m_Images:
+  - m_SerializedGuid:
+      m_GuidLow: 4781609781920976168
+      m_GuidHigh: 5205524242798288033
+    m_SerializedTextureGuid:
+      m_GuidLow: 6098970296418856275
+      m_GuidHigh: 7224531958146054168
+    m_Size: {x: 0.24, y: 0.17999999}
+    m_SpecifySize: 1
+    m_Name: jrc-tabletop-card-v1
+    m_Texture: {fileID: 0}
+  - m_SerializedGuid:
+      m_GuidLow: 5694426160820398907
+      m_GuidHigh: 6253568550201998258
+    m_SerializedTextureGuid:
+      m_GuidLow: 3789104701328092516
+      m_GuidHigh: 1889129063625443736
+    m_Size: {x: 0.15, y: 0.09467681}
+    m_SpecifySize: 1
+    m_Name: WorkshopCard2
+    m_Texture: {fileID: 0}
+  - m_SerializedGuid:
+      m_GuidLow: 4687622678064601661
+      m_GuidHigh: 851879900865847975
+    m_SerializedTextureGuid:
+      m_GuidLow: 17649740720411320517
+      m_GuidHigh: 13036134793033172091
+    m_Size: {x: 0.21, y: 0.148}
+    m_SpecifySize: 1
+    m_Name: UniversalSpatialCard-A5-v2
+    m_Texture: {fileID: 0}

@@ -18,7 +18,7 @@ namespace JunkyardRocketClub
         {
             public UIDocument Document;public VisualElement Root;public Vector2 Size;public Vector3 Offset;public Quaternion Rotation;public bool TableAligned;public bool Visible=true;
             public float IntroAt=-1,CloseAt,ExitAlpha=1;public bool Closing,InputReady=true,Passive;public Vector3 MotionOffset;public VisualElement Source;
-            public Vector2 AuthoredSize;public Vector3 AuthoredScale;public bool ViewFitPending,ViewFitInside;public string ViewFitSource;
+            public Vector2 AuthoredSize;public Vector3 AuthoredScale;public bool ViewFitPending,ViewFitInside,WindowAnchored;public string ViewFitSource;
             public readonly List<VisualElement> Targets=new();
             public Transform Transform=>Document.transform;
         }
@@ -37,8 +37,8 @@ namespace JunkyardRocketClub
         public bool ResultWindowOpen=>!TutorialActive&&!RoomMode&&!AvatarEditing&&Result!=null&&!Result.Closing&&S.phase==SessionPhase.Result&&ResultReady;
         // Catalog tags are contextual controls, not a full window. Full windows
         // own the entire UI/input layer, in both solo and network sessions.
-        public bool WindowFocused=>RoomConnectionShowing||closingRoomVoice!=null||Popup!=null&&!MaterialPopover||ResultWindowOpen;
-        Surface FocusWindow=>RoomConnectionShowing?roomConnectionSurface:Popup!=null&&!MaterialPopover?Popup:closingRoomVoice??(ResultWindowOpen?Result:null);
+        public bool WindowFocused=>RoomConnectionShowing||closingRoomVoice!=null||Popup!=null&&!MaterialPopover||ResultWindowOpen||RoomPhaseWindowOpen;
+        Surface FocusWindow=>RoomConnectionShowing?roomConnectionSurface:Popup!=null&&!MaterialPopover?Popup:closingRoomVoice??(RoomPhaseWindowOpen?roomPhaseWindow:ResultWindowOpen?Result:null);
         public bool DesktopUIVisible=>!CarryingRoomRocket&&!WindowFocused&&(RoomMode?RoomControlsVisible:S.phase!=SessionPhase.Countdown&&S.phase!=SessionPhase.Flying&&!(S.phase==SessionPhase.Result&&!ResultReady));
         public FlightReport DisplayedResult {get;private set;}
         public bool MaterialCategoriesVisible=>MaterialsExpanded&&categories&&!rowChanging&&!rowEntering;public bool MaterialRowTransitioning=>rowChanging||rowEntering||pageSliding;
@@ -46,6 +46,7 @@ namespace JunkyardRocketClub
         public int MaterialPage {get;private set;}public int MaterialPages=>Mathf.Max(1,Mathf.CeilToInt(MaterialCatalog.Count(d=>d.kind==Controller.Category)/(float)MaterialItemsPerPage));
         XRUIColorPalette lastPalette;int paletteRevision,libraryRevision,locale=-1;bool contrast,transparency,ready;float next;string state;
         Color Colour(XRUIColorRole role)=>facade.ActivePalette.Resolve(role,S.progress.data.uiHighContrast,S.progress.data.uiReduceTransparency);
+        float PresentationScale=>Mathf.Clamp(S.progress.data.uiScale,1,1.5f)*XRDisplayPolicy.WorkspaceScale;
         public void Setup(XRWorkshopUI owner,Transform parent)
         {
             facade=owner;anchor=parent;sheet=Resources.Load<StyleSheet>("XRUI/XRToolkitWorkshop");
@@ -58,7 +59,7 @@ namespace JunkyardRocketClub
         }
         Surface NewSurface(string id,Vector2 size)
         {
-            var go=new GameObject("UI Toolkit · "+id);go.layer=5;go.SetActive(false);go.transform.SetParent(transform,false);var doc=go.AddComponent<UIDocument>();doc.panelSettings=settings;doc.worldSpaceSize=size;doc.pivotReferenceSize=PivotReferenceSize.Layout;doc.pivot=Pivot.Center;doc.sortingOrder=30;go.transform.localScale=Vector3.one*.32f*Mathf.Clamp(S.progress.data.uiScale,1,1.5f);go.SetActive(true);
+            var go=new GameObject("UI Toolkit · "+id);go.layer=5;go.SetActive(false);go.transform.SetParent(transform,false);var doc=go.AddComponent<UIDocument>();doc.panelSettings=settings;doc.worldSpaceSize=size;doc.pivotReferenceSize=PivotReferenceSize.Layout;doc.pivot=Pivot.Center;doc.sortingOrder=30;go.transform.localScale=Vector3.one*.32f*PresentationScale;go.SetActive(true);
             var root=doc.rootVisualElement;root.name=id;root.AddToClassList("xrkit");root.pickingMode=PickingMode.Ignore;root.style.width=size.x;root.style.height=size.y;root.styleSheets.Add(sheet);WorkshopControlSkin.Apply(root,true);root.style.unityFontDefinition=FontDefinition.FromSDFFont(ClubLocaleFonts.UI);
             var hit=go.GetComponent<BoxCollider>();if(!hit)hit=go.AddComponent<BoxCollider>();hit.isTrigger=true;float scale=go.transform.lossyScale.z;hit.size=new Vector3(size.x/500,size.y/500,.05f/scale);hit.center=new Vector3(0,0,-.01f/scale);
             JsonUtility.FromJsonOverwrite(JsonUtility.ToJson(new DocumentColliderReference{m_WorldSpaceCollider=hit}),doc);
@@ -67,7 +68,7 @@ namespace JunkyardRocketClub
         }
         void Show(Surface surface,bool visible)
         {
-            if(visible&&FocusWindow!=null&&surface!=FocusWindow)visible=false;
+            if(visible&&FocusWindow!=null&&surface!=FocusWindow&&surface!=windowGuide)visible=false;
             if(surface.Visible==visible)return;surface.Visible=visible;surface.Root.style.display=visible?DisplayStyle.Flex:DisplayStyle.None;
             if(!visible)surface.Document.GetComponent<XRToolkitDocumentFilter>()?.ResetContacts();var hit=surface.Document.GetComponent<BoxCollider>();if(hit)hit.enabled=visible&&surface.InputReady;var touch=surface.Document.GetComponent<XRSimpleInteractable>();if(touch)touch.enabled=visible&&surface.InputReady;
         }
@@ -175,7 +176,7 @@ namespace JunkyardRocketClub
         public Surface Window(string title,float height=540,float width=480,bool material=false)
         {
             Pose? prior=Popup!=null&&!MaterialPopover?new Pose(Popup.Transform.position,Popup.Transform.rotation):null;ClosePopover();Popup=NewSurface("window",new Vector2(width,height));MaterialPopover=material;Popup.Root.AddToClassList("window");Theme(Popup.Root,XRUIColorRole.WindowSurface,1);Theme(Popup.Root,XRUIColorRole.WindowRule,2);
-            var head=S.rig.view.transform;Popup.Transform.SetPositionAndRotation(prior?.position??head.TransformPoint(Vector3.forward*.42f),WithoutRoll(prior?.rotation??head.rotation));Popup.Transform.localScale*=.82f;
+            var head=S.rig.view.transform;Popup.Transform.SetPositionAndRotation(prior?.position??head.TransformPoint(Vector3.forward*.42f),WithoutRoll(prior?.rotation??head.rotation));Popup.Transform.localScale*=.82f;Popup.WindowAnchored=prior.HasValue;
             var heading=new VisualElement();heading.AddToClassList("heading");Popup.Root.Add(heading);Text(heading,"popover-title",title,21);var close=Button(heading,"popover-close","",ClosePopover);close.AddToClassList("close");var icon=new HeightIcon("close");icon.AddToClassList("close-icon");close.Add(icon);Theme(icon,XRUIColorRole.WindowIcon);Rule(Popup.Root,"window-heading-rule");FrameWindow(Popup);return Popup;
         }
         public void ClosePopover(){ArchiveOpen=false;MaterialPopover=false;ActiveInput=null;captured.Clear();if(Popup==mobileSurface){CloseMobileChoices();Popup=null;mobileUI?.CloseSharedWindows();if(mobileSurface!=null)Show(mobileSurface,false);}else if(Popup!=null){var old=Popup;Popup=null;Dismiss(old);}Table.Workspace.CloseKeyboard();}
@@ -189,12 +190,12 @@ namespace JunkyardRocketClub
         void Section(VisualElement parent,string title,string id,string text){if(string.IsNullOrEmpty(text))return;var section=new VisualElement();section.AddToClassList("detail-section");parent.Add(section);Rule(section,id+"-rule");Text(section,id+"-heading",title,15).AddToClassList("section");Text(section,id,text,15,true);}
         public void Refresh()
         {
-            if(!ready||S.progress==null||Table.Spatial==null)return;ObserveSettlement();RefreshRoomConnection();RefreshTheme();RefreshBench();SyncMaterialTag();RefreshResult();SyncMobileVisibility();RefreshRoomVoice();RefreshTutorial();RefreshFreeRoomPlacement();ApplyWindowFocus();
+            if(!ready||S.progress==null||Table.Spatial==null)return;ObserveSettlement();RefreshRoomConnection();RefreshTheme();RefreshRoomPhases();RefreshBench();SyncMaterialTag();RefreshResult();SyncMobileVisibility();RefreshRoomVoice();RefreshTutorial();RefreshFreeRoomPlacement();ApplyWindowFocus();
         }
         void ApplyWindowFocus()
         {
             var focus=FocusWindow;if(focus==null)return;
-            foreach(var surface in surfaces)if(surface!=focus&&!surface.Closing)Show(surface,false);
+            foreach(var surface in surfaces)if(surface!=focus&&surface!=windowGuide&&!surface.Closing)Show(surface,false);
             ClearPartApproach();if(goalTether)goalTether.enabled=false;
         }
         void RefreshTheme()
@@ -210,7 +211,7 @@ namespace JunkyardRocketClub
             int lost=-1;foreach(var pair in captured)if(!pair.Value||!pair.Value.isActiveAndEnabled||!S.rig.IsInteractorTracked(pair.Value.transform)){lost=pair.Key;break;}
             if(lost<0)return;foreach(var target in targets)if(target.HasPointerCapture(lost))target.ReleasePointer(lost);captured.Remove(lost);
         }
-        void Update(){if(!ready||!facade||Table.Spatial==null)return;for(int i=scrollGestures.Count-1;i>=0;i--){var gesture=scrollGestures[i];gesture.Tick(Time.unscaledDeltaTime);if(!gesture.Attached)scrollGestures.RemoveAt(i);}CancelLostPointers();TickWalletFeedback();AnimatePresentation();TickMicroMotion();AnimateCenteredTiles();AnimateRow();if(roomConnectionSurface!=null&&roomConnectionSurface.Visible)roomConnectionSpinner?.MarkDirtyRepaint();SyncMaterialTag();TickMemberVoiceTooltip();RefreshPartApproach();PositionAssemblyGoal();PositionWallet();PositionTutorial();TickNotification();if(Time.unscaledTime<next)return;next=Time.unscaledTime+.05f;Refresh();}
+        void Update(){if(!ready||!facade||Table.Spatial==null)return;for(int i=scrollGestures.Count-1;i>=0;i--){var gesture=scrollGestures[i];gesture.Tick(Time.unscaledDeltaTime);if(!gesture.Attached)scrollGestures.RemoveAt(i);}CancelLostPointers();TickRokidMenuPlacement();TickWalletFeedback();AnimatePresentation();TickMicroMotion();TickResultRewardAudio();AnimateCenteredTiles();AnimateRow();if(roomConnectionSurface!=null&&roomConnectionSurface.Visible)roomConnectionSpinner?.MarkDirtyRepaint();SyncMaterialTag();TickMemberVoiceTooltip();RefreshPartApproach();PositionAssemblyGoal();PositionWallet();PositionTutorial();TickNotification();TickWindowGuide();if(Time.unscaledTime<next)return;next=Time.unscaledTime+.05f;Refresh();}
         void OnDestroy(){DisposeNotifications();EndAvatarEditing(false);DisposeAssemblyGoal();DisposeTutorial();DisposePartApproach();foreach(var s in surfaces.ToArray())Remove(s);if(mobileUI)Destroy(mobileUI);if(settings)Destroy(settings);}
     }
 }

@@ -2,79 +2,27 @@ using System;
 using System.IO;
 using System.Runtime.InteropServices;
 using UnityEngine;
+using XRObserver.Recording;
 namespace JunkyardRocketClub
 {
     public sealed class HeightHighlightNativeVideo:IHeightHighlightAsyncVideo
     {
+        readonly ObserverNativeVideo encoder;
 #if UNITY_IOS && !UNITY_EDITOR
-        IntPtr handle;
-        [DllImport("__Internal")]static extern IntPtr JRC_HighlightBegin(string path,int width,int height);
-        [DllImport("__Internal")]static extern int JRC_HighlightTryFrame(IntPtr handle,byte[] rgba,float[] pcm,int count);
-        [DllImport("__Internal")][return:MarshalAs(UnmanagedType.I1)]static extern bool JRC_HighlightCanAccept(IntPtr handle);
-        [DllImport("__Internal")]static extern int JRC_HighlightStatus(IntPtr handle);
-        [DllImport("__Internal")]static extern void JRC_HighlightComplete(IntPtr handle);
-        [DllImport("__Internal")]static extern void JRC_HighlightRelease(IntPtr handle);
-        [DllImport("__Internal")]static extern IntPtr JRC_HighlightError(IntPtr handle);
         [DllImport("__Internal")]static extern void JRC_HighlightShare(string path);
-#elif UNITY_ANDROID && !UNITY_EDITOR
-        AndroidJavaObject encoder;
 #endif
-        public HeightHighlightNativeVideo(string path,int width,int height)
-        {
-#if UNITY_IOS && !UNITY_EDITOR
-            handle=JRC_HighlightBegin(path,width,height);if(handle==IntPtr.Zero)throw new IOException(Marshal.PtrToStringAnsi(JRC_HighlightError(IntPtr.Zero)));
-#elif UNITY_ANDROID && !UNITY_EDITOR
-            encoder=new AndroidJavaObject("com.jrc.HighlightEncoder",path,width,height);
-#else
-            throw new PlatformNotSupportedException("Native mobile encoder unavailable on this platform");
+        public HeightHighlightNativeVideo(string path,int width,int height){encoder=new ObserverNativeVideo(path,width,height);}
+        public void Frame(Texture2D texture,float[] mono)=>encoder.Frame(texture,mono);
+        public bool TryFrame(Texture2D texture,float[] mono)=>encoder.TryFrame(texture,mono);
+        public bool TryRawFrame(byte[] rgba,float[] mono)=>encoder.TryRawFrame(rgba,mono);
+#if UNITY_ANDROID && !UNITY_EDITOR
+        public bool TryRawFrameAt(byte[] rgba,float[] mono,int frame)=>encoder.TryRawFrameAt(rgba,mono,frame);
+        public void RawAudioFrame(float[] mono)=>encoder.RawAudioFrame(mono);
 #endif
-        }
-        public void Frame(Texture2D texture,float[] mono)
-        {
-#if UNITY_IOS && !UNITY_EDITOR
-            if(!TryFrame(texture,mono))throw new IOException("Encoder queue is full; use the asynchronous export path");
-#elif UNITY_ANDROID && !UNITY_EDITOR
-            encoder.Call("frame",texture.GetRawTextureData<byte>().ToArray(),mono);
-#endif
-        }
-        bool completed;
-        public bool TryFrame(Texture2D texture,float[] mono)
-        {
-#if UNITY_IOS && !UNITY_EDITOR
-            if(JRC_HighlightStatus(handle)<0)throw new IOException(Marshal.PtrToStringAnsi(JRC_HighlightError(handle)));
-            if(!JRC_HighlightCanAccept(handle))return false;
-            int accepted=JRC_HighlightTryFrame(handle,texture.GetRawTextureData<byte>().ToArray(),mono,mono.Length);
-            if(accepted<0)throw new IOException(Marshal.PtrToStringAnsi(JRC_HighlightError(handle)));return accepted==1;
-#else
-            Frame(texture,mono);return true;
-#endif
-        }
-        public void Complete()
-        {
-#if UNITY_IOS && !UNITY_EDITOR
-            JRC_HighlightComplete(handle);
-#else
-            Dispose();completed=true;
-#endif
-        }
-        public bool Completed
-        {
-            get{
-#if UNITY_IOS && !UNITY_EDITOR
-                int state=JRC_HighlightStatus(handle);if(state<0)throw new IOException(Marshal.PtrToStringAnsi(JRC_HighlightError(handle)));return state==2;
-#else
-                return completed;
-#endif
-            }
-        }
-        public void Dispose()
-        {
-#if UNITY_IOS && !UNITY_EDITOR
-            if(handle==IntPtr.Zero)return;var h=handle;handle=IntPtr.Zero;JRC_HighlightRelease(h);
-#elif UNITY_ANDROID && !UNITY_EDITOR
-            if(encoder==null)return;try{encoder.Call("finish");}finally{encoder.Dispose();encoder=null;}
-#endif
-        }
+        public void Cancel()=>encoder.Cancel();
+        public void Complete()=>encoder.Complete();
+        public bool Completed=>encoder.Completed;
+        public void Dispose()=>encoder.Dispose();
         public static void Share(string path)
         {
             if(!File.Exists(path))throw new FileNotFoundException("Export file no longer exists");

@@ -1,0 +1,27 @@
+{
+  "passed": 178,
+  "failed": 0,
+  "total": 178,
+  "appBuilt": false,
+  "regression": {
+    "keywords": [
+      "DOTS_INSTANCING_ON",
+      "_ALPHATEST_ON",
+      "_LIGHT_LAYERS",
+      "_MAIN_LIGHT_SHADOWS_CASCADE"
+    ],
+    "stage": "Vertex",
+    "pass": "Forward",
+    "api": "GLES3x",
+    "beforeFixSuccess": false,
+    "afterFixSuccess": true
+  },
+  "generatorImportsChecked": 7,
+  "graphicsBackendChangedThisTurn": false,
+  "fullPlayerBuildValidated": false,
+  "sourceHashes": {
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Resources/XRLaunchPark/FluffyGroundcover.shader": "1606522b628df09d8df9efb65f08c1537faae632651b5be6fd7703b8a847dbe5",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Resources/XRLaunchPark/FluffyGroundcoverDots.hlsl": "e11bed0178f56c5d563269ed73d637ce953aea061eb60f168bd0b262a8a338aa",
+    "Tools/Vegetation/build_fluffy_shader.py": "4b7c26ceb883d93b58b71dd444c55b71b03f2f3c6fb26884bb573a38bdddf864"
+  }
+}

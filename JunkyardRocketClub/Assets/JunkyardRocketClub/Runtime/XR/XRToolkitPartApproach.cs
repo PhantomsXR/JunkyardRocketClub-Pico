@@ -45,8 +45,18 @@ namespace JunkyardRocketClub
             var target=approachTarget;int quantity=target.Mounted?Controller.DetachmentCount(target.Part):target.Token.AssemblyQuantity;
             approachAllowed=true;
             approachTitle=target.Definition.title+(quantity>1&&(!target.Mounted||XRPartGeometry.Grouped(target.Definition))?" ×"+quantity:"");
-            approachAction=target.Token&&Table.Spatial.Held==target.Token?(Table.Spatial.Materials.IsOverRecycle(target.Token)?"松手回收":Table.Spatial.SocketReady?"松手安装":"靠近亮色接口"):!approachAllowed?"待取位需空出 "+quantity+" 位":target.Mounted?(quantity>1?"抓取 / 捏合整组拆下":"抓取 / 捏合拆下"):"抓取 / 捏合";
-            Paint(approachTip.Root.Q("part-approach-action"),approachAllowed?XRUIColorRole.WindowMuted:XRUIColorRole.PressureWarning,0);
+            bool held=target.Token&&Table.Spatial.Held==target.Token;
+            bool recycling=held&&Table.Spatial.Materials.IsOverRecycle(target.Token);
+            string finHint=held&&!recycling?Table.Spatial.FinPlacementHint:null;
+            string bottleHint=held&&!recycling?Table.Spatial.BottlePlacementHint:null;
+            approachAction=held?(recycling?"松手回收":bottleHint??finHint??(Table.Spatial.SocketReady?"松手安装":"靠近亮色接口")):
+                !approachAllowed?"待取位需空出 "+quantity+" 位":target.Mounted?(quantity>1?"抓取 / 捏合整组拆下":"抓取 / 捏合拆下"):"抓取 / 捏合";
+            var role=held&&!recycling&&target.Definition.kind==PartKind.Fin?Table.Spatial.FinPreviewRole:
+                bottleHint!=null?(Table.Spatial.SocketReady?XRUIColorRole.SocketReady:XRUIColorRole.SocketCandidate):
+                approachAllowed?XRUIColorRole.WindowMuted:XRUIColorRole.PressureWarning;
+            var status=approachTip.Root.Q("part-approach-action");
+            var statusColor=Colour(role);
+            status.style.color=role==XRUIColorRole.PressureDanger?Color.Lerp(statusColor,Color.white,.35f):statusColor;
             Set("part-approach-title",approachTitle);Set("part-approach-action",approachAction);nextApproachStatus=Time.unscaledTime+.1f;
         }
         Transform PartHandRoot(Transform source)
@@ -103,7 +113,7 @@ namespace JunkyardRocketClub
             {ClearPartApproach();approachTarget=candidate;approachSince=Time.unscaledTime-(held?.22f:0);if(approachTip==null)CreateApproachTip();RefreshApproachStatus();}
             if(held||Time.unscaledTime>=nextApproachStatus)RefreshApproachStatus();
             var tint=Colour(approachAllowed?XRUIColorRole.SocketAvailable:XRUIColorRole.SocketCandidate);candidate.Highlight(!held,tint);approachMaterial.SetColor("_BaseColor",Colour(XRUIColorRole.WindowIcon));
-            var scale=Vector3.one*.32f*.82f*Mathf.Clamp(S.progress.data.uiScale,1,1.5f);if(approachTip.Transform.localScale!=scale)approachTip.Transform.localScale=scale;
+            var scale=Vector3.one*.32f*.82f*PresentationScale;if(approachTip.Transform.localScale!=scale)approachTip.Transform.localScale=scale;
             var shape=candidate.Shape.bounds;var frame=Table.Layout.playSpaceAnchor;
             float halfWidth=approachTip.Size.x*approachTip.Transform.lossyScale.x/1000;
             float Side(Bounds bounds,bool left)
@@ -111,7 +121,8 @@ namespace JunkyardRocketClub
             float edge=Side(shape,candidate.Mounted);
             if(candidate.Mounted)foreach(var part in partApproachTargets)if(part&&part.Mounted&&part.Shape&&part.Shape.enabled&&part.gameObject.activeInHierarchy)edge=Mathf.Min(edge,Side(part.Shape.bounds,true));
             var side=shape.center+frame.right*(edge-Vector3.Dot(shape.center,frame.right));
-            var bottom=side+frame.rotation*new Vector3((candidate.Mounted?-1:1)*(halfWidth+.035f),.045f,.035f);
+            float workspace=XRDisplayPolicy.WorkspaceScale;
+            var bottom=side+frame.rotation*new Vector3((candidate.Mounted?-1:1)*(halfWidth+.035f*workspace),.045f*workspace,.035f*workspace);
             var location=bottom+Vector3.up*(approachTip.Size.y*approachTip.Transform.lossyScale.y/1000);var rotation=UserFacingRotation(location);
             if(approachTip.Transform.position!=location||approachTip.Transform.rotation!=rotation)approachTip.Transform.SetPositionAndRotation(location,rotation);
             float elapsed=Time.unscaledTime-approachSince;

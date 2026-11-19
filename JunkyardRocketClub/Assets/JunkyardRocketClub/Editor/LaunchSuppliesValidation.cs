@@ -38,8 +38,8 @@ namespace JunkyardRocketClub.Editor
                 helium.materials.pressure=48;Approve(w,helium);Check(w.BeginMaterialFlight(helium,out _)&&w.data.coins==33,"Takeoff atomically charges propellant with operating and physical inventory");
                 Check(!w.BeginMaterialFlight(helium,out _)&&w.data.coins==33,"Duplicate takeoff cannot buy a second gas fill");
                 foreach(var item in helium.materials.items)item.state=MaterialReturn.Recovered;
-                w.SettleEconomy(helium,catalog);Check(w.data.coins==33&&w.StockCount("B02")==1&&helium.materials.propellant==1,"Recovered hardware never refunds discharged propellant");
-                Check(w.SettleEconomy(helium,catalog)==0&&w.data.coins==33,"Repeated settlement cannot refund or duplicate supply money");
+                w.SettleEconomy(helium,catalog);Check(w.data.coins==34&&w.StockCount("B02")==1&&helium.materials.propellant==1,"Measured return offsets only the operating fee, retaining discharged propellant cost");
+                Check(w.SettleEconomy(helium,catalog)==0&&w.data.coins==34,"Repeated settlement cannot refund or duplicate supply money");
                 var bad=Flight("helium",pressure:float.NaN);Check(!w.QuoteMaterials(bad.materials).validSupplies&&!w.BeginMaterialFlight(bad,out _),"Nonfinite supply settings cannot affect the wallet");
                 var broke=Wallet("broke");broke.data.coins=0;broke.data.stock.Clear();Check(broke.SupportTarget==18&&broke.CanStartSupport,"Basic restart still funds all materials and two air/water flights at eighteen coins");
                 Check(broke.BeginSupport(HeightWorkshop.SupportDesign(catalog))&&broke.QuoteMaterials(Flight().materials).Total==0,"Fixed sponsored air supply remains independent of a bankrupt player's cash");

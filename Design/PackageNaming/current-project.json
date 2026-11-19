@@ -1,0 +1,32 @@
+{
+  "playing": false,
+  "compiling": false,
+  "packages": [
+    {
+      "name": "com.phantomlab.xr-observer",
+      "displayName": "PhantomLab XR Observer Core",
+      "assetPath": "Packages/com.phantomlab.xr-observer"
+    },
+    {
+      "name": "com.phantomlab.xr-observer.tls-bouncycastle",
+      "displayName": "PhantomLab XR Observer TLS Certificate Provider",
+      "assetPath": "Packages/com.phantomlab.xr-observer.tls-bouncycastle"
+    },
+    {
+      "name": "com.phantomlab.xr-observer.arfoundation",
+      "displayName": "PhantomLab XR Observer AR Foundation Adapter",
+      "assetPath": "Packages/com.phantomlab.xr-observer.arfoundation"
+    },
+    {
+      "name": "com.phantomlab.remote",
+      "displayName": "PhantomLab XR Remote",
+      "assetPath": "Packages/com.phantomlab.remote"
+    }
+  ],
+  "assembly": "PhantomLab.Remote",
+  "scanner": "PhantomLab.Remote.RokidRemoteQrCamera",
+  "shaders": [
+    true,
+    true
+  ]
+}

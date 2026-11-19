@@ -28,7 +28,8 @@ namespace JunkyardRocketClub.Editor
             try
             {
                 host=new GameObject("Career ledger fixture");var catalog=host.AddComponent<HeightPartCatalog>().Load(Array.Empty<RocketPartDefinition>());
-                var measured=JsonUtility.FromJson<FlightEvidence>(File.ReadAllText(Path.Combine(Folder,"probe-expanded.json"))).flights;
+                string input=SessionState.GetBool("JRC.TrialIncome",false)?Path.GetFullPath("../Design/CareerAudit20261110/probe-expanded.json"):Path.Combine(Folder,"probe-expanded.json");
+                var measured=JsonUtility.FromJson<FlightEvidence>(File.ReadAllText(input)).flights;
                 ValidateCareerJourney(measured,catalog,(yes,message)=>{if(!yes)throw new Exception(message);Debug.Log(message);});
             }
             finally{if(host)UnityEngine.Object.DestroyImmediate(host);SessionState.SetBool("JRC.CareerAudit",false);}
@@ -149,7 +150,8 @@ namespace JunkyardRocketClub.Editor
                     C(w.data.contracts.Any(c=>c.kind==rule.id)&&w.data.contracts.Any(c=>c.kind=="repeat"||c.kind=="single"||c.kind=="budget"),"Exact unlock threshold offers the next challenge and an affordable fallback / "+rule.id);
                     var f=Copy(source);f.peak=rule.height-.01f;C(!Qualifies(rule,f),"Sub-target ascent cannot earn the higher tier / "+rule.id);
                     f.peak=rule.height;C(Qualifies(rule,f),"Exact target ascent qualifies / "+rule.id);
-                    f=Copy(source);f.materials.items[0].state=MaterialReturn.Damaged;C(!Qualifies(rule,f),"Damaged return cannot complete journey work / "+rule.id);
+                    f=Copy(source);f.materials.items[0].state=MaterialReturn.Damaged;
+                    C(Qualifies(rule,f)==!rule.intactReturn,"Landing damage follows the commission's declared return requirement / "+rule.id);
                     f=Copy(source);f.failure="BOTTLE BURST";C(!Qualifies(rule,f),"Flight failure cannot complete journey work / "+rule.id);
                     f=Copy(source);f.completed=false;C(!Qualifies(rule,f),"Unfinished flight cannot complete journey work / "+rule.id);
                     if(rule.maxMass<1000){f=Copy(source);f.launchMass=rule.maxMass+.001f;C(!Qualifies(rule,f),"Overweight flight fails lightweight work");}
@@ -189,7 +191,7 @@ namespace JunkyardRocketClub.Editor
                         w.Save();w=new ClubProgress(w.SavePath,true);
                         C(w.SelectedContract?.kind==kinds[i]&&w.SelectedContract.progress==1,"Partial commission and selected goal survive reload / "+kinds[i]);
                         var second=Replay(w,source);run.flights++;step.income=first.earnedCoins+second.earnedCoins;step.after=w.data.coins;step.expenses=step.before+step.income-step.after;step.peak=second.peak;
-                        C(second.peak>=targets[i]&&second.economyReward.contract==ClubEconomyRules.Active.Contract(kinds[i]).coins,"Two measured flights pay exactly the first-completion tier / "+kinds[i]);
+                        C(second.peak>=targets[i]&&first.earnedCoins+second.earnedCoins==ClubEconomyRules.Active.Contract(kinds[i]).coins,"Two measured flights pay exactly the first-completion tier / "+kinds[i]);
                         run.income+=step.income;run.expenses+=step.expenses;
                     }
                     run.coins=w.data.coins;C(w.data.best>=100&&w.data.coins>=2&&run.flights<=32,"Fresh continuous route reaches one hundred metres without injected cash or debt");
@@ -206,7 +208,7 @@ namespace JunkyardRocketClub.Editor
                     {
                         Choose(late,"career-100");int before=late.data.coins;var a=Replay(late,routes[path][5]);var b=Replay(late,routes[path][5]);
                         ongoing.income+=a.earnedCoins+b.earnedCoins;ongoing.expenses+=before+a.earnedCoins+b.earnedCoins-late.data.coins;ongoing.flights+=2;
-                        C(b.economyReward.contract==ClubEconomyRules.Active.Contract("career-100").repeatCoins,"Post-collection work pays recurring tier exactly once");
+                        C(a.earnedCoins+b.earnedCoins==ClubEconomyRules.Active.Contract("career-100").repeatCoins,"Post-collection work pays recurring tier exactly once");
                     }
                     ongoing.coins=late.data.coins;C(ongoing.expenses>=ongoing.flights*5&&ongoing.coins>200&&ongoing.coins<3000,"Hundred-metre repeat play has substantial ongoing supply costs and bounded two-hundred-flight accumulation");
                 }

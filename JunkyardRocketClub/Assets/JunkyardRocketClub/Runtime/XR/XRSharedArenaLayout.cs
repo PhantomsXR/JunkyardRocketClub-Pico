@@ -16,6 +16,13 @@ namespace JunkyardRocketClub
         [System.NonSerialized]Transform[] boards;
         int[] seats={1};int rosterHash=int.MinValue;XRTabletopWorkshop table;
         float appliedWidth=-1,appliedGap=-1;int appliedCount;
+        bool sharedCard;Pose sharedPose;Vector3 sharedScale;
+        public bool SharedCardAligned=>sharedCard;
+        public void SetSharedCardFrame(Pose pose,Vector3 scale,bool active)
+        {
+            if(sharedCard==active&&(!active||Vector3.Distance(sharedPose.position,pose.position)<.001f&&Quaternion.Angle(sharedPose.rotation,pose.rotation)<.1f&&(sharedScale-scale).sqrMagnitude<.000001f))return;
+            sharedCard=active;sharedPose=pose;sharedScale=scale;ApplyDimensions();
+        }
         public int PlayerCount=>seats.Length;
         public float EffectiveWidthMetres=>Mathf.Max(.8f,fieldWidthMetres)*(PlayerCount==1?.84f:PlayerCount==2?.92f:PlayerCount==3?.97f:1);
         public float LandscapeScale=>EffectiveWidthMetres/ArtworkWidth;
@@ -29,7 +36,8 @@ namespace JunkyardRocketClub
         public int SlotForSeat(int seat)=>System.Array.IndexOf(seats,seat);
         public bool SlotActive(int slot)=>slot>=0&&slot<PlayerCount;
         public Quaternion SeatRotation(int slot)
-        {float angle=PlayerCount==2?slot*180:PlayerCount==3&&slot==2?270:slot*90;return Quaternion.Euler(0,-angle,0);}
+        {if(sharedCard&&slot<seats.Length)slot=System.Array.IndexOf(seats.OrderBy(s=>s).ToArray(),seats[slot]);
+            float angle=PlayerCount==2?slot*180:PlayerCount==3&&slot==2?270:slot*90;return Quaternion.Euler(0,-angle,0);}
         public void SetParticipants(int[] actualSeats,int localSeat=1)
         {
             var next=(actualSeats??new[]{localSeat}).Where(s=>s>=1&&s<=4).Distinct().OrderBy(s=>(s-localSeat+4)%4).ToArray();
@@ -58,7 +66,8 @@ namespace JunkyardRocketClub
             var frame=layout.playSpaceAnchor;var assembly=frame.InverseTransformPoint(layout.assemblyAnchor.position);
             var centre=new Vector3(assembly.x,0,assembly.z+WorkCentreRadius);
             if(table&&table.SceneTransition&&table.SceneTransition.SceneRoot==landscapeCenter)table.SceneTransition.SetRestScale(Vector3.one*LandscapeScale);else landscapeCenter.localScale=Vector3.one*LandscapeScale;
-            landscapeCenter.SetPositionAndRotation(frame.TransformPoint(centre),frame.rotation);
+            landscapeCenter.SetPositionAndRotation(sharedCard?sharedPose.position:frame.TransformPoint(centre),sharedCard?sharedPose.rotation:frame.rotation);
+            if(sharedCard){var parentScale=landscapeCenter.parent?landscapeCenter.parent.lossyScale:Vector3.one;landscapeCenter.localScale=new Vector3(sharedScale.x/parentScale.x,sharedScale.y/parentScale.y,sharedScale.z/parentScale.z);}
             for(int i=0;i<4;i++)
             {
                 var turn=SeatRotation(i);var direction=turn*Vector3.back;var pad=new Vector3(direction.x*.435f,.081f,direction.z*.355f);
@@ -83,11 +92,11 @@ namespace JunkyardRocketClub
             SyncBoards();appliedWidth=fieldWidthMetres;appliedGap=assemblyEdgeGap;appliedCount=PlayerCount;DimensionRevision++;
         }
         void SyncBoards()
-        {if(boards==null)return;var layout=GetComponent<XRAssemblySceneLayout>();for(int i=0;i<boards.Length;i++)if(boards[i]&&i<launchPads.Length&&launchPads[i])boards[i].SetPositionAndRotation(launchPads[i].position,layout.playSpaceAnchor.rotation);}
+        {if(boards==null)return;var layout=GetComponent<XRAssemblySceneLayout>();for(int i=0;i<boards.Length;i++)if(boards[i]&&i<launchPads.Length&&launchPads[i])boards[i].SetPositionAndRotation(launchPads[i].position,sharedCard?landscapeCenter.rotation:layout.playSpaceAnchor.rotation);}
         public Transform BoardFor(int slot)
         {
             slot=Mathf.Clamp(slot,0,3);if(boards==null||boards.Length!=4)boards=new Transform[4];if(boards[slot])return boards[slot];
-            var frame=GetComponent<XRAssemblySceneLayout>().playSpaceAnchor;var board=new GameObject("Seat "+(slot+1)+" · flight coordinates").transform;board.SetParent(frame,false);board.SetPositionAndRotation(launchPads[slot].position,frame.rotation);boards[slot]=board;return board;
+            var frame=GetComponent<XRAssemblySceneLayout>().playSpaceAnchor;var board=new GameObject("Seat "+(slot+1)+" · flight coordinates").transform;board.SetParent(frame,false);board.SetPositionAndRotation(launchPads[slot].position,sharedCard?landscapeCenter.rotation:frame.rotation);boards[slot]=board;return board;
         }
         public Vector3 ViewerPosition(int slot)
         {var frame=GetComponent<XRAssemblySceneLayout>().playSpaceAnchor;var point=workstations[slot].position+frame.rotation*SeatRotation(slot)*Vector3.back*.45f;return new Vector3(point.x,0,point.z);}

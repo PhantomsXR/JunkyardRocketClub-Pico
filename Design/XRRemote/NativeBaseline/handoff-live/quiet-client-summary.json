@@ -1,0 +1,307 @@
+{
+  "samples": 12,
+  "durationSeconds": 55.083,
+  "counterDeltas": {
+    "rtpLost": 1.0,
+    "receiveDrops": 0.0,
+    "feedRejected": 0.0
+  },
+  "nativeCounterDeltas": {
+    "accepted": 3286,
+    "submitted": 3286,
+    "decoded": 3286,
+    "discardedOutputs": 144,
+    "queueResets": 0,
+    "latched": 3142
+  },
+  "decodedFps": 59.65542907975237,
+  "textureFps": 57.04119238240474,
+  "ranges": {
+    "rttMs": [
+      13.2,
+      112.2
+    ],
+    "trackingToTextureMs": [
+      49.4,
+      168.2
+    ]
+  },
+  "data": [
+    {
+      "receivedFps": 59.5,
+      "fedFps": 59.5,
+      "textureFps": 57.1,
+      "decodedFps": 59.5,
+      "rtpLost": 11.0,
+      "receiveDrops": 0.0,
+      "feedRejected": 0.0,
+      "rttMs": 20.0,
+      "trackingToTextureMs": 49.4,
+      "decoder": {
+        "accepted": 5056,
+        "submitted": 5056,
+        "decoded": 5055,
+        "discardedOutputs": 206,
+        "queueResets": 0,
+        "latched": 4849,
+        "queueMs": 0.083125,
+        "decodeMs": 25.496666,
+        "renderWaitMs": 2.526354
+      },
+      "at": "11-17 22:41:15.438"
+    },
+    {
+      "receivedFps": 58.9,
+      "fedFps": 58.9,
+      "textureFps": 56.3,
+      "decodedFps": 58.9,
+      "rtpLost": 11.0,
+      "receiveDrops": 0.0,
+      "feedRejected": 0.0,
+      "rttMs": 43.7,
+      "trackingToTextureMs": 60.4,
+      "decoder": {
+        "accepted": 5351,
+        "submitted": 5351,
+        "decoded": 5350,
+        "discardedOutputs": 218,
+        "queueResets": 0,
+        "latched": 5131,
+        "queueMs": 0.052344,
+        "decodeMs": 32.931875,
+        "renderWaitMs": 1.718281
+      },
+      "at": "11-17 22:41:20.446"
+    },
+    {
+      "receivedFps": 59.5,
+      "fedFps": 59.5,
+      "textureFps": 56.5,
+      "decodedFps": 59.5,
+      "rtpLost": 11.0,
+      "receiveDrops": 0.0,
+      "feedRejected": 0.0,
+      "rttMs": 23.8,
+      "trackingToTextureMs": 75.9,
+      "decoder": {
+        "accepted": 5649,
+        "submitted": 5649,
+        "decoded": 5648,
+        "discardedOutputs": 234,
+        "queueResets": 0,
+        "latched": 5414,
+        "queueMs": 0.058125,
+        "decodeMs": 35.274114,
+        "renderWaitMs": 9.105834
+      },
+      "at": "11-17 22:41:25.451"
+    },
+    {
+      "receivedFps": 60.5,
+      "fedFps": 60.5,
+      "textureFps": 58.3,
+      "decodedFps": 60.5,
+      "rtpLost": 11.0,
+      "receiveDrops": 0.0,
+      "feedRejected": 0.0,
+      "rttMs": 112.2,
+      "trackingToTextureMs": 60.0,
+      "decoder": {
+        "accepted": 5952,
+        "submitted": 5952,
+        "decoded": 5951,
+        "discardedOutputs": 245,
+        "queueResets": 0,
+        "latched": 5706,
+        "queueMs": 0.049687,
+        "decodeMs": 21.61573,
+        "renderWaitMs": 2.503177
+      },
+      "at": "11-17 22:41:30.459"
+    },
+    {
+      "receivedFps": 59.9,
+      "fedFps": 59.9,
+      "textureFps": 55.9,
+      "decodedFps": 58.9,
+      "rtpLost": 11.0,
+      "receiveDrops": 0.0,
+      "feedRejected": 0.0,
+      "rttMs": 27.0,
+      "trackingToTextureMs": 54.3,
+      "decoder": {
+        "accepted": 6252,
+        "submitted": 6252,
+        "decoded": 6246,
+        "discardedOutputs": 259,
+        "queueResets": 0,
+        "latched": 5986,
+        "queueMs": 0.301198,
+        "decodeMs": 18.141615,
+        "renderWaitMs": 9.427187
+      },
+      "at": "11-17 22:41:35.470"
+    },
+    {
+      "receivedFps": 58.9,
+      "fedFps": 58.9,
+      "textureFps": 57.5,
+      "decodedFps": 59.9,
+      "rtpLost": 12.0,
+      "receiveDrops": 0.0,
+      "feedRejected": 0.0,
+      "rttMs": 44.8,
+      "trackingToTextureMs": 58.6,
+      "decoder": {
+        "accepted": 6547,
+        "submitted": 6547,
+        "decoded": 6546,
+        "discardedOutputs": 272,
+        "queueResets": 0,
+        "latched": 6274,
+        "queueMs": 0.043281,
+        "decodeMs": 24.635052,
+        "renderWaitMs": 0.999375
+      },
+      "at": "11-17 22:41:40.475"
+    },
+    {
+      "receivedFps": 59.9,
+      "fedFps": 59.9,
+      "textureFps": 56.8,
+      "decodedFps": 59.9,
+      "rtpLost": 12.0,
+      "receiveDrops": 0.0,
+      "feedRejected": 0.0,
+      "rttMs": 21.0,
+      "trackingToTextureMs": 168.2,
+      "decoder": {
+        "accepted": 6847,
+        "submitted": 6847,
+        "decoded": 6846,
+        "discardedOutputs": 285,
+        "queueResets": 0,
+        "latched": 6558,
+        "queueMs": 0.731198,
+        "decodeMs": 6.675156,
+        "renderWaitMs": 32.403698
+      },
+      "at": "11-17 22:41:45.479"
+    },
+    {
+      "receivedFps": 59.9,
+      "fedFps": 59.9,
+      "textureFps": 58.1,
+      "decodedFps": 59.9,
+      "rtpLost": 12.0,
+      "receiveDrops": 0.0,
+      "feedRejected": 0.0,
+      "rttMs": 25.3,
+      "trackingToTextureMs": 65.3,
+      "decoder": {
+        "accepted": 7147,
+        "submitted": 7147,
+        "decoded": 7146,
+        "discardedOutputs": 296,
+        "queueResets": 0,
+        "latched": 6849,
+        "queueMs": 0.049531,
+        "decodeMs": 20.851302,
+        "renderWaitMs": 12.181198
+      },
+      "at": "11-17 22:41:50.485"
+    },
+    {
+      "receivedFps": 59.7,
+      "fedFps": 59.7,
+      "textureFps": 57.3,
+      "decodedFps": 59.7,
+      "rtpLost": 12.0,
+      "receiveDrops": 0.0,
+      "feedRejected": 0.0,
+      "rttMs": 34.9,
+      "trackingToTextureMs": 75.9,
+      "decoder": {
+        "accepted": 7446,
+        "submitted": 7446,
+        "decoded": 7445,
+        "discardedOutputs": 308,
+        "queueResets": 0,
+        "latched": 7136,
+        "queueMs": 0.056823,
+        "decodeMs": 25.895052,
+        "renderWaitMs": 14.027865
+      },
+      "at": "11-17 22:41:55.493"
+    },
+    {
+      "receivedFps": 59.1,
+      "fedFps": 59.1,
+      "textureFps": 57.3,
+      "decodedFps": 59.1,
+      "rtpLost": 12.0,
+      "receiveDrops": 0.0,
+      "feedRejected": 0.0,
+      "rttMs": 13.2,
+      "trackingToTextureMs": 55.3,
+      "decoder": {
+        "accepted": 7742,
+        "submitted": 7742,
+        "decoded": 7741,
+        "discardedOutputs": 318,
+        "queueResets": 0,
+        "latched": 7423,
+        "queueMs": 0.044167,
+        "decodeMs": 15.499791,
+        "renderWaitMs": 4.654323
+      },
+      "at": "11-17 22:42:00.503"
+    },
+    {
+      "receivedFps": 60.1,
+      "fedFps": 60.1,
+      "textureFps": 57.3,
+      "decodedFps": 60.1,
+      "rtpLost": 12.0,
+      "receiveDrops": 0.0,
+      "feedRejected": 0.0,
+      "rttMs": 111.1,
+      "trackingToTextureMs": 58.8,
+      "decoder": {
+        "accepted": 8043,
+        "submitted": 8043,
+        "decoded": 8042,
+        "discardedOutputs": 332,
+        "queueResets": 0,
+        "latched": 7710,
+        "queueMs": 0.038854,
+        "decodeMs": 19.045834,
+        "renderWaitMs": 8.658854
+      },
+      "at": "11-17 22:42:05.509"
+    },
+    {
+      "receivedFps": 59.7,
+      "fedFps": 59.7,
+      "textureFps": 56.1,
+      "decodedFps": 59.7,
+      "rtpLost": 12.0,
+      "receiveDrops": 0.0,
+      "feedRejected": 0.0,
+      "rttMs": 21.8,
+      "trackingToTextureMs": 56.0,
+      "decoder": {
+        "accepted": 8342,
+        "submitted": 8342,
+        "decoded": 8341,
+        "discardedOutputs": 350,
+        "queueResets": 0,
+        "latched": 7991,
+        "queueMs": 0.046406,
+        "decodeMs": 14.153594,
+        "renderWaitMs": 12.281354
+      },
+      "at": "11-17 22:42:10.521"
+    }
+  ]
+}

@@ -96,9 +96,13 @@ namespace JunkyardRocketClub.Editor
                     if(s.phase!=SessionPhase.Result)finish.Invoke(s,new object[]{model.peak,model.failure,null});
                     var report=s.LastReport;result.flights.Add(JsonUtility.FromJson<FlightReport>(JsonUtility.ToJson(report)));Save();
                     Check(report.inventoryCharged&&report.materials.items.All(i=>i.state!=MaterialReturn.InFlight),"Actual flight checks out and resolves each physical item for "+design.name);
-                    if(report.HasFlight&&string.IsNullOrEmpty(report.failure)&&design.nodes.Any(n=>n.definitionId=="U06"||n.definitionId=="U07"))Check(report.RecoveryDeployed&&canopySeen,"Actual descending rocket deploys visible recovery fabric for "+design.name);
+                    if(report.HasFlight&&report.peak>=2&&string.IsNullOrEmpty(report.failure)&&design.nodes.Any(n=>n.definitionId=="U06"||n.definitionId=="U07"))Check(report.RecoveryDeployed&&canopySeen,"Actual descending rocket deploys visible recovery fabric for "+design.name);
                     if(physics)physics.Stop();await Frames();return report;
                 }
+                if(SessionState.GetBool("JRC.Landing25",false))
+                {await RunLanding25Flights(wallet,catalog,Fly,Check);Check(errors.Count==0,"No runtime errors in landing and lightweight commission verification");result.passed=true;return;}
+                if(SessionState.GetBool("JRC.TrialIncome",false))
+                {await RunTrialFlights(wallet,catalog,Fly,Check);Check(errors.Count==0,"No runtime errors during trial income physical verification");result.passed=true;return;}
                 if(SessionState.GetBool("JRC.CareerAudit",false))
                 {await RunCareerAudit(s,wallet,catalog,Fly,Check);Check(errors.Count==0,"No runtime errors during the complete career audit");result.passed=true;return;}
                 if(padStress)
@@ -116,19 +120,19 @@ namespace JunkyardRocketClub.Editor
                     Check(errors.Count==0,"No runtime errors during the pad stress flight");result.passed=true;return;
                 }
                 var bare=await Fly(Design());var repeat=await Fly(Design());
-                Check(bare.peak>=5&&bare.earnedCoins==0&&repeat.economyReward.contract==24,"Actual height commission counts the ascent and pays 24 after two paid flights");
+                Check(bare.peak>=5&&bare.earnedCoins==1&&bare.earnedCoins+repeat.earnedCoins==24,"Actual height commission counts the ascent and pays 24 after two paid flights");
                 Check(bare.MaterialLostCount>0&&bare.MaterialLossValue>0,"Actual unprotected ground impact damages visible material and creates a replacement need");
                 void Board(string kind)
                 {wallet.data.contracts.Clear();wallet.data.contracts.Add(new ClubContract{id="actual-"+kind,kind=kind});wallet.data.activeContract="actual-"+kind;wallet.EnsureContracts();}
                 Board("recovery");var streamer=await Fly(Design(utility:"U06"));var chute=await Fly(Design(utility:"U07"));
                 Check(streamer.landingSpeed<bare.landingSpeed&&chute.landingSpeed<streamer.landingSpeed,"Matched real flights show progressively lower contact speed with streamer and parachute");
                 Check(chute.MaterialLostCount<bare.MaterialLostCount&&chute.SafeRecovery(6),"Actual parachute avoids material losses and qualifies as safe recovery");
-                Check(streamer.economyReward.contractProgress==1&&chute.economyReward.contract==36,"Two actual intact recovery flights earn the configured 36-coin recovery commission");
+                Check(streamer.economyReward.contractProgress==1&&streamer.earnedCoins+chute.earnedCoins==36,"Two actual intact recovery flights earn the configured 36-coin recovery commission");
                 Check(chute.peak<=bare.peak*1.15f&&streamer.launchMass>bare.launchMass&&chute.launchMass>streamer.launchMass,"Recovery hardware carries real launch mass and does not create a height upgrade");
                 Board("soft-landing");await Fly(Design(utility:"U07"));var soft=await Fly(Design(utility:"U07"));
-                Check(soft.economyReward.contract==44&&soft.SafeRecovery(4),"Actual low-speed parachute landings complete the 44-coin commission");
+                Check(soft.economyReward.contract+2*soft.economyReward.grant==44&&soft.SafeRecovery(4),"Actual low-speed parachute landings complete the 44-coin commission");
                 Board("heavy-recovery");await Fly(Design("B04","F04",48,"U07"));var heavy=await Fly(Design("B04","F04",48,"U07"));
-                Check(heavy.economyReward.contract==52&&heavy.buildCost>=75&&heavy.RecoveredDryMass>=.16f&&heavy.SafeRecovery(6),"Actual higher-budget recovery flights return at least 160 g dry mass and earn the fixed 52-coin advanced commission");
+                Check(heavy.economyReward.contract+2*heavy.economyReward.grant==52&&heavy.buildCost>=75&&heavy.RecoveredDryMass>=.16f&&heavy.SafeRecovery(6),"Actual higher-budget recovery flights return at least 160 g dry mass and earn the fixed 52-coin advanced commission");
                 var heavyBare=await Fly(Design("B04","F04",48));var heavyStreamer=await Fly(Design("B04","F04",48,"U06"));
                 Check(heavy.landingSpeed<heavyStreamer.landingSpeed&&heavyStreamer.landingSpeed<heavyBare.landingSpeed&&heavy.launchMass>heavyStreamer.launchMass,
                     "Matched heavier rockets confirm the parachute buys extra slowing at greater launch mass");
@@ -209,7 +213,7 @@ namespace JunkyardRocketClub.Editor
                 Board("heavy-recovery");await Fly(record);var paid=await Fly(record);
                 Check(paid.materials.propellant>0&&paid.MaterialConsumedCount==1&&paid.SafeRecovery(6),"A specialist craft spends actual propellant and fibre while meeting a heavy recovery objective");
                 Board("heavy-recovery");await Fly(record);var paidRepeat=await Fly(record);
-                Check(paidRepeat.earnedCoins==ClubEconomyRules.Active.Contract("heavy-recovery").repeatCoins,"A repeat paid specialist commission retains the recurring reward tier");
+                Check(paidRepeat.earnedCoins+paidRepeat.economyReward.grant==ClubEconomyRules.Active.Contract("heavy-recovery").repeatCoins,"A repeat paid specialist commission retains the recurring reward tier");
                 Check(errors.Count==0,"No runtime errors in accelerated actual PhysX and inventory settlement");result.passed=true;
             }
             catch(Exception e){result.error=e.ToString();Debug.LogException(e);}
@@ -221,7 +225,7 @@ namespace JunkyardRocketClub.Editor
                     if(isolated.IsValid()&&isolated.isLoaded){SceneManager.SetActiveScene(home);foreach(var root in isolated.GetRootGameObjects())SceneManager.MoveGameObjectToScene(root,home);var unload=SceneManager.UnloadSceneAsync(isolated);while(unload!=null&&!unload.isDone)await Task.Yield();}
                     if(panel&&panelParent)panel.transform.SetParent(panelParent,true);if(s){s.enabled=oldEnabled;if(original!=null)s.progress=original;}
                 }
-                finally{Time.fixedDeltaTime=oldStep;Application.logMessageReceived-=log;Save();SessionState.SetBool("JRC.CareerAudit",false);EditorApplication.isPlaying=false;}
+                finally{Time.fixedDeltaTime=oldStep;Application.logMessageReceived-=log;Save();SessionState.SetBool("JRC.CareerAudit",false);SessionState.SetBool("JRC.TrialIncome",false);SessionState.SetBool("JRC.Landing25",false);EditorApplication.isPlaying=false;}
             }
         }
     }

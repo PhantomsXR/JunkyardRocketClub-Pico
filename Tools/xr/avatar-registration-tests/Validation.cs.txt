@@ -1,0 +1,149 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Reflection;
+using JunkyardRocketClub;
+using JunkyardRocketClub.Multiplayer;
+using UnityEditor;
+using UnityEngine;
+
+public static class AvatarIsolationValidation
+{
+    const BindingFlags Hidden=BindingFlags.Instance|BindingFlags.NonPublic;
+    [Serializable]public class Result {public string name;public bool passed;public string error;}
+    [Serializable]public class Report {public int passed,failed;public List<Result> tests=new();}
+    class Source:IXRAvatarPoseSource
+    {
+        public XRTabletopPose Read(Transform reference,int sequence)
+        {var pose=Sample();pose.sequence=sequence;pose.head=reference.InverseTransformPoint(new Vector3(.2f,1.5f,-.3f));return pose;}
+    }
+    static void Require(bool condition,string message){if(!condition)throw new Exception(message);}
+    static void Set(object value,string name,object content)=>value.GetType().GetField(name,Hidden).SetValue(value,content);
+    static object Call(object value,string name,params object[] args)=>value.GetType().GetMethod(name,Hidden).Invoke(value,args);
+    static Transform Child(Transform parent,string name)
+    {var t=new GameObject(name).transform;t.SetParent(parent,false);return t;}
+    static XRTabletopPose Sample()
+    {
+        var joints=new Vector3[XRAvatarHandCodec.JointCount];for(int i=0;i<joints.Length;i++)joints[i]=new Vector3(i*.001f,.01f,.02f);
+        var packed=XRAvatarHandCodec.Encode(joints,XRAvatarHandCodec.AllJoints);
+        return new XRTabletopPose{sequence=1,reference=1,avatarId="crew",headTracked=true,leftTracked=true,rightTracked=true,
+            head=new Vector3(0,.65f,-.2f),left=new Vector3(-.2f,.2f,0),right=new Vector3(.2f,.2f,0),
+            leftJoints=packed,rightJoints=packed,leftJointMask=XRAvatarHandCodec.AllJoints,rightJointMask=XRAvatarHandCodec.AllJoints};
+    }
+    public static void Run()
+    {
+        var report=new Report();
+        void Test(string name,Action action)
+        {
+            var result=new Result{name=name};report.tests.Add(result);
+            try{action();result.passed=true;report.passed++;}
+            catch(Exception error){report.failed++;result.error=error.GetBaseException().ToString();}
+        }
+        try
+        {
+            var root=new GameObject("Isolated ordinary multiplayer");root.transform.localScale=Vector3.one*.7f;
+            var table=root.AddComponent<XRTabletopWorkshop>();table.Session=new GameObject("session").AddComponent<WorkshopSession>();
+            table.Session.rig.view=new GameObject("viewer").AddComponent<Camera>();
+            var layout=Child(root.transform,"layout").gameObject.AddComponent<Layout>();table.Layout=layout;table.Board=layout.transform;
+            layout.playSpaceAnchor=Child(layout.transform,"play space");layout.playSpaceAnchor.rotation=Quaternion.Euler(0,33,0);
+            layout.assemblyAnchor=Child(layout.transform,"assembly");layout.assemblyAnchor.position=new Vector3(.3f,.8f,.4f);
+            var arena=layout.gameObject.AddComponent<XRSharedArenaLayout>();arena.workstations=new Transform[4];
+            for(int i=0;i<4;i++){arena.workstations[i]=Child(layout.transform,"seat "+i);arena.workstations[i].position=new Vector3(i+1,.8f,.2f);}
+            var net=new GameObject("fake transport").AddComponent<HeightLanSession>();
+            net.State.members.Add(new HeightMatchMember{id="local",name="Local",seat=1});
+            net.State.members.Add(new HeightMatchMember{id="remote",name="Remote",seat=2});
+            table.Session.heightWorkshop.Friends.Network=net;
+            var presence=root.AddComponent<XRTabletopPresence>();presence.enabled=false;presence.Setup(table);presence.PoseSource=new Source();Set(presence,"session",net);Set(presence,"sendAt",float.PositiveInfinity);
+            var observation=root.AddComponent<JrcWorkshopObservation>();observation.connection=net;observation.tracker=root.AddComponent<TrackerState>();
+            var avatar=Child(root.transform,"remote avatar").gameObject.AddComponent<XRTabletopAvatar>();avatar.enabled=false;avatar.appearanceId="";
+            avatar.head=Child(avatar.transform,"head");avatar.torso=Child(avatar.transform,"body");avatar.leftHand=Child(avatar.transform,"left");avatar.rightHand=Child(avatar.transform,"right");
+            avatar.leftFingers=avatar.leftHand.gameObject.AddComponent<XRAvatarHand>();avatar.rightFingers=avatar.rightHand.gameObject.AddComponent<XRAvatarHand>();
+            var label=new GameObject("nickname",typeof(RectTransform),typeof(TMPro.TMP_Text));label.transform.SetParent(avatar.transform,false);avatar.nameTag=label.GetComponent<TMPro.TMP_Text>();
+            ((Dictionary<string,XRTabletopAvatar>)typeof(XRTabletopPresence).GetField("avatars",Hidden).GetValue(presence)).Add("remote",avatar);
+            int sequence=0;
+            void Receive(XRTabletopPose pose)
+            {pose.sequence=++sequence;Call(net,"ReceiveTabletopPose",new HeightLanMessage{playerId="remote",pose=pose,poseEpoch=1});}
+            void Tick(XRTabletopPose pose)
+            {Receive(pose);Call(presence,"Update");Call(avatar,"LateUpdate");}
+            void Visible()
+            {
+                Require(presence.AvatarCount==1&&presence.Avatars["remote"]==avatar,"Remote Avatar instance was lost/recreated");
+                Require(avatar.Fresh&&avatar.head.gameObject.activeInHierarchy&&avatar.torso.gameObject.activeInHierarchy,"Tracked head/body disappeared");
+                Require(avatar.leftHand.gameObject.activeInHierarchy&&avatar.rightHand.gameObject.activeInHierarchy,"Tracked hands disappeared");
+                Require(avatar.leftFingers.JointMask==XRAvatarHandCodec.AllJoints&&avatar.rightFingers.JointMask==XRAvatarHandCodec.AllJoints,"Finger synchronization changed");
+                Require(avatar.nameTag.gameObject.activeInHierarchy&&avatar.nameTag.text.Contains("Remote")&&avatar.UserId=="remote","Nickname or ID disappeared");
+                Require(Vector3.Distance(avatar.transform.position,arena.workstations[1].position)<.0001f,"Registration moved the ordinary Avatar out of its seat");
+                Require(Quaternion.Angle(avatar.transform.rotation,layout.playSpaceAnchor.rotation*arena.SeatRotation(1))<.01f,"Registration rotated the ordinary Avatar");
+                Require(avatar.ArrivalCount==1,"Registration retriggered arrival animation");
+            }
+            var physical=XRSharedPoseFrame.Capture("room","card","calibration",Pose.identity,new Pose(new Vector3(4,1,2),Quaternion.Euler(90,0,0)));
+            Test("neither player recognized card",()=>{observation.tracker.Ready=false;observation.SharedSpaceEstablished=false;Tick(Sample());Visible();});
+            Test("only local player recognized card; no spectator needed",()=>{observation.tracker.Ready=true;observation.SharedSpaceEstablished=true;Tick(Sample());Visible();});
+            Test("both localized still use ordinary seats",()=>{observation.tracker.Ready=true;var pose=Sample();pose.space=physical;Tick(pose);Visible();});
+            Test("local registration lost after established",()=>{observation.tracker.Ready=false;observation.SharedSpaceEstablished=true;Tick(Sample());Visible();});
+            Test("only remote player localized",()=>{observation.tracker.Ready=false;observation.SharedSpaceEstablished=false;var pose=Sample();pose.space=physical;Tick(pose);Visible();});
+            Test("remote registration lost",()=>{Tick(Sample());Visible();});
+            Test("repeated registration loss and recovery does not hide or replay arrival",()=>
+            {for(int i=0;i<12;i++){observation.tracker.Ready=i%2==0;observation.SharedSpaceEstablished=true;Tick(Sample());Visible();}});
+            Test("normal capture coordinates and scale never depend on registration",()=>
+            {
+                observation.tracker.Ready=false;var before=presence.Capture();var scale=presence.CaptureReference.lossyScale;
+                observation.tracker.Ready=true;var after=presence.Capture();
+                Require(before.Valid()&&after.Valid()&&before.space==null&&after.space==null,"Ordinary payload gained observer metadata");
+                Require(Vector3.Distance(before.head,after.head)<.0001f&&Vector3.Distance(scale,presence.CaptureReference.lossyScale)<.0001f,"Card state changed pose units or scale");
+                Require(Vector3.Distance(presence.CaptureReference.TransformPoint(after.head),new Vector3(.2f,1.5f,-.3f))<.0001f,"Capture no longer reconstructs hardware pose");
+            });
+            Test("observer payload is separate and preserves appearance, head, hands and fingers",()=>
+            {
+                observation.tracker.Ready=true;var gameplay=presence.Capture();gameplay.appearance=new XRAvatarRecipe();gameplay.customAvatar=true;
+                var observed=(XRTabletopPose)Call(observation,"CapturePhysicalPose",gameplay,presence.CaptureReference);
+                Require(observed!=null&&!ReferenceEquals(gameplay,observed)&&gameplay.space==null,"Observer adapter modified normal multiplayer payload");
+                Require(observed.Valid()&&observed.space.Matches("room","card","calibration"),"Observer has no qualified physical frame");
+                Require(observed.appearance==gameplay.appearance&&observed.customAvatar&&observed.avatarId==gameplay.avatarId&&observed.sequence==gameplay.sequence,"Observer lost identity/appearance");
+                Require(observed.head==gameplay.head&&observed.left==gameplay.left&&observed.right==gameplay.right&&observed.headRotation==gameplay.headRotation&&observed.leftRotation==gameplay.leftRotation&&observed.rightRotation==gameplay.rightRotation&&observed.leftJoints==gameplay.leftJoints&&observed.rightJoints==gameplay.rightJoints,"Observer lost tracking data");
+                var world=observed.space.ToWorld(observation.tracker.Alignment.Pose);
+                var reconstructed=world.position+world.rotation*Vector3.Scale(observed.space.scale,observed.head);
+                Require(Vector3.Distance(reconstructed,presence.CaptureReference.TransformPoint(gameplay.head))<.0001f,"Observer frame lost actual scaled world pose");
+            });
+            Test("observer tracking failure does not invalidate normal capture",()=>
+            {observation.tracker.Ready=false;var gameplay=presence.Capture();Require(Call(observation,"CapturePhysicalPose",gameplay,presence.CaptureReference)==null&&gameplay.Valid()&&gameplay.space==null,"Observation failure affected gameplay stream");Tick(Sample());Visible();});
+            Test("transport accepts tracking with mismatched legacy card metadata",()=>
+            {
+                var pose=Sample();pose.space=new XRSharedPoseFrame{roomId="old-room",referenceId="other-card",calibrationId="other-print-size"};Tick(pose);
+                Require(net.TryGetTabletopPose("remote",out var received)&&received.space==null&&received.head==pose.head,"Observer calibration blocked ordinary receive");
+                Require(pose.space!=null,"Receive mutated incoming observer metadata");Visible();
+            });
+            Test("outgoing gameplay transport strips observer metadata without mutating source",()=>
+            {
+                net.Sent.Clear();var pose=Sample();pose.space=new XRSharedPoseFrame{origin=new Vector3(float.NaN,0,0)};net.SendTabletopPose(pose).GetAwaiter().GetResult();
+                Require(net.Sent.Count==1&&net.Sent[0].pose.space==null&&net.Sent[0].pose.leftJoints==pose.leftJoints&&pose.space!=null,"Send still depends on observer frame or mutates it");
+            });
+            Test("host relays ordinary poses independently of observer calibration",()=>
+            {
+                net.room=new HeightLanSession.Room{State=net.State};net.peers.Add(new HeightLanSession.Peer{id="local"});net.Sent.Clear();
+                var pose=Sample();pose.space=new XRSharedPoseFrame{origin=new Vector3(float.NaN,0,0)};
+                Call(net,"RelayTabletopPose",new HeightLanSession.Peer{id="remote"},pose);
+                Require(net.Sent.Count==1&&net.Sent[0].playerId=="remote"&&net.Sent[0].pose.space==null&&pose.space!=null,"Host relay rejected ordinary pose because of observer metadata");
+            });
+            Test("ordinary transport retains pose validation and authenticated local identity",()=>
+            {
+                Require(net.TryGetTabletopPose("remote",out var before),"Missing prior valid stream");var bad=Sample();bad.head=new Vector3(float.NaN,0,0);Receive(bad);
+                Require(net.TryGetTabletopPose("remote",out var after)&&ReferenceEquals(before,after),"Invalid hardware pose bypassed validation");
+                var spoof=Sample();spoof.sequence=++sequence;Call(net,"ReceiveTabletopPose",new HeightLanMessage{playerId=net.ClientId,pose=spoof,poseEpoch=1});
+                Require(!net.poses.ContainsKey(net.ClientId),"A received packet replaced the local user's pose");
+            });
+            Test("actual member disconnect still hides avatar",()=>
+            {net.State.members[1].connected=false;Tick(Sample());Require(!avatar.Fresh&&!avatar.head.gameObject.activeSelf&&!avatar.nameTag.gameObject.activeSelf,"Disconnected user stayed visible");net.State.members[1].connected=true;Tick(Sample());});
+            Test("actual untracked hands and head still hide",()=>
+            {var pose=Sample();pose.headTracked=pose.leftTracked=pose.rightTracked=false;pose.leftJoints=pose.rightJoints=null;pose.leftJointMask=pose.rightJointMask=0;Tick(pose);Require(!avatar.head.gameObject.activeSelf&&!avatar.leftHand.gameObject.activeSelf&&!avatar.rightHand.gameObject.activeSelf&&!avatar.nameTag.gameObject.activeSelf,"Native tracking loss no longer hides body/hands");Tick(Sample());});
+            Test("missing remote pose still hides avatar",()=>
+            {net.poses.Remove("remote");Call(presence,"Update");Call(avatar,"LateUpdate");Require(!avatar.Fresh&&!avatar.head.gameObject.activeSelf,"Missing remote stream showed invented pose");Tick(Sample());});
+            Test("ordinary multiplayer works without observer component",()=>
+            {UnityEngine.Object.DestroyImmediate(observation);Tick(Sample());Require(avatar.Fresh&&avatar.head.gameObject.activeSelf&&presence.Capture().space==null,"Ordinary multiplayer requires observer component");});
+        }
+        catch(Exception error){report.failed++;report.tests.Add(new Result{name="fixture",error=error.ToString()});}
+        var path=Path.Combine(Directory.GetParent(Application.dataPath).FullName,"results.json");File.WriteAllText(path,JsonUtility.ToJson(report,true));
+        Debug.Log("Avatar isolation: "+report.passed+" passed, "+report.failed+" failed. "+path);
+        EditorApplication.Exit(report.failed==0?0:1);
+    }
+}

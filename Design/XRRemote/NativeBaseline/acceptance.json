@@ -1,0 +1,64 @@
+{
+  "phase": "native mono video baseline",
+  "date": "2026-11-17",
+  "appBuilt": false,
+  "appInstalled": false,
+  "headsetValidated": false,
+  "fullRemoteComplete": false,
+  "unityVersion": "6000.6.5f1",
+  "defaultVideo": {
+    "width": 1280,
+    "height": 800,
+    "fps": 60,
+    "bitrateMbps": 15
+  },
+  "checks": {
+    "unityProjectCompiles": true,
+    "androidNativeCompiles": true,
+    "androidCSharpBranchCompiles": true,
+    "gameAndroidCSharpBranchCompiles": true,
+    "javaBridgeCompiles": true,
+    "dedicatedProfileGles3": true,
+    "globalPlayerSettingsUnchangedByProfileUpdate": true,
+    "androidElfPageAlignmentBytes": 16384
+  },
+  "artifacts": {
+    "Runtime/Plugins/macOS/libPhantomLabRemoteNative.dylib": "ca5960f4258a19c2a2646b4bdfc6919f934ddee1e7b7938f48d13b1eea7c708a",
+    "Runtime/Plugins/Android/arm64-v8a/libPhantomLabRemoteNative.so": "97bbdaa6dec0103467569bf996decfab6e63877c4ea067f8c1fccd53b68ff745"
+  },
+  "metal-hardware": {
+    "passed": true,
+    "inputFrames": 180,
+    "warmupFrames": 30,
+    "hardwareEncoded": 180,
+    "hardwareDecoded": 180,
+    "badPtsOrColors": 0,
+    "fpsIncludingDrain": 59.6826,
+    "encodeP95Ms": 13.6421,
+    "headsetValidated": false
+  },
+  "transport": {
+    "passed": true,
+    "checks": 139,
+    "nativeSrtp": true,
+    "udpLoopback": true,
+    "headsetValidated": false
+  },
+  "unity-integration": {
+    "passed": true,
+    "unityNativeFrames": 120,
+    "checks": 138,
+    "noAppBuild": true,
+    "headsetValidated": false,
+    "error": {
+      "message": ""
+    }
+  },
+  "pending": [
+    "Rokid MediaCodec / SurfaceTexture display validation",
+    "Wi-Fi sustained frame rate, latency, loss and thermal soak",
+    "stereo FOV and reprojection",
+    "tracking and interaction uplink",
+    "bidirectional audio"
+  ]
+}

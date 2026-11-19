@@ -10,7 +10,7 @@ namespace JunkyardRocketClub
         HeightWorkshopUI mobileUI;Surface mobileSurface;bool openingMobile;
         readonly HashSet<VisualElement> mobileAdopted=new();
         readonly Dictionary<VisualElement,int> mobileSelected=new();
-        VisualElement choiceMenu;float mobileScale=1;bool? mobileTabletop;
+        VisualElement choiceMenu;float mobileScale=1;bool? mobileTabletop;bool blueprintAlignmentQueued;
         public HeightWorkshopUI MobileWindows=>mobileUI;
         void OpenMobileWindow(string id)=>OpenMobileDialog(view=>view.OpenSharedWindow(id));
         void EnsureMobileSurface()
@@ -18,7 +18,7 @@ namespace JunkyardRocketClub
             if(mobileSurface!=null)return;
             mobileSurface=NewSurface("mobile-windows",new Vector2(640,560));mobileSurface.Transform.localScale*=.82f;
             mobileUI=Club.gameObject.AddComponent<HeightWorkshopUI>();mobileUI.SetupSharedWindows(Club,mobileSurface.Document,mobileSurface.Root);
-            mobileUI.SharedTreeChanged=SyncMobileTree;
+            mobileUI.NativeRoomPhases=true;mobileUI.SharedTreeChanged=SyncMobileTree;
             mobileUI.SharedPageChanging=()=>{mobileSurface.Document.GetComponent<XRToolkitDocumentFilter>()?.ResetContacts();CloseMobileChoices();};
             Show(mobileSurface,false);
         }
@@ -45,12 +45,12 @@ namespace JunkyardRocketClub
         void PositionMobileWindow()
         {
             bool tabletop=RoomMode&&mobileUI.SharedTabletopWindow;
-            float requestedScale=Mathf.Clamp(S.progress.data.uiScale,1,1.5f);bool opening=mobileTabletop!=tabletop;
+            float requestedScale=PresentationScale;bool opening=mobileTabletop!=tabletop;
             if(!opening&&Mathf.Approximately(mobileScale,requestedScale))return;
             mobileScale=requestedScale;
             mobileTabletop=tabletop;mobileSurface.TableAligned=tabletop;
             SetWindowGeometry(mobileSurface,new Vector2(640,tabletop?420:560),Vector3.one*.32f*.82f*mobileScale);
-            if(opening){if(tabletop)PlaceRoomPanel(mobileSurface);else{var head=S.rig.view.transform;mobileSurface.Transform.SetPositionAndRotation(head.TransformPoint(Vector3.forward*.42f),WithoutRoll(head.rotation));}BeginWindowIntro(mobileSurface);}
+            if(opening){mobileSurface.WindowAnchored=false;if(tabletop)PlaceRoomPanel(mobileSurface);BeginWindowIntro(mobileSurface);}
             else PrepareWindowViewFit(mobileSurface);
         }
         // Use the local assembly station, never the shared launch landscape or
@@ -59,7 +59,7 @@ namespace JunkyardRocketClub
         {
             if(surface==mobileSurface){surface.ViewFitPending=false;surface.ViewFitSource=null;}else RestoreWindowGeometry(surface);
             var anchor=Table.Layout.assemblyAnchor;var rotation=Table.Layout.playSpaceAnchor.rotation;
-            var point=anchor.position+rotation*new Vector3(0,0,-.13f);point.y=Table.Layout.materialAnchor.position.y+.006f;
+            var point=anchor.position+rotation*(new Vector3(0,0,-.13f)*XRDisplayPolicy.WorkspaceScale);point.y=Table.Layout.materialAnchor.position.y+.006f;
             surface.Transform.SetPositionAndRotation(point,rotation*Quaternion.Euler(90,0,0));
         }
         void SyncMobileTree()
@@ -81,6 +81,8 @@ namespace JunkyardRocketClub
                     if(first)
                     {
                         SkinSpatialControl(element);
+                        if(element.ClassListContains("blueprint-name"))
+                        {element.RegisterCallback<GeometryChangedEvent>(_=>QueueBlueprintAlignment());QueueBlueprintAlignment();}
                         if(element is Button button)
                         {
                             // Production ActionButton already owns the transaction.
@@ -144,6 +146,23 @@ namespace JunkyardRocketClub
                 if(mobileAdopted.Add(area)){Theme(area,XRUIColorRole.WindowText);if(area.name!="friends-layer"){Theme(area,XRUIColorRole.WindowSurface,1);Theme(area,XRUIColorRole.WindowRule,2);}}
             }
             SyncMobileVisibility();
+        }
+        void QueueBlueprintAlignment()
+        {
+            if(blueprintAlignmentQueued)return;blueprintAlignmentQueued=true;
+            mobileSurface.Root.schedule.Execute(()=>
+            {
+                blueprintAlignmentQueued=false;if(mobileSurface?.Root.panel==null)return;
+                var names=mobileSurface.Root.Query<Label>(className:"blueprint-name").ToList();float height=40;
+                foreach(var name in names)if(name.contentRect.width>1)
+                {
+                    float measured=name.MeasureTextSize(name.text,name.contentRect.width,VisualElement.MeasureMode.AtMost,0,VisualElement.MeasureMode.Undefined).y;
+                    if(float.IsFinite(measured))height=Mathf.Max(height,Mathf.Ceil(measured));
+                }
+                // Use the real glyph metrics (including CJK line spacing), not
+                // a guessed two-line height. Preserve all title text and columns.
+                foreach(var name in names)if(!Mathf.Approximately(name.resolvedStyle.minHeight.value,height))name.style.minHeight=height;
+            });
         }
         void PaintMobileFeedback(Button button,int state)
         {

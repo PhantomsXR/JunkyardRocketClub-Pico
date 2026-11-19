@@ -1,0 +1,9 @@
+PASS ObserverVideo.mm compile flags are scoped correctly
+PASS ObserverPhotos.mm compile flags are scoped correctly
+PASS ThirdParty.mm compile flags are scoped correctly
+PASS AVFoundation.framework linked
+PASS CoreMedia.framework linked
+PASS CoreVideo.framework linked
+PASS AudioToolbox.framework linked
+PASS Photos.framework linked
+PASS Existing application permission text and display name remain intact

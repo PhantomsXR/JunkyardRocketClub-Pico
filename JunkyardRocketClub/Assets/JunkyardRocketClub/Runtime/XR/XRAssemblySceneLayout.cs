@@ -23,13 +23,19 @@ namespace JunkyardRocketClub
         public float FlightModelScale=>freeRoom&&freeRoom.Active?freeRoom.ModelScale:launchDisplayScale*LandscapeDisplayScale;
         public float FlightDistanceScale=>freeRoom&&freeRoom.Active?freeRoom.DistanceScale:flightDistanceScale*LandscapeDisplayScale;
         public Vector3 PlacementReferenceLocal
-        {get{var point=playSpaceAnchor&&assemblyAnchor?playSpaceAnchor.InverseTransformPoint(assemblyAnchor.position):new Vector3(-.04f,0,-.05f);point.y=0;return point+Vector3.back*InteractionRowRadius;}}
+        {get{var point=playSpaceAnchor&&assemblyAnchor?playSpaceAnchor.InverseTransformPoint(assemblyAnchor.position):new Vector3(-.04f,0,-.05f);point.y=0;return point+Vector3.back*(InteractionRowRadius*XRDisplayPolicy.WorkspaceScale);}}
         public Pose ResolvePalmPlacement(Pose surface)=>new Pose(surface.position-surface.rotation*PlacementReferenceLocal,surface.rotation);
         public void Place(Pose pose)
         {if(playSpaceAnchor)playSpaceAnchor.SetPositionAndRotation(pose.position,pose.rotation);}
         public void ApplyBackdrop(Camera camera)
         {
             if(!camera)return;
+            if(XRDisplayPolicy.OpticalSeeThrough)
+            {
+                XRQuestPassthrough.Apply(camera,false);
+                camera.clearFlags=CameraClearFlags.SolidColor;camera.backgroundColor=Color.clear;
+                return;
+            }
             bool free=freeRoom&&freeRoom.Active,device=UnityEngine.XR.XRSettings.isDeviceActive;
             XRQuestPassthrough.Apply(camera,free);
             camera.clearFlags=!free&&backdropMaterial?CameraClearFlags.Skybox:CameraClearFlags.SolidColor;

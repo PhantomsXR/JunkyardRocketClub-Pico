@@ -1,0 +1,19 @@
+{
+  "passed": 236,
+  "failed": 0,
+  "total": 236,
+  "appBuilt": false,
+  "generatorCompatibilityChecksPassed": true,
+  "latestFailingBuild": "2026-11-17 17:31:39–17:31:50 Asia/Shanghai",
+  "rootErrors": [
+    "Growth/Foliage: GLES3 rejects target 4.5",
+    "Growth/Surface: GLES3 rejects target 4.5",
+    "JRC/XR/Fluffy Groundcover: GLES3 rejects target 4.5"
+  ],
+  "changedFiles": {
+    "JunkyardRocketClub/Assets/Stylized Trees Pack/Shared/Shaders/Foliage.shader": "54daef7cdf43c79ccfc7061708eddbcb974a3892ad63743f02e2a9cd66b55cc1",
+    "JunkyardRocketClub/Assets/Stylized Trees Pack/Shared/Shaders/Surface.shader": "7d70d5b85cf319393b2eb104ff61c88172680e22e09ce3fc79b733b93033fa3f",
+    "JunkyardRocketClub/Assets/JunkyardRocketClub/Resources/XRLaunchPark/FluffyGroundcover.shader": "2de8b6f1d36e7682638886347c3b46fc1f3ad871adeba33231c5d96692f68597",
+    "Tools/Vegetation/build_fluffy_shader.py": "c72630df48840f2f5b17579a9320f18f69273db44def1f33092903ae31f05ca6"
+  }
+}

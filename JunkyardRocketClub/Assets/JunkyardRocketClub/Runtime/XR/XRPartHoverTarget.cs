@@ -40,7 +40,10 @@ namespace JunkyardRocketClub
                     for(int i=0;i<materials.Length;i++)
                     {
                         var material=materials[i];if(!material)continue;int property=Shader.PropertyToID(material.HasProperty("_BaseColor")?"_BaseColor":material.HasProperty("_Color")?"_Color":"_Tint");if(!material.HasProperty(property))continue;
-                        var original=new MaterialPropertyBlock();renderer.GetPropertyBlock(original,i);var colour=original.HasProperty(property)?original.GetColor(property):material.GetColor(property);
+                        var original=new MaterialPropertyBlock();renderer.GetPropertyBlock(original,i);
+                        var effective=original;
+                        if(original.isEmpty){renderer.GetPropertyBlock(scratch);effective=scratch;}
+                        var colour=effective.HasProperty(property)?effective.GetColor(property):material.GetColor(property);
                         paints.Add(new Paint{renderer=renderer,index=i,property=property,colour=colour,original=original});
                     }
                 }
@@ -48,10 +51,13 @@ namespace JunkyardRocketClub
             Highlighted=true;applied=tint;
             foreach(var paint in paints)if(paint.renderer)
             {
-                paint.renderer.GetPropertyBlock(scratch,paint.index);var bright=Color.Lerp(paint.colour,Color.Lerp(tint,Color.white,.25f),.38f);bright.a=paint.colour.a;scratch.SetColor(paint.property,bright);paint.renderer.SetPropertyBlock(scratch,paint.index);
+                paint.renderer.GetPropertyBlock(scratch,paint.index);
+                // A slot override replaces the renderer block, so carry its assembly finish into the tint.
+                if(scratch.isEmpty)paint.renderer.GetPropertyBlock(scratch);
+                var bright=Color.Lerp(paint.colour,Color.Lerp(tint,Color.white,.25f),.38f);bright.a=paint.colour.a;scratch.SetColor(paint.property,bright);paint.renderer.SetPropertyBlock(scratch,paint.index);
             }
         }
-        void Restore(){if(!Highlighted)return;foreach(var paint in paints)if(paint.renderer)paint.renderer.SetPropertyBlock(paint.original,paint.index);paints.Clear();Highlighted=false;}
+        void Restore(){if(!Highlighted)return;foreach(var paint in paints)if(paint.renderer)paint.renderer.SetPropertyBlock(paint.original.isEmpty?null:paint.original,paint.index);paints.Clear();Highlighted=false;}
         void OnDisable(){Restore();}
         void OnDestroy(){Restore();if(ui)ui.UnregisterPartApproach(this);}
     }

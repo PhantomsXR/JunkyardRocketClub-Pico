@@ -1,0 +1,60 @@
+{
+  "passed": true,
+  "names": {
+    "game": {
+      "en": "JRC",
+      "zh-Hans": "破烂火箭社",
+      "zh-Hant": "破爛火箭社"
+    },
+    "observer": {
+      "en": "JRC",
+      "zh-Hans": "破烂火箭社·观看端",
+      "zh-Hant": "破爛火箭社·觀看端"
+    }
+  },
+  "selection": "System locale selects launcher name; in-game title and language settings are unchanged. Unsupported locales fall back to JRC.",
+  "platforms": [
+    "Android including headset and observer profiles",
+    "iOS including observer export"
+  ],
+  "checks": [
+    "Android application name is localized without changing its icon",
+    "Game values app name",
+    "Game values-en app name",
+    "Game values-zh app name",
+    "Game values-b+zh+Hans app name",
+    "Game values-b+zh+Hant app name",
+    "Existing Android strings remain intact",
+    "iOS default name is JRC and bundle identifier is preserved",
+    "iOS existing localization is retained without duplicate languages",
+    "iOS permission descriptions remain intact",
+    "iOS en app name",
+    "iOS zh-Hans app name",
+    "iOS zh-Hant app name",
+    "Android application name is localized without changing its icon",
+    "Observer values app name",
+    "Observer values-en app name",
+    "Observer values-zh app name",
+    "Observer values-b+zh+Hans app name",
+    "Observer values-b+zh+Hant app name",
+    "Existing Android strings remain intact",
+    "iOS default name is JRC and bundle identifier is preserved",
+    "iOS existing localization is retained without duplicate languages",
+    "iOS permission descriptions remain intact",
+    "iOS en app name",
+    "iOS zh-Hans app name",
+    "iOS zh-Hant app name"
+  ],
+  "androidResourceCompileApi36": true,
+  "iosFilesPassPlutilLint": true,
+  "iosAppResourcesContainExactlyThreeLocaleFolders": true,
+  "iosKnownRegionsAndResourcesRemainUniqueAfterSecondRun": true,
+  "unityApiCompilePassed": true,
+  "builtApp": false,
+  "installedApp": false,
+  "references": [
+    "https://developer.android.com/guide/topics/resources/localization",
+    "https://docs.unity.com/en-us/engine/6000.6/script-reference/unityeditor/android/ipostgenerategradleandroidproject/onpostgenerategradleandroidproject",
+    "https://developer.apple.com/library/archive/qa/qa1823/_index.html"
+  ]
+}

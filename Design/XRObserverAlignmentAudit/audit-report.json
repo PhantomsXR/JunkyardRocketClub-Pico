@@ -1,0 +1,150 @@
+{
+  "auditCompleted": true,
+  "target": "Rokid + Android ARCore phone",
+  "userObservation": "Drift continues while phone keeps looking at the reference card",
+  "productionCodeChanged": false,
+  "builtApp": false,
+  "installedApp": false,
+  "deviceConnected": false,
+  "nativeTrackingQualityMeasured": false,
+  "reviewedSourcesUnchanged": true,
+  "findings": [
+    {
+      "id": "A1",
+      "priority": "P1",
+      "confirmedInSource": true,
+      "title": "Acquisition disables visible-card correction",
+      "evidence": [
+        "JrcWorkshopReference.Request disables its owned ARTrackedImageManager once Ready",
+        "JrcWorkshopReference.TryGetObservation and Update return once Ready",
+        "ObserverAlignmentProvider.Update stops observations once Ready"
+      ],
+      "source": "JunkyardRocketClub/Assets/JunkyardRocketClub/Runtime/XR/ObserverAdapter/JrcWorkshopReference.cs:25",
+      "interpretation": "The user keeping the physical card visible does not restore ongoing marker observations after lock."
+    },
+    {
+      "id": "A2",
+      "priority": "P1",
+      "confirmedInSource": true,
+      "title": "A frozen world Pose is used instead of a tracked spatial reference",
+      "evidence": [
+        "StableObserverReference.Pose remains a numerical world Pose after Ready",
+        "No ARAnchor or ARAnchorManager in observer runtime path",
+        "ObserverViewer reconstructs all replicas from that frozen Pose"
+      ],
+      "reproduced": true,
+      "interpretation": "AR map refinement or relocalization can move camera/trackable coordinates while the stored reference cannot follow. This can produce visible drift even if network state is static."
+    },
+    {
+      "id": "A3",
+      "priority": "P1",
+      "confirmedInSource": true,
+      "title": "Tracking recovery reuses the old Ready reference",
+      "evidence": [
+        "XRPhoneObserver.Update gates rendering on ARSession.state but does not invalidate or reacquire alignment",
+        "Disconnect/Connect only clears the viewer, not the physical reference"
+      ],
+      "interpretation": "Restored camera tracking is treated as restored spatial alignment without verifying the map/reference is still valid."
+    },
+    {
+      "id": "B1",
+      "priority": "P2",
+      "confirmedInSource": true,
+      "title": "Card-direction option intentionally changes physical placement",
+      "condition": "Only when followReferenceRotation is enabled; phone defaults to saved preference or false",
+      "reproduced": true,
+      "interpretation": "This produces a deterministic rotation and position difference, not by itself an explanation for continuous drift."
+    }
+  ],
+  "reproductionScenarios": 9,
+  "reproduction": [
+    {
+      "scenario": "independent_worlds_correct_without_extra_rotation",
+      "positionErrorMetres": 0.0,
+      "rotationErrorDegrees": 0.0,
+      "reproduced": true,
+      "note": "Different SLAM origins alone are handled by reference-local pose transport."
+    },
+    {
+      "scenario": "card_direction_switch_breaks_physical_registration",
+      "positionErrorMetres": 0.8544003963470459,
+      "rotationErrorDegrees": 60.000003814697266,
+      "reproduced": true,
+      "note": "Explicit switch rotates positions and rotations around the reference; this is a deterministic offset, not SLAM drift."
+    },
+    {
+      "scenario": "switch_off_restores_physical_registration",
+      "positionErrorMetres": 0.0,
+      "rotationErrorDegrees": 0.0,
+      "reproduced": true,
+      "note": "The default phone setting is off unless a saved user preference enables it."
+    },
+    {
+      "scenario": "five_centimetre_position_correction_is_not_applied",
+      "positionErrorMetres": 0.050000011920928955,
+      "rotationErrorDegrees": 0.0,
+      "reproduced": true,
+      "note": "Isolated position correction, not a measured phone drift value."
+    },
+    {
+      "scenario": "three_degree_reference_refinement_is_not_applied",
+      "positionErrorMetres": 0.044731177389621735,
+      "rotationErrorDegrees": 2.999704599380493,
+      "reproduced": true,
+      "note": "An isolated 3 degree reference refinement causes centimetres of error at tabletop distance."
+    },
+    {
+      "scenario": "reference_correction_ignored_after_ready",
+      "positionErrorMetres": 0.26536932587623596,
+      "rotationErrorDegrees": 3.999955654144287,
+      "reproduced": true,
+      "note": "Real production provider base Update returns when Ready; reference stores a fixed world Pose and no anchor follows this correction."
+    },
+    {
+      "scenario": "later_stable_observation_cannot_correct_locked_pose",
+      "positionErrorMetres": 0.26536932587623596,
+      "rotationErrorDegrees": 3.999955654144287,
+      "reproduced": true,
+      "note": "Even submitting repeated corrected poses is ignored until ResetReference."
+    },
+    {
+      "scenario": "reset_and_reacquire_removes_correction_error",
+      "positionErrorMetres": 0.0,
+      "rotationErrorDegrees": 0.0,
+      "reproduced": true,
+      "note": "Reacquiring proves the stale world reference causes the synthetic drift; no network or mesh changes are needed."
+    },
+    {
+      "scenario": "relocalization_state_is_not_a_reference_reset",
+      "positionErrorMetres": 0.11640043556690216,
+      "rotationErrorDegrees": 2.999704599380493,
+      "reproduced": true,
+      "note": "No session tracking-loss/recovery handler in phone app invalidates Ready. Simulation represents a changed reference map after recovery, not a measured Android device error."
+    }
+  ],
+  "staticCoordinateMath": "Passed for independently rotated/translated SLAM origins when the extra card-direction rotation is disabled. No double 30-percent scale factor found in this reviewed path.",
+  "configurationNotes": [
+    "Preferred full-image width is 150 mm; legacy full-image width is 240 mm. Actual displayed/printed physical width was not measured.",
+    "AR Foundation image world poses are used directly on both Rokid and ARCore; Rokid native provider returns XRTrackedImage through its native bridge. Native axis accuracy was not tested.",
+    "Current Rokid SDK registers a real XRAnchorSubsystem and implements native TryAdd/TryAttach/GetChanges. The app currently does not use it for the observer reference.",
+    "Phone scene camera height is 1.1176 m; XROrigin applies camera-origin transforms to trackables as well, so this constant alone is not evidence of the dynamic drift."
+  ],
+  "notEstablished": [
+    "The magnitude of the real phone camera/SLAM error",
+    "Whether the headset also drifts in physical space",
+    "Actual AR session loss/recovery or frame timing on this test",
+    "Deployed headset/phone versions and saved direction preference"
+  ],
+  "recommendedRemediationOrder": [
+    "Separate acquisition success from ongoing reference validity; keep visible-card observations available with confidence gates.",
+    "Use tracked local anchors for reference persistence and correction on both ends; verify native support at runtime and retain a controlled fallback.",
+    "Handle origin/session resets, tracking loss/recovery and image changes explicitly; require reliable reacquisition before declaring alignment restored.",
+    "Keep physical alignment and optional content reorientation as distinct view semantics; do not mix independent host/phone world rotations.",
+    "Measure raw image, anchor/reference, camera, tracking reason and snapshot timing together before attributing remaining drift to hardware."
+  ],
+  "officialSources": [
+    "https://developers.google.com/ar/develop/anchors",
+    "https://developers.google.cn/ar/reference/java/com/google/ar/core/Anchor",
+    "https://docs.unity.cn/Packages/com.unity.xr.arfoundation%406.1/manual/features/anchors/introduction.html"
+  ]
+}

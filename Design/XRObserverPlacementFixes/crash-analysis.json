@@ -1,0 +1,28 @@
+{
+  "device": "Rokid stationPro",
+  "firmware": "3.30.003-20250120-800201",
+  "crashes": [
+    {
+      "local_time": "2026-11-14 15:17:43.895572250+0800",
+      "signal": "SIGSEGV",
+      "thread": "Unity Main Thread",
+      "native_call": "libxrbi-sdk.so compareAnchorArray -> anchorAcquireChanges -> AnchorTracking_AcquireChanges"
+    },
+    {
+      "local_time": "2026-11-14 15:18:26.704327182+0800",
+      "signal": "SIGSEGV",
+      "thread": "Unity Main Thread",
+      "native_call": "libxrbi-sdk.so compareAnchorArray -> anchorAcquireChanges -> AnchorTracking_AcquireChanges"
+    }
+  ],
+  "evidence": "rokid-crash.log",
+  "unity_pre_crash_evidence": "rokid-unity.log",
+  "root_cause_confirmed": "Native anchor change polling, not managed exceptions or a network disconnect",
+  "mitigation": "The JRC Rokid provider gates native anchor manager creation before it can start; continuous image tracking is retained. The ARCore phone still uses native anchors.",
+  "native_fix_validation": "No new application build or installation; the new source mitigation still requires a later device build/test.",
+  "wifi_adb_authorized": true,
+  "reference_sources": [
+    "https://developers.google.com/ar/develop/augmented-images",
+    "https://docs.unity.cn/Packages/com.unity.xr.arfoundation%406.1/manual/features/anchors/introduction.html"
+  ]
+}

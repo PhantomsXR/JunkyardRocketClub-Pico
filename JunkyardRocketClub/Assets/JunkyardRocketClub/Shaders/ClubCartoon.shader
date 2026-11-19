@@ -9,6 +9,7 @@ Shader "JunkyardRocketClub/Soft Cartoon"
         _Grain("Wood grain",Range(0,1))=0
         _Metallic("Metal finish",Range(0,1))=0
         _Dissolve("Breakup transition",Range(0,1))=0
+        [HideInInspector] _AssemblyContact("XR assembly contact falloff",Vector)=(0,0,0,0)
     }
     SubShader
     {
@@ -41,10 +42,11 @@ Shader "JunkyardRocketClub/Soft Cartoon"
                 float _Grain;
                 float _Metallic;
                 float _Dissolve;
+                float4 _AssemblyContact;
             CBUFFER_END
             TEXTURE2D(_BaseMap);SAMPLER(sampler_BaseMap);
             struct Attributes {float4 positionOS:POSITION;float3 normalOS:NORMAL;float2 uv:TEXCOORD0;UNITY_VERTEX_INPUT_INSTANCE_ID};
-            struct Varyings {float4 positionCS:SV_POSITION;float3 normalWS:TEXCOORD0;float3 positionWS:TEXCOORD1;half fog:TEXCOORD2;float2 uv:TEXCOORD3;UNITY_VERTEX_INPUT_INSTANCE_ID UNITY_VERTEX_OUTPUT_STEREO};
+            struct Varyings {float4 positionCS:SV_POSITION;float3 normalWS:TEXCOORD0;float3 positionWS:TEXCOORD1;half fog:TEXCOORD2;float2 uv:TEXCOORD3;half contact:TEXCOORD4;UNITY_VERTEX_INPUT_INSTANCE_ID UNITY_VERTEX_OUTPUT_STEREO};
             Varyings Vert(Attributes input)
             {
                 Varyings output=(Varyings)0;
@@ -52,6 +54,7 @@ Shader "JunkyardRocketClub/Soft Cartoon"
                 VertexPositionInputs pos=GetVertexPositionInputs(input.positionOS.xyz);
                 output.positionCS=pos.positionCS;output.positionWS=pos.positionWS;output.normalWS=TransformObjectToWorldNormal(input.normalOS);output.fog=ComputeFogFactor(pos.positionCS.z);
                 output.uv=TRANSFORM_TEX(input.uv,_BaseMap);
+                output.contact=dot(float4(input.positionOS.xyz,1),_AssemblyContact);
                 return output;
             }
             half4 Frag(Varyings input):SV_Target
@@ -76,6 +79,7 @@ Shader "JunkyardRocketClub/Soft Cartoon"
                 surface.smoothness=saturate(_Smoothness);surface.occlusion=1;surface.alpha=1;
                 surface.normalTS=half3(0,0,1);
                 half3 paint=UniversalFragmentPBR(lighting,surface).rgb;
+                paint*=1-.32h*smoothstep(0,1,input.contact);
                 half rim=pow(1-saturate(dot(normal,lighting.viewDirectionWS)),3);
                 paint=lerp(paint,half3(.25,1,.83),_Selection*(.12+rim*.5));
                 return half4(ClubAtmosphereColor(paint,input.positionWS,input.fog),1);

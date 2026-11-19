@@ -25,6 +25,10 @@ namespace JunkyardRocketClub
         public RocketPartDefinition Definition {get;private set;}
         public XRGrabInteractable Grab {get;private set;}
         public bool ReleasedForSocket {get;private set;}
+        // These previews describe the hand's release position, before the body can drift.
+        internal bool ReleasedTo(XRAssemblySocket socket)=>ReleasedForSocket&&
+            ((Definition.kind!=PartKind.Fin&&Definition.kind!=PartKind.Bottle)||releaseSocket==socket);
+        internal Vector3? FinReleasePosition {get;private set;}
         public int AssemblyQuantity {get;set;}=1;
         public bool ReturnToMaterialArea {get;set;}
         public bool Floating=>!Stowing&&!Grab.isSelected&&!ReleasedForSocket&&returnAt<=0&&!committed;
@@ -43,13 +47,13 @@ namespace JunkyardRocketClub
             {
                 string id=graph.PartId(part);
                 if(id!=null)DetachedNodes.Add(graph.Nodes.First(n=>n.instanceId==id).Copy());
-                else if(part.definition.kind==PartKind.Fin||part.definition.kind==PartKind.Weight)CoreMounts.Add(new BlueprintPart{id=part.definition.id,position=part.assemblyPosition,rotation=part.assemblyRotation,slot=part.slot,freePose=true});
+                else if(part.definition.kind==PartKind.Fin||part.definition.kind==PartKind.Weight)CoreMounts.Add(new BlueprintPart{id=part.definition.id,finGroup=part.finGroup,position=part.assemblyPosition,rotation=part.assemblyRotation,slot=part.slot,freePose=true});
             }
             DetachedNode=DetachedNodes.FirstOrDefault();HasCoreMount=CoreMounts.Count>0;
             if(HasCoreMount){CorePosition=CoreMounts[0].position;CoreRotation=CoreMounts[0].rotation;CoreBottleHeight=Bench.Table.Session.bottle.definition.height;}
         }
         public Bounds LocalVisualBounds {get;private set;}
-        Vector3 home;Quaternion homeRotation;float returnAt,lostAt;bool committed,cancelled,recycled;
+        Vector3 home;Quaternion homeRotation;float returnAt,lostAt;bool committed,cancelled,recycled,pickingFromMount;
         XRHologramPalette palette;XRHologramAppearance appearance;Transform artRoot;
         XRAssemblySocket releaseSocket;
         readonly System.Collections.Generic.List<Collider> assemblyContacts=new();
@@ -88,15 +92,20 @@ namespace JunkyardRocketClub
             body.interpolation=RigidbodyInterpolation.Interpolate;body.collisionDetectionMode=CollisionDetectionMode.ContinuousSpeculative;body.linearDamping=.12f;body.angularDamping=.35f;
             Grab=gameObject.AddComponent<XRGrabInteractable>();Grab.enabled=false;Grab.colliders.Clear();Grab.colliders.Add(collider);Grab.useDynamicAttach=true;Grab.throwOnDetach=true;Grab.forceGravityOnDetach=true;Grab.movementType=XRBaseInteractable.MovementType.Kinematic;
             if(owner.Materials){var filter=new PickupFilter(owner);Grab.selectFilters.Add(filter);Grab.hoverFilters.Add(filter);}
-            Grab.selectEntered.AddListener(e=>{if(e.interactorObject is XRSocketInteractor)return;FeedbackHand=WorkshopPart.Hand(e.interactorObject.transform);Grab.throwOnDetach=true;Grab.forceGravityOnDetach=true;releaseSocket=null;IgnoreAssemblyContacts(true);var pickedBody=GetComponent<Rigidbody>();pickedBody.isKinematic=true;pickedBody.useGravity=false;committed=cancelled=recycled=false;ReleasedForSocket=false;returnAt=lostAt=0;Bench.PickMaterial(this);BeginStowGesture(e.interactorObject);Bench.Table.Session.feedback.Play("grab",transform.position,WorkshopPart.Hand(e.interactorObject.transform));});
+            Grab.selectEntered.AddListener(e=>{if(e.interactorObject is XRSocketInteractor)return;FeedbackHand=WorkshopPart.Hand(e.interactorObject.transform);Grab.throwOnDetach=true;Grab.forceGravityOnDetach=true;releaseSocket=null;FinReleasePosition=null;IgnoreAssemblyContacts(true);var pickedBody=GetComponent<Rigidbody>();pickedBody.isKinematic=true;pickedBody.useGravity=false;committed=cancelled=recycled=false;ReleasedForSocket=false;returnAt=lostAt=0;Bench.PickMaterial(this);BeginStowGesture(e.interactorObject);Bench.Table.Session.feedback.GrabXRMaterial(transform.position,FeedbackHand,pickingFromMount);});
             Grab.selectExited.AddListener(e=>
             {
                 if(e.interactorObject is XRSocketInteractor)return;
                 // A lost tracked pose cancels a placement; it is not an intentional release.
                 bool tracked=!e.isCanceled&&Bench.Table.Session.rig.IsInteractorTracked(e.interactorObject.transform);
+                // The fin socket follows the hand only up to the point of release.
+                if(Definition.kind==PartKind.Fin)FinReleasePosition=transform.position;
                 // Socket capture always wins, including a guard band around its rim.
                 bool socketCapture=tracked&&!committed&&Bench.TryReleaseSocket(this,out releaseSocket);
                 if(!socketCapture&&TryStowRelease(e.interactorObject,tracked))return;
+                if(tracked&&!committed&&!socketCapture&&Bench.Held==this&&
+                    Bench.FinPlacementIssue==XRFinPlacementIssue.Overlap&&!Bench.Materials.IsOverRecycle(this))
+                    Bench.Table.Session.feedback.FinOverlapAudio(transform.position);
                 Grab.throwOnDetach=tracked;
                 cancelled=!tracked;ReleasedForSocket=tracked&&!committed;returnAt=Time.unscaledTime+(ReleasedForSocket?.22f:.02f);
                 if(ReleasedForSocket&&socketCapture){Grab.throwOnDetach=false;Grab.forceGravityOnDetach=false;}
@@ -104,11 +113,17 @@ namespace JunkyardRocketClub
             Grab.hoverEntered.AddListener(_=>Bench.Describe(this));Grab.enabled=true;
             gameObject.AddComponent<XRPartHoverTarget>().Setup(owner.Table,Grab,definition,null,this);
         }
+        internal void SelectFromMount(IXRSelectInteractor interactor)
+        {
+            pickingFromMount=true;
+            try{Grab.interactionManager.SelectEnter(interactor,Grab);}
+            finally{pickingFromMount=false;}
+        }
         public void Complete()
         {committed=true;ReleasedForSocket=false;returnAt=Time.unscaledTime+.04f;}
         public void ReturnHome()
         {
-            ReleasedForSocket=false;returnAt=0;releaseSocket=null;IgnoreAssemblyContacts(false);
+            ReleasedForSocket=false;returnAt=0;releaseSocket=null;FinReleasePosition=null;IgnoreAssemblyContacts(false);
             if(Grab.isSelected)foreach(var interactor in Grab.interactorsSelecting.ToArray())Grab.interactionManager.SelectExit(interactor,Grab);
             RestoreLooseGravity();transform.SetPositionAndRotation(home,homeRotation);var body=GetComponent<Rigidbody>();if(!body.isKinematic){body.linearVelocity=Vector3.zero;body.angularVelocity=Vector3.zero;}body.position=home;body.rotation=homeRotation;lostAt=0;HoldFloating();
             RefreshAppearance();

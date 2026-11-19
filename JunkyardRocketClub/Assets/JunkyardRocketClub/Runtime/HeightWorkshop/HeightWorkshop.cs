@@ -200,9 +200,10 @@ namespace JunkyardRocketClub
             session.progress.data.selectedDesign=1-session.progress.data.selectedDesign;
             session.progress.data.designs[session.progress.data.selectedDesign]=copy;session.progress.Save();session.Notify("已复制到另一蓝图槽，原方案仍保留");
         }
-        public void RotateCore(PartKind kind,float amount)
+        public void RotateCore(PartKind kind,float amount,WorkshopPart groupMember=null)
         {
-            if(!CanAssemble)return;var parts=session.parts.Where(p=>p.attached&&!Build.OwnsPart(p)&&p.definition.kind==kind).ToArray();if(parts.Length==0)return;
+            if(!CanAssemble)return;var parts=session.parts.Where(p=>p.attached&&!Build.OwnsPart(p)&&p.definition.kind==kind&&
+                (kind!=PartKind.Fin||!groupMember||p.SameFinGroup(groupMember))).ToArray();if(parts.Length==0)return;
             session.BeginDesignEdit();
             foreach(var p in parts)
             {
@@ -228,6 +229,23 @@ namespace JunkyardRocketClub
             var parts=session.parts.Where(p=>p.attached&&!Build.OwnsPart(p)&&p.definition.kind==kind).ToArray();if(parts.Length==0)return;
             session.BeginDesignEdit();if(kind==PartKind.Fin)ArrangeFins(parts[0].assemblyPosition.y+amount);
             else if(kind==PartKind.Weight)foreach(var p in parts){var pos=p.assemblyPosition;pos.y=Mathf.Clamp(pos.y+amount,-session.bottle.definition.height*.4f,session.bottle.definition.height*.26f);p.assemblyPosition=pos;p.SyncAssemblyPose();}
+            session.SaveBlueprint();
+        }
+        internal void MoveCoreFinGroup(WorkshopPart member,float amount)
+        {
+            if(!CanAssemble||!session.bottle)return;
+            var fins=session.parts.Where(p=>p.attached&&!Build.OwnsPart(p)&&p.definition.kind==PartKind.Fin&&p.SameFinGroup(member)).ToArray();
+            if(fins.Length==0)return;
+            var range=FinHeightRange(session.bottle.definition.height);
+            float shift=Mathf.Clamp(amount,range.min-fins.Min(p=>p.assemblyPosition.y),range.max-fins.Max(p=>p.assemblyPosition.y));
+            if(shift==0)return;
+            session.BeginDesignEdit();
+            foreach(var fin in fins)
+            {
+                fin.assemblyPosition+=Vector3.up*shift;
+                fin.SyncAssemblyPose();
+            }
+            Build.RefreshFinExtension("root");
             session.SaveBlueprint();
         }
         public bool Install(RocketPartDefinition definition,int count)
@@ -261,10 +279,12 @@ namespace JunkyardRocketClub
             else if(!session.shop.InstallDefinition(definition))return false;
             RestorePreparation(PreparedPressure);session.SaveBlueprint();session.Notify("已安装 "+ClubText.Part(definition)+(definition.kind==PartKind.Fin?" · 尾翼自动吸附，可上下拖动":""));return true;
         }
+        internal static (float min,float max) FinHeightRange(float bottleHeight)=>(-bottleHeight*.4f,bottleHeight*.26f);
         public void ArrangeFins(float? height=null)
         {
             var fins=session.parts.Where(p=>p.attached&&!Build.OwnsPart(p)&&p.definition.kind==PartKind.Fin).ToArray();if(!session.bottle)return;
-            float y=Mathf.Clamp(height??-session.bottle.definition.height*.25f,-session.bottle.definition.height*.4f,session.bottle.definition.height*.26f);
+            float bottleHeight=session.bottle.definition.height;var range=FinHeightRange(bottleHeight);
+            float y=Mathf.Clamp(height??-bottleHeight*.25f,range.min,range.max);
             for(int i=0;i<fins.Length;i++){var pose=session.DesktopMountPose(fins[i].definition,i,fins.Length);pose.position.y=y;fins[i].assemblyPosition=pose.position;fins[i].assemblyRotation=pose.rotation*Quaternion.Euler(0,0,Mathf.DeltaAngle(0,fins[i].assemblyRotation.eulerAngles.z));if(!fins[i].IsHeld)fins[i].SyncAssemblyPose();}
         }
         public void SelectPart(WorkshopPart part){if(XRUI)XRUI.Controller.SelectInstance(part);else UI?.SelectInstance(part);}

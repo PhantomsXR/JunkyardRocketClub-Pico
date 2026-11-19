@@ -84,7 +84,7 @@ namespace JunkyardRocketClub
             {
                 bool final=phase==HeightMatchPhase.Complete;FriendSheet(final?"最终成绩":"本轮成绩",HeightMatchModes.Name(state.mode)+(final?" · 已确认完成":" · 第 "+state.round+" 轮"));
                 friendPanel.EnableInClassList("friend-final",final);
-                var result=FriendElement(friendRows,null,"friend-result-body");var hero=FriendElement(result,"friends-own-result","friend-result-hero");FriendLabel(hero,state.mode==HeightMatchMode.Efficiency?"你的高度／金币效率":state.mode==HeightMatchMode.TeamCoop?"你们的最高高度":state.mode==HeightMatchMode.ClassicBudget&&final?"你的总积分":"你的本轮最高","friend-hero-caption");
+                var result=FriendElement(friendRows,null,"friend-result-body");var hero=FriendElement(result,"friends-own-result","friend-result-hero");FriendLabel(hero,HeightMatchResultCopy.Caption(state),"friend-hero-caption");
                 friendMetric=FriendLabel(hero,"","friend-result-number","friends-metric");if(state.mode==HeightMatchMode.Efficiency)FriendLabel(hero,"m/金币","friend-hero-caption","friends-metric-unit");friendPlace=FriendLabel(hero,"","friend-result-place","friends-place");friendBonus=FriendLabel(hero,"","friend-result-bonus");
                 friendRows=FriendElement(result,"friends-players","friend-score-table");
             }
@@ -136,16 +136,16 @@ namespace JunkyardRocketClub
             string key=state.revision+"/"+state.phase;if(key==friendScoreKey)return;friendScoreKey=key;Clear(friendRows);
             if(me!=null)
             {
-                FriendText(friendMetric,efficiency?(me.submitted&&me.goldUsed>0?(me.roundScore*.1d/me.goldUsed).ToString("F2"):"—"):classic&&final?me.totalPoints+" 积分":me.submitted?(me.roundScore*.1f).ToString("F1")+" m":"—");
-                FriendText(friendPlace,me.eliminated?"第 "+me.eliminatedRound+" 轮淘汰":!me.submitted?"未提交设计":(final?"本局第 ":"本轮第 ")+HeightMatchModes.Place(state,me,final)+" 名");
-                FriendText(friendBonus,efficiency?"高度 "+(me.roundScore*.1f).ToString("F1")+" m\n花费 "+me.goldUsed+" 金币":classic?final?"最高 "+(me.bestHeight*.1f).ToString("F1")+" m":"+"+me.roundPoints+" 积分":state.mode==HeightMatchMode.Elimination?state.reason??"保留原火箭继续改装":state.mode==HeightMatchMode.ScrapDraft?"共享材料 · 自己的造法":"花费 "+me.goldUsed+" / "+state.Budget+" 金币");
+                FriendText(friendMetric,HeightMatchResultCopy.Metric(state,me));
+                FriendText(friendPlace,HeightMatchResultCopy.Place(state,me));
+                FriendText(friendBonus,HeightMatchResultCopy.Bonus(state,me));
             }
-            var head=FriendElement(friendRows,null,"friend-score-row friend-score-head");FriendLabel(head,state.mode==HeightMatchMode.TeamCoop?"队伍":"玩家","friend-score-person");FriendLabel(head,efficiency?"效率":classic&&final?"总积分":"最高高度","friend-score-height");FriendLabel(head,classic?final?"最高高度":"本轮积分":state.mode==HeightMatchMode.ScrapDraft?"已选材料":"金币","friend-score-points");if(classic&&!final)FriendLabel(head,"总积分","friend-score-total");
+            var head=FriendElement(friendRows,null,"friend-score-row friend-score-head");FriendLabel(head,state.mode==HeightMatchMode.TeamCoop?"队伍":"玩家","friend-score-person");FriendLabel(head,HeightMatchResultCopy.MetricHeading(state),"friend-score-height");FriendLabel(head,HeightMatchResultCopy.SecondaryHeading(state),"friend-score-points");if(classic&&!final)FriendLabel(head,"总积分","friend-score-total");
             foreach(var p in all.OrderBy(p=>p,Comparer<HeightMatchMember>.Create((a,b)=>HeightMatchModes.Compare(state,a,b,final))))
             {
                 string id=HeightMatchModes.ReplayKey(state,p);var row=FriendElement(friendRows,"friend-score-row-"+FriendNumber(id),"friend-score-row");row.EnableInClassList("friend-own",id==friends.OwnReplayKey);
                 var who=FriendElement(row,null,"friend-score-person");FriendLabel(who,!p.submitted&&!final?"—":HeightMatchModes.Place(state,p,final).ToString(),"friend-rank");FriendIdentity(who,id);FriendLabel(who,FriendRaceName(p)+(p.eliminated?" · 淘汰":""),"friend-score-name");
-                FriendLabel(row,efficiency?HeightMatchModes.Efficiency(p):classic&&final?p.totalPoints.ToString():p.submitted||p.eliminated?(p.roundScore*.1f).ToString("F1")+" m":"未提交","friend-score-height");FriendLabel(row,classic?final?(p.bestHeight*.1f).ToString("F1")+" m":"+"+p.roundPoints:state.mode==HeightMatchMode.ScrapDraft?p.materials.Sum(m=>m.quantity).ToString():p.goldUsed.ToString(),"friend-score-points");if(classic&&!final)FriendLabel(row,p.totalPoints.ToString(),"friend-score-total");
+                FriendLabel(row,HeightMatchResultCopy.RowMetric(state,p),"friend-score-height");FriendLabel(row,HeightMatchResultCopy.RowSecondary(state,p),"friend-score-points");if(classic&&!final)FriendLabel(row,p.totalPoints.ToString(),"friend-score-total");
             }
         }
         void UpdateFriendIdentities(HeightMatchSnapshot state)
@@ -204,6 +204,9 @@ namespace JunkyardRocketClub
                 if(friendWasActive){friendWasActive=false;friendView=null;friendRoomId=null;friendNumbers.Clear();Refresh();}return;
             }
             friendWasActive=true;if(state!=null)UpdateFriendIdentities(state);
+            // Native MR phases own these surfaces; do not build an invisible
+            // phone scoreboard/camera HUD behind the world-space presentation.
+            if(sharedWindowsOnly&&NativeRoomPhases&&NativeRoomPhaseVisible){friendView=null;return;}
             string view=FriendView(state);float scale=S.progress.data.uiScale;
             friendLayer.EnableInClassList("friends-touch",Touch);friendLayer.EnableInClassList("friends-large",scale>=1.25f);
             if(view!=friendView||friendWasTouch!=Touch||Mathf.Abs(friendUiScale-scale)>.01f){friendUiScale=scale;friendWasTouch=Touch;BuildFriendView(view);}

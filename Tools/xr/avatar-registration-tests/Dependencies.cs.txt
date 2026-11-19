@@ -1,0 +1,110 @@
+// Test doubles for hardware, transport, art and scene dependencies only.
+// Presence, avatar visibility/arrival, hand codec, spatial frame and adapter are production code.
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using UnityEngine;
+namespace TMPro
+{
+    public enum TextWrappingModes { NoWrap }
+    public enum TextOverflowModes { Ellipsis }
+    public class TMP_FontAsset:ScriptableObject {}
+    public class TMP_Text:MonoBehaviour
+    {
+        public TMP_FontAsset font;public bool richText,raycastTarget;public float fontSize;
+        public string text;public Color color;public TextWrappingModes textWrappingMode;
+        public TextOverflowModes overflowMode;public RectTransform rectTransform=>GetComponent<RectTransform>();
+    }
+}
+namespace JunkyardRocketClub.Multiplayer
+{
+    public enum HeightMatchPhase { Lobby, Closed }
+    public class HeightMatchMember {public string id,name;public int seat;public bool connected=true;}
+    public class HeightMatchSnapshot {public string roomId="room";public HeightMatchPhase phase;public List<HeightMatchMember> members=new();}
+    public class HeightLanMessage
+    {public string type,playerId;public JunkyardRocketClub.XRTabletopPose pose;public int poseEpoch;}
+    public sealed partial class HeightLanSession:MonoBehaviour
+    {
+        public bool Connected=true;public HeightMatchSnapshot State=new();public string ClientId="local";
+        public Dictionary<string,JunkyardRocketClub.XRTabletopPose> poses=>(Dictionary<string,JunkyardRocketClub.XRTabletopPose>)TabletopPoses;
+        public class Socket {public bool Closed;}
+        public class Peer {public string id;public int poseEpoch=1;public bool sending;public Socket socket=new();public HashSet<string> poseSenders=new();}
+        public class Room {public HeightMatchSnapshot State;}
+        public Room room;public List<Peer> peers=new();public List<HeightLanMessage> Sent=new();
+        readonly System.Diagnostics.Stopwatch clock=System.Diagnostics.Stopwatch.StartNew();
+        Task SafeSend(HeightLanMessage message){Sent.Add(message);return Task.CompletedTask;}
+        Task Reply(Peer peer,HeightLanMessage message){Sent.Add(message);return Task.CompletedTask;}
+    }
+}
+namespace XRObserver
+{
+    public static class ObserverProtocol
+    {
+        public static bool Identifier(string id)=>!string.IsNullOrEmpty(id);
+        public static bool Pose(Vector3 p,Quaternion q,Vector3 s)=>float.IsFinite(p.sqrMagnitude)&&Mathf.Abs(Quaternion.Dot(q,q)-1)<.02f&&float.IsFinite(s.sqrMagnitude)&&s.x!=0&&s.y!=0&&s.z!=0;
+    }
+    public static class ObserverReferenceMaintenance
+    {public static Pose Relative(Pose a,Pose b)=>new Pose(Quaternion.Inverse(a.rotation)*(b.position-a.position),Quaternion.Inverse(a.rotation)*b.rotation);}
+}
+namespace JunkyardRocketClub
+{
+    public class WorkshopRig {public Camera view;}
+    public class WorkshopSession:MonoBehaviour {public HeightWorkshop heightWorkshop=new();public WorkshopRig rig=new();public Progress progress=new();}
+    public class Progress {public ProgressData data=new();}
+    public class ProgressData {public bool uiReduceMotion=true;}
+    public class HeightWorkshop {public Friends Friends=new();}
+    public class Friends {public Multiplayer.HeightLanSession Network;public bool Connecting;}
+    public class XRTabletopWorkshop:MonoBehaviour
+    {public WorkshopSession Session;public Layout Layout;public GameObject AvatarPrefab;public TMPro.TMP_FontAsset RuntimeFont;public Transform Board;public Effects Effects;}
+    public class Layout:MonoBehaviour {public Transform assemblyAnchor,playSpaceAnchor;}
+    public class Effects:MonoBehaviour {public int teleports;public void Emit(string kind,Vector3 point){if(kind=="TELEPORT")teleports++;}}
+    public class XRSharedArenaLayout:MonoBehaviour
+    {
+        public Transform[] workstations;public static Color[] SeatColors={Color.red,Color.green,Color.blue,Color.yellow};
+        public int SlotForSeat(int seat)=>seat-1;public Quaternion SeatRotation(int slot)=>Quaternion.Euler(0,-90*slot,0);
+        public Vector3 ViewerPosition(int slot)=>workstations[slot].position+Vector3.back;
+    }
+    [Serializable]public class XRAvatarRecipe {public string hair="default";public bool Valid()=>true;}
+    public class XRAvatarParts:ScriptableObject {public static XRAvatarParts Active;}
+    public static class XRAvatarSelection {public static XRAvatarRecipe Recipe;public static string Id="crew";}
+    public class XRAvatarCatalog:ScriptableObject
+    {
+        public static XRAvatarCatalog Active;
+        public class Entry {public string id;public GameObject prefab;}
+        public Entry Resolve(string id)=>null;public static bool ValidId(string id)=>true;
+    }
+    public class XRAvatarHand:MonoBehaviour
+    {
+        public int JointMask;public string Packed;public void Apply(string packed,int mask,bool controller,bool snap){Packed=packed;JointMask=mask;}
+        public void Render(float t){}
+    }
+    public class XRSidekickAvatarRig:MonoBehaviour
+    {
+        public Renderer headSkin,bodySkin,leftArmSkin,rightArmSkin,leftHandSkin,rightHandSkin;public Renderer[] Skins=Array.Empty<Renderer>();
+        public void Seat(Color c){}public void SetTrackingVisibility(float h,float l,float r){}public void Render(XRTabletopAvatar avatar){}
+    }
+    public class XRAvatarAssembly:MonoBehaviour
+    {
+        public static bool ReduceMotion=true;
+        public void ApplyMaterials(){}public void Configure(XRAvatarRecipe recipe){}public void Restore(){}
+        public void Arrival(float p,float y){}public void TrackingVisibility(float p){}
+    }
+    public interface IXRAvatarPoseSource {XRTabletopPose Read(Transform reference,int sequence);}
+    public class XRNativeAvatarPoseSource:IXRAvatarPoseSource
+    {
+        public XRNativeAvatarPoseSource(WorkshopRig rig){}
+        public XRTabletopPose Read(Transform reference,int sequence)=>null;
+    }
+    public class XRRoomVoice:MonoBehaviour {public void Setup(XRTabletopWorkshop table){}public bool IsSpeaking(string id)=>false;}
+    public class XRRoomAudioMix:MonoBehaviour {public void Setup(XRTabletopWorkshop table,XRRoomVoice voice){}}
+    public class TrackerState:MonoBehaviour
+    {public bool Ready;public string referenceId="card",CalibrationId="calibration";public Alignment Alignment=new();}
+    public class Alignment {public Pose Pose=new(new Vector3(2,.8f,1),Quaternion.Euler(90,25,0));}
+    public class JrcWorkshopObservation:MonoBehaviour
+    {
+        public TrackerState tracker;public Multiplayer.HeightLanSession connection;public bool SharedSpaceEstablished;
+        public TrackerState Tracker=>tracker;
+        public bool ReadyForRoom(Multiplayer.HeightLanSession room)=>tracker&&tracker.Ready&&room&&room==connection;
+        // OBSERVER_PAYLOAD_ADAPTER
+    }
+}

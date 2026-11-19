@@ -1,0 +1,112 @@
+{
+  "version": "0.2.0",
+  "protocol": 2,
+  "editor": "6000.6.5f1",
+  "completeIntegration": true,
+  "observerPath": [
+    "Package ObserverPublisher + project ObserverSceneSource",
+    "Package ObserverHost + authenticated player contribution bridge",
+    "Package ObserverDiscovery",
+    "Package ObserverViewer + project VisualFactory",
+    "Package AR Foundation/External alignment + project device calibration"
+  ],
+  "removedFiles": [
+    "Runtime/Multiplayer/HeightLanObserver.cs",
+    "Runtime/Multiplayer/HeightLanTransport.cs",
+    "Runtime/Multiplayer/HeightRoomCertificate.cs",
+    "Runtime/XR/XRObserverPublisher.cs",
+    "Runtime/XR/XRPhoneObserverView.cs",
+    "Runtime/XR/XRWorkshopCardTracking.cs",
+    "Runtime/XR/ObserverAdapter/JrcObserverAdapter.cs"
+  ],
+  "removedClasses": [
+    "XRCardAlignment"
+  ],
+  "legacyReferenceAuditPassed": true,
+  "packageArchivesMatchSources": true,
+  "packages": [
+    {
+      "file": "com.jrc.xr-observer-0.2.0.tgz",
+      "bytes": 39773,
+      "sha256": "dab155ed7a039b0167a8ea6c7d6a15779572b28705284207e85adce0e08d1763",
+      "files": 86
+    },
+    {
+      "file": "com.jrc.xr-observer.tls-bouncycastle-0.2.0.tgz",
+      "bytes": 2545533,
+      "sha256": "9b0e83c866517e19774237a46003cb609af872d9507b7383bc7db9230dac853a",
+      "files": 30
+    },
+    {
+      "file": "com.jrc.xr-observer.arfoundation-0.2.0.tgz",
+      "bytes": 4178,
+      "sha256": "8a002c711748c77ca00863562b2282140194211b7039b1a74a442601bd4b7e16",
+      "files": 18
+    }
+  ],
+  "tests": {
+    "coreOnlyArchive": {
+      "result": "Passed",
+      "total": "19",
+      "passed": "19",
+      "failed": "0"
+    },
+    "networkArchive": {
+      "result": "Passed",
+      "total": "1",
+      "passed": "1",
+      "failed": "0"
+    },
+    "gameObserver": {
+      "passed": true,
+      "checks": 44
+    },
+    "voice": {
+      "passed": true,
+      "checks": 26
+    },
+    "roomEntry": {
+      "passed": true,
+      "checks": 18
+    },
+    "startup": {
+      "passed": true,
+      "checks": 34
+    },
+    "providers": {
+      "passed": true,
+      "checks": 7
+    },
+    "androidJava": {
+      "compiled": true,
+      "api": 36,
+      "sourceTarget": 8
+    }
+  },
+  "applicationBuildPerformed": false,
+  "deviceValidationPerformed": false,
+  "unchanged": [
+    "MR tabletop",
+    "headset UI layout, interaction and animation",
+    "phone UI construction",
+    "original three-second palm confirmation and reveal",
+    "four player seats, normal game discovery and room commands",
+    "printed reference image and QR content"
+  ],
+  "remainingProjectAdapters": [
+    "rocket geometry, liquid and VFX",
+    "Meadow landscape and seat colors",
+    "Rokid image library ownership / Quest native calibration",
+    "authenticated multiplayer membership and shared tabletop gameplay state"
+  ],
+  "limitations": [
+    "Device tracking accuracy, mixed headset/phone operation and performance need real-device validation.",
+    "Old APK/IPA and protocol-1 observer clients cannot be mixed with this protocol-2 source."
+  ],
+  "finalAudit": {
+    "projectSettingsByteUnchanged": true,
+    "dynamicFontAtlasRestored": true,
+    "phoneUIConstructionByteUnchanged": true,
+    "finalRuntimeAssemblyCompiled": true
+  }
+}

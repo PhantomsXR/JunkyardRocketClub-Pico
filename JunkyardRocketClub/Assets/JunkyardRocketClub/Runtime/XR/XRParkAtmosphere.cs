@@ -25,7 +25,9 @@ namespace JunkyardRocketClub
             foreach(var legacy in table.Session.GetComponentsInChildren<WorkshopAmbience>(true)){legacy.enabled=false;var old=legacy.GetComponent<AudioSource>();if(old)old.Stop();}
             AudioSource Source(string name,AudioClip clip,bool loop,float spatial)
             {
-                var go=new GameObject(name);go.transform.SetParent(table.Layout.playSpaceAnchor,false);var source=go.AddComponent<AudioSource>();source.playOnAwake=false;source.loop=loop;source.clip=clip;source.volume=0;source.spatialBlend=spatial;source.dopplerLevel=0;source.rolloffMode=AudioRolloffMode.Linear;source.minDistance=.25f;source.maxDistance=2.5f;source.priority=loop?220:200;return source;
+                // App suspend is handled below. A gameplay/replay listener pause
+                // must not freeze the shared world's continuous soundscape.
+                var go=new GameObject(name);go.transform.SetParent(table.Layout.playSpaceAnchor,false);var source=go.AddComponent<AudioSource>();source.playOnAwake=false;source.loop=loop;source.clip=clip;source.volume=0;source.spatialBlend=spatial;source.dopplerLevel=0;source.rolloffMode=AudioRolloffMode.Linear;source.minDistance=.25f;source.maxDistance=2.5f;source.priority=loop?220:200;source.ignoreListenerPause=true;return source;
             }
             Music=Source("Local club music · never networked",musicClip,true,0);Water=Source("Spatial pond and soft wind",waterClip,true,.85f);Birds=Source("Sparse forest bird",birdClip,false,1);
             Wind=Source("Wide Meadow breeze",soundscape?soundscape.wind:null,true,.20f);beds=new[]{Music,Water,Wind,Birds};
@@ -55,7 +57,7 @@ namespace JunkyardRocketClub
         ParticleSystem MakeParticles(string name,Vector3 point,int count,bool ambient)
         {
             var go=new GameObject(name);go.transform.SetParent(table.Layout.playSpaceAnchor,false);go.transform.position=point;if(!ambient)go.transform.rotation=Quaternion.Euler(-90,0,0);var particles=go.AddComponent<ParticleSystem>();particles.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);
-            var main=particles.main;main.playOnAwake=false;main.loop=ambient;main.duration=ambient?8:1;main.maxParticles=count;main.simulationSpace=ParticleSystemSimulationSpace.Local;main.startLifetime=ambient?new ParticleSystem.MinMaxCurve(4,7):new ParticleSystem.MinMaxCurve(.4f,.8f);main.startSpeed=ambient?.004f:.075f;main.startSize=ambient?.0013f:.0028f;main.startColor=ambient?new Color(1,.88f,.64f,.35f):new Color(.73f,.91f,1,.55f);main.gravityModifier=ambient?0:.025f;
+            var main=particles.main;main.playOnAwake=false;main.loop=ambient;main.useUnscaledTime=ambient;main.duration=ambient?8:1;main.maxParticles=count;main.simulationSpace=ParticleSystemSimulationSpace.Local;main.startLifetime=ambient?new ParticleSystem.MinMaxCurve(4,7):new ParticleSystem.MinMaxCurve(.4f,.8f);main.startSpeed=ambient?.004f:.075f;main.startSize=ambient?.0013f:.0028f;main.startColor=ambient?new Color(1,.88f,.64f,.35f):new Color(.73f,.91f,1,.55f);main.gravityModifier=ambient?0:.025f;
             var shape=particles.shape;shape.shapeType=ambient?ParticleSystemShapeType.Box:ParticleSystemShapeType.Cone;shape.scale=ambient?new Vector3(.56f,.14f,.40f):Vector3.one;shape.radius=.025f;shape.angle=18;
             var emission=particles.emission;emission.rateOverTime=0;
             var fade=particles.colorOverLifetime;fade.enabled=true;var gradient=new Gradient();gradient.SetKeys(new[]{new GradientColorKey(Color.white,0),new GradientColorKey(Color.white,1)},new[]{new GradientAlphaKey(0,0),new GradientAlphaKey(1,.2f),new GradientAlphaKey(0,1)});fade.color=gradient;
@@ -63,7 +65,7 @@ namespace JunkyardRocketClub
         }
         void Update()
         {
-            if(!initialized||!table||!table.Session||Music==null)return;if(arena&&dimensionRevision!=arena.DimensionRevision)RefreshDimensions();var session=table.Session;bool room=table.FreeRoom&&table.FreeRoom.Active;bool suspend=paused||!focused||session.IsPaused||room;
+            if(!initialized||!table||!table.Session||Music==null)return;if(arena&&dimensionRevision!=arena.DimensionRevision)RefreshDimensions();var session=table.Session;bool room=table.FreeRoom&&table.FreeRoom.Active;bool suspend=paused||(!focused&&!(Application.isEditor&&Application.runInBackground))||session.IsPaused||room;
             if(suspend!=Suspended){Suspended=suspend;foreach(var source in beds)if(suspend)source.Pause();else source.UnPause();}
             if(!suspend)foreach(var source in beds)if(source.loop&&source.clip&&source.enabled&&source.gameObject.activeInHierarchy&&!source.isPlaying)
             {
@@ -90,7 +92,7 @@ namespace JunkyardRocketClub
                 }
             }
             if(room&&LaunchSpray.isPlaying)LaunchSpray.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);
-            bool reduced=save?.uiReduceMotion==true;float t=Time.time;float weatherMotion=table.Weather?table.Weather.WindMotion:1;float windClock=table.Weather&&table.Weather.LocalWind.sqrMagnitude>.01f?table.Weather.PresentationTime:t;
+            bool reduced=save?.uiReduceMotion==true;float t=Time.unscaledTime;float weatherMotion=table.Weather?table.Weather.WindMotion:1;float windClock=table.Weather&&table.Weather.LocalWind.sqrMagnitude>.01f?table.Weather.PresentationTime:t;
             for(int i=0;i<windRotations.Length;i++)if(windSocks[i])windSocks[i].localRotation=windRotations[i]*(reduced?Quaternion.identity:Quaternion.Euler(0,Mathf.Sin(windClock*.75f+i*.6f)*5*weatherMotion,Mathf.Sin(windClock*1.7f+i)*3*weatherMotion));
             if(Pollen){if(reduced||suspend){if(Pollen.isPlaying)Pollen.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);}else if(!Pollen.isPlaying)Pollen.Play();}
             for(int i=0;i<padHalos.Length;i++){padHalos[i].enabled=!room&&(!arena||arena.SlotActive(i));var color=XRSharedArenaLayout.SeatColors[arena?arena.SeatId(i)-1:i];float pulse=!reduced&&session.phase==SessionPhase.Countdown&&i==0?.65f+.35f*Mathf.Sin(t*5):.40f;padHalos[i].sharedMaterial.color=Color.Lerp(new Color(.15f,.23f,.21f),color,pulse);}

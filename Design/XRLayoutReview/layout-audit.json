@@ -9,7 +9,7 @@
         {
             "id": "settings-1-1.00",
             "scale": 1.0,
-            "buttons": 11,
+            "buttons": 12,
             "findings": []
         },
         {
@@ -51,7 +51,7 @@
         {
             "id": "progression-1-1.00",
             "scale": 1.0,
-            "buttons": 13,
+            "buttons": 14,
             "findings": []
         },
         {
@@ -69,7 +69,7 @@
         {
             "id": "settings-1-1.25",
             "scale": 1.25,
-            "buttons": 11,
+            "buttons": 12,
             "findings": []
         },
         {
@@ -111,7 +111,7 @@
         {
             "id": "progression-1-1.25",
             "scale": 1.25,
-            "buttons": 13,
+            "buttons": 14,
             "findings": []
         },
         {
@@ -129,7 +129,7 @@
         {
             "id": "settings-1-1.50",
             "scale": 1.5,
-            "buttons": 11,
+            "buttons": 12,
             "findings": []
         },
         {
@@ -171,7 +171,7 @@
         {
             "id": "progression-1-1.50",
             "scale": 1.5,
-            "buttons": 13,
+            "buttons": 14,
             "findings": []
         },
         {
@@ -231,7 +231,7 @@
         {
             "id": "flight-archive",
             "scale": 1.0,
-            "buttons": 12,
+            "buttons": 11,
             "findings": []
         },
         {
@@ -361,33 +361,9 @@
             "findings": []
         },
         {
-            "id": "friend-lobby-2-players",
-            "scale": 1.0,
-            "buttons": 4,
-            "findings": []
-        },
-        {
-            "id": "friend-lobby-3-players",
-            "scale": 1.0,
-            "buttons": 4,
-            "findings": []
-        },
-        {
-            "id": "friend-lobby-4-players",
-            "scale": 1.0,
-            "buttons": 4,
-            "findings": []
-        },
-        {
-            "id": "friend-members",
-            "scale": 1.0,
-            "buttons": 5,
-            "findings": []
-        },
-        {
             "id": "friend-rules",
             "scale": 1.0,
-            "buttons": 5,
+            "buttons": 1,
             "findings": []
         },
         {
@@ -405,7 +381,7 @@
         {
             "id": "friend-closed",
             "scale": 1.0,
-            "buttons": 2,
+            "buttons": 1,
             "findings": []
         }
     ],

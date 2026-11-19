@@ -1,0 +1,107 @@
+--------- beginning of crash
+11-10 20:17:38.632  1400  1400 F linker  : CANNOT LINK EXECUTABLE "xtra-daemon": library "vendor.qti.hardware.qccsyshal@1.1.so" not found: needed by /vendor/lib64/libqcc_file_agent.so in namespace (default)
+11-10 20:17:38.641  1510  1510 F linker  : CANNOT LINK EXECUTABLE "xtra-daemon": library "vendor.qti.hardware.qccsyshal@1.1.so" not found: needed by /vendor/lib64/libqcc_file_agent.so in namespace (default)
+11-10 20:17:38.648  1517  1517 F linker  : CANNOT LINK EXECUTABLE "xtra-daemon": library "vendor.qti.hardware.qccsyshal@1.1.so" not found: needed by /vendor/lib64/libqcc_file_agent.so in namespace (default)
+11-10 20:17:38.655  1526  1526 F linker  : CANNOT LINK EXECUTABLE "xtra-daemon": library "vendor.qti.hardware.qccsyshal@1.1.so" not found: needed by /vendor/lib64/libqcc_file_agent.so in namespace (default)
+11-10 20:17:38.678  1539  1539 F linker  : CANNOT LINK EXECUTABLE "xtra-daemon": library "vendor.qti.hardware.qccsyshal@1.1.so" not found: needed by /vendor/lib64/libqcc_file_agent.so in namespace (default)
+11-10 20:17:38.697  1557  1557 F linker  : CANNOT LINK EXECUTABLE "xtra-daemon": library "vendor.qti.hardware.qccsyshal@1.1.so" not found: needed by /vendor/lib64/libqcc_file_agent.so in namespace (default)
+11-14 15:17:43.748 25374 25397 F libc    : Fatal signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x7b80343010 in tid 25397 (Unity Main Thre), pid 25374 (rocket.workshop)
+11-14 15:17:44.036 25497 25497 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+11-14 15:17:44.036 25497 25497 F DEBUG   : Build fingerprint: 'Rokid/stationPro/stationPro:12/SKQ1.221224.001/3.30.003-20250120-800201:user/dev-keys'
+11-14 15:17:44.036 25497 25497 F DEBUG   : Revision: '0'
+11-14 15:17:44.036 25497 25497 F DEBUG   : ABI: 'arm64'
+11-14 15:17:44.036 25497 25497 F DEBUG   : Timestamp: 2026-11-14 15:17:43.895572250+0800
+11-14 15:17:44.036 25497 25497 F DEBUG   : Process uptime: 96s
+11-14 15:17:44.036 25497 25497 F DEBUG   : Cmdline: club.junkyardrocket.workshop
+11-14 15:17:44.036 25497 25497 F DEBUG   : pid: 25374, tid: 25397, name: Unity Main Thre  >>> club.junkyardrocket.workshop <<<
+11-14 15:17:44.036 25497 25497 F DEBUG   : uid: 10139
+11-14 15:17:44.036 25497 25497 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x7b80343010
+11-14 15:17:44.036 25497 25497 F DEBUG   :     x0  0000007b7bcab54c  x1  0000007b7bcab54c  x2  0000007ad0522030  x3  0000007827d168b8
+11-14 15:17:44.036 25497 25497 F DEBUG   :     x4  0000000000080000  x5  b40000756f2dd000  x6  0000000000000000  x7  0000000000000000
+11-14 15:17:44.036 25497 25497 F DEBUG   :     x8  0000007b80343010  x9  0000000000000000  x10 0000000000000000  x11 000000000000015c
+11-14 15:17:44.036 25497 25497 F DEBUG   :     x12 b400007caae1eac8  x13 0000000000000000  x14 000000000000a429  x15 0000000000000000
+11-14 15:17:44.036 25497 25497 F DEBUG   :     x16 0000007b803f97e0  x17 0000007b7bc0bc00  x18 0000000000000028  x19 0000007827d16a20
+11-14 15:17:44.036 25497 25497 F DEBUG   :     x20 0000007b8001e018  x21 0000007b8001e560  x22 00000000aae1eac8  x23 000000000000001d
+11-14 15:17:44.036 25497 25497 F DEBUG   :     x24 0000007827d169f0  x25 000000000000001d  x26 000000000000015c  x27 0000000000010c39
+11-14 15:17:44.036 25497 25497 F DEBUG   :     x28 00000000aae1eac8  x29 0000007827d16920
+11-14 15:17:44.036 25497 25497 F DEBUG   :     lr  00000078412b0fcc  sp  0000007827d168f0  pc  00000078412b0fe4  pst 0000000080001000
+11-14 15:17:44.036 25497 25497 F DEBUG   : backtrace:
+11-14 15:17:44.036 25497 25497 F DEBUG   :       #00 pc 000000000002ffe4  /system/lib64/libxrbi-sdk.so (rokid::XRBISClient::compareAnchorArray(unsigned int, unsigned int*, unsigned int, unsigned int*, std::__1::vector<rokid::XRBIS::Anchor*, std::__1::allocator<rokid::XRBIS::Anchor*> >&, std::__1::vector<rokid::XRBIS::Anchor*, std::__1::allocator<rokid::XRBIS::Anchor*> >&, std::__1::vector<long, std::__1::allocator<long> >&)+140) (BuildId: 1952dc3a12365f098d0a15a792cf0b05)
+11-14 15:17:44.036 25497 25497 F DEBUG   :       #01 pc 0000000000021d30  /system/lib64/libxrbi-sdk.so (rokid::XRBISClient::anchorAcquireChanges(std::__1::vector<rokid::XRBIS::Anchor*, std::__1::allocator<rokid::XRBIS::Anchor*> >&, std::__1::vector<rokid::XRBIS::Anchor*, std::__1::allocator<rokid::XRBIS::Anchor*> >&, std::__1::vector<long, std::__1::allocator<long> >&)+332) (BuildId: 1952dc3a12365f098d0a15a792cf0b05)
+11-14 15:17:44.036 25497 25497 F DEBUG   :       #02 pc 000000000000a130  /system/lib64/libxrbi-runtime.so (anchorAcquireChanges(RokidAnchorArray*, RokidAnchorArray*, RokidIdArray*, int*)+120) (BuildId: a0b6fe07a4532ef9a825075e9c0a4441)
+11-14 15:17:44.036 25497 25497 F DEBUG   :       #03 pc 00000000000acc08  /system/app/RokidOpenxrRuntime/lib/arm64/libopenxr_rokid.so (BuildId: afb3b880697594c4ac98f1dc93285992dce8e1fc)
+11-14 15:17:44.036 25497 25497 F DEBUG   :       #04 pc 0000000000044438  /system/app/RokidOpenxrRuntime/lib/arm64/libopenxr_rokid.so (BuildId: afb3b880697594c4ac98f1dc93285992dce8e1fc)
+11-14 15:17:44.036 25497 25497 F DEBUG   :       #05 pc 00000000000440f0  /data/app/~~aFkv9Ye-_gBnoO1EW5ONlg==/club.junkyardrocket.workshop-BB1q-t0hzpKV2xAsRqxN7g==/lib/arm64/librokid_openxr_api.so (RKAnchorAcquireChanges(XrRokidAnchorArrayExt*, XrRokidAnchorArrayExt*, XrRokidAnchorIdArrayExt*, int*, long*)+80) (BuildId: 363b4ce65ff84fba17e9159b2d7fe3b2c33605a2)
+11-14 15:17:44.036 25497 25497 F DEBUG   :       #06 pc 000000000003d2c4  /data/app/~~aFkv9Ye-_gBnoO1EW5ONlg==/club.junkyardrocket.workshop-BB1q-t0hzpKV2xAsRqxN7g==/lib/arm64/librokid_openxr_api.so (AnchorTracking_AcquireChanges+120) (BuildId: 363b4ce65ff84fba17e9159b2d7fe3b2c33605a2)
+11-14 15:17:44.036 25497 25497 F DEBUG   :       #07 pc 000000000487e7c4  /data/app/~~aFkv9Ye-_gBnoO1EW5ONlg==/club.junkyardrocket.workshop-BB1q-t0hzpKV2xAsRqxN7g==/lib/arm64/libil2cpp.so (BuildId: 0f70929117337d4d21da0a0cc98f1a83349457ef)
+11-14 15:17:44.037 25497 25497 F DEBUG   :       #08 pc 000000000487e5c4  /data/app/~~aFkv9Ye-_gBnoO1EW5ONlg==/club.junkyardrocket.workshop-BB1q-t0hzpKV2xAsRqxN7g==/lib/arm64/libil2cpp.so (BuildId: 0f70929117337d4d21da0a0cc98f1a83349457ef)
+11-14 15:17:44.037 25497 25497 F DEBUG   :       #09 pc 0000000005296924  /data/app/~~aFkv9Ye-_gBnoO1EW5ONlg==/club.junkyardrocket.workshop-BB1q-t0hzpKV2xAsRqxN7g==/lib/arm64/libil2cpp.so (BuildId: 0f70929117337d4d21da0a0cc98f1a83349457ef)
+11-14 15:17:44.037 25497 25497 F DEBUG   :       #10 pc 00000000040c4554  /data/app/~~aFkv9Ye-_gBnoO1EW5ONlg==/club.junkyardrocket.workshop-BB1q-t0hzpKV2xAsRqxN7g==/lib/arm64/libil2cpp.so (BuildId: 0f70929117337d4d21da0a0cc98f1a83349457ef)
+11-14 15:17:44.037 25497 25497 F DEBUG   :       #11 pc 00000000024a4620  /data/app/~~aFkv9Ye-_gBnoO1EW5ONlg==/club.junkyardrocket.workshop-BB1q-t0hzpKV2xAsRqxN7g==/lib/arm64/libil2cpp.so (BuildId: 0f70929117337d4d21da0a0cc98f1a83349457ef)
+11-14 15:17:44.038 25497 25497 F DEBUG   :       #12 pc 00000000024a41ac  /data/app/~~aFkv9Ye-_gBnoO1EW5ONlg==/club.junkyardrocket.workshop-BB1q-t0hzpKV2xAsRqxN7g==/lib/arm64/libil2cpp.so (BuildId: 0f70929117337d4d21da0a0cc98f1a83349457ef)
+11-14 15:17:44.038 25497 25497 F DEBUG   :       #13 pc 000000000127db0c  /data/app/~~aFkv9Ye-_gBnoO1EW5ONlg==/club.junkyardrocket.workshop-BB1q-t0hzpKV2xAsRqxN7g==/lib/arm64/libunity.so (BuildId: 229045bb5b1398ca)
+11-14 15:17:44.038 25497 25497 F DEBUG   :       #14 pc 000000000127cb7c  /data/app/~~aFkv9Ye-_gBnoO1EW5ONlg==/club.junkyardrocket.workshop-BB1q-t0hzpKV2xAsRqxN7g==/lib/arm64/libunity.so (BuildId: 229045bb5b1398ca)
+11-14 15:17:44.038 25497 25497 F DEBUG   :       #15 pc 0000000001025c80  /data/app/~~aFkv9Ye-_gBnoO1EW5ONlg==/club.junkyardrocket.workshop-BB1q-t0hzpKV2xAsRqxN7g==/lib/arm64/libunity.so (BuildId: 229045bb5b1398ca)
+11-14 15:17:44.038 25497 25497 F DEBUG   :       #16 pc 0000000000da008c  /data/app/~~aFkv9Ye-_gBnoO1EW5ONlg==/club.junkyardrocket.workshop-BB1q-t0hzpKV2xAsRqxN7g==/lib/arm64/libunity.so (BuildId: 229045bb5b1398ca)
+11-14 15:17:44.038 25497 25497 F DEBUG   :       #17 pc 0000000000ee6b2c  /data/app/~~aFkv9Ye-_gBnoO1EW5ONlg==/club.junkyardrocket.workshop-BB1q-t0hzpKV2xAsRqxN7g==/lib/arm64/libunity.so (BuildId: 229045bb5b1398ca)
+11-14 15:17:44.038 25497 25497 F DEBUG   :       #18 pc 0000000000ed8ccc  /data/app/~~aFkv9Ye-_gBnoO1EW5ONlg==/club.junkyardrocket.workshop-BB1q-t0hzpKV2xAsRqxN7g==/lib/arm64/libunity.so (BuildId: 229045bb5b1398ca)
+11-14 15:17:44.038 25497 25497 F DEBUG   :       #19 pc 0000000000ed8d38  /data/app/~~aFkv9Ye-_gBnoO1EW5ONlg==/club.junkyardrocket.workshop-BB1q-t0hzpKV2xAsRqxN7g==/lib/arm64/libunity.so (BuildId: 229045bb5b1398ca)
+11-14 15:17:44.038 25497 25497 F DEBUG   :       #20 pc 0000000000ed8fa0  /data/app/~~aFkv9Ye-_gBnoO1EW5ONlg==/club.junkyardrocket.workshop-BB1q-t0hzpKV2xAsRqxN7g==/lib/arm64/libunity.so (BuildId: 229045bb5b1398ca)
+11-14 15:17:44.038 25497 25497 F DEBUG   :       #21 pc 00000000011a8784  /data/app/~~aFkv9Ye-_gBnoO1EW5ONlg==/club.junkyardrocket.workshop-BB1q-t0hzpKV2xAsRqxN7g==/lib/arm64/libunity.so (BuildId: 229045bb5b1398ca)
+11-14 15:17:44.038 25497 25497 F DEBUG   :       #22 pc 00000000011b06b0  /data/app/~~aFkv9Ye-_gBnoO1EW5ONlg==/club.junkyardrocket.workshop-BB1q-t0hzpKV2xAsRqxN7g==/lib/arm64/libunity.so (BuildId: 229045bb5b1398ca)
+11-14 15:17:44.038 25497 25497 F DEBUG   :       #23 pc 000000000001726c  /data/app/~~aFkv9Ye-_gBnoO1EW5ONlg==/club.junkyardrocket.workshop-BB1q-t0hzpKV2xAsRqxN7g==/lib/arm64/libgame.so (Unity::UnityApplication::Loop()+440) (BuildId: 055ad3778e5d441a97774fb864353d20f14cc991)
+11-14 15:17:44.038 25497 25497 F DEBUG   :       #24 pc 0000000000019698  /data/app/~~aFkv9Ye-_gBnoO1EW5ONlg==/club.junkyardrocket.workshop-BB1q-t0hzpKV2xAsRqxN7g==/lib/arm64/libgame.so (MainLoop(android_app*)+60) (BuildId: 055ad3778e5d441a97774fb864353d20f14cc991)
+11-14 15:17:44.038 25497 25497 F DEBUG   :       #25 pc 0000000000019744  /data/app/~~aFkv9Ye-_gBnoO1EW5ONlg==/club.junkyardrocket.workshop-BB1q-t0hzpKV2xAsRqxN7g==/lib/arm64/libgame.so (android_main+116) (BuildId: 055ad3778e5d441a97774fb864353d20f14cc991)
+11-14 15:17:44.038 25497 25497 F DEBUG   :       #26 pc 00000000000218f4  /data/app/~~aFkv9Ye-_gBnoO1EW5ONlg==/club.junkyardrocket.workshop-BB1q-t0hzpKV2xAsRqxN7g==/lib/arm64/libgame.so (BuildId: 055ad3778e5d441a97774fb864353d20f14cc991)
+11-14 15:17:44.038 25497 25497 F DEBUG   :       #27 pc 00000000000b6a24  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+264) (BuildId: b8b950f00e4a1dc4bcce15e3e72d8885)
+11-14 15:17:44.038 25497 25497 F DEBUG   :       #28 pc 00000000000532bc  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+68) (BuildId: b8b950f00e4a1dc4bcce15e3e72d8885)
+11-14 15:18:26.584 25596 25619 F libc    : Fatal signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x7b80343020 in tid 25619 (Unity Main Thre), pid 25596 (rocket.workshop)
+11-14 15:18:26.840 25709 25709 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+11-14 15:18:26.840 25709 25709 F DEBUG   : Build fingerprint: 'Rokid/stationPro/stationPro:12/SKQ1.221224.001/3.30.003-20250120-800201:user/dev-keys'
+11-14 15:18:26.840 25709 25709 F DEBUG   : Revision: '0'
+11-14 15:18:26.840 25709 25709 F DEBUG   : ABI: 'arm64'
+11-14 15:18:26.840 25709 25709 F DEBUG   : Timestamp: 2026-11-14 15:18:26.704327182+0800
+11-14 15:18:26.840 25709 25709 F DEBUG   : Process uptime: 32s
+11-14 15:18:26.840 25709 25709 F DEBUG   : Cmdline: club.junkyardrocket.workshop
+11-14 15:18:26.840 25709 25709 F DEBUG   : pid: 25596, tid: 25619, name: Unity Main Thre  >>> club.junkyardrocket.workshop <<<
+11-14 15:18:26.840 25709 25709 F DEBUG   : uid: 10139
+11-14 15:18:26.840 25709 25709 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x7b80343020
+11-14 15:18:26.840 25709 25709 F DEBUG   :     x0  0000007b7bcaa18c  x1  0000007b7bcaa18c  x2  0000007ad0522030  x3  000000782cf088b8
+11-14 15:18:26.840 25709 25709 F DEBUG   :     x4  0000000000080000  x5  b4000075910db000  x6  0000000000000000  x7  0000000000000000
+11-14 15:18:26.840 25709 25709 F DEBUG   :     x8  0000007b80343020  x9  0000000000000000  x10 0000000000000000  x11 0000000000000168
+11-14 15:18:26.840 25709 25709 F DEBUG   :     x12 b400007caae1eb60  x13 0000000000000000  x14 3fc8197a3ca7c61e  x15 3fc8197a3ca7c61e
+11-14 15:18:26.840 25709 25709 F DEBUG   :     x16 0000007b803f97e0  x17 0000007b7bc0bc00  x18 0000000000000028  x19 000000782cf08a20
+11-14 15:18:26.840 25709 25709 F DEBUG   :     x20 0000007b8001c018  x21 0000007b8001c590  x22 00000000aae1eb60  x23 000000000000001e
+11-14 15:18:26.840 25709 25709 F DEBUG   :     x24 000000782cf089f0  x25 000000000000001e  x26 0000000000000168  x27 0000000000010ce3
+11-14 15:18:26.840 25709 25709 F DEBUG   :     x28 00000000aae1eb60  x29 000000782cf08920
+11-14 15:18:26.840 25709 25709 F DEBUG   :     lr  00000078412b0fcc  sp  000000782cf088f0  pc  00000078412b0fe4  pst 0000000080001000
+11-14 15:18:26.840 25709 25709 F DEBUG   : backtrace:
+11-14 15:18:26.840 25709 25709 F DEBUG   :       #00 pc 000000000002ffe4  /system/lib64/libxrbi-sdk.so (rokid::XRBISClient::compareAnchorArray(unsigned int, unsigned int*, unsigned int, unsigned int*, std::__1::vector<rokid::XRBIS::Anchor*, std::__1::allocator<rokid::XRBIS::Anchor*> >&, std::__1::vector<rokid::XRBIS::Anchor*, std::__1::allocator<rokid::XRBIS::Anchor*> >&, std::__1::vector<long, std::__1::allocator<long> >&)+140) (BuildId: 1952dc3a12365f098d0a15a792cf0b05)
+11-14 15:18:26.840 25709 25709 F DEBUG   :       #01 pc 0000000000021d30  /system/lib64/libxrbi-sdk.so (rokid::XRBISClient::anchorAcquireChanges(std::__1::vector<rokid::XRBIS::Anchor*, std::__1::allocator<rokid::XRBIS::Anchor*> >&, std::__1::vector<rokid::XRBIS::Anchor*, std::__1::allocator<rokid::XRBIS::Anchor*> >&, std::__1::vector<long, std::__1::allocator<long> >&)+332) (BuildId: 1952dc3a12365f098d0a15a792cf0b05)
+11-14 15:18:26.840 25709 25709 F DEBUG   :       #02 pc 000000000000a130  /system/lib64/libxrbi-runtime.so (anchorAcquireChanges(RokidAnchorArray*, RokidAnchorArray*, RokidIdArray*, int*)+120) (BuildId: a0b6fe07a4532ef9a825075e9c0a4441)
+11-14 15:18:26.840 25709 25709 F DEBUG   :       #03 pc 00000000000acc08  /system/app/RokidOpenxrRuntime/lib/arm64/libopenxr_rokid.so (BuildId: afb3b880697594c4ac98f1dc93285992dce8e1fc)
+11-14 15:18:26.840 25709 25709 F DEBUG   :       #04 pc 0000000000044438  /system/app/RokidOpenxrRuntime/lib/arm64/libopenxr_rokid.so (BuildId: afb3b880697594c4ac98f1dc93285992dce8e1fc)
+11-14 15:18:26.840 25709 25709 F DEBUG   :       #05 pc 00000000000440f0  /data/app/~~aFkv9Ye-_gBnoO1EW5ONlg==/club.junkyardrocket.workshop-BB1q-t0hzpKV2xAsRqxN7g==/lib/arm64/librokid_openxr_api.so (RKAnchorAcquireChanges(XrRokidAnchorArrayExt*, XrRokidAnchorArrayExt*, XrRokidAnchorIdArrayExt*, int*, long*)+80) (BuildId: 363b4ce65ff84fba17e9159b2d7fe3b2c33605a2)
+11-14 15:18:26.840 25709 25709 F DEBUG   :       #06 pc 000000000003d2c4  /data/app/~~aFkv9Ye-_gBnoO1EW5ONlg==/club.junkyardrocket.workshop-BB1q-t0hzpKV2xAsRqxN7g==/lib/arm64/librokid_openxr_api.so (AnchorTracking_AcquireChanges+120) (BuildId: 363b4ce65ff84fba17e9159b2d7fe3b2c33605a2)
+11-14 15:18:26.840 25709 25709 F DEBUG   :       #07 pc 000000000487e7c4  /data/app/~~aFkv9Ye-_gBnoO1EW5ONlg==/club.junkyardrocket.workshop-BB1q-t0hzpKV2xAsRqxN7g==/lib/arm64/libil2cpp.so (BuildId: 0f70929117337d4d21da0a0cc98f1a83349457ef)
+11-14 15:18:26.844 25709 25709 F DEBUG   :       #08 pc 000000000487e5c4  /data/app/~~aFkv9Ye-_gBnoO1EW5ONlg==/club.junkyardrocket.workshop-BB1q-t0hzpKV2xAsRqxN7g==/lib/arm64/libil2cpp.so (BuildId: 0f70929117337d4d21da0a0cc98f1a83349457ef)
+11-14 15:18:26.844 25709 25709 F DEBUG   :       #09 pc 0000000005296924  /data/app/~~aFkv9Ye-_gBnoO1EW5ONlg==/club.junkyardrocket.workshop-BB1q-t0hzpKV2xAsRqxN7g==/lib/arm64/libil2cpp.so (BuildId: 0f70929117337d4d21da0a0cc98f1a83349457ef)
+11-14 15:18:26.844 25709 25709 F DEBUG   :       #10 pc 00000000040c4554  /data/app/~~aFkv9Ye-_gBnoO1EW5ONlg==/club.junkyardrocket.workshop-BB1q-t0hzpKV2xAsRqxN7g==/lib/arm64/libil2cpp.so (BuildId: 0f70929117337d4d21da0a0cc98f1a83349457ef)
+11-14 15:18:26.844 25709 25709 F DEBUG   :       #11 pc 00000000024a4620  /data/app/~~aFkv9Ye-_gBnoO1EW5ONlg==/club.junkyardrocket.workshop-BB1q-t0hzpKV2xAsRqxN7g==/lib/arm64/libil2cpp.so (BuildId: 0f70929117337d4d21da0a0cc98f1a83349457ef)
+11-14 15:18:26.844 25709 25709 F DEBUG   :       #12 pc 00000000024a41ac  /data/app/~~aFkv9Ye-_gBnoO1EW5ONlg==/club.junkyardrocket.workshop-BB1q-t0hzpKV2xAsRqxN7g==/lib/arm64/libil2cpp.so (BuildId: 0f70929117337d4d21da0a0cc98f1a83349457ef)
+11-14 15:18:26.844 25709 25709 F DEBUG   :       #13 pc 000000000127db0c  /data/app/~~aFkv9Ye-_gBnoO1EW5ONlg==/club.junkyardrocket.workshop-BB1q-t0hzpKV2xAsRqxN7g==/lib/arm64/libunity.so (BuildId: 229045bb5b1398ca)
+11-14 15:18:26.844 25709 25709 F DEBUG   :       #14 pc 000000000127cb7c  /data/app/~~aFkv9Ye-_gBnoO1EW5ONlg==/club.junkyardrocket.workshop-BB1q-t0hzpKV2xAsRqxN7g==/lib/arm64/libunity.so (BuildId: 229045bb5b1398ca)
+11-14 15:18:26.844 25709 25709 F DEBUG   :       #15 pc 0000000001025c80  /data/app/~~aFkv9Ye-_gBnoO1EW5ONlg==/club.junkyardrocket.workshop-BB1q-t0hzpKV2xAsRqxN7g==/lib/arm64/libunity.so (BuildId: 229045bb5b1398ca)
+11-14 15:18:26.844 25709 25709 F DEBUG   :       #16 pc 0000000000da008c  /data/app/~~aFkv9Ye-_gBnoO1EW5ONlg==/club.junkyardrocket.workshop-BB1q-t0hzpKV2xAsRqxN7g==/lib/arm64/libunity.so (BuildId: 229045bb5b1398ca)
+11-14 15:18:26.844 25709 25709 F DEBUG   :       #17 pc 0000000000ee6b2c  /data/app/~~aFkv9Ye-_gBnoO1EW5ONlg==/club.junkyardrocket.workshop-BB1q-t0hzpKV2xAsRqxN7g==/lib/arm64/libunity.so (BuildId: 229045bb5b1398ca)
+11-14 15:18:26.844 25709 25709 F DEBUG   :       #18 pc 0000000000ed8ccc  /data/app/~~aFkv9Ye-_gBnoO1EW5ONlg==/club.junkyardrocket.workshop-BB1q-t0hzpKV2xAsRqxN7g==/lib/arm64/libunity.so (BuildId: 229045bb5b1398ca)
+11-14 15:18:26.844 25709 25709 F DEBUG   :       #19 pc 0000000000ed8d38  /data/app/~~aFkv9Ye-_gBnoO1EW5ONlg==/club.junkyardrocket.workshop-BB1q-t0hzpKV2xAsRqxN7g==/lib/arm64/libunity.so (BuildId: 229045bb5b1398ca)
+11-14 15:18:26.844 25709 25709 F DEBUG   :       #20 pc 0000000000ed8fa0  /data/app/~~aFkv9Ye-_gBnoO1EW5ONlg==/club.junkyardrocket.workshop-BB1q-t0hzpKV2xAsRqxN7g==/lib/arm64/libunity.so (BuildId: 229045bb5b1398ca)
+11-14 15:18:26.844 25709 25709 F DEBUG   :       #21 pc 00000000011a8784  /data/app/~~aFkv9Ye-_gBnoO1EW5ONlg==/club.junkyardrocket.workshop-BB1q-t0hzpKV2xAsRqxN7g==/lib/arm64/libunity.so (BuildId: 229045bb5b1398ca)
+11-14 15:18:26.844 25709 25709 F DEBUG   :       #22 pc 00000000011b06b0  /data/app/~~aFkv9Ye-_gBnoO1EW5ONlg==/club.junkyardrocket.workshop-BB1q-t0hzpKV2xAsRqxN7g==/lib/arm64/libunity.so (BuildId: 229045bb5b1398ca)
+11-14 15:18:26.844 25709 25709 F DEBUG   :       #23 pc 000000000001726c  /data/app/~~aFkv9Ye-_gBnoO1EW5ONlg==/club.junkyardrocket.workshop-BB1q-t0hzpKV2xAsRqxN7g==/lib/arm64/libgame.so (Unity::UnityApplication::Loop()+440) (BuildId: 055ad3778e5d441a97774fb864353d20f14cc991)
+11-14 15:18:26.844 25709 25709 F DEBUG   :       #24 pc 0000000000019698  /data/app/~~aFkv9Ye-_gBnoO1EW5ONlg==/club.junkyardrocket.workshop-BB1q-t0hzpKV2xAsRqxN7g==/lib/arm64/libgame.so (MainLoop(android_app*)+60) (BuildId: 055ad3778e5d441a97774fb864353d20f14cc991)
+11-14 15:18:26.844 25709 25709 F DEBUG   :       #25 pc 0000000000019744  /data/app/~~aFkv9Ye-_gBnoO1EW5ONlg==/club.junkyardrocket.workshop-BB1q-t0hzpKV2xAsRqxN7g==/lib/arm64/libgame.so (android_main+116) (BuildId: 055ad3778e5d441a97774fb864353d20f14cc991)
+11-14 15:18:26.844 25709 25709 F DEBUG   :       #26 pc 00000000000218f4  /data/app/~~aFkv9Ye-_gBnoO1EW5ONlg==/club.junkyardrocket.workshop-BB1q-t0hzpKV2xAsRqxN7g==/lib/arm64/libgame.so (BuildId: 055ad3778e5d441a97774fb864353d20f14cc991)
+11-14 15:18:26.844 25709 25709 F DEBUG   :       #27 pc 00000000000b6a24  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+264) (BuildId: b8b950f00e4a1dc4bcce15e3e72d8885)
+11-14 15:18:26.844 25709 25709 F DEBUG   :       #28 pc 00000000000532bc  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+68) (BuildId: b8b950f00e4a1dc4bcce15e3e72d8885)

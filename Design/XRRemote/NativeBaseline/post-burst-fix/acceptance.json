@@ -1,0 +1,241 @@
+{
+  "installedUpdateTime": "2026-11-17 22:13:11",
+  "clientSampleSeconds": 25.033,
+  "host": {
+    "samples": 1199,
+    "cpuFrameMs": {
+      "mean": 15.702198415346121,
+      "p95": 20.88417,
+      "max": 34.93859
+    },
+    "gpuPrepareMs": {
+      "mean": 3.276659574645538,
+      "p95": 6.75667,
+      "max": 18.16196
+    },
+    "codecMs": {
+      "mean": 2.702767631359466,
+      "p95": 3.28225,
+      "max": 3.56275
+    },
+    "outputWaitMs": {
+      "mean": 0.5872489241034196,
+      "p95": 1.08108,
+      "max": 2.51842
+    },
+    "totalMs": {
+      "mean": 6.566674520433695,
+      "p95": 10.37529,
+      "max": 21.49738
+    },
+    "encodedFps": 59.905451396076984
+  },
+  "client": {
+    "samples": 6,
+    "from": "11-17 22:18:32.967",
+    "to": "11-17 22:18:58.000",
+    "ranges": {
+      "receivedFps": {
+        "min": 59.1,
+        "mean": 59.766666666666666,
+        "max": 60.7
+      },
+      "fedFps": {
+        "min": 59.1,
+        "mean": 59.766666666666666,
+        "max": 60.7
+      },
+      "decodedFps": {
+        "min": 59.1,
+        "mean": 59.766666666666666,
+        "max": 60.7
+      },
+      "textureFps": {
+        "min": 46.5,
+        "mean": 47.31666666666666,
+        "max": 48.5
+      },
+      "rttMs": {
+        "min": 24.5,
+        "mean": 45.66666666666667,
+        "max": 113.7
+      },
+      "trackingToTextureMs": {
+        "min": 47.6,
+        "mean": 68.35,
+        "max": 149.0
+      }
+    },
+    "counterDeltas": {
+      "rtpLost": 0.0,
+      "receiveDrops": 0.0,
+      "feedRejected": 0.0
+    },
+    "nativeCounterDeltas": {
+      "accepted": 1496,
+      "submitted": 1496,
+      "decoded": 1496,
+      "discardedOutputs": 77,
+      "queueResets": 0,
+      "latched": 1183
+    },
+    "data": [
+      {
+        "receivedFps": 59.8,
+        "fedFps": 59.8,
+        "textureFps": 47.6,
+        "decodedFps": 59.8,
+        "rtpLost": 31.0,
+        "receiveDrops": 11.0,
+        "feedRejected": 0.0,
+        "rttMs": 33.2,
+        "trackingToTextureMs": 48.5,
+        "decoder": {
+          "accepted": 8988,
+          "submitted": 8988,
+          "decoded": 8987,
+          "discardedOutputs": 441,
+          "queueResets": 0,
+          "latched": 6980,
+          "queueMs": 0.06276,
+          "decodeMs": 17.207032,
+          "renderWaitMs": 2.301458
+        },
+        "at": "11-17 22:18:32.967"
+      },
+      {
+        "receivedFps": 59.3,
+        "fedFps": 59.3,
+        "textureFps": 48.5,
+        "decodedFps": 59.3,
+        "rtpLost": 31.0,
+        "receiveDrops": 11.0,
+        "feedRejected": 0.0,
+        "rttMs": 113.7,
+        "trackingToTextureMs": 47.7,
+        "decoder": {
+          "accepted": 9285,
+          "submitted": 9285,
+          "decoded": 9284,
+          "discardedOutputs": 448,
+          "queueResets": 0,
+          "latched": 7223,
+          "queueMs": 0.081979,
+          "decodeMs": 16.785781,
+          "renderWaitMs": 4.44875
+        },
+        "at": "11-17 22:18:37.977"
+      },
+      {
+        "receivedFps": 60.7,
+        "fedFps": 60.7,
+        "textureFps": 47.9,
+        "decodedFps": 60.7,
+        "rtpLost": 31.0,
+        "receiveDrops": 11.0,
+        "feedRejected": 0.0,
+        "rttMs": 27.0,
+        "trackingToTextureMs": 60.8,
+        "decoder": {
+          "accepted": 9589,
+          "submitted": 9589,
+          "decoded": 9588,
+          "discardedOutputs": 467,
+          "queueResets": 0,
+          "latched": 7463,
+          "queueMs": 0.042448,
+          "decodeMs": 21.754687,
+          "renderWaitMs": 3.363854
+        },
+        "at": "11-17 22:18:42.983"
+      },
+      {
+        "receivedFps": 59.8,
+        "fedFps": 59.8,
+        "textureFps": 46.6,
+        "decodedFps": 59.8,
+        "rtpLost": 31.0,
+        "receiveDrops": 11.0,
+        "feedRejected": 0.0,
+        "rttMs": 43.6,
+        "trackingToTextureMs": 149.0,
+        "decoder": {
+          "accepted": 9888,
+          "submitted": 9888,
+          "decoded": 9887,
+          "discardedOutputs": 485,
+          "queueResets": 0,
+          "latched": 7696,
+          "queueMs": 0.06651,
+          "decodeMs": 110.038906,
+          "renderWaitMs": 3.265521
+        },
+        "at": "11-17 22:18:47.984"
+      },
+      {
+        "receivedFps": 59.1,
+        "fedFps": 59.1,
+        "textureFps": 46.8,
+        "decodedFps": 59.1,
+        "rtpLost": 31.0,
+        "receiveDrops": 11.0,
+        "feedRejected": 0.0,
+        "rttMs": 24.5,
+        "trackingToTextureMs": 47.6,
+        "decoder": {
+          "accepted": 10184,
+          "submitted": 10184,
+          "decoded": 10183,
+          "discardedOutputs": 503,
+          "queueResets": 0,
+          "latched": 7930,
+          "queueMs": 0.03448,
+          "decodeMs": 24.961354,
+          "renderWaitMs": 1.839843
+        },
+        "at": "11-17 22:18:52.988"
+      },
+      {
+        "receivedFps": 59.9,
+        "fedFps": 59.9,
+        "textureFps": 46.5,
+        "decodedFps": 59.9,
+        "rtpLost": 31.0,
+        "receiveDrops": 11.0,
+        "feedRejected": 0.0,
+        "rttMs": 32.0,
+        "trackingToTextureMs": 56.5,
+        "decoder": {
+          "accepted": 10484,
+          "submitted": 10484,
+          "decoded": 10483,
+          "discardedOutputs": 518,
+          "queueResets": 0,
+          "latched": 8163,
+          "queueMs": 0.063906,
+          "decodeMs": 19.045312,
+          "renderWaitMs": 3.599063
+        },
+        "at": "11-17 22:18:58.000"
+      }
+    ]
+  },
+  "queueFixEffective": true,
+  "endToEnd60fpsPassed": false,
+  "actualDecodedFps": 59.76111532776734,
+  "actualTextureFps": 47.257619941676985,
+  "decodedMinusLatched": 313,
+  "explicitlyDiscardedDecodedOutputs": 77,
+  "remainingDifference": 236,
+  "remainingDifferenceCaveat": "Includes SurfaceTexture coalescing and changes in in-flight outputs at interval boundaries; this is not a direct per-frame trace",
+  "nextInvestigation": "Decoded-output handoff and rendering cadence. updateTexImage selects the newest queued image, while current output worker can release multiple images before the next render callback. A decoded-output callback sample also reached 110ms. Neither is isolated hardware codec execution time.",
+  "source": "https://developer.android.com/reference/android/graphics/SurfaceTexture",
+  "standaloneBurstRenderProbe": {
+    "prepared": true,
+    "executed": false,
+    "reason": "Wi-Fi ADB disconnected before probe; no A/B result obtained"
+  },
+  "applicationBuiltByAgent": false,
+  "applicationInstalledByAgent": false,
+  "productionDecoderChangedThisCheck": false
+}

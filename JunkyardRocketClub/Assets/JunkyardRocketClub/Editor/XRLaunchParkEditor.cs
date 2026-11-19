@@ -92,7 +92,6 @@ namespace JunkyardRocketClub.Editor
             layout.backdropMaterial=AssetDatabase.LoadAssetAtPath<Material>(ParkFolder+"/Materials/QuietSky.mat");layout.backdropColor=new Color(.17f,.29f,.32f);layout.authoredRoom=null;
             foreach(var node in layout.GetComponentsInChildren<Transform>(true).Where(t=>t.name=="Baked PBR · Fixture"||t.name=="Fixture"||t.name=="Refined oak worktable"||t.name=="Crafted workshop room").ToArray())if(node)UnityEngine.Object.DestroyImmediate(node.gameObject);
         }
-        [MenuItem("Junkyard Rocket Club/XR 场景/搭建卡通湖畔发射公园（不构建）")]
         public static void BuildLaunchPark()
         {
             if(EditorApplication.isPlaying)throw new InvalidOperationException("Stop Play Mode before composing the authored scene.");

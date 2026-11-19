@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-13 06:07:00Z" end-time="2026-11-13 06:07:01Z" duration="0.8452825">
+  <test-suite type="TestSuite" id="1007" name="xr-observer-portable-project" fullname="xr-observer-portable-project" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-13 06:07:00Z" end-time="2026-11-13 06:07:01Z" duration="0.845283" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1004" name="XRObserver.TLS.Tests.dll" fullname="/private/tmp/xr-observer-portable-project/Library/ScriptAssemblies/XRObserver.TLS.Tests.dll" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-13 06:07:00Z" end-time="2026-11-13 06:07:01Z" duration="0.841665" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="88179" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1005" name="XRObserver" fullname="XRObserver" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-13 06:07:00Z" end-time="2026-11-13 06:07:01Z" duration="0.841479" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1006" name="Tests" fullname="XRObserver.Tests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-13 06:07:00Z" end-time="2026-11-13 06:07:01Z" duration="0.841389" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1002" name="ObserverNetworkTests" fullname="XRObserver.Tests.ObserverNetworkTests" classname="XRObserver.Tests.ObserverNetworkTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-13 06:07:00Z" end-time="2026-11-13 06:07:01Z" duration="0.839704" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1003" name="IndependentReadOnlyTlsSession" fullname="XRObserver.Tests.ObserverNetworkTests.IndependentReadOnlyTlsSession" methodname="IndependentReadOnlyTlsSession" classname="XRObserver.Tests.ObserverNetworkTests" runstate="Runnable" seed="2147049442" result="Passed" start-time="2026-11-13 06:07:00Z" end-time="2026-11-13 06:07:01Z" duration="0.835413" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/Design/XRObserverPackage/archive-install-tests.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

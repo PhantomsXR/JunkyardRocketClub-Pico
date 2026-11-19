@@ -8,14 +8,14 @@ namespace JunkyardRocketClub
         Label walletDelta;
         public int DisplayedWalletBalance {get;private set;}
         public bool WalletSpending=>Time.unscaledTime-walletSpentAt<.85f;
-        void TickWalletFeedback()
+        void TickWalletFeedback(bool playSpendingSound=true)
         {
             var profile=Club.PermanentProgress;int coins=profile.data.coins;
             if(walletProfile!=profile){walletProfile=profile;walletBalance=walletFrom=coins;walletSpentAt=-10;}
             if(coins!=walletBalance)
             {
                 if(coins<walletBalance&&!TutorialActive&&!RoomMode)
-                {walletFrom=DisplayedWalletBalance;walletSpent=walletBalance-coins;walletSpentAt=Time.unscaledTime;S.feedback.UIAudio("ui-spend");}
+                {walletFrom=DisplayedWalletBalance;walletSpent=walletBalance-coins;walletSpentAt=Time.unscaledTime;if(playSpendingSound)S.feedback.UIAudio("ui-spend");}
                 walletBalance=coins;
             }
             float elapsed=Time.unscaledTime-walletSpentAt;

@@ -26,7 +26,6 @@ namespace JunkyardRocketClub.Editor
             if(previous){EditorUtility.CopySerialized(value,previous);UnityEngine.Object.DestroyImmediate(value);EditorUtility.SetDirty(previous);return previous;}
             AssetDatabase.CreateAsset(value,path);return value;
         }
-        [MenuItem("Junkyard Rocket Club/Author prefabs and migrate resources")]
         public static void Begin()
         {
             if(EditorApplication.isPlaying)throw new InvalidOperationException("Stop Play before authoring.");

@@ -1,0 +1,14 @@
+{
+  "tool": "built-in image_gen",
+  "prompt": "Use case: stylized-concept. Create the PRINT ARTWORK ITSELF for an A5 landscape universal AR image-tracking card, aspect ratio 210:148. Perfectly flat straight-on card artwork, no photographed page, no perspective, no border, no rounded corners. No text, no letters, no numbers, no logo, no branding. Reserve the RIGHT 36% as an entirely empty clean warm-white panel; do NOT draw any QR/barcode, it will be added by code later. On the LEFT 64% create a carefully art-directed DENSE ASYMMETRIC editorial material collage that is exceptionally easy for a grayscale feature detector to distinguish: many SHARP unique corners and strong light/dark junctions at different scales distributed from top to bottom and all corners of the left region. Avoid large uninterrupted surfaces and avoid relying on fine weave, stone speckles or wood grain alone. Use 18-24 distinct, irregular, overlapping fragments and tangible objects of varying size and orientation: jagged torn ivory and charcoal paper pieces with bold irregular black ink brush marks, crumpled and sharply folded paper with visible creases, a split pale wooden offcut with an angular knot, a broken speckled stone shard, a small aged metal gear segment, a single hexagonal bolt head, a toothed metal offcut, a curled dark paper strip, an irregular faceted glass shard, and several muted teal paper or fabric fragments. This must look like a refined designed material sample collage with excellent macro-level contrast and singular unmistakable shapes, not a pile of junk, not repeating wallpaper, not tiny random noise, not a grid, not an illustration of a workshop. Mix printed photographic material realism with crisply cut graphic silhouettes. Keep clean visual hierarchy even though the left region has ample distinctive detail. Dominant ivory, graphite/near-black and pale warm wood, with restrained blue-green accents and small cool metal highlights. Diffuse even lighting, shallow printed contact shadows, crisp edges. The right panel stays quiet and empty for the real code. No fake fiducial markers, no crosshairs, no checkerboard, no regular stripes, no watermarks, no rocket or space theme.",
+  "artwork": "artwork-v1.png",
+  "finalImage": "UniversalSpatialCard-A5-v1.png",
+  "printSource": "UniversalSpatialCard-A5-v1.svg",
+  "assembly": "The generated artwork is placed on an A5 print canvas. A deterministic QR matrix is overlaid using native CoreGraphics; no AI-generated QR is used.",
+  "qrPayload": "spatial-anchor:v1:001",
+  "previewOnly": true,
+  "projectReferenceImagesReplaced": false,
+  "imageReference": "UniversalSpatialCard-ImageReference-v1.png",
+  "iterations": 2,
+  "selection": "Second artwork retained; the first was rejected after image-quality evaluation."
+}

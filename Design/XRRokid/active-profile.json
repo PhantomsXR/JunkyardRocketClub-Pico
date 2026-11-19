@@ -1,0 +1,15 @@
+{
+    "active": "XR Tabletop Rokid",
+    "compiledRokid": true,
+    "nativeIncluded": true,
+    "opticalDisplay": true,
+    "passed": true,
+    "enabledFeatures": [
+        "HandInteractionProfile",
+        "HandTracking",
+        "RokidARFoundationFeature",
+        "RokidControllerProfile",
+        "RokidFeature",
+        "RokidHandTrackingProfile"
+    ]
+}

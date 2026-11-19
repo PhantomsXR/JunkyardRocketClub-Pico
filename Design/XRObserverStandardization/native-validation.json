@@ -1,0 +1,32 @@
+[
+  {
+    "check": "android-java",
+    "passed": true,
+    "log": "/private/tmp/jrc-observer-standardization-native/android-java.log"
+  },
+  {
+    "check": "ObserverVideo",
+    "passed": true,
+    "log": "/private/tmp/jrc-observer-standardization-native/ObserverVideo.log"
+  },
+  {
+    "check": "ObserverPhotos",
+    "passed": true,
+    "log": "/private/tmp/jrc-observer-standardization-native/ObserverPhotos.log"
+  },
+  {
+    "check": "HeightHighlightVideo",
+    "passed": true,
+    "log": "/private/tmp/jrc-observer-standardization-native/HeightHighlightVideo.log"
+  },
+  {
+    "check": "ios-link-compile",
+    "passed": true,
+    "log": "/private/tmp/jrc-observer-standardization-native/ios-link-compile.log"
+  },
+  {
+    "check": "ios-link-behavior",
+    "passed": true,
+    "log": "/private/tmp/jrc-observer-standardization-native/ios-link-behavior.log"
+  }
+]

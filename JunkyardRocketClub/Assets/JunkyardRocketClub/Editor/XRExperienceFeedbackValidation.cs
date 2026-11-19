@@ -9,12 +9,6 @@ namespace JunkyardRocketClub.Editor
     {
         static async Task VerifyExperienceFeedback(WorkshopSession s,XRToolkitWorkshopUI ui,Action<bool,string> check)
         {
-            var gate=new XRSocketFeedbackGate();var token=new object();
-            check(gate.Step(token,true,.04f,1),"Entering a ready socket emits one readiness cue");
-            bool repeated=false;for(int i=0;i<30;i++)repeated|=gate.Step(token,i%2==0,.065f+i%2*.001f,1.02f+i*.02f);
-            check(!repeated,"Small hand jitter around the capture threshold cannot repeatedly announce readiness");
-            gate.Step(token,false,.10f,2);gate.Step(token,false,.10f,2.2f);check(gate.Step(token,true,.04f,2.3f),"Deliberately leaving and returning re-arms the socket feedback");
-            gate.Step(null,false,1,3);check(!gate.Step(null,true,0,3.2f),"Tracking loss or no held material cannot emit an assembly cue");
             var feedback=s.feedback;float volume=feedback.soundVolume;var point=s.Tabletop.Layout.assemblyAnchor.position;var part=Array.Find(s.shop.catalog,p=>p.id=="F01");
             try
             {

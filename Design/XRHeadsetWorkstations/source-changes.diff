@@ -1,0 +1,554 @@
+--- Assets/JunkyardRocketClub/Editor/XRSharedObserverValidation.cs (before)
++++ Assets/JunkyardRocketClub/Editor/XRSharedObserverValidation.cs (after)
+@@ -42,7 +42,50 @@
+             SessionState.SetString(ObserverArmed+".scene",scene.path);SessionState.SetString(ObserverArmed+".id",id);SessionState.SetBool(ObserverArmed+".restore",true);
+             EditorSceneManager.OpenScene(XRObserverSetup.Scene);SessionState.SetBool(ObserverArmed,true);busy=true;EditorApplication.isPlaying=true;
+         }
+-        static async Task VerifyUnregisteredSceneCapture(JrcObserverFixtureSource upstream,XRPhoneObserver phone,Dictionary<int,JrcObserverWorkstation> seats,RocketPartDefinition[] catalog,Action<bool,string> check)
++        sealed class HeadsetSceneFixture
++        {
++            public GameObject Root;public HeightLanSession Network;public XRAssemblySceneLayout Layout;public XRSharedArenaLayout Arena;public JrcRemoteWorkstations Renderer;
++            public JrcObserverWorkstation Seat(int seat)
++            {
++                int slot=Arena.SlotForSeat(seat);if(slot<0)return null;
++                return new JrcObserverWorkstation{roomId=Network.State.roomId,position=Arena.workstations[slot].position,rotation=Layout.playSpaceAnchor.rotation*Arena.SeatRotation(slot),scale=Root.transform.lossyScale};
++            }
++        }
++        static HeadsetSceneFixture CreateHeadsetSceneFixture(HeightLanSession network,RocketPartDefinition[] catalog)
++        {
++            int own=network.State.members.Single(m=>m.id==network.ClientId).seat;
++            var h=new HeadsetSceneFixture{Network=network,Root=new GameObject("Headset scene fixture "+own)};h.Root.SetActive(false);h.Root.transform.SetPositionAndRotation(new Vector3(own*2-5,.2f,3+own),Quaternion.Euler(0,own*23,0));h.Root.transform.localScale=Vector3.one*(own%2==0?.7f:1f);
++            h.Layout=h.Root.AddComponent<XRAssemblySceneLayout>();h.Layout.playSpaceAnchor=new GameObject("Player presentation frame").transform;h.Layout.playSpaceAnchor.SetParent(h.Root.transform,false);
++            h.Layout.assemblyAnchor=new GameObject("Own assembly anchor").transform;h.Layout.assemblyAnchor.SetParent(h.Layout.playSpaceAnchor,false);h.Layout.assemblyAnchor.localPosition=new Vector3(-.04f,.03f,-.05f);
++            h.Arena=h.Root.AddComponent<XRSharedArenaLayout>();h.Arena.landscapeCenter=new GameObject("Existing arena frame").transform;h.Arena.landscapeCenter.SetParent(h.Layout.playSpaceAnchor,false);h.Arena.workstations[0]=h.Layout.assemblyAnchor;
++            for(int slot=1;slot<4;slot++){h.Arena.workstations[slot]=new GameObject("Existing remote seat "+slot).transform;h.Arena.workstations[slot].SetParent(h.Layout.playSpaceAnchor,false);}
++            h.Arena.SetParticipants(network.State.members.Select(m=>m.seat).ToArray(),own);
++            var effects=h.Root.AddComponent<XRTabletopEffects>();effects.SetupObservation(h.Root.transform);
++            h.Renderer=h.Root.AddComponent<JrcRemoteWorkstations>();h.Renderer.Setup(catalog,effects,h.Seat);h.Renderer.Bind(network);h.Root.SetActive(true);return h;
++        }
++        static async Task VerifyHeadsetProductionWithoutObserver(JrcObserverFixtureSource upstream,List<HeadsetSceneFixture> headsets,RocketPartDefinition[] catalog,Action<bool,string> check)
++        {
++            var root=new GameObject("Production publish without spectator");root.SetActive(false);
++            void Property(object target,string name,object value)=>target.GetType().GetProperty(name).GetSetMethod(true).Invoke(target,new[]{value});
++            void Field(object target,string name,object value)=>target.GetType().GetField(name,BindingFlags.Instance|BindingFlags.NonPublic).SetValue(target,value);
++            try
++            {
++                var session=root.AddComponent<WorkshopSession>();session.enabled=false;session.shop=root.AddComponent<WorkshopShop>();session.shop.enabled=false;session.shop.catalog=catalog;
++                var table=root.AddComponent<XRTabletopWorkshop>();table.enabled=false;Property(table,"Session",session);
++                var layout=root.AddComponent<XRAssemblySceneLayout>();layout.enabled=false;layout.assemblyAnchor=layout.playSpaceAnchor=root.transform;Property(table,"Layout",layout);
++                var assembly=root.AddComponent<XRAssemblyPresentation>();assembly.enabled=false;Property(table,"Assembly",assembly);var display=new GameObject("Empty own assembly").transform;display.SetParent(root.transform,false);display.gameObject.SetActive(false);Property(assembly,"DisplayRoot",display);
++                var bench=root.AddComponent<XRSpatialWorkbench>();bench.enabled=false;Property(table,"Spatial",bench);var materials=root.AddComponent<XRDesktopMaterials>();materials.enabled=false;Property(bench,"Materials",materials);
++                var presence=root.AddComponent<XRTabletopPresence>();presence.enabled=false;
++                var source=root.AddComponent<JrcWorkshopObservation>();source.enabled=false;Field(source,"table",table);Field(source,"presence",presence);Field(source,"connection",upstream.network);
++                upstream.contributing=false;await Task.Delay(180);root.SetActive(true);
++                typeof(JrcWorkshopObservation).GetMethod("PublishWhenDue",BindingFlags.NonPublic|BindingFlags.Instance).Invoke(source,new object[]{upstream.network});
++                await Until(()=>headsets.Where(h=>h.Network!=upstream.network).All(h=>h.Renderer.PartCount==6&&h.Network.WorkstationScenes.TryGetValue(upstream.network.ClientId,out var data)&&data.Frame.entities.Length==0),"Production publish without a phone observer",8);
++                check(upstream.network.SpectatorViewerCount==0&&headsets.Single(h=>h.Network==upstream.network).Renderer.PartCount==9,"The actual "+(upstream.network.IsHost?"host":"guest")+" publisher updates other headsets with no spectator and no registration provider");
++            }
++            finally{upstream.contributing=true;UnityEngine.Object.Destroy(root);}
++            await Until(()=>headsets.All(h=>h.Renderer.PartCount==9),"Restore fixture scene after production publish",7);
++        }
++        static async Task VerifyUnregisteredSceneCapture(JrcObserverFixtureSource upstream,XRPhoneObserver phone,Dictionary<int,JrcObserverWorkstation> seats,RocketPartDefinition[] catalog,List<HeadsetSceneFixture> headsets,Action<bool,string> check)
+         {
+             var root=new GameObject("Unregistered production capture fixture");root.SetActive(false);var oldSource=upstream.publisher.sceneSource;
+             void Property(object target,string name,object value)=>target.GetType().GetProperty(name).GetSetMethod(true).Invoke(target,new[]{value});
+@@ -78,6 +121,8 @@
+                 ObserverSnapshot Current()=>phone.Viewer.Snapshots.TryGetValue(upstream.network.ClientId,out var current)?current:null;
+                 await Until(()=>Current()?.entities.Any(e=>e.id==pickupId)==true&&phone.Visual.PartCount==12,"Production unregistered material capture",8);
+                 upstream.contributing=true;
++                await Until(()=>headsets.Where(h=>h.Network!=upstream.network).All(h=>h.Renderer.PartCount==8),"Production scene reaches other headsets",8);
++                check(headsets.Single(h=>h.Network==upstream.network).Renderer.PartCount==9,"The real production publisher works without registration and excludes its own local assembly from replicas");
+                 check(!tracker.Ready&&Current().entities.Any(e=>e.id==bottleId)&&JsonUtility.FromJson<JrcObservedPart>(Current().entities.Single(e=>e.id==pickupId).payload).quantity==3,"The real production capture publishes an attached rocket and three loose fins before any card registration");
+                 token.transform.localPosition=new Vector3(.42f,.22f,-.18f);var expected=targetSeat.position+targetSeat.rotation*(token.transform.localPosition*targetSeat.scale.x);
+                 await Until(()=>Current()?.entities.Any(e=>e.id==pickupId&&Vector3.Distance(e.position,expected)<.002f)==true&&Vector3.Distance(phone.Viewer.World.SourceFrame(upstream.network.ClientId).Find("Observed · "+pickupId).position,expected)<.01f,"Moving virtual material",5);
+@@ -86,13 +131,16 @@
+                 var finVisual=new GameObject("Observed attached fins").transform;finVisual.SetParent(display,false);finVisual.localPosition=new Vector3(.04f,.1f,0);finVisual.localScale=Vector3.one*.65f;copies[fin]=finVisual;tokens.Remove(token);
+                 string finId="assembly-"+fin.GetEntityId();
+                 await Until(()=>Current()?.entities.Any(e=>e.id==finId)==true&&!Current().entities.Any(e=>e.id==pickupId),"Live virtual assembly change",5);
++                await Until(()=>headsets.Where(h=>h.Network!=upstream.network).All(h=>h.Renderer.World.SourceFrame(upstream.network.ClientId).Find("Observed · "+finId)&&!h.Renderer.World.SourceFrame(upstream.network.ClientId).Find("Observed · "+pickupId)),"Assembly replaces pickup on headsets",5);
+                 check(phone.Visual.PartCount==12&&Current().entities.Single(e=>e.id==finId).visualKey=="F01","Assembly consumes the loose material and displays the attached part without a duplicate pickup");
+                 session.parts.Remove(fin);copies.Remove(fin);tokens.Add(token);token.AssemblyQuantity=2;
+                 await Until(()=>Current()?.entities.Any(e=>e.id==pickupId)==true&&!Current().entities.Any(e=>e.id==finId)&&JsonUtility.FromJson<JrcObservedPart>(Current().entities.Single(e=>e.id==pickupId).payload).quantity==2,"Live virtual disassembly",5);
+                 check(phone.Visual.PartCount==12,"Disassembly and material quantity changes replace the observed geometry in place");
+                 tokens.Clear();await Until(()=>Current()?.entities.Length==1&&phone.Visual.PartCount==11,"Virtual material recycle",5);
++                await Until(()=>headsets.Where(h=>h.Network!=upstream.network).All(h=>h.Renderer.PartCount==7),"Material recycle reaches headsets",5);
+                 check(Current().entities[0].id==bottleId,"Recycling a material removes its observer replica while preserving the assembled rocket");
+                 display.gameObject.SetActive(false);await Until(()=>Current()?.entities.Length==0&&phone.Visual.PartCount==10,"Hidden assembly clears virtual source",5);
++                await Until(()=>headsets.Where(h=>h.Network!=upstream.network).All(h=>h.Renderer.PartCount==6),"Assembly clearing reaches headsets",5);
+                 check(!Current().entities.Any(),"Hiding the rocket presentation clears its old observed geometry");
+                 // Switch to an independently registered stream, then back to a
+                 // virtual seat, using the same source ID and full-state replacement.
+@@ -104,6 +152,7 @@
+                 check(Current().sourceWorldSpace&&phone.Viewer.Snapshots.Count==4,"Registration replaces the virtual source without a second copy or extra player source");
+                 upstream.publisher.alignment=null;upstream.workstation=local;upstream.publisher.RestartStream();
+                 await Until(()=>Current()?.entities.Any(e=>e.id=="bottle"&&Vector3.Distance(e.position,targetSeat.position+targetSeat.rotation*(new Vector3(0,.12f,0)*targetSeat.scale.x))<.002f)==true,"Registered to virtual scene source",7);
++                await Until(()=>headsets.All(h=>h.Renderer.PartCount==9),"Headset geometry restored after source transitions",6);
+                 check(phone.Visual.PartCount==13&&phone.Viewer.Snapshots.Count==4,"Tracking fallback restores the existing virtual seat without stale registered geometry");
+             }
+             finally{upstream.contributing=true;if(capture)Field(capture,"publisher",null);upstream.publisher.sceneSource=oldSource;upstream.publisher.alignment=null;upstream.workstation=local;UnityEngine.Object.Destroy(root);}
+@@ -114,7 +163,7 @@
+             var report=new CameraReport();string folder=Path.GetFullPath(Path.Combine(Application.dataPath,"../../Design/XRSharedObserver"));Directory.CreateDirectory(folder);
+             void Save()=>File.WriteAllText(Path.Combine(folder,"acceptance.json"),JsonUtility.ToJson(report,true));
+             void Check(bool ok,string text){if(!ok)throw new InvalidOperationException(text);report.checks.Add(text);Save();}
+-            var sessions=new List<HeightLanSession>();var viewers=new List<ObserverViewer>();Application.LogCallback log=(m,st,t)=>{if(t==LogType.Error||t==LogType.Exception||t==LogType.Assert)report.errors.Add(m);};Application.logMessageReceived+=log;
++            var sessions=new List<HeightLanSession>();var viewers=new List<ObserverViewer>();var headsets=new List<HeadsetSceneFixture>();Application.LogCallback log=(m,st,t)=>{if(t==LogType.Error||t==LogType.Exception||t==LogType.Assert)report.errors.Add(m);};Application.logMessageReceived+=log;
+             var previousPipeline=QualitySettings.renderPipeline;
+             try
+             {
+@@ -167,6 +216,59 @@
+                 await Until(()=>phone.AvailableRooms.Any(r=>r.Invite==host.SpectatorInvite),"Full-room package discovery",12);
+                 Check(phone.AvailableRooms.Any(r=>r.Invite==host.SpectatorInvite),"Package discovery finds the dedicated observer endpoint in a full four-player room");
+                 Check(phone.GetComponent<HeightLanSession>()==null&&phone.Viewer is ObserverViewer,"The phone directly uses Package Viewer without a gameplay network session");
++                ObserverEntityState Part(string id,string key,Vector3 position,JrcObservedPart payload)=>new ObserverEntityState{id=id,visualKey=key,position=position,rotation=Quaternion.identity,scale=Vector3.one*.65f,payload=JsonUtility.ToJson(payload),variant=key+"/"+payload.pickup+"/"+payload.quantity};
++                var sample=new[]{Part("bottle","B01",new Vector3(0,.12f,0),new JrcObservedPart{parentDefinitionId="B01",liquid=.35f}),Part("fins","F01",new Vector3(.28f,.14f,0),new JrcObservedPart{pickup=true,quantity=3}),Part("nozzle",catalog.First(d=>d.kind==PartKind.Nozzle).id,new Vector3(0,.10f,0),new JrcObservedPart{parentDefinitionId="B01",jetRate=60})};
++                var sources=new List<JrcObserverFixtureSource>();
++                var virtualSeats=new Dictionary<int,JrcObserverWorkstation>();
++                foreach(var member in host.State.members)virtualSeats[member.seat]=new JrcObserverWorkstation{roomId=host.State.roomId,position=new Vector3(member.seat*.5f,.7f,-member.seat*.3f),rotation=Quaternion.Euler(0,-90*(member.seat-1),0),scale=Vector3.one*.7f};
++                host.SpectatorSeatFrame=seat=>virtualSeats.GetValueOrDefault(seat);
++
++                foreach(var net in sessions.Take(4))
++                {
++                    var source=net.gameObject.AddComponent<JrcObserverFixtureSource>();source.entities=JsonUtility.FromJson<EntityFixture>(JsonUtility.ToJson(new EntityFixture{entities=sample})).entities;
++                    if(net.IsHost)source.entities=source.entities.Append(new ObserverEntityState{id="landscape",visualKey=JrcObserverContent.LandscapeKey,scale=Vector3.one*1.5f,payload=JsonUtility.ToJson(new JrcObservedLandscape{seats=new[]{1,2,3,4}})}).ToArray();
++                    var publisher=net.IsHost?net.SpectatorPublisher:net.gameObject.AddComponent<ObserverPublisher>();publisher.SetSourceId(net.ClientId);publisher.publishSourceWorld=true;publisher.alignment=null;publisher.sceneSource=source;source.network=net;source.publisher=publisher;
++                    if(!net.IsHost)
++                    {
++                        int seat=net.State.members.Single(m=>m.id==net.ClientId).seat;
++                        source.workstation=new JrcObserverWorkstation{roomId=host.State.roomId,position=new Vector3(4+seat*.3f,1,-2),rotation=Quaternion.Euler(0,seat*53,0),scale=Vector3.one*(seat==2?.7f:1f)};
++                        foreach(var entity in source.entities){entity.position=source.workstation.position+source.workstation.rotation*(entity.position*source.workstation.scale.x);entity.rotation=source.workstation.rotation*entity.rotation;entity.scale*=source.workstation.scale.x;}
++                    }
++                    source.roomCatalog=catalog;source.roomWorkstation=net.IsHost?new JrcObserverWorkstation{roomId=host.State.roomId}:source.workstation;
++                    sources.Add(source);
++                }
++                foreach(var source in sources)headsets.Add(CreateHeadsetSceneFixture(source.network,catalog));
++                await Until(()=>headsets.All(h=>h.Network.WorkstationScenes.Count==3&&h.Renderer.PartCount==9),"Four unregistered headset scene consumers",15);
++                Check(host.SpectatorViewerCount==0&&!phone.Viewer.Connected&&sources.All(s=>!s.publisher.HasPhysicalReference),"Four player scene streams work without a phone observer or a registered image on any publisher");
++                foreach(var h in headsets)
++                {
++                    Check(h.Network.WorkstationScenes.Keys.All(id=>id!=h.Network.ClientId)&&h.Renderer.World.ReferenceRoot.childCount==3,"Each headset displays the other three workstations without replicating its own assembly");
++                    foreach(var peer in sources.Where(s=>s.network!=h.Network))
++                    {
++                        int remoteSeat=peer.network.State.members.Single(m=>m.id==peer.network.ClientId).seat;var localSeat=h.Seat(remoteSeat);var point=localSeat.position+localSeat.rotation*(sample[0].position*localSeat.scale.x);
++                        await Until(()=>Vector3.Distance(h.Renderer.World.SourceFrame(peer.network.ClientId).Find("Observed · bottle").position,point)<.003f,"Local headset virtual seat pose",5);
++                        Check(Quaternion.Angle(h.Renderer.World.SourceFrame(peer.network.ClientId).rotation,localSeat.rotation)<.1f,"Remote geometry uses the existing local roster seat orientation");
++                    }
++                    Check(!h.Renderer.World.ReferenceRoot.GetComponentsInChildren<Collider>(true).Any(c=>c.enabled)&&!h.Renderer.World.ReferenceRoot.GetComponentsInChildren<XRBaseInteractable>(true).Any(i=>i.enabled),"Remote headset geometry cannot capture local UI or material interactions");
++                }
++                await VerifyHeadsetProductionWithoutObserver(sources[0],headsets,catalog,Check);
++                await VerifyHeadsetProductionWithoutObserver(sources[1],headsets,catalog,Check);
++                headsets[0].Renderer.enabled=false;
++                Check(headsets[0].Renderer.PartCount==0&&!headsets[0].Renderer.World.ReferenceRoot.gameObject.activeSelf,"Disabling headset presentation immediately clears its detached read-only visual root");
++                headsets[0].Renderer.enabled=true;await Until(()=>headsets.All(h=>h.Renderer.PartCount==9),"Headset presentation resume",6);
++                Check(host.SpectatorViewerCount==0,"Re-enabling headset presentation restores current remote scenes without starting a phone observer");
++                var frozen=sources[1];frozen.contributing=false;await Task.Delay(180);
++                var relocated=headsets[0];var oldPosition=relocated.Layout.playSpaceAnchor.position;var oldRotation=relocated.Layout.playSpaceAnchor.rotation;
++                relocated.Layout.playSpaceAnchor.SetPositionAndRotation(oldPosition+new Vector3(.15f,0,.1f),oldRotation*Quaternion.Euler(0,17,0));relocated.Arena.ApplyDimensions();
++                int frozenSeat=frozen.network.State.members.Single(m=>m.id==frozen.network.ClientId).seat;var movedSeat=relocated.Seat(frozenSeat);
++                await Until(()=>Vector3.Distance(relocated.Renderer.World.SourceFrame(frozen.network.ClientId).position,movedSeat.position)<.003f,"Station follows local scene relocation",.8);
++                Check(frozen.contributing==false,"Local seat relocation rebases remote geometry without waiting for another source packet");
++                relocated.Layout.playSpaceAnchor.SetPositionAndRotation(oldPosition,oldRotation);relocated.Arena.ApplyDimensions();
++                await Until(()=>headsets.Where(h=>h.Network!=frozen.network).All(h=>h.Renderer.PartCount==6),"Player scene stale timeout",5);
++                Check(headsets.Single(h=>h.Network==frozen.network).Renderer.PartCount==9,"A stale source removes only its remote geometry while other workstations remain visible");
++                frozen.contributing=true;await Until(()=>headsets.All(h=>h.Renderer.PartCount==9),"Player scene recovery",8);
++                Check(host.SpectatorViewerCount==0,"Player scene recovery remains independent of spectator presence and capacity");
++                sources[0].publisher.alignment=phone.Tracker;
+                 await phone.Connect(host.SpectatorInvite,"1234");await Until(()=>phone.Viewer.Connected&&host.SpectatorHost.ViewerCount==1,"Package observer hello",10);
+                 await Until(()=>joinForm.resolvedStyle.display==UnityEngine.UIElements.DisplayStyle.None,"Compact connected observer UI",4);
+                 await Frames(4);
+@@ -184,26 +286,6 @@
+                 ObserverViewer Viewer(){var v=new GameObject("Package viewer validation").AddComponent<ObserverViewer>();v.catalog=phone.Viewer.catalog;v.gameObject.AddComponent<JrcObserverPresentation>().Setup(v,catalog,card);viewers.Add(v);return v;}
+                 var second=Viewer();await second.Connect(host.SpectatorInvite,"1234");await Until(()=>second.Connected&&host.SpectatorHost.ViewerCount==2,"Second viewer",8);
+                 var excess=Viewer();await excess.Connect(host.SpectatorInvite,"1234");await Until(()=>excess.Failure!=null,"Viewer cap",8);Check(!excess.Connected&&host.State.members.Count==4,"Package capacity remains independent of the four gameplay seats");second.Disconnect();excess.Disconnect();await Until(()=>host.SpectatorHost.ViewerCount==1,"Second viewer cleanup",5);
+-                ObserverEntityState Part(string id,string key,Vector3 position,JrcObservedPart payload)=>new ObserverEntityState{id=id,visualKey=key,position=position,rotation=Quaternion.identity,scale=Vector3.one*.65f,payload=JsonUtility.ToJson(payload),variant=key+"/"+payload.pickup+"/"+payload.quantity};
+-                var sample=new[]{Part("bottle","B01",new Vector3(0,.12f,0),new JrcObservedPart{parentDefinitionId="B01",liquid=.35f}),Part("fins","F01",new Vector3(.28f,.14f,0),new JrcObservedPart{pickup=true,quantity=3}),Part("nozzle",catalog.First(d=>d.kind==PartKind.Nozzle).id,new Vector3(0,.10f,0),new JrcObservedPart{parentDefinitionId="B01",jetRate=60})};
+-                var sources=new List<JrcObserverFixtureSource>();
+-                var virtualSeats=new Dictionary<int,JrcObserverWorkstation>();
+-                foreach(var member in host.State.members)virtualSeats[member.seat]=new JrcObserverWorkstation{roomId=host.State.roomId,position=new Vector3(member.seat*.5f,.7f,-member.seat*.3f),rotation=Quaternion.Euler(0,-90*(member.seat-1),0),scale=Vector3.one*.7f};
+-                host.SpectatorSeatFrame=seat=>virtualSeats.GetValueOrDefault(seat);
+-
+-                foreach(var net in sessions.Take(4))
+-                {
+-                    var source=net.gameObject.AddComponent<JrcObserverFixtureSource>();source.entities=JsonUtility.FromJson<EntityFixture>(JsonUtility.ToJson(new EntityFixture{entities=sample})).entities;
+-                    if(net.IsHost)source.entities=source.entities.Append(new ObserverEntityState{id="landscape",visualKey=JrcObserverContent.LandscapeKey,scale=Vector3.one*1.5f,payload=JsonUtility.ToJson(new JrcObservedLandscape{seats=new[]{1,2,3,4}})}).ToArray();
+-                    var publisher=net.IsHost?net.SpectatorPublisher:net.gameObject.AddComponent<ObserverPublisher>();publisher.SetSourceId(net.ClientId);publisher.publishSourceWorld=true;publisher.alignment=net.IsHost?phone.Tracker:null;publisher.sceneSource=source;source.network=net;source.publisher=publisher;
+-                    if(!net.IsHost)
+-                    {
+-                        int seat=net.State.members.Single(m=>m.id==net.ClientId).seat;
+-                        source.workstation=new JrcObserverWorkstation{roomId=host.State.roomId,position=new Vector3(4+seat*.3f,1,-2),rotation=Quaternion.Euler(0,seat*53,0),scale=Vector3.one*(seat==2?.7f:1f)};
+-                        foreach(var entity in source.entities){entity.position=source.workstation.position+source.workstation.rotation*(entity.position*source.workstation.scale.x);entity.rotation=source.workstation.rotation*entity.rotation;entity.scale*=source.workstation.scale.x;}
+-                    }
+-                    sources.Add(source);
+-                }
+                 await Until(()=>phone.Viewer.Snapshots.Count==4&&phone.Visual.PartCount==13,"Four Package source snapshots",12);
+                 Check(phone.Viewer.Snapshots.Count==4&&phone.Visual.PartCount==13,"All four authenticated sources and the host landscape arrive through Package Host/Viewer");
+                 foreach(var remote in sources.Skip(1))
+@@ -212,7 +294,7 @@
+                     await Until(()=>Vector3.Distance(phone.Viewer.World.SourceFrame(remote.network.ClientId).Find("Observed · bottle").position,expected)<.002f,"Unregistered guest workstation",5);
+                     Check(!remote.publisher.HasPhysicalReference&&phone.Viewer.Snapshots[remote.network.ClientId].physicalReference,"A guest that never scanned a card contributes its live assembly and materials through the authenticated host seat mapping: "+seat);
+                 }
+-                await VerifyUnregisteredSceneCapture(sources[1],phone,virtualSeats,catalog,Check);
++                await VerifyUnregisteredSceneCapture(sources[1],phone,virtualSeats,catalog,headsets,Check);
+                 await Frames(8);Check(!phone.Visual.GetComponentsInChildren<Collider>(true).Any()&&!phone.Visual.GetComponentsInChildren<Rigidbody>(true).Any()&&!phone.Visual.GetComponentsInChildren<XRBaseInteractable>(true).Any(),"All replicated visuals remain noninteractive");
+                 var restored=phone.Viewer.World.SourceFrame(host.ClientId);var known=restored.Find("Observed · bottle");Check(known&&Vector3.Distance(known.position,sample[0].position)<.001f&&Vector3.Distance(restored.position,Vector3.zero)<.001f,"Package MR restores the headset world origin and its original scene positions, rather than placing content on the image");
+                 host.SpectatorPublisher.Emit("APOGEE",phone.Tracker.Alignment.Pose.position+Vector3.up*.3f,Quaternion.identity,"record");await Until(()=>phone.Visual.Effects.RecordCount==1,"Visual event",5);
+@@ -268,6 +350,7 @@
+             catch(Exception e){report.failure=e.ToString();File.WriteAllText(Path.Combine(folder,"network-diagnostics.txt"),string.Join("\n\n",sessions.Select(n=>n.Diagnostics+" failure="+n.Failure)));}
+             finally
+             {
++                foreach(var h in headsets)if(h.Root)UnityEngine.Object.Destroy(h.Root);
+                 foreach(var viewer in viewers)if(viewer){viewer.Disconnect();UnityEngine.Object.Destroy(viewer.gameObject);}
+                 foreach(var net in sessions)if(net)net.Dispose();QualitySettings.renderPipeline=previousPipeline;Application.logMessageReceived-=log;Save();busy=false;Write(new Job{id=SessionState.GetString(ObserverArmed+".id","menu"),command="validate-phone-observer"},report.passed,report.failure??string.Join("\n",report.checks));EditorApplication.isPlaying=false;
+             }
+--- Assets/JunkyardRocketClub/Editor/XRWorkshopCardValidation.cs (before)
++++ Assets/JunkyardRocketClub/Editor/XRWorkshopCardValidation.cs (after)
+@@ -234,7 +234,10 @@
+                 check(!wire.spectatorVirtualWorkstation,"The explicit wire mode distinguishes a registered source even if Unity materializes a null inline workstation object");
+                 var virtualWire=JsonUtility.FromJson<HeightLanMessage>(JsonUtility.ToJson(new HeightLanMessage{type="xr-observer-source-v2",spectatorVirtualWorkstation=true,spectatorWorkstation=new JrcObserverWorkstation{roomId="room"}}));
+                 check(virtualWire.spectatorVirtualWorkstation&&virtualWire.spectatorWorkstation?.roomId=="room","Virtual workstation mode and room identity survive the actual Unity message serialization");
+-                var definitions=new[]{part};var local=new Vector3(.2f,.15f,-.3f);var localTurn=Quaternion.Euler(15,38,0);
++                var definitions=new[]{part};
++                var playerFrame=JrcObserverContent.WorkstationFrame("player","room-stream",1,new[]{new ObserverEntityState{id="pickup",visualKey=part.id},new ObserverEntityState{id="flight-foreign",visualKey=part.id},new ObserverEntityState{id="ui",visualKey=ObserverUIDocumentSource.VisualKey},new ObserverEntityState{id="avatar",visualKey=JrcObserverContent.AvatarKey},new ObserverEntityState{id="landscape",visualKey=JrcObserverContent.LandscapeKey}},definitions);
++                check(playerFrame.entities.Length==1&&playerFrame.entities[0].id=="pickup"&&playerFrame.events.Length==0&&!playerFrame.physicalReference&&playerFrame.referenceId=="virtual-world","Player workstation snapshots exclude UI, avatars, public terrain, authoritative flights and duplicate effects");
++                var local=new Vector3(.2f,.15f,-.3f);var localTurn=Quaternion.Euler(15,38,0);
+                 foreach(float guestScale in new[]{.7f,1f})foreach(float hostScale in new[]{.7f,1.1f})foreach(float tilt in new[]{0f,90f})for(int seat=1;seat<=3;seat++)
+                 {
+                     var guest=new JrcObserverWorkstation{roomId="room",position=new Vector3(4,1,-2),rotation=Quaternion.Euler(0,113,0),scale=Vector3.one*guestScale};
+--- Assets/JunkyardRocketClub/Runtime/Multiplayer/HeightLanSession.cs (before)
++++ Assets/JunkyardRocketClub/Runtime/Multiplayer/HeightLanSession.cs (after)
+@@ -25,7 +25,7 @@
+     // The socket layer only frames bytes, encrypts via TLS and queues bounded packets.
+     public sealed partial class HeightLanSession:MonoBehaviour,IDisposable
+     {
+-        sealed class Peer {public ObserverTlsConnection socket;public string id,token,replayRun;public bool sending;public double opened;public int poseEpoch;public readonly HashSet<string> poseSenders=new();}
++        sealed class Peer {public ObserverTlsConnection socket;public string id,token,replayRun;public bool sending;public double opened;public int poseEpoch;public readonly HashSet<string> poseSenders=new(),workstationSenders=new();public double workstationAt=-100;public string workstationStream;public int workstationSequence=-1;}
+         readonly Stopwatch clock=Stopwatch.StartNew();
+         readonly List<Peer> peers=new List<Peer>();readonly Dictionary<string,string> credentials=new Dictionary<string,string>();
+         readonly Dictionary<string,HeightMatchReplay> clips=new Dictionary<string,HeightMatchReplay>();
+@@ -54,7 +54,7 @@
+             if(lifetime!=null)throw new InvalidOperationException("Session already configured");catalog=parts;world=environment;weatherLibrary=weather;lifetime=new CancellationTokenSource();
+             signature=CompatibilitySignature(environment);
+         }
+-        public static string CompatibilitySignature(JunkyardRocketClub.Verification.HeightVerificationWorld environment)=>HeightMatchRules.Hash(HeightMatchRules.Version+"/ui-seats-v1/room-password-v1/scene-themes-v1/weather-model-1/xr-observer-package-v3/shared-physical-space-1/source-world-origin-1/virtual-workstation-1/"+RocketWeatherLibraryCompatibility()+"/"+XRWorkshopCard.CurrentCalibrationSignature()+"/"+Application.unityVersion+"/"+FlightReport.CurrentPhysicsVersion+"/"+HeightMatchRules.Hash(Resources.Load<TextAsset>("HeightParts").text)+"/"+environment.contentHash);
++        public static string CompatibilitySignature(JunkyardRocketClub.Verification.HeightVerificationWorld environment)=>HeightMatchRules.Hash(HeightMatchRules.Version+"/ui-seats-v1/room-password-v1/scene-themes-v1/weather-model-1/xr-observer-package-v3/shared-physical-space-1/source-world-origin-1/virtual-workstation-1/headset-workstations-1/"+RocketWeatherLibraryCompatibility()+"/"+XRWorkshopCard.CurrentCalibrationSignature()+"/"+Application.unityVersion+"/"+FlightReport.CurrentPhysicsVersion+"/"+HeightMatchRules.Hash(Resources.Load<TextAsset>("HeightParts").text)+"/"+environment.contentHash);
+         static string RocketWeatherLibraryCompatibility(){var library=Resources.Load<RocketWeatherLibrary>(RocketWeatherLibrary.Resource);return library?library.Signature:"standard";}
+         public string DiscoveryError=>advertisement?.Error;
+         static string Secret(){var data=new byte[32];using(var r=RandomNumberGenerator.Create())r.GetBytes(data);return Convert.ToBase64String(data);}
+@@ -166,7 +166,7 @@
+                 if(connection.Closed&&!hadWelcome&&Failure==null){Failure="房间连接已关闭，请检查邀请地址后重试";Changed?.Invoke();}
+                 if(hadWelcome&&now>=heartbeatAt&&!connection.Closed){heartbeatAt=now+2;_ = SafeSend(new HeightLanMessage{type="heartbeat",clientTime=now});}
+             }
+-            TickVoice(now);
++            PruneWorkstationScenes();TickVoice(now);
+             if((connection==null||connection.Closed)&&ClientId!=null&&State!=null&&State.phase!=HeightMatchPhase.Closed)
+             {
+                 if(disconnectedAt<0){disconnectedAt=now;Trace("Client connection closed: "+connection?.Error);}
+@@ -195,6 +195,7 @@
+                     _ = Reply(peer,new HeightLanMessage{type="welcome",id=id,token=token,state=room.Snapshot(peer.id),clientTime=m.clientTime,spectatorViewers=SpectatorViewerCount,tabletopAnchor=SharedTabletopAnchor,voiceInvite=VoiceEndpoint()});return;
+                 }
+                 if(m.type=="xr-shared-tabletop-v2"){AcceptSharedTabletopAnchor(peer,m.tabletopAnchor);}
++                else if(m.type=="xr-workstation-scene-v1"){RelayWorkstationScene(peer,m);}
+                 else if(m.type=="xr-observer-source-v2"){AcceptSpectatorContribution(peer,m.spectatorSource,m.spectatorVirtualWorkstation?m.spectatorWorkstation:null);}
+                 else if(m.type=="xr-tabletop-pose-v1"||m.type=="xr-tabletop-pose-v2"){RelayTabletopPose(peer,m.pose);}
+                 else if(m.type=="heartbeat"){room.Heartbeat(peer.id);_ = Reply(peer,new HeightLanMessage{type="state",state=room.Snapshot(peer.id),spectatorViewers=SpectatorViewerCount,clientTime=m.clientTime});}
+@@ -263,6 +264,7 @@
+             try
+             {
+                 lastServerPacket=clock.Elapsed.TotalSeconds;var m=JsonUtility.FromJson<HeightLanMessage>(text);
++                if(m.type=="xr-workstation-scene-v1"){ReceiveWorkstationScene(m);return;}
+                 if(m.type=="xr-tabletop-pose-v1"||m.type=="xr-tabletop-pose-v2"){ReceiveTabletopPose(m);return;}
+                 if(m.type=="error"){if(m.sequence==0||m.sequence==pendingCommand?.sequence){CommandPending=false;pendingCommand=null;Failure=m.error;}ApplySnapshot(m.state);Changed?.Invoke();return;}
+                 if(m.type=="ack"&&m.sequence==pendingCommand?.sequence){CommandPending=false;pendingCommand=null;Failure=null;}
+@@ -291,7 +293,7 @@
+         {try{if(Connected)await SafeSend(new HeightLanMessage{type="leave"});}finally{Dispose();}}
+         public void Dispose()
+         {
+-            if(stopped)return;stopped=true;DisposeVoice();joiningPassword=passwordHash=null;advertisement?.Dispose();advertisement=null;DisposeSpectatorBridge();lifetime?.Cancel();computation?.Cancel();connection?.Dispose();server?.Dispose();foreach(var p in peers)p.socket.Dispose();peers.Clear();
++            if(stopped)return;stopped=true;ClearWorkstationScenes();DisposeVoice();joiningPassword=passwordHash=null;advertisement?.Dispose();advertisement=null;DisposeSpectatorBridge();lifetime?.Cancel();computation?.Cancel();connection?.Dispose();server?.Dispose();foreach(var p in peers)p.socket.Dispose();peers.Clear();
+             tabletopPoses.Clear();receivedPoseAt.Clear();receivedPoseEpochs.Clear();poseAt.Clear();poseSequences.Clear();poseEpochs.Clear();
+             // Async simulation owns its cancellation cleanup; do not dispose its token source early.
+         }
+--- Assets/JunkyardRocketClub/Runtime/XR/ObserverAdapter/JrcObserverContent.cs (before)
++++ Assets/JunkyardRocketClub/Runtime/XR/ObserverAdapter/JrcObserverContent.cs (after)
+@@ -44,6 +44,11 @@
+         {
+             var catalog=ScriptableObject.CreateInstance<ObserverVisualCatalog>();catalog.applicationId="club.junkyardrocket.workshop";catalog.contentRevision=ObserverProtocol.Hash(Revision+"/"+Multiplayer.HeightLanSession.CompatibilitySignature(world));catalog.proceduralKeys=parts.Select(p=>p.id).Concat(new[]{LandscapeKey,AvatarKey,ObserverUIDocumentSource.VisualKey,ObserverLineFrame.VisualKey}).ToArray();catalog.Validate();return catalog;
+         }
++        public static ObserverSnapshot WorkstationFrame(string source,string stream,int sequence,ObserverEntityState[] visuals,RocketPartDefinition[] parts)=>new ObserverSnapshot
++        {
++            sourceId=source,streamId=stream,sequence=sequence,referenceId="virtual-world",sourceWorldSpace=true,
++            entities=visuals.Where(e=>!e.id.StartsWith("flight-",StringComparison.Ordinal)&&parts.Any(p=>p.id==e.visualKey)).ToArray()
++        };
+         public static bool Valid(ObserverSnapshot frame,RocketPartDefinition[] parts,bool allowLandscape)
+         {
+             if(frame==null||!frame.Valid()||frame.referenceId!=XRWorkshopCard.ReferenceId||!frame.physicalReference||frame.entities.Length>194)return false;
+--- Assets/JunkyardRocketClub/Runtime/XR/ObserverAdapter/JrcObserverFixtureSource.cs (before)
++++ Assets/JunkyardRocketClub/Runtime/XR/ObserverAdapter/JrcObserverFixtureSource.cs (after)
+@@ -8,12 +8,18 @@
+     public sealed class JrcObserverFixtureSource:ObserverSceneSource
+     {
+         public ObserverEntityState[] entities=Array.Empty<ObserverEntityState>();public HeightLanSession network;public ObserverPublisher publisher;
+-        public JrcObserverWorkstation workstation;public bool contributing=true;float next;bool sending;
++        public JrcObserverWorkstation workstation,roomWorkstation;public RocketPartDefinition[] roomCatalog;string roomStream=Guid.NewGuid().ToString("N");int roomSequence;public bool contributing=true;float next;bool sending;
+         public override ObserverEntityState[] CaptureObserverEntities(Pose reference)=>entities;
+         async void Update()
+         {
+-            if(!contributing||!network||network.IsHost||!publisher||sending||Time.unscaledTime<next)return;next=Time.unscaledTime+.1f;sending=true;
+-            try{await network.SendSpectatorContribution(publisher.Capture(),workstation);}finally{sending=false;}
++            if(!contributing||!network||!publisher||sending||Time.unscaledTime<next)return;next=Time.unscaledTime+.1f;sending=true;
++            try
++            {
++                var frame=publisher.Capture();
++                if(roomWorkstation!=null)await network.SendWorkstationScene(JrcObserverContent.WorkstationFrame(network.ClientId,roomStream,roomSequence++,frame.entities,roomCatalog),roomWorkstation);
++                if(!network.IsHost)await network.SendSpectatorContribution(frame,workstation);
++            }
++            finally{sending=false;}
+         }
+     }
+ }
+--- Assets/JunkyardRocketClub/Runtime/XR/ObserverAdapter/JrcWorkshopObservation.cs (before)
++++ Assets/JunkyardRocketClub/Runtime/XR/ObserverAdapter/JrcWorkshopObservation.cs (after)
+@@ -10,19 +10,20 @@
+     [DefaultExecutionOrder(900)]
+     public sealed class JrcWorkshopObservation:ObserverSceneSource
+     {
+-        XRTabletopWorkshop table;JrcWorkshopReference tracker;HeightLanSession connection;ObserverPublisher publisher;XRTabletopPresence presence;ObserverUIDocumentSource uiSource;
++        XRTabletopWorkshop table;JrcWorkshopReference tracker;HeightLanSession connection;ObserverPublisher publisher;XRTabletopPresence presence;ObserverUIDocumentSource uiSource;JrcRemoteWorkstations remote;
+         readonly Dictionary<string,string> sentImages=new();
+         readonly List<ObserverEntityState> entities=new();float next,nextAnchor;bool sending;string lastFailure;
+         public JrcWorkshopReference Tracker=>tracker;
+         public bool SharedSpaceEstablished{get;private set;}
+         public string PhysicalRoomId{get;private set;}
+         public bool ReadyForRoom(HeightLanSession room)=>tracker&&tracker.Ready&&room&&room==connection&&!string.IsNullOrEmpty(PhysicalRoomId)&&PhysicalRoomId==room.State?.roomId;
+-        Pose lastReference;int lastEpoch;bool lastCapturePhysical;
++        Pose lastReference;int lastEpoch,roomSequence;bool lastCapturePhysical;string roomStream=Guid.NewGuid().ToString("N");
+         public void Setup(XRTabletopWorkshop owner)
+         {
+             table=owner;owner.Effects.Observed+=Effect;var origin=owner.Session.rig.NativeOrigin;
+             tracker=origin.GetComponent<JrcWorkshopReference>()??origin.gameObject.AddComponent<JrcWorkshopReference>();tracker.Setup(origin.CameraFloorOffsetObject.transform);
+             presence=owner.GetComponent<XRTabletopPresence>();uiSource=gameObject.AddComponent<ObserverUIDocumentSource>();
++            remote=gameObject.AddComponent<JrcRemoteWorkstations>();remote.Setup(owner.Session.shop.catalog,owner.Effects,ResolveRoomSeat);
+         }
+         void LateUpdate()
+         {
+@@ -31,9 +32,9 @@
+             {
+                 if(connection&&connection.SpectatorSeatFrame==ResolveVirtualSeat)connection.SpectatorSeatFrame=null;
+                 if(publisher){publisher.sceneSource=null;if(!connection||!connection.IsHost)Destroy(publisher);}publisher=null;
+-                connection=net;PhysicalRoomId=net?.State?.roomId;SharedSpaceEstablished=false;tracker.ResetAlignment();sentImages.Clear();
++                connection=net;PhysicalRoomId=net?.State?.roomId;SharedSpaceEstablished=false;tracker.ResetAlignment();sentImages.Clear();roomStream=Guid.NewGuid().ToString("N");roomSequence=0;
+             }
+-            bool active=net&&net.Connected&&net.State?.phase!=HeightMatchPhase.Closed;tracker.Request(active);
++            bool active=net&&net.Connected&&net.State?.phase!=HeightMatchPhase.Closed;tracker.Request(active);if(remote)remote.Bind(active?net:null);
+             uiSource.Requested=active&&tracker.Ready&&net.SpectatorViewerCount>0;if(!uiSource.Requested)sentImages.Clear();
+             var arena=table.Layout.GetComponent<XRSharedArenaLayout>();
+             if(!active){SharedSpaceEstablished=false;if(arena)arena.SetSharedCardFrame(default,Vector3.one,false);return;}
+@@ -59,36 +60,48 @@
+             PublishWhenDue(net);
+         }
+         void PublishWhenDue(HeightLanSession net)
+-        {if(net.IsHost||net.SpectatorViewerCount==0||sending||Time.unscaledTime<next)return;next=Time.unscaledTime+.1f;_ = Publish(net);}
++        {if(sending||Time.unscaledTime<next||((net.IsHost||net.SpectatorViewerCount==0)&&!net.State.members.Any(m=>m.id!=net.ClientId&&m.connected)))return;next=Time.unscaledTime+.1f;_ = Publish(net);}
+         JrcObserverWorkstation ResolveVirtualSeat(int seat)
+         {
+-            if(!ReadyForRoom(connection)||!presence)return null;
++            if(!ReadyForRoom(connection))return null;return ResolveRoomSeat(seat);
++        }
++        JrcObserverWorkstation ResolveRoomSeat(int seat)
++        {
++            if(!connection||connection.State==null||!presence)return null;
+             var arena=table.Layout.GetComponent<XRSharedArenaLayout>();int slot=arena?arena.SlotForSeat(seat):-1;
+             if(slot<0||slot>=arena.workstations.Length||!arena.workstations[slot])return null;
+             return new JrcObserverWorkstation{roomId=connection.State.roomId,position=arena.workstations[slot].position,rotation=table.Layout.playSpaceAnchor.rotation*arena.SeatRotation(slot),scale=presence.transform.lossyScale};
+         }
+         JrcObserverWorkstation CaptureLocalWorkstation()=>presence?new JrcObserverWorkstation{roomId=connection.State.roomId,position=table.Layout.assemblyAnchor.position,rotation=table.Layout.playSpaceAnchor.rotation,scale=presence.transform.lossyScale}:null;
++        public ObserverSnapshot CaptureWorkstationScene()
++        {
++            entities.Clear();CaptureOwnParts(Pose.identity);
++            return JrcObserverContent.WorkstationFrame(connection.ClientId,roomStream,roomSequence++,entities.ToArray(),table.Session.shop.catalog);
++        }
+         async Task Publish(HeightLanSession net)
+-        {sending=true;try{var frame=publisher.Capture();var workstation=frame.physicalReference?null:CaptureLocalWorkstation();if(!frame.physicalReference&&workstation==null)return;await net.SendSpectatorContribution(ObserverImageTransfer.Delta(frame,sentImages),workstation);lastFailure=null;}catch(Exception error){sentImages.Clear();if(lastFailure!=error.Message){lastFailure=error.Message;Debug.LogWarning("Observer publish: "+error.Message);}}finally{sending=false;}}
++        {
++            sending=true;
++            try
++            {
++                var workstation=CaptureLocalWorkstation();
++                if(workstation!=null&&net.State.members.Any(m=>m.id!=net.ClientId&&m.connected))await net.SendWorkstationScene(CaptureWorkstationScene(),workstation);
++                if(net.IsHost||net.SpectatorViewerCount==0)return;
++                var frame=publisher.Capture();if(frame.physicalReference)workstation=null;else if(workstation==null)return;
++                await net.SendSpectatorContribution(ObserverImageTransfer.Delta(frame,sentImages),workstation);lastFailure=null;
++            }
++            catch(Exception error){sentImages.Clear();if(lastFailure!=error.Message){lastFailure=error.Message;Debug.LogWarning("Observer publish: "+error.Message);}}
++            finally{sending=false;}
++        }
+         void Effect(string kind,Vector3 position,bool record,string source)
+         {if(!publisher||!connection||connection.IsHost&&!tracker.Ready||connection.SpectatorViewerCount==0||source!=null&&!connection.IsHost)return;publisher.Emit(kind,position,Quaternion.identity,record?"record":"normal");}
+         public override ObserverEntityState[] CaptureObserverEntities(Pose reference)
+         {
+             entities.Clear();if(!table||!connection||!connection.Connected||connection.IsHost&&!ReadyForRoom(connection))return entities.ToArray();var s=table.Session;
+-            void Add(string id,RocketPartDefinition definition,Transform visual,string parent=null,float mount=0,float radius=0,bool pickup=false,int quantity=1,bool reinforced=false,float liquid=0,float jet=0)
+-            {
+-                if(!visual||!visual.gameObject.activeInHierarchy||entities.Count>=96)return;
+-                var state=new JrcObservedPart{parentDefinitionId=parent,mountHeight=mount,mountRadius=radius,pickup=pickup,quantity=quantity,reinforced=reinforced,liquid=Mathf.Clamp01(liquid),jetRate=jet};
+-                entities.Add(new ObserverEntityState{id=id,visualKey=definition.id,position=Quaternion.Inverse(reference.rotation)*(visual.position-reference.position),rotation=Quaternion.Inverse(reference.rotation)*visual.rotation,scale=visual.lossyScale,payload=JsonUtility.ToJson(state),variant=definition.id+"/"+parent+"/"+mount.ToString("R",System.Globalization.CultureInfo.InvariantCulture)+"/"+radius.ToString("R",System.Globalization.CultureInfo.InvariantCulture)+"/"+pickup+"/"+quantity+"/"+reinforced});
+-            }
+-            if(table.Assembly.DisplayRoot.gameObject.activeInHierarchy)
+-                foreach(var part in s.parts.Where(p=>p&&p.attached))if(table.Assembly.TryGetObservationVisual(part,out var visual))
+-                {var parent=s.bottle?XRPartGeometry.ParentBottle(part,s):null;Add("assembly-"+part.GetEntityId(),part.definition,visual,parent?.id,XRPartGeometry.MountHeight(part,s),part.definition.kind==PartKind.Fin&&parent?(s.heightWorkshop.Build.OwnsPart(part)?WorkshopPolishedArt.BottleRadius(parent)+.004f:.067f):0,reinforced:part==s.bottle&&s.reinforced,liquid:s.LiquidFractionFor(part));}
+-            foreach(var token in table.Spatial.Materials.Tokens)if(token)Add("pickup-"+token.GetEntityId(),token.Definition,token.transform,pickup:true,quantity:Mathf.Clamp(token.AssemblyQuantity,1,10));
++            CaptureOwnParts(reference);
+             if(connection.IsHost)foreach(var flight in table.Flights)for(int i=0;i<flight.ObservationParts.Count;i++)
+             {
+                 var track=flight.Clip.tracks[i];var definition=s.shop.catalog.FirstOrDefault(p=>p.id==track.definitionId);
+-                if(definition)Add("flight-"+flight.Id+"-"+track.id,definition,flight.ObservationParts[i],track.parentDefinitionId,track.mountHeight,track.mountRadius,reinforced:track.id=="root"&&!string.IsNullOrEmpty(flight.Clip.rootTape),liquid:flight.ObservationLiquid(i),jet:definition.kind==PartKind.Nozzle?flight.JetRate:0);
++                if(definition)AddPart(reference,"flight-"+flight.Id+"-"+track.id,definition,flight.ObservationParts[i],track.parentDefinitionId,track.mountHeight,track.mountRadius,reinforced:track.id=="root"&&!string.IsNullOrEmpty(flight.Clip.rootTape),liquid:flight.ObservationLiquid(i),jet:definition.kind==PartKind.Nozzle?flight.JetRate:0);
+             }
+             if(connection.IsHost)
+             {
+@@ -119,6 +132,20 @@
+             }
+             return entities.ToArray();
+         }
++        void AddPart(Pose reference,string id,RocketPartDefinition definition,Transform visual,string parent=null,float mount=0,float radius=0,bool pickup=false,int quantity=1,bool reinforced=false,float liquid=0,float jet=0)
++        {
++            if(!visual||!visual.gameObject.activeInHierarchy||entities.Count>=96)return;
++            var state=new JrcObservedPart{parentDefinitionId=parent,mountHeight=mount,mountRadius=radius,pickup=pickup,quantity=quantity,reinforced=reinforced,liquid=Mathf.Clamp01(liquid),jetRate=jet};
++            entities.Add(new ObserverEntityState{id=id,visualKey=definition.id,position=Quaternion.Inverse(reference.rotation)*(visual.position-reference.position),rotation=Quaternion.Inverse(reference.rotation)*visual.rotation,scale=visual.lossyScale,payload=JsonUtility.ToJson(state),variant=definition.id+"/"+parent+"/"+mount.ToString("R",System.Globalization.CultureInfo.InvariantCulture)+"/"+radius.ToString("R",System.Globalization.CultureInfo.InvariantCulture)+"/"+pickup+"/"+quantity+"/"+reinforced});
++        }
++        void CaptureOwnParts(Pose reference)
++        {
++            var s=table.Session;
++            if(table.Assembly.DisplayRoot.gameObject.activeInHierarchy)
++                foreach(var part in s.parts.Where(p=>p&&p.attached))if(table.Assembly.TryGetObservationVisual(part,out var visual))
++                {var parent=s.bottle?XRPartGeometry.ParentBottle(part,s):null;AddPart(reference,"assembly-"+part.GetEntityId(),part.definition,visual,parent?.id,XRPartGeometry.MountHeight(part,s),part.definition.kind==PartKind.Fin&&parent?(s.heightWorkshop.Build.OwnsPart(part)?WorkshopPolishedArt.BottleRadius(parent)+.004f:.067f):0,reinforced:part==s.bottle&&s.reinforced,liquid:s.LiquidFractionFor(part));}
++            foreach(var token in table.Spatial.Materials.Tokens)if(token)AddPart(reference,"pickup-"+token.GetEntityId(),token.Definition,token.transform,pickup:true,quantity:Mathf.Clamp(token.AssemblyQuantity,1,10));
++        }
+         XRTabletopPose CapturePhysicalPose(XRTabletopPose gameplay,Transform frame)
+         {
+             if(gameplay==null||gameplay.reference!=1||!frame||!ReadyForRoom(connection))return null;
+--- /dev/null
++++ Assets/JunkyardRocketClub/Runtime/Multiplayer/HeightLanWorkstationScenes.cs
+@@ -0,0 +1,60 @@
++using System;
++using System.Collections.Generic;
++using System.IO;
++using System.Linq;
++using System.Threading.Tasks;
++using UnityEngine;
++using XRObserver;
++namespace JunkyardRocketClub.Multiplayer
++{
++    public sealed class JrcWorkstationScene
++    {
++        public readonly ObserverSnapshot Frame;public readonly JrcObserverWorkstation Workstation;public readonly int Epoch;public readonly float ReceivedAt;
++        public bool Fresh=>Time.unscaledTime-ReceivedAt<1.5f;
++        public JrcWorkstationScene(ObserverSnapshot frame,JrcObserverWorkstation workstation,int epoch)
++        {Frame=frame;Workstation=workstation;Epoch=epoch;ReceivedAt=Time.unscaledTime;}
++    }
++    public sealed partial class HeightLanSession
++    {
++        readonly Dictionary<string,JrcWorkstationScene> workstationScenes=new();
++        readonly Dictionary<string,int> workstationEpochs=new();bool sendingWorkstationScene;
++        public IReadOnlyDictionary<string,JrcWorkstationScene> WorkstationScenes=>workstationScenes;
++        bool ValidWorkstationScene(ObserverSnapshot frame,JrcObserverWorkstation workstation,string roomId)=>workstation?.roomId==roomId&&workstation.ValidScene(frame,catalog)&&frame.events.Length==0&&frame.entities.All(e=>e.image==null||e.image.Empty);
++        public async Task SendWorkstationScene(ObserverSnapshot frame,JrcObserverWorkstation workstation)
++        {
++            if(!Connected||suspended||sendingWorkstationScene||frame?.sourceId!=ClientId||!ValidWorkstationScene(frame,workstation,State?.roomId))return;
++            sendingWorkstationScene=true;
++            try{await SafeSend(new HeightLanMessage{type="xr-workstation-scene-v1",spectatorSource=frame,spectatorWorkstation=workstation});}
++            finally{sendingWorkstationScene=false;}
++        }
++        async Task ReplyWorkstationScene(Peer peer,HeightLanMessage message)
++        {peer.workstationSenders.Add(message.playerId);try{await Reply(peer,message);}finally{peer.workstationSenders.Remove(message.playerId);}}
++        void RelayWorkstationScene(Peer peer,HeightLanMessage message)
++        {
++            var frame=message.spectatorSource;var workstation=message.spectatorWorkstation;
++            if(room.State.phase==HeightMatchPhase.Closed)return;
++            if(!room.State.members.Any(m=>m.id==peer.id&&m.connected)||frame?.sourceId!=peer.id||!ValidWorkstationScene(frame,workstation,room.State.roomId))throw new InvalidDataException("Invalid player workstation scene");
++            double now=clock.Elapsed.TotalSeconds;
++            if(now-peer.workstationAt<.08||peer.workstationStream==frame.streamId&&frame.sequence<=peer.workstationSequence)return;
++            peer.workstationAt=now;peer.workstationStream=frame.streamId;peer.workstationSequence=frame.sequence;
++            // One pending scene per source/recipient. These are player visuals,
++            // independent of spectator capacity, image tracking and room seats.
++            foreach(var target in peers)if(target.id!=null&&target.id!=peer.id&&!target.sending&&!target.workstationSenders.Contains(peer.id)&&!target.socket.Closed)
++                _ = ReplyWorkstationScene(target,new HeightLanMessage{type="xr-workstation-scene-v1",playerId=peer.id,poseEpoch=peer.poseEpoch,spectatorSource=frame,spectatorWorkstation=workstation});
++        }
++        void ReceiveWorkstationScene(HeightLanMessage message)
++        {
++            var frame=message.spectatorSource;string id=message.playerId;
++            if(State==null||State.phase==HeightMatchPhase.Closed||id==ClientId||frame?.sourceId!=id||!State.members.Any(m=>m.id==id&&m.connected)||message.poseEpoch<0||!ValidWorkstationScene(frame,message.spectatorWorkstation,State.roomId))return;
++            workstationEpochs.TryGetValue(id,out int epoch);workstationScenes.TryGetValue(id,out var previous);
++            if(message.poseEpoch<epoch||message.poseEpoch==epoch&&previous!=null&&previous.Frame.streamId==frame.streamId&&frame.sequence<=previous.Frame.sequence)return;
++            workstationEpochs[id]=message.poseEpoch;workstationScenes[id]=new JrcWorkstationScene(frame,message.spectatorWorkstation,message.poseEpoch);
++        }
++        void PruneWorkstationScenes()
++        {
++            foreach(var id in workstationScenes.Keys.Where(id=>State==null||State.phase==HeightMatchPhase.Closed||!State.members.Any(m=>m.id==id&&m.connected)).ToArray())workstationScenes.Remove(id);
++            foreach(var id in workstationEpochs.Keys.Where(id=>State==null||State.phase==HeightMatchPhase.Closed||!State.members.Any(m=>m.id==id)).ToArray())workstationEpochs.Remove(id);
++        }
++        void ClearWorkstationScenes(){workstationScenes.Clear();workstationEpochs.Clear();}
++    }
++}
+--- /dev/null
++++ Assets/JunkyardRocketClub/Runtime/XR/ObserverAdapter/JrcRemoteWorkstations.cs
+@@ -0,0 +1,60 @@
++using System;
++using System.Collections.Generic;
++using System.Linq;
++using UnityEngine;
++using XRObserver;
++using JunkyardRocketClub.Multiplayer;
++namespace JunkyardRocketClub
++{
++    // Player-only scene copies. They never enter local parts/material lists or
++    // create interactors, colliders, UI, avatars, terrain or flight playback.
++    [DefaultExecutionOrder(950)]
++    public sealed class JrcRemoteWorkstations:MonoBehaviour
++    {
++        HeightLanSession network;string roomId;RocketPartDefinition[] catalog;XRTabletopEffects effects;
++        Func<int,JrcObserverWorkstation> resolveSeat;ObserverReplicaWorld world;
++        readonly Dictionary<string,JrcWorkstationScene> applied=new();readonly HashSet<string> active=new();
++        public ObserverReplicaWorld World=>world;public int PartCount=>world?world.Count:0;
++        public void Setup(RocketPartDefinition[] parts,XRTabletopEffects visuals,Func<int,JrcObserverWorkstation> seats)
++        {catalog=parts;effects=visuals;resolveSeat=seats;}
++        public void Bind(HeightLanSession session){if(network==session&&roomId==session?.State?.roomId)return;Clear();network=session;roomId=session?.State?.roomId;}
++        void Clear(){if(world)world.Clear();applied.Clear();}
++        void LateUpdate()
++        {
++            if(!network||!network.Connected||network.State?.phase==HeightMatchPhase.Closed){if(applied.Count>0)Clear();return;}
++            if(roomId!=network.State.roomId){Clear();roomId=network.State.roomId;}
++            if(world&&world.ReferenceRoot&&!world.ReferenceRoot.gameObject.activeSelf)world.ReferenceRoot.gameObject.SetActive(true);
++            active.Clear();
++            foreach(var pair in network.WorkstationScenes)
++            {
++                var data=pair.Value;if(!data.Fresh||data.Workstation.roomId!=roomId||pair.Key==network.ClientId)continue;
++                var member=network.State.members.FirstOrDefault(m=>m.id==pair.Key&&m.connected);if(member==null)continue;
++                var seat=resolveSeat?.Invoke(member.seat);if(seat?.Valid()!=true||seat.roomId!=roomId)continue;
++                if(!world)
++                {
++                    var root=new GameObject("Remote workstation visuals - read only").transform;
++                    world=gameObject.AddComponent<ObserverReplicaWorld>();world.enabled=false;
++                    world.Setup(new JrcObserverVisualFactory(catalog,effects,null),root,true);
++                }
++                if(!applied.TryGetValue(pair.Key,out var previous)||!ReferenceEquals(previous,data))
++                {
++                    // Normalize the sender's world to its capture workstation.
++                    // The existing local seat supplies the presentation frame;
++                    // no image pose or tracked camera is changed or required.
++                    var origin=new JrcObserverWorkstation{roomId=roomId};
++                    var frame=data.Workstation.Place(data.Frame,origin,Pose.identity);
++                    if(!JrcObserverContent.Valid(frame,catalog,false))continue;
++                    frame.physicalReference=false;frame.referenceId="virtual-world";
++                    if(!world.Accept(frame))continue;applied[pair.Key]=data;
++                }
++                var target=world.SourceFrame(pair.Key);target.SetPositionAndRotation(seat.position,seat.rotation);target.localScale=seat.scale;
++                active.Add(pair.Key);
++            }
++            if(!world)return;
++            world.ReconcileSources(active);foreach(var id in applied.Keys.Where(id=>!active.Contains(id)).ToArray())applied.Remove(id);
++            world.Tick(Time.unscaledTime);
++        }
++        void OnDisable(){Clear();if(world&&world.ReferenceRoot)world.ReferenceRoot.gameObject.SetActive(false);}
++        void OnDestroy(){Clear();}
++    }
++}

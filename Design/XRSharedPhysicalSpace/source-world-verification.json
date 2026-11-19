@@ -1,0 +1,159 @@
+{
+  "updated_at": "2026-11-14T19:24:32.738859+08:00",
+  "scope": "Explicit reconstruction of headset world origins and original world-space content; registration/recognition only.",
+  "coordinate_contract": {
+    "origin_in_reference": "inverse(headset_reference_in_headset_world)",
+    "restored_headset_origin": "phone_reference_in_phone_world * origin_in_reference",
+    "scene_in_phone_world": "restored_headset_origin * original_headset_scene_world_pose"
+  },
+  "implemented": [
+    "JRC publishes unmodified world-space scene/entity/UI-line/event coordinates with the complete source world origin in the registration reference.",
+    "Viewer restores one independent world origin per source and renders under that origin; the reference is an intermediate registration frame only.",
+    "Origin metadata survives JSON, image delta/restore and relay. Event effects and authenticated avatar validation use the same source world.",
+    "Legacy card-facing rotation cannot override explicit source-world snapshots. JRC rejects incompatible legacy physical viewer data and room/content revisions prevent mixing implementations.",
+    "Healthy localized sessions stop application image queries and disable the application-owned image manager. Real tracking loss resets localization and re-enables acquisition; original anchor/session recovery is retained.",
+    "Bundled Rokid native arrays are decoded as 80-byte image records including removals, instead of trusting its incorrect 192-byte context stride. Actual native pose values are unchanged."
+  ],
+  "recognition_evidence": {
+    "arcoreimg_current_image_score": 85,
+    "actual_device_detection_latency_measured": false,
+    "native_library_sha256": "a720c6e285fb90512c8870e0c76a4524f4b2d3bbcf9e203d83f75875a9443fa0",
+    "native_abi_evidence": {
+      "image_record_allocation_instruction": "0x3b7f8: record size 0x50 (80)",
+      "reported_stride_instruction": "0x3c3e8: reports context size 0xc0 (192)"
+    },
+    "no_image_redesign_or_size_change": true
+  },
+  "verification": {
+    "core": {
+      "passed": 54,
+      "failed": 0,
+      "evidence": "source-world-core-tests.xml"
+    },
+    "provider_lifecycle": {
+      "passed": 4,
+      "failed": 0,
+      "evidence": "source-world-provider-tests.xml"
+    },
+    "card_native_avatar": {
+      "passed": true,
+      "checks": 479,
+      "evidence": "source-world-card-checks.json"
+    },
+    "tls_four_players_and_independent_observer": {
+      "passed": true,
+      "checks": 54,
+      "evidence": "source-world-network-checks.json"
+    },
+    "runtime_scene": {
+      "passed": true,
+      "checks": 75,
+      "evidence": "source-world-scene-checks.json"
+    }
+  },
+  "preserved": {
+    "headset_ui_sources_byte_identical": 34,
+    "phone_ui_unchanged": true,
+    "placement_reveal_relocation_animations_unchanged": true,
+    "card_calibration_unchanged": true,
+    "all_project_settings_match_turn_baseline": true,
+    "new_buttons_or_small_text": false,
+    "build_or_install": false,
+    "editor_playing_at_end": false
+  },
+  "validation_side_effects_restored": [
+    "ProjectSettings/ProjectSettings.asset",
+    "Assets/JunkyardRocketClub/Art/Fonts/ClubUIChinese.asset",
+    "Assets/JunkyardRocketClub/Resources/Localization/Fonts/personal-names-TMP.asset",
+    "Assets/JunkyardRocketClub/Resources/Localization/Fonts/zh-Hans-UI.asset"
+  ],
+  "limits": [
+    "No updated device app was built or installed. Editor and local-network regressions do not constitute physical registration acceptance or a measured speed improvement on Rokid/ARCore.",
+    "The original reference-local mathematics and explicit source-origin mathematics are equivalent when all provider poses are calibrated consistently. This change makes the coordinate contract explicit and prevents old coordinate/presentation data being mixed; it is not evidence that all native-provider pose discrepancies have been resolved.",
+    "Rokid native anchors remain isolated because of captured native crashes. Session-held registration is not a persistent cross-vendor shared spatial map.",
+    "Actual physical print calibration remains unchanged. Native detection speed, provider pose conventions and real SLAM drift still require device measurement.",
+    "All headset/phone/gameplay endpoints must use the updated compatible application sources."
+  ],
+  "source_files_changed": [
+    {
+      "path": "Packages/com.jrc.xr-observer/CHANGELOG.md",
+      "sha256": "67b9a346965875838238ce7f9f3d2160dbe256cb149f608c14a62c42fcf54fb3"
+    },
+    {
+      "path": "Packages/com.jrc.xr-observer/README.md",
+      "sha256": "e5a36064dc676efaa3354109b7be91dfa4441849ab400caa844cf809a8507316"
+    },
+    {
+      "path": "Packages/com.jrc.xr-observer/Runtime/ObserverProtocol.cs",
+      "sha256": "9933dbe137f5a356167151a4da920fb3192f1c3a88d076af0c505922acdeeab4"
+    },
+    {
+      "path": "Packages/com.jrc.xr-observer/Runtime/ObserverViewer.cs",
+      "sha256": "1f08c1cf4046e07565c0cfd619c7800b364af27a113676535f18a53e42b75494"
+    },
+    {
+      "path": "Packages/com.jrc.xr-observer/Runtime/ObserverPublisher.cs",
+      "sha256": "1f2e6d5e315da9c76380e846002e5149d23feace1dff0dad179bbb436c9f3b47"
+    },
+    {
+      "path": "Packages/com.jrc.xr-observer/Runtime/ObserverParticleEvents.cs",
+      "sha256": "cff05622f8f06dae65e5da84a0d1a247dae2196329882789607831e22b4452d1"
+    },
+    {
+      "path": "Packages/com.jrc.xr-observer/Runtime/ObserverReplicaWorld.cs",
+      "sha256": "3a18f9dd705ea8d7e4e548a086c0c2777f624c98c7a45e94b6a30e2741b19e11"
+    },
+    {
+      "path": "Packages/com.jrc.xr-observer/Runtime/ObserverImageFrame.cs",
+      "sha256": "209e86a5645fb8c2ae93adee18b6fe80791521d99295e89f9cc504386b03d9bc"
+    },
+    {
+      "path": "Packages/com.jrc.xr-observer/Tests/Editor/ObserverCoreTests.cs",
+      "sha256": "9d0c0b45c198056dc20bf929bf547edd65d137ea43a3a42e76a4e8f8f127af18"
+    },
+    {
+      "path": "Packages/com.jrc.xr-observer/Documentation~/Architecture.md",
+      "sha256": "a5e8b2b30d00c14dca5a036dd9cf91018c18e0e1dea366d55ad2285498b46f31"
+    },
+    {
+      "path": "Packages/com.rokid.openxr/Runtime/ARFoundation/RokidImageTrackingSubsystem.cs",
+      "sha256": "ea05f8aea4537c4f6e686c8f558a084a3f52be0f5aa30965f134d8c30d606dbf"
+    },
+    {
+      "path": "Assets/JunkyardRocketClub/Runtime/XR/XRPhoneObserver.cs",
+      "sha256": "b99d5885200175e41afc94ce4f3f29d7706b79f77f5b45e17e79b17d06027420"
+    },
+    {
+      "path": "Assets/JunkyardRocketClub/Runtime/XR/ObserverAdapter/JrcWorkshopObservation.cs",
+      "sha256": "d3aa5ffa63a3ad0aa2a7db257090a84ee182ca85cb256a6862caa252892d3740"
+    },
+    {
+      "path": "Assets/JunkyardRocketClub/Runtime/XR/ObserverAdapter/JrcObserverContent.cs",
+      "sha256": "c8bc891619d0ed978064627bf1be3e1b0e930ea065a1691a908c32c13c20d17f"
+    },
+    {
+      "path": "Assets/JunkyardRocketClub/Runtime/XR/ObserverAdapter/JrcWorkshopReference.cs",
+      "sha256": "ad09ff4e4c5719d82bec6a2393ee72564b377ced89fe2cb7f9695a600daf44f9"
+    },
+    {
+      "path": "Assets/JunkyardRocketClub/Runtime/XR/ObserverAdapter/JrcObserverPresentation.cs",
+      "sha256": "4d000bc0b1622124f7530eca8bdd0878324ba6b1d65c1723d321fa4007083eed"
+    },
+    {
+      "path": "Assets/JunkyardRocketClub/Runtime/Multiplayer/HeightLanSession.cs",
+      "sha256": "f354f2dd62f59079cfc3e4d01b34a6383d6b62f9a3e7f062bbbf34b44867efb6"
+    },
+    {
+      "path": "Assets/JunkyardRocketClub/Runtime/Multiplayer/HeightLanSpectatorBridge.cs",
+      "sha256": "1be042225de3b50be7b6615e3ad6a6cc1b7f9ec957d5bd2413b8c223b534f5f5"
+    },
+    {
+      "path": "Assets/JunkyardRocketClub/Editor/XRWorkshopCardValidation.cs",
+      "sha256": "9959178690951beb10e9dcc26f9ecc169ef0455c0028f04da5cab1d5fee94fd8"
+    },
+    {
+      "path": "Assets/JunkyardRocketClub/Editor/XRSharedObserverValidation.cs",
+      "sha256": "f4e48cf37af95f405d2577fe082bb8695c83eda20ec72bf2845cff16c98ee330"
+    }
+  ]
+}

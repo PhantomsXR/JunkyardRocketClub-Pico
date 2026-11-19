@@ -20,7 +20,33 @@ namespace JunkyardRocketClub
         public IReadOnlyList<XRSpatialPartToken> Tokens=>Materials.Tokens;
         public string LockedTarget {get;private set;}
         public bool SocketReady {get;private set;}
-        public string PlacementHint=>!Held?null:Materials.IsOverRecycle(Held)?"松手回收 · "+Held.Definition.title:sockets.Count==0?"暂无兼容接口 · 请先安装主瓶或连接件":SocketReady?"已对齐 · 松手即可安装":"移向亮色接口 · 靠近后松手安装";
+        internal XRFinPlacementIssue FinPlacementIssue {get;private set;}
+        internal XRFinPlacementIssue FinPreviewIssue {get;private set;}
+        internal XRUIColorRole FinPreviewRole=>FinPreviewIssue switch
+        {
+            XRFinPlacementIssue.Overlap=>XRUIColorRole.PressureDanger,
+            XRFinPlacementIssue.None=>SocketReady?XRUIColorRole.SocketReady:XRUIColorRole.WindowMuted,
+            _=>XRUIColorRole.SocketCandidate
+        };
+        internal string FinPlacementHint=>FinPreviewIssue switch
+        {
+            XRFinPlacementIssue.Overlap=>"尾翼重叠",
+            XRFinPlacementIssue.Height=>"超出安装高度",
+            _=>null
+        };
+        internal string BottlePlacementHint
+        {
+            get
+            {
+                if(!Held||Held.Definition.kind!=PartKind.Bottle||LockedTarget==null||!sockets.TryGetValue(LockedTarget,out var port)||
+                    Vector3.Distance(Held.transform.position,port.transform.position)>=XRAssemblySocketCue.PreviewDistance)return null;
+                if(port.Key=="root"&&S.bottle)return SocketReady?"主瓶 · 更换":"主瓶 · 未对齐";
+                var label=port.BottlePortLabel;
+                if(label==null)return null;
+                return label+" · "+(!SocketReady?"未对齐":port.Key.StartsWith("replace:",StringComparison.Ordinal)?"更换":"可安装");
+            }
+        }
+        public string PlacementHint=>!Held?null:Materials.IsOverRecycle(Held)?"松手回收 · "+Held.Definition.title:sockets.Count==0?"暂无兼容接口 · 请先安装主瓶或连接件":BottlePlacementHint??FinPlacementHint??(SocketReady?"已对齐 · 松手即可安装":"移向亮色接口 · 靠近后松手安装");
         public IReadOnlyCollection<XRAssemblySocket> Sockets=>sockets.Values;
         // Compatibility for older isolated checks; these controls are no longer instantiated.
         public XRSpatialControl LaunchHandle=>null;
@@ -40,7 +66,6 @@ namespace JunkyardRocketClub
         readonly Dictionary<string,XRAssemblySocket> sockets=new Dictionary<string,XRAssemblySocket>();
         readonly List<Material> owned=new List<Material>();
         float next;int poseFrame=-1;
-        readonly XRSocketFeedbackGate feedbackGate=new();public int ReadyFeedbackCount {get;private set;}
         HeightWorkshop Club=>Table.Session.heightWorkshop;
         XRWorkshopController UI=>Table.Workspace.Controller;
         WorkshopSession S=>Table.Session;
@@ -87,7 +112,7 @@ namespace JunkyardRocketClub
             }
         }
         public void ChooseCategory(PartKind kind)=>UI.ChooseCategory(kind);
-        public void ClearTarget(){LockedTarget=null;SocketReady=false;}
+        public void ClearTarget(){LockedTarget=null;SocketReady=false;FinPlacementIssue=FinPreviewIssue=XRFinPlacementIssue.None;}
         public void Describe(XRSpatialPartToken token){}
         public void PickMaterial(XRSpatialPartToken token)
         {if(!Club.CanAssemble||UI.InputBlocked&&!UI.MaterialPopover||UI.CollectionOpen||Held&&Held!=token)return;Held=token;ClearTarget();UI.BeginAssembly(token.Definition,token.AssemblyQuantity,false);SyncSockets();RefreshCandidate();}
@@ -101,31 +126,57 @@ namespace JunkyardRocketClub
         void RefreshCandidate()
         {
             if(!Held||!Club.CanAssemble||UI.InputBlocked){ClearTarget();return;}
-            float closest=float.PositiveInfinity;string key=null;
-            foreach(var pair in sockets){if(!UI.TryTargetPose(pair.Key,out _))continue;float distance=Vector3.SqrMagnitude(pair.Value.transform.position-Held.transform.position);if(distance<closest){closest=distance;key=pair.Key;}}
+            bool fin=Held.Definition.kind==PartKind.Fin;
+            var grip=fin?(Held.FinReleasePosition??Held.transform.position):Held.transform.position;
+            float Distance(string target,XRAssemblySocket socket,out XRFinPlacementIssue issue)
+            {
+                if(!UI.TryTargetPose(target,out var pose,out issue))return float.PositiveInfinity;
+                return Vector3.Distance(fin?pose.position:socket.transform.position,grip);
+            }
+            float closest=float.PositiveInfinity;string key=null;var placementIssue=XRFinPlacementIssue.None;
+            foreach(var pair in sockets)
+            {
+                float distance=Distance(pair.Key,pair.Value,out var candidateIssue);
+                if(distance<closest){closest=distance;key=pair.Key;placementIssue=candidateIssue;}
+            }
             // A small hysteresis prevents flicker between adjacent compatible ports,
             // but hovering one port never locks out a deliberately closer port.
-            if(LockedTarget!=null&&sockets.TryGetValue(LockedTarget,out var previous)&&UI.TryTargetPose(LockedTarget,out _))
-            {float prior=Vector3.Distance(previous.transform.position,Held.transform.position);if(prior<Mathf.Sqrt(closest)+.008f&&(prior<=XRAssemblySocket.SnapDistance||closest>XRAssemblySocket.SnapDistance*XRAssemblySocket.SnapDistance))key=LockedTarget;}
-            LockedTarget=key;SocketReady=key!=null&&Vector3.Distance(sockets[key].transform.position,Held.transform.position)<=XRAssemblySocket.SnapDistance;
+            if(LockedTarget!=null&&sockets.TryGetValue(LockedTarget,out var previous))
+            {
+                float prior=Distance(LockedTarget,previous,out var priorIssue);
+                if(prior<closest+.008f&&(prior<=XRAssemblySocket.SnapDistance||closest>XRAssemblySocket.SnapDistance))
+                {key=LockedTarget;closest=prior;placementIssue=priorIssue;}
+            }
+            // Keep the closest bottle even when its pose is blocked. Only
+            // diagnose an attempt that's close enough to snap.
+            bool near=key!=null&&closest<=XRAssemblySocket.SnapDistance;
+            LockedTarget=key;FinPlacementIssue=near?placementIssue:XRFinPlacementIssue.None;
+            SocketReady=near&&placementIssue==XRFinPlacementIssue.None;
+            // Keep the range warning visible on the clamped preview after the hand leaves the capture radius.
+            FinPreviewIssue=FinPlacementIssue;
+            if(fin&&!near&&closest<XRAssemblySocketCue.PreviewDistance)
+                FinPreviewIssue=placementIssue==XRFinPlacementIssue.Height?placementIssue:XRFinPlacementIssue.Distance;
         }
         public bool TryReleaseSocket(XRSpatialPartToken token,out XRAssemblySocket socket)
-        {socket=null;if(Held!=token)return false;RefreshCandidate();return SocketReady&&sockets.TryGetValue(LockedTarget,out socket)&&CanPlace(token,LockedTarget);}
+        {
+            socket=null;
+            if(Held!=token)return false;
+            RefreshCandidate();
+            if(!SocketReady||!sockets.TryGetValue(LockedTarget,out var candidate)||!CanPlace(token,candidate.Key)||!SocketReady)return false;
+            socket=candidate;
+            if(token.Definition.kind==PartKind.Fin&&UI.TryTargetPose(socket.Key,out var pose))
+                socket.transform.SetPositionAndRotation(pose.position,pose.rotation);
+            return true;
+        }
         public void PreviewSocket(string key){RefreshCandidate();if(LockedTarget==key)UI.SetTarget(key);}
         public void CommitSocket(XRAssemblySocket socket,XRSpatialPartToken token)
         {
-            if(!CanPlace(token,socket.Key))return;
+            if(!token||!token.ReleasedTo(socket)||!CanPlace(token,socket.Key))return;
             var settings=S.progress.data;var cue=socket.GetComponent<XRAssemblySocketCue>();var point=cue?cue.FeedbackPoint:socket.transform.position;
             using var feedback=S.feedback.BeginSpatialAssembly(point,Table.Workspace.UI.ActivePalette.Resolve(XRUIColorRole.SocketReady,settings.uiHighContrast,settings.uiReduceTransparency),token.Definition,token.FeedbackHand,settings.uiReduceMotion);
             bool installed=UI.InstallAt(socket.Key);
             if(installed)token.Complete();socket.interactionManager.SelectExit((IXRSelectInteractor)socket,(IXRSelectInteractable)token.Grab);
             if(installed){Held=null;feedback.Commit();}else{token.ReturnHome();ReleaseMaterial(token);S.Notify(S.Notice??"当前放置未通过校验，材料已回到身前");}
-        }
-        void RefreshPlacementFeedback()
-        {
-            bool gripping=Held&&Held.Grab.isSelected&&!UI.InputBlocked;
-            float distance=gripping&&LockedTarget!=null&&sockets.TryGetValue(LockedTarget,out var port)?Vector3.Distance(Held.transform.position,port.transform.position):float.PositiveInfinity;
-            if(feedbackGate.Step(gripping?Held:null,gripping&&SocketReady,distance,Time.unscaledTime)){ReadyFeedbackCount++;S.feedback.UIAudio("ui-on",.12f);}
         }
         public void PullLaunch(){if(!UI.PopoverOpen&&!Held&&!PreparationHeld&&Club.PrimaryAvailable)Table.Primary();}
         void SyncSockets()
@@ -141,6 +192,7 @@ namespace JunkyardRocketClub
                     go.AddComponent<XRAssemblySocketCue>().Setup(socket);
                     sockets.Add(target.key,socket);go.SetActive(true);
                 }
+                socket.SetBottleTarget(Held&&Held.Definition.kind==PartKind.Bottle&&target.key!="root"?UI.TargetNode(target.key):null);
                 socket.transform.position=target.position;
                 socket.transform.rotation=UI.TargetRotation(target.key);
             }
@@ -154,7 +206,7 @@ namespace JunkyardRocketClub
             RefreshCandidate();
         }
         void Update()
-        {if(!Table||S.progress==null)return;FollowAnchor();RefreshTools();RefreshCandidate();RefreshPlacementFeedback();if(Time.unscaledTime<next)return;next=Time.unscaledTime+.1f;Materials.Refresh();SyncSockets();if(Table.Console)Table.Console.Document.gameObject.SetActive(false);}
+        {if(!Table||S.progress==null)return;FollowAnchor();RefreshTools();RefreshCandidate();if(Time.unscaledTime<next)return;next=Time.unscaledTime+.1f;Materials.Refresh();SyncSockets();if(Table.Console)Table.Console.Document.gameObject.SetActive(false);}
         void OnDestroy(){foreach(var m in owned)if(m)Destroy(m);if(Root)Destroy(Root.gameObject);}
     }
 }

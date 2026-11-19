@@ -1,0 +1,52 @@
+{
+  "device": "Rokid over Wi-Fi 192.168.31.87:5555",
+  "matchingSnapshots": [
+    "seq=97, head=True, left=False/0 pinch=0.00 grip=0.00 aim=(0.000, 0.000, 0.000), right=True/3FFFFFF pinch=0.27 grip=0.26 aim=(0.299, 1.110, 0.487)",
+    "seq=802, head=True, left=False/0 pinch=0.00 grip=0.00 aim=(0.000, 0.000, 0.000), right=True/3FFFFFF pinch=0.00 grip=0.00 aim=(0.042, 1.260, 0.239)",
+    "seq=881, head=True, left=False/0 pinch=0.00 grip=0.00 aim=(0.000, 0.000, 0.000), right=False/0 pinch=0.00 grip=0.00 aim=(0.000, 0.000, 0.000)",
+    "seq=1380, head=True, left=False/0 pinch=0.00 grip=0.00 aim=(0.000, 0.000, 0.000), right=False/0 pinch=0.00 grip=0.00 aim=(0.000, 0.000, 0.000)",
+    "seq=2332, head=True, left=False/0 pinch=0.00 grip=0.00 aim=(0.000, 0.000, 0.000), right=True/3FFFFFF pinch=1.00 grip=0.00 aim=(0.120, 1.421, 0.224)",
+    "seq=2343, head=True, left=False/0 pinch=0.00 grip=0.00 aim=(0.000, 0.000, 0.000), right=True/3FFFFFF pinch=0.00 grip=0.00 aim=(0.122, 1.420, 0.234)",
+    "seq=2383, head=True, left=False/0 pinch=0.00 grip=0.00 aim=(0.000, 0.000, 0.000), right=True/3FFFFFF pinch=1.00 grip=0.00 aim=(0.114, 1.431, 0.268)",
+    "seq=2853, head=True, left=False/0 pinch=0.00 grip=0.00 aim=(0.000, 0.000, 0.000), right=True/3FFFFFF pinch=1.00 grip=0.00 aim=(0.116, 1.344, 0.414)",
+    "seq=2926, head=True, left=False/0 pinch=0.00 grip=0.00 aim=(0.000, 0.000, 0.000), right=True/3FFFFFF pinch=1.00 grip=0.00 aim=(0.123, 1.358, 0.392)",
+    "seq=2930, head=True, left=False/0 pinch=0.00 grip=0.00 aim=(0.000, 0.000, 0.000), right=True/3FFFFFF pinch=0.00 grip=0.00 aim=(0.117, 1.360, 0.404)",
+    "seq=2933, head=True, left=False/0 pinch=0.00 grip=0.00 aim=(0.000, 0.000, 0.000), right=True/3FFFFFF pinch=0.00 grip=1.00 aim=(0.115, 1.361, 0.410)",
+    "seq=2977, head=True, left=False/0 pinch=0.00 grip=0.00 aim=(0.000, 0.000, 0.000), right=True/3FFFFFF pinch=0.00 grip=0.00 aim=(0.114, 1.408, 0.235)"
+  ],
+  "confirmedTransport": {
+    "right26Joints": true,
+    "pinchPress": true,
+    "pinchRelease": true,
+    "gripPress": true
+  },
+  "observedHostProblem": "Both NearFarInteractor groups inactive; placeholder RemoteController devices prevented XRI hand mode",
+  "liveMitigation": "Removed hand usages from unused controller placeholders and refreshed XRI modality; right-hand group and poke interactor became active",
+  "persistentFix": "Create RemoteController only for actual tracked controllers, remove it when switching to hands",
+  "regression": {
+    "passed": true,
+    "unityNativeFrames": 197,
+    "checks": 251,
+    "noAppBuild": true,
+    "headsetValidated": false,
+    "error": {
+      "message": ""
+    }
+  },
+  "realButtonClickConfirmed": true,
+  "realGrabConfirmed": false,
+  "appBuilt": false,
+  "userConfirmation": "窗口可以交互，刚才无响应是 Game View 没有 Focus。",
+  "buttonConfirmationBasis": "User confirmed real window interaction after focusing Game View",
+  "realGrabStatus": "Not independently confirmed in this hardware session",
+  "editorRequirement": "Keep Unity Game View focused while testing native UI Toolkit interaction in Editor",
+  "liveInputProbe": {
+    "samples": 1237,
+    "rightHandTrackedSamples": 1056,
+    "rightPinchMax": 1.0,
+    "rightGripMax": 1.0,
+    "selectActionSamples": 151,
+    "pokeSelectedSamples": 67,
+    "nearSelectedSamples": 0
+  }
+}

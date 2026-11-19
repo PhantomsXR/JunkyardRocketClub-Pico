@@ -19,6 +19,7 @@ namespace JunkyardRocketClub.Multiplayer
     public sealed class HeightLanDiscovery:IDisposable
     {
         public const string ServiceType="_jrcparty._tcp";
+        public string DnsType {get;}
         readonly Dictionary<string,HeightLanOffer> offers=new Dictionary<string,HeightLanOffer>();
         IHeightDnsBackend backend;bool disposed;public string Error {get;private set;}public int Rejected {get;private set;}
         public string Signature {get;}
@@ -26,7 +27,7 @@ namespace JunkyardRocketClub.Multiplayer
         public event Action Changed;
         public HeightLanDiscovery(string signature)
         {
-            Signature=signature;
+            Signature=signature;DnsType=ServiceType;
 #if UNITY_EDITOR_OSX || UNITY_STANDALONE_OSX || (UNITY_IOS && !UNITY_EDITOR)
             backend=new HeightAppleDns(this);
 #elif UNITY_ANDROID && !UNITY_EDITOR

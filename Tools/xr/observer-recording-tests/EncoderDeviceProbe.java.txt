@@ -1,0 +1,17 @@
+package com.phantomlab.xrobserver.recording;
+
+// Run only as an explicitly invoked app_process probe from /data/local/tmp.
+// No APK is built or installed. This exercises the real Android codec, not Unity.
+public final class EncoderDeviceProbe {
+ public static void main(String[] args) throws Exception {
+  int width=1280,height=580,ticks=90;byte[] pixels=new byte[width*height*4];float[] pcm=new float[1600];
+  for(int i=0;i<width*height;i++){pixels[i*4]=(byte)(i%251);pixels[i*4+1]=(byte)(i/width%253);pixels[i*4+2]=71;pixels[i*4+3]=(byte)255;}
+  for(int i=0;i<pcm.length;i++)pcm[i]=(float)(Math.sin(i*Math.PI*2*440/48000)*.1);
+  long start=System.nanoTime();VideoEncoder dense=new VideoEncoder(args[0]+"-dense.mp4",width,height);
+  for(int i=0;i<ticks;i++)dense.frame(pixels,pcm);dense.finish();
+  System.out.println("DENSE ticks="+ticks+" pictures="+ticks+" elapsedMs="+(System.nanoTime()-start)/1000000);
+  start=System.nanoTime();VideoEncoder sparse=new VideoEncoder(args[0]+"-sparse.mp4",width,height);
+  for(int i=0;i<ticks;i++){if(i==0||i==60||i==ticks-1)sparse.frameAt(pixels,pcm,i);else sparse.audioFrame(pcm);}sparse.finish();
+  System.out.println("SPARSE ticks="+ticks+" pictures=3 elapsedMs="+(System.nanoTime()-start)/1000000);
+ }
+}

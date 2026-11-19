@@ -1,0 +1,184 @@
+using System;
+using System.Collections;
+using System.Diagnostics;
+using System.IO;
+using System.Linq;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+using XRObserver;
+using XRObserver.Samples.FixedCamera;
+using Object = UnityEngine.Object;
+
+public class FixedCameraOverlayTests
+{
+    static readonly Vector3[] CheckPoints =
+    {
+        new Vector3(0, .0005f, 0), new Vector3(-.115f, .0005f, .045f),
+        new Vector3(.115f, .0005f, -.065f), new Vector3(.084f, .028f, .05f)
+    };
+
+    [Serializable] sealed class Expected
+    {
+        public int width, height;
+        public Vector2[] expectedFirst, expectedMoved;
+    }
+
+    [Serializable] sealed class Report
+    {
+        public float firstMaxProjectionErrorPixels, movedMaxProjectionErrorPixels;
+        public double firstDisplayedLockSeconds;
+        public bool holdsDuringOcclusion, invalidatesAndRelocks, checksActualRender, observerReferenceReady;
+        public string graphicsDevice;
+    }
+
+    [UnityTest] public IEnumerator Horizontal() => Run("horizontal");
+    [UnityTest] public IEnumerator Vertical() => Run("vertical");
+
+    static IEnumerator WaitFor(Func<bool> condition, string failure)
+    {
+        double deadline = Time.realtimeSinceStartupAsDouble + 7;
+        while (!condition() && Time.realtimeSinceStartupAsDouble < deadline) yield return null;
+        Assert.That(condition(), Is.True, failure);
+    }
+
+    static IEnumerator Run(string orientation)
+    {
+        Assert.That(SystemInfo.graphicsDeviceType, Is.Not.EqualTo(GraphicsDeviceType.Null));
+        var directory = Environment.GetEnvironmentVariable("XROBS_FIXED_FIXTURES");
+        var python = Environment.GetEnvironmentVariable("XROBS_FIXED_PYTHON");
+        var id = AssetDatabase.FindAssets("FixedCameraAprilTag t:SceneAsset").Single();
+        string scene = AssetDatabase.GUIDToAssetPath(id);
+        Assert.That(scene, Does.StartWith("Assets/Samples/"));
+        string helper = Path.GetFullPath(Path.Combine(Path.GetDirectoryName(scene), "Tools/fixed_camera.py"));
+        var video = Path.Combine(directory, orientation + ".avi");
+        var model = Path.Combine(directory, "intrinsics.json");
+        var expected = JsonUtility.FromJson<Expected>(File.ReadAllText(Path.Combine(directory, orientation + "-expected.json")));
+        var info = new ProcessStartInfo(python,
+            $"\"{helper}\" serve --video \"{video}\" --intrinsics \"{model}\"")
+        {
+            UseShellExecute = false,
+            RedirectStandardOutput = true,
+            RedirectStandardError = true
+        };
+        using var process = Process.Start(info);
+        var report = new Report { graphicsDevice = SystemInfo.graphicsDeviceType.ToString() };
+        RenderTexture target = null;
+        Scene loaded = default;
+        FixedCameraAprilTagSample sample = null;
+        Camera camera = null;
+        AsyncOperation unloading = null;
+        try
+        {
+            string ready = process.StandardOutput.ReadLine();
+            Assert.That(ready ?? process.StandardError.ReadToEnd(), Does.Contain("Fixed camera ready"));
+            double start = Time.realtimeSinceStartupAsDouble;
+            yield return EditorSceneManager.LoadSceneAsyncInPlayMode(scene, new LoadSceneParameters(LoadSceneMode.Additive));
+            loaded = SceneManager.GetSceneByPath(scene);
+            var roots = loaded.GetRootGameObjects();
+            sample = roots.Select(go => go.GetComponent<FixedCameraAprilTagSample>()).Single(component => component != null);
+            camera = roots.Select(go => go.GetComponent<Camera>()).Single(component => component != null);
+            Assert.That(sample != null && camera != null, Is.True);
+            target = new RenderTexture(expected.width, expected.height, 24, RenderTextureFormat.ARGB32);
+            Assert.That(target.Create(), Is.True);
+            camera.targetTexture = target;
+
+            yield return WaitFor(() => sample.IsCalibrated, "Waiting for first AprilTag calibration");
+            report.firstDisplayedLockSeconds = Time.realtimeSinceStartupAsDouble - start;
+            report.firstMaxProjectionErrorPixels = MaxProjectionError(camera, expected, expected.expectedFirst);
+            Assert.That(report.firstMaxProjectionErrorPixels, Is.LessThan(3));
+            VerifyRender(camera, target, expected.expectedFirst, Path.Combine(directory, orientation + "-overlay.png"));
+            report.checksActualRender = true;
+
+            yield return WaitFor(() => sample.State == "tag_hidden" && sample.IsCalibrated, "Marker is hidden but registration stays locked");
+            Assert.That(MaxProjectionError(camera, expected, expected.expectedFirst), Is.LessThan(3));
+            report.holdsDuringOcclusion = true;
+            Assert.That(sample.Alignment.Ready, Is.True);
+            Assert.That(sample.Alignment.ReferenceIdentity.IsCalibrated, Is.True);
+            report.observerReferenceReady = true;
+
+            yield return WaitFor(() => !sample.IsCalibrated, "Camera movement invalidates the old pose");
+            Assert.That(sample.Alignment.Ready, Is.False);
+            yield return WaitFor(() => sample.IsCalibrated, "The moved camera reacquires its pose");
+            report.movedMaxProjectionErrorPixels = MaxProjectionError(camera, expected, expected.expectedMoved);
+            Assert.That(report.movedMaxProjectionErrorPixels, Is.LessThan(3));
+            VerifyRender(camera, target, expected.expectedMoved, null);
+            report.invalidatesAndRelocks = true;
+            File.WriteAllText(Path.Combine(directory, orientation + "-unity.json"), JsonUtility.ToJson(report, true) + "\n");
+        }
+        finally
+        {
+            if (sample) sample.enabled = false;
+            if (target)
+            {
+                if (camera) camera.targetTexture = null;
+                target.Release();
+                Object.Destroy(target);
+            }
+            if (!process.HasExited)
+            {
+                process.Kill();
+                process.WaitForExit(2000);
+            }
+            if (loaded.IsValid() && loaded.isLoaded) unloading = SceneManager.UnloadSceneAsync(loaded);
+        }
+        if (unloading != null) yield return unloading;
+    }
+
+    static float MaxProjectionError(Camera camera, Expected frame, Vector2[] expected)
+    {
+        return CheckPoints.Select((point, index) =>
+        {
+            var p = camera.WorldToViewportPoint(point);
+            Assert.That(p.z, Is.GreaterThan(0));
+            return Vector2.Distance(expected[index],
+                new Vector2(p.x * frame.width - .5f, (1 - p.y) * frame.height - .5f));
+        }).Max();
+    }
+
+    static void VerifyRender(Camera camera, RenderTexture target, Vector2[] expected, string png)
+    {
+        camera.Render();
+        var previous = RenderTexture.active;
+        RenderTexture.active = target;
+        var image = new Texture2D(target.width, target.height, TextureFormat.RGB24, false);
+        try
+        {
+            image.ReadPixels(new Rect(0, 0, target.width, target.height), 0, 0);
+            image.Apply();
+            if (png != null) File.WriteAllBytes(png, image.EncodeToPNG());
+            var values = image.GetPixels32();
+            bool Near(Vector2 point, float radius, Func<Color32, bool> predicate)
+            {
+                for (int y = Mathf.CeilToInt(point.y - radius); y < point.y + radius; y++)
+                    for (int x = Mathf.CeilToInt(point.x - radius); x < point.x + radius; x++)
+                    {
+                        if (x < 0 || x >= image.width || y < 0 || y >= image.height) continue;
+                        if (predicate(values[(image.height - 1 - y) * image.width + x])) return true;
+                    }
+                return false;
+            }
+
+            bool Green(Color32 pixel) => pixel.g > 180 && pixel.r < 60 && pixel.b < 100;
+            // The source rings go through both fixture MJPEG and the bridge JPEG.
+            bool Red(Color32 pixel) => pixel.r > 100 && pixel.r > pixel.g + 32 && pixel.r > pixel.b + 32;
+            bool Orange(Color32 pixel) => pixel.r > 200 && pixel.g > 80 && pixel.g < 185 && pixel.b < 85;
+            Assert.That(Near(expected[0], 3, Green), Is.True, "Rendered cross at independently projected centre");
+            foreach (int i in new[] { 1, 2 })
+            {
+                Assert.That(Near(expected[i], 2.5f, Green), Is.True, $"Rendered check point {i}");
+                Assert.That(Near(expected[i], 7, Red), Is.True, $"Video reference ring {i}");
+            }
+            Assert.That(Near(expected[3], 3, Orange), Is.True, "Rendered raised block");
+        }
+        finally
+        {
+            RenderTexture.active = previous;
+            Object.Destroy(image);
+        }
+    }
+}

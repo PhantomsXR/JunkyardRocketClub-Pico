@@ -12,7 +12,6 @@ namespace JunkyardRocketClub.Editor
     {
         const string ParkSizeValidation="JRC.XR.ParkSizeValidation";
         static readonly string ParkSizeOutput=Path.GetFullPath(Path.Combine(Application.dataPath,"../../Design/XRStylizedLaunchPark/Scale"));
-        [MenuItem("Junkyard Rocket Club/XR 场景/场地调整为 1.8 米（不构建）")]
         static void ResizeLaunchPark()
         {
             if(EditorApplication.isPlaying)throw new InvalidOperationException("Stop Play before saving arena dimensions.");

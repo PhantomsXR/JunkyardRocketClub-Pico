@@ -24,7 +24,6 @@ namespace JunkyardRocketClub.Editor
     {
         const string Root="Assets/JunkyardRocketClub";
         public const string ScenePath=Root+"/Scenes/CoreWorkshop.unity";
-        [MenuItem("Junkyard Rocket Club/Create Core Workshop")]
         public static void Create()
         {
             Directory.CreateDirectory(Root+"/Scenes");Directory.CreateDirectory(Root+"/Data/Parts");
@@ -113,7 +112,6 @@ namespace JunkyardRocketClub.Editor
             Add("23_weight_heavy","HEAVY BALANCE",PartKind.Weight,"Weight",WorkshopArt.Purple,.035f,0,1,100,area:.22f,price:65,goal:2,scale:new Vector3(1.25f,1.25f,1.25f));
             Add("24_tape_tough","TOUGH TAPE",PartKind.Tape,"Tape",WorkshopArt.Teal,.027f,0,1,32,price:100,goal:3);
         }
-        [MenuItem("Junkyard Rocket Club/Configure OpenXR")]
         public static void ConfigureXR()
         {
             Directory.CreateDirectory("Assets/XR/Settings");AssetDatabase.Refresh();
@@ -146,7 +144,7 @@ namespace JunkyardRocketClub.Editor
         static void ConfigurePlayer()
         {
             var target=NamedBuildTarget.Android;
-            PlayerSettings.companyName="JunkyardRocketClub";PlayerSettings.productName="Junkyard Rocket Club";
+            PlayerSettings.companyName="JunkyardRocketClub";PlayerSettings.productName=ClubAppNameLocalization.EnglishName;
             PlayerSettings.SetApplicationIdentifier(target,"club.junkyardrocket.workshop");PlayerSettings.bundleVersion="0.1.0";
             PlayerSettings.SetScriptingBackend(target,ScriptingImplementation.IL2CPP);PlayerSettings.Android.targetArchitectures=AndroidArchitecture.ARM64;
             PlayerSettings.Android.minSdkVersion=AndroidSdkVersions.AndroidApiLevel32;PlayerSettings.Android.targetSdkVersion=AndroidSdkVersions.AndroidApiLevel36;
@@ -160,7 +158,6 @@ namespace JunkyardRocketClub.Editor
             if(atlas){atlas.maxTextureSize=1024;atlas.alphaIsTransparency=true;atlas.wrapMode=TextureWrapMode.Clamp;atlas.SetPlatformTextureSettings(new TextureImporterPlatformSettings{name="Android",overridden=true,maxTextureSize=1024,format=TextureImporterFormat.ASTC_6x6});atlas.SaveAndReimport();}
             QualitySettings.vSyncCount=0;QualitySettings.antiAliasing=4;
         }
-        [MenuItem("Junkyard Rocket Club/Build Quest APK")]
         public static void BuildQuest()
         {
             ConfigureXR();ConfigurePlayer();Directory.CreateDirectory("Builds/Quest");

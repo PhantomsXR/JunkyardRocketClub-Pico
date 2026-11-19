@@ -1,0 +1,12 @@
+{
+    "passed": true,
+    "checks": [
+        "Android phone uses ARCore alone",
+        "iOS phone uses ARKit alone",
+        "The original headset OpenXR loader selection restores exactly",
+        "Rokid enables its image provider and excludes Quest QR hooks",
+        "Quest QR tracking runs with the existing Quest OpenXR feature set",
+        "Official Quest native library is Android ARM64 only, never Editor/iOS",
+        "Spectator discovery cannot change the existing player room listing"
+    ]
+}

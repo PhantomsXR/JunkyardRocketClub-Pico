@@ -1,0 +1,179 @@
+Shader	API	Pass	Stage	Keywords	Success	Errors
+JRC/XR/Fluffy Groundcover	GLES3x	Forward	Vertex		True	
+JRC/XR/Fluffy Groundcover	GLES3x	Forward	Fragment		True	
+JRC/XR/Fluffy Groundcover	GLES3x	Forward	Vertex	DOTS_INSTANCING_ON	True	
+JRC/XR/Fluffy Groundcover	GLES3x	Forward	Fragment	DOTS_INSTANCING_ON	True	
+JRC/XR/Fluffy Groundcover	GLES3x	Forward	Vertex	DOTS_INSTANCING_ON,_ALPHATEST_ON,_LIGHT_LAYERS,_MAIN_LIGHT_SHADOWS_CASCADE	True	
+JRC/XR/Fluffy Groundcover	GLES3x	Forward	Fragment	DOTS_INSTANCING_ON,_ALPHATEST_ON,_LIGHT_LAYERS,_MAIN_LIGHT_SHADOWS_CASCADE	True	
+JRC/XR/Fluffy Groundcover	GLES3x	Forward	Vertex	INSTANCING_ON,_ALPHATEST_ON	True	
+JRC/XR/Fluffy Groundcover	GLES3x	Forward	Fragment	INSTANCING_ON,_ALPHATEST_ON	True	
+JRC/XR/Fluffy Groundcover	GLES3x	Forward	Vertex	DOTS_INSTANCING_ON,_ALPHATEST_ON,LOD_FADE_CROSSFADE,_ADDITIONAL_LIGHTS,_FORWARD_PLUS,_LIGHT_LAYERS,_MAIN_LIGHT_SHADOWS_CASCADE	True	
+JRC/XR/Fluffy Groundcover	GLES3x	Forward	Fragment	DOTS_INSTANCING_ON,_ALPHATEST_ON,LOD_FADE_CROSSFADE,_ADDITIONAL_LIGHTS,_FORWARD_PLUS,_LIGHT_LAYERS,_MAIN_LIGHT_SHADOWS_CASCADE	True	
+JRC/XR/Fluffy Groundcover	GLES3x	Forward	Vertex	STEREO_MULTIVIEW_ON,DOTS_INSTANCING_ON,_ALPHATEST_ON	True	
+JRC/XR/Fluffy Groundcover	GLES3x	Forward	Fragment	STEREO_MULTIVIEW_ON,DOTS_INSTANCING_ON,_ALPHATEST_ON	True	
+JRC/XR/Fluffy Groundcover	GLES3x	ShadowCaster	Vertex		True	
+JRC/XR/Fluffy Groundcover	GLES3x	ShadowCaster	Fragment		True	
+JRC/XR/Fluffy Groundcover	GLES3x	ShadowCaster	Vertex	DOTS_INSTANCING_ON	True	
+JRC/XR/Fluffy Groundcover	GLES3x	ShadowCaster	Fragment	DOTS_INSTANCING_ON	True	
+JRC/XR/Fluffy Groundcover	GLES3x	ShadowCaster	Vertex	DOTS_INSTANCING_ON,_ALPHATEST_ON,_LIGHT_LAYERS,_MAIN_LIGHT_SHADOWS_CASCADE	True	
+JRC/XR/Fluffy Groundcover	GLES3x	ShadowCaster	Fragment	DOTS_INSTANCING_ON,_ALPHATEST_ON,_LIGHT_LAYERS,_MAIN_LIGHT_SHADOWS_CASCADE	True	
+JRC/XR/Fluffy Groundcover	GLES3x	ShadowCaster	Vertex	INSTANCING_ON,_ALPHATEST_ON	True	
+JRC/XR/Fluffy Groundcover	GLES3x	ShadowCaster	Fragment	INSTANCING_ON,_ALPHATEST_ON	True	
+JRC/XR/Fluffy Groundcover	GLES3x	ShadowCaster	Vertex	STEREO_MULTIVIEW_ON,DOTS_INSTANCING_ON,_ALPHATEST_ON	True	
+JRC/XR/Fluffy Groundcover	GLES3x	ShadowCaster	Fragment	STEREO_MULTIVIEW_ON,DOTS_INSTANCING_ON,_ALPHATEST_ON	True	
+JRC/XR/Fluffy Groundcover	GLES3x	DepthOnly	Vertex		True	
+JRC/XR/Fluffy Groundcover	GLES3x	DepthOnly	Fragment		True	
+JRC/XR/Fluffy Groundcover	GLES3x	DepthOnly	Vertex	DOTS_INSTANCING_ON	True	
+JRC/XR/Fluffy Groundcover	GLES3x	DepthOnly	Fragment	DOTS_INSTANCING_ON	True	
+JRC/XR/Fluffy Groundcover	GLES3x	DepthOnly	Vertex	DOTS_INSTANCING_ON,_ALPHATEST_ON,_LIGHT_LAYERS,_MAIN_LIGHT_SHADOWS_CASCADE	True	
+JRC/XR/Fluffy Groundcover	GLES3x	DepthOnly	Fragment	DOTS_INSTANCING_ON,_ALPHATEST_ON,_LIGHT_LAYERS,_MAIN_LIGHT_SHADOWS_CASCADE	True	
+JRC/XR/Fluffy Groundcover	GLES3x	DepthOnly	Vertex	INSTANCING_ON,_ALPHATEST_ON	True	
+JRC/XR/Fluffy Groundcover	GLES3x	DepthOnly	Fragment	INSTANCING_ON,_ALPHATEST_ON	True	
+JRC/XR/Fluffy Groundcover	GLES3x	DepthOnly	Vertex	STEREO_MULTIVIEW_ON,DOTS_INSTANCING_ON,_ALPHATEST_ON	True	
+JRC/XR/Fluffy Groundcover	GLES3x	DepthOnly	Fragment	STEREO_MULTIVIEW_ON,DOTS_INSTANCING_ON,_ALPHATEST_ON	True	
+JRC/XR/Fluffy Groundcover	GLES3x	SceneSelectionPass	Vertex		True	
+JRC/XR/Fluffy Groundcover	GLES3x	SceneSelectionPass	Fragment		True	
+JRC/XR/Fluffy Groundcover	GLES3x	SceneSelectionPass	Vertex	DOTS_INSTANCING_ON	True	
+JRC/XR/Fluffy Groundcover	GLES3x	SceneSelectionPass	Fragment	DOTS_INSTANCING_ON	True	
+JRC/XR/Fluffy Groundcover	GLES3x	SceneSelectionPass	Vertex	DOTS_INSTANCING_ON,_ALPHATEST_ON,_LIGHT_LAYERS,_MAIN_LIGHT_SHADOWS_CASCADE	True	
+JRC/XR/Fluffy Groundcover	GLES3x	SceneSelectionPass	Fragment	DOTS_INSTANCING_ON,_ALPHATEST_ON,_LIGHT_LAYERS,_MAIN_LIGHT_SHADOWS_CASCADE	True	
+JRC/XR/Fluffy Groundcover	GLES3x	SceneSelectionPass	Vertex	INSTANCING_ON,_ALPHATEST_ON	True	
+JRC/XR/Fluffy Groundcover	GLES3x	SceneSelectionPass	Fragment	INSTANCING_ON,_ALPHATEST_ON	True	
+JRC/XR/Fluffy Groundcover	GLES3x	SceneSelectionPass	Vertex	STEREO_MULTIVIEW_ON,DOTS_INSTANCING_ON,_ALPHATEST_ON	True	
+JRC/XR/Fluffy Groundcover	GLES3x	SceneSelectionPass	Fragment	STEREO_MULTIVIEW_ON,DOTS_INSTANCING_ON,_ALPHATEST_ON	True	
+JRC/XR/Fluffy Groundcover	GLES3x	ScenePickingPass	Vertex		True	
+JRC/XR/Fluffy Groundcover	GLES3x	ScenePickingPass	Fragment		True	
+JRC/XR/Fluffy Groundcover	GLES3x	ScenePickingPass	Vertex	DOTS_INSTANCING_ON	True	
+JRC/XR/Fluffy Groundcover	GLES3x	ScenePickingPass	Fragment	DOTS_INSTANCING_ON	True	
+JRC/XR/Fluffy Groundcover	GLES3x	ScenePickingPass	Vertex	DOTS_INSTANCING_ON,_ALPHATEST_ON,_LIGHT_LAYERS,_MAIN_LIGHT_SHADOWS_CASCADE	True	
+JRC/XR/Fluffy Groundcover	GLES3x	ScenePickingPass	Fragment	DOTS_INSTANCING_ON,_ALPHATEST_ON,_LIGHT_LAYERS,_MAIN_LIGHT_SHADOWS_CASCADE	True	
+JRC/XR/Fluffy Groundcover	GLES3x	ScenePickingPass	Vertex	INSTANCING_ON,_ALPHATEST_ON	True	
+JRC/XR/Fluffy Groundcover	GLES3x	ScenePickingPass	Fragment	INSTANCING_ON,_ALPHATEST_ON	True	
+JRC/XR/Fluffy Groundcover	GLES3x	ScenePickingPass	Vertex	STEREO_MULTIVIEW_ON,DOTS_INSTANCING_ON,_ALPHATEST_ON	True	
+JRC/XR/Fluffy Groundcover	GLES3x	ScenePickingPass	Fragment	STEREO_MULTIVIEW_ON,DOTS_INSTANCING_ON,_ALPHATEST_ON	True	
+JRC/XR/Fluffy Groundcover	GLES3x	DepthNormals	Vertex		True	
+JRC/XR/Fluffy Groundcover	GLES3x	DepthNormals	Fragment		True	
+JRC/XR/Fluffy Groundcover	GLES3x	DepthNormals	Vertex	DOTS_INSTANCING_ON	True	
+JRC/XR/Fluffy Groundcover	GLES3x	DepthNormals	Fragment	DOTS_INSTANCING_ON	True	
+JRC/XR/Fluffy Groundcover	GLES3x	DepthNormals	Vertex	DOTS_INSTANCING_ON,_ALPHATEST_ON,_LIGHT_LAYERS,_MAIN_LIGHT_SHADOWS_CASCADE	True	
+JRC/XR/Fluffy Groundcover	GLES3x	DepthNormals	Fragment	DOTS_INSTANCING_ON,_ALPHATEST_ON,_LIGHT_LAYERS,_MAIN_LIGHT_SHADOWS_CASCADE	True	
+JRC/XR/Fluffy Groundcover	GLES3x	DepthNormals	Vertex	INSTANCING_ON,_ALPHATEST_ON	True	
+JRC/XR/Fluffy Groundcover	GLES3x	DepthNormals	Fragment	INSTANCING_ON,_ALPHATEST_ON	True	
+JRC/XR/Fluffy Groundcover	GLES3x	DepthNormals	Vertex	STEREO_MULTIVIEW_ON,DOTS_INSTANCING_ON,_ALPHATEST_ON	True	
+JRC/XR/Fluffy Groundcover	GLES3x	DepthNormals	Fragment	STEREO_MULTIVIEW_ON,DOTS_INSTANCING_ON,_ALPHATEST_ON	True	
+JRC/XR/Fluffy Groundcover	Vulkan	Forward	Vertex		True	
+JRC/XR/Fluffy Groundcover	Vulkan	Forward	Fragment		True	
+JRC/XR/Fluffy Groundcover	Vulkan	Forward	Vertex	DOTS_INSTANCING_ON	True	
+JRC/XR/Fluffy Groundcover	Vulkan	Forward	Fragment	DOTS_INSTANCING_ON	True	
+JRC/XR/Fluffy Groundcover	Vulkan	Forward	Vertex	DOTS_INSTANCING_ON,_ALPHATEST_ON,_LIGHT_LAYERS,_MAIN_LIGHT_SHADOWS_CASCADE	True	
+JRC/XR/Fluffy Groundcover	Vulkan	Forward	Fragment	DOTS_INSTANCING_ON,_ALPHATEST_ON,_LIGHT_LAYERS,_MAIN_LIGHT_SHADOWS_CASCADE	True	
+JRC/XR/Fluffy Groundcover	Vulkan	Forward	Vertex	INSTANCING_ON,_ALPHATEST_ON	True	
+JRC/XR/Fluffy Groundcover	Vulkan	Forward	Fragment	INSTANCING_ON,_ALPHATEST_ON	True	
+JRC/XR/Fluffy Groundcover	Vulkan	Forward	Vertex	DOTS_INSTANCING_ON,_ALPHATEST_ON,LOD_FADE_CROSSFADE,_ADDITIONAL_LIGHTS,_FORWARD_PLUS,_LIGHT_LAYERS,_MAIN_LIGHT_SHADOWS_CASCADE	True	
+JRC/XR/Fluffy Groundcover	Vulkan	Forward	Fragment	DOTS_INSTANCING_ON,_ALPHATEST_ON,LOD_FADE_CROSSFADE,_ADDITIONAL_LIGHTS,_FORWARD_PLUS,_LIGHT_LAYERS,_MAIN_LIGHT_SHADOWS_CASCADE	True	
+JRC/XR/Fluffy Groundcover	Vulkan	ShadowCaster	Vertex		True	
+JRC/XR/Fluffy Groundcover	Vulkan	ShadowCaster	Fragment		True	
+JRC/XR/Fluffy Groundcover	Vulkan	ShadowCaster	Vertex	DOTS_INSTANCING_ON	True	
+JRC/XR/Fluffy Groundcover	Vulkan	ShadowCaster	Fragment	DOTS_INSTANCING_ON	True	
+JRC/XR/Fluffy Groundcover	Vulkan	ShadowCaster	Vertex	DOTS_INSTANCING_ON,_ALPHATEST_ON,_LIGHT_LAYERS,_MAIN_LIGHT_SHADOWS_CASCADE	True	
+JRC/XR/Fluffy Groundcover	Vulkan	ShadowCaster	Fragment	DOTS_INSTANCING_ON,_ALPHATEST_ON,_LIGHT_LAYERS,_MAIN_LIGHT_SHADOWS_CASCADE	True	
+JRC/XR/Fluffy Groundcover	Vulkan	ShadowCaster	Vertex	INSTANCING_ON,_ALPHATEST_ON	True	
+JRC/XR/Fluffy Groundcover	Vulkan	ShadowCaster	Fragment	INSTANCING_ON,_ALPHATEST_ON	True	
+JRC/XR/Fluffy Groundcover	Vulkan	DepthOnly	Vertex		True	
+JRC/XR/Fluffy Groundcover	Vulkan	DepthOnly	Fragment		True	
+JRC/XR/Fluffy Groundcover	Vulkan	DepthOnly	Vertex	DOTS_INSTANCING_ON	True	
+JRC/XR/Fluffy Groundcover	Vulkan	DepthOnly	Fragment	DOTS_INSTANCING_ON	True	
+JRC/XR/Fluffy Groundcover	Vulkan	DepthOnly	Vertex	DOTS_INSTANCING_ON,_ALPHATEST_ON,_LIGHT_LAYERS,_MAIN_LIGHT_SHADOWS_CASCADE	True	
+JRC/XR/Fluffy Groundcover	Vulkan	DepthOnly	Fragment	DOTS_INSTANCING_ON,_ALPHATEST_ON,_LIGHT_LAYERS,_MAIN_LIGHT_SHADOWS_CASCADE	True	
+JRC/XR/Fluffy Groundcover	Vulkan	DepthOnly	Vertex	INSTANCING_ON,_ALPHATEST_ON	True	
+JRC/XR/Fluffy Groundcover	Vulkan	DepthOnly	Fragment	INSTANCING_ON,_ALPHATEST_ON	True	
+JRC/XR/Fluffy Groundcover	Vulkan	SceneSelectionPass	Vertex		True	
+JRC/XR/Fluffy Groundcover	Vulkan	SceneSelectionPass	Fragment		True	
+JRC/XR/Fluffy Groundcover	Vulkan	SceneSelectionPass	Vertex	DOTS_INSTANCING_ON	True	
+JRC/XR/Fluffy Groundcover	Vulkan	SceneSelectionPass	Fragment	DOTS_INSTANCING_ON	True	
+JRC/XR/Fluffy Groundcover	Vulkan	SceneSelectionPass	Vertex	DOTS_INSTANCING_ON,_ALPHATEST_ON,_LIGHT_LAYERS,_MAIN_LIGHT_SHADOWS_CASCADE	True	
+JRC/XR/Fluffy Groundcover	Vulkan	SceneSelectionPass	Fragment	DOTS_INSTANCING_ON,_ALPHATEST_ON,_LIGHT_LAYERS,_MAIN_LIGHT_SHADOWS_CASCADE	True	
+JRC/XR/Fluffy Groundcover	Vulkan	SceneSelectionPass	Vertex	INSTANCING_ON,_ALPHATEST_ON	True	
+JRC/XR/Fluffy Groundcover	Vulkan	SceneSelectionPass	Fragment	INSTANCING_ON,_ALPHATEST_ON	True	
+JRC/XR/Fluffy Groundcover	Vulkan	ScenePickingPass	Vertex		True	
+JRC/XR/Fluffy Groundcover	Vulkan	ScenePickingPass	Fragment		True	
+JRC/XR/Fluffy Groundcover	Vulkan	ScenePickingPass	Vertex	DOTS_INSTANCING_ON	True	
+JRC/XR/Fluffy Groundcover	Vulkan	ScenePickingPass	Fragment	DOTS_INSTANCING_ON	True	
+JRC/XR/Fluffy Groundcover	Vulkan	ScenePickingPass	Vertex	DOTS_INSTANCING_ON,_ALPHATEST_ON,_LIGHT_LAYERS,_MAIN_LIGHT_SHADOWS_CASCADE	True	
+JRC/XR/Fluffy Groundcover	Vulkan	ScenePickingPass	Fragment	DOTS_INSTANCING_ON,_ALPHATEST_ON,_LIGHT_LAYERS,_MAIN_LIGHT_SHADOWS_CASCADE	True	
+JRC/XR/Fluffy Groundcover	Vulkan	ScenePickingPass	Vertex	INSTANCING_ON,_ALPHATEST_ON	True	
+JRC/XR/Fluffy Groundcover	Vulkan	ScenePickingPass	Fragment	INSTANCING_ON,_ALPHATEST_ON	True	
+JRC/XR/Fluffy Groundcover	Vulkan	DepthNormals	Vertex		True	
+JRC/XR/Fluffy Groundcover	Vulkan	DepthNormals	Fragment		True	
+JRC/XR/Fluffy Groundcover	Vulkan	DepthNormals	Vertex	DOTS_INSTANCING_ON	True	
+JRC/XR/Fluffy Groundcover	Vulkan	DepthNormals	Fragment	DOTS_INSTANCING_ON	True	
+JRC/XR/Fluffy Groundcover	Vulkan	DepthNormals	Vertex	DOTS_INSTANCING_ON,_ALPHATEST_ON,_LIGHT_LAYERS,_MAIN_LIGHT_SHADOWS_CASCADE	True	
+JRC/XR/Fluffy Groundcover	Vulkan	DepthNormals	Fragment	DOTS_INSTANCING_ON,_ALPHATEST_ON,_LIGHT_LAYERS,_MAIN_LIGHT_SHADOWS_CASCADE	True	
+JRC/XR/Fluffy Groundcover	Vulkan	DepthNormals	Vertex	INSTANCING_ON,_ALPHATEST_ON	True	
+JRC/XR/Fluffy Groundcover	Vulkan	DepthNormals	Fragment	INSTANCING_ON,_ALPHATEST_ON	True	
+JRC/XR/Fluffy Groundcover	Vulkan	GBuffer	Vertex		True	
+JRC/XR/Fluffy Groundcover	Vulkan	GBuffer	Fragment		True	
+JRC/XR/Fluffy Groundcover	Vulkan	GBuffer	Vertex	DOTS_INSTANCING_ON	True	
+JRC/XR/Fluffy Groundcover	Vulkan	GBuffer	Fragment	DOTS_INSTANCING_ON	True	
+JRC/XR/Fluffy Groundcover	Vulkan	GBuffer	Vertex	DOTS_INSTANCING_ON,_ALPHATEST_ON,_LIGHT_LAYERS,_MAIN_LIGHT_SHADOWS_CASCADE	True	
+JRC/XR/Fluffy Groundcover	Vulkan	GBuffer	Fragment	DOTS_INSTANCING_ON,_ALPHATEST_ON,_LIGHT_LAYERS,_MAIN_LIGHT_SHADOWS_CASCADE	True	
+JRC/XR/Fluffy Groundcover	Vulkan	GBuffer	Vertex	INSTANCING_ON,_ALPHATEST_ON	True	
+JRC/XR/Fluffy Groundcover	Vulkan	GBuffer	Fragment	INSTANCING_ON,_ALPHATEST_ON	True	
+JRC/XR/Fluffy Groundcover	Metal	Forward	Vertex		True	
+JRC/XR/Fluffy Groundcover	Metal	Forward	Fragment		True	
+JRC/XR/Fluffy Groundcover	Metal	Forward	Vertex	DOTS_INSTANCING_ON	True	
+JRC/XR/Fluffy Groundcover	Metal	Forward	Fragment	DOTS_INSTANCING_ON	True	
+JRC/XR/Fluffy Groundcover	Metal	Forward	Vertex	DOTS_INSTANCING_ON,_ALPHATEST_ON,_LIGHT_LAYERS,_MAIN_LIGHT_SHADOWS_CASCADE	True	
+JRC/XR/Fluffy Groundcover	Metal	Forward	Fragment	DOTS_INSTANCING_ON,_ALPHATEST_ON,_LIGHT_LAYERS,_MAIN_LIGHT_SHADOWS_CASCADE	True	
+JRC/XR/Fluffy Groundcover	Metal	Forward	Vertex	INSTANCING_ON,_ALPHATEST_ON	True	
+JRC/XR/Fluffy Groundcover	Metal	Forward	Fragment	INSTANCING_ON,_ALPHATEST_ON	True	
+JRC/XR/Fluffy Groundcover	Metal	Forward	Vertex	DOTS_INSTANCING_ON,_ALPHATEST_ON,LOD_FADE_CROSSFADE,_ADDITIONAL_LIGHTS,_FORWARD_PLUS,_LIGHT_LAYERS,_MAIN_LIGHT_SHADOWS_CASCADE	True	
+JRC/XR/Fluffy Groundcover	Metal	Forward	Fragment	DOTS_INSTANCING_ON,_ALPHATEST_ON,LOD_FADE_CROSSFADE,_ADDITIONAL_LIGHTS,_FORWARD_PLUS,_LIGHT_LAYERS,_MAIN_LIGHT_SHADOWS_CASCADE	True	
+JRC/XR/Fluffy Groundcover	Metal	ShadowCaster	Vertex		True	
+JRC/XR/Fluffy Groundcover	Metal	ShadowCaster	Fragment		True	
+JRC/XR/Fluffy Groundcover	Metal	ShadowCaster	Vertex	DOTS_INSTANCING_ON	True	
+JRC/XR/Fluffy Groundcover	Metal	ShadowCaster	Fragment	DOTS_INSTANCING_ON	True	
+JRC/XR/Fluffy Groundcover	Metal	ShadowCaster	Vertex	DOTS_INSTANCING_ON,_ALPHATEST_ON,_LIGHT_LAYERS,_MAIN_LIGHT_SHADOWS_CASCADE	True	
+JRC/XR/Fluffy Groundcover	Metal	ShadowCaster	Fragment	DOTS_INSTANCING_ON,_ALPHATEST_ON,_LIGHT_LAYERS,_MAIN_LIGHT_SHADOWS_CASCADE	True	
+JRC/XR/Fluffy Groundcover	Metal	ShadowCaster	Vertex	INSTANCING_ON,_ALPHATEST_ON	True	
+JRC/XR/Fluffy Groundcover	Metal	ShadowCaster	Fragment	INSTANCING_ON,_ALPHATEST_ON	True	
+JRC/XR/Fluffy Groundcover	Metal	DepthOnly	Vertex		True	
+JRC/XR/Fluffy Groundcover	Metal	DepthOnly	Fragment		True	
+JRC/XR/Fluffy Groundcover	Metal	DepthOnly	Vertex	DOTS_INSTANCING_ON	True	
+JRC/XR/Fluffy Groundcover	Metal	DepthOnly	Fragment	DOTS_INSTANCING_ON	True	
+JRC/XR/Fluffy Groundcover	Metal	DepthOnly	Vertex	DOTS_INSTANCING_ON,_ALPHATEST_ON,_LIGHT_LAYERS,_MAIN_LIGHT_SHADOWS_CASCADE	True	
+JRC/XR/Fluffy Groundcover	Metal	DepthOnly	Fragment	DOTS_INSTANCING_ON,_ALPHATEST_ON,_LIGHT_LAYERS,_MAIN_LIGHT_SHADOWS_CASCADE	True	
+JRC/XR/Fluffy Groundcover	Metal	DepthOnly	Vertex	INSTANCING_ON,_ALPHATEST_ON	True	
+JRC/XR/Fluffy Groundcover	Metal	DepthOnly	Fragment	INSTANCING_ON,_ALPHATEST_ON	True	
+JRC/XR/Fluffy Groundcover	Metal	SceneSelectionPass	Vertex		True	
+JRC/XR/Fluffy Groundcover	Metal	SceneSelectionPass	Fragment		True	
+JRC/XR/Fluffy Groundcover	Metal	SceneSelectionPass	Vertex	DOTS_INSTANCING_ON	True	
+JRC/XR/Fluffy Groundcover	Metal	SceneSelectionPass	Fragment	DOTS_INSTANCING_ON	True	
+JRC/XR/Fluffy Groundcover	Metal	SceneSelectionPass	Vertex	DOTS_INSTANCING_ON,_ALPHATEST_ON,_LIGHT_LAYERS,_MAIN_LIGHT_SHADOWS_CASCADE	True	
+JRC/XR/Fluffy Groundcover	Metal	SceneSelectionPass	Fragment	DOTS_INSTANCING_ON,_ALPHATEST_ON,_LIGHT_LAYERS,_MAIN_LIGHT_SHADOWS_CASCADE	True	
+JRC/XR/Fluffy Groundcover	Metal	SceneSelectionPass	Vertex	INSTANCING_ON,_ALPHATEST_ON	True	
+JRC/XR/Fluffy Groundcover	Metal	SceneSelectionPass	Fragment	INSTANCING_ON,_ALPHATEST_ON	True	
+JRC/XR/Fluffy Groundcover	Metal	ScenePickingPass	Vertex		True	
+JRC/XR/Fluffy Groundcover	Metal	ScenePickingPass	Fragment		True	
+JRC/XR/Fluffy Groundcover	Metal	ScenePickingPass	Vertex	DOTS_INSTANCING_ON	True	
+JRC/XR/Fluffy Groundcover	Metal	ScenePickingPass	Fragment	DOTS_INSTANCING_ON	True	
+JRC/XR/Fluffy Groundcover	Metal	ScenePickingPass	Vertex	DOTS_INSTANCING_ON,_ALPHATEST_ON,_LIGHT_LAYERS,_MAIN_LIGHT_SHADOWS_CASCADE	True	
+JRC/XR/Fluffy Groundcover	Metal	ScenePickingPass	Fragment	DOTS_INSTANCING_ON,_ALPHATEST_ON,_LIGHT_LAYERS,_MAIN_LIGHT_SHADOWS_CASCADE	True	
+JRC/XR/Fluffy Groundcover	Metal	ScenePickingPass	Vertex	INSTANCING_ON,_ALPHATEST_ON	True	
+JRC/XR/Fluffy Groundcover	Metal	ScenePickingPass	Fragment	INSTANCING_ON,_ALPHATEST_ON	True	
+JRC/XR/Fluffy Groundcover	Metal	DepthNormals	Vertex		True	
+JRC/XR/Fluffy Groundcover	Metal	DepthNormals	Fragment		True	
+JRC/XR/Fluffy Groundcover	Metal	DepthNormals	Vertex	DOTS_INSTANCING_ON	True	
+JRC/XR/Fluffy Groundcover	Metal	DepthNormals	Fragment	DOTS_INSTANCING_ON	True	
+JRC/XR/Fluffy Groundcover	Metal	DepthNormals	Vertex	DOTS_INSTANCING_ON,_ALPHATEST_ON,_LIGHT_LAYERS,_MAIN_LIGHT_SHADOWS_CASCADE	True	
+JRC/XR/Fluffy Groundcover	Metal	DepthNormals	Fragment	DOTS_INSTANCING_ON,_ALPHATEST_ON,_LIGHT_LAYERS,_MAIN_LIGHT_SHADOWS_CASCADE	True	
+JRC/XR/Fluffy Groundcover	Metal	DepthNormals	Vertex	INSTANCING_ON,_ALPHATEST_ON	True	
+JRC/XR/Fluffy Groundcover	Metal	DepthNormals	Fragment	INSTANCING_ON,_ALPHATEST_ON	True	
+JRC/XR/Fluffy Groundcover	Metal	GBuffer	Vertex		True	
+JRC/XR/Fluffy Groundcover	Metal	GBuffer	Fragment		True	
+JRC/XR/Fluffy Groundcover	Metal	GBuffer	Vertex	DOTS_INSTANCING_ON	True	
+JRC/XR/Fluffy Groundcover	Metal	GBuffer	Fragment	DOTS_INSTANCING_ON	True	
+JRC/XR/Fluffy Groundcover	Metal	GBuffer	Vertex	DOTS_INSTANCING_ON,_ALPHATEST_ON,_LIGHT_LAYERS,_MAIN_LIGHT_SHADOWS_CASCADE	True	
+JRC/XR/Fluffy Groundcover	Metal	GBuffer	Fragment	DOTS_INSTANCING_ON,_ALPHATEST_ON,_LIGHT_LAYERS,_MAIN_LIGHT_SHADOWS_CASCADE	True	
+JRC/XR/Fluffy Groundcover	Metal	GBuffer	Vertex	INSTANCING_ON,_ALPHATEST_ON	True	
+JRC/XR/Fluffy Groundcover	Metal	GBuffer	Fragment	INSTANCING_ON,_ALPHATEST_ON	True	

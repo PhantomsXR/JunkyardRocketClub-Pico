@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "unityNativeFrames": 184,
+  "checks": 209,
+  "noAppBuild": true,
+  "headsetValidated": false,
+  "error": {
+    "message": ""
+  },
+  "verified": [
+    "head and controller tracking flags",
+    "encrypted head and full hand snapshots",
+    "standard XRHandDevice pinch values",
+    "real XRI selection from remote pinch",
+    "tracking timeout cancels selection and clears gesture state",
+    "hand reacquisition can select again",
+    "fresh TLS/SRTP session after reconnect",
+    "authenticated signaling peer address retained after socket close"
+  ]
+}

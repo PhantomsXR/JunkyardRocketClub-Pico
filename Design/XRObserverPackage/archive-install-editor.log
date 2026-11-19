@@ -1,0 +1,625 @@
+Unity Editor version:    6000.6.5f1 (3ff58d469c8a)
+Branch:                  6000.6/staging
+Build type:              Release
+Batch mode:              YES
+macOS version:           Version 27.0.1 (Build 26A434)
+Darwin version:          27.0.0
+Architecture:            arm64
+Running under Rosetta:   NO
+Available memory:        16384 MB
+Date:                    2026-11-13T06:06:52Z
+VBCSCompilerPreWarmer: watching VBCSCompiler (PID 88180)
+VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 88182)
+VBCSCompiler prewarm took 11.50 ms
+[Licensing::Module] Trying to connect to existing licensing client channel...
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-nswells" at "2026-11-13T06:06:52.303268Z"
+Launching external process: /Applications/Unity/Hub/Editor/6000.6.5f1/Unity.app/Contents/Helpers/PackageManager/Server/UnityPackageManager
+
+COMMAND LINE ARGUMENTS:
+/Applications/Unity/Hub/Editor/6000.6.5f1/Unity.app/Contents/MacOS/Unity
+-batchmode
+-nographics
+-projectPath
+/private/tmp/xr-observer-portable-project
+-runTests
+-testPlatform
+PlayMode
+-testResults
+/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/Design/XRObserverPackage/archive-install-tests.xml
+-logFile
+/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/Design/XRObserverPackage/archive-install-editor.log
+Successfully changed project path to: /private/tmp/xr-observer-portable-project
+/private/tmp/xr-observer-portable-project
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-remapper-allocator-initial-capacity=32768"
+    "memorysetup-temp-allocator-size-gfx=262144"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-main-allocator-mimalloc-enabled=1"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+Logging is directed to a specific file, skipping project log.
+Player connection [8484290432]  Target information:
+
+Player connection [8484290432]  * "[IP] 192.168.194.18 [Port] 55505 [Flags] 2 [Guid] 1044930335 [EditorId] 1044930335 [Version] 1048832 [Id] OSXEditor(0,NSWellsdeMac-mini.local) [Debug] 1 [PackageName] OSXEditor [ProjectName] Editor" 
+
+Player connection [8484290432]  * "[IP] 192.168.31.202 [Port] 55505 [Flags] 2 [Guid] 1044930335 [EditorId] 1044930335 [Version] 1048832 [Id] OSXEditor(0,NSWellsdeMac-mini.local) [Debug] 1 [PackageName] OSXEditor [ProjectName] Editor" 
+
+Player connection [8484290432]  * "[IP] 198.18.0.1 [Port] 55505 [Flags] 2 [Guid] 1044930335 [EditorId] 1044930335 [Version] 1048832 [Id] OSXEditor(0,NSWellsdeMac-mini.local) [Debug] 1 [PackageName] OSXEditor [ProjectName] Editor" 
+
+Player connection [8484290432] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [8484290432] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.18.3+d7ffd15
+  Session Id:              b051d2dc6b4148959ffa0f3ff9cc8c15
+  Correlation Id:          65e764e65ce3147aedae5dc93cd0403c
+  External correlation Id: 4515519829504961270
+  Machine Id:              yj9z3VTkhW3R5Yi6WCXwEq9vOUE=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-nswells" (connect: 0.00s, validation: 0.00s, handshake: 0.33s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-nswells-notifications" at "2026-11-13T06:06:52.638975Z"
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: ewogICJzdWJzR3JvdXAiIDogInVuaXR5IGVkaXRvciIsCiAgIm5hbWVzcGFjZSIgOiAidW5pdHlfZWRpdG9yIiwKICAidHlwZSIgOiAiRURJVE9SIiwKICAidGFnIiA6ICJVbml0eVBlcnNvbmFsXXXX
+  Product: Unity Personal Version
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.00
+[Licensing::Module] Licensing Background thread has ended after 0.34s
+Initialising UDS system complete:
+  - System type: Client
+  - Resource namespace: 5d30e4795dd196ad9e080aac6123d9c2
+  - Shared memory size: 1073741824
+  - Command buffer id: 1052672
+  - Command buffer size: 8192
+  - Hashmap size: 4194304
+  - Service connected: false
+[Package Manager] Connected to IPC stream "Upm-88179" after 0.3 seconds.
+[Licensing::Client] Successfully resolved entitlement details
+Library Redirect Path: Library/
+Launching Unity Data Store - /Applications/Unity/Hub/Editor/6000.6.5f1/Unity.app/Contents/Helpers/Unity.DataStore 
+Unity Data Store artifact dir = Library/DataStore, working dir = /private/tmp/xr-observer-portable-projectUnity Data Store running and initialised
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Initialize engine version: 6000.6.5f1 (3ff58d469c8a)
+[EntityIdStore] init: VM path (explicit commit), pageSize=16384, blockCount=262144, entitiesPerBlock=1024, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path /Applications/Unity/Hub/Editor/6000.6.5f1/Unity.app/Contents/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path /private/tmp/xr-observer-portable-project/Assets
+Forcing GfxDevice: Null
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+NullGfxDevice:
+    Version:  NULL 1.0 [1.0]
+    Renderer: Null Device
+    Vendor:   Unity Technologies
+Initialize mono
+Mono path[0] = '/Applications/Unity/Hub/Editor/6000.6.5f1/Unity.app/Contents/Resources/Scripting/Managed'
+Mono path[1] = '/Applications/Unity/Hub/Editor/6000.6.5f1/Unity.app/Contents/Resources/Scripting/BCLExtensions/runtime/netstandard2.1'
+Mono path[2] = '/Applications/Unity/Hub/Editor/6000.6.5f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos'
+Mono config path = '/Applications/Unity/Hub/Editor/6000.6.5f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56179
+CodeReloadManager initialized
+ImportWorker Server TCP listen port: 0
+AcceleratorClientConnectionCallback - disconnected - :0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: /Applications/Unity/Hub/Editor/6000.6.5f1/PlaybackEngines/MacStandaloneSupport/UnityEditor.OSXStandalone.Extensions.dll
+[Licensing::Client] Successfully resolved entitlement details
+Register platform support module: /Applications/Unity/Hub/Editor/6000.6.5f1/PlaybackEngines/AndroidPlayer/UnityEditor.Android.Extensions.dll
+[Licensing::Client] Successfully resolved entitlement details
+Register platform support module: /Applications/Unity/Hub/Editor/6000.6.5f1/PlaybackEngines/iOSSupport/UnityEditor.iOS.Extensions.dll
+Registered in 0.003435 seconds.
+[usbmuxd] Start listen thread
+[usbmuxd] Listen thread started
+[usbmuxd] Send listen message
+Native extension for iOS target not found
+Native extension for Android target not found
+Native extension for OSXStandalone target not found
+Package Manager log level set to [2]
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:False
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  0.800 seconds
+Domain Reload Profiling: 1125ms
+	BeginReloadAssembly (94ms)
+		CreateAndSetChildDomain (18ms)
+	RebuildCommonClasses (3ms)
+	RebuildNativeTypeToScriptingClass (9ms)
+	initialDomainReloadingComplete (32ms)
+	LoadAllAssembliesAndSetupDomain (185ms)
+		LoadAssemblies (77ms)
+		TypeCache.Refresh (134ms)
+			TypeCache.ScanAssembly (121ms)
+		AnalyzeDomain (1ms)
+	FinalizeReload (801ms)
+		SetupLoadedEditorAssemblies (0ms)
+			InitializePlatformSupportModulesInManaged (49ms)
+			BeforeProcessingInitializeOnLoad (49ms)
+			ProcessInitializeOnLoadAttributes (44ms)
+			ProcessInitializeOnLoadMethodAttributes (531ms)
+[Licensing::Client] Successfully resolved entitlement details
+Application.AssetDatabase Initial Refresh Start
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 11 packages:
+  Built-in packages:
+    com.unity.test-framework@1.8.0 (location: /private/tmp/xr-observer-portable-project/Library/PackageCache/com.unity.test-framework@80f691d4262b)
+    com.unity.ext.nunit@2.1.0 (location: /private/tmp/xr-observer-portable-project/Library/PackageCache/com.unity.ext.nunit@0198eae3b53e)
+    com.unity.modules.imgui@1.0.0 (location: /private/tmp/xr-observer-portable-project/Library/PackageCache/com.unity.modules.imgui)
+    com.unity.modules.jsonserialize@1.0.0 (location: /private/tmp/xr-observer-portable-project/Library/PackageCache/com.unity.modules.jsonserialize)
+    com.unity.modules.animation@1.0.0 (location: /private/tmp/xr-observer-portable-project/Library/PackageCache/com.unity.modules.animation)
+    com.unity.modules.particlesystem@1.0.0 (location: /private/tmp/xr-observer-portable-project/Library/PackageCache/com.unity.modules.particlesystem)
+    com.unity.modules.physics@1.0.0 (location: /private/tmp/xr-observer-portable-project/Library/PackageCache/com.unity.modules.physics)
+    com.unity.modules.physics2d@1.0.0 (location: /private/tmp/xr-observer-portable-project/Library/PackageCache/com.unity.modules.physics2d)
+    com.unity.modules.androidjni@1.0.0 (location: /private/tmp/xr-observer-portable-project/Library/PackageCache/com.unity.modules.androidjni)
+    com.unity.modules.physicscore2d@1.0.0 (location: /private/tmp/xr-observer-portable-project/Library/PackageCache/com.unity.modules.physicscore2d)
+  Local packages:
+    com.jrc.xr-observer@file:/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Packages/com.jrc.xr-observer (location: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/JunkyardRocketClub/Packages/com.jrc.xr-observer)
+[Subsystems] No new subsystems found in resolved package list.
+[Package Manager] Done registering packages in 0.00 seconds
+[Package Manager] Done resolving packages in 1.91 seconds
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Lock file was modified
+2 packages have been installed without signatures. For more details, check the Package Manager window (Window > Package Management -> Package Manager).
+[Package Manager] Registered 12 packages:
+  Built-in packages:
+    com.unity.test-framework@1.8.0 (location: /private/tmp/xr-observer-portable-project/Library/PackageCache/com.unity.test-framework@80f691d4262b)
+    com.unity.ext.nunit@2.1.0 (location: /private/tmp/xr-observer-portable-project/Library/PackageCache/com.unity.ext.nunit@0198eae3b53e)
+    com.unity.modules.imgui@1.0.0 (location: /private/tmp/xr-observer-portable-project/Library/PackageCache/com.unity.modules.imgui)
+    com.unity.modules.jsonserialize@1.0.0 (location: /private/tmp/xr-observer-portable-project/Library/PackageCache/com.unity.modules.jsonserialize)
+    com.unity.modules.animation@1.0.0 (location: /private/tmp/xr-observer-portable-project/Library/PackageCache/com.unity.modules.animation)
+    com.unity.modules.particlesystem@1.0.0 (location: /private/tmp/xr-observer-portable-project/Library/PackageCache/com.unity.modules.particlesystem)
+    com.unity.modules.physics@1.0.0 (location: /private/tmp/xr-observer-portable-project/Library/PackageCache/com.unity.modules.physics)
+    com.unity.modules.physics2d@1.0.0 (location: /private/tmp/xr-observer-portable-project/Library/PackageCache/com.unity.modules.physics2d)
+    com.unity.modules.androidjni@1.0.0 (location: /private/tmp/xr-observer-portable-project/Library/PackageCache/com.unity.modules.androidjni)
+    com.unity.modules.physicscore2d@1.0.0 (location: /private/tmp/xr-observer-portable-project/Library/PackageCache/com.unity.modules.physicscore2d)
+  Local Tarball packages:
+    com.jrc.xr-observer@file:/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/Design/XRObserverPackage/Release/com.jrc.xr-observer-0.1.0.tgz (location: /private/tmp/xr-observer-portable-project/Library/PackageCache/com.jrc.xr-observer@926202969dc9)
+    com.jrc.xr-observer.tls-bouncycastle@file:/Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/Design/XRObserverPackage/Release/com.jrc.xr-observer.tls-bouncycastle-0.1.0.tgz (location: /private/tmp/xr-observer-portable-project/Library/PackageCache/com.jrc.xr-observer.tls-bouncycastle@d4458285e146)
+[Subsystems] No new subsystems found in resolved package list.
+[Package Manager] Done registering packages in 0.00 seconds
+[API Updater] Processing imported assemblies took 52 ms (0/0 assembly(ies)).
+Assembly Updater Post Process Assets time: 0.053405s
+[ScriptCompilation] Requested script compilation because: Assembly Definition File(s) changed
+[ScriptCompilation] Requested script compilation because: AssetDatabase observed changes in script compilation related files
+Starting: /Applications/Unity/Hub/Editor/6000.6.5f1/Unity.app/Contents/Resources/BuildPipeline/bee_backend --ipc --defer-dag-verification --dagfile="Library/Bee/200b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: /private/tmp/xr-observer-portable-project
+DisplayProgressbar: Compiling Scripts
+Starting: /Applications/Unity/Hub/Editor/6000.6.5f1/Unity.app/Contents/Resources/Scripting/DotNetSdk/dotnet "/Applications/Unity/Hub/Editor/6000.6.5f1/Unity.app/Contents/Resources/BuildPipeline/ScriptCompilationBuildProgram.exe" "Library/Bee/200b0aE.dag.json" "Library/Bee/200b0aE-inputdata.json" "Library/Bee/buildprogram0.traceevents"
+ExitCode: 4 Duration: 0s102ms
+Rebuilding DAG because FileSignature timestamp changed: Library/Bee/200b0aE-inputdata.json
+[206/225    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+*** Tundra requires additional run (0.09 seconds), 1 items updated, 205 evaluated
+WorkingDir: /private/tmp/xr-observer-portable-project
+ExitCode: 0 Duration: 0s239ms
+Starting: /Applications/Unity/Hub/Editor/6000.6.5f1/Unity.app/Contents/Resources/BuildPipeline/bee_backend --ipc --defer-dag-verification --dagfile="Library/Bee/200b0aE.dag" --continue-on-failure --dagfilejson="Library/Bee/200b0aE.dag.json" --profile="Library/Bee/backend2.traceevents" ScriptAssemblies
+WorkingDir: /private/tmp/xr-observer-portable-project
+ExitCode: 0 Duration: 0s655ms
+Finished compiling graph: 246 nodes, 1837 flattened edges (1749 ToBuild, 16 ToUse), maximum node priority 69
+[184/243    0s] WriteText Library/Bee/artifacts/200b0aE.dag/XRObserver.TLS.Tests.UnityAdditionalFile.txt
+[185/243    0s] WriteText Library/Bee/artifacts/200b0aE.dag/XRObserver.TLS.Tests.dll.mvfrm.rsp
+[186/243    0s] WriteText Library/Bee/artifacts/200b0aE.dag/XRObserver.TLS.BouncyCastle.UnityAdditionalFile.txt
+[191/243    0s] WriteText Library/Bee/artifacts/200b0aE.dag/XRObserver.TLS.BouncyCastle.rsp2
+[192/243    0s] WriteText Library/Bee/artifacts/200b0aE.dag/XRObserver.TLS.BouncyCastle.rsp
+[193/243    0s] WriteText Library/Bee/artifacts/200b0aE.dag/XRObserver.Runtime.rsp
+[195/243    0s] WriteText Library/Bee/artifacts/200b0aE.dag/XRObserver.Editor.rsp
+[197/243    0s] WriteText Library/Bee/artifacts/200b0aE.dag/XRObserver.TLS.BouncyCastle.dll.mvfrm.rsp
+[198/243    0s] WriteText Library/Bee/artifacts/200b0aE.dag/XRObserver.TLS.Tests.rsp
+[199/243    0s] WriteText Library/Bee/artifacts/200b0aE.dag/XRObserver.TLS.Tests.rsp2
+[200/243    0s] WriteText Library/Bee/artifacts/200b0aE.dag/XRObserver.Tests.rsp
+[201/243    0s] WriteText Library/Bee/artifacts/200b0aE.dag/Assembly-CSharp-Editor.rsp
+[           0s] Csc Library/Bee/artifacts/200b0aE.dag/XRObserver.Runtime.dll (+2 others) [CacheMiss 6eef1de9aaeff8f9c6d5bc10c2ab602f00000000000000000000000000000006]
+[210/243    0s] MovedFromExtractor-Combine Library/Bee/artifacts/200b0aE.dag/XRObserver.TLS.Tests.dll.mvfrm
+[211/243    0s] MovedFromExtractor-Combine Library/Bee/artifacts/200b0aE.dag/XRObserver.TLS.BouncyCastle.dll.mvfrm
+[212/243    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+[219/243    0s] Csc Library/Bee/artifacts/200b0aE.dag/XRObserver.Runtime.dll (+2 others)
+[           0s] Csc Library/Bee/artifacts/200b0aE.dag/XRObserver.Runtime.dll (+2 others) [CacheWrite 6eef1de9aaeff8f9c6d5bc10c2ab602f00000000000000000000000000000006]
+[           0s] Csc Library/Bee/artifacts/200b0aE.dag/XRObserver.Editor.dll (+2 others) [CacheMiss 930c458d3361a67567800428b66729e000000000000000000000000000000006]
+[           0s] Csc Library/Bee/artifacts/200b0aE.dag/XRObserver.Tests.dll (+2 others) [CacheMiss b2e04ea26977d9c289342405e1974c0400000000000000000000000000000006]
+[           0s] Csc Library/Bee/artifacts/200b0aE.dag/XRObserver.TLS.BouncyCastle.dll (+2 others) [CacheMiss 674fe4f8318920a3bc219289b6bde7f800000000000000000000000000000006]
+[220/243    0s] Csc Library/Bee/artifacts/200b0aE.dag/XRObserver.TLS.BouncyCastle.dll (+2 others)
+[           0s] Csc Library/Bee/artifacts/200b0aE.dag/XRObserver.TLS.BouncyCastle.dll (+2 others) [CacheWrite 674fe4f8318920a3bc219289b6bde7f800000000000000000000000000000006]
+[           0s] Csc Library/Bee/artifacts/200b0aE.dag/XRObserver.TLS.Tests.dll (+2 others) [CacheMiss 980e95345872096c7bf3b0ec59ad0dfa00000000000000000000000000000006]
+[221/243    0s] ILPostProcess Library/Bee/artifacts/200b0aE.dag/post-processed/XRObserver.Runtime.dll (+pdb)
+Processing assembly Library/Bee/artifacts/200b0aE.dag/XRObserver.Runtime.dll, with 142 defines and 268 references
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+1 processor(s) skipped this assembly
+[222/243    0s] CopyFiles Library/ScriptAssemblies/XRObserver.Runtime.pdb
+[223/243    0s] CopyFiles Library/ScriptAssemblies/XRObserver.Runtime.dll
+[224/243    0s] Csc Library/Bee/artifacts/200b0aE.dag/XRObserver.TLS.Tests.dll (+2 others)
+[225/243    0s] ILPostProcess Library/Bee/artifacts/200b0aE.dag/post-processed/XRObserver.TLS.BouncyCastle.dll (+pdb)
+Processing assembly Library/Bee/artifacts/200b0aE.dag/XRObserver.TLS.BouncyCastle.dll, with 142 defines and 269 references
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+1 processor(s) skipped this assembly
+[226/243    0s] CopyFiles Library/ScriptAssemblies/XRObserver.TLS.BouncyCastle.dll
+[227/243    0s] CopyFiles Library/ScriptAssemblies/XRObserver.TLS.BouncyCastle.pdb
+[           0s] Csc Library/Bee/artifacts/200b0aE.dag/XRObserver.TLS.Tests.dll (+2 others) [CacheWrite 980e95345872096c7bf3b0ec59ad0dfa00000000000000000000000000000006]
+[228/243    0s] ILPostProcess Library/Bee/artifacts/200b0aE.dag/post-processed/XRObserver.TLS.Tests.dll (+pdb)
+Processing assembly Library/Bee/artifacts/200b0aE.dag/XRObserver.TLS.Tests.dll, with 142 defines and 267 references
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+1 processor(s) skipped this assembly
+[229/243    0s] CopyFiles Library/ScriptAssemblies/XRObserver.TLS.Tests.dll
+[230/243    0s] CopyFiles Library/ScriptAssemblies/XRObserver.TLS.Tests.pdb
+[231/243    0s] Csc Library/Bee/artifacts/200b0aE.dag/XRObserver.Editor.dll (+2 others)
+[232/243    0s] Csc Library/Bee/artifacts/200b0aE.dag/XRObserver.Tests.dll (+2 others)
+[           0s] Csc Library/Bee/artifacts/200b0aE.dag/XRObserver.Editor.dll (+2 others) [CacheWrite 930c458d3361a67567800428b66729e000000000000000000000000000000006]
+[           0s] Csc Library/Bee/artifacts/200b0aE.dag/XRObserver.Tests.dll (+2 others) [CacheWrite b2e04ea26977d9c289342405e1974c0400000000000000000000000000000006]
+[233/243    0s] Csc Library/Bee/artifacts/200b0aE.dag/Assembly-CSharp-Editor.dll (+2 others)
+[234/243    0s] ILPostProcess Library/Bee/artifacts/200b0aE.dag/post-processed/XRObserver.Tests.dll (+pdb)
+Processing assembly Library/Bee/artifacts/200b0aE.dag/XRObserver.Tests.dll, with 140 defines and 306 references
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+1 processor(s) skipped this assembly
+[235/243    0s] ILPostProcess Library/Bee/artifacts/200b0aE.dag/post-processed/XRObserver.Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/200b0aE.dag/XRObserver.Editor.dll, with 140 defines and 308 references
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+1 processor(s) skipped this assembly
+[236/243    0s] CopyFiles Library/ScriptAssemblies/XRObserver.Tests.pdb
+[237/243    0s] CopyFiles Library/ScriptAssemblies/XRObserver.Tests.dll
+[238/243    0s] CopyFiles Library/ScriptAssemblies/XRObserver.Editor.dll
+[239/243    0s] CopyFiles Library/ScriptAssemblies/XRObserver.Editor.pdb
+[240/243    0s] ILPostProcess Library/Bee/artifacts/200b0aE.dag/post-processed/Assembly-CSharp-Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/200b0aE.dag/Assembly-CSharp-Editor.dll, with 140 defines and 310 references
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+1 processor(s) skipped this assembly
+[241/243    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.dll
+[242/243    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.pdb
+*** Tundra build success (0.64 seconds), 39 items updated, 243 evaluated
+AssetDatabase: script compilation time: 1.431922s
+Begin MonoManager ReloadAssembly
+Importing 'GUID: 43ec93a73fdca0daea7020bc9d375f61 - Path: Packages/com.jrc.xr-observer' with importer (DefaultImporter)
+Imported 'GUID: 43ec93a73fdca0daea7020bc9d375f61' -> (Import Result ID: '8506217e0bafa1e3910410796023ecca') in 0.010 seconds [static dependencies only]. Details - ImportResultOutputID=de9e9147f9c86e15d399d483b9e33bc1 DependenciesID=29d7f43bc28679fdd22624966bb29b86 StaticDependenciesID=5a9bd824fc965d7524056489aee6884d 
+Importing 'GUID: e6956fe5310723a6c59c15504e863917 - Path: Packages/com.jrc.xr-observer.tls-bouncycastle' with importer (DefaultImporter)
+Imported 'GUID: e6956fe5310723a6c59c15504e863917' -> (Import Result ID: '7e822cd446a6e3a244587ea77b3db18f') in 0.002 seconds [static dependencies only]. Details - ImportResultOutputID=b7399f7be02b1775d9dc3216f24cb0b1 DependenciesID=61deaaaf67a0509a51ca6adb423a2b2a StaticDependenciesID=c2a7e71f5c1148325a2520890debd2e8 
+Importing 'GUID: 929dc9b94873f462f8c47a038f15f48d - Path: Packages/com.jrc.xr-observer.tls-bouncycastle/Runtime' with importer (DefaultImporter)
+Imported 'GUID: 929dc9b94873f462f8c47a038f15f48d' -> (Import Result ID: '9a6dc728450c2924b2b3c8cab3313e28') in 0.000 seconds [static dependencies only]. Details - ImportResultOutputID=30a263ad7b7ed29627df62685b8bb420 DependenciesID=5ca12dc1c93e9e213298db5806b85cd0 StaticDependenciesID=0e8e9e310d9de821a69af7a41341bfaa 
+Importing 'GUID: cb70fdf9268314d688196d29fab8b41c - Path: Packages/com.jrc.xr-observer.tls-bouncycastle/Tests' with importer (DefaultImporter)
+Imported 'GUID: cb70fdf9268314d688196d29fab8b41c' -> (Import Result ID: 'a29e728acde0b25707eb94df3102b9b5') in 0.000 seconds [static dependencies only]. Details - ImportResultOutputID=10c74e81b6f18c700d388e00416adaea DependenciesID=5b3a47ab12f51a5c5f819bc4a8045c3b StaticDependenciesID=c3cd1acac0fa1dddcfc632262d21c465 
+Importing 'GUID: 05d39a106b7604123bc4fa7476890fec - Path: Packages/com.jrc.xr-observer.tls-bouncycastle/Tests/Runtime' with importer (DefaultImporter)
+Imported 'GUID: 05d39a106b7604123bc4fa7476890fec' -> (Import Result ID: 'c6dc183d9899d22d9e1175281dbf433d') in 0.000 seconds [static dependencies only]. Details - ImportResultOutputID=c7cf06eb54d0f836c5a5297065ab4817 DependenciesID=06bcb9646d65c389b9f73ceb3c875b12 StaticDependenciesID=79bd11d5f598bc2c69b67cb6064f2fa0 
+Importing 'GUID: 5ba924dac136c414bae749f55b0e4390 - Path: Packages/com.jrc.xr-observer.tls-bouncycastle/Runtime/Plugins' with importer (DefaultImporter)
+Imported 'GUID: 5ba924dac136c414bae749f55b0e4390' -> (Import Result ID: '36e4a05cf8b47e639bae798ad5be1463') in 0.000 seconds [static dependencies only]. Details - ImportResultOutputID=0cac3572c43c8b2707738e82d93e81a2 DependenciesID=6308844257e91e9b98f1f6c7f3ec70a7 StaticDependenciesID=684cdf43447b6e4168a461e26294ecca 
+Importing 'GUID: 385519cba1aaf4f6b8df9ba82f3d8921 - Path: Packages/com.jrc.xr-observer.tls-bouncycastle/Tests/Runtime/XRObserver.TLS.Tests.asmdef' with importer (AssemblyDefinitionImporter)
+Imported 'GUID: 385519cba1aaf4f6b8df9ba82f3d8921' -> (Import Result ID: 'b51c65511b9ea61ff02a565d4bce773e') in 0.000 seconds [static dependencies only]. Details - ImportResultOutputID=6e848a278f6dfe617ce45b50e89de56e DependenciesID=89fc1bb9b22ed07c5b625b41d117bc96 StaticDependenciesID=c3f31ae63d259ea7c5cce16a0fedaf65 
+Importing 'GUID: 4ef7abec7ed6447d4be8099f955f3e81 - Path: Packages/com.jrc.xr-observer.tls-bouncycastle/Runtime/XRObserver.TLS.BouncyCastle.asmdef' with importer (AssemblyDefinitionImporter)
+Imported 'GUID: 4ef7abec7ed6447d4be8099f955f3e81' -> (Import Result ID: '4e5c5471c79c6d52c8cc3286d9c2bdde') in 0.000 seconds [static dependencies only]. Details - ImportResultOutputID=316f9182be190dff20c46091d905095c DependenciesID=952178638bce22b67c5bd28ed21a7de8 StaticDependenciesID=46da6de5007a68a29e6864048adbba75 
+Native extension for iOS target not found
+Native extension for Android target not found
+Native extension for OSXStandalone target not found
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:False
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  0.205 seconds
+Domain Reload Profiling: 599ms
+	BeginReloadAssembly (248ms)
+		DisableScriptedObjects (46ms)
+		CreateAndSetChildDomain (134ms)
+	RebuildCommonClasses (5ms)
+	RebuildNativeTypeToScriptingClass (8ms)
+	initialDomainReloadingComplete (18ms)
+	LoadAllAssembliesAndSetupDomain (115ms)
+		LoadAssemblies (86ms)
+		TypeCache.Refresh (20ms)
+			TypeCache.ScanAssembly (14ms)
+		AnalyzeDomain (3ms)
+	FinalizeReload (205ms)
+		SetupLoadedEditorAssemblies (0ms)
+			InitializePlatformSupportModulesInManaged (8ms)
+			BeforeProcessingInitializeOnLoad (51ms)
+			ProcessInitializeOnLoadAttributes (26ms)
+			ProcessInitializeOnLoadMethodAttributes (18ms)
+		AwakeInstancesAfterBackupRestoration (10ms)
+Starting new worker id: 0 with log in /private/tmp/xr-observer-portable-project/Logs/AssetImportWorkerHW0.log
+Importing 'GUID: d126c22f0f2d4498eb5f16874d467d64 - Path: Packages/com.jrc.xr-observer.tls-bouncycastle/README.md' with importer (TextScriptImporter)
+Imported 'GUID: d126c22f0f2d4498eb5f16874d467d64' -> (Import Result ID: '56da00572e08f936c62de8da4cb977cc') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=2c562162073e95c0d0d8252127f309bd DependenciesID=26caca15fc6e9047e8c2b2b0824525bf StaticDependenciesID=7f73b9cbccffb9f811a4d176c6e3e1fd 
+Importing 'GUID: 62c1b95f6911d4765bdeb41f39fe89e9 - Path: Packages/com.jrc.xr-observer/package.json' with importer (PackageManifestImporter)
+Imported 'GUID: 62c1b95f6911d4765bdeb41f39fe89e9' -> (Import Result ID: 'dbae0c80a32f2990821364219b1b64e2') in 0.000 seconds [static dependencies only]. Details - ImportResultOutputID=d3e5d5aefc30f9cd280c228e74aa9441 DependenciesID=3b70f70ed6942737c1663bcacd98fbe3 StaticDependenciesID=b647d4df1d6dae973c9403c670aa628e 
+Importing 'GUID: f4f1d1bd56698411d8505b2345b02035 - Path: Packages/com.jrc.xr-observer.tls-bouncycastle/CHANGELOG.md' with importer (TextScriptImporter)
+Imported 'GUID: f4f1d1bd56698411d8505b2345b02035' -> (Import Result ID: 'be56bd6b9dfb7284799888fb098b9064') in 0.000 seconds [static dependencies only]. Details - ImportResultOutputID=952098843ef244854d64c142e0966804 DependenciesID=fd1d87c6862e7ffe72724e0e6c603903 StaticDependenciesID=fff9511ec3669da9fbdec2d5e598ff70 
+Importing 'GUID: 57c3e02fb678b4860b199ba8afca32aa - Path: Packages/com.jrc.xr-observer.tls-bouncycastle/Runtime/Plugins/LICENSE.md' with importer (TextScriptImporter)
+Imported 'GUID: 57c3e02fb678b4860b199ba8afca32aa' -> (Import Result ID: '2b9af0d07ca001e2eebd107b3c7de227') in 0.000 seconds [static dependencies only]. Details - ImportResultOutputID=4b6700ed51816c1a4d35e3900abdcc92 DependenciesID=7aa6352272e247a02933753c91ea0076 StaticDependenciesID=7c58ed00db4aec771bf372d8e5d287c8 
+Importing 'GUID: 87c7835170e68447e92ef2ebbfd3f1ad - Path: Packages/com.jrc.xr-observer.tls-bouncycastle/LICENSE.md' with importer (TextScriptImporter)
+Imported 'GUID: 87c7835170e68447e92ef2ebbfd3f1ad' -> (Import Result ID: 'b9d35abb8d6ac93671d7cf3068cb4f8e') in 0.000 seconds [static dependencies only]. Details - ImportResultOutputID=e711aefba36c497af6aa12a8f828f20b DependenciesID=3ef5497db76a102cf070db4cad5e85dd StaticDependenciesID=d10a447a4783d26224a9cfe227116704 
+Importing 'GUID: 9ba903fc888394a53b83c1d979dc1841 - Path: Packages/com.jrc.xr-observer.tls-bouncycastle/package.json' with importer (PackageManifestImporter)
+Imported 'GUID: 9ba903fc888394a53b83c1d979dc1841' -> (Import Result ID: 'c2362a70fa2733764300a96350ad561a') in 0.000 seconds [static dependencies only]. Details - ImportResultOutputID=4abd73c3db55cd4bc5098db000008960 DependenciesID=8febe3b20caa8bd6772aa996c9416a7a StaticDependenciesID=8b824919f20c7ba602552e4c6c5fa63b 
+Importing 'GUID: 3cd41931726544c69bd8e903b4170057 - Path: Packages/com.jrc.xr-observer.tls-bouncycastle/Third Party Notices.md' with importer (TextScriptImporter)
+Imported 'GUID: 3cd41931726544c69bd8e903b4170057' -> (Import Result ID: 'a47b05d5c95f12ea517fd7070f8a54a3') in 0.000 seconds [static dependencies only]. Details - ImportResultOutputID=4086c8947c0fc3902505ee4b86a03116 DependenciesID=8fb1ce15439b5b6608eff75bd4882493 StaticDependenciesID=8aac71c3557b1389f1dce9d1a4eb73e5 
+Importing 'GUID: 8f703c63e1ceb4d4a8a53b2a81fa6c99 - Path: Packages/com.jrc.xr-observer.tls-bouncycastle/Runtime/Plugins/SOURCE.json' with importer (TextScriptImporter)
+Imported 'GUID: 8f703c63e1ceb4d4a8a53b2a81fa6c99' -> (Import Result ID: '3ae59259c19c12519f4d0bee9efff1fc') in 0.000 seconds [static dependencies only]. Details - ImportResultOutputID=2e85b4aeeffdc22413b78523173ca15f DependenciesID=c4f85a0c753ba9dceabdc3b58f25617b StaticDependenciesID=07ba7f36c5156ad11dad736ad343a39c 
+No restricted APIs configured; Validation skipped.
+Checking 1 assemblies for restricted APIs found 0 usage(s) in 2 ms
+
+Asset Pipeline Refresh (id=7c708d6782eda4906980bb68954e7c07): Total: 4.197 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=16 (actual=16, local cache=0, cache server=0)
+		Asset DB Process Time: managed=1 ms, native=333 ms
+		Asset DB Callback time: managed=38 ms, native=1929 ms
+		Scripting: domain reloads=1, domain reload time=405 ms, compile time=1486 ms, other=3 ms
+		Project Asset Count: scripts=112, non-scripts=33
+		Asset File Changes: new=19, changed=20, moved=0, deleted=1
+		Scan Filter Count: 1
+	InvokePackagesCallback: 1927.534ms
+	ApplyChangesToAssetFolders: 0.137ms
+	Scan: 44.900ms
+	Collect global state as custom dependencies: 7.876ms
+	OnSourceAssetsModified: 0.676ms
+	CategorizeScriptCompilationAssets: 1.930ms
+	ProcessAssetsWithTransientArtifactChanges: 2.339ms
+	CategorizeAssets: 0.680ms
+	CompileScripts: 1486.005ms
+	ImportOutOfDateAssets: 225.853ms (205.616ms without children)
+		ImportManagerImport: 17.805ms (1.851ms without children)
+		UnloadImportedAssets: 1.036ms
+		ImportSchedulerStart: 1.370ms
+	PostProcessAllAssets: 41.598ms
+		VCAutoAddAssetPostprocess 0.856ms
+		AssemblyValidation.PostprocessAllAssets 0.521ms
+		MonoPostProcessAllAssets: 37.456ms
+			AssetPostprocessor.OnPostprocessAllAssets 13.132ms
+			StyleCatalogPostProcessor.OnPostprocessAllAssets 7.428ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 3.392ms
+			BuilderAssetPostprocessor.OnPostprocessAllAssets 3.080ms
+			SyncVS.PostprocessSyncProject 1.823ms
+			AssetChangedListener.OnPostprocessAllAssets 1.012ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 0.596ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 0.391ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 0.390ms
+			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 0.361ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 0.318ms
+			AudioMixerPostprocessor.OnPostprocessAllAssets 0.166ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.161ms
+			AssetEvents.OnPostprocessAllAssets 0.132ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.109ms
+			SpeedTreePostProcessor.OnPostprocessAllAssets 0.078ms
+			ThemePostprocessor.OnPostprocessAllAssets 0.061ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.059ms
+			ConfigAssetsTracker.OnPostprocessAllAssets 0.056ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.051ms
+	PostAssetChangesProfiler: 1.032ms
+	UnloadStreamsBegin: 2.025ms
+	Untracked: 452.761ms
+
+Application.AssetDatabase Initial Refresh End
+Scanning for USB devices : 0.399ms
+Initializing Unity extensions:
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-xr-observer-portable-project
+Unloading 3 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 441 unused Assets / (499.8 KB). Loaded Objects now: 1185.
+Memory consumption went from 138.6 MB to 138.1 MB.
+Total: 4.356000 ms (FindLiveObjects: 0.102958 ms CreateObjectMapping: 0.014458 ms MarkObjects: 3.992584 ms  DeleteObjects: 0.194250 ms)
+
+[Project] Loading completed in 7.051 seconds
+	Project init time: 				6.048 seconds
+		Template init time: 		0.000 seconds
+		Package Manager init time: 		0.261 seconds
+		Asset Database init time: 		0.163 seconds
+		Global illumination init time: 	0.001 seconds
+		Assemblies load time: 			1.178 seconds
+		Unity extensions init time: 	0.001 seconds
+		Asset Database refresh time: 	4.197 seconds
+	Scene opening time: 			0.876 seconds
+##utp:{"type":"ProjectInfo","version":2,"phase":"Immediate","time":1794550019330,"processId":88179,"projectLoad":7.051494000000001,"projectInit":6.047969083,"templateInit":0.0,"packageManagerInit":0.260677042,"assetDatabaseInit":0.162750916,"globalIlluminationInit":0.001204,"assembliesLoad":1.177958042,"unityExtensionsInit":0.000693167,"assetDatabaseRefresh":4.196949791,"sceneOpening":0.875515833}
+##utp:{"type":"EditorInfo","version":2,"phase":"Immediate","time":1794550019330,"processId":88179,"editorVersion":"6000.6.5f1 (3ff58d469c8a)","branch":"6000.6/staging","buildType":"Release","platform":"OSX"}
+[MODES] ModeService[default].LoadModes
+[Licensing::Client] Successfully resolved entitlement details
+Running tests for ExecutionSettings with details:
+targetPlatform = 
+playerHeartbeatTimeout = 600
+filters[0] = 
+   Filter with settings:
+   testMode = PlayMode
+   targetPlatform = 
+   testNames = null
+   groupNames = null
+   categoryNames = null
+   assemblyNames = null
+ignoreTests = {}
+featureFlags = null
+
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.TestTools.TestRunner.CommandLineTest.Executer:InitializeAndExecuteRun (string[]) (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/CommandLineTest/Executer.cs:53)
+UnityEditor.TestTools.TestRunner.CommandLineTest.TestStarter:InitializeAndExecuteRun () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/CommandLineTest/TestStarter.cs:64)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions () (at /Users/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:412)
+
+(Filename: ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/CommandLineTest/Executer.cs Line: 53)
+
+[UnityConnectServicesConfig] config is NOT valid, switching to default
+Created GICache directory at /Users/nswells/Library/Caches/com.unity3d.UnityEditor/GiCache. Took: 0.002s, timestamps: [7.053 - 7.055]
+Unloading 2 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 1333.
+Memory consumption went from 141.7 MB to 141.7 MB.
+Total: 4.167125 ms (FindLiveObjects: 0.060458 ms CreateObjectMapping: 0.004834 ms MarkObjects: 4.059375 ms  DeleteObjects: 0.002667 ms)
+
+Importing 'GUID: 728e108c846754d6b9eba8acf862c5e3 - Path: Assets/InitTestScenecc795c62-a31c-425f-a29a-1260a4355280.unity' with importer (DefaultImporter)
+Imported 'GUID: 728e108c846754d6b9eba8acf862c5e3' -> (Import Result ID: 'af746ca310131ecd2b818229083ff750') in 0.000 seconds [static dependencies only]. Details - ImportResultOutputID=05c7ef60d5e3ffc0f645155c0c4053eb DependenciesID=d97e9ee437d9738adda7f0c4fe386076 StaticDependenciesID=e099ce72f6c61e73f886a9fba6222fc3 
+Asset Pipeline Refresh (id=5449fc199972f442999fb25d6da8b465): Total: 0.005 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Thread 0x16c66f000 may have been prematurely finalized
+Reloading assemblies for play mode.
+Reloading assemblies after forced synchronous recompile.
+Begin MonoManager ReloadAssembly
+Worker ready: AssetImportWorkerHW0 0
+Native extension for iOS target not found
+Native extension for Android target not found
+Native extension for OSXStandalone target not found
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:False
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  0.278 seconds
+Domain Reload Profiling: 501ms
+	BeginReloadAssembly (130ms)
+		DisableScriptedObjects (47ms)
+		CreateAndSetChildDomain (29ms)
+	RebuildCommonClasses (5ms)
+	RebuildNativeTypeToScriptingClass (9ms)
+	initialDomainReloadingComplete (18ms)
+	LoadAllAssembliesAndSetupDomain (61ms)
+		LoadAssemblies (42ms)
+		TypeCache.Refresh (4ms)
+		AnalyzeDomain (1ms)
+	FinalizeReload (279ms)
+		SetupLoadedEditorAssemblies (0ms)
+			InitializePlatformSupportModulesInManaged (8ms)
+			BeforeProcessingInitializeOnLoad (45ms)
+			ProcessInitializeOnLoadAttributes (32ms)
+			ProcessInitializeOnLoadMethodAttributes (48ms)
+		AwakeInstancesAfterBackupRestoration (13ms)
+No restricted APIs configured; Validation skipped.
+Checking 2 assemblies for restricted APIs found 0 usage(s) in 2 ms
+
+Asset Pipeline Refresh (id=64c23731584bc4a4d8eb5a8eb198825b): Total: 0.563 seconds - Initiated by StopAssetImportingV2(ForceSynchronousImport | ForceDomainReload)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=0 (actual=0, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=298 ms
+		Asset DB Callback time: managed=22 ms, native=7 ms
+		Scripting: domain reloads=1, domain reload time=232 ms, compile time=1 ms, other=0 ms
+		Project Asset Count: scripts=112, non-scripts=34
+		Asset File Changes: new=0, changed=0, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokePackagesCallback: 2.797ms
+	Collect global state as custom dependencies: 0.234ms
+	ProcessAssetsWithTransientArtifactChanges: 4.788ms
+	CategorizeAssets: 0.484ms
+	CompileScripts: 0.904ms
+	ImportOutOfDateAssets: 279.070ms (278.922ms without children)
+		ImportSchedulerStart: 0.096ms
+	PostProcessAllAssets: 29.302ms
+		PostProcessCallbackCreateDeferredMaterials 0.995ms
+		AssemblyValidation.PostprocessAllAssets 0.770ms
+		ShaderAssetModifiedCallback 0.533ms
+		RaytracingShaderImportPostprocess 0.215ms
+		ComputeShaderImportPostprocess 0.214ms
+		SpeedTreeImporter.PostprocessAllAssets 0.186ms
+		LocalizationDatabase.AssetDatabasePostprocessCallback 0.117ms
+		BlockShaderImporter.PostprocessAllAssets 0.109ms
+		MonoPostProcessAllAssets: 22.137ms
+			StyleCatalogPostProcessor.OnPostprocessAllAssets 5.627ms
+			BuilderAssetPostprocessor.OnPostprocessAllAssets 2.967ms
+			AssetPostprocessor.OnPostprocessAllAssets 2.923ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 2.168ms
+			AssetChangedListener.OnPostprocessAllAssets 0.991ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 0.853ms
+			SyncVS.PostprocessSyncProject 0.576ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 0.570ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 0.406ms
+			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 0.204ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.142ms
+			AssetEvents.OnPostprocessAllAssets 0.126ms
+			AudioMixerPostprocessor.OnPostprocessAllAssets 0.124ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 0.112ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.079ms
+			ThemePostprocessor.OnPostprocessAllAssets 0.071ms
+			SpeedTreePostProcessor.OnPostprocessAllAssets 0.069ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.055ms
+	PostAssetChangesProfiler: 0.407ms
+	Untracked: 243.281ms
+
+Loaded scene 'Temp/__Backupscenes/0.backup'
+	Deserialize:            0.429 ms
+	Integration:            9.461 ms
+	Integration of assets:  0.001 ms
+	Thread Wait Time:       0.005 ms
+	Total Operation Time:   9.896 ms
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[Licensing::Client] Successfully resolved entitlement details
+Thread 0x16ca1f000 may have been prematurely finalized
+Saving results to: /Volumes/UnityProjects/UnityProjects/JunkyardRocketClub/Design/XRObserverPackage/archive-install-tests.xml
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Temp/__Backupscenes/0.backup'
+	Deserialize:            0.245 ms
+	Integration:            2.812 ms
+	Integration of assets:  0.001 ms
+	Thread Wait Time:       0.007 ms
+	Total Operation Time:   3.065 ms
+Unloading 415 unused Assets / (67.0 KB). Loaded Objects now: 1341.
+Memory consumption went from 113.8 MB to 113.7 MB.
+Total: 4.299584 ms (FindLiveObjects: 0.082792 ms CreateObjectMapping: 0.007875 ms MarkObjects: 4.122000 ms  DeleteObjects: 0.043000 ms)
+
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 1346.
+Memory consumption went from 113.5 MB to 113.5 MB.
+Total: 4.084208 ms (FindLiveObjects: 0.058750 ms CreateObjectMapping: 0.004375 ms MarkObjects: 3.979917 ms  DeleteObjects: 0.001750 ms)
+
+Asset Pipeline Refresh (id=a62fc236f37a64d83bf8318dbda73532): Total: 0.005 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+DisplayProgressbar: Undo
+Test run completed. Exiting with code 0 (Ok). Run completed.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.TestTools.TestRunner.CommandLineTest.Executer:ExitApplication (UnityEditor.TestTools.TestRunner.CommandLineTest.Executer/ReturnCodes,string) (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/CommandLineTest/Executer.cs:81)
+UnityEditor.TestTools.TestRunner.CommandLineTest.Executer:ExitIfRunIsCompleted () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/CommandLineTest/Executer.cs:74)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions () (at /Users/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:412)
+
+(Filename: ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/CommandLineTest/Executer.cs Line: 81)
+
+MonoPathRemapper: Attempts to remap: 10965; Successful remaps: 48
+Serialized file version minimum: 23, current 23
+Thread 0x178d87000 may have been prematurely finalized
+Killing ADB server in 0.219884 seconds.
+Importing 'GUID: 00000000000000004000000000000000 - Path: ProjectSettings/ProjectSettings.asset' with importer (LibraryAssetImporter)
+Imported 'GUID: 00000000000000004000000000000000' -> (Import Result ID: 'ddae360df916c42fb43f570ba0684907') in 0.002 seconds [static dependencies only]. Details - ImportResultOutputID=054c890a8f4b6dddbea933bc5e4b7df4 DependenciesID=5fe1b0909d5181fd9583cdbad1e99949 StaticDependenciesID=e0c795a11e2257a30ea082c1bfd656cb 
+Asset Pipeline Refresh (id=d880c10365cc24eb2983ee18753397fc): Total: 0.005 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+Thread 0x16cc73000 may have been prematurely finalized
+Thread 0x16ccff000 may have been prematurely finalized
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+[Licensing::IpcConnector] LicenseClient-nswells-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-nswells channel disconnected successfully.
+Lingering sessions upon destruction of worker manager
+Shut down UDS service system complete
+Unity Data Store service was successfully shut down
+UDS shutting down local client system
+AcceleratorClientConnectionCallback - disconnected - :0
+Cleanup mono
+CodeReloadManager destroyed
+debugger-agent: Unable to listen on 53
+[usbmuxd] Stop listen thread
+[usbmuxd] Error: 
+[usbmuxd] Listen thread exiting
+VBCSCompilerPreWarmer: requested VBCSCompiler shutdown

@@ -1,0 +1,387 @@
+{
+    "passed": true,
+    "rokid": {
+        "features": [
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.RuntimeDebugger.RuntimeDebuggerOpenXRFeature",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.OculusQuestSupport.OculusQuestFeature",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Mock.MockRuntime",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.MetaQuestSupport.MetaQuestFeature",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.ConformanceAutomation.ConformanceAutomationFeature",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.SpaceWarpFeature",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.FoveatedRenderingFeature",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.DebugUtilsFeature",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.ApiLayersFeature",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Interactions.HandCommonPosesInteraction",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Interactions.AndroidMouseInteractionProfile",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Interactions.OculusTouchControllerProfile",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Interactions.MetaQuestTouchProControllerProfile",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Interactions.MetaQuestTouchPlusControllerProfile",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Interactions.PalmPoseInteraction",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Interactions.DPadInteraction",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.AutomaticDynamicResolutionFeature",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Extensions.PerformanceSettings.XrPerformanceSettingsFeature",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Interactions.KHRSimpleControllerProfile",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Interactions.HandInteractionProfile",
+                "enabled": true
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Interactions.EyeGazeInteraction",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Interactions.MicrosoftHandInteraction",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Meta.MetaOpenXRHandMeshData",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.Hands.OpenXR.HandJointsMotionRangeFeature",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.Hands.OpenXR.HandTracking",
+                "enabled": true
+            },
+            {
+                "type": "UnityEngine.XR.Hands.OpenXR.MetaHandTrackingAim",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.Hands.OpenXR.HandTrackingDataSourceFeature",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Meta.ARRaycastFeature",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Meta.ARSessionFeature",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Meta.ARCameraFeature",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Meta.ColocationDiscoveryFeature",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Meta.ARAnchorFeature",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Meta.ARMeshFeature",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Meta.ARBoundingBoxFeature",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Meta.BoundaryVisibilityFeature",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Meta.OpenXRLifeCycleFeature",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Meta.ARPlaneFeature",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Meta.MetaSocialEyeGazeFeature",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Meta.DisplayUtilitiesFeature",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Meta.AROcclusionFeature",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.CompositionLayers.OpenXRCompositionLayersFeature",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.RokidARFoundationFeature",
+                "enabled": true
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.RokidFeature",
+                "enabled": true
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Interactions.RokidHandTrackingProfile",
+                "enabled": true
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Interactions.RokidControllerProfile",
+                "enabled": true
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.RokidHandTrackingAim",
+                "enabled": false
+            },
+            {
+                "type": "JunkyardRocketClub.XRQuestCardFeature",
+                "enabled": false
+            }
+        ]
+    },
+    "quest": {
+        "features": [
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.RuntimeDebugger.RuntimeDebuggerOpenXRFeature",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.OculusQuestSupport.OculusQuestFeature",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Mock.MockRuntime",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.MetaQuestSupport.MetaQuestFeature",
+                "enabled": true
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.ConformanceAutomation.ConformanceAutomationFeature",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.SpaceWarpFeature",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.FoveatedRenderingFeature",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.DebugUtilsFeature",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.ApiLayersFeature",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Interactions.HandCommonPosesInteraction",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Interactions.AndroidMouseInteractionProfile",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Interactions.OculusTouchControllerProfile",
+                "enabled": true
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Interactions.MetaQuestTouchProControllerProfile",
+                "enabled": true
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Interactions.MetaQuestTouchPlusControllerProfile",
+                "enabled": true
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Interactions.PalmPoseInteraction",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Interactions.DPadInteraction",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.AutomaticDynamicResolutionFeature",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Extensions.PerformanceSettings.XrPerformanceSettingsFeature",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Interactions.KHRSimpleControllerProfile",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Interactions.HandInteractionProfile",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Interactions.EyeGazeInteraction",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Interactions.MicrosoftHandInteraction",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Meta.MetaOpenXRHandMeshData",
+                "enabled": true
+            },
+            {
+                "type": "UnityEngine.XR.Hands.OpenXR.HandJointsMotionRangeFeature",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.Hands.OpenXR.HandTracking",
+                "enabled": true
+            },
+            {
+                "type": "UnityEngine.XR.Hands.OpenXR.MetaHandTrackingAim",
+                "enabled": true
+            },
+            {
+                "type": "UnityEngine.XR.Hands.OpenXR.HandTrackingDataSourceFeature",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Meta.ARRaycastFeature",
+                "enabled": true
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Meta.ARSessionFeature",
+                "enabled": true
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Meta.ARCameraFeature",
+                "enabled": true
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Meta.ColocationDiscoveryFeature",
+                "enabled": true
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Meta.ARAnchorFeature",
+                "enabled": true
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Meta.ARMeshFeature",
+                "enabled": true
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Meta.ARBoundingBoxFeature",
+                "enabled": true
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Meta.BoundaryVisibilityFeature",
+                "enabled": true
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Meta.OpenXRLifeCycleFeature",
+                "enabled": true
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Meta.ARPlaneFeature",
+                "enabled": true
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Meta.MetaSocialEyeGazeFeature",
+                "enabled": true
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Meta.DisplayUtilitiesFeature",
+                "enabled": true
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Meta.AROcclusionFeature",
+                "enabled": true
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.CompositionLayers.OpenXRCompositionLayersFeature",
+                "enabled": true
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.RokidARFoundationFeature",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.RokidFeature",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Interactions.RokidHandTrackingProfile",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.Interactions.RokidControllerProfile",
+                "enabled": false
+            },
+            {
+                "type": "UnityEngine.XR.OpenXR.Features.RokidHandTrackingAim",
+                "enabled": false
+            },
+            {
+                "type": "JunkyardRocketClub.XRQuestCardFeature",
+                "enabled": false
+            }
+        ]
+    }
+}

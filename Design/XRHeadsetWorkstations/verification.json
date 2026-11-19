@@ -1,0 +1,57 @@
+{
+  "updatedAt": "2026-11-14T15:13:02.082484+00:00",
+  "passed": true,
+  "rootCauses": [
+    "The existing visual upstream was only consumed by phone spectators; player headsets had no scene relay/cache/renderer.",
+    "The publisher was gated by spectator count and excluded the host, leaving player-only rooms without live scene traffic."
+  ],
+  "implemented": [
+    "Added a player-only workstation scene message over the existing authenticated room TLS connection. It does not depend on phones, observer capacity or image registration.",
+    "Each player captures only its own assembled parts and loose materials. The host authenticates source and room, limits rate, and relays one bounded pending scene per source/recipient.",
+    "Headsets normalize each remote scene into its capture workstation, then render it at the existing local roster seat with local orientation and scale. No camera/origin or UI layout is moved.",
+    "Reuse the existing part factory and replica interpolation; remove colliders, rigidbodies and interactables. Exclude own source, UI, avatars, landscape, authoritative flight entities and duplicate effects.",
+    "Track source epochs/sequences; clean up stale, disconnected, closed and disabled scenes. Follow current local seat transforms even without new packets.",
+    "Keep the phone spectator path and avatar tracking/voice logic intact."
+  ],
+  "tests": {
+    "card-editor": {
+      "passed": true,
+      "checks": 685
+    },
+    "network-editor": {
+      "passed": true,
+      "checks": 105
+    }
+  },
+  "networkCoverage": [
+    "Four real local TLS players, no phone connected and no publisher image registration: every headset renders nine parts from three other sources.",
+    "Different local origin, yaw, roster ordering and scale on each headset produce correct existing seat positions.",
+    "Remote scene visuals have no enabled colliders or XR interactables.",
+    "Actual host and guest production publish entry points work without a spectator or registration provider.",
+    "The real production capture reaches all other headsets through movement, assembly, detachment, quantity changes, recycling and hidden assembly states.",
+    "Local relocation follows the current existing seat without waiting for a sender update.",
+    "Stale source removal/recovery and presentation disable/re-enable preserve the other workstations.",
+    "Phone observation coexists, including source mode transitions, all player avatars, late join, reconnect, capacity and room cleanup."
+  ],
+  "preservedFiles": {
+    "Assets/JunkyardRocketClub/Runtime/Multiplayer/HeightLanSpectatorBridge.cs": true,
+    "Assets/JunkyardRocketClub/Runtime/Multiplayer/HeightLanTabletopPose.cs": true,
+    "Assets/JunkyardRocketClub/Runtime/XR/XRTabletopPresence.cs": true
+  },
+  "changedFiles": [
+    "Assets/JunkyardRocketClub/Editor/XRSharedObserverValidation.cs",
+    "Assets/JunkyardRocketClub/Editor/XRWorkshopCardValidation.cs",
+    "Assets/JunkyardRocketClub/Runtime/Multiplayer/HeightLanSession.cs",
+    "Assets/JunkyardRocketClub/Runtime/XR/ObserverAdapter/JrcObserverContent.cs",
+    "Assets/JunkyardRocketClub/Runtime/XR/ObserverAdapter/JrcObserverFixtureSource.cs",
+    "Assets/JunkyardRocketClub/Runtime/XR/ObserverAdapter/JrcWorkshopObservation.cs",
+    "Assets/JunkyardRocketClub/Runtime/Multiplayer/HeightLanWorkstationScenes.cs",
+    "Assets/JunkyardRocketClub/Runtime/XR/ObserverAdapter/JrcRemoteWorkstations.cs"
+  ],
+  "compatibility": "App compatibility adds headset-workstations-1. Future hardware testing requires matching headset/phone client versions. Generic Observer Package unchanged.",
+  "uiLayoutInteractionAnimationsChanged": false,
+  "buildInitiated": false,
+  "installPerformed": false,
+  "deviceRetested": false,
+  "projectSettingsMatchBaseline": true
+}

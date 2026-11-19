@@ -1,0 +1,354 @@
+--- Assets/JunkyardRocketClub/Editor/XRPalmEntranceValidation.cs (before)
++++ Assets/JunkyardRocketClub/Editor/XRPalmEntranceValidation.cs (after)
+@@ -61,7 +61,7 @@
+                     float scanStarted=Time.unscaledTime;await Until(()=>Time.unscaledTime-scanStarted>3.2f,"Plane scan wait",6);
+                     Check(gate.PlanePlacement.RequiresPlane&&!gate.Placed&&gate.Hold.Elapsed==0,"A capable plane provider with no detected surface cannot confirm an airborne three-second palm hold");
+                     detected.available=true;fixture.sample.position+=Vector3.up*.10f;float hovering=Time.unscaledTime;await Until(()=>Time.unscaledTime-hovering>1.1f,"Plane contact wait",4);
+-                    Check(gate.PlanePlacement.DetectedPlaneCount==1&&!gate.Placed&&gate.Hold.Elapsed==0,"Detected planes are visible before confirmation, and a hovering palm cannot start the hold");
++                    Check(gate.PlanePlacement.DetectedPlaneCount==1&&!gate.Placed&&gate.Hold.Elapsed==0,"Detected planes are visible before confirmation, and a hovering palm cannot start the hold; visible="+gate.PlanePlacement.DetectedPlaneCount+" placed="+gate.Placed+" hold="+gate.Hold.Elapsed+" appFocused="+Application.isFocused+" scanning="+gate.PlanePlacement.Scanning+" diagnostic="+gate.PlanePlacement.Diagnostic);
+                     var feedback=gate.PlanePlacement.GetComponent<XRPlacementPlaneFeedback>();
+                     var surfaceMeshes=feedback.VisualRoot.GetComponentsInChildren<MeshFilter>().Where(m=>m.name=="Detected surface grid").ToArray();var surfaceLines=feedback.VisualRoot.GetComponentsInChildren<LineRenderer>().Where(l=>l.name=="Detected horizontal plane").ToArray();
+                     Check(surfaceMeshes.Any(m=>m.sharedMesh&&m.sharedMesh.vertexCount>=3)&&surfaceLines.Any(l=>l.enabled&&l.startWidth>=.003f)&&surfaceMeshes.All(m=>!m.GetComponent<Collider>())&&surfaceLines.All(l=>!l.GetComponent<Collider>()),"Plane feedback has an OST-visible boundary and surface grid with no interaction collider");
+--- Assets/JunkyardRocketClub/Editor/XRSharedObserverValidation.cs (before)
++++ Assets/JunkyardRocketClub/Editor/XRSharedObserverValidation.cs (after)
+@@ -135,10 +135,10 @@
+                 var malformed=host.SpectatorPublisher.Capture();malformed.entities[0]=JsonUtility.FromJson<ObserverEntityState>(JsonUtility.ToJson(sample[0]));malformed.entities[0].position.x=float.NaN;Check(!malformed.Valid(),"Non-finite generic snapshots are rejected");
+                 malformed=host.SpectatorPublisher.Capture();malformed.entities[0]=JsonUtility.FromJson<ObserverEntityState>(JsonUtility.ToJson(sample[0]));malformed.entities[1]=JsonUtility.FromJson<ObserverEntityState>(JsonUtility.ToJson(sample[0]));Check(!malformed.Valid(),"Duplicate entity identifiers are rejected");
+                 var physicalPose=new XRTabletopPose{avatarId="crew",reference=1,sequence=70,headTracked=true,head=new Vector3(.1f,.6f,.3f),space=new XRSharedPoseFrame{roomId=host.State.roomId,referenceId=XRWorkshopCard.ReferenceId,calibrationId=card.CalibrationSignature(),origin=new Vector3(1,.7f,-.3f),rotation=Quaternion.Euler(0,73,0)}};
+-                await sessions[2].SendTabletopPose(physicalPose);await Until(()=>host.TryGetTabletopPose(sessions[2].ClientId,out _),"Physical peer pose",5);
+-                Check(host.TryGetTabletopPose(sessions[2].ClientId,out var received)&&received.space.Matches(host.State.roomId,XRWorkshopCard.ReferenceId,card.CalibrationSignature())&&Vector3.Distance(received.space.origin,physicalPose.space.origin)<.00001f,"Authenticated networking preserves a peer's measured physical frame independently of its seat");
+-                physicalPose.sequence++;physicalPose.space.roomId="wrong-room";await sessions[2].SendTabletopPose(physicalPose);await Frames(10);
+-                Check(host.TryGetTabletopPose(sessions[2].ClientId,out received)&&received.sequence==70,"A pose from another room is not accepted as a shared physical pose");
++                await sessions[2].SendTabletopPose(physicalPose);await Until(()=>host.TryGetTabletopPose(sessions[2].ClientId,out var current)&&current.sequence==70,"Physical peer pose",5);
++                Check(host.TryGetTabletopPose(sessions[2].ClientId,out var received)&&received.space==null&&Vector3.Distance(received.head,physicalPose.head)<.00001f,"Gameplay pose networking retains workstation coordinates and excludes observer-only spatial metadata");
++                await Task.Delay(120);physicalPose.sequence++;physicalPose.space.roomId="wrong-room";await sessions[2].SendTabletopPose(physicalPose);await Until(()=>host.TryGetTabletopPose(sessions[2].ClientId,out var current)&&current.sequence==71,"Observer metadata cannot gate gameplay pose",5);
++                Check(host.TryGetTabletopPose(sessions[2].ClientId,out received)&&received.sequence==71&&received.space==null,"Ignored observer metadata cannot change or block gameplay pose transport");
+                 var anchor=new SharedTabletopAnchor{roomId=host.State.roomId,referenceId=XRWorkshopCard.ReferenceId,calibrationId=card.CalibrationSignature(),position=new Vector3(.1f,0,.2f),rotation=Quaternion.Euler(0,30,0),scale=Vector3.one*1.5f};await host.SendSharedTabletopAnchor(anchor);await Until(()=>sessions[1].SharedTabletopAnchor!=null,"Shared tabletop",5);
+                 Check(sessions[1].SharedTabletopAnchor.playerId==host.ClientId,"Shared tabletop gameplay state retains host authority without an observer DTO");
+                 foreach(var peer in sessions.Skip(1).Take(3)){await peer.SendCommand("confirm");await Until(()=>!peer.CommandPending,"Confirm",5);}await host.SendCommand("start");await Until(()=>host.State.phase==HeightMatchPhase.Building,"Start",6);
+--- Assets/JunkyardRocketClub/Editor/XRWorkshopCardValidation.cs (before)
++++ Assets/JunkyardRocketClub/Editor/XRWorkshopCardValidation.cs (after)
+@@ -63,10 +63,11 @@
+                 try
+                 {
+                     XRDisplayPolicy.RokidOverride=true;var tracker=go.AddComponent<JrcWorkshopReference>();tracker.enabled=false;tracker.Setup(go.transform);
++                    Check(tracker.Alignment.ValidationInterval==.05f,"Rokid limits expensive image window validation to 20 Hz without dropping pose samples");
+                     Check(tracker.Alignment.UseRobustWindow&&tracker.Alignment.MinimumSeconds==.45f,"Rokid uses a bounded robust 0.45 second acquisition window");
+                     var anchorPolicy=typeof(JrcWorkshopReference).GetProperty("NativeAnchorsAllowed",BindingFlags.NonPublic|BindingFlags.Instance);
+                     Check(!(bool)anchorPolicy.GetValue(tracker),"Rokid cannot start the native anchor poller that crashed on stationPro 3.30.003");
+-                    tracker.Setup(go.transform,true);Check(tracker.Alignment.UseRobustWindow&&tracker.Alignment.MinimumSeconds==.45f,"Phone acquisition rejects isolated jitter without repeatedly restarting a strict baseline");
++                    tracker.Setup(go.transform,true);Check(tracker.Alignment.ValidationInterval==.05f,"Phone uses the same 20 Hz statistics budget and retains the original pose tolerances");Check(tracker.Alignment.UseRobustWindow&&tracker.Alignment.MinimumSeconds==.45f,"Phone acquisition rejects isolated jitter without repeatedly restarting a strict baseline");
+                     Check((bool)anchorPolicy.GetValue(tracker),"ARCore phone retains its native spatial anchor integration");
+                     tracker.Alignment.Reset();for(int i=0;i<13;i++)tracker.Alignment.Observe(new Pose(new Vector3(i%2==0?.008f:-.008f,.7f,.4f),Quaternion.Euler(0,i%2==0?1.5f:-1.5f,0)),i*.05f);
+                     Check(tracker.Ready,"A stationary phone card with bounded translation and rotation noise acquires within 0.6 seconds");
+@@ -75,7 +76,7 @@
+                     maintenance.KeepSessionReference=true;for(int i=0;i<4;i++)maintenance.Tick(i*.1f,true,true,new Pose(new Vector3(.2f,.8f,.3f),Quaternion.Euler(90,31,0)),false,Pose.identity,Pose.identity);
+                     tracker.Request(true);Check(tracker.Ready&&tracker.HasSessionReference&&!tracker.TryGetObservation(out _),"Once localized, the application stops querying images and retains its tracked-session registration");
+                     tracker.ResetReference();Check(!tracker.Ready&&!tracker.HasSessionReference,"Tracking recovery clears the one-shot registration so image acquisition can resume");
+-                    XRDisplayPolicy.RokidOverride=false;tracker.Setup(go.transform);Check(!tracker.Alignment.UseRobustWindow,"Quest keeps the original strict stability policy");
++                    XRDisplayPolicy.RokidOverride=false;tracker.Setup(go.transform);Check(tracker.Alignment.ValidationInterval==0,"Quest retains its existing per-observation validation policy");Check(!tracker.Alignment.UseRobustWindow,"Quest keeps the original strict stability policy");
+                 }
+                 finally{XRDisplayPolicy.RokidOverride=prior;UnityEngine.Object.DestroyImmediate(go);}
+                 VerifyViewerAlignment(Check);
+--- Assets/JunkyardRocketClub/Runtime/XR/ObserverAdapter/JrcWorkshopReference.cs (before)
++++ Assets/JunkyardRocketClub/Runtime/XR/ObserverAdapter/JrcWorkshopReference.cs (after)
+@@ -1,3 +1,4 @@
++using System.Collections.Generic;
+ using UnityEngine;
+ using UnityEngine.XR;
+ using UnityEngine.XR.ARFoundation;
+@@ -13,9 +14,11 @@
+     public sealed class JrcWorkshopReference:MaintainedImageObserverAlignment
+     {
+         public bool Requested{get;private set;}public string Failure{get;private set;}public string Diagnostic{get;private set;}
+-        Transform trackingSpace;ARTrackedImageManager manager;XRWorkshopCard card;bool ownsManager,phone;float next,providerRetryAt;string reportedState;
++        Transform trackingSpace;ARTrackedImageManager manager;XRWorkshopCard card;bool ownsManager,phone;float next,libraryRetryAt,nextStartAttempt;string reportedState;
+         float requestAt=-1,providerAt=-1,firstImageAt=-1,firstPoseAt=-1,nextAcquisitionReport;
+         TrackedImageObserverAlignment images;ExternalObserverAlignment external;
++        XRImageTrackingSubsystem librarySubsystem;RuntimeReferenceImageLibrary runtimeLibrary;
++        readonly List<XRSessionSubsystem> providerSessions=new List<XRSessionSubsystem>();
+         protected override bool ReferenceRequested=>Requested;
+         protected override bool RetainInTrackedSession=>true;
+         public string CalibrationId{get;private set;}
+@@ -40,13 +43,13 @@
+             trackingSpace=space;phone=isPhone;card=Resources.Load<XRWorkshopCard>(XRWorkshopCard.Resource);referenceId=XRWorkshopCard.ReferenceId;horizontalOnly=false;
+             CalibrationId=card?card.CalibrationSignature():string.Empty;
+             bool rokid=!phone&&XRDisplayPolicy.RokidDevice;
+-            Alignment.UseRobustWindow=rokid||phone;Alignment.MinimumSeconds=rokid||phone ? .45f : .75f;Alignment.MaximumGap=rokid||phone ? .25f : .5f;
++            Alignment.ValidationInterval=rokid||phone ? .05f : 0;Alignment.UseRobustWindow=rokid||phone;Alignment.MinimumSeconds=rokid||phone ? .45f : .75f;Alignment.MaximumGap=rokid||phone ? .25f : .5f;
+             Alignment.PositionTolerance=rokid ? .018f : phone ? .015f : .012f;Alignment.AngleTolerance=rokid ? 4 : phone ? 2.5f : 2;
+         }
+         public void Request(bool active)
+         {
+             if(Requested==active)return;Requested=active;
+-            if(active)ResetAcquisitionTiming();
++            if(active){nextStartAttempt=0;ResetAcquisitionTiming();}
+             if(!active){ResetReference();if(ownsManager&&manager)manager.enabled=false;XRQuestCardFeature.Request(false);}
+         }
+         void ResetAcquisitionTiming(){requestAt=Time.unscaledTime;providerAt=firstImageAt=firstPoseAt=-1;nextAcquisitionReport=0;reportedState=null;}
+@@ -56,22 +59,7 @@
+             pose=default;if(!Requested||!ContinuousReference&&Ready||Ready&&HasSessionReference)return false;if(!card||!card.images){Failure="定位卡资源缺失";return false;}
+             if(phone||XRDisplayPolicy.RokidDevice||!XRSettings.isDeviceActive)
+             {
+-                var subsystem=XRGeneralSettings.Instance?.Manager?.activeLoader?.GetLoadedSubsystem<XRImageTrackingSubsystem>();if(subsystem==null){Diagnostic="Active XR loader has no image tracking subsystem";return false;}
+-                if(!manager)
+-                {
+-                    // AR Foundation requires its manager on the existing XR
+-                    // Origin. A child manager implicitly creates a second origin
+-                    // and would use different tracking-space offsets.
+-                    manager=GetComponent<ARTrackedImageManager>();if(!manager){manager=gameObject.AddComponent<ARTrackedImageManager>();ownsManager=true;}
+-                    // Existing app-owned managers retain their own image library/lifecycle.
+-                    if(ownsManager){manager.enabled=false;manager.referenceLibrary=card.images;manager.requestedMaxNumberOfMovingImages=0;}
+-                    images=gameObject.AddComponent<TrackedImageObserverAlignment>();images.enabled=false;images.imageManager=manager;images.imageName=XRWorkshopCard.ReferenceId;images.references=card.ImageReferences();observations=images;
+-                }
+-                if(ownsManager&&(!manager.enabled||manager.subsystem!=subsystem||!subsystem.running))
+-                {
+-                    if(Time.unscaledTime<providerRetryAt)return false;providerRetryAt=Time.unscaledTime+1;
+-                    manager.enabled=false;manager.enabled=true;
+-                }
++                if(!images)PrepareObservationProvider();if(!images)return false;
+                 bool found=images.TryGetObservation(out pose);
+                 if(images.ProviderRunning&&providerAt<0)providerAt=Time.unscaledTime;
+                 if(images.TrackedImages+images.LimitedImages>0&&firstImageAt<0)firstImageAt=Time.unscaledTime;
+@@ -83,6 +71,48 @@
+             if(!XRQuestCardFeature.TryRead(out var marker))return false;
+             var reference=card.FromQuestQr(new Pose(trackingSpace.TransformPoint(marker.position),trackingSpace.rotation*marker.rotation));
+             external.SubmitUnityWorldPose(reference);return external.TryGetObservation(out pose)&&pose.position.sqrMagnitude<400;
++        }
++        protected override void PrepareObservationProvider()
++        {
++            if(!Requested||Ready&&HasSessionReference||!card||!card.images||!(phone||XRDisplayPolicy.RokidDevice||!XRSettings.isDeviceActive))return;
++            // Start feature detection while SLAM is initializing, but never before
++            // its native session runs. TickReference still rejects untracked poses.
++            SubsystemManager.GetSubsystems(providerSessions);bool running=false;
++            foreach(var session in providerSessions)if(session.running){running=true;break;}
++            if(!running)return;
++            var subsystem=XRGeneralSettings.Instance?.Manager?.activeLoader?.GetLoadedSubsystem<XRImageTrackingSubsystem>();
++            if(subsystem==null){Diagnostic="Active XR loader has no image tracking subsystem";return;}
++            if(!manager)
++            {
++                // Use the existing XR Origin; do not create another coordinate frame.
++                manager=GetComponent<ARTrackedImageManager>();
++                if(!manager){manager=gameObject.AddComponent<ARTrackedImageManager>();ownsManager=true;manager.enabled=false;}
++                images=gameObject.AddComponent<TrackedImageObserverAlignment>();images.enabled=false;images.imageManager=manager;images.imageName=XRWorkshopCard.ReferenceId;images.references=card.ImageReferences();observations=images;
++            }
++            // Subscribe before enabling: the first Added event may arrive before
++            // world tracking qualifies, and is still a fresh native observation.
++            images.RefreshObservationSubscription();
++            if(!ownsManager)return;
++            if(librarySubsystem!=subsystem)
++            {
++                if(Time.unscaledTime<libraryRetryAt)return;
++                manager.enabled=false;libraryRetryAt=Time.unscaledTime+1;
++                try
++                {
++                    runtimeLibrary=subsystem.CreateRuntimeLibrary(card.images);
++                    manager.referenceLibrary=runtimeLibrary;manager.requestedMaxNumberOfMovingImages=0;
++                    librarySubsystem=subsystem;nextStartAttempt=0;Failure=null;
++                }
++                catch(System.Exception error){Failure=error.Message;Diagnostic="Image library initialization failed";return;}
++            }
++            if(!manager.enabled||manager.subsystem!=subsystem)
++            {
++                if(Time.unscaledTime<nextStartAttempt)return;
++                nextStartAttempt=Time.unscaledTime+1;manager.enabled=false;manager.enabled=true;
++            }
++            // An enabled manager owns TryStartAsync. Do not cancel and restart
++            // it once a second merely because running is not true yet.
++            if(subsystem.running&&providerAt<0)providerAt=Time.unscaledTime;
+         }
+         protected override void Update()
+         {
+@@ -106,13 +136,13 @@
+             nextAcquisitionReport=Time.unscaledTime+2;reportedState=Diagnostic;
+             Debug.Log("[XR Shared Space] "+Diagnostic+"; epoch="+ReferenceEpoch+"; calibration="+CalibrationId+"; reference="+Alignment.Pose.position.ToString("F4"),this);
+             float Elapsed(float stamp)=>stamp<0||requestAt<0?-1:stamp-requestAt;
+-            Debug.Log("[XR Image Acquisition] "+JsonUtility.ToJson(new AcquisitionSample{device=phone?"phone":XRDisplayPolicy.RokidDevice?"rokid":"quest",stage=Diagnostic,elapsed=Elapsed(Time.unscaledTime),provider=Elapsed(providerAt),firstImage=Elapsed(firstImageAt),firstTrackedPose=Elapsed(firstPoseAt),stableStatus=Alignment.AcquisitionStatus,samples=Alignment.WindowSamples,window=Alignment.WindowSeconds,frameGapResets=Alignment.GapResets,epoch=ReferenceEpoch,lastReset=LastResetReason,nativeIdChanges=NativeIdChanges,trackedImages=images?images.TrackedImages:0,limitedImages=images?images.LimitedImages:0}),this);
++            Debug.Log("[XR Image Acquisition] "+JsonUtility.ToJson(new AcquisitionSample{device=phone?"phone":XRDisplayPolicy.RokidDevice?"rokid":"quest",stage=Diagnostic,elapsed=Elapsed(Time.unscaledTime),provider=Elapsed(providerAt),firstImage=Elapsed(firstImageAt),firstTrackedPose=Elapsed(firstPoseAt),stableStatus=Alignment.AcquisitionStatus,samples=Alignment.WindowSamples,window=Alignment.WindowSeconds,frameGapResets=Alignment.GapResets,validationPasses=Alignment.ValidationPasses,epoch=ReferenceEpoch,lastReset=LastResetReason,nativeIdChanges=NativeIdChanges,trackedImages=images?images.TrackedImages:0,limitedImages=images?images.LimitedImages:0}),this);
+         }
+         [System.Serializable]sealed class AcquisitionSample
+         {
+             public string device,stage,stableStatus,lastReset;
+             public float elapsed,provider,firstImage,firstTrackedPose,window;
+-            public int samples,frameGapResets,epoch,nativeIdChanges,trackedImages,limitedImages;
++            public int samples,frameGapResets,validationPasses,epoch,nativeIdChanges,trackedImages,limitedImages;
+         }
+         protected override void OnDisable(){Request(false);base.OnDisable();}
+         protected override void OnDestroy(){base.OnDestroy();if(ownsManager&&manager)Destroy(manager);if(images)Destroy(images);if(external)Destroy(external);}
+--- Packages/com.jrc.xr-observer/Runtime/ObserverReferenceSpace.cs (before)
++++ Packages/com.jrc.xr-observer/Runtime/ObserverReferenceSpace.cs (after)
+@@ -10,6 +10,11 @@
+         public string AcquisitionStatus{get;private set;}="Idle";
+         public int WindowSamples{get;private set;}public float WindowSeconds{get;private set;}
+         public int GapResets{get;private set;}
++        public int ValidationPasses{get;private set;}
++        // Zero preserves the per-sample evaluation contract. An opt-in interval
++        // limits expensive window statistics without dropping pose samples.
++        public float ValidationInterval;
++        float nextValidation=float.NegativeInfinity;
+         public float MinimumSeconds=.75f,MaximumGap=.5f,PositionTolerance=.012f,AngleTolerance=2;
+         public bool HorizontalOnly;Pose baseline;float since,last=-100;int samples;
+         // Opt-in for noisy image providers. The original strict path remains the
+@@ -18,7 +23,7 @@
+         readonly List<TimedPose> window=new List<TimedPose>(64);
+         readonly float[] x=new float[64],y=new float[64],z=new float[64];
+         struct TimedPose{public Pose pose;public float time;}
+-        public void Reset(){Ready=false;samples=0;last=-100;window.Clear();AcquisitionStatus="Idle";WindowSamples=0;WindowSeconds=0;GapResets=0;}
++        public void Reset(){Ready=false;samples=0;last=-100;window.Clear();AcquisitionStatus="Idle";WindowSamples=0;WindowSeconds=0;GapResets=0;ValidationPasses=0;nextValidation=float.NegativeInfinity;}
+         bool Waiting(string reason){AcquisitionStatus=reason;return false;}
+         public bool Observe(Pose candidate,float now)
+         {
+@@ -32,7 +37,7 @@
+         }
+         bool ObserveWindow(Pose candidate,float now)
+         {
+-            if(now<last||now-last>MaximumGap){if(last>=0)GapResets++;window.Clear();}
++            if(now<last||now-last>MaximumGap){if(last>=0)GapResets++;window.Clear();nextValidation=float.NegativeInfinity;}
+             if(window.Count>0&&now==last)return Waiting("DuplicateTime");
+             last=now;
+             while(window.Count>0&&now-window[0].time>MinimumSeconds+MaximumGap)window.RemoveAt(0);
+@@ -42,6 +47,8 @@
+             WindowSamples=count;WindowSeconds=now-window[0].time;
+             if(count<6)return Waiting("Samples");
+             if(WindowSeconds<MinimumSeconds)return Waiting("Duration");
++            if(now<nextValidation)return false;
++            nextValidation=now+Mathf.Max(0,ValidationInterval);ValidationPasses++;
+             for(int i=0;i<count;i++){var p=window[i].pose.position;x[i]=p.x;y[i]=p.y;z[i]=p.z;}
+             Array.Sort(x,0,count);Array.Sort(y,0,count);Array.Sort(z,0,count);
+             var center=new Vector3(Median(x,count),Median(y,count),Median(z,count));
+--- Packages/com.jrc.xr-observer/Tests/Editor/ObserverCoreTests.cs (before)
++++ Packages/com.jrc.xr-observer/Tests/Editor/ObserverCoreTests.cs (after)
+@@ -55,6 +55,48 @@
+             for(int i=0;i<3;i++)r.Observe(Pose.identity,.9f+i*.1f);Assert.False(r.Ready);
+             for(int i=0;i<6;i++)r.Observe(Pose.identity,1.2f+i*.1f);Assert.True(r.Ready);
+             r.Reset();Assert.False(r.Ready);r.Observe(Pose.identity,2);Assert.False(r.Ready);
++        }
++        [TestCase(60)][TestCase(90)][TestCase(120)]
++        public void ThrottledWindowKeepsEverySampleAndOriginalLockAccuracy(int fps)
++        {
++            var r=new StableObserverReference{UseRobustWindow=true,MinimumSeconds=.45f,MaximumGap=.25f,PositionTolerance=.015f,AngleTolerance=2.5f,ValidationInterval=.05f};
++            int tick=0;float readyAt=-1;
++            for(;tick<fps&&!r.Ready;tick++)
++            {
++                float offset=tick%2==0?1:-1;
++                r.Observe(new Pose(Vector3.right*offset*.004f,Quaternion.Euler(0,offset,0)),tick/(float)fps);
++                if(r.Ready)readyAt=tick/(float)fps;
++            }
++            Assert.True(r.Ready);Assert.That(readyAt,Is.InRange(.45f,.52f));
++            Assert.AreEqual(tick,r.WindowSamples,"Throttling statistics must not downsample poses");
++            Assert.Less(r.Pose.position.magnitude,.001f);Assert.Less(Quaternion.Angle(r.Pose.rotation,Quaternion.identity),.2f);
++        }
++        [TestCase(60)][TestCase(90)][TestCase(120)]
++        public void ThrottledWindowReducesStatisticsWorkWithoutAcceptingPersistentFlips(int fps)
++        {
++            var original=new StableObserverReference{UseRobustWindow=true,MinimumSeconds=.45f,MaximumGap=.25f};
++            var limited=new StableObserverReference{UseRobustWindow=true,MinimumSeconds=.45f,MaximumGap=.25f,ValidationInterval=.05f};
++            var poses=new Pose[fps*3];for(int i=0;i<poses.Length;i++)poses[i]=new Pose(Vector3.zero,Quaternion.Euler(0,i%2*180,0));
++            var timer=System.Diagnostics.Stopwatch.StartNew();
++            for(int i=0;i<poses.Length;i++)original.Observe(poses[i],i/(float)fps);
++            double originalMs=timer.Elapsed.TotalMilliseconds;timer.Restart();
++            for(int i=0;i<poses.Length;i++)limited.Observe(poses[i],i/(float)fps);
++            double limitedMs=timer.Elapsed.TotalMilliseconds;
++            Assert.False(original.Ready);Assert.False(limited.Ready);
++            Assert.AreEqual(original.WindowSamples,limited.WindowSamples);Assert.AreEqual(original.WindowSeconds,limited.WindowSeconds);
++            Assert.Less(limited.ValidationPasses,original.ValidationPasses*.4f);
++            Debug.Log($"IMAGE_WINDOW_PERFORMANCE fps={fps} originalPasses={original.ValidationPasses} limitedPasses={limited.ValidationPasses} editorOriginalMs={originalMs:F3} editorLimitedMs={limitedMs:F3}");
++        }
++        [Test]public void ThrottledWindowPreservesCurrentOutlierGapAndTimeResetChecks()
++        {
++            var r=new StableObserverReference{UseRobustWindow=true,MinimumSeconds=.45f,MaximumGap=.25f,ValidationInterval=.05f};
++            for(int i=0;i<45;i++)r.Observe(Pose.identity,i*.01f);
++            Assert.False(r.Observe(new Pose(Vector3.one,Quaternion.Euler(0,80,0)),.45f));
++            Assert.False(r.Observe(Pose.identity,.46f),"No lock between statistics passes");
++            r.Observe(Pose.identity,.8f);Assert.False(r.Ready);Assert.AreEqual(1,r.GapResets);Assert.AreEqual(1,r.WindowSamples);
++            r.Observe(Pose.identity,.1f);Assert.False(r.Ready);Assert.AreEqual(2,r.GapResets);Assert.AreEqual(1,r.WindowSamples);
++            for(int i=11;i<65&&!r.Ready;i++)r.Observe(Pose.identity,i*.01f);
++            Assert.True(r.Ready);r.Reset();Assert.AreEqual(0,r.ValidationPasses);
+         }
+         [Test]public void InviteRejectsPublicAndUnpinnedAddresses(){Assert.Throws<ArgumentException>(()=>Transport.ObserverInvite.Parse("xrobs://8.8.8.8:1000/"+new string('a',64)));Assert.Throws<ArgumentException>(()=>Transport.ObserverInvite.Parse("xrobs://127.0.0.1:1000/short"));Assert.AreEqual(1000,Transport.ObserverInvite.Parse("xrobs://127.0.0.1:1000/"+new string('a',64)).Port);}
+         sealed class Factory:IObserverVisualFactory
+--- Packages/com.jrc.xr-observer.arfoundation/Runtime/MaintainedImageObserverAlignment.cs (before)
++++ Packages/com.jrc.xr-observer.arfoundation/Runtime/MaintainedImageObserverAlignment.cs (after)
+@@ -39,6 +39,9 @@
+         // Some vendor runtimes advertise anchors but crash in native GetChanges.
+         // Gate before creating/enabling a manager: a native SIGSEGV cannot be caught.
+         protected virtual bool NativeAnchorsAllowed=>true;
++        // Provider initialization can overlap session localization. Observation
++        // acceptance below remains gated by full world tracking and freshness.
++        protected virtual void PrepareObservationProvider(){}
+         protected virtual bool TrackingAvailable
+         {
+             get
+@@ -65,6 +68,7 @@
+         {
+             if(!ReferenceRequested){AcquisitionStage="NotRequested";return;}
+             if(paused||!focused){if(Ready||anchor)ResetFor(paused?"Paused":"Unfocused");AcquisitionStage=paused?"Paused":"Unfocused";return;}
++            PrepareObservationProvider();
+             if(now>=nextInputScan){nextInputScan=now+1;RefreshInputs();}
+             if(!TrackingAvailable){if(wasTracking||Ready||anchor)ResetFor("WorldTrackingLost");wasTracking=false;AcquisitionStage="WorldTracking";return;}wasTracking=true;
+             bool observed=TryGetObservation(out var pose);
+--- Packages/com.jrc.xr-observer.arfoundation/Tests/Runtime/ObserverImageRecoveryTests.cs (before)
++++ Packages/com.jrc.xr-observer.arfoundation/Tests/Runtime/ObserverImageRecoveryTests.cs (after)
+@@ -30,6 +30,24 @@
+     }
+     public class ObserverImageRecoveryTests
+     {
++        [UnityTest]public IEnumerator ProviderPreparationOverlapsLocalizationWithoutAcceptingUntrackedPoses()
++        {
++            var root=new GameObject("Provider warmup");
++            try
++            {
++                var source=root.AddComponent<TestMaintainedImageAlignment>();source.enabled=false;source.sessionTracked=false;source.anchorsAllowed=false;
++                typeof(MaintainedImageObserverAlignment).GetMethod("OnApplicationFocus",BindingFlags.NonPublic|BindingFlags.Instance).Invoke(source,new object[]{true});
++                for(int i=0;i<20;i++)source.TickReference(i*.05f);
++                Assert.AreEqual(20,source.preparationAttempts);Assert.AreEqual(0,source.observationAttempts);Assert.False(source.Ready);Assert.AreEqual(0,source.Alignment.WindowSamples);
++                source.sessionTracked=true;for(int i=20;i<40;i++)source.TickReference(i*.05f);
++                Assert.True(source.Ready);Assert.Greater(source.observationAttempts,0);
++                source.requested=false;int prepared=source.preparationAttempts;source.TickReference(3);Assert.AreEqual(prepared,source.preparationAttempts);
++                source.requested=true;typeof(MaintainedImageObserverAlignment).GetMethod("OnApplicationFocus",BindingFlags.NonPublic|BindingFlags.Instance).Invoke(source,new object[]{false});
++                source.TickReference(4);Assert.AreEqual(prepared,source.preparationAttempts,"Do not start providers while unfocused");
++            }
++            finally{UnityEngine.Object.Destroy(root);}
++            yield return null;
++        }
+         [UnityTest]public IEnumerator SameReferenceNativeIdChurnDoesNotRestartStableAcquisition()
+         {
+             const string id="observer-image-id-churn-test";
+@@ -105,14 +123,16 @@
+                 UpdateImage();Acquire(2);Assert.True(source.Ready);
+                 source.sessionTracked=false;source.TickReference(2.5f);source.sessionTracked=true;Acquire(2.6f);Assert.False(source.Ready,"Session recovery also rejects the last cached pose");
+                 UpdateImage();Acquire(3.1f);Assert.True(source.Ready);
++                source.ResetReference();source.sessionTracked=false;source.TickReference(3.6f);UpdateImage();
++                source.sessionTracked=true;Acquire(3.7f);Assert.True(source.Ready,"The first native image event during localization is retained by the early subscription");
+                 source.ResetReference();manager.trackablesChanged.Invoke(new ARTrackablesChangedEventArgs<ARTrackedImage>(null,null,new ReadOnlyList<KeyValuePair<TrackableId,ARTrackedImage>>(new List<KeyValuePair<TrackableId,ARTrackedImage>>{new KeyValuePair<TrackableId,ARTrackedImage>(image.trackableId,image)})));
+-                Acquire(3.7f);Assert.False(source.Ready,"Removed image revisions cannot qualify a cached object");Assert.AreEqual(0ul,raw.SelectedObservationRevision);
+-                source.retainInTrackedSession=true;source.sessionFrame=Pose.identity;source.ResetReference();UpdateImage();Acquire(4.3f);Assert.True(source.Ready&&source.HasSessionReference);
++                Acquire(4.2f);Assert.False(source.Ready,"Removed image revisions cannot qualify a cached object");Assert.AreEqual(0ul,raw.SelectedObservationRevision);
++                source.retainInTrackedSession=true;source.sessionFrame=Pose.identity;source.ResetReference();UpdateImage();Acquire(4.8f);Assert.True(source.Ready&&source.HasSessionReference);
+                 var established=source.Alignment.Pose;int epoch=source.ReferenceEpoch;trackables.Remove(image.trackableId);
+                 data=new XRTrackedImage(new TrackableId(2,1),reference.guid,Pose.identity,reference.size,TrackingState.Tracking,IntPtr.Zero);
+                 typeof(ARTrackedImage).BaseType.GetMethod("SetSessionRelativeData",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(image,new object[]{data});trackables.Add(data.trackableId,image);image.transform.position=Vector3.right*.4f;
+                 manager.trackablesChanged.Invoke(new ARTrackablesChangedEventArgs<ARTrackedImage>(new ReadOnlyList<ARTrackedImage>(new List<ARTrackedImage>{image}),null,null));
+-                Acquire(5);Assert.True(source.Ready);Assert.AreEqual(epoch,source.ReferenceEpoch,"A recreated native image ID cannot reset an established physical space");Assert.Less(Vector3.Distance(established.position,source.Alignment.Pose.position),.00001f);
++                Acquire(5.4f);Assert.True(source.Ready);Assert.AreEqual(epoch,source.ReferenceEpoch,"A recreated native image ID cannot reset an established physical space");Assert.Less(Vector3.Distance(established.position,source.Alignment.Pose.position),.00001f);
+             }
+             finally{UnityEngine.Object.Destroy(root);subsystem.Destroy();}
+             yield return null;
+--- Packages/com.jrc.xr-observer.arfoundation/Tests/Runtime/TestMaintainedImageAlignment.cs (before)
++++ Packages/com.jrc.xr-observer.arfoundation/Tests/Runtime/TestMaintainedImageAlignment.cs (after)
+@@ -3,12 +3,13 @@
+ {
+     public sealed class TestMaintainedImageAlignment:MaintainedImageObserverAlignment
+     {
+-        public bool sessionTracked=true,imageTracked=true,nativeObservations,anchorsAllowed=true;public int managerAttempts;public Pose image=Pose.identity;
++        public bool sessionTracked=true,imageTracked=true,nativeObservations,anchorsAllowed=true;public int managerAttempts,preparationAttempts,observationAttempts;public Pose image=Pose.identity;
+         protected override bool TrackingAvailable=>sessionTracked;
+         public Pose? sessionFrame;
+         protected override Pose? TrackingFrame=>sessionFrame??base.TrackingFrame;
+         protected override bool NativeAnchorsAllowed=>anchorsAllowed;
+         protected override void EnsureAnchorManager(){managerAttempts++;base.EnsureAnchorManager();}
+-        public override bool TryGetObservation(out Pose pose){if(nativeObservations)return base.TryGetObservation(out pose);pose=image;return imageTracked;}
++        protected override void PrepareObservationProvider(){preparationAttempts++;if(observations)observations.RefreshObservationSubscription();}
++        public override bool TryGetObservation(out Pose pose){observationAttempts++;if(nativeObservations)return base.TryGetObservation(out pose);pose=image;return imageTracked;}
+     }
+ }

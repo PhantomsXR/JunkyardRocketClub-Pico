@@ -20,7 +20,7 @@ namespace JunkyardRocketClub
         {
             var result=new List<BlueprintPart>();
             if(source!=null)foreach(var p in source)if(p!=null)result.Add(new BlueprintPart{
-                id=p.id,slot=p.slot,freePose=p.freePose,position=p.position,rotation=p.rotation});
+                id=p.id,finGroup=p.finGroup,slot=p.slot,freePose=p.freePose,position=p.position,rotation=p.rotation});
             return result;
         }
         public SavedDesign Copy()=>new SavedDesign{gasId=RocketGasDefinition.Normalize(gasId),nozzleMode=nozzleMode,nodes=BuildNode.CopyAll(nodes),favorite=favorite,libraryId=libraryId,bestHeight=bestHeight,version=version,preparedPressure=preparedPressure,name=name,liquid=liquid,tape=tape,saved=saved,fill=fill,power=power,launchAngle=launchAngle,pieces=CopyParts(pieces)};
@@ -66,7 +66,7 @@ namespace JunkyardRocketClub
                 liquid=liquid?liquid.id:"water",fill=fill,power=launchPower,launchAngle=launchAngle,tape=tape?tape.id:null};
             if(bottle)state.pieces.Add(new BlueprintPart{id=bottle.definition.id,slot=-1});
             foreach(var p in installed)state.pieces.Add(new BlueprintPart{id=p.definition.id,slot=p.slot,
-                freePose=true,position=p.assemblyPosition,rotation=p.assemblyRotation});
+                finGroup=p.finGroup,freePose=true,position=p.assemblyPosition,rotation=p.assemblyRotation});
             return state;
         }
         public bool CurrentMatchesSaved

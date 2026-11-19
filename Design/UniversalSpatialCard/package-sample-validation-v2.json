@@ -1,0 +1,84 @@
+{
+  "referenceId": "phantomlab-universal-spatial-card-v2",
+  "calibrationId": "2a227f72258ae71c366092b9081264136c9215d55bdace1ed24aab9faf9f8ff8",
+  "qrPayload": "spatial-anchor:v1:001",
+  "imageEntry": "UniversalSpatialCard-ImageReference-v2",
+  "unity": "6000.6.5f1",
+  "mode": "Measured PNG geometry and synthetic tracking poses",
+  "qrDecoder": "ZXing",
+  "printPixels": [
+    2100,
+    1480
+  ],
+  "imageCropPixels": [
+    0,
+    0,
+    1300,
+    1480
+  ],
+  "qrCodedBoundsPixels": [
+    1470,
+    490,
+    500,
+    500
+  ],
+  "printMillimetres": [
+    210.0,
+    148.0
+  ],
+  "imageSizeMetres": [
+    0.12999999523162842,
+    0.14800000190734863
+  ],
+  "qrCodedSizeMetres": [
+    0.05000000074505806,
+    0.05000000074505806
+  ],
+  "referenceInImageMetres": {
+    "x": 0.03999999910593033,
+    "y": 0.0,
+    "z": 0.0
+  },
+  "referenceInQrMetres": {
+    "x": -0.06700000166893005,
+    "y": 0.0,
+    "z": 0.0
+  },
+  "posesInIndependentTrackingFrames": 128,
+  "maxOriginErrorMetres": 2.386004211984982e-07,
+  "maxCrossDevicePointErrorMetres": 2.1490759536391124e-06,
+  "maxRotationErrorDegrees": 1.81790874194121e-05,
+  "serializedSceneLoaded": true,
+  "cropMatchesPrintExactly": true,
+  "sharedIdentityMatches": true,
+  "rejectsWrongQr": true,
+  "rejectsWrongLibrarySize": true,
+  "verifiesQrFinderOrientation": true,
+  "deviceTrackingValidated": false,
+  "sample": "Universal Spatial Card",
+  "package": "com.phantomlab.xr-observer.arfoundation",
+  "sampleImportedViaUnityPackageManager": true,
+  "referenceOrigin": "Centre of the complete A5 print",
+  "referenceAxes": {
+    "x": "right",
+    "y": "out of the printed face",
+    "z": "toward the top"
+  },
+  "imageAndQrPath": "Serialized sample scene, synthetic ARTrackedImage subsystem and external QR pose callback, followed by ObserverPublisher and ObserverViewer replica reconstruction",
+  "arcoreStaticImageScore": 80,
+  "protectedFilesChecked": 348,
+  "protectedFilesChanged": [],
+  "jrcCardReplaced": false,
+  "applicationBuildPerformed": false,
+  "packageArchiveCreated": false,
+  "sampleFileSha256": {
+    "Print/UniversalSpatialCard-A5-v2.png": "43cf0d870bd675228168535efddd52334719d17fabcfd8c490869c0cc91dc4b0",
+    "UniversalSpatialCard-ImageReference-v2.png": "5f1967287551be66bc66cf171128c365ce0da2c469a6be0c50f48c3d8e949e24",
+    "UniversalCardProfile.asset": "ce2a293e67682502ff95dbb777c2f2f49f1d2bd7a54fa5872104ff9edd2a50bd",
+    "UniversalCardImages.asset": "43aafe142e86f7e680e48017261a046adfde4da31343dbeec2ab239adc7b4fc6",
+    "UniversalCardObserver.unity": "7f82a071cdfa3636d8cb35fdc74802eac4118ba445739d0658f0c6d297c10100",
+    "UniversalCardSample.cs": "51b9a5a6ca268ef8bfb997862f77c8a6ee0136b22e306ffa0330872d2727958e",
+    "UniversalCardCatalog.asset": "a3d151bbd4fc2c8517da953da043dfbfbbdf559953f0a5620551b8dd2ac5ee0b",
+    "ExampleCube.prefab": "e2dcb43b1fcb9be465e0b2d2bcdaa380a21ef3864220d19154b5ded13ad99de0"
+  }
+}

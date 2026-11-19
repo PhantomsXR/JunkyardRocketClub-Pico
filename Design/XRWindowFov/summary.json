@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "checks": 238,
+  "scope": "Full authored document dimensions, raised assembly-front window anchoring, both-eye rigid placement and uniform physical fit; no build",
+  "editorFovDegrees": {
+    "horizontal": 40.4,
+    "vertical": 25.6
+  },
+  "nativeFrustaReference": "Rokid Max Pro runtime calibration, not live final Unity projection",
+  "preserved": {
+    "innerLayoutAndStylesheets": true,
+    "appearanceDisappearanceAndPagingAnimationCode": true,
+    "tabletopButtonsAndMaterialTags": true,
+    "noNewButtonsOrMicrocopy": true
+  },
+  "existingResultBuildersUnchanged": {
+    "Runtime/XR/XRToolkitRoomPhases.cs": true,
+    "Runtime/XR/XRToolkitWindows.cs": true
+  },
+  "nativeInput": {
+    "nativeFingertipTested": true,
+    "scope": "Editor layout, scroll reachability, picking, world collider and native hit filter; native fingertip dispatch requires OS focus"
+  },
+  "deviceOpticalClarity": "Not verified on headset; Editor and geometric validation only"
+}

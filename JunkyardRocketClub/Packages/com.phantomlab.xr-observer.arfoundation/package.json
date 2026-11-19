@@ -1,0 +1,34 @@
+{
+  "name": "com.phantomlab.xr-observer.arfoundation",
+  "version": "0.3.0",
+  "displayName": "PhantomLab XR Observer AR Foundation Adapter",
+  "description": "Project-independent, read-only Unity XR spectator integration. Per-project viewer content; no game dependency.",
+  "unity": "6000.0",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "com.phantomlab.xr-observer": "0.3.0",
+    "com.unity.xr.arfoundation": "6.0.0",
+    "com.unity.inputsystem": "1.7.0"
+  },
+  "keywords": [
+    "xr",
+    "spectator",
+    "mixed-reality",
+    "observer"
+  ],
+  "author": {
+    "name": "PhantomLab"
+  },
+  "samples": [
+    {
+      "displayName": "Universal Spatial Card",
+      "description": "A5 print, calibrated crop and QR profile, AR image library and viewer scene.",
+      "path": "Samples~/UniversalSpatialCard"
+    },
+    {
+      "displayName": "Shared Fixed Camera",
+      "description": "AR image host and fixed AprilTag camera viewer using one shared physical reference. Also import the Core Fixed Camera AprilTag sample.",
+      "path": "Samples~/SharedFixedCamera"
+    }
+  ]
+}

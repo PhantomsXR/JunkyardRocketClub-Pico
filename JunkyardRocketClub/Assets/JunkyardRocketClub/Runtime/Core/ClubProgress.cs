@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace JunkyardRocketClub
 {
-    [Serializable] public sealed class BlueprintPart { public string id; public int slot; public bool freePose; public Vector3 position; public Quaternion rotation; }
+    [Serializable] public sealed class BlueprintPart { public string id,finGroup; public int slot; public bool freePose; public Vector3 position; public Quaternion rotation; }
     [Serializable] public sealed class ClubSave
     {
         public string gasId="air";
@@ -69,6 +69,7 @@ namespace JunkyardRocketClub
             HeightEconomy=heightEconomy;
             path=savePath??Path.Combine(Application.persistentDataPath,"club-save-v1.json");
             data=Read(path)??Read(path+".bak")??new ClubSave();
+            NormalizeOptionalRecords();
             data.uiScale=float.IsFinite(data.uiScale)&&data.uiScale>0?Mathf.Clamp(data.uiScale,1,1.5f):1;
             data.coins=Mathf.Clamp(data.coins,0,100000);data.best=float.IsFinite(data.best)?Mathf.Clamp(data.best,0,1000000):0;
             data.goals=Mathf.Clamp(data.goals,0,Targets.Length);data.recordBands=Mathf.Clamp(data.recordBands,0,200);
@@ -128,6 +129,21 @@ namespace JunkyardRocketClub
             if(!succeeded||!data.settled.Contains(flightId)||data.completedMissions.Contains(missionId)||
                 !Array.Exists(WorkshopMission.All,m=>m.id==missionId))return 0;
             data.completedMissions.Add(missionId);data.coins+=45;Save();return 45;
+        }
+        // Unity's inline JSON serialization recreates null records as empty
+        // objects. Restore semantic absence before using transaction/job state.
+        public void RestoreSnapshot(string json)
+        {data=JsonUtility.FromJson<ClubSave>(json);NormalizeOptionalRecords();}
+        void NormalizeOptionalRecords()
+        {
+            var pending=data.pendingMaterials;
+            if(pending!=null&&string.IsNullOrEmpty(pending.flightId)&&(pending.items==null||pending.items.Count==0)&&pending.operating==0&&pending.purchasedCost==0&&pending.propellant==0&&!pending.support)data.pendingMaterials=null;
+            if(data.contracts!=null)foreach(var contract in data.contracts)
+                if(contract!=null&&contract.baseline!=null&&!contract.baseline.saved)
+                {
+                    contract.baseline=null;
+                    if(contract.kind=="repeat"||contract.kind=="water"){contract.progress=0;contract.physicsVersion=0;}
+                }
         }
         public bool Save()
         {

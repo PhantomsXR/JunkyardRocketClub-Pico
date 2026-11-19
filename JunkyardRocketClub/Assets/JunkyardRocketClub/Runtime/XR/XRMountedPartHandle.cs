@@ -23,7 +23,7 @@ namespace JunkyardRocketClub
             manager.SelectExit(actor,this);enabled=false;
             if(actor is XRPokeInteractor)return;
             token.transform.SetPositionAndRotation(pose.position,pose.rotation);var body=token.GetComponent<Rigidbody>();body.position=pose.position;body.rotation=pose.rotation;
-            manager.SelectEnter(actor,token.Grab);
+            token.SelectFromMount(actor);
         }
     }
 }

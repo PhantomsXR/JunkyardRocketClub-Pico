@@ -1,0 +1,19 @@
+{
+  "status": "Not optically validated",
+  "vergence": "Both eyes rotate inward to fixate on a near target; accommodation changes optical focus.",
+  "issue": "Fixed-focus stereoscopic displays can demand different vergence and accommodation distances.",
+  "correction": "FOV fitting, larger fonts and a nominal 0.60 m UI distance do not demonstrate that VAC has been corrected.",
+  "rokidMaxProOpticalFocalPlane": "Not verified from the retrieved model-specific official sources.",
+  "trialGeometryParametersMetres": {
+    "minimumEyeDistance": 0.45,
+    "preferredCenter": 0.7,
+    "maximumEyeReach": 0.8
+  },
+  "parametersAreOpticalComfortLimits": false,
+  "additionalComfortParameterEditsPaused": true,
+  "sources": [
+    "https://pubmed.ncbi.nlm.nih.gov/18484839/",
+    "https://developer-docs.magicleap.cloud/docs/12-Dec-2024/guides/features/display-zone/vergence-accomodation-conflict/",
+    "https://learn.microsoft.com/en-us/windows/mixed-reality/design/comfort"
+  ]
+}

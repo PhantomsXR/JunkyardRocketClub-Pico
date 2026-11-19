@@ -23,6 +23,15 @@
     "com.unity.xr.hands": "1.10.0",
     "com.unity.xr.interaction.toolkit": "file:com.unity.xr.interaction.toolkit",
     "com.unity.xr.meta-openxr": "2.7.0",
-    "com.unity.xr.openxr": "1.18.0"
+    "com.unity.xr.openxr": "1.18.0",
+    "com.rokid.openxr": "file:com.rokid.openxr",
+    "com.unity.xr.arcore": "6.6.2",
+    "com.unity.xr.arkit": "6.6.2",
+    "com.phantomlab.xr-observer": "file:com.phantomlab.xr-observer",
+    "com.phantomlab.xr-observer.tls-bouncycastle": "file:com.phantomlab.xr-observer.tls-bouncycastle",
+    "com.phantomlab.xr-observer.arfoundation": "file:com.phantomlab.xr-observer.arfoundation",
+    "com.phantomlab.remote": "file:com.phantomlab.remote",
+    "com.phantomlab.remote.native": "file:com.phantomlab.remote.native",
+    "com.phantomlab.xr-observer.recording": "file:com.phantomlab.xr-observer.recording"
   }
 }

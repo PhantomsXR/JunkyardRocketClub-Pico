@@ -1,0 +1,56 @@
+{
+  "updatedAt": "2026-11-14T13:28:21.586642+00:00",
+  "passed": true,
+  "rootCauses": [
+    "Unregistered clients returned before creating a scene publisher.",
+    "Capture and upstream validation required image registration, without a virtual workstation transport or authenticated seat placement.",
+    "Unity JSON restores a null inline workstation as a default instance; nullability cannot identify source mode."
+  ],
+  "implemented": [
+    "Unregistered guests capture existing assembly and loose material visuals without moving local content or changing input.",
+    "Host assigns destination from authenticated roster seat and maps workstation position, orientation, scale, and effects into the existing virtual seat.",
+    "Preserve source-world origin restoration; an image remains registration data, not a scene placement plane.",
+    "Full snapshots reflect movement, assembly, detachment, quantities, recycling, hiding, and removal.",
+    "Use an explicit virtual-workstation mode flag; restart the same source ID stream on registration mode changes.",
+    "Unregistered upstreams cannot supply avatars, landscape, or authoritative flights. Avatar scene fallback and host-owned flight capture remain intact.",
+    "Skip transient mapped frames outside supported scale/bounds instead of dropping the player connection."
+  ],
+  "tests": {
+    "card-editor": {
+      "passed": true,
+      "checks": 684
+    },
+    "network-editor": {
+      "passed": true,
+      "checks": 76
+    }
+  },
+  "productionNetworkCoverage": [
+    "Direct production publish before image registration creates a valid workstation envelope.",
+    "Production capture of an attached bottle and three loose fins reaches the real Package Viewer.",
+    "Moved material converges through viewer interpolation at its mapped seat.",
+    "Assembly, disassembly, quantity change and recycling replace geometry without obsolete objects.",
+    "Hidden assembly presentation clears the source.",
+    "Virtual-to-registered mode transition validates world-origin rotation and entity count.",
+    "Registered-to-virtual fallback restores the seat without additional sources or stale geometry.",
+    "Four authenticated players, read-only spectators, late join, reconnect, source timeout and room switch."
+  ],
+  "sidechatFilesUnchanged": {
+    "Assets/JunkyardRocketClub/Runtime/XR/XRTabletopPresence.cs": true,
+    "Assets/JunkyardRocketClub/Runtime/Multiplayer/HeightLanTabletopPose.cs": true
+  },
+  "changedFiles": [
+    "Assets/JunkyardRocketClub/Editor/XRSharedObserverValidation.cs",
+    "Assets/JunkyardRocketClub/Editor/XRWorkshopCardValidation.cs",
+    "Assets/JunkyardRocketClub/Runtime/Multiplayer/HeightLanSession.cs",
+    "Assets/JunkyardRocketClub/Runtime/Multiplayer/HeightLanSpectatorBridge.cs",
+    "Assets/JunkyardRocketClub/Runtime/XR/ObserverAdapter/JrcObserverContent.cs",
+    "Assets/JunkyardRocketClub/Runtime/XR/ObserverAdapter/JrcObserverFixtureSource.cs",
+    "Assets/JunkyardRocketClub/Runtime/XR/ObserverAdapter/JrcWorkshopObservation.cs"
+  ],
+  "compatibility": "App envelope and source-mode additions are guarded by virtual-workstation-1 in CompatibilitySignature. Future device testing requires matching client versions. Generic Observer Package unchanged.",
+  "uiLayoutInteractionAnimationsChanged": false,
+  "buildInitiated": false,
+  "installPerformed": false,
+  "deviceRetested": false
+}

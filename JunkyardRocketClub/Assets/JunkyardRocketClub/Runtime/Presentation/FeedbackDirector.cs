@@ -48,20 +48,27 @@ namespace JunkyardRocketClub
             for(int i=0;i<rings.Length;i++){rings[i]=WorkshopArt.Line("Pooled feedback ripple",transform,points,Color.white,.007f);rings[i].enabled=false;}
         }
         public void Play(string key, Vector3 position, XRNode? hand=null, float pitch=1f)
+            =>Play(key,position,hand,pitch,null);
+        void Play(string key,Vector3 position,XRNode? hand,float pitch,float? gain)
         {
-            if(assemblyFeedback!=null&&AssemblyKey(key)){assemblyFeedback.Record(key,pitch);return;}
+            if(assemblyFeedback!=null&&AssemblyKey(key)){assemblyFeedback.Record(pitch);return;}
             if(key=="launch"&&Flight){AudioEventCount++;Flight.Liftoff();}
-            else PlayFeedbackAudio(key,position,pitch);
+            else if(gain!=0f)PlayFeedbackAudio(key,position,pitch,gain);
             if(hand.HasValue)
             {
                 var device=InputDevices.GetDeviceAtXRNode(hand.Value);
                 if(device.TryGetHapticCapabilities(out var capabilities) && capabilities.supportsImpulse)
                     device.SendHapticImpulse(0, Mathf.Clamp01((key.StartsWith("snap")?.43f:key=="launch"?.7f:key=="grab"?.12f:key=="tap"?.16f:.22f)*hapticScale*Mathf.Clamp(pitch,.8f,1.5f)), key=="launch"?.14f:key.StartsWith("snap")?.06f:.03f);
             }
-            if(key=="record"&&!hand.HasValue)foreach(var node in new[]{XRNode.LeftHand,XRNode.RightHand}){var device=InputDevices.GetDeviceAtXRNode(node);if(device.TryGetHapticCapabilities(out var caps)&&caps.supportsImpulse)device.SendHapticImpulse(0,.35f*hapticScale,.09f);}
-            if(key=="record")Burst(position,new Color(1,.76f,.26f),34);
+            if(key=="record")RecordCelebration(position,!hand.HasValue);
             if(key=="fail")Halo(position,WorkshopArt.Orange,.10f);
             if(key.StartsWith("snap")){if(spatialAssemblyFlush&&SpatialAssemblyPulse!=null)SpatialAssemblyPulse(position,assemblyFlushTint,reducedAssemblyFlush);else Halo(position,spatialAssemblyFlush?assemblyFlushTint:WorkshopArt.Teal,spatialAssemblyFlush?.022f:.075f);}
+        }
+        internal void RecordCelebration(Vector3 position,bool bothHands=true)
+        {
+            if(bothHands)foreach(var node in new[]{XRNode.LeftHand,XRNode.RightHand})
+            {var device=InputDevices.GetDeviceAtXRNode(node);if(device.TryGetHapticCapabilities(out var caps)&&caps.supportsImpulse)device.SendHapticImpulse(0,.35f*hapticScale,.09f);}
+            Burst(position,new Color(1,.76f,.26f),34);
         }
         public void Burst(Vector3 position,Color color,int count)
         {

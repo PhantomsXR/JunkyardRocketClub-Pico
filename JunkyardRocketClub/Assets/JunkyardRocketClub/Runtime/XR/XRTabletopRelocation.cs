@@ -25,6 +25,7 @@ namespace JunkyardRocketClub
         GameObject preview;LineRenderer boundary,assembly,progress;
         Material ink;bool suspendedBefore,freeAtStart;string roomAtStart;
         Vector3 heading;
+        XRPlaneAssistedPlacement PlanePlacement=>XRPlaneAssistedPlacement.For(S.rig);
         readonly Vector3[] boundaryPoints=new Vector3[64],circlePoints=new Vector3[64],progressPoints=new Vector3[65];
 
         public void Setup(XRTabletopWorkshop owner)
@@ -57,6 +58,7 @@ namespace JunkyardRocketClub
             roomAtStart=S.heightWorkshop.Friends.Active?S.heightWorkshop.Friends.Network.State.roomId:null;
             suspendedBefore=table.Spatial.Materials.PresentationSuspended;
             UI.ShowRelocationPrompt();Active=true;
+            if(PlanePlacement)PlanePlacement.Begin();
             table.Workspace.CloseKeyboard();table.Spatial.ClearTarget();
             table.Spatial.Materials.PresentationSuspended=true;table.Spatial.Materials.Refresh();
             BuildPreview();
@@ -94,13 +96,13 @@ namespace JunkyardRocketClub
             else
             {
                 tracked=Source.TryRead(Handedness.Left,out sample);
-                if(!tracked||!XRPalmPlacementHold.Eligible(sample))
-                {bool right=Source.TryRead(Handedness.Right,out var other);if(right&&(!tracked||XRPalmPlacementHold.Eligible(other))){tracked=true;sample=other;}}
+                if(!tracked||!XRPalmPlacementHold.Eligible(sample)||PlanePlacement&&!PlanePlacement.CanHold(sample))
+                {bool right=Source.TryRead(Handedness.Right,out var other);if(right&&(!tracked||XRPalmPlacementHold.Eligible(other)&&(!PlanePlacement||PlanePlacement.CanHold(other)))){tracked=true;sample=other;}}
             }
             if(!Source.Focused){Cancel();return;}
             bool wasHolding=Hold.Hand!=Handedness.Invalid;
-            bool done=Hold.Advance(true,tracked,sample,Time.unscaledDeltaTime);
-            HasPreview=tracked&&XRPalmPlacementHold.Eligible(sample);
+            bool done=PlanePlacement?PlanePlacement.AdvanceHold(Hold,true,tracked,sample,Time.unscaledDeltaTime):Hold.Advance(true,tracked,sample,Time.unscaledDeltaTime);
+            HasPreview=tracked&&XRPalmPlacementHold.Eligible(sample)&&(!PlanePlacement||PlanePlacement.CanHold(sample));
             preview.SetActive(HasPreview);
             if(!HasPreview){heading=Vector3.zero;UI.SetRelocationProgress(0);return;}
             if(!wasHolding||Hold.Elapsed<=0||heading.sqrMagnitude<.001f)
@@ -108,6 +110,7 @@ namespace JunkyardRocketClub
             // Use exactly the same palm-to-near-UI reference as first placement.
             var centre=Hold.Hand==Handedness.Invalid?sample.position:Hold.Centre;
             var surface=new Pose(centre-Vector3.up*.018f,Quaternion.LookRotation(heading,Vector3.up));
+            if(PlanePlacement)surface=PlanePlacement.Resolve(surface,S.rig.view.transform.position);
             PreviewPose=table.Layout.ResolvePalmPlacement(surface);DrawPreview(sample.position);UI.SetRelocationProgress(Hold.Elapsed);
             if(done)Commit();
         }
@@ -139,17 +142,29 @@ namespace JunkyardRocketClub
             // Re-check immediately before moving: a network countdown or a held
             // object must never slip through the three-second confirmation.
             if(!StateAllowsRelocation()||!HasPreview){Cancel();return;}
-            var frame=table.Layout.playSpaceAnchor;var previous=new Pose(frame.position,frame.rotation);
-            foreach(var token in table.Spatial.Materials.GetComponentsInChildren<XRSpatialPartToken>(true))if(token)token.RelocatePresentation(previous,PreviewPose);
-            table.Layout.Place(PreviewPose);
-            UI.RelocateStationWindows(previous,PreviewPose);
-            var arena=table.Layout.GetComponent<XRSharedArenaLayout>();if(arena)arena.ApplyDimensions();
+            ApplyPresentationFrame(PreviewPose);
             CommitCount++;Finish();S.feedback.UIAudio("ui-on",.12f);
+        }
+        // A rigid coordinate correction after localization is not a user move.
+        // Preserve local layout, animation state, simulation and tracked XR Origin.
+        internal void RebasePhysicalReference(Pose before,Pose after)
+        {
+            var frame=table.Layout.playSpaceAnchor;
+            var relative=XRObserver.ObserverReferenceMaintenance.Relative(before,new Pose(frame.position,frame.rotation));
+            ApplyPresentationFrame(XRObserver.ObserverReferenceMaintenance.Compose(after,relative));
+        }
+        void ApplyPresentationFrame(Pose pose)
+        {
+            var frame=table.Layout.playSpaceAnchor;var previous=new Pose(frame.position,frame.rotation);
+            foreach(var token in table.Spatial.Materials.GetComponentsInChildren<XRSpatialPartToken>(true))if(token)token.RelocatePresentation(previous,pose);
+            table.Layout.Place(pose);UI.RelocateStationWindows(previous,pose);
+            var arena=table.Layout.GetComponent<XRSharedArenaLayout>();if(arena)arena.ApplyDimensions();
         }
         public void Cancel(){if(Active)Finish();}
         void Finish()
         {
             Active=false;HasPreview=false;Hold=new XRPalmPlacementHold();
+            if(PlanePlacement)PlanePlacement.End();
             if(preview){preview.SetActive(false);Destroy(preview);}preview=null;boundary=assembly=progress=null;
             if(ink)Destroy(ink);ink=null;
             table.Spatial.Materials.PresentationSuspended=suspendedBefore;table.Spatial.Materials.Refresh();

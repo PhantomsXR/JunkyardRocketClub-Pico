@@ -1,0 +1,66 @@
+{
+  "shaderPrecisionModel": "PlatformDefault",
+  "metadataTexture": "RGBAFloat",
+  "oldSampler": "sampler2D (mobile default half precision)",
+  "newSampler": "sampler2D_float",
+  "examples": [
+    {
+      "frame": 2049,
+      "halfFrame": 2048.0,
+      "crc": 33927,
+      "halfCrc": 33920.0
+    },
+    {
+      "frame": 4097,
+      "halfFrame": 4096.0,
+      "crc": 3677,
+      "halfCrc": 3676.0
+    },
+    {
+      "frame": 6425,
+      "halfFrame": 6424.0,
+      "crc": 10236,
+      "halfCrc": 10240.0
+    },
+    {
+      "frame": 32769,
+      "halfFrame": 32768.0,
+      "crc": 5814,
+      "halfCrc": 5816.0
+    },
+    {
+      "frame": 65535,
+      "halfFrame": "Infinity",
+      "crc": 0,
+      "halfCrc": 0.0
+    },
+    {
+      "frame": 65536,
+      "halfFrame": 0.0,
+      "crc": 7439,
+      "halfCrc": 7440.0
+    },
+    {
+      "frame": 65537,
+      "halfFrame": 1.0,
+      "crc": 3374,
+      "halfCrc": 3374.0
+    }
+  ],
+  "devicePid": 17490,
+  "deviceLastUpdateLocal": "2026-11-17 15:46:47 Asia/Shanghai",
+  "qrAcceptedLocal": "2026-11-17 15:47:50 Asia/Shanghai",
+  "hostEncodedFps": 59.43160380975752,
+  "deviceObservedRenderFpsRange": [
+    44,
+    46
+  ],
+  "buildRun": false,
+  "fixedDeviceBuildValidated": false,
+  "officialReference": "https://docs.unity.com/en-us/engine/6000.5/script-reference/unityeditor/shaderprecisionmodel",
+  "gpuHalfPrecisionBlackoutReproduced": true,
+  "gpuFloatPrecisionRestoresMatchingFrame": true,
+  "regressionChecks": 59,
+  "androidCSharpCompilePassed": true,
+  "trackingLossCauseConfirmed": false
+}

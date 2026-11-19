@@ -1,0 +1,10 @@
+{
+  "name": "com.phantomlab.remote.webrtc",
+  "version": "0.1.0",
+  "displayName": "PhantomLab Remote WebRTC (legacy optional)",
+  "unity": "6000.0",
+  "dependencies": {
+    "com.phantomlab.remote": "0.1.0",
+    "com.unity.webrtc": "3.0.0"
+  }
+}

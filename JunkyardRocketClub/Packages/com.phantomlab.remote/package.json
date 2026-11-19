@@ -1,0 +1,19 @@
+{
+  "name": "com.phantomlab.remote",
+  "version": "0.1.0",
+  "displayName": "PhantomLab XR Remote",
+  "description": "Reusable LAN XR Remote pairing, pinned TLS signaling, discovery, QR camera interfaces and tracking protocol. Media backends are separate packages.",
+  "unity": "6000.0",
+  "dependencies": {
+    "com.unity.inputsystem": "1.19.0",
+    "com.unity.xr.hands": "1.10.0",
+    "com.unity.ugui": "2.6.0",
+    "com.unity.modules.audio": "1.0.0",
+    "com.unity.modules.androidjni": "1.0.0",
+    "com.unity.modules.xr": "1.0.0",
+    "com.unity.modules.jsonserialize": "1.0.0"
+  },
+  "author": {
+    "name": "PhantomLab"
+  }
+}

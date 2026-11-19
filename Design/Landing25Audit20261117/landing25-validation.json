@@ -1,0 +1,153 @@
+{
+    "passed": true,
+    "error": "",
+    "method": "Current production assembly, PhysX contacts, material return and commission wallet. Personal saves are never modified; ledger checks reuse measured flights.",
+    "startCoins": 35,
+    "endCoins": 59,
+    "cycleIncome": 32,
+    "cycleExpenses": 8,
+    "emptyPartsEndCoins": 53,
+    "checks": [
+        "Reported B01/P01 craft repeats its twenty-five-metre ascent and real bottle impact damage",
+        "The old mandatory intact-return condition blocked the same ascent; the corrected lightweight goal accepts it",
+        "Streamer physically preserves the reported bottle and attachments on both flights",
+        "Parachute physically preserves the reported bottle and attachments on both flights",
+        "Actual recovery devices lower contact speed instead of changing the damage receipt",
+        "A low-mass recovery-equipped alternative can also satisfy the height goal",
+        "The paid crush pad is consumed to preserve a light bottle; it is not returned for free",
+        "Existing B02 starter recovery blueprint remains a valid lightweight option",
+        "Landing damage relaxation never lowers the twenty-five-metre requirement",
+        "Overweight ascent cannot complete the lightweight goal",
+        "Exactly three hundred and fifty grams satisfies the mass boundary",
+        "In-flight failure remains disqualifying",
+        "Structural detachment remains disqualifying",
+        "Real overpressure still bursts the bottle and cannot advance the commission",
+        "Real paid checkout / ",
+        "First measured damaged landing records one qualifying step without early bonus",
+        "Progress and its actual measurement credit survive reload",
+        "Real paid checkout / ",
+        "Two genuine lightweight ascents pay the original thirty-two-coin cycle budget",
+        "Broken bottles remain absent from stock and replacement is actually paid before the second flight",
+        "Reopening the result cannot duplicate the commission or measurement reward",
+        "Real paid checkout / ",
+        "Real paid checkout / ",
+        "Starting with thirty-five coins but no B01 or P01 funds both replacements and completes the real task without a grant or save edit",
+        "Dedicated recovery work still rejects damaged returns / recovery",
+        "Dedicated recovery work still rejects damaged returns / soft-landing",
+        "Dedicated recovery work still rejects damaged returns / heavy-recovery",
+        "Dedicated recovery work still rejects damaged returns / career-80",
+        "Dedicated recovery work still rejects damaged returns / career-100"
+    ],
+    "cases": [
+        {
+            "name": "Landing25 bare",
+            "rootState": "Damaged",
+            "failure": "",
+            "peak": 34.952552795410156,
+            "mass": 0.14361779391765594,
+            "contactSpeed": 21.829774856567383,
+            "lostValue": 6,
+            "consumed": 0
+        },
+        {
+            "name": "Landing25 bare",
+            "rootState": "Damaged",
+            "failure": "",
+            "peak": 34.952552795410156,
+            "mass": 0.14361779391765594,
+            "contactSpeed": 21.829774856567383,
+            "lostValue": 6,
+            "consumed": 0
+        },
+        {
+            "name": "Landing25 U06",
+            "rootState": "Recovered",
+            "failure": "",
+            "peak": 31.756744384765625,
+            "mass": 0.15261778235435486,
+            "contactSpeed": 3.885350465774536,
+            "lostValue": 0,
+            "consumed": 0
+        },
+        {
+            "name": "Landing25 U06",
+            "rootState": "Recovered",
+            "failure": "",
+            "peak": 31.756744384765625,
+            "mass": 0.15261778235435486,
+            "contactSpeed": 3.885350465774536,
+            "lostValue": 0,
+            "consumed": 0
+        },
+        {
+            "name": "Landing25 U07",
+            "rootState": "Recovered",
+            "failure": "",
+            "peak": 29.356294631958008,
+            "mass": 0.16561779379844666,
+            "contactSpeed": 2.1202943325042725,
+            "lostValue": 0,
+            "consumed": 0
+        },
+        {
+            "name": "Landing25 U07",
+            "rootState": "Recovered",
+            "failure": "",
+            "peak": 29.356294631958008,
+            "mass": 0.16561779379844666,
+            "contactSpeed": 2.1202943325042725,
+            "lostValue": 0,
+            "consumed": 0
+        },
+        {
+            "name": "Landing25 U08",
+            "rootState": "Recovered",
+            "failure": "",
+            "peak": 33.38926315307617,
+            "mass": 0.15561778843402863,
+            "contactSpeed": 23.86087989807129,
+            "lostValue": 0,
+            "consumed": 1
+        },
+        {
+            "name": "Landing25 U08",
+            "rootState": "Recovered",
+            "failure": "",
+            "peak": 33.38926315307617,
+            "mass": 0.15561778843402863,
+            "contactSpeed": 23.86087989807129,
+            "lostValue": 0,
+            "consumed": 1
+        },
+        {
+            "name": "Landing25 starter-U06",
+            "rootState": "Recovered",
+            "failure": "",
+            "peak": 27.340412139892578,
+            "mass": 0.24201861023902893,
+            "contactSpeed": 4.496894836425781,
+            "lostValue": 0,
+            "consumed": 0
+        },
+        {
+            "name": "Landing25 starter-U06",
+            "rootState": "Recovered",
+            "failure": "",
+            "peak": 27.340412139892578,
+            "mass": 0.24201861023902893,
+            "contactSpeed": 4.496894359588623,
+            "lostValue": 0,
+            "consumed": 0
+        },
+        {
+            "name": "Landing25 excessive pres",
+            "rootState": "Damaged",
+            "failure": "BOTTLE BURST",
+            "peak": 0.0,
+            "mass": 0.14416243135929108,
+            "contactSpeed": 0.0,
+            "lostValue": 4,
+            "consumed": 0
+        }
+    ]
+}

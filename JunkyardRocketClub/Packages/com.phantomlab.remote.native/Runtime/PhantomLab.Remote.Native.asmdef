@@ -1,0 +1,9 @@
+{
+  "name": "PhantomLab.Remote.Native",
+  "rootNamespace": "PhantomLab.Remote.Native",
+  "references": [
+    "PhantomLab.Remote",
+    "UnityEngine.UI"
+  ],
+  "autoReferenced": true
+}

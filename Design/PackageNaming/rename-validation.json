@@ -1,0 +1,30 @@
+{
+  "packageNames": {
+    "com.jrc.remote": "com.phantomlab.remote",
+    "com.jrc.xr-observer": "com.phantomlab.xr-observer",
+    "com.jrc.xr-observer.arfoundation": "com.phantomlab.xr-observer.arfoundation",
+    "com.jrc.xr-observer.tls-bouncycastle": "com.phantomlab.xr-observer.tls-bouncycastle"
+  },
+  "metadataPreserved": true,
+  "metadataFilesChecked": 116,
+  "remoteNamespace": "PhantomLab.Remote",
+  "remoteAssembly": "PhantomLab.Remote",
+  "buildRun": false,
+  "unityResolved": true,
+  "portableRokidCamera": "PhantomLab.Remote.RokidRemoteQrCamera",
+  "currentProjectResolved": true,
+  "officialNamingGuide": "https://docs.unity.com/en-us/engine/6000.0/manual/packages-list/cus-pkg-development/cus-naming",
+  "currentSourceReferencesUpdated": true,
+  "archivedReleasesRegenerated": false,
+  "portablePackagesResolved": [
+    "com.phantomlab.remote",
+    "com.phantomlab.xr-observer",
+    "com.phantomlab.xr-observer.arfoundation",
+    "com.phantomlab.xr-observer.tls-bouncycastle"
+  ],
+  "portableRuntimeChecksPassed": 46,
+  "portableProjectHasGameSources": false,
+  "androidCoreCompiled": true,
+  "headsetValidated": false,
+  "shaderTextureBindingVerified": true
+}

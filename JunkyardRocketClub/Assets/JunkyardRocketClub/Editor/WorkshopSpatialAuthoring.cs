@@ -69,7 +69,6 @@ namespace JunkyardRocketClub.Editor
             if(inspection){go.transform.position=new Vector3(.58f,1.39f,.10f);go.transform.rotation=Quaternion.Euler(0,13,0);go.transform.localScale=Vector3.one*.58f;}
             return Save(go,"UI/"+name);
         }
-        [MenuItem("Junkyard Rocket Club/Author spatial shelf and liquids")]
         public static string Build()
         {
             if(EditorApplication.isPlaying)throw new System.InvalidOperationException("Stop Play first.");
