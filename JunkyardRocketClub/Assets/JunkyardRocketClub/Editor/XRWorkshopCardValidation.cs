@@ -32,7 +32,6 @@ namespace JunkyardRocketClub.Editor
                 XRObserverSetup.PrepareCardAssets();
                 Check(card.images.Select(i=>i.guid).SequenceEqual(ids),"Card-only preparation preserves both image GUIDs");
                 Check(card.images.Select(i=>i.size.x).SequenceEqual(widths),"Card-only preparation preserves authored physical widths");
-                Check(card.images.dataStore.TryGetValue("com.rokid.openxr.arfoundation",out var db)&&db.Length>1000,"The regenerated official Rokid database contains both reference images");
                 var preferred=card.images.First(i=>i.name==XRWorkshopCard.PreferredImageName);
                 Check(preferred.specifySize&&Mathf.Abs(preferred.size.x-.15f)<.00001f&&Mathf.Abs(preferred.size.y/preferred.size.x-996f/1578f)<.00001f,"The new card is 150 mm wide with its original 1578:996 aspect ratio");
                 var references=card.ImageReferences();
@@ -57,8 +56,6 @@ namespace JunkyardRocketClub.Editor
                     }
                 }
                 VerifySelection(card,references,Check);
-                VerifyRokidImageRecords(Check);
-                VerifyRokidImageBasis(card,Check);
                 bool? prior=XRDisplayPolicy.RokidOverride;var go=new GameObject("Card provider policy fixture");
                 try
                 {
@@ -116,77 +113,6 @@ namespace JunkyardRocketClub.Editor
                 check(Vector3.Distance(observed.position,expected)<.00001f,"Disabling card direction restores physical placement without moving the native camera origin");
                 var copied=ObserverImageTransfer.Restore(ObserverImageTransfer.Delta(frame,new Dictionary<string,string>()),frame);
                 check(copied.hasContentOrientation&&Quaternion.Angle(copied.contentRotationInReference,frame.contentRotationInReference)<.08f,"Image delta/restore preserves the content-orientation calibration");
-            }
-            finally{UnityEngine.Object.DestroyImmediate(root);UnityEngine.Object.DestroyImmediate(catalog);}
-        }
-        static void VerifyRokidImageRecords(Action<bool,string> check)
-        {
-            var provider=typeof(UnityEngine.XR.OpenXR.Features.RokidImageTrackingSubsystem);
-            var record=provider.GetNestedType("NativeImageRecord",BindingFlags.NonPublic);
-            var copy=provider.GetMethod("CopyImageChanges",BindingFlags.Static|BindingFlags.NonPublic);
-            int bytes=System.Runtime.InteropServices.Marshal.SizeOf(record);
-            check(bytes==80,"The Rokid adapter matches the bundled native 80-byte image record, rather than its reported 192-byte context stride");
-            var memory=System.Runtime.InteropServices.Marshal.AllocHGlobal(bytes*2);
-            try
-            {
-                var guid=Guid.NewGuid();
-                for(int i=0;i<2;i++)
-                {
-                    var value=Activator.CreateInstance(record);record.GetField("id").SetValue(value,new TrackableId((ulong)i+1,9));record.GetField("source").SetValue(value,guid);
-                    record.GetField("pose").SetValue(value,new Pose(new Vector3(.2f+i,.8f,-.3f),Quaternion.Euler(90,31*i,0)));
-                    record.GetField("size").SetValue(value,new Vector2(.15f,.09467681f));record.GetField("tracking").SetValue(value,TrackingState.Tracking);
-                    System.Runtime.InteropServices.Marshal.StructureToPtr(value,IntPtr.Add(memory,i*bytes),false);
-                }
-                using(var changes=(TrackableChanges<XRTrackedImage>)copy.Invoke(null,new object[]{memory,2,memory,2,memory,2,192,Allocator.Temp}))
-                    for(int i=0;i<2;i++)
-                    {
-                        check(changes.added[i].trackableId==new TrackableId((ulong)i+1,9)&&changes.updated[i].sourceImageId==guid,"Two native image records keep their own identities without reading beyond the source array");
-                        check(Vector3.Distance(changes.added[i].pose.position,new Vector3(.2f+i,.8f,-.3f))<.00001f&&Quaternion.Angle(changes.updated[i].pose.rotation,Quaternion.Euler(90,31*i,0)*Quaternion.Euler(-90,0,0))<.08f,"Image decoding retains the measured position and converts the native XY image basis into AR Foundation XZ axes");
-                        check(changes.removed[i]==new TrackableId((ulong)i+1,9),"Removed native image records use the actual native layout");
-                    }
-                bool rejected=false;try{copy.Invoke(null,new object[]{IntPtr.Zero,0,IntPtr.Zero,0,IntPtr.Zero,0,80,Allocator.Temp});}catch(TargetInvocationException error){rejected=error.InnerException is NotSupportedException;}
-                check(rejected,"An unexpected future native ABI is rejected rather than silently decoded with the old workaround");
-            }
-            finally{System.Runtime.InteropServices.Marshal.FreeHGlobal(memory);}
-        }
-        static void VerifyRokidImageBasis(XRWorkshopCard card,Action<bool,string> check)
-        {
-            var provider=typeof(UnityEngine.XR.OpenXR.Features.RokidImageTrackingSubsystem);
-            var record=provider.GetNestedType("NativeImageRecord",BindingFlags.NonPublic);
-            var root=new GameObject("Real Rokid image basis regression");var catalog=ScriptableObject.CreateInstance<ObserverVisualCatalog>();catalog.proceduralKeys=new[]{"test-object"};
-            try
-            {
-                var sender=root.AddComponent<ExternalObserverAlignment>();sender.enabled=false;sender.referenceId="card";sender.Alignment.MinimumSeconds=0;
-                var phone=root.AddComponent<ExternalObserverAlignment>();phone.enabled=false;phone.referenceId="card";phone.Alignment.MinimumSeconds=0;
-                var item=new GameObject("Measured horizontal headset scene").AddComponent<ObservableEntity>();item.transform.SetParent(root.transform,false);item.entityId="landscape";item.visualKey="test-object";
-                var publisher=root.AddComponent<ObserverPublisher>();publisher.alignment=sender;publisher.publishSourceWorld=true;publisher.entities=new[]{item};
-                var viewer=root.AddComponent<ObserverViewer>();viewer.enabled=false;viewer.catalog=catalog;viewer.VisualFactory=new CardTestVisualFactory();viewer.alignment=phone;viewer.mode=ObserverViewMode.AlignedMixedReality;viewer.Prepare();viewer.World.InterpolationSeconds=0;
-                // Native pose actually logged on stationPro, 2026-11-14 19:59:53.
-                // Native code already reflects world handedness before this record.
-                var observedRotation=new Quaternion(-.034176f,-.061772f,-.010886f,.997446f).normalized;
-                var observedPosition=new Vector3(-.071513f,1.563433f,.358018f);
-                var receiverFromSender=new Pose(new Vector3(2,-.8f,-1),Quaternion.Euler(0,-53,0));
-                var registration=card.ImageReferences()[0];
-                void Lock(ExternalObserverAlignment target,Pose pose){target.ResetReference();for(int i=0;i<4;i++)target.Alignment.Observe(pose,i*.1f);}
-                foreach(var imageRotation in new[]{observedRotation,Quaternion.Euler(90,0,0),Quaternion.Euler(37,153,11)})
-                {
-                    var value=Activator.CreateInstance(record);record.GetField("id").SetValue(value,new TrackableId(1,1));record.GetField("source").SetValue(value,Guid.NewGuid());record.GetField("pose").SetValue(value,new Pose(observedPosition,imageRotation));record.GetField("tracking").SetValue(value,TrackingState.Tracking);
-                    var nativeImage=(XRTrackedImage)record.GetProperty("Image").GetValue(value);
-                    // Native XY plane: +X right, +Y image top, +Z into image.
-                    // AR Foundation image: +X right, +Z image top, +Y outward.
-                    var standardImage=new Pose(observedPosition,imageRotation*Quaternion.Euler(-90,0,0));
-                    Lock(sender,registration.ToReference(nativeImage.pose));Lock(phone,registration.ToReference(ObserverReferenceMaintenance.Compose(receiverFromSender,standardImage)));
-                    foreach(var sceneRotation in new[]{new Quaternion(0,.0025594342f,0,.99999672f),Quaternion.Euler(23,37,-9)})
-                    {
-                        var scene=new Pose(new Vector3(.0016178265f,1.1720028f,1.2058982f),sceneRotation);item.transform.SetPositionAndRotation(scene.position,scene.rotation);
-                        var snapshot=JsonUtility.FromJson<ObserverSnapshot>(JsonUtility.ToJson(publisher.Capture()));((Dictionary<string,ObserverSnapshot>)viewer.Snapshots)[snapshot.sourceId]=snapshot;
-                        typeof(ObserverViewer).GetMethod("Present",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(viewer,null);viewer.World.Tick(Time.unscaledTime);
-                        var actual=viewer.World.SourceFrame(publisher.SourceId).GetChild(0);var expected=ObserverReferenceMaintenance.Compose(receiverFromSender,scene);
-                        Debug.Log("ROKID_NATIVE_IMAGE_BASIS_ERROR position="+Vector3.Distance(actual.position,expected.position).ToString("R")+" angle="+Quaternion.Angle(actual.rotation,expected.rotation).ToString("R"));
-                        check(Vector3.Distance(actual.position,expected.position)<.0001f&&Quaternion.Angle(actual.rotation,expected.rotation)<.08f,"Real native Rokid image basis reconstructs the original scene pose through source-world transport and the ARCore image convention");
-                        check(Quaternion.Angle(viewer.World.SourceFrame(publisher.SourceId).rotation,receiverFromSender.rotation)<.08f,"The restored headset world origin retains its original axes instead of inheriting vertical image axes");
-                    }
-                }
             }
             finally{UnityEngine.Object.DestroyImmediate(root);UnityEngine.Object.DestroyImmediate(catalog);}
         }

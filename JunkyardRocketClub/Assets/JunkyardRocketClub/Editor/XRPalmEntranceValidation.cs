@@ -13,8 +13,34 @@ namespace JunkyardRocketClub.Editor
         sealed class PalmFixture:XRPalmPlacementSource
         {
             public bool focused=true,tracked;public XRPalmPlacementSample sample;
+            public Vector3 rightOffset;
             public bool Focused=>focused;
-            public bool TryRead(Handedness hand,out XRPalmPlacementSample value){value=sample;return tracked&&sample.hand==hand;}
+            public bool TryRead(Handedness hand,out XRPalmPlacementSample value)
+            {
+                value=sample;value.hand=hand;
+                value.position+=hand==Handedness.Left?Vector3.left*.12f:Vector3.right*.12f+rightOffset;
+                return tracked;
+            }
+        }
+        static void VerifyTwoHandHold(Action<bool,string> check)
+        {
+            var left=new XRPalmPlacementSample{hand=Handedness.Left,position=new Vector3(-.12f,.8f,.4f),normal=Vector3.up,head=new Vector3(0,1.4f,0),open=true};
+            var right=left;right.hand=Handedness.Right;right.position.x=.12f;
+            var flat=new XRPalmPlacementPair(left,right);
+            var hold=new XRPalmPlacementHold();hold.Advance(true,true,flat,0);for(int i=0;i<299;i++)hold.Advance(true,true,flat,.01f);
+            check(!hold.Confirmed&&hold.Elapsed>2.98f,"Two flat palms held for 2.99 seconds do not reveal the scene");
+            hold.Advance(true,true,flat,.01f);check(hold.Confirmed&&hold.Centre==flat.Centre,"A full three seconds confirms placement at the palms' midpoint");
+            XRPalmPlacementHold Partial(){var h=new XRPalmPlacementHold();h.Advance(true,true,flat,0);for(int i=0;i<20;i++)h.Advance(true,true,flat,.1f);return h;}
+            hold=Partial();hold.Advance(true,false,flat,.01f);check(hold.Elapsed==0&&!hold.Active,"Losing either tracked hand resets the whole hold");
+            hold=Partial();hold.Advance(false,true,flat,.01f);check(hold.Elapsed==0,"Losing application focus resets the hold");
+            var changed=right;changed.normal=Vector3.right;hold=Partial();hold.Advance(true,true,new XRPalmPlacementPair(left,changed),.01f);check(hold.Elapsed==0,"One vertical palm invalidates the pair");
+            changed=right;changed.normal=Vector3.down;hold=Partial();hold.Advance(true,true,new XRPalmPlacementPair(left,changed),.01f);check(hold.Elapsed==0,"A palm facing upward invalidates the pair");
+            changed=right;changed.open=false;hold=Partial();hold.Advance(true,true,new XRPalmPlacementPair(left,changed),.01f);check(hold.Elapsed==0,"One closed hand invalidates the pair");
+            changed=right;changed.position.y+=.08f;hold=Partial();hold.Advance(true,true,new XRPalmPlacementPair(left,changed),.01f);check(hold.Elapsed==0,"Hands at two different heights cannot confirm");
+            var movedLeft=left;movedLeft.position.x-=.04f;changed=right;changed.position.x+=.04f;
+            hold=Partial();hold.Advance(true,true,new XRPalmPlacementPair(movedLeft,changed),.01f);check(hold.Elapsed==0&&!hold.Confirmed,"Equal and opposite hand motion resets the hold even with a stationary midpoint");
+            hold=Partial();hold.Advance(true,true,new XRPalmPlacementPair(left,left),.01f);check(hold.Elapsed==0,"The same hand cannot supply both samples");
+            hold=Partial();hold.Advance(true,true,flat,1);check(hold.Elapsed==0,"A paused or stalled frame cannot fast-forward scene appearance");
         }
         [InitializeOnLoadMethod]static void RegisterPalmValidation()
         {EditorApplication.playModeStateChanged+=state=>{if(state==PlayModeStateChange.EnteredPlayMode&&SessionState.GetBool(PalmArmed,false)){SessionState.SetBool(PalmArmed,false);EditorApplication.delayCall+=RunPalmValidation;}};}
@@ -35,17 +61,7 @@ namespace JunkyardRocketClub.Editor
             try
             {
                 if(planeOnly)VerifyPlaneSelection(Check);
-                var flat=new XRPalmPlacementSample{hand=Handedness.Left,position=new Vector3(.2f,.8f,.4f),normal=Vector3.up,head=new Vector3(0,1.4f,0),open=true};
-                var hold=new XRPalmPlacementHold();hold.Advance(true,true,flat,0);for(int i=0;i<299;i++)hold.Advance(true,true,flat,.01f);
-                Check(!hold.Confirmed&&hold.Elapsed>2.98f,"A horizontal palm held for 2.99 seconds does not reveal the scene");hold.Advance(true,true,flat,.01f);Check(hold.Confirmed,"The continuous hold confirms only after a full three seconds");
-                XRPalmPlacementHold Partial(){var h=new XRPalmPlacementHold();h.Advance(true,true,flat,0);for(int i=0;i<20;i++)h.Advance(true,true,flat,.1f);return h;}
-                hold=Partial();hold.Advance(true,false,flat,.01f);Check(hold.Elapsed==0&&hold.Hand==Handedness.Invalid,"Losing the hand resets the entire hold instead of pausing it");
-                hold=Partial();hold.Advance(false,true,flat,.01f);Check(hold.Elapsed==0,"Losing application focus resets the hold");
-                var tilted=flat;tilted.normal=Vector3.right;hold=Partial();hold.Advance(true,true,tilted,.01f);Check(hold.Elapsed==0,"A vertical palm cannot complete the horizontal tabletop gesture");
-                var fist=flat;fist.open=false;hold=Partial();hold.Advance(true,true,fist,.01f);Check(hold.Elapsed==0,"A fist cannot confirm placement");
-                var moved=flat;moved.position+=Vector3.right*.04f;hold=Partial();hold.Advance(true,true,moved,.01f);Check(hold.Elapsed==0&&!hold.Confirmed,"Moving more than the stability radius starts a fresh three-second hold");
-                var other=flat;other.hand=Handedness.Right;hold=Partial();hold.Advance(true,true,other,.01f);Check(hold.Elapsed==0,"Switching hands cannot accumulate another hand's elapsed hold time");
-                hold=Partial();hold.Advance(true,true,flat,1);Check(hold.Elapsed==0,"A paused or stalled frame cannot fast-forward scene appearance");
+                VerifyTwoHandHold(Check);
                 var boot=UnityEngine.Object.FindAnyObjectByType<WorkshopBoot>();await Until(()=>boot.SceneEntrance!=null,"Palm gate did not start",8);var gate=boot.SceneEntrance;
                 var rig=UnityEngine.Object.FindAnyObjectByType<WorkshopRig>();var view=rig.view;view.transform.rotation=Quaternion.Euler(12,47,24);var cameraPosition=view.transform.position;var cameraRotation=view.transform.rotation;var originPosition=rig.NativeOrigin.transform.position;var originRotation=rig.NativeOrigin.transform.rotation;
                 var fixture=new PalmFixture();gate.Source=fixture;await Frames(12);
@@ -61,8 +77,9 @@ namespace JunkyardRocketClub.Editor
                     float scanStarted=Time.unscaledTime;await Until(()=>Time.unscaledTime-scanStarted>3.2f,"Plane scan wait",6);
                     Check(gate.PlanePlacement.RequiresPlane&&!gate.Placed&&gate.Hold.Elapsed==0,"A capable plane provider with no detected surface cannot confirm an airborne three-second palm hold");
                     Check(gate.StartupGuide.Scanning,"The existing startup guide animates surface search while no plane has been found");
-                    detected.available=true;fixture.sample.position+=Vector3.up*.10f;float hovering=Time.unscaledTime;await Until(()=>Time.unscaledTime-hovering>1.1f,"Plane contact wait",4);
-                    Check(gate.PlanePlacement.DetectedPlaneCount==1&&!gate.Placed&&gate.Hold.Elapsed==0,"Detected planes are visible before confirmation, and a hovering palm cannot start the hold; visible="+gate.PlanePlacement.DetectedPlaneCount+" placed="+gate.Placed+" hold="+gate.Hold.Elapsed+" appFocused="+Application.isFocused+" scanning="+gate.PlanePlacement.Scanning+" diagnostic="+gate.PlanePlacement.Diagnostic);
+                    detected.available=true;fixture.rightOffset=Vector3.right*.65f;float waitingForContact=Time.unscaledTime;
+                    await Until(()=>Time.unscaledTime-waitingForContact>1.1f,"Plane contact wait",4);
+                    Check(gate.PlanePlacement.DetectedPlaneCount==1&&!gate.Placed&&gate.Hold.Elapsed==0,"One palm outside the recognized surface cannot start the hold");
                     var feedback=gate.PlanePlacement.GetComponent<XRPlacementPlaneFeedback>();
                     var surfaceMeshes=feedback.VisualRoot.GetComponentsInChildren<MeshFilter>().Where(m=>m.name=="Detected surface grid").ToArray();var surfaceLines=feedback.VisualRoot.GetComponentsInChildren<LineRenderer>().Where(l=>l.name=="Detected horizontal plane").ToArray();
                     var animationBlock=new MaterialPropertyBlock();surfaceLines[0].GetPropertyBlock(animationBlock);float scanAge=animationBlock.GetFloat("_ScanTime");await Frames(10);surfaceLines[0].GetPropertyBlock(animationBlock);
@@ -73,7 +90,7 @@ namespace JunkyardRocketClub.Editor
                     var captureRotation=view.transform.rotation;view.transform.rotation=Quaternion.LookRotation(detected.plane.pose.position-view.transform.position,Vector3.up);
                     File.WriteAllText(Path.Combine(output,"plane-render-diagnostics.txt"),"camera="+view.transform.position+" forward="+view.transform.forward+" mask="+view.cullingMask+" plane="+detected.plane.pose.position+" nativeOrigin="+rig.NativeOrigin.transform.localToWorldMatrix+"\n"+string.Join("\n",surfaceMeshes.Select(m=>"mesh="+m.sharedMesh.bounds+" bounds="+m.GetComponent<Renderer>().bounds+" enabled="+m.GetComponent<Renderer>().enabled+" active="+m.gameObject.activeInHierarchy+" shader="+m.GetComponent<Renderer>().sharedMaterial.shader.name+" supported="+m.GetComponent<Renderer>().sharedMaterial.shader.isSupported+" colour="+m.GetComponent<Renderer>().sharedMaterial.color+" point="+view.WorldToViewportPoint(m.GetComponent<Renderer>().bounds.center)))+"\n"+string.Join("\n",ShaderUtil.GetShaderMessages(Resources.Load<Shader>("XRShared/PlacementPlane")).Select(m=>m.message)));
                     CaptureObserver(view,Path.Combine(output,"detected-plane.png"));view.transform.rotation=captureRotation;
-                    fixture.sample.position-=Vector3.up*.10f;
+                    fixture.rightOffset=Vector3.zero;
                 }
                 await Until(()=>gate.Hold.Elapsed>=2.5f,"Real-time palm hold did not advance",8);
                 if(planeOnly){var feedback=gate.PlanePlacement.GetComponent<XRPlacementPlaneFeedback>();Check(feedback.ContactPlane==detected.plane.id&&feedback.HoldProgress>.8f&&feedback.HoldProgress<1,"Surface contact feedback follows the original continuous three-second hold");}

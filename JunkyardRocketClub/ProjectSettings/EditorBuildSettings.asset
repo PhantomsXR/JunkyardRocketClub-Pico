@@ -15,6 +15,7 @@ EditorBuildSettings:
     path: Assets/JunkyardRocketClub/Scenes/XRAssemblyWorkshop.unity
     guid: 924289d11128f4ce08c92299bd6e1cdd
   m_configObjects:
+    Unity.XR.PXR.Settings: {fileID: 11400000, guid: be9b6f2d041c54918bb70316e6a2a6e4, type: 2}
     UnityEditor.XR.ARCore.ARCoreSettings: {fileID: 11400000, guid: 0a4537d360abe4ecdb5321e881dada3c, type: 2}
     UnityEditor.XR.ARKit.ARKitSettings: {fileID: 11400000, guid: fe40a867be5f54bf5867425bee883dc7, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

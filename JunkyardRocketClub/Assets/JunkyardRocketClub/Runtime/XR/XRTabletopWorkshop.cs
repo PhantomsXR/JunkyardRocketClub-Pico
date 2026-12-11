@@ -127,7 +127,7 @@ namespace JunkyardRocketClub
             previousPhase=Session.phase;
             if(Layout)Layout.ApplyBackdrop(Session.rig.view);
             foreach(var r in Session.GetComponentsInChildren<Renderer>(true))
-                if(!r.GetComponent<UnityEngine.UIElements.UIDocument>()&&!r.transform.IsChildOf(root.transform)&&!r.GetComponentInParent<WorkshopPart>()&&!(Spatial&&Spatial.Owns(r.transform))&&!(Workspace?.Tablet&&r.transform.IsChildOf(Workspace.Tablet)))Hide(r);
+                if(!r.GetComponent<UnityEngine.UIElements.UIDocument>()&&!r.GetComponent<XRPicoAssemblyRingVisual>()&&!r.transform.IsChildOf(root.transform)&&!r.GetComponentInParent<WorkshopPart>()&&!(Spatial&&Spatial.Owns(r.transform))&&!(Workspace?.Tablet&&r.transform.IsChildOf(Workspace.Tablet)))Hide(r);
             Session.rig.view.GetComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>().renderPostProcessing=false;
             Render(0,false);
             if(Spatial&&Console)Console.Document.gameObject.SetActive(false);
@@ -245,7 +245,8 @@ namespace JunkyardRocketClub
             }
             foreach(var t in ticks)t.transform.rotation=Layout.playSpaceAnchor.rotation*Quaternion.Euler(90,0,0);
             previousPhase=Session.phase;
-            if(Layout)Layout.ApplyBackdrop(Session.rig.view);refresh+=Time.unscaledDeltaTime;if(refresh>=.12f){refresh=0;Console?.Refresh();}
+            if(Layout&&!(XRDisplayPolicy.PicoDevice&&Relocation&&Relocation.Active))Layout.ApplyBackdrop(Session.rig.view);
+            refresh+=Time.unscaledDeltaTime;if(refresh>=.12f){refresh=0;Console?.Refresh();}
         }
         public async void HostRoom()
         {if(Club.Friends.Active||joining)return;joining=true;try{await Club.Friends.Enter(true,null,"XR 玩家",null,HeightMatchMode.HeightChallenge);LastError=null;}catch(Exception e){LastError=e.Message;}finally{joining=false;}if(Console)Console?.Refresh();}

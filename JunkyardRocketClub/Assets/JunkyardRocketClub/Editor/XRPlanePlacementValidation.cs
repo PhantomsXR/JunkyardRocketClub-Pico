@@ -3,7 +3,9 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Threading.Tasks;
+using Unity.XR.OpenXR.Features.PICOSupport;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.XR.ARSubsystems;
@@ -20,21 +22,24 @@ namespace JunkyardRocketClub.Editor
         static void ValidatePlanePlacement(string id)
         {
             if(EditorApplication.isPlaying)throw new InvalidOperationException("Stop Play Mode before validating plane placement.");
-            var snapshot=XRRokidSetup.Capture();var settings=OpenXRSettings.GetSettingsForBuildTargetGroup(BuildTargetGroup.Android);
+            var snapshot=XRAndroidFeatures.Capture();var settings=OpenXRSettings.GetSettingsForBuildTargetGroup(BuildTargetGroup.Android);
             try
             {
-                XRRokidSetup.ApplyRokid();var rokid=XRRokidSetup.Capture();
-                bool rokidReady=rokid.features.Any(f=>f.enabled&&f.type.EndsWith(".RokidARFoundationFeature"))&&!settings.GetFeature<ARPlaneFeature>().enabled;
-                XRRokidSetup.RestoreQuest();XRQuestPassthroughSetup.EnsurePlaneSupport(settings);var quest=XRRokidSetup.Capture();
-                bool questReady=settings.GetFeature<ARPlaneFeature>().enabled&&!quest.features.Any(f=>f.enabled&&f.type.EndsWith(".RokidARFoundationFeature"));
-                if(!rokidReady||!questReady)throw new InvalidOperationException("Device-specific plane feature configuration is incomplete.");
+                XRPicoSetup.Apply();
+                var pico=XRAndroidFeatures.Capture();
+                bool picoReady=XRPicoSetup.FeaturesEnabled&&settings.GetFeature<PICOSceneCapture>().enabled&&
+                    !settings.GetFeature<ARPlaneFeature>().enabled;
+                XRAndroidFeatures.RestoreQuest();XRQuestPassthroughSetup.EnsurePlaneSupport(settings);var quest=XRAndroidFeatures.Capture();
+                bool questReady=settings.GetFeature<ARPlaneFeature>().enabled&&!settings.GetFeature<PICOSceneCapture>().enabled&&
+                    !XRPicoSetup.FeaturesEnabled;
+                if(!picoReady||!questReady)throw new InvalidOperationException("Device-specific plane feature configuration is incomplete.");
                 string folder=Path.GetFullPath(Path.Combine(Application.dataPath,"../../Design/XRPlanePlacement"));Directory.CreateDirectory(folder);
-                File.WriteAllText(Path.Combine(folder,"provider-configuration.json"),JsonUtility.ToJson(new PlaneProviderConfiguration{passed=true,rokid=rokid,quest=quest},true));
+                File.WriteAllText(Path.Combine(folder,"provider-configuration.json"),JsonUtility.ToJson(new PlaneProviderConfiguration{passed=true,pico=pico,quest=quest},true));
             }
-            finally{XRRokidSetup.Restore(snapshot);}
+            finally{XRAndroidFeatures.Restore(snapshot);}
             SessionState.SetBool("JRC.XR.PlanePlacementOnly",true);ValidatePalmEntrance(id);
         }
-        [Serializable]sealed class PlaneProviderConfiguration {public bool passed;public XRRokidSetup.FeatureSnapshot rokid,quest;}
+        [Serializable]sealed class PlaneProviderConfiguration {public bool passed;public XRAndroidFeatures.FeatureSnapshot pico,quest;}
         sealed class PlacementPlaneFixture:IXRPlacementPlaneSource
         {
             public bool available=true;public XRPlacementPlane plane;
@@ -43,6 +48,7 @@ namespace JunkyardRocketClub.Editor
         static XRPlacementPlane TestPlane(Vector3 point,ulong id)=>new XRPlacementPlane{id=new TrackableId(id,1),pose=new Pose(point,Quaternion.identity),tracking=true,boundary=new[]{new Vector2(-.6f,-.6f),new Vector2(.6f,-.6f),new Vector2(.6f,.6f),new Vector2(-.6f,.6f)}};
         static void VerifyPlaneSelection(Action<bool,string> check)
         {
+            VerifyPicoTabletop(check);
             var fallback=new Pose(new Vector3(.3f,.82f,.4f),Quaternion.Euler(0,47,0));var head=new Vector3(0,1.5f,0);var table=TestPlane(new Vector3(.3f,.90f,.4f),1);
             var set=new XRPlacementPlaneSet();
             bool Resolve(out Pose result,float time=1)=>set.TryResolve(fallback,head,time,out result,out _);
@@ -69,7 +75,65 @@ namespace JunkyardRocketClub.Editor
             Stable(table);set.Observe(new[]{lost},1.1f);check(!Resolve(out result,1.1f),"An explicit tracking loss invalidates previously stable data immediately");
             Stable(table);set.Observe(Array.Empty<XRPlacementPlane>(),1.1f);check(!Resolve(out result,1.1f),"A plane absent from the current provider snapshot is rejected immediately");
             var concave=table;concave.boundary=new[]{new Vector2(-.6f,-.6f),new Vector2(.6f,-.6f),new Vector2(.6f,-.1f),new Vector2(-.1f,-.1f),new Vector2(-.1f,.6f),new Vector2(-.6f,.6f)};Reject(concave,"Concave plane boundaries use polygon containment rather than their bounding rectangle");
+            VerifyPlaneFill(concave.boundary,check);
             var rotated=TestPlane(new Vector3(.3f,.9f,.4f),5);rotated.pose.rotation=Quaternion.Euler(0,70,0);Stable(rotated);check(Resolve(out result)&&Mathf.Abs(result.position.y-.9f)<.0001f,"World-space plane poses support translated and rotated XR tracking frames");
+        }
+        static void VerifyPlaneFill(Vector2[] boundary,Action<bool,string> check)
+        {
+            const BindingFlags methods=BindingFlags.NonPublic|BindingFlags.Static;
+            var feedback=typeof(XRPlacementPlaneFeedback);
+            var triangles=new List<int>();
+            feedback.GetMethod("Triangulate",methods).Invoke(null,new object[]{boundary,new List<int>(),triangles});
+            float area=0;
+            for(int i=0;i<triangles.Count;i+=3)
+            {
+                var a=boundary[triangles[i+1]]-boundary[triangles[i]];
+                var b=boundary[triangles[i+2]]-boundary[triangles[i]];
+                area+=Mathf.Abs(a.x*b.y-a.y*b.x)*.5f;
+            }
+            check(triangles.Count==12&&Mathf.Abs(area-.95f)<.0001f,"The dot mesh covers the whole detected polygon and excludes its concave notch");
+            var strip=new[]{new Vector2(-1,-.1f),new Vector2(1,-.1f),new Vector2(1,.1f),new Vector2(-1,.1f)};
+            float reach=(float)feedback.GetMethod("FillDistance",methods).Invoke(null,new object[]{strip,Vector2.left,Vector2.right});
+            check(Mathf.Abs(reach-Mathf.Sqrt(1.01f))<.0001f,"Two waves reach the edge between the palms as well as the corners");
+        }
+        static void VerifyPicoTabletop(Action<bool,string> check)
+        {
+            var adapter=typeof(XRPlacementPlaneSet).Assembly.GetType("JunkyardRocketClub.XRPicoTabletopScanner");
+            var convert=adapter.GetMethod("TryCreateTabletop",BindingFlags.NonPublic|BindingFlags.Static);
+            var rig=new GameObject("Pico tracking space fixture");
+            try
+            {
+                var space=rig.transform;
+                space.SetPositionAndRotation(new Vector3(4,.2f,-3),Quaternion.Euler(0,70,0));
+                var uuid=Guid.NewGuid();
+                var anchor=new Pose(new Vector3(.1f,.6f,.3f),Quaternion.Euler(0,30,0));
+                var box=new Pose(new Vector3(.2f,.12f,-.4f),Quaternion.Euler(0,25,0));
+                var size=new Vector3(1.2f,.1f,.8f);
+                bool Create(Pose pose,Vector3 extent,out XRPlacementPlane plane)
+                {
+                    object[] args={space,uuid,anchor,pose,extent,null};
+                    bool success=(bool)convert.Invoke(null,args);
+                    plane=(XRPlacementPlane)args[5];
+                    return success;
+                }
+                check(Create(box,size,out var table),"A captured Pico table produces a valid tabletop observation");
+                var expected=space.TransformPoint(anchor.position+anchor.rotation*new Vector3(.2f,.17f,.4f));
+                check(Vector3.Distance(table.pose.position,expected)<.0001f&&
+                      Quaternion.Angle(table.pose.rotation,Quaternion.Euler(0,75,0))<.05f&&
+                      table.boundary[2]==new Vector2(.6f,.4f),
+                    "Pico Box3D converts raw OpenXR handedness, tabletop height, footprint and tracking origin");
+                check(Create(box,size,out var repeat)&&repeat.id==table.id,"The same Pico UUID preserves the table identity between queries");
+                var fallback=new Pose(table.pose.position-Vector3.up*.02f,Quaternion.Euler(0,42,0));
+                var samples=new XRPlacementPlaneSet();
+                for(int i=0;i<=10;i++)samples.Observe(new[]{table},i*.1f);
+                check(samples.TryResolve(fallback,expected+Vector3.up*.65f,1,out var resolved,out _)&&
+                      Mathf.Approximately(resolved.position.y,expected.y)&&resolved.rotation==fallback.rotation,
+                    "A stable Pico observation corrects height through the original palm placement logic");
+                check(!Create(new Pose(box.position,Quaternion.Euler(20,0,0)),size,out _)&&
+                      !Create(box,new Vector3(float.NaN,.1f,.8f),out _),
+                    "Pico discards tilted and invalid captured geometry");
+            }
+            finally{UnityEngine.Object.DestroyImmediate(rig);}
         }
         static async Task VerifyPlaneRelocation(WorkshopSession s,PalmFixture palm,PlacementPlaneFixture planes,Action<bool,string> check)
         {

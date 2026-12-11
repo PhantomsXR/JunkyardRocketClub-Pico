@@ -66,19 +66,24 @@ namespace JunkyardRocketClub
             yield return w*SafeViewport+matrix.GetRow(0);yield return w*SafeViewport-matrix.GetRow(0);
             yield return w*SafeViewport+matrix.GetRow(1);yield return w*SafeViewport-matrix.GetRow(1);yield return w;
         }
-        // A passive edge cue uses the intersection of both eyes, including lens
-        // offsets. It never moves the target window or changes a camera matrix.
-        public static bool TryWindowGuide(IReadOnlyList<View> views,Pose head,Vector3 target,out Vector3 position,out Vector2 direction)
+        internal static bool TryTargetVisible(IReadOnlyList<View> views,Vector3 target,float limit,out bool visible)
         {
-            position=Vector3.zero;direction=Vector2.zero;if(views==null||views.Count==0||!float.IsFinite(target.sqrMagnitude))return false;
-            bool visible=true;
+            visible=false;if(views==null||views.Count==0||!float.IsFinite(target.sqrMagnitude))return false;
+            bool inside=true;
             foreach(var eye in views)
             {
                 if(!Valid(eye.projection)||!ValidView(eye.view))return false;
                 var clip=eye.projection*eye.view*new Vector4(target.x,target.y,target.z,1);
-                visible&=clip.w>0&&Mathf.Abs(clip.x/clip.w)<SafeViewport&&Mathf.Abs(clip.y/clip.w)<SafeViewport;
+                inside&=clip.w>0&&Mathf.Abs(clip.x/clip.w)<limit&&Mathf.Abs(clip.y/clip.w)<limit;
             }
-            if(visible)return false;
+            visible=inside;
+            return true;
+        }
+        // The cue uses the common area of both eyes, including lens offsets.
+        public static bool TryWindowGuide(IReadOnlyList<View> views,Pose head,Vector3 target,out Vector3 position,out Vector2 direction)
+        {
+            position=Vector3.zero;direction=Vector2.zero;
+            if(!TryTargetVisible(views,target,SafeViewport,out bool visible)||visible)return false;
             var right=head.rotation*Vector3.right;var up=head.rotation*Vector3.up;var forward=head.rotation*Vector3.forward;
             var center=head.position+forward*.65f;
             var bounds=new List<Vector3>();
@@ -103,7 +108,8 @@ namespace JunkyardRocketClub
             if(polygon.Count==0)return false;
             var middle=Vector2.zero;foreach(var p in polygon)middle+=p;middle/=polygon.Count;
             var delta=target-head.position;float depth=Vector3.Dot(delta,forward);
-            var aim=depth>.001f?new Vector2(Vector3.Dot(delta,right),Vector3.Dot(delta,up))*(.65f/depth):middle+new Vector2(Vector3.Dot(delta,right)>=0?1:-1,0);
+            float side=Vector3.Dot(delta,right);
+            var aim=depth>.001f?new Vector2(side,Vector3.Dot(delta,up))*(.65f/depth):middle+new Vector2(side>=0?1:-1,0);
             var ray=aim-middle;if(ray.sqrMagnitude<.000001f)ray=Vector2.up;ray.Normalize();
             var cue=middle;
             // Up/down guidance remains vertically central; left/right cues may

@@ -48,14 +48,11 @@ namespace JunkyardRocketClub.Editor
                 else if(job.command=="validate-weather"){XRWeatherAssets.Ensure();SessionState.SetBool("JRC.XR.WeatherOnly",true);ValidateToolkitUI(job.id);}
                 else if(job.command=="status")Write(job,true,EditorSceneManager.GetActiveScene().path);
                 else if(job.command=="build-profile-status"){XRBuildProfiles.ApplyCurrent();var profile=UnityEditor.Build.Profile.BuildProfile.GetActiveBuildProfile();Write(job,true,"Role="+XRBuildProfiles.Current+"; profile="+(profile?profile.name:"Global")+"; macros="+(profile?string.Join(",",profile.scriptingDefines):"")+"; bundle="+PlayerSettings.GetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget.Android));}
-                else if(job.command=="rokid-activate"){XRRokidSetup.EnsureBaseline();UnityEditor.Build.Profile.BuildProfile.SetActiveBuildProfile(AssetDatabase.LoadAssetAtPath<UnityEditor.Build.Profile.BuildProfile>(XRRokidSetup.ProfilePath));UnityEditor.Compilation.CompilationPipeline.RequestScriptCompilation();Write(job,true,"Activated the Rokid OpenXR profile; no build");}
-                else if(job.command=="rokid-status"){WriteRokidStatus(job);}
                 else if(job.command=="rokid-launch-probe"){ProbeRokidLaunchSave(job);}
                 else if(job.command=="validate-rokid-launch-scale"){SessionState.SetBool("JRC.XR.RokidLaunchScaleOnly",true);ValidateToolkitUI(job.id);}
                 else if(job.command=="capture-mr-room-phases"){SessionState.SetBool("JRC.XR.CaptureMRRoomPhasesOnly",true);SessionState.SetBool("JRC.XR.MRRoomPhasesOnly",true);ValidateToolkitUI(job.id);}
                 else if(job.command=="validate-mr-room-phases"){SessionState.SetBool("JRC.XR.MRRoomPhasesOnly",true);ValidateToolkitUI(job.id);}
                 else if(job.command=="validate-rokid-menu-fov"){SessionState.SetBool("JRC.XR.RokidMenuFovOnly",true);ValidateToolkitUI(job.id);}
-                else if(job.command=="validate-rokid-openxr"){SessionState.SetBool("JRC.XR.RokidOnly",true);ValidateToolkitUI(job.id);}
                 else if(job.command=="validate-brief-notifications"){SessionState.SetBool("JRC.XR.BriefNotificationsOnly",true);ValidateToolkitUI(job.id);}
                 else if(job.command=="probe-small-bottle"||job.command=="validate-small-bottle"){SessionState.SetBool("JRC.XR.SmallBottleVerify",job.command=="validate-small-bottle");SessionState.SetBool("JRC.XR.SmallBottleOnly",true);SessionState.SetBool("JRC.XR.LiquidTaskOnly",true);ValidateToolkitUI(job.id);}
                 else if(job.command=="probe-liquid-task"||job.command=="validate-liquid-task"){SessionState.SetBool("JRC.XR.LiquidTaskBaseline",job.command=="probe-liquid-task");SessionState.SetBool("JRC.XR.LiquidTaskOnly",true);ValidateToolkitUI(job.id);}
@@ -130,7 +127,6 @@ namespace JunkyardRocketClub.Editor
                 else if(job.command=="prepare-hand-visuals"){PrepareHandVisualMeshes();Write(job,true,"Smooth native hand visual meshes baked; source prefabs, tracking and colliders preserved; no build");}
                 else if(job.command=="profile-ui-baseline"||job.command=="profile-ui-response"){ProfileXRUI(job.id,job.command);}
                 else if(job.command=="restore-observer-ios-quality"){XRObserverIOSBuilder.RestoreQuality();Write(job,true,"Restored every original quality pipeline and anti-aliasing setting");}
-                else if(job.command=="restore-observer-card-library"){XRObserverSetup.RestoreRokidCardData();Write(job,true,"Restored serialized Rokid card library after AR Foundation export cleanup");}
                 else if(job.command=="build-ios-observer"){XRObserverIOSBuilder.Start();Write(job,true,"iOS observer export queued; progress: Builds/Observer/ios-export-report.json");}
                 else if(job.command=="validate-phone-observer"){ValidateObserver(job.id);}
                 else if(job.command=="validate-workshop-card"){XRWorkshopCardValidation.Run();Write(job,true,"Card calibration, physical world alignment, native anchor policy and acquisition verified; no build");}

@@ -61,6 +61,8 @@ namespace JunkyardRocketClub.Multiplayer
             const string device = "quest";
 #elif JRC_ROKID
             const string device = "rokid";
+#elif JRC_PICO
+            const string device = "pico";
 #else
             string device = tabletop ? "xr" : WorkshopPlatform.TouchControls ? "mobile" : "desktop";
 #endif

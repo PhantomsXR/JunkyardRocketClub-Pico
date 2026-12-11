@@ -54,7 +54,10 @@ namespace JunkyardRocketClub
             session=world.gameObject.AddComponent<WorkshopSession>();session.DedicatedTabletop=xrTabletop;session.enabled=!xrTabletop;session.feedback=world.gameObject.AddComponent<FeedbackDirector>();
             if(heightProgression){session.heightWorkshop=world.gameObject.AddComponent<HeightWorkshop>();session.heightWorkshop.session=session;if(xrTabletop)session.heightWorkshop.enabled=false;}
             session.rig=preparedRig?preparedRig:CreateRig();session.rig.heightWorkshop=session.heightWorkshop;session.rig.enabled=true;
-            var camera=session.rig.view;camera.clearFlags=CameraClearFlags.Skybox;camera.backgroundColor=new Color(.72f,.83f,.84f);camera.allowHDR=true;
+            var camera=session.rig.view;
+            bool picoPlacement=xrTabletop&&XRDisplayPolicy.PicoDevice&&!Application.isEditor;
+            if(picoPlacement)XRPassthrough.ConfigurePicoCamera(camera);
+            else{camera.clearFlags=CameraClearFlags.Skybox;camera.backgroundColor=new Color(.72f,.83f,.84f);camera.allowHDR=true;}
             var sky=runtimeSky=Instantiate(assets.skyMaterial);sky.name="Lakeside daylight sky";RenderSettings.skybox=sky;
             RenderSettings.ambientMode=AmbientMode.Trilight;RenderSettings.ambientSkyColor=new Color(.48f,.65f,.78f);RenderSettings.ambientEquatorColor=new Color(.52f,.59f,.57f);RenderSettings.ambientGroundColor=new Color(.25f,.28f,.22f);
             RenderSettings.fog=true;RenderSettings.fogMode=FogMode.Linear;RenderSettings.fogColor=new Color(.72f,.82f,.87f);RenderSettings.fogStartDistance=24;RenderSettings.fogEndDistance=110;
@@ -69,7 +72,7 @@ namespace JunkyardRocketClub
             var grading=volume.profile.Add<ColorAdjustments>();grading.contrast.Override(5);grading.saturation.Override(2);grading.postExposure.Override(.04f);
             var bloom=volume.profile.Add<Bloom>();bloom.threshold.Override(1.25f);bloom.intensity.Override(session.rig.touch?0:.12f);bloom.scatter.Override(.55f);
             if(session.rig.desktop){var depth=volume.profile.Add<DepthOfField>();depth.mode.Override(DepthOfFieldMode.Gaussian);depth.gaussianStart.Override(8);depth.gaussianEnd.Override(45);depth.gaussianMaxRadius.Override(.65f);}
-            var cameraData=camera.GetUniversalAdditionalCameraData();cameraData.renderPostProcessing=true;if(session.rig.desktop){cameraData.antialiasing=AntialiasingMode.SubpixelMorphologicalAntiAliasing;cameraData.antialiasingQuality=AntialiasingQuality.High;}
+            var cameraData=camera.GetUniversalAdditionalCameraData();cameraData.renderPostProcessing=!picoPlacement;if(session.rig.desktop){cameraData.antialiasing=AntialiasingMode.SubpixelMorphologicalAntiAliasing;cameraData.antialiasingQuality=AntialiasingQuality.High;}
             if(xrTabletop){Mark("core-and-lighting");SceneEntrance.Loading("正在准备场地…");yield return null;watch.Restart();}
             if(environmentInstance)environmentInstance.transform.SetParent(world,true);else environmentInstance=Instantiate(assets.environmentPrefab,world);
             FixLaunchSurface();

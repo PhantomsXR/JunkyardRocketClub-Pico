@@ -53,6 +53,22 @@ namespace JunkyardRocketClub.Editor
                 }
                 check(!XRUIFieldOfView.TryWindowGuide(stereo,Pose.identity,new Vector3(0,0,.5f),out _,out _),"A window already in view needs no extra guidance");
                 check(!XRUIFieldOfView.TryWindowGuide(Array.Empty<XRUIFieldOfView.View>(),Pose.identity,Vector3.up,out _,out _),"Unavailable projection data cannot place a misleading edge cue");
+                var symmetric=Matrix4x4.Perspective(70,1,.05f,100);
+                var eyes=new[]{new XRUIFieldOfView.View(symmetric,Eye(-.032f)),new XRUIFieldOfView.View(symmetric,Eye(.032f))};
+                var picoGuide=new XRCenteredWindowGuide();picoGuide.Reset();
+                var offscreenTarget=new Vector3(-1,0,.65f);
+                var leftArrow=picoGuide.UpdateAim(offscreenTarget,.01f);
+                var transitionArrow=picoGuide.UpdateAim(new Vector3(1,0,.65f),.01f);
+                check(XRCenteredWindowGuide.LocalPosition==Vector3.forward*.65f&&leftArrow.x<-.9f&&transitionArrow.x<0,
+                    "Pico's cue uses a fixed headset-local center and smooths changes in direction");
+                var nearEdge=new Vector3(.33f,0,.65f);
+                check(!picoGuide.UpdateVisibility(eyes,offscreenTarget,1)&&!picoGuide.UpdateVisibility(eyes,nearEdge,1.08f)&&
+                    !picoGuide.UpdateVisibility(eyes,offscreenTarget,1.13f)&&picoGuide.UpdateVisibility(eyes,offscreenTarget,1.26f)&&
+                    picoGuide.UpdateVisibility(eyes,nearEdge,1.3f)&&picoGuide.UpdateVisibility(null,nearEdge,1.31f),
+                    "A transient frustum crossing or missing stereo sample cannot flicker Pico's guide");
+                var insideTarget=new Vector3(.26f,0,.65f);
+                check(picoGuide.UpdateVisibility(eyes,insideTarget,1.36f)&&!picoGuide.UpdateVisibility(eyes,insideTarget,1.49f),
+                    "Pico hides the guide when the anchored window is stably back in view");
                 float pixel=.32f*.82f*.7f/500;var center=new Vector3(0,-.10f,.48f);var authored=new Vector2(640,560);
                 var fit=XRUIFieldOfView.FitWindowPose(stereo,center,Vector3.right*pixel,Vector3.up*pixel,authored,.012f/(44*pixel),true);
                 check(fit.inside&&Inside(authored,fit.center,Vector3.right*pixel*fit.scale,Vector3.up*pixel*fit.scale,stereo),"Measured asymmetric native frusta fit all four corners of the FULL document in BOTH eyes");
@@ -74,7 +90,8 @@ namespace JunkyardRocketClub.Editor
                 check(Vector3.Distance(head.transform.position,window.Transform.position)<.60f&&Mathf.Abs(Vector3.Dot(window.Transform.right,Vector3.up))<.0001f,"The raised window stays in direct-touch reach and has no roll");
                 CaptureUsabilityDetail(s,"01-raised-help",window.Transform.position,-window.Transform.forward*.46f,folder,40);
                 var openingHead=new Pose(head.transform.position,head.transform.rotation);var anchorBeforeGuide=new Pose(window.Transform.position,window.Transform.rotation);
-                head.transform.rotation=openingHead.rotation*Quaternion.Euler(-65,0,0);await Frames(12);
+                head.transform.rotation=openingHead.rotation*Quaternion.Euler(-65,0,0);
+                await Until(()=>ui.WindowGuide?.Visible==true,"Offscreen window did not show its guide",2);
                 var guide=ui.WindowGuide;
                 check(guide!=null&&guide.Visible&&guide.Passive&&guide.Targets.Count==0&&guide.Root.Query<Label>().ToList().Count==1&&guide.Root.Q<Label>("window-direction-caption").text==ClubLocale.Translate("向下看窗口"),"Looking away shows one readable direction caption and a passive arrow");
                 check(!guide.Document.GetComponent<BoxCollider>().enabled&&!guide.Document.GetComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable>().enabled,"Window guidance cannot take the hand's UI interaction hotspot");
@@ -82,7 +99,8 @@ namespace JunkyardRocketClub.Editor
                 XRUIFieldOfView.TryRead(head,views,out _);
                 foreach(var eye in views){var p=guide.Transform.position;var clip=eye.projection*eye.view*new Vector4(p.x,p.y,p.z,1);check(Mathf.Abs(clip.y/clip.w)<.06f,"The requested arrow sits near the vertical center, not the optical edge");}
                 CaptureRokidMenuProjection(s,views[0],Path.Combine(folder,"04-window-edge-guide.png"));
-                head.transform.SetPositionAndRotation(openingHead.position,openingHead.rotation);await Frames(12);check(!guide.Visible,"Finding the window automatically hides its direction cue");
+                head.transform.SetPositionAndRotation(openingHead.position,openingHead.rotation);
+                await Until(()=>!guide.Visible,"Finding the window did not hide its guide",2);
                 var frozen=new Pose(window.Transform.position,window.Transform.rotation);var size=window.Size;var scale=window.Transform.localScale;
                 head.transform.SetPositionAndRotation(pose.position+new Vector3(.12f,.04f,0),pose.rotation*Quaternion.Euler(8,18,0));await Frames(12);
                 check(window.Size==size&&window.Transform.localScale==scale&&window.Transform.position==frozen.position&&Quaternion.Angle(window.Transform.rotation,frozen.rotation)<.001f,"Head motion never makes an open window follow, resize, or zoom");

@@ -18,17 +18,18 @@ namespace JunkyardRocketClub.Editor
     [InitializeOnLoad]
     public static class XRBuildProfiles
     {
-        public enum Role { Unmanaged,Quest,Rokid,ObserverAndroid,ObserverIOS }
+        public enum Role { Unmanaged,Quest,ObserverAndroid=3,ObserverIOS,Pico }
         public const string QuestProfile="Assets/Settings/Build Profiles/XR Tabletop Quest.asset";
         const string SharedStatePath="Library/JRCObserverSharedSettings.json";
-        static readonly string[] RoleSymbols={"JRC_XR","JRC_QUEST","JRC_ROKID","JRC_SPECTATOR"};
+        static readonly string[] RoleSymbols={"JRC_XR","JRC_QUEST","JRC_ROKID","JRC_SPECTATOR","JRC_PICO"};
         static bool pending=true,applying;
         public static Role Current=>Identify(BuildProfile.GetActiveBuildProfile());
-        public static bool IsHeadset=>Current==Role.Quest||Current==Role.Rokid;
+        public static bool IsHeadset=>Current is Role.Quest or Role.Pico;
         public static bool IsObserver(Role role)=>role==Role.ObserverAndroid||role==Role.ObserverIOS;
         static XRBuildProfiles()
         {
             BuildProfile.activeProfileChanged+=(_,__)=>pending=true;
+            EditorUserBuildSettings.activeBuildTargetChanged+=()=>pending=true;
             EditorApplication.update+=Update;
             EditorApplication.quitting+=RestoreSharedSettings;
         }
@@ -43,24 +44,23 @@ namespace JunkyardRocketClub.Editor
             if(!profile)return Role.Unmanaged;
             string path=AssetDatabase.GetAssetPath(profile);
             if(path==QuestProfile)return Role.Quest;
-            if(path==XRRokidSetup.ProfilePath)return Role.Rokid;
+            if(path==XRPicoSetup.ProfilePath)return Role.Pico;
             if(path==XRObserverSetup.AndroidProfile)return Role.ObserverAndroid;
             if(path==XRObserverSetup.IOSProfile)return Role.ObserverIOS;
             return Role.Unmanaged;
         }
         public static string PathFor(Role role)=>role switch {
-            Role.Quest=>QuestProfile,Role.Rokid=>XRRokidSetup.ProfilePath,
+            Role.Quest=>QuestProfile,Role.Pico=>XRPicoSetup.ProfilePath,
             Role.ObserverAndroid=>XRObserverSetup.AndroidProfile,Role.ObserverIOS=>XRObserverSetup.IOSProfile,
             _=>throw new ArgumentOutOfRangeException(nameof(role))};
         public static string[] Symbols(Role role)=>role switch {
-            Role.Quest=>new[]{"JRC_XR","JRC_QUEST"},Role.Rokid=>new[]{"JRC_XR","JRC_ROKID"},
+            Role.Quest=>new[]{"JRC_XR","JRC_QUEST"},
+            Role.Pico=>new[]{"JRC_XR","JRC_PICO"},
             Role.ObserverAndroid or Role.ObserverIOS=>new[]{"JRC_SPECTATOR"},_=>Array.Empty<string>()};
         public static string SceneFor(Role role)=>IsObserver(role)?XRObserverSetup.Scene:XRHologramEditor.AssemblyScene;
         public static bool AllowsScene(Role role,string path)=>IsObserver(role)?path==XRObserverSetup.Scene:path==XRHologramEditor.AssemblyScene||path==XRTabletopEditor.Scene;
         [MenuItem("Junkyard Rocket Club/Build Target/Quest headset (no build)")]
         public static void Quest()=>Activate(Role.Quest);
-        [MenuItem("Junkyard Rocket Club/Build Target/Rokid headset (no build)")]
-        public static void Rokid()=>Activate(Role.Rokid);
         [MenuItem("Junkyard Rocket Club/Build Target/Android observer (no build)")]
         public static void AndroidObserver()=>Activate(Role.ObserverAndroid);
         [MenuItem("Junkyard Rocket Club/Build Target/iOS observer (no build)")]
@@ -85,25 +85,26 @@ namespace JunkyardRocketClub.Editor
             try
             {
                 var role=Current;
-                if(!IsObserver(role))RestoreSharedSettings();
+                if(role==Role.Pico&&EditorUserBuildSettings.activeBuildTarget!=BuildTarget.Android)return;
+                if(!IsObserver(role)&&role!=Role.Pico)RestoreSharedSettings();
                 else
                 {
                     if(File.Exists(SharedStatePath)&&JsonUtility.FromJson<SharedState>(File.ReadAllText(SharedStatePath)).owner!=role)RestoreSharedSettings();
                     if(!File.Exists(SharedStatePath))File.WriteAllText(SharedStatePath,JsonUtility.ToJson(Capture(role),true));
-                    ConfigureObserver(role);
+                    if(role!=Role.Pico)ConfigureObserver(role);
+                    else
+                    {
+                        if(PlayerSettings.Android.minSdkVersion!=AndroidSdkVersions.AndroidApiLevel29)
+                            PlayerSettings.Android.minSdkVersion=AndroidSdkVersions.AndroidApiLevel29;
+                        if(!PlayerSettings.preserveFramebufferAlpha)PlayerSettings.preserveFramebufferAlpha=true;
+                    }
                 }
+                if(role!=Role.Pico&&XRPicoSetup.FeaturesEnabled)
+                    XRAndroidFeatures.RestoreQuest();
                 if(role==Role.Unmanaged)return;
                 XRObserverSetup.ApplyProfile();
-                if(role==Role.Rokid)
-                {
-                    var enabled=XRRokidSetup.Capture().features.Where(f=>f.enabled).Select(f=>f.type.Split('.').Last()).ToArray();
-                    if(!XRRokidSetup.RokidFeatures.All(enabled.Contains)||enabled.Any(f=>!XRRokidSetup.RokidFeatures.Contains(f)&&!XRRokidSetup.OptionalRokidFeatures.Contains(f)))XRRokidSetup.ApplyRokid();
-                }
-                else if(role==Role.Quest)
-                {
-                    if(XRRokidSetup.Capture().features.Any(f=>f.enabled&&f.type.Split('.').Last().StartsWith("Rokid",StringComparison.Ordinal)))XRRokidSetup.RestoreQuest();
-                    XRQuestPassthroughSetup.Ensure();
-                }
+                if(role==Role.Pico)XRPicoSetup.Apply();
+                else if(role==Role.Quest)XRQuestPassthroughSetup.Ensure();
             }
             finally{applying=false;}
         }
@@ -112,7 +113,7 @@ namespace JunkyardRocketClub.Editor
         {
             public Role owner;public string product,androidId,iosId,pipeline,iosMinimum,iosCamera;
             public int androidMin,androidTarget,architecture,androidBackend,iosBackend,androidStripping,iosStripping,iosSdk;
-            public bool androidAuto,iosAuto;public int[] androidApis,iosApis;public Tier[] tiers;
+            public bool androidAuto,iosAuto,preserveFramebufferAlpha;public int[] androidApis,iosApis;public Tier[] tiers;
         }
         static string GuidFor(UnityEngine.Object asset)=>asset?AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(asset)):"";
         static RenderPipelineAsset Pipeline(string guid)=>string.IsNullOrEmpty(guid)?null:AssetDatabase.LoadAssetAtPath<RenderPipelineAsset>(AssetDatabase.GUIDToAssetPath(guid));
@@ -124,7 +125,7 @@ namespace JunkyardRocketClub.Editor
                 androidMin=(int)PlayerSettings.Android.minSdkVersion,androidTarget=(int)PlayerSettings.Android.targetSdkVersion,architecture=(int)PlayerSettings.Android.targetArchitectures,
                 androidBackend=(int)PlayerSettings.GetScriptingBackend(NamedBuildTarget.Android),iosBackend=(int)PlayerSettings.GetScriptingBackend(NamedBuildTarget.iOS),
                 androidStripping=(int)PlayerSettings.GetManagedStrippingLevel(NamedBuildTarget.Android),iosStripping=(int)PlayerSettings.GetManagedStrippingLevel(NamedBuildTarget.iOS),
-                androidAuto=PlayerSettings.GetUseDefaultGraphicsAPIs(BuildTarget.Android),iosAuto=PlayerSettings.GetUseDefaultGraphicsAPIs(BuildTarget.iOS),
+                androidAuto=PlayerSettings.GetUseDefaultGraphicsAPIs(BuildTarget.Android),iosAuto=PlayerSettings.GetUseDefaultGraphicsAPIs(BuildTarget.iOS),preserveFramebufferAlpha=PlayerSettings.preserveFramebufferAlpha,
                 androidApis=PlayerSettings.GetGraphicsAPIs(BuildTarget.Android).Select(a=>(int)a).ToArray(),iosApis=PlayerSettings.GetGraphicsAPIs(BuildTarget.iOS).Select(a=>(int)a).ToArray(),
                 iosMinimum=PlayerSettings.iOS.targetOSVersionString,iosCamera=PlayerSettings.iOS.cameraUsageDescription,iosSdk=(int)PlayerSettings.iOS.sdkVersion,
                 pipeline=GuidFor(GraphicsSettings.defaultRenderPipeline),tiers=new Tier[levels.arraySize]};
@@ -150,6 +151,7 @@ namespace JunkyardRocketClub.Editor
         {
             if(!File.Exists(SharedStatePath))return;var state=JsonUtility.FromJson<SharedState>(File.ReadAllText(SharedStatePath));
             PlayerSettings.productName=state.product;PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android,state.androidId);PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.iOS,state.iosId);
+            if(state.owner==Role.Pico)PlayerSettings.preserveFramebufferAlpha=state.preserveFramebufferAlpha;
             PlayerSettings.Android.minSdkVersion=(AndroidSdkVersions)state.androidMin;PlayerSettings.Android.targetSdkVersion=(AndroidSdkVersions)state.androidTarget;PlayerSettings.Android.targetArchitectures=(AndroidArchitecture)state.architecture;
             PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android,(ScriptingImplementation)state.androidBackend);PlayerSettings.SetScriptingBackend(NamedBuildTarget.iOS,(ScriptingImplementation)state.iosBackend);
             PlayerSettings.iOS.targetOSVersionString=state.iosMinimum;PlayerSettings.iOS.cameraUsageDescription=state.iosCamera;PlayerSettings.iOS.sdkVersion=(iOSSdkVersion)state.iosSdk;
@@ -193,12 +195,19 @@ namespace JunkyardRocketClub.Editor
         public int callbackOrder=>-5000;
         public void OnPreprocessBuild(BuildReport report)
         {
+            if(report.summary.platform==BuildTarget.Android)XRPicoSetup.InstallNativeGate();
             var role=XRBuildProfiles.Current;if(role==XRBuildProfiles.Role.Unmanaged)return;
             XRBuildProfiles.ValidateSelection(role,BuildProfile.GetActiveBuildProfile(),report.summary.platform);XRBuildProfiles.ApplyCurrent();
             if(report.summary.platform==BuildTarget.Android)XRBuildProfiles.ClearGeneratedAndroidSceneData();
         }
         public void OnProcessScene(UnityEngine.SceneManagement.Scene scene,BuildReport report)
-        {if(report!=null&&XRBuildProfiles.Current!=XRBuildProfiles.Role.Unmanaged&&!XRBuildProfiles.AllowsScene(XRBuildProfiles.Current,scene.path))throw new BuildFailedException("Unexpected scene in this build profile: "+scene.path);}
+        {
+            if(report==null)return;
+            var role=XRBuildProfiles.Current;
+            if(role!=XRBuildProfiles.Role.Unmanaged&&!XRBuildProfiles.AllowsScene(role,scene.path))
+                throw new BuildFailedException("Unexpected scene in this build profile: "+scene.path);
+            if(role==XRBuildProfiles.Role.Pico)XRPicoSetup.ConfigureSceneCamera(scene);
+        }
     }
 }
 #endif

@@ -10,7 +10,7 @@ namespace JunkyardRocketClub.Editor
         static XRQuestPassthroughSetup(){EditorApplication.delayCall+=Ensure;}
         public static void Ensure()
         {
-            if(EditorApplication.isPlayingOrWillChangePlaymode||XRRokidSetup.IsRokidActive||XRObserverSetup.IsPhoneActive)return;
+            if(EditorApplication.isPlayingOrWillChangePlaymode||XRPicoSetup.IsPicoActive||XRObserverSetup.IsPhoneActive)return;
             var settings=OpenXRSettings.GetSettingsForBuildTargetGroup(BuildTargetGroup.Android);if(!settings)return;
             var camera=settings.GetFeature<ARCameraFeature>();var session=settings.GetFeature<ARSessionFeature>();var layers=settings.GetFeature<OpenXRCompositionLayersFeature>();
             EnsurePlaneSupport(settings);

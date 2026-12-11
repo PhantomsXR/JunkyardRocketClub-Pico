@@ -29,7 +29,7 @@ Shader "JRC/XR/Thin Hand Contour"
             Cull [_Cull]
             ZWrite Off
             ZTest LEqual
-            Blend SrcAlpha OneMinusSrcAlpha
+            Blend SrcAlpha OneMinusSrcAlpha, One OneMinusSrcAlpha
             ColorMask [_ColorMask]
             Stencil
             {

@@ -6,7 +6,7 @@
     {
       "id": "repeat",
       "title": "原样复测",
-      "conditions": "同一造法与设置，完成两次完整上升至 5 m 的试飞。",
+      "conditions": "同一构造和设置",
       "coins": 24,
       "flights": 2,
       "requiredPart": "",
@@ -15,7 +15,7 @@
     {
       "id": "water",
       "title": "液量对照",
-      "conditions": "保持其余设置，只改变至少 5% 液量，两次均完整上升至 5 m。",
+      "conditions": "仅改液量，差值 ≥5 个百分点",
       "coins": 28,
       "flights": 2,
       "requiredPart": "",
@@ -24,7 +24,7 @@
     {
       "id": "budget",
       "title": "省料试飞",
-      "conditions": "构筑成本不超过 45，完整飞过 5 m 两次。",
+      "conditions": "构筑成本 ≤45",
       "coins": 24,
       "flights": 2,
       "requiredPart": "",
@@ -33,7 +33,7 @@
     {
       "id": "stable",
       "title": "稳定试飞",
-      "conditions": "上升倾角不超过 25°，无结构失效飞过 5 m 两次。",
+      "conditions": "上升倾角 ≤25°",
       "coins": 28,
       "flights": 2,
       "requiredPart": "",
@@ -42,7 +42,7 @@
     {
       "id": "single",
       "title": "单瓶调校",
-      "conditions": "仅用一个瓶体，完整飞过 5 m 两次。",
+      "conditions": "仅用 1 个瓶体",
       "coins": 24,
       "flights": 2,
       "requiredPart": "",
@@ -51,7 +51,7 @@
     {
       "id": "gas",
       "title": "两段推进",
-      "conditions": "观察水流和气体推进，完整飞过 5 m 两次。",
+      "conditions": "水流与气体两段推进均出现",
       "coins": 28,
       "flights": 2,
       "requiredPart": "",
@@ -60,7 +60,7 @@
     {
       "id": "double",
       "title": "双瓶协作",
-      "conditions": "两个瓶体不分离、无失效飞过 5 m 两次。",
+      "conditions": "至少 2 个瓶体，不分离",
       "coins": 32,
       "flights": 2,
       "requiredPart": "J01",
@@ -69,7 +69,7 @@
     {
       "id": "delay",
       "title": "延时接力",
-      "conditions": "副瓶经延时阀在 0.7 s 后启动，完整飞过 5 m 两次。",
+      "conditions": "副瓶经延时阀在 0.7 s 后启动",
       "coins": 36,
       "flights": 2,
       "requiredPart": "J05",
@@ -78,7 +78,7 @@
     {
       "id": "recovery",
       "title": "轻装回收",
-      "conditions": "使用彩带或降落伞飞过 5 m，无脱落、不分离，以 ≤6 m/s 在陆地着陆两次。",
+      "conditions": "实际展开回收器，陆地着陆速度 ≤6 m/s",
       "coins": 36,
       "flights": 2,
       "requiredPart": "U06",
@@ -87,7 +87,7 @@
     {
       "id": "soft-landing",
       "title": "柔和着陆",
-      "conditions": "使用回收器飞过 10 m，无脱落、不分离，以 ≤4 m/s 在陆地着陆两次。",
+      "conditions": "实际展开回收器，陆地着陆速度 ≤4 m/s",
       "coins": 44,
       "flights": 2,
       "requiredPart": "U06",
@@ -96,7 +96,7 @@
     {
       "id": "heavy-recovery",
       "title": "重载归来",
-      "conditions": "构筑预算至少 75 点，飞过 10 m，回收干重至少 160 g，以 ≤6 m/s 完整陆地回收两次。",
+      "conditions": "构筑成本 ≥75，实际展开回收器，陆地着陆速度 ≤6 m/s，回收干重 ≥160 g",
       "coins": 52,
       "flights": 2,
       "requiredPart": "U06",
@@ -105,7 +105,7 @@
     {
       "id": "quick-return",
       "title": "快速带回",
-      "conditions": "飞过 10 m，在 7 秒内陆地着陆，结构不脱落、不分离，耐用品完整带回两次。一次性耗材正常消耗不算损坏。",
+      "conditions": "7 秒内于陆地着陆。一次性耗材可正常消耗",
       "coins": 28,
       "repeatCoins": 16,
       "flights": 2,
@@ -114,7 +114,7 @@
     {
       "id": "career-25",
       "title": "轻装二十五米",
-      "conditions": "起飞质量不超过 350 g，无结构失效飞过 25 m 两次。",
+      "conditions": "起飞质量 ≤350 g",
       "coins": 32,
       "repeatCoins": 18,
       "flights": 2,
@@ -127,7 +127,7 @@
     {
       "id": "career-50",
       "title": "单瓶五十米",
-      "conditions": "仅用一个瓶体飞过 50 m，耐用品完整陆地带回两次。",
+      "conditions": "仅用 1 个瓶体，陆地着陆",
       "coins": 44,
       "repeatCoins": 24,
       "flights": 2,
@@ -140,7 +140,7 @@
     {
       "id": "career-65",
       "title": "稳飞六十五米",
-      "conditions": "上升倾角不超过 25°，飞过 65 m，耐用品完整陆地带回两次。",
+      "conditions": "上升倾角 ≤25°，陆地着陆",
       "coins": 52,
       "repeatCoins": 28,
       "flights": 2,
@@ -153,7 +153,7 @@
     {
       "id": "career-80",
       "title": "八十米回收",
-      "conditions": "使用回收器飞过 80 m，以 ≤6 m/s 完整陆地着陆两次。",
+      "conditions": "实际展开回收器，陆地着陆速度 ≤6 m/s",
       "coins": 60,
       "repeatCoins": 32,
       "flights": 2,
@@ -167,7 +167,7 @@
     {
       "id": "career-100",
       "title": "百米代表作",
-      "conditions": "使用回收器飞过 100 m，以 ≤6 m/s 完整陆地着陆两次。",
+      "conditions": "实际展开回收器，陆地着陆速度 ≤6 m/s",
       "coins": 72,
       "repeatCoins": 40,
       "flights": 2,

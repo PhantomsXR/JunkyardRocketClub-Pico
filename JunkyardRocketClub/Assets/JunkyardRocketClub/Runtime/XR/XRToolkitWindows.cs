@@ -129,7 +129,7 @@ namespace JunkyardRocketClub
             var reward=source.economyReward;
             string signature=source.flightId+"/"+source.peak+"/"+source.duration+"/"+source.earnedCoins+"/"+source.failure+"/"+(source.samples?.Count??0)+"/"+(source.events?.Count??0)+"/"+source.maximumHorizontalDistance+"/"+source.launchMass+"/"+source.maximumAscentTilt+
                 "/"+source.landed+"/"+source.wasRecord+"/"+source.previousBestHeight+"/"+source.missionSucceeded+"/"+source.focusGoalId+"/"+source.focusGoalTitle+
-                "/"+reward?.contractId+"/"+reward?.contractProgress+"/"+reward?.contractRequired+"/"+reward?.contract+"/"+reward?.grant+
+                "/"+reward?.contractId+"/"+reward?.contractProgress+"/"+reward?.contractRequired+"/"+reward?.contract+"/"+reward?.contractMissed+"/"+reward?.grant+
                 "/"+string.Join(",",source.researchCompleted??Enumerable.Empty<string>())+"/"+string.Join(",",source.designRewards??Enumerable.Empty<string>());
             if(resultSource==source&&signature==resultSignature&&DisplayedResult!=null)return;
             float scroll=DisplayedResult?.flightId==source.flightId?ResultScroll?.scrollOffset.y??0:0;
@@ -204,7 +204,9 @@ namespace JunkyardRocketClub
             }
             string highlight=burst?"下次先降低充气压力":ResultHighlight(report,rewards);
             Rule(overview,"result-outcome-rule");
-            var outcome=Text(overview,"result-outcome",highlight,20);
+            XRUIColorRole? ink=highlight.StartsWith("本次未达标 · ",System.StringComparison.Ordinal)?XRUIColorRole.PressureDanger:
+                highlight.StartsWith("委托进度 ",System.StringComparison.Ordinal)?XRUIColorRole.PressureWarning:null;
+            var outcome=Text(overview,"result-outcome",highlight,20,ink:ink);
             outcome.AddToClassList("result-outcome");
             if(highlight.StartsWith("✓",System.StringComparison.Ordinal))
             {
@@ -242,8 +244,10 @@ namespace JunkyardRocketClub
             if(!report.landed||report.peak<.4f||!string.IsNullOrEmpty(report.failure)||report.DetachedCount>0||report.BottleImpactStatus!=null)
                 return report.Advice(S.Mission);
             if(focus.commission&&receipt?.contractId==focus.id&&receipt.contractRequired>0)
-                return focus.title+" · "+receipt.contractProgress+" / "+receipt.contractRequired;
+                return receipt.contractMissed?"本次未达标 · "+focus.title:
+                    "委托进度 "+receipt.contractProgress+" / "+receipt.contractRequired+" · "+focus.title;
             if(focus.height>report.peak)return "高度还差 "+(focus.height-report.peak).ToString("F1")+" m";
+            if(focus.research!=null&&focus.Outcome(report)==HeightGoalOutcome.Missed)return "本次未达标 · "+focus.title;
             return "保留设计，再做一次原样复测。";
         }
         void BuildResultDetails(ScrollView body,FlightReport report,FlightReport before,HeightSettlementContent copy)
@@ -276,7 +280,12 @@ namespace JunkyardRocketClub
                 Text(body,"plot-caption",copy.PlotCaption,14,true);
             }
             if(copy.ShowMoments)Section(body,"关键时刻","experiment-moments",copy.Moments);
-            Section(body,"本次目标","result-goal",copy.Goal);
+            Section(body,"本次目标","result-goal",copy.Goal,copy.GoalOutcome switch
+            {
+                HeightGoalOutcome.Completed=>XRUIColorRole.MemberReady,
+                HeightGoalOutcome.Missed=>XRUIColorRole.PressureDanger,
+                _=>XRUIColorRole.PressureWarning
+            });
             if(copy.ShowGrowth)Section(body,"研究与成果","result-growth",copy.Growth);
             Section(body,"飞行观察","result-observation",copy.Observation);
             Section(body,"本次收益 "+copy.Points,"reward-detail",copy.RewardDetails);

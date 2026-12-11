@@ -24,7 +24,7 @@ namespace JunkyardRocketClub
         string ExperimentGoalCompact()
         {
             var goal=HeightExperimentGoals.Current(S.progress);var order=goal.research;
-            if(goal.commission)return "实验委托 · +"+goal.coins+" 金币 · "+S.progress.SelectedContract?.progress+" / 2";
+            if(goal.commission)return "实验委托 · +"+goal.coins+" 金币 · "+goal.contractProgress+" / "+goal.contractRule.flights;
             if(order!=null&&order.maxCost<100000)return "成本 "+S.BuildCost+" / "+order.maxCost+" · 研究赠送基础材料";
             if(order!=null&&order.maxMass<1000)return "起飞 "+(owner.Mass*1000).ToString("F0")+" / "+(order.maxMass*1000).ToString("F0")+" g";
             if(order!=null&&order.maxBottles<100)return "瓶体 "+(S.bottle?1+owner.Build.Nodes.Count(n=>owner.Build.Definition(n).kind==PartKind.Bottle):0)+" / "+order.maxBottles+" · 研究赠送基础材料";
@@ -33,9 +33,10 @@ namespace JunkyardRocketClub
         void RefreshExperimentGoal()
         {
             var goal=HeightExperimentGoals.Current(S.progress);
-            Text("goal-title",goal.title);Text("goal-data",S.progress.ClubStage.title+" · "+(goal.research==null?goal.conditions:ExperimentGoalCompact()));
+            Text("goal-title",goal.title);Text("goal-data",S.progress.ClubStage.title+" · "+goal.CompactRequirements);
+            root.Q("goal-data").AddToClassList("goal-requirement-pending");
             Text("mobile-goal-title","目标 · "+goal.title+" ›");
-            root.Q("goal-note").tooltip=goal.conditions+" · 查看其他实验";
+            root.Q("goal-note").tooltip=ClubLocale.Translate(goal.RequiredConditions+" · 查看其他实验");
         }
         void ExperimentGoals()=>OpenClubProgression(1);
         void PickExperimentGoal(string id)

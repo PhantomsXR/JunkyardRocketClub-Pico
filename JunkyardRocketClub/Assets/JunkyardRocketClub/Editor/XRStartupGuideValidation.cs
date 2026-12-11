@@ -17,7 +17,7 @@ namespace JunkyardRocketClub.Editor
         static async Task VerifyStartupCoach(XRPalmSceneEntrance gate,WorkshopRig rig,PalmFixture fixture,string output,Action<bool,string> check)
         {
             var coach=gate.StartupGuide;var camera=rig.view;var views=new List<XRUIFieldOfView.View>();
-            check(coach&&coach.Visible&&coach.State==XRStartupGuide.Phase.Waiting&&coach.Caption=="手掌平放桌面，保持 3 秒","The first instruction is visible without any tracked hand");
+            check(coach&&coach.Visible&&coach.State==XRStartupGuide.Phase.Waiting&&coach.Caption=="双手同时贴桌，保持 3 秒","The simultaneous placement instruction is visible without any tracked hand");
             check(!coach.GetComponentsInChildren<Collider>(true).Any()&&!coach.GetComponentsInChildren<UnityEngine.UI.Button>(true).Any()&&coach.GetComponentsInChildren<TMPro.TMP_Text>().Length==2,"The startup coach contains only a title, one instruction and noninteractive graphics");
             bool hadH=EditorPrefs.HasKey("JRC.XR.FOVPreview.H"),hadV=EditorPrefs.HasKey("JRC.XR.FOVPreview.V");float oldH=EditorPrefs.GetFloat("JRC.XR.FOVPreview.H",90),oldV=EditorPrefs.GetFloat("JRC.XR.FOVPreview.V",70);var oldOptical=XRDisplayPolicy.OpticalSeeThroughOverride;
             var pose=new Pose(camera.transform.position,camera.transform.rotation);
@@ -50,9 +50,9 @@ namespace JunkyardRocketClub.Editor
                 CaptureStartup(camera,views[0],Path.Combine(output,"02-loading.png"));
                 // Update restores the waiting state until placement really confirms.
                 fixture.sample=new XRPalmPlacementSample{hand=Handedness.Left,position=camera.transform.position+new Vector3(0,-.5f,.4f),normal=Vector3.right,head=camera.transform.position,open=true};fixture.tracked=true;await Frames(5);
-                check(coach.Visible&&coach.State==XRStartupGuide.Phase.Adjusting&&coach.Caption=="掌心向下，保持水平"&&gate.Hold.Elapsed==0,"An unsuitable palm replaces the existing instruction without extra text or progress");
+                check(coach.Visible&&coach.State==XRStartupGuide.Phase.Adjusting&&coach.Caption=="双手掌心朝下，贴平桌面"&&gate.Hold.Elapsed==0,"Tilted palms show how to correct placement and block progress");
                 fixture.sample.normal=Vector3.up;await Until(()=>gate.Hold.Elapsed>.25f,"A valid palm did not start the original hold",4);
-                check(coach.Visible&&coach.State==XRStartupGuide.Phase.Holding,"The visible coach accompanies the original continuous palm hold");
+                check(coach.Visible&&coach.State==XRStartupGuide.Phase.Holding&&coach.Caption=="双手保持静止","The hold instruction appears during the original continuous palm hold");
                 fixture.tracked=false;await Frames(5);
                 check(coach.Visible&&coach.State==XRStartupGuide.Phase.Waiting&&gate.Hold.Elapsed==0,"Losing a hand resets the hold but never blanks the startup instruction");
                 fixture.focused=false;await Frames(3);check(coach.Visible&&!gate.Placed,"Missing hand-tracking focus cannot confirm placement or hide the coach");fixture.focused=true;

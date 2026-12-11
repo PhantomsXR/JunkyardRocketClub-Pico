@@ -51,7 +51,7 @@ namespace JunkyardRocketClub
         {
             facade=owner;anchor=parent;sheet=Resources.Load<StyleSheet>("XRUI/XRToolkitWorkshop");
             settings=Instantiate(Club.flow.dashboard.GetComponent<WorkshopCRT>().GetComponent<UIDocument>().panelSettings);settings.name="MR tabletop · UI Toolkit";settings.renderMode=PanelRenderMode.WorldSpace;settings.scaleMode=PanelScaleMode.ConstantPixelSize;settings.scale=1;settings.targetTexture=null;JsonUtility.FromJsonOverwrite("{\"m_ColliderUpdateMode\":1}",settings);
-            if(!Application.isEditor&&UnityEngine.XR.XRSettings.enabled)UnityEngine.XR.XRSettings.eyeTextureResolutionScale=PlayerPrefs.GetInt("JRC.XR.HighQuality",1)==0?.85f:1;
+            if(!Application.isEditor&&UnityEngine.XR.XRSettings.enabled)UnityEngine.XR.XRSettings.eyeTextureResolutionScale=XRDisplayPolicy.EyeResolutionScale(PlayerPrefs.GetInt("JRC.XR.HighQuality",1)!=0);
             pokes=S.rig.NativeOrigin.GetComponentsInChildren<XRPokeInteractor>(true);BuildBench();BindNotifications();ready=true;Refresh();
 #if UNITY_ANDROID && DEVELOPMENT_BUILD && !UNITY_EDITOR
             gameObject.AddComponent<XRQuestUIDiagnostics>().Setup(this,S);
@@ -86,9 +86,9 @@ namespace JunkyardRocketClub
         }
         void Theme(VisualElement e,XRUIColorRole role,int kind=0){themed.Add((e,role,kind));Paint(e,role,kind);}
         void Paint(VisualElement e,XRUIColorRole role,int kind){var c=Colour(role);if(kind==0)e.style.color=c;else if(kind==1)e.style.backgroundColor=c;else{e.style.borderLeftColor=e.style.borderRightColor=e.style.borderTopColor=e.style.borderBottomColor=c;}e.MarkDirtyRepaint();}
-        Label Text(VisualElement parent,string id,string text,int size=16,bool muted=false)
+        Label Text(VisualElement parent,string id,string text,int size=16,bool muted=false,XRUIColorRole? ink=null)
         {
-            var label=new Label{name=id,pickingMode=PickingMode.Ignore,enableRichText=false};label.AddToClassList("copy");ClubLocaleView.Set(label,text);label.style.fontSize=size;parent.Add(label);Theme(label,muted?XRUIColorRole.WindowMuted:XRUIColorRole.WindowText);labels[id]=label;return label;
+            var label=new Label{name=id,pickingMode=PickingMode.Ignore,enableRichText=false};label.AddToClassList("copy");ClubLocaleView.Set(label,text);label.style.fontSize=size;parent.Add(label);Theme(label,ink??(muted?XRUIColorRole.WindowMuted:XRUIColorRole.WindowText));labels[id]=label;return label;
         }
         void Set(string id,string text){if(labels.TryGetValue(id,out var l))ClubLocaleView.Set(l,text);}
         Button Button(VisualElement parent,string id,string title,Action action,bool enabled=true,Button instance=null)
@@ -187,7 +187,7 @@ namespace JunkyardRocketClub
             // Retain the public MR command key while using the shipped mobile dialog.
             if(Buttons.TryGetValue("modal-confirm",out var confirm)){Buttons["confirm"]=confirm;confirm.clicked+=()=>Clicks["confirm"]=Clicks.GetValueOrDefault("confirm")+1;}
         }
-        void Section(VisualElement parent,string title,string id,string text){if(string.IsNullOrEmpty(text))return;var section=new VisualElement();section.AddToClassList("detail-section");parent.Add(section);Rule(section,id+"-rule");Text(section,id+"-heading",title,15).AddToClassList("section");Text(section,id,text,15,true);}
+        void Section(VisualElement parent,string title,string id,string text,XRUIColorRole? ink=null){if(string.IsNullOrEmpty(text))return;var section=new VisualElement();section.AddToClassList("detail-section");parent.Add(section);Rule(section,id+"-rule");Text(section,id+"-heading",title,15).AddToClassList("section");Text(section,id,text,15,true,ink);}
         public void Refresh()
         {
             if(!ready||S.progress==null||Table.Spatial==null)return;ObserveSettlement();RefreshRoomConnection();RefreshTheme();RefreshRoomPhases();RefreshBench();SyncMaterialTag();RefreshResult();SyncMobileVisibility();RefreshRoomVoice();RefreshTutorial();RefreshFreeRoomPlacement();ApplyWindowFocus();
@@ -204,15 +204,19 @@ namespace JunkyardRocketClub
             var palette=facade.ActivePalette;int rev=facade.PaletteLibrary?facade.PaletteLibrary.Revision:0;
             if(lastPalette==palette&&paletteRevision==palette.Revision&&libraryRevision==rev&&contrast==S.progress.data.uiHighContrast&&transparency==S.progress.data.uiReduceTransparency&&locale==ClubLocale.Generation)return;
             lastPalette=palette;paletteRevision=palette.Revision;libraryRevision=rev;contrast=S.progress.data.uiHighContrast;transparency=S.progress.data.uiReduceTransparency;locale=ClubLocale.Generation;
-            foreach(var item in themed)Paint(item.element,item.role,item.kind);RefreshTextSelectionColours();foreach(var surface in surfaces){ClubLocaleView.ApplyTree(surface.Root);surface.Root.EnableInClassList("reduced-motion",S.progress.data.uiReduceMotion);surface.Document.GetComponent<XRToolkitTagTether>()?.SetTint(Colour(XRUIColorRole.WindowIcon));foreach(var tag in surface.Root.Query<XRToolkitPriceTag>().ToList())tag.MarkDirtyRepaint();}waterArc?.MarkDirtyRepaint();pressureArc?.MarkDirtyRepaint();ring?.MarkDirtyRepaint();foreach(var plot in surfaces.SelectMany(s=>s.Root.Query<FlightComparisonPlot>().ToList()))plot.ApplyPalette(palette,contrast,transparency);if(mobileUI){mobileSelected.Clear();SyncMobileTree();}if(AvatarEditing)RefreshAvatarSelection();
+            foreach(var item in themed)Paint(item.element,item.role,item.kind);RefreshTextSelectionColours();foreach(var surface in surfaces){ClubLocaleView.ApplyTree(surface.Root);surface.Root.EnableInClassList("reduced-motion",S.progress.data.uiReduceMotion);surface.Document.GetComponent<XRToolkitTagTether>()?.SetTint(Colour(XRUIColorRole.WindowIcon));foreach(var tag in surface.Root.Query<XRToolkitPriceTag>().ToList())tag.MarkDirtyRepaint();}waterArc?.MarkDirtyRepaint();pressureArc?.MarkDirtyRepaint();ring?.RefreshAppearance();foreach(var plot in surfaces.SelectMany(s=>s.Root.Query<FlightComparisonPlot>().ToList()))plot.ApplyPalette(palette,contrast,transparency);if(mobileUI){mobileSelected.Clear();SyncMobileTree();}if(AvatarEditing)RefreshAvatarSelection();
         }
         void CancelLostPointers()
         {
             int lost=-1;foreach(var pair in captured)if(!pair.Value||!pair.Value.isActiveAndEnabled||!S.rig.IsInteractorTracked(pair.Value.transform)){lost=pair.Key;break;}
             if(lost<0)return;foreach(var target in targets)if(target.HasPointerCapture(lost))target.ReleasePointer(lost);captured.Remove(lost);
         }
-        void Update(){if(!ready||!facade||Table.Spatial==null)return;for(int i=scrollGestures.Count-1;i>=0;i--){var gesture=scrollGestures[i];gesture.Tick(Time.unscaledDeltaTime);if(!gesture.Attached)scrollGestures.RemoveAt(i);}CancelLostPointers();TickRokidMenuPlacement();TickWalletFeedback();AnimatePresentation();TickMicroMotion();TickResultRewardAudio();AnimateCenteredTiles();AnimateRow();if(roomConnectionSurface!=null&&roomConnectionSurface.Visible)roomConnectionSpinner?.MarkDirtyRepaint();SyncMaterialTag();TickMemberVoiceTooltip();RefreshPartApproach();PositionAssemblyGoal();PositionWallet();PositionTutorial();TickNotification();TickWindowGuide();if(Time.unscaledTime<next)return;next=Time.unscaledTime+.05f;Refresh();}
-        void LateUpdate(){UpdateFriendsWindowDepth();}
+        void Update(){if(!ready||!facade||Table.Spatial==null)return;for(int i=scrollGestures.Count-1;i>=0;i--){var gesture=scrollGestures[i];gesture.Tick(Time.unscaledDeltaTime);if(!gesture.Attached)scrollGestures.RemoveAt(i);}CancelLostPointers();TickRokidMenuPlacement();TickWalletFeedback();AnimatePresentation();TickMicroMotion();TickResultRewardAudio();AnimateCenteredTiles();AnimateRow();if(roomConnectionSurface!=null&&roomConnectionSurface.Visible)roomConnectionSpinner?.MarkDirtyRepaint();SyncMaterialTag();TickMemberVoiceTooltip();RefreshPartApproach();PositionAssemblyGoal();PositionWallet();PositionTutorial();TickNotification();if(!XRDisplayPolicy.PicoDevice)TickWindowGuide();if(Time.unscaledTime<next)return;next=Time.unscaledTime+.05f;Refresh();}
+        void LateUpdate()
+        {
+            UpdateFriendsWindowDepth();
+            if(XRDisplayPolicy.PicoDevice&&ready&&facade&&Table.Spatial!=null)TickWindowGuide();
+        }
         void OnDestroy(){DisposeNotifications();EndAvatarEditing(false);DisposeAssemblyGoal();DisposeTutorial();DisposePartApproach();foreach(var s in surfaces.ToArray())Remove(s);if(mobileUI)Destroy(mobileUI);if(friendsWindowDepthMesh)Destroy(friendsWindowDepthMesh);if(friendsWindowDepthMaterial)Destroy(friendsWindowDepthMaterial);if(settings)Destroy(settings);}
     }
 }

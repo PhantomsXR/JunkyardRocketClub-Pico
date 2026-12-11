@@ -107,7 +107,6 @@ namespace JunkyardRocketClub.Editor
                 PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.iOS,identifier);PlayerSettings.productName=product;PlayerSettings.iOS.sdkVersion=sdk;PlayerSettings.iOS.targetOSVersionString=minimum;PlayerSettings.iOS.cameraUsageDescription=camera;
                 PlayerSettings.SetScriptingBackend(NamedBuildTarget.iOS,backend);PlayerSettings.SetManagedStrippingLevel(NamedBuildTarget.iOS,stripping);PlayerSettings.SetGraphicsAPIs(BuildTarget.iOS,apis);PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.iOS,defaultAPI);
                 GraphicsSettings.defaultRenderPipeline=graphics;RestoreQuality();Environment.SetEnvironmentVariable("DEVELOPER_DIR",developer);AssetDatabase.SaveAssets();
-                try{XRObserverSetup.RestoreRokidCardData();}catch(Exception restoreError){Debug.LogWarning("Observer export card cache restore: "+restoreError.Message);}
                 result.finished=DateTime.UtcNow.ToString("O");Write(result);SessionState.EraseString(Pending);running=false;
                 var profile=SessionState.GetString(PreviousProfile,"");BuildProfile.SetActiveBuildProfile(string.IsNullOrEmpty(profile)?null:AssetDatabase.LoadAssetAtPath<BuildProfile>(profile));XRObserverSetup.ApplyProfile();
                 var target=(BuildTarget)SessionState.GetInt(PreviousTarget,(int)BuildTarget.Android);if(EditorUserBuildSettings.activeBuildTarget!=target)EditorUserBuildSettings.SwitchActiveBuildTargetAsync(BuildPipeline.GetBuildTargetGroup(target),target);

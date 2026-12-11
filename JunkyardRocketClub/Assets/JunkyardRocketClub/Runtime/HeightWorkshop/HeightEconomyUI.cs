@@ -42,7 +42,7 @@ namespace JunkyardRocketClub
                     var card=ActionButton(body,"",()=>{wallet.SelectContract(value.id);OpenEconomy(0);},"contract-select-"+state.id,"experiment-goal-card");
                     card.EnableInClassList("selected",state.id==wallet.data.activeContract);
                     Label(card,(state.id==wallet.data.activeContract?"当前 · ":"")+rule.title,"experiment-goal-name");
-                    Label(card,rule.conditions,"experiment-goal-condition");
+                    Label(card,rule.RequiredConditions,"experiment-goal-condition").AddToClassList("goal-requirement-pending");
                     Label(card,"进度 "+state.progress+" / "+rule.flights+" · "+wallet.ContractPayDescription(rule),"experiment-goal-reward");
                     if(state.progress>0&&(state.kind=="repeat"||state.kind=="water"))
                         ActionButton(body,"重新建立「"+rule.title+"」的基准",()=>Confirm("重新建立基准","保留金币，清除这一委托的实验进度。下次有效试飞将作为新基准。","重新建立",()=>{wallet.RestartContract(value.id);OpenEconomy();}),"contract-restart-"+state.id,"secondary-button");

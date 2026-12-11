@@ -73,7 +73,7 @@ namespace JunkyardRocketClub
             Show("undo",S.CanUndo);Show("redo",S.CanRedo);
             bool active=Time.unscaledTime<mobileStatusUntil;
             string status=ClubLocale.Translate(mobileStatus);if(status.Length>24)status=status.Substring(0,23)+"…";
-            Text("autosave",active?ClubLocale.Raw(status):ExperimentGoalCompact());root.Q("autosave").tooltip=active?mobileStatusRaw:HeightExperimentGoals.Current(S.progress).conditions;
+            Text("autosave",active?ClubLocale.Raw(status):ExperimentGoalCompact());root.Q("autosave").tooltip=active?mobileStatusRaw:ClubLocale.Translate(HeightExperimentGoals.Current(S.progress).RequiredConditions);
             bool contextError=active&&mobileStatusImportant&&ContextOpen&&mobileStatusSelection==(selected?selected.id:"")+"|"+nodeKey;
             root.Q("part-context").EnableInClassList("mobile-inline-feedback",contextError);
             if(contextError)Text("context-hint",mobileStatusRaw);

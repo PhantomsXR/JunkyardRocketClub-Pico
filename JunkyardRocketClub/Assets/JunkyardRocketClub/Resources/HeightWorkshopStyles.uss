@@ -631,6 +631,9 @@ Button { transition-property:background-color,border-color; transition-duration:
 .experiment-goal-card.selected { background-color:rgb(222,232,216); border-color:rgb(73,113,95); border-left-width:4px; color:rgb(34,51,62); }
 .experiment-goal-name { font-size:20px; -unity-font-style:bold; margin-bottom:4px; }
 .experiment-goal-condition { font-size:15px; color:rgb(76,92,83); margin-bottom:4px; }
+.goal-requirement-pending { color:rgb(123,74,17); }
+.goal-requirement-met { color:rgb(27,102,60); }
+.goal-requirement-missed { color:rgb(151,40,31); }
 .experiment-goal-reward { font-size:14px; color:rgb(143,78,42); }
 .touch .experiment-goal-card { min-height:88px; padding:10px 13px; margin-bottom:8px; }
 .touch .experiment-goal-name { font-size:17px; }

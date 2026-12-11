@@ -119,7 +119,9 @@ namespace JunkyardRocketClub
                 MenuExpanded=false;MaterialsExpanded=false;if(!AvatarEditing)RequestRow(!RoomMode&&Club.CanAddPower?"power":"none");
                 if(returnedToBuild&&!RoomMode&&!AvatarEditing&&Club.CanAssemble){Controller.ChooseCategory(!S.bottle?PartKind.Bottle:!S.HasCustomNozzle?PartKind.Nozzle:Controller.Category);MaterialsExpanded=true;RequestRow("materials",true);}}
             RestoreSoloNavigation();bool placed=Table.Layout.gameObject.activeInHierarchy;bool visible=placed&&DesktopUIVisible;if(visible&&!dockWasVisible){dockAt=Time.unscaledTime;dockEntering=true;foreach(var tile in dock){tile.Root.style.opacity=0;SetInputReady(tile,false);}}dockWasVisible=visible;foreach(var s in dock){Show(s,visible);Place(s);}foreach(var s in row){Show(s,visible&&(!RoomMode||rowMode=="menu"||rowMode=="room-members"||rowMode=="room-teams"||MaterialContextVisible));s.Root.SetEnabled(AvatarEditing||rowMode=="menu"||rowMode=="room-members"||rowMode=="room-teams"||!RoomMode||CanEditMaterials);Place(s);}
-            Show(ringSurface,placed&&!CarryingRoomRocket&&!WindowFocused&&!ResultWindowOpen);Place(ringSurface);ring.SetEnabled(ring.Available()||S.phase==SessionPhase.Countdown);SetInputReady(ringSurface,ring.enabledInHierarchy);
+            Show(ringSurface,placed&&!CarryingRoomRocket&&!WindowFocused&&!ResultWindowOpen);Place(ringSurface);
+            ring.SetPassthroughFill(ringSurface.Transform,XRDisplayPolicy.PicoDevice&&FreeRoomActive,ringSurface.Visible);
+            ring.SetEnabled(ring.Available()||S.phase==SessionPhase.Countdown);SetInputReady(ringSurface,ring.enabledInHierarchy);
             SetNotice(CompactBenchHint());RefreshAssemblyGoal();
             foreach(var s in new[]{waterSurface,pressureSurface}){Show(s,visible&&!RoomMode&&!AvatarEditing&&Club.CanAddPower);Place(s);}waterArc.SetEnabled(!RoomMode&&!AvatarEditing&&Club.CanAddPower&&!Controller.InputBlocked);pressureArc.SetEnabled(!RoomMode&&!AvatarEditing&&Club.CanAddPower&&!Controller.InputBlocked&&S.fill>.01f);
             waterArc.RefreshValue(waterArc.Dragging?waterArc.Value:S.fill/.85f,waterArc.SafeEnd,waterArc.DangerStart);float safe=Club.WeakestBottle/Mathf.Max(1,Club.PressureLimit);pressureArc.RefreshValue(pressureArc.Dragging?pressureArc.Value:Club.PreparedPressure/Mathf.Max(1,Club.PressureLimit),safe,safe*1.23f);
@@ -178,20 +180,94 @@ namespace JunkyardRocketClub
     public sealed class XRToolkitRing:VisualElement
     {
         public const float VisualRadius=236,InteractionRadius=262;
+        const float FillRadius=VisualRadius-2;
+        static readonly Vector2 Centre=new(275,275);
+        XRPicoAssemblyRingVisual worldVisual;
+        bool usePassthroughFill;
         public static float TabletopRadius(float presentationScale)=>InteractionRadius*.00064f*Mathf.Max(0,presentationScale);
         public Action<float> Rotate;public Func<bool> Available;public Func<Color> Paint,Fill;int pointer=-1;Vector2 last;public bool Dragging=>pointer>=0;
-        public XRToolkitRing(){style.width=550;style.height=550;style.position=Position.Absolute;generateVisualContent+=Draw;RegisterCallback<PointerDownEvent>(e=>{if(Available?.Invoke()!=true||Dragging)return;pointer=e.pointerId;last=e.localPosition;this.CapturePointer(pointer);MarkDirtyRepaint();});RegisterCallback<PointerMoveEvent>(e=>{if(e.pointerId!=pointer)return;if(Available?.Invoke()!=true){Cancel();return;}var local=e.localPosition;if(!float.IsFinite(local.x)||!float.IsFinite(local.y)||local.x< -32||local.y< -32||local.x>582||local.y>582)return;var next=(Vector2)e.localPosition;float delta=RotationDelta(last,next);last=next;if(Mathf.Abs(delta)<28)Rotate?.Invoke(-delta);});RegisterCallback<PointerUpEvent>(e=>{if(e.pointerId==pointer)Cancel();});RegisterCallback<PointerCancelEvent>(_=>Cancel());RegisterCallback<PointerCaptureOutEvent>(_=>Cancel());RegisterCallback<DetachFromPanelEvent>(_=>Cancel());}
+        public XRToolkitRing()
+        {
+            style.width=550;style.height=550;style.position=Position.Absolute;
+            generateVisualContent+=Draw;
+            RegisterCallback<PointerDownEvent>(e=>
+            {
+                if(Available?.Invoke()!=true||Dragging)return;
+                pointer=e.pointerId;
+                last=e.localPosition;
+                this.CapturePointer(pointer);
+                RefreshAppearance();
+            });
+            RegisterCallback<PointerMoveEvent>(e=>
+            {
+                if(e.pointerId!=pointer)return;
+                if(Available?.Invoke()!=true){Cancel();return;}
+                var local=e.localPosition;
+                if(!float.IsFinite(local.x)||!float.IsFinite(local.y)||local.x< -32||local.y< -32||local.x>582||local.y>582)return;
+                var next=(Vector2)local;
+                float delta=RotationDelta(last,next);
+                last=next;
+                if(Mathf.Abs(delta)<28)Rotate?.Invoke(-delta);
+            });
+            RegisterCallback<PointerUpEvent>(e=>{if(e.pointerId==pointer)Cancel();});
+            RegisterCallback<PointerCancelEvent>(_=>Cancel());
+            RegisterCallback<PointerCaptureOutEvent>(_=>Cancel());
+            RegisterCallback<DetachFromPanelEvent>(_=>Cancel());
+        }
         public static float RotationDelta(Vector2 previous,Vector2 next)
         {var movement=next-previous;var radial=(next+previous)*.5f-new Vector2(275,275);float radius=radial.magnitude;return radius>=32?(radial.y*movement.x-radial.x*movement.y)/(Mathf.Max(110,radius)*Mathf.Max(32,radius))*Mathf.Rad2Deg:movement.x*.22f;}
         static float Angle(Vector2 p)=>Mathf.Atan2(p.x-275,p.y-275)*Mathf.Rad2Deg;
-        void Cancel(){int old=pointer;pointer=-1;if(old>=0){if(this.HasPointerCapture(old))this.ReleasePointer(old);MarkDirtyRepaint();}}
+        void Cancel(){int old=pointer;pointer=-1;if(old>=0){if(this.HasPointerCapture(old))this.ReleasePointer(old);RefreshAppearance();}}
         public override bool ContainsPoint(Vector2 p){return (p-new Vector2(275,275)).sqrMagnitude<=InteractionRadius*InteractionRadius;}
+        Color FillColour()
+        {
+            var colour=Fill?.Invoke()??new Color(1,1,1,.02f);
+            colour.a=Mathf.Clamp(colour.a,0,.02f);
+            return colour;
+        }
+        Color StrokeColour()
+        {
+            var colour=Paint?.Invoke()??Color.white;
+            colour.a*=Dragging?1:.68f;
+            return colour;
+        }
+        internal void SetPassthroughFill(Transform parent,bool passthrough,bool visible)
+        {
+            if(passthrough&&!worldVisual)
+            {
+                var shader=Resources.Load<Shader>("XRShared/AssemblyRing");
+                if(!shader)return;
+                var graphic=new GameObject("Assembly ring fill");
+                graphic.transform.SetParent(parent,false);
+                worldVisual=graphic.AddComponent<XRPicoAssemblyRingVisual>();
+                worldVisual.Setup(shader,FillRadius);
+            }
+            if(worldVisual)worldVisual.SetVisible(passthrough&&visible);
+            if(usePassthroughFill==passthrough)return;
+            usePassthroughFill=passthrough;
+#if DEVELOPMENT_BUILD || JRC_PICO_DEVICE_TEST
+            Debug.Log($"[PICO Ring] passthrough fill={usePassthroughFill}");
+#endif
+            RefreshAppearance();
+        }
+        internal void RefreshAppearance()
+        {
+            if(usePassthroughFill&&worldVisual)worldVisual.SetInk(FillColour());
+            MarkDirtyRepaint();
+        }
         void Draw(MeshGenerationContext ctx)
         {
-            var pen=ctx.painter2D;var centre=new Vector2(275,275);var fill=Fill?.Invoke()??new Color(1,1,1,.02f);fill.a=Mathf.Clamp(fill.a,0,.02f);
-            pen.fillColor=fill;pen.BeginPath();pen.Arc(centre,VisualRadius-2,0,360);pen.Fill();
-            var colour=Paint?.Invoke()??Color.white;colour.a*=Dragging?1:.68f;pen.strokeColor=colour;pen.lineWidth=1.7f;pen.lineCap=LineCap.Round;
-            for(int i=0;i<64;i++){float angle=i*360f/64;pen.BeginPath();pen.Arc(centre,VisualRadius,angle,angle+3.6f);pen.Stroke();}
+            var pen=ctx.painter2D;
+            if(!usePassthroughFill)
+            {
+                pen.fillColor=FillColour();pen.BeginPath();pen.Arc(Centre,FillRadius,0,360);pen.Fill();
+            }
+            DrawStroke(pen,StrokeColour());
+        }
+        static void DrawStroke(Painter2D pen,Color colour)
+        {
+            pen.strokeColor=colour;pen.lineWidth=1.7f;pen.lineCap=LineCap.Round;
+            for(int i=0;i<64;i++){float angle=i*360f/64;pen.BeginPath();pen.Arc(Centre,VisualRadius,angle,angle+3.6f);pen.Stroke();}
         }
     }
 }

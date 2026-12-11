@@ -107,7 +107,7 @@ namespace JunkyardRocketClub
         void BuildSharedQualitySetting(VisualElement card)
         {
             SettingsChoice(card,"画质模式","头显保持 XR 刷新率，调整三维场景的渲染清晰度。","settings-quality",new[]{"清晰","省电"},UnityEngine.XR.XRSettings.eyeTextureResolutionScale>=.95f?0:1,
-                i=>{UnityEngine.XR.XRSettings.eyeTextureResolutionScale=i==0?1:.85f;PlayerPrefs.SetInt("JRC.XR.HighQuality",i==0?1:0);});
+                i=>{UnityEngine.XR.XRSettings.eyeTextureResolutionScale=XRDisplayPolicy.EyeResolutionScale(i==0);PlayerPrefs.SetInt("JRC.XR.HighQuality",i==0?1:0);});
         }
     }
 }

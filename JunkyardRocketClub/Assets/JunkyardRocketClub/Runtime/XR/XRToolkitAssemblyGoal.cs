@@ -62,10 +62,10 @@ namespace JunkyardRocketClub
         {
             assemblyGoal=NewSurface("assembly-goal-tip",new Vector2(320,172));assemblyGoal.Passive=true;assemblyGoal.Root.AddToClassList("assembly-goal-tip");
             TooltipShell(assemblyGoal,"assembly-goal-tag",true);
-            Label Copy(string id,string text,int size,Vector2 at,Vector2 dimensions,bool muted=false)
-            {var label=Text(assemblyGoal.Root,id,text,size,muted);Absolute(label,at,dimensions);label.style.marginTop=label.style.marginBottom=0;label.style.whiteSpace=WhiteSpace.Normal;label.style.overflow=Overflow.Hidden;return label;}
+            Label Copy(string id,string text,int size,Vector2 at,Vector2 dimensions,bool muted=false,XRUIColorRole? ink=null)
+            {var label=Text(assemblyGoal.Root,id,text,size,muted,ink);Absolute(label,at,dimensions);label.style.marginTop=label.style.marginBottom=0;label.style.whiteSpace=WhiteSpace.Normal;label.style.overflow=Overflow.Hidden;return label;}
             Copy("assembly-goal-title","",19,new Vector2(18,14),new Vector2(284,30)).style.unityFontStyleAndWeight=FontStyle.Bold;
-            Copy("assembly-goal-conditions","",16,new Vector2(18,51),new Vector2(284,42));
+            Copy("assembly-goal-conditions","",16,new Vector2(18,51),new Vector2(284,42),ink:XRUIColorRole.PressureWarning);
             goalStatus=Copy("assembly-status","",16,new Vector2(18,104),new Vector2(284,24));
             goalMass=Copy("assembly-mass","",16,new Vector2(18,138),new Vector2(268,24),true);
             SetInputReady(assemblyGoal,false);Show(assemblyGoal,false);
@@ -77,7 +77,7 @@ namespace JunkyardRocketClub
             bool awaitingFlight=!RoomMode&&(S.phase==SessionPhase.Flying||S.phase==SessionPhase.Countdown||S.phase==SessionPhase.Result&&!ResultReady);
             bool visible=!CarryingRoomRocket&&!TutorialActive&&!RoomMode&&!AvatarEditing&&Table.Layout.gameObject.activeInHierarchy&&(Club.CanAssemble||Club.CanAddPower||awaitingFlight)&&(DesktopUIVisible||awaitingFlight)&&!WindowFocused&&!PopoverOpen&&!ArchiveOpen&&!S.IsTransferring&&!approachTarget;
             Show(assemblyGoal,visible);goalTether.enabled=visible;if(!visible)return;
-            var goal=HeightExperimentGoals.Current(S.progress);Set("assembly-goal-title",goal.title);Set("assembly-goal-conditions",goal.conditions);
+            var goal=HeightExperimentGoals.Current(S.progress);Set("assembly-goal-title",goal.title);Set("assembly-goal-conditions",goal.CompactRequirements);
             var condition=AssemblyCondition(out var statusColour);
             if(awaitingFlight)condition=S.phase==SessionPhase.Flying?"飞行中":S.phase==SessionPhase.Countdown?"即将发射":"正在结算";
             Set("assembly-status",condition);Paint(goalStatus,statusColour,0);

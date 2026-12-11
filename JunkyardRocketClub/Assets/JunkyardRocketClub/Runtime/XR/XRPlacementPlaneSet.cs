@@ -39,7 +39,7 @@ namespace JunkyardRocketClub
             expired.Clear();foreach(var pair in observed)if(pair.Value.lastSeen!=now)expired.Add(pair.Key);
             foreach(var id in expired)observed.Remove(id);
         }
-        static bool Valid(XRPlacementPlane plane)
+        internal static bool Valid(XRPlacementPlane plane)
         {
             var p=plane.pose;var q=p.rotation;
             float norm=q.x*q.x+q.y*q.y+q.z*q.z+q.w*q.w;
@@ -71,20 +71,33 @@ namespace JunkyardRocketClub
             eligible.Clear();float best=float.PositiveInfinity,height=0;
             foreach(var state in observed.Values)
             {
-                if(now-state.lastSeen>MaxAge||now-state.stableSince<StableSeconds||!Valid(state.plane))continue;
-                var plane=state.plane;var normal=plane.pose.rotation*Vector3.up;
-                float y=plane.pose.position.y-(normal.x*(fallback.position.x-plane.pose.position.x)+normal.z*(fallback.position.z-plane.pose.position.z))/normal.y;
+                if(!TryProject(state,fallback.position,head,now,maxCorrection,out float y))continue;
                 float delta=Mathf.Abs(y-fallback.position.y);
-                if(delta>maxCorrection||head.y-y<.20f||head.y-y>1.30f)continue;
-                var local=Quaternion.Inverse(plane.pose.rotation)*(new Vector3(fallback.position.x,y,fallback.position.z)-plane.pose.position);
-                if(!Inside(new Vector2(local.x,local.z),plane.boundary))continue;
-                eligible.Add(new Vector2(delta,y));if(delta<best){best=delta;height=y;id=plane.id;}
+                eligible.Add(new Vector2(delta,y));if(delta<best){best=delta;height=y;id=state.plane.id;}
             }
             // Nearby shelves or overlapping inconsistent planes are not evidence
             // strong enough to replace the palm-derived reference height.
             if(!float.IsFinite(best)){id=TrackableId.invalidId;return false;}
             foreach(var candidate in eligible)if(candidate.x-best<.025f&&Mathf.Abs(height-candidate.y)>.025f){id=TrackableId.invalidId;return false;}
             result.position.y=height;return true;
+        }
+        internal bool TryResolveOnPlane(TrackableId id,Pose fallback,Vector3 head,float now,out Pose result,float maxCorrection=MaxCorrection)
+        {
+            result=fallback;
+            if(!observed.TryGetValue(id,out var state)||!TryProject(state,fallback.position,head,now,maxCorrection,out float y))
+                return false;
+            result.position.y=y;return true;
+        }
+        static bool TryProject(Observation state,Vector3 position,Vector3 head,float now,float maxCorrection,out float height)
+        {
+            height=0;
+            if(!float.IsFinite(position.sqrMagnitude)||!float.IsFinite(head.sqrMagnitude)||
+                now-state.lastSeen>MaxAge||now-state.stableSince<StableSeconds||!Valid(state.plane))return false;
+            var plane=state.plane;var normal=plane.pose.rotation*Vector3.up;
+            height=plane.pose.position.y-(normal.x*(position.x-plane.pose.position.x)+normal.z*(position.z-plane.pose.position.z))/normal.y;
+            if(Mathf.Abs(height-position.y)>maxCorrection||head.y-height<.20f||head.y-height>1.30f)return false;
+            var local=Quaternion.Inverse(plane.pose.rotation)*(new Vector3(position.x,height,position.z)-plane.pose.position);
+            return Inside(new Vector2(local.x,local.z),plane.boundary);
         }
     }
 }

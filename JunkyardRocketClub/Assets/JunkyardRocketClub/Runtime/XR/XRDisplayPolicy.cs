@@ -14,6 +14,12 @@ namespace JunkyardRocketClub
         public static bool? RokidOverride {get;set;}
 #endif
         public static float WorkspaceScale=>RokidDevice ? .7f : 1f;
+        public static float EyeResolutionScale(bool highQuality)=>highQuality?(PicoDevice?1.10f:1f):.85f;
+#if JRC_PICO
+        public const bool PicoDevice = true;
+#else
+        public const bool PicoDevice = false;
+#endif
         public static bool RokidDevice
         {
             get
@@ -37,6 +43,8 @@ namespace JunkyardRocketClub
 #endif
 #if JRC_ROKID
                 return true;
+#elif JRC_PICO
+                return false;
 #else
                 if(!XRSettings.isDeviceActive)return false;
                 SubsystemManager.GetSubsystems(displays);

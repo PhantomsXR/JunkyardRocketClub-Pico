@@ -45,7 +45,7 @@ namespace JunkyardRocketClub
         {if(initialized){initialized=false;Native.ConfigureTrackers(0);Native.ShutdownOpenXr();Native.DestroyGlobalContext();}initialized=configured=requested=false;latestAt=-100;while(samples.TryDequeue(out _)){} }
         public static void Request(bool value)
         {
-#if UNITY_ANDROID && !UNITY_EDITOR && !JRC_ROKID && !JRC_SPECTATOR
+#if UNITY_ANDROID && !UNITY_EDITOR && !JRC_ROKID && !JRC_PICO && !JRC_SPECTATOR
             RequestAndroid(value);
 #endif
         }

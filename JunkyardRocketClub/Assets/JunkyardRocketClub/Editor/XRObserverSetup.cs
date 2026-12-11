@@ -2,7 +2,6 @@
 using System;
 using System.IO;
 using System.Linq;
-using System.Reflection;
 using System.Xml;
 using UnityEditor;
 using UnityEditor.Build;
@@ -38,7 +37,7 @@ namespace JunkyardRocketClub.Editor
         [Serializable]sealed class LoaderState {public string[] loaders,iosLoaders;}
         public static bool IsPhoneActive=>BuildProfile.GetActiveBuildProfile() is BuildProfile p&&p.scriptingDefines.Contains("JRC_SPECTATOR");
         static XRObserverSetup(){EditorApplication.update+=Observe;EditorApplication.delayCall+=InstallNativeGate;}
-        public static bool IncludeNative(string path)=>!XRRokidSetup.IsRokidActive&&!IsPhoneActive;
+        public static bool IncludeNative(string path)=>!XRPicoSetup.IsPicoActive&&!IsPhoneActive;
         public static void InstallNativeGate(){if(AssetImporter.GetAtPath(NativePath) is PluginImporter plugin)plugin.SetIncludeInBuildDelegate(IncludeNative);}
         static XRManagerSettings Manager(BuildTargetGroup group)
         {
@@ -114,16 +113,7 @@ namespace JunkyardRocketClub.Editor
             var card=AssetDatabase.LoadAssetAtPath<XRWorkshopCard>(Folder+"/WorkshopCard.asset");
             if(!card){card=ScriptableObject.CreateInstance<XRWorkshopCard>();AssetDatabase.CreateAsset(card,Folder+"/WorkshopCard.asset");}
             card.images=images;EditorUtility.SetDirty(card);AssetDatabase.SaveAssetIfDirty(card);
-            RestoreRokidCardData(images);return card;
-        }
-        public static void RestoreRokidCardData(XRReferenceImageLibrary images=null)
-        {
-            images??=AssetDatabase.LoadAssetAtPath<XRReferenceImageLibrary>(Folder+"/WorkshopCardImages.asset");if(!images)return;
-            // AR Foundation clears provider data after a player build. Keep the
-            // original serialized Rokid library usable for Editor checks as well.
-            var type=AppDomain.CurrentDomain.GetAssemblies().Select(a=>a.GetType("Rokid.UXR.Editor.RokidImage")).First(t=>t!=null);
-            var bytes=(byte[])type.GetMethod("BuildDb",BindingFlags.Static|BindingFlags.Public,null,new[]{typeof(XRReferenceImageLibrary)},null).Invoke(null,new object[]{images});
-            images.SetDataForKey("com.rokid.openxr.arfoundation",bytes);EditorUtility.SetDirty(images);AssetDatabase.SaveAssetIfDirty(images);
+            return card;
         }
         static GameObject PrepareLandscape()
         {
@@ -198,7 +188,7 @@ namespace JunkyardRocketClub.Editor
         {
             var checks=new System.Collections.Generic.List<string>();
             void Check(bool ok,string text){if(!ok)throw new InvalidOperationException(text);checks.Add(text);}
-            var manager=Manager(BuildTargetGroup.Android);var loaders=manager.activeLoaders.Select(l=>l.GetType().FullName).ToArray();var features=XRRokidSetup.Capture();var ios=Manager(BuildTargetGroup.iOS);var iosLoaders=ios.activeLoaders.Select(l=>l.GetType().FullName).ToArray();
+            var manager=Manager(BuildTargetGroup.Android);var loaders=manager.activeLoaders.Select(l=>l.GetType().FullName).ToArray();var features=XRAndroidFeatures.Capture();var ios=Manager(BuildTargetGroup.iOS);var iosLoaders=ios.activeLoaders.Select(l=>l.GetType().FullName).ToArray();
             try
             {
                 SetLoaders(manager,BuildTargetGroup.Android,new[]{"UnityEngine.XR.ARCore.ARCoreLoader"});
@@ -207,16 +197,17 @@ namespace JunkyardRocketClub.Editor
                 Check(Manager(BuildTargetGroup.iOS).activeLoaders.Single().GetType().Name=="ARKitLoader","iOS phone uses ARKit alone");
                 SetLoaders(manager,BuildTargetGroup.Android,loaders);
                 Check(manager.activeLoaders.Select(l=>l.GetType().FullName).SequenceEqual(loaders),"The original headset OpenXR loader selection restores exactly");
-                XRRokidSetup.ApplyRokid();var settings=UnityEngine.XR.OpenXR.OpenXRSettings.GetSettingsForBuildTargetGroup(BuildTargetGroup.Android);
-                Check(settings.GetFeatures<UnityEngine.XR.OpenXR.Features.OpenXRFeature>().Any(f=>f&&f.enabled&&f.GetType().Name=="RokidARFoundationFeature")&&!settings.GetFeature<XRQuestCardFeature>().enabled,"Rokid enables its image provider and excludes Quest QR hooks");
-                XRRokidSetup.RestoreQuest();var feature=settings.GetFeature<XRQuestCardFeature>();feature.enabled=true;
-                Check(feature&&!settings.GetFeatures<UnityEngine.XR.OpenXR.Features.OpenXRFeature>().Any(f=>f&&f.enabled&&f.GetType().Name=="RokidFeature"),"Quest QR tracking runs with the existing Quest OpenXR feature set");
+                var settings=UnityEngine.XR.OpenXR.OpenXRSettings.GetSettingsForBuildTargetGroup(BuildTargetGroup.Android);
+                XRPicoSetup.Apply();
+                Check(XRPicoSetup.FeaturesEnabled&&!settings.GetFeature<XRQuestCardFeature>().enabled,"Pico uses its OpenXR feature and excludes Quest QR hooks");
+                XRAndroidFeatures.RestoreQuest();
+                Check(!XRPicoSetup.FeaturesEnabled&&settings.GetFeature<XRQuestCardFeature>().enabled,"Quest restores its own QR configuration");
                 var plugin=(PluginImporter)AssetImporter.GetAtPath(NativePath);
                 Check(!plugin.GetCompatibleWithAnyPlatform()&&!plugin.GetCompatibleWithEditor()&&plugin.GetCompatibleWithPlatform(BuildTarget.Android)&&plugin.GetPlatformData(BuildTarget.Android,"CPU")=="ARM64","Official Quest native library is Android ARM64 only, never Editor/iOS");
                 Check(XRObserver.Discovery.ObserverDiscovery.ServiceType!=Multiplayer.HeightLanDiscovery.ServiceType,"Spectator discovery cannot change the existing player room listing");
                 File.WriteAllText(Path.GetFullPath(Path.Combine(Application.dataPath,"../../Design/XRSharedObserver/provider-configuration.json")),JsonUtility.ToJson(new ConfigurationReport{passed=true,checks=checks.ToArray()},true));
             }
-            finally{SetLoaders(manager,BuildTargetGroup.Android,loaders);SetLoaders(ios,BuildTargetGroup.iOS,iosLoaders);XRRokidSetup.Restore(features);}
+            finally{SetLoaders(manager,BuildTargetGroup.Android,loaders);SetLoaders(ios,BuildTargetGroup.iOS,iosLoaders);XRAndroidFeatures.Restore(features);}
         }
         [Serializable]sealed class ConfigurationReport{public bool passed;public string[] checks;}
         static void ConfigureNative()
@@ -238,7 +229,7 @@ namespace JunkyardRocketClub.Editor
         }
         public void OnPostGenerateGradleAndroidProject(string path)
         {
-            if(XRRokidSetup.IsRokidActive||XRObserverSetup.IsPhoneActive)return;
+            if(!XRObserverSetup.IncludeNative(XRObserverSetup.NativePath))return;
             string file=Path.Combine(path,"src/main/AndroidManifest.xml");var doc=new XmlDocument();doc.Load(file);const string ns="http://schemas.android.com/apk/res/android";
             if(doc.SelectNodes("/manifest/uses-permission").Cast<XmlElement>().Any(e=>e.GetAttribute("name",ns)=="com.oculus.permission.USE_SCENE"))return;
             var permission=doc.CreateElement("uses-permission");permission.SetAttribute("name",ns,"com.oculus.permission.USE_SCENE");doc.DocumentElement.AppendChild(permission);doc.Save(file);

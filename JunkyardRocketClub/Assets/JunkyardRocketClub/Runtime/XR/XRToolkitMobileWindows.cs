@@ -131,8 +131,13 @@ namespace JunkyardRocketClub
                     if(element is Label||element is HeightIcon)
                     {
                         var role=MobileInkRole(element);int state=(int)role;
+                        bool selectedRequirement=role==XRUIColorRole.PressureWarning&&element.parent is Button card&&IsMobileSelected(card);
+                        if(selectedRequirement)state+=100;
                         if(first||!mobileSelected.TryGetValue(element,out int oldSelection)||oldSelection!=state)
-                        {mobileSelected[element]=state;element.style.color=Colour(role);}
+                        {
+                            mobileSelected[element]=state;
+                            element.style.color=selectedRequirement?Color.Lerp(Colour(role),Colour(XRUIColorRole.SelectedText),.7f):Colour(role);
+                        }
                     }
                     if(element is Button||element.ClassListContains("blueprint-card")||element.ClassListContains("friend-own")||element.ClassListContains("mine")||element.ClassListContains("settings-segments")||element.ClassListContains("unity-toggle__checkmark")||element.ClassListContains("unity-base-popup-field__input")||element.name=="unity-text-input")
                     {
@@ -232,6 +237,9 @@ namespace JunkyardRocketClub
         static bool IsMobilePrimary(VisualElement e)=>e.ClassListContains("primary")||e.ClassListContains("primary-action")||e.ClassListContains("friend-primary")||e.ClassListContains("settings-done")||e.ClassListContains("ink-button");
         static XRUIColorRole MobileInkRole(VisualElement e)
         {
+            if(e.ClassListContains("goal-requirement-pending"))return XRUIColorRole.PressureWarning;
+            if(e.ClassListContains("goal-requirement-met"))return XRUIColorRole.MemberReady;
+            if(e.ClassListContains("goal-requirement-missed"))return XRUIColorRole.PressureDanger;
             bool muted=e.ClassListContains("settings-option-description")||e.ClassListContains("settings-section-caption")||e.ClassListContains("club-hero-meta")||e.ClassListContains("blueprint-meta");
             for(var p=e.parent;p!=null;p=p.parent)
             {

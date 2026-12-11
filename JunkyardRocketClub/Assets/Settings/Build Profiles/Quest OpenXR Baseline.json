@@ -163,26 +163,6 @@
         {
             "type": "UnityEngine.XR.OpenXR.Features.CompositionLayers.OpenXRCompositionLayersFeature",
             "enabled": true
-        },
-        {
-            "type": "UnityEngine.XR.OpenXR.Features.RokidARFoundationFeature",
-            "enabled": false
-        },
-        {
-            "type": "UnityEngine.XR.OpenXR.Features.RokidFeature",
-            "enabled": false
-        },
-        {
-            "type": "UnityEngine.XR.OpenXR.Features.Interactions.RokidHandTrackingProfile",
-            "enabled": false
-        },
-        {
-            "type": "UnityEngine.XR.OpenXR.Features.Interactions.RokidControllerProfile",
-            "enabled": false
-        },
-        {
-            "type": "UnityEngine.XR.OpenXR.Features.RokidHandTrackingAim",
-            "enabled": false
         }
     ]
 }

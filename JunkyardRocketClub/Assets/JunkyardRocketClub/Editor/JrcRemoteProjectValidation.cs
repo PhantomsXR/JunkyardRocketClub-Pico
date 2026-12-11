@@ -5,7 +5,6 @@ using System.IO;
 using PhantomLab.Remote;
 using PhantomLab.Remote.Native;
 using UnityEditor;
-using UnityEditor.Build.Profile;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
@@ -29,11 +28,6 @@ namespace JunkyardRocketClub.Editor
                 Check(typeof(NativeRemoteHost).Assembly.GetName().Name=="PhantomLab.Remote.Native","Remote runtime compiles as an independent package assembly");
                 Check(!typeof(NativeRemoteHost).Assembly.GetReferencedAssemblies().AnyGameAssembly(),"Remote core has no game or Observer assembly dependency");
                 foreach(string name in new[]{"Hidden/PhantomLabRemote/NativeXR"})Check(Shader.Find(name),"Streaming shader is available: "+name);
-                if(!File.Exists(JrcRemoteClientScene.ScenePath))JrcRemoteClientScene.Create();
-                Check(File.Exists(JrcRemoteClientScene.ScenePath),"Dedicated Rokid Remote client scene exists");
-                var profile=AssetDatabase.LoadAssetAtPath<BuildProfile>(JrcRemoteClientScene.ProfilePath);
-                Check(profile&&profile.overrideGlobalScenes&&profile.scenes.Length==1&&profile.scenes[0].path==JrcRemoteClientScene.ScenePath,"Dedicated client profile contains only its client scene");
-                Check(Array.IndexOf(profile.scriptingDefines,"JRC_ROKID")>=0&&Array.IndexOf(profile.scriptingDefines,"JRC_REMOTE_CLIENT")>=0,"Client profile retains Rokid loader selection and isolated role");
                 var old=XRUIFieldOfView.ExternalViews;var go=new GameObject("Remote FOV validation");var camera=go.AddComponent<Camera>();
                 try
                 {

@@ -97,6 +97,10 @@ namespace JunkyardRocketClub
             Text("result-message",resultExpanded?"飞行分析":content.Status);Text("result-height",content.Height);
             Text("result-record",content.Record);Text("result-summary",content.Summary);Button("result-details",resultExpanded?"返回成绩  ‹":"飞行详情  ›",true);
             Text("result-goal",content.Goal);Text("result-next",content.Next);Text("result-points",content.Points);Text("reward-detail",content.RewardBreakdown);
+            var goal=root.Q<Label>("result-goal");
+            goal.EnableInClassList("goal-requirement-pending",content.GoalOutcome==HeightGoalOutcome.Pending);
+            goal.EnableInClassList("goal-requirement-met",content.GoalOutcome==HeightGoalOutcome.Completed);
+            goal.EnableInClassList("goal-requirement-missed",content.GoalOutcome==HeightGoalOutcome.Missed);
             Text("result-observation",content.Observation);Text("result-detail",content.NextTry);RefreshExperimentFeedback(content);
             plot.Set(S.PreviousReport,report);Text("plot-caption",content.PlotCaption);
             Button("retry-same",null,owner.PrimaryAvailable);Button("result-modify",null,owner.PrimaryAvailable);Button("result-save",null,owner.PrimaryAvailable);

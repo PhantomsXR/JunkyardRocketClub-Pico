@@ -1,7 +1,6 @@
 using System.Linq;
 using UnityEngine;
 using UnityEngine.Rendering;
-using UnityEngine.XR.Hands;
 using JunkyardRocketClub.Multiplayer;
 
 namespace JunkyardRocketClub
@@ -64,7 +63,7 @@ namespace JunkyardRocketClub
             BuildPreview();
             // Expose the real surface while choosing a new location, including
             // when the normal workshop uses its opaque gradient backdrop.
-            XRQuestPassthrough.Apply(S.rig.view,true);
+            XRPassthrough.Apply(S.rig.view,true);
             if(UnityEngine.XR.XRSettings.isDeviceActive){S.rig.view.clearFlags=CameraClearFlags.SolidColor;S.rig.view.backgroundColor=Color.clear;}
             UI.Refresh();return true;
         }
@@ -91,27 +90,20 @@ namespace JunkyardRocketClub
                freeAtStart!=(table.FreeRoom&&table.FreeRoom.Active)||
                roomAtStart!=(S.heightWorkshop.Friends.Active?S.heightWorkshop.Friends.Network.State?.roomId:null))
             {Cancel();return;}
-            var sample=default(XRPalmPlacementSample);bool tracked=false;
-            if(Hold.Hand!=Handedness.Invalid)tracked=Source.TryRead(Hold.Hand,out sample);
-            else
-            {
-                tracked=Source.TryRead(Handedness.Left,out sample);
-                if(!tracked||!XRPalmPlacementHold.Eligible(sample)||PlanePlacement&&!PlanePlacement.CanHold(sample))
-                {bool right=Source.TryRead(Handedness.Right,out var other);if(right&&(!tracked||XRPalmPlacementHold.Eligible(other)&&(!PlanePlacement||PlanePlacement.CanHold(other)))){tracked=true;sample=other;}}
-            }
             if(!Source.Focused){Cancel();return;}
-            bool wasHolding=Hold.Hand!=Handedness.Invalid;
-            bool done=PlanePlacement?PlanePlacement.AdvanceHold(Hold,true,tracked,sample,Time.unscaledDeltaTime):Hold.Advance(true,tracked,sample,Time.unscaledDeltaTime);
-            HasPreview=tracked&&XRPalmPlacementHold.Eligible(sample)&&(!PlanePlacement||PlanePlacement.CanHold(sample));
+            bool tracked=XRPalmPlacementPair.TryRead(Source,out var pair);
+            bool wasHolding=Hold.Active;
+            var planes=PlanePlacement;
+            bool done=planes?planes.AdvanceHold(Hold,true,tracked,pair,Time.unscaledDeltaTime):Hold.Advance(true,tracked,pair,Time.unscaledDeltaTime);
+            HasPreview=Hold.Active;
             preview.SetActive(HasPreview);
             if(!HasPreview){heading=Vector3.zero;UI.SetRelocationProgress(0);return;}
             if(!wasHolding||Hold.Elapsed<=0||heading.sqrMagnitude<.001f)
             {heading=Vector3.ProjectOnPlane(S.rig.view.transform.forward,Vector3.up);if(heading.sqrMagnitude<.001f)heading=Vector3.forward;heading.Normalize();}
             // Use exactly the same palm-to-near-UI reference as first placement.
-            var centre=Hold.Hand==Handedness.Invalid?sample.position:Hold.Centre;
-            var surface=new Pose(centre-Vector3.up*.018f,Quaternion.LookRotation(heading,Vector3.up));
-            if(PlanePlacement)surface=PlanePlacement.Resolve(surface,S.rig.view.transform.position);
-            PreviewPose=table.Layout.ResolvePalmPlacement(surface);DrawPreview(sample.position);UI.SetRelocationProgress(Hold.Elapsed);
+            var surface=new Pose(Hold.Centre-Vector3.up*.018f,Quaternion.LookRotation(heading,Vector3.up));
+            if(planes)surface=planes.Resolve(surface,S.rig.view.transform.position);
+            PreviewPose=table.Layout.ResolvePalmPlacement(surface);DrawPreview(pair.Centre);UI.SetRelocationProgress(Hold.Elapsed);
             if(done)Commit();
         }
 

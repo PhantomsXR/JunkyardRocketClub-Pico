@@ -48,7 +48,9 @@ namespace JunkyardRocketClub
             {
                 var card=ActionButton(content,"",()=>PickExperimentGoal(selection),"goal-pick-"+selection,"experiment-goal-card");card.EnableInClassList("selected",!completed&&current.id==goal.id);card.SetEnabled(!completed);card.EnableInClassList("goal-completed",completed);
                 Label(card,(completed?"已完成 · ":current.id==goal.id?"当前 · ":"")+goal.title,"experiment-goal-name").pickingMode=PickingMode.Ignore;
-                Label(card,goal.research==null?goal.conditions.Split('·')[0].Trim():goal.conditions,"experiment-goal-condition").pickingMode=PickingMode.Ignore;
+                var requirements=Label(card,goal.RequiredConditions,"experiment-goal-condition");
+                requirements.AddToClassList(completed?"goal-requirement-met":"goal-requirement-pending");
+                requirements.pickingMode=PickingMode.Ignore;
                 Label(card,completed?"奖励已领取":goal.research!=null?S.progress.ResearchReward(goal.research,S.shop.catalog):goal.coins>0?"首次 +"+goal.coins+" 金币":"继续刷新纪录","experiment-goal-reward").pickingMode=PickingMode.Ignore;
             }
             void Draw(string branch)

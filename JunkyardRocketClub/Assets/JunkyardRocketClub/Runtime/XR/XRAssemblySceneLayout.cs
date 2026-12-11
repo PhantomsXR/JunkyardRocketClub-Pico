@@ -32,16 +32,15 @@ namespace JunkyardRocketClub
             if(!camera)return;
             if(XRDisplayPolicy.OpticalSeeThrough)
             {
-                XRQuestPassthrough.Apply(camera,false);
+                XRPassthrough.Apply(camera,false);
                 camera.clearFlags=CameraClearFlags.SolidColor;camera.backgroundColor=Color.clear;
                 return;
             }
             bool free=freeRoom&&freeRoom.Active,device=UnityEngine.XR.XRSettings.isDeviceActive;
-            XRQuestPassthrough.Apply(camera,free);
             camera.clearFlags=!free&&backdropMaterial?CameraClearFlags.Skybox:CameraClearFlags.SolidColor;
             if(!free&&backdropMaterial&&RenderSettings.skybox!=backdropMaterial)RenderSettings.skybox=backdropMaterial;
             camera.backgroundColor=free&&device?Color.clear:new Color(backdropColor.r,backdropColor.g,backdropColor.b,1);
-
+            XRPassthrough.Apply(camera,free);
         }
         public void ApplyLighting()
         {

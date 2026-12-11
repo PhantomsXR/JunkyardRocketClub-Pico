@@ -11,18 +11,11 @@ namespace JunkyardRocketClub.Editor
 {
     public static partial class XRHologramEditor
     {
-        sealed class RelocationPalm:XRPalmPlacementSource
-        {
-            public bool focused=true,tracked;public XRPalmPlacementSample sample;
-            public bool Focused=>focused;
-            public bool TryRead(Handedness hand,out XRPalmPlacementSample value)
-            {value=sample;return tracked&&hand==sample.hand;}
-        }
         static async Task VerifyTabletopRelocation(WorkshopSession s,XRToolkitWorkshopUI ui,Action<bool,string> check,Func<string,Task> tap)
         {
             var table=s.Tabletop;var mode=table.Relocation;var frame=table.Layout.playSpaceAnchor;var head=s.rig.view.transform;
             var originalFrame=new Pose(frame.position,frame.rotation);var originalHead=new Pose(head.position,head.rotation);
-            var source=mode.Source;var fixture=new RelocationPalm();mode.Source=fixture;
+            var source=mode.Source;var fixture=new PalmFixture();mode.Source=fixture;
             var folder=Path.GetFullPath(Path.Combine(Application.dataPath,"../../Design/XRTabletopRelocation"));Directory.CreateDirectory(folder);
             var friends=s.heightWorkshop.Friends;HeightLanSession guest=null;
             void Point(Vector3 point)

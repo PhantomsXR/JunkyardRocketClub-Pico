@@ -50,6 +50,7 @@ namespace JunkyardRocketClub
         public int grant,record,milestones,research,contract,refund;
         public string contractTitle;
         public string contractId;public int contractProgress,contractRequired;
+        public bool contractMissed;
         public float previousBest;
         public int Total=>grant+record+milestones+research+contract+refund;
     }

@@ -16,7 +16,6 @@ namespace JunkyardRocketClub
             panel.trackingOrigin=origin.Camera.transform.parent;panel.microphoneEnabled=microphoneEnabled;
             panel.showCameraPreview=true;
             panel.ClientFactory=go=>go.AddComponent<NativeRemoteClient>();
-            panel.CameraFactory=()=>new RokidRemoteQrCamera();
             origin.Camera.clearFlags=CameraClearFlags.SolidColor;origin.Camera.backgroundColor=Color.black;
         }
     }

@@ -21,6 +21,10 @@ namespace JunkyardRocketClub
         public int maxCost=100000,maxBottles=100;
         public bool requiresRecovery,intactReturn;
         public float TargetHeight=>height>0?height:(id=="soft-landing"||id=="heavy-recovery"||id=="quick-return"?10:5);
+        public string HeightCondition=>"高度 ≥"+TargetHeight.ToString("0.#")+" m";
+        public bool RequiresIntactReturn=>intactReturn||requiresRecovery||id is "recovery" or "soft-landing" or "heavy-recovery" or "quick-return";
+        public string RequiredConditions=>"必需 · "+(RequiresIntactReturn?"耐用品无损坏、无丢失 · 不分离 · ":"")+
+            "无结构失效 · "+HeightCondition+" · 完整试飞并着陆 "+flights+" 次 · "+conditions;
         public bool MeetsJourney(FlightReport report)=>report!=null&&height>0&&report.peak>=height&&report.launchMass<=maxMass&&
             report.buildCost<=maxCost&&report.maximumAscentTilt<=maxTilt&&report.BottleCount<=maxBottles&&
             (!requiresRecovery||report.SafeRecovery(maxLandingSpeed))&&
@@ -268,8 +272,14 @@ namespace JunkyardRocketClub
                     }
                     var selected=string.IsNullOrEmpty(report.economyContractId)?SelectedContract:data.contracts.FirstOrDefault(c=>c.id==report.economyContractId);
                     var rule=selected==null?null:ClubEconomyRules.Active.Contract(selected.kind);
+                    var previousBaseline=selected?.baseline;
+                    int previousProgress=selected?.progress??0;
                     bool completed=rule!=null&&AdvanceContract(selected,rule,report,catalog);
-                    if(rule!=null){reward.contractId=selected.id;reward.contractTitle=rule.title;reward.contractProgress=selected.progress;reward.contractRequired=rule.flights;}
+                    if(rule!=null)
+                    {
+                        reward.contractId=selected.id;reward.contractTitle=rule.title;reward.contractProgress=selected.progress;reward.contractRequired=rule.flights;
+                        reward.contractMissed=!completed&&selected.progress==previousProgress&&ReferenceEquals(selected.baseline,previousBaseline);
+                    }
                     if(completed)
                     {
                         reward.contract=ContractBonus(rule,selected);reward.contractTitle=rule.title;

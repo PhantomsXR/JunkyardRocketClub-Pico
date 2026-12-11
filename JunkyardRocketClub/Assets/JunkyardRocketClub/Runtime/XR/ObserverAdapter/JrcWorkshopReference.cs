@@ -27,7 +27,8 @@ namespace JunkyardRocketClub
         // compareAnchorArray/anchorAcquireChanges. Do not start that subsystem
         // through an ARAnchorManager until the vendor runtime is validated.
         protected override bool NativeAnchorsAllowed=>phone||!XRDisplayPolicy.RokidDevice;
-        protected override bool ContinuousReference=>(phone||XRDisplayPolicy.RokidDevice)&&(!Application.isEditor||XRSettings.isDeviceActive||XRGeneralSettings.Instance?.Manager?.activeLoader?.GetLoadedSubsystem<XRImageTrackingSubsystem>()!=null);
+        bool UsesTrackedImages=>phone||XRDisplayPolicy.RokidDevice||XRDisplayPolicy.PicoDevice;
+        protected override bool ContinuousReference=>UsesTrackedImages&&(!Application.isEditor||XRSettings.isDeviceActive||XRGeneralSettings.Instance?.Manager?.activeLoader?.GetLoadedSubsystem<XRImageTrackingSubsystem>()!=null);
         protected override bool TrackingAvailable
         {
             get
@@ -58,7 +59,7 @@ namespace JunkyardRocketClub
         public override bool TryGetObservation(out Pose pose)
         {
             pose=default;if(!Requested||!ContinuousReference&&Ready||Ready&&HasSessionReference)return false;if(!card||!card.images){Failure="定位卡资源缺失";return false;}
-            if(phone||XRDisplayPolicy.RokidDevice||!XRSettings.isDeviceActive)
+            if(UsesTrackedImages||!XRSettings.isDeviceActive)
             {
                 if(!images)PrepareObservationProvider();if(!images)return false;
                 bool found=images.TryGetObservation(out pose);
@@ -75,7 +76,7 @@ namespace JunkyardRocketClub
         }
         protected override void PrepareObservationProvider()
         {
-            if(!Requested||Ready&&HasSessionReference||!card||!card.images||!(phone||XRDisplayPolicy.RokidDevice||!XRSettings.isDeviceActive))return;
+            if(!Requested||Ready&&HasSessionReference||!card||!card.images||!(UsesTrackedImages||!XRSettings.isDeviceActive))return;
             // Start feature detection while SLAM is initializing, but never before
             // its native session runs. TickReference still rejects untracked poses.
             SubsystemManager.GetSubsystems(providerSessions);bool running=false;
@@ -137,7 +138,7 @@ namespace JunkyardRocketClub
             nextAcquisitionReport=Time.unscaledTime+2;reportedState=Diagnostic;
             Debug.Log("[XR Shared Space] "+Diagnostic+"; epoch="+ReferenceEpoch+"; calibration="+CalibrationId+"; reference="+Alignment.Pose.position.ToString("F4"),this);
             float Elapsed(float stamp)=>stamp<0||requestAt<0?-1:stamp-requestAt;
-            Debug.Log("[XR Image Acquisition] "+JsonUtility.ToJson(new AcquisitionSample{device=phone?"phone":XRDisplayPolicy.RokidDevice?"rokid":"quest",stage=Diagnostic,elapsed=Elapsed(Time.unscaledTime),provider=Elapsed(providerAt),firstImage=Elapsed(firstImageAt),firstTrackedPose=Elapsed(firstPoseAt),stableStatus=Alignment.AcquisitionStatus,samples=Alignment.WindowSamples,window=Alignment.WindowSeconds,frameGapResets=Alignment.GapResets,validationPasses=Alignment.ValidationPasses,epoch=ReferenceEpoch,lastReset=LastResetReason,nativeIdChanges=NativeIdChanges,trackedImages=images?images.TrackedImages:0,limitedImages=images?images.LimitedImages:0}),this);
+            Debug.Log("[XR Image Acquisition] "+JsonUtility.ToJson(new AcquisitionSample{device=phone?"phone":XRDisplayPolicy.RokidDevice?"rokid":XRDisplayPolicy.PicoDevice?"pico":"quest",stage=Diagnostic,elapsed=Elapsed(Time.unscaledTime),provider=Elapsed(providerAt),firstImage=Elapsed(firstImageAt),firstTrackedPose=Elapsed(firstPoseAt),stableStatus=Alignment.AcquisitionStatus,samples=Alignment.WindowSamples,window=Alignment.WindowSeconds,frameGapResets=Alignment.GapResets,validationPasses=Alignment.ValidationPasses,epoch=ReferenceEpoch,lastReset=LastResetReason,nativeIdChanges=NativeIdChanges,trackedImages=images?images.TrackedImages:0,limitedImages=images?images.LimitedImages:0}),this);
         }
         [System.Serializable]sealed class AcquisitionSample
         {
